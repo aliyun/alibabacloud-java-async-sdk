@@ -157,7 +157,7 @@ public class ListPipelineRunsRequest extends Request {
         } 
 
         /**
-         * <p>The AgentSpace name.</p>
+         * <p>The name of the AgentSpace.</p>
          * 
          * <strong>example:</strong>
          * <p>my-agent-space</p>
@@ -169,7 +169,7 @@ public class ListPipelineRunsRequest extends Request {
         }
 
         /**
-         * <p>The pipeline name.</p>
+         * <p>The name of the pipeline.</p>
          * 
          * <strong>example:</strong>
          * <p>my-pipeline</p>
@@ -229,7 +229,7 @@ public class ListPipelineRunsRequest extends Request {
         }
 
         /**
-         * <p>Filters runs by status. Valid values: Pending, Running, Succeeded, Failed, and Cancelled. If you do not specify this parameter, no filtering is applied.</p>
+         * <p>Filters by run status. Valid values: Pending, Running, Succeeded, Failed, and Cancelled. If you do not specify this parameter, no filtering is applied.</p>
          * 
          * <strong>example:</strong>
          * <p>Succeeded</p>

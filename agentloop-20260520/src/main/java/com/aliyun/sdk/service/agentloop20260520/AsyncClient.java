@@ -138,6 +138,24 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateOptimizeTaskResponse> createOptimizeTask(CreateOptimizeTaskRequest request);
 
     /**
+     * <b>description</b> :
+     * <h2>OSS import</h2>
+     * <ul>
+     * <li>When <code>source.type</code> is <code>oss</code>, <code>format</code>, <code>region</code>, <code>roleArn</code>, and <code>uri</code> in <code>source.oss</code> are required. You can omit <code>formatOptions</code> or pass an empty object <code>{}</code>. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit <code>source.inputFields</code>. When LeRobot has no processing nodes, you can pass <code>pipeline.nodes: []</code>. For MCAP, you must pass an empty array.</li>
+     * <li><code>sink.type</code> must be <code>dataset</code>, and <code>sink.dataset</code> must point to an existing dataset.</li>
+     * <li><code>executePolicy.mode</code> must be <code>RunOnce</code>. You can omit <code>runOnce</code>. OSS ignores time windows. If a time field is passed, the value must be an integer.</li>
+     * <li>A successful creation indicates that the submission has been accepted. Call <code>ListPipelineRuns</code> by using the pipeline name to query the import progress. A formal submission independently discovers the OSS input scope.</li>
+     * </ul>
+     * <h3>Sample OSS creation request</h3>
+     * <pre><code class="language-json">{
+     *   &quot;pipelineName&quot;: &quot;robot_import_example&quot;,
+     *   &quot;pipeline&quot;: {&quot;nodes&quot;: []},
+     *   &quot;source&quot;: {&quot;type&quot;: &quot;oss&quot;, &quot;oss&quot;: {&quot;format&quot;: &quot;lerobot&quot;, &quot;region&quot;: &quot;cn-beijing&quot;, &quot;roleArn&quot;: &quot;acs:ram::1234567890123456:role/oss-reader&quot;, &quot;uri&quot;: &quot;oss://example-bucket/robot-datasets/&quot;}},
+     *   &quot;sink&quot;: {&quot;type&quot;: &quot;dataset&quot;, &quot;dataset&quot;: {&quot;agentSpace&quot;: &quot;my-agent-space&quot;, &quot;dataset&quot;: &quot;robot-import-target&quot;}},
+     *   &quot;executePolicy&quot;: {&quot;mode&quot;: &quot;RunOnce&quot;}
+     * }
+     * </code></pre>
+     * 
      * @param request the request parameters of CreatePipeline  CreatePipelineRequest
      * @return CreatePipelineResponse
      */
@@ -345,7 +363,11 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Invokes GetPipelineRun to retrieve the details of a single pipeline run, including the data window, execute status, retry information, run statistics, and the error message for the fault.</p>
+     * <p>Calls GetPipelineRun to query the details of a single pipeline run, including the data window, execution status, retry information, run statistics, and fault information.</p>
+     * <ul>
+     * <li>For OSS imports, use <code>status</code> to query the run status, and use <code>work_total</code>, <code>work_success</code>, <code>work_failed</code>, and <code>work_skipped</code> under <code>stats</code> to view the processed row counts and results.</li>
+     * <li>If an import fails, check <code>errorCode</code> and <code>errorMessage</code>. The <code>errorMessage</code> can contain the package path or object path, the cause, and up to three failure examples. When only package-level failures occur, <code>work_failed</code> may still be 0.</li>
+     * </ul>
      * 
      * @param request the request parameters of GetPipelineRun  GetPipelineRunRequest
      * @return GetPipelineRunResponse
@@ -455,6 +477,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListPipelineRunsResponse> listPipelineRuns(ListPipelineRunsRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Calls the ListPipelines operation to query a list of pipelines. You can filter pipelines by name, schedule type, and schedule status, and use cursor-based pagination.</p>
+     * 
      * @param request the request parameters of ListPipelines  ListPipelinesRequest
      * @return ListPipelinesResponse
      */
@@ -476,11 +501,11 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li><strong>agentSpace</strong> must be an existing AgentSpace instance under the current account.</li>
-     * <li><strong>source.type</strong> currently supports only the <code>logstore</code> type. The <code>logstore.project</code> and <code>logstore.logstore</code> must be authorized within the AgentSpace and reside in the same region.</li>
-     * <li><strong>pipeline.nodes</strong> must contain at least one <code>Source</code> node and cannot be empty.</li>
-     * <li><strong>fromTime</strong> and <strong>toTime</strong> are UNIX timestamps in seconds. <strong>fromTime</strong> must be earlier than <strong>toTime</strong>.</li>
-     * <li>A maximum of 5 records are returned, and internal fields of the data source system are automatically filtered out.</li>
+     * <li>agentSpace must be an AgentSpace created under the current account.</li>
+     * <li>source.type supports logstore, dataset, trace, and oss. If logstore is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</li>
+     * <li>If oss is selected, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass pipeline.nodes: [] to preview directly. For MCAP, you must pass an empty array. OSS preview ignores fromTime and toTime.</li>
+     * <li>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. fromTime must be less than toTime.</li>
+     * <li>The preview returns up to 5 samples and filters out internal fields of the data source. For OSS, up to 5 candidates are attempted per batch. Failed candidates or those filtered out by the processing chain also count towards the limit. If the samples are empty but the schema can be derived, meta.schema is still returned.</li>
      * </ul>
      * 
      * @param request the request parameters of PreviewPipeline  PreviewPipelineRequest

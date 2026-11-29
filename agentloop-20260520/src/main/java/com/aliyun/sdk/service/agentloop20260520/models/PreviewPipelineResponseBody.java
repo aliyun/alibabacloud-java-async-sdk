@@ -80,10 +80,10 @@ public class PreviewPipelineResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The collection of sample rows. This array of maps includes only the first N rows (up to 5 rows by default) and does not reflect the complete write plan.</p>
+         * <p>data is a collection of sample rows (maps in an array) and contains only the first N rows (up to 5 rows by default). It does not reflect the complete write plan.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{&quot;type&quot;: &quot;saturation&quot;, &quot;value&quot;: 0}, {&quot;type&quot;: &quot;load&quot;, &quot;value&quot;: 0}, {&quot;type&quot;: &quot;latency&quot;, &quot;value&quot;: 1}, {&quot;type&quot;: &quot;error&quot;, &quot;value&quot;: 0}]</p>
+         * <p>[{&quot;status&quot;:&quot;200&quot;,&quot;method&quot;:&quot;POST&quot;}]</p>
          */
         public Builder data(java.util.List<java.util.Map<String, String>> data) {
             this.data = data;
@@ -140,6 +140,9 @@ public class PreviewPipelineResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("elapsedMillisecond")
         private Long elapsedMillisecond;
 
+        @com.aliyun.core.annotation.NameInMap("failedRows")
+        private Long failedRows;
+
         @com.aliyun.core.annotation.NameInMap("hasSQL")
         private Boolean hasSQL;
 
@@ -170,6 +173,9 @@ public class PreviewPipelineResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("schema")
         private java.util.Map<String, MetaSchemaValue> schema;
 
+        @com.aliyun.core.annotation.NameInMap("skippedRows")
+        private Long skippedRows;
+
         @com.aliyun.core.annotation.NameInMap("terms")
         private java.util.List<java.util.Map<String, ?>> terms;
 
@@ -183,6 +189,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
             this.cpuCores = builder.cpuCores;
             this.cpuSec = builder.cpuSec;
             this.elapsedMillisecond = builder.elapsedMillisecond;
+            this.failedRows = builder.failedRows;
             this.hasSQL = builder.hasSQL;
             this.isAccurate = builder.isAccurate;
             this.keys = builder.keys;
@@ -193,6 +200,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
             this.progress = builder.progress;
             this.scanBytes = builder.scanBytes;
             this.schema = builder.schema;
+            this.skippedRows = builder.skippedRows;
             this.terms = builder.terms;
             this.whereQuery = builder.whereQuery;
         }
@@ -245,6 +253,13 @@ public class PreviewPipelineResponseBody extends TeaModel {
          */
         public Long getElapsedMillisecond() {
             return this.elapsedMillisecond;
+        }
+
+        /**
+         * @return failedRows
+         */
+        public Long getFailedRows() {
+            return this.failedRows;
         }
 
         /**
@@ -318,6 +333,13 @@ public class PreviewPipelineResponseBody extends TeaModel {
         }
 
         /**
+         * @return skippedRows
+         */
+        public Long getSkippedRows() {
+            return this.skippedRows;
+        }
+
+        /**
          * @return terms
          */
         public java.util.List<java.util.Map<String, ?>> getTerms() {
@@ -338,6 +360,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
             private Integer cpuCores; 
             private Double cpuSec; 
             private Long elapsedMillisecond; 
+            private Long failedRows; 
             private Boolean hasSQL; 
             private Boolean isAccurate; 
             private java.util.List<String> keys; 
@@ -348,6 +371,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
             private String progress; 
             private Long scanBytes; 
             private java.util.Map<String, MetaSchemaValue> schema; 
+            private Long skippedRows; 
             private java.util.List<java.util.Map<String, ?>> terms; 
             private String whereQuery; 
 
@@ -361,6 +385,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
                 this.cpuCores = model.cpuCores;
                 this.cpuSec = model.cpuSec;
                 this.elapsedMillisecond = model.elapsedMillisecond;
+                this.failedRows = model.failedRows;
                 this.hasSQL = model.hasSQL;
                 this.isAccurate = model.isAccurate;
                 this.keys = model.keys;
@@ -371,12 +396,13 @@ public class PreviewPipelineResponseBody extends TeaModel {
                 this.progress = model.progress;
                 this.scanBytes = model.scanBytes;
                 this.schema = model.schema;
+                this.skippedRows = model.skippedRows;
                 this.terms = model.terms;
                 this.whereQuery = model.whereQuery;
             } 
 
             /**
-             * <p>The SPL statement for aggregation analysis.</p>
+             * <p>The Search Processing Language (SPL) statement for aggregation analysis.</p>
              * 
              * <strong>example:</strong>
              * <ul>
@@ -389,7 +415,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mapping from column names to data types, such as string, long, double, or json.</p>
+             * <p>meta.columnTypes provides a mapping from column names to data types, such as string, long, double, and json.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;long&quot;,&quot;string&quot;]</p>
@@ -444,7 +470,18 @@ public class PreviewPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether an SQL query is used.</p>
+             * <p>The number of rows that failed to be processed in the preview sample. This field is omitted if it is not counted or the count is 0.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
+             */
+            public Builder failedRows(Long failedRows) {
+                this.failedRows = failedRows;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether an SQL query is used.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -455,7 +492,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether nanosecond-level ordering is enabled.</p>
+             * <p>Specifies whether nanosecond-level ordering is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -477,7 +514,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of returned rows.</p>
+             * <p>The maximum number of returned result rows.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -499,7 +536,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of processed data bytes.</p>
+             * <p>The number of bytes of processed data.</p>
              * 
              * <strong>example:</strong>
              * <p>524288</p>
@@ -521,7 +558,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Simple Log Service (SLS) query progress. A value of Complete indicates that the query is finished.</p>
+             * <p>The SLS query progress. A value of Complete indicates that the query is completed.</p>
              * 
              * <strong>example:</strong>
              * <p>Complete</p>
@@ -532,7 +569,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of scanned raw data bytes.</p>
+             * <p>The number of bytes of scanned raw data.</p>
              * 
              * <strong>example:</strong>
              * <p>1048576</p>
@@ -543,13 +580,24 @@ public class PreviewPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The dataset schema for the final output of the pipeline. The keys are field names, and the type in the values supports text, long, double, and json. The field order is determined by the keys field.</p>
+             * <p>The dataset schema of the final pipeline output. The key is the field name, and the type in the value supports text, long, double, and json. The field order is determined by keys.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;status&quot;:{&quot;type&quot;:&quot;long&quot;}}</p>
              */
             public Builder schema(java.util.Map<String, MetaSchemaValue> schema) {
                 this.schema = schema;
+                return this;
+            }
+
+            /**
+             * <p>The number of rows skipped in the preview sample, such as rows filtered by the processing chain. This field is omitted if it is not counted or the count is 0.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
+             */
+            public Builder skippedRows(Long skippedRows) {
+                this.skippedRows = skippedRows;
                 return this;
             }
 
@@ -565,7 +613,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SPL statement for the filter condition.</p>
+             * <p>The SPL statement for filter conditions.</p>
              * 
              * <strong>example:</strong>
              * <p>status: 200</p>
