@@ -19,12 +19,15 @@ import com.aliyun.sdk.gateway.pop.models.*;
 public class CreateThirdAppAccessTokenRequest extends Request {
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("AuthorizerId")
-    @com.aliyun.core.annotation.Validation(required = true)
     private String authorizerId;
 
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("BusinessChannel")
     private String businessChannel;
+
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("EndUserId")
+    private String endUserId;
 
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("Expiration")
@@ -39,6 +42,7 @@ public class CreateThirdAppAccessTokenRequest extends Request {
         super(builder);
         this.authorizerId = builder.authorizerId;
         this.businessChannel = builder.businessChannel;
+        this.endUserId = builder.endUserId;
         this.expiration = builder.expiration;
         this.resource = builder.resource;
     }
@@ -71,6 +75,13 @@ public class CreateThirdAppAccessTokenRequest extends Request {
     }
 
     /**
+     * @return endUserId
+     */
+    public String getEndUserId() {
+        return this.endUserId;
+    }
+
+    /**
      * @return expiration
      */
     public Integer getExpiration() {
@@ -87,6 +98,7 @@ public class CreateThirdAppAccessTokenRequest extends Request {
     public static final class Builder extends Request.Builder<CreateThirdAppAccessTokenRequest, Builder> {
         private String authorizerId; 
         private String businessChannel; 
+        private String endUserId; 
         private Integer expiration; 
         private Resource resource; 
 
@@ -98,13 +110,13 @@ public class CreateThirdAppAccessTokenRequest extends Request {
             super(request);
             this.authorizerId = request.authorizerId;
             this.businessChannel = request.businessChannel;
+            this.endUserId = request.endUserId;
             this.expiration = request.expiration;
             this.resource = request.resource;
         } 
 
         /**
          * <p>The WyId of the authorized user. The user must belong to the current calling account. This parameter is not the username.</p>
-         * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>f1e2d3c4b5a6****</p>
@@ -128,7 +140,19 @@ public class CreateThirdAppAccessTokenRequest extends Request {
         }
 
         /**
-         * <p>The validity period of the token, in seconds. Valid values: 1 to 15552000. If omitted, the default value is 15552000, which equals 180 days. Permanent validity is not supported, and 0 cannot be passed.</p>
+         * <p>The convenience username in the current tenant. Used when AuthorizerId is not provided or is empty.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
+         */
+        public Builder endUserId(String endUserId) {
+            this.putBodyParameter("EndUserId", endUserId);
+            this.endUserId = endUserId;
+            return this;
+        }
+
+        /**
+         * <p>The validity period of the token, in seconds. Valid values: 1 to 15552000. If omitted, the default value is 15552000, which equals 180 days. Permanent validity is not supported. You cannot pass 0.</p>
          * 
          * <strong>example:</strong>
          * <p>900</p>
@@ -140,7 +164,7 @@ public class CreateThirdAppAccessTokenRequest extends Request {
         }
 
         /**
-         * <p>The target single cloud desktop resource. You must provide this object along with ResourceType and ResourceId when you call this operation. Pass this parameter as a JSON object and specify only one cloud desktop. Wildcards or authorization for all cloud desktops are not supported.</p>
+         * <p>The target single cloud desktop resource. You must provide this object along with ResourceType and ResourceId when you call this operation. Pass it as a JSON object to specify only one cloud desktop. Wildcards or authorization for all cloud desktops are not supported.</p>
          */
         public Builder resource(Resource resource) {
             String resourceShrink = shrink(resource, "Resource", "json");
@@ -209,7 +233,7 @@ public class CreateThirdAppAccessTokenRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the target cloud desktop. You must provide a non-empty value when you call this operation. Asterisks (*) are not allowed. The cloud desktop must be authorized to the user specified by AuthorizerId.</p>
+             * <p>The ID of the target cloud desktop. You must provide a non-empty value when you call this operation. You cannot use an asterisk (*). The cloud desktop must be authorized to the user specified by AuthorizerId.</p>
              * 
              * <strong>example:</strong>
              * <p>ecd-7a8b9c0d****</p>
@@ -220,7 +244,7 @@ public class CreateThirdAppAccessTokenRequest extends Request {
             }
 
             /**
-             * <p>The resource type. This parameter is required when you call this operation. Set the value to DESKTOP, which indicates a cloud desktop. The value is case-insensitive.</p>
+             * <p>The resource type. You must provide this parameter when you call this operation. Valid value: DESKTOP, which indicates a cloud desktop. The value is case-insensitive.</p>
              * 
              * <strong>example:</strong>
              * <p>DESKTOP</p>

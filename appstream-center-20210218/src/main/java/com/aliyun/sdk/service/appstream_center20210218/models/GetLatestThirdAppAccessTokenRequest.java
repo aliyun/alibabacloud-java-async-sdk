@@ -19,12 +19,15 @@ import com.aliyun.sdk.gateway.pop.models.*;
 public class GetLatestThirdAppAccessTokenRequest extends Request {
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("AuthorizerId")
-    @com.aliyun.core.annotation.Validation(required = true)
     private String authorizerId;
 
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("BusinessChannel")
     private String businessChannel;
+
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("EndUserId")
+    private String endUserId;
 
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("Resource")
@@ -34,6 +37,7 @@ public class GetLatestThirdAppAccessTokenRequest extends Request {
         super(builder);
         this.authorizerId = builder.authorizerId;
         this.businessChannel = builder.businessChannel;
+        this.endUserId = builder.endUserId;
         this.resource = builder.resource;
     }
 
@@ -65,6 +69,13 @@ public class GetLatestThirdAppAccessTokenRequest extends Request {
     }
 
     /**
+     * @return endUserId
+     */
+    public String getEndUserId() {
+        return this.endUserId;
+    }
+
+    /**
      * @return resource
      */
     public Resource getResource() {
@@ -74,6 +85,7 @@ public class GetLatestThirdAppAccessTokenRequest extends Request {
     public static final class Builder extends Request.Builder<GetLatestThirdAppAccessTokenRequest, Builder> {
         private String authorizerId; 
         private String businessChannel; 
+        private String endUserId; 
         private Resource resource; 
 
         private Builder() {
@@ -84,12 +96,12 @@ public class GetLatestThirdAppAccessTokenRequest extends Request {
             super(request);
             this.authorizerId = request.authorizerId;
             this.businessChannel = request.businessChannel;
+            this.endUserId = request.endUserId;
             this.resource = request.resource;
         } 
 
         /**
          * <p>The WyId of the user used when the token was created. It must correspond to the current account and the target cloud desktop, and cannot be replaced by a username.</p>
-         * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>f1e2d3c4b5a6****</p>
@@ -101,7 +113,7 @@ public class GetLatestThirdAppAccessTokenRequest extends Request {
         }
 
         /**
-         * <p>The business channel. Valid values: Enterprise and Business. The value is case-insensitive. If omitted, the default value is Enterprise. If an empty string or other value is explicitly passed, a parameter error is returned. This parameter does not replace user identity verification.</p>
+         * <p>The business channel. Valid values: Enterprise and Business. The value is case-insensitive. If omitted, the default value is Enterprise. If an empty string or any other value is explicitly passed, a parameter error is returned. This parameter does not replace user identity verification.</p>
          * 
          * <strong>example:</strong>
          * <p>Enterprise</p>
@@ -109,6 +121,18 @@ public class GetLatestThirdAppAccessTokenRequest extends Request {
         public Builder businessChannel(String businessChannel) {
             this.putBodyParameter("BusinessChannel", businessChannel);
             this.businessChannel = businessChannel;
+            return this;
+        }
+
+        /**
+         * <p>The convenience username under the current tenant. Used when AuthorizerId is not provided or is empty.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
+         */
+        public Builder endUserId(String endUserId) {
+            this.putBodyParameter("EndUserId", endUserId);
+            this.endUserId = endUserId;
             return this;
         }
 
@@ -182,7 +206,7 @@ public class GetLatestThirdAppAccessTokenRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the cloud desktop specified when the token was created. You must provide a non-empty value that is consistent with the value used during creation. Asterisks (*) are not allowed.</p>
+             * <p>The ID of the cloud desktop specified when the token was created. You must provide a non-empty value when calling this operation, and it must be consistent with the value used during creation. Asterisks (*) are not allowed.</p>
              * 
              * <strong>example:</strong>
              * <p>ecd-7a8b9c0d****</p>
@@ -193,7 +217,7 @@ public class GetLatestThirdAppAccessTokenRequest extends Request {
             }
 
             /**
-             * <p>The resource type. This parameter is required. Valid value: DESKTOP, which indicates a cloud desktop. The value is case-insensitive.</p>
+             * <p>The resource type. This parameter is required when calling this operation. Set the value to DESKTOP, which indicates a cloud desktop. The value is case-insensitive.</p>
              * 
              * <strong>example:</strong>
              * <p>DESKTOP</p>
