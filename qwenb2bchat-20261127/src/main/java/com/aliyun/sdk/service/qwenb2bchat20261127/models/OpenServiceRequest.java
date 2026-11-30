@@ -131,7 +131,7 @@ public class OpenServiceRequest extends Request {
         } 
 
         /**
-         * <p>旧版租户签名使用的接入 AK。预发自助开通和探测时省略。</p>
+         * <p>The AccessKey used for legacy tenant signatures. Omit this header during pre-release self-service activation and probing.</p>
          * 
          * <strong>example:</strong>
          * <p>your-gateway-access-key</p>
@@ -143,7 +143,7 @@ public class OpenServiceRequest extends Request {
         }
 
         /**
-         * <p>旧版租户签名使用的请求随机串，每次请求重新生成。预发自助开通和探测时省略。</p>
+         * <p>The random string used for legacy tenant signatures, regenerated for each request. Omit this header during pre-release self-service activation and probing.</p>
          * 
          * <strong>example:</strong>
          * <p>cbe5a839-2a4e-4992-a621-10f1ba894cd8</p>
@@ -155,10 +155,10 @@ public class OpenServiceRequest extends Request {
         }
 
         /**
-         * <p>旧版租户签名使用的 HMAC-SHA256 签名，64 位小写十六进制。预发自助开通和探测时省略。</p>
+         * <p>The HMAC-SHA256 signature used for legacy tenant signatures, represented as a 64-character lowercase hexadecimal string. Omit this header during pre-release self-service activation and probing.</p>
          * 
          * <strong>example:</strong>
-         * <p>&lt;64位小写十六进制签名&gt;</p>
+         * <p>0000000000000000000000000000000000000000000000000000000000000000</p>
          */
         public Builder xGWSignature(String xGWSignature) {
             this.putHeaderParameter("X-GW-Signature", xGWSignature);
@@ -167,7 +167,7 @@ public class OpenServiceRequest extends Request {
         }
 
         /**
-         * <p>旧版租户签名使用的 Unix 毫秒时间戳。预发自助开通和探测时省略。</p>
+         * <p>The UNIX millisecond timestamp used for legacy tenant signatures. Omit this header during pre-release self-service activation and probing.</p>
          * 
          * <strong>example:</strong>
          * <p>1800000000000</p>
@@ -179,7 +179,7 @@ public class OpenServiceRequest extends Request {
         }
 
         /**
-         * <p>必填的客户请求关联号，恰好一个，匹配 [A-Za-z0-9._:-]{1,128}；不能使用 gw-ingress- 保留前缀。仅用于关联本次调用，不是订单号或幂等令牌。</p>
+         * <p>Required. The customer request correlation ID. Exactly one ID is allowed, matching the pattern [A-Za-z0-9._:-]{1,128}. The reserved prefix gw-ingress- cannot be used. This ID is only used to correlate the current call and is not an order ID or idempotency token.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -192,7 +192,7 @@ public class OpenServiceRequest extends Request {
         }
 
         /**
-         * <p>必填 JSON 布尔值，无默认值。false 仅验证接口、鉴权、身份和请求参数，成功返回 TEST_OK，不实际开通。true 发起服务开通；返回 OPENING 时仍在处理中。重复发送 true 仍是开通操作，不是只读状态查询。字符串 true/false 不合法。</p>
+         * <p>Required. The JSON boolean value with no default value. If set to false, the API only validates the interface, authentication, identity, and request parameters, and returns TEST_OK upon success without actual activation. If set to true, the API initiates service activation. If OPENING is returned, the activation is still being processed. Repeatedly sending true still triggers the activation operation and is not a read-only status query. String values such as true or false are invalid.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
