@@ -73,7 +73,7 @@ public class MultiModalGuardAsyncRequest extends Request {
         } 
 
         /**
-         * <p>The moderation service type. Valid values: <code>audio_security_check</code> and <code>video_security_check</code>.</p>
+         * <p>The moderation service type. Valid values: audio_security_check and video_security_check.</p>
          * 
          * <strong>example:</strong>
          * <p>audio_security_check</p>

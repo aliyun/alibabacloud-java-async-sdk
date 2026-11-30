@@ -85,8 +85,8 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Billing information: This operation is not billed.</li>
-     * <li>QPS limit: This operation is limited to 100 queries per second (QPS) for each user. If you exceed this limit, your API calls are throttled, which may affect your business. We recommend that you call this operation at a reasonable rate.</li>
+     * <li>Billing information: This API operation is free of charge.</li>
+     * <li>QPS limit: The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeImageModerationResult  DescribeImageModerationResultRequest
@@ -130,9 +130,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Billing information: This API call is free.</li>
-     * <li>Query timeout: Wait 30 seconds after you submit an asynchronous moderation task before querying the result. Do not wait longer than 24 hours, or the result will be automatically deleted.</li>
-     * <li>This API has a per-user rate limiting limit of 10 requests per second. Exceeding this limit triggers rate limiting, which may affect your service. Call the API responsibly.</li>
+     * <li>Billing information: This API operation is free of charge.</li>
+     * <li>Query timeout: Set the query interval to 30 seconds (that is, query the results 30 seconds after you submit the asynchronous moderation task). The maximum interval is 24 hours. Otherwise, the results are automatically deleted.</li>
+     * <li>The queries per second (QPS) limit per user is 10. If you exceed the limit, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeMultimodalModerationResult  DescribeMultimodalModerationResultRequest
@@ -216,9 +216,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The following image formats are supported: PNG, JPG, JPEG, BMP, WEBP, TIFF, ICO, HEIC, and SVG.</li>
-     * <li>The image size cannot exceed 10 MB. The recommended image resolution is greater than 200 × 200 pixels. A low resolution may compromise the accuracy of the Content Moderation algorithm.</li>
-     * <li>The timeout period for image downloads is 3 seconds. If an image download exceeds this duration, a download timeout error is returned.</li>
+     * <li>The supported image formats are PNG, JPG, JPEG, BMP, WEBP, TIFF, ICO, HEIC, and SVG.</li>
+     * <li>The image size is limited to 10 MB. The recommended image resolution is greater than 200 × 200 pixels. A low resolution may affect the performance of the content moderation algorithm.</li>
+     * <li>The image download time is limited to 3 seconds. If the download time exceeds 3 seconds, a download timeout error is returned.</li>
      * </ul>
      * 
      * @param request the request parameters of ImageAsyncModeration  ImageAsyncModerationRequest
@@ -377,7 +377,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The content moderation Agent.</p>
+     * <p>The content security moderation agent.</p>
      * 
      * @param request the request parameters of MultiModalAgentSSE  MultiModalAgentSSERequest
      * @return MultiModalAgentSSEResponse
@@ -426,7 +426,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>If an API is subject to billing, add the following sentence in bold: &quot;Before using this API, ensure that you fully understand the billing methods and pricing of the XXX product.&quot; The word &quot;pricing&quot; must be a hyperlink to https\://www\.aliyun.com/price/product#/ecs/detail.</p>
+     * <p>If the API operation involves fees, add the bold text &quot;<strong>Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/ecs/detail">pricing</a> of the XXX product before you call this operation.</strong>&quot; as the first sentence.</p>
      * 
      * @param request the request parameters of MultiModalGuardAsync  MultiModalGuardAsyncRequest
      * @return MultiModalGuardAsyncResponse
@@ -447,7 +447,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>If the API operation involves fees, add the bold text &quot;<strong>Make sure that you fully understand the billing methods and pricing of the XXX service before you call this API operation.</strong>&quot; as the first sentence. Make &quot;pricing&quot; a hyperlink to <a href="https://www.aliyun.com/price/product#/ecs/detail">https://www.aliyun.com/price/product#/ecs/detail</a>.</p>
+     * <p>If the API involves fees, add the bold text &quot;<strong>Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/ecs/detail">pricing</a> of the XXX product before you call this API operation.</strong>&quot; as the first sentence.</p>
      * 
      * @param request the request parameters of MultiModalGuardAsyncResult  MultiModalGuardAsyncResultRequest
      * @return MultiModalGuardAsyncResultResponse
@@ -504,10 +504,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The asynchronous URL moderation service supports two billing methods: pay-as-you-go and resource plan usage.</p>
+     * <p>The asynchronous URL detection service supports two billing methods: pay-as-you-go and resource plans.</p>
      * <ul>
-     * <li>After you activate the enhanced text moderation service, the default billing method is pay-as-you-go. You are billed daily based on actual usage. No charges apply if you do not invoke the service.</li>
-     * <li>If your moderation volume is large or your moderation needs are relatively stable, purchase a resource plan in advance. Larger resource plans offer greater discounts. You can stack multiple resource plans.</li>
+     * <li>After you activate the enhanced text moderation service, the default billing method is pay-as-you-go. You are billed daily based on actual usage. You are not charged if you do not call the service.</li>
+     * <li>If you have a large moderation volume or relatively fixed moderation requirements, purchase resource plans in advance. Larger resource plan specifications provide greater discounts. You can purchase and use multiple resource plans.</li>
      * </ul>
      * 
      * @param request the request parameters of MultimodalAsyncModeration  MultimodalAsyncModerationRequest
@@ -529,7 +529,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you use this operation, review the <a href="https://help.aliyun.com/document_detail/464388.html?#section-itm-m2s-ugq">billing methods and pricing</a> for Text Moderation Plus.</p>
+     * <p>Before calling this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/464388.html?#section-itm-m2s-ugq">billing methods and pricing</a> of Text Moderation Enhanced Edition.</p>
      * 
      * @param request the request parameters of TextModeration  TextModerationRequest
      * @return TextModerationResponse
@@ -550,7 +550,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you use this API, <a href="https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn">activate AI Guardrails Pro</a> and make sure that you understand the <a href="https://help.aliyun.com/document_detail/2671445.html?#section-6od-32j-99n">billing methods and pricing</a> for Text Moderation Plus.</p>
+     * <p>Before you call this operation, make sure that you have <a href="https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn">activated the enhanced Content Moderation service</a> and fully understand the <a href="https://help.aliyun.com/document_detail/2671445.html?#section-6od-32j-99n">billing methods and pricing</a> of the PLUS edition of the enhanced text moderation service.</p>
      * 
      * @param request the request parameters of TextModerationPlus  TextModerationPlusRequest
      * @return TextModerationPlusResponse
@@ -638,7 +638,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>This operation is not billed. Set the polling interval to 30 seconds (query results 30 seconds after submitting the asynchronous detection task). The maximum query window is 24 hours. After 24 hours, results are automatically deleted.</p>
+     * <p>This API operation is free of charge. Set the query interval to 30 seconds (that is, query the results 30 seconds after submitting the asynchronous moderation task). The maximum interval must not exceed 24 hours. Otherwise, the results are automatically deleted.</p>
      * 
      * @param request the request parameters of VideoModerationResult  VideoModerationResultRequest
      * @return VideoModerationResultResponse

@@ -93,7 +93,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The return code. A value of 200 indicates that the request was successful.</p>
+         * <p>The return code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -104,7 +104,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data that is returned.</p>
+         * <p>The moderation result data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -112,7 +112,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>A human-readable description of the error.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -123,7 +123,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>Id of the request</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****</p>
@@ -205,10 +205,10 @@ public class TextModerationPlusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The suggested answer.</p>
+             * <p>The answer.</p>
              * 
              * <strong>example:</strong>
-             * <p>XXX</p>
+             * <p>This is a sample answer</p>
              */
             public Builder answer(String answer) {
                 this.answer = answer;
@@ -216,10 +216,10 @@ public class TextModerationPlusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The label that was hit.</p>
+             * <p>The matched label.</p>
              * 
              * <strong>example:</strong>
-             * <p>XXX</p>
+             * <p>inappropriate_profanity</p>
              */
             public Builder hitLabel(String hitLabel) {
                 this.hitLabel = hitLabel;
@@ -227,10 +227,10 @@ public class TextModerationPlusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the keyword library that was hit.</p>
+             * <p>The name of the matched library.</p>
              * 
              * <strong>example:</strong>
-             * <p>XXX</p>
+             * <p>Sample keyword dictionary</p>
              */
             public Builder hitLibName(String hitLibName) {
                 this.hitLibName = hitLibName;
@@ -413,10 +413,10 @@ public class TextModerationPlusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The output.</p>
+             * <p>The output content.</p>
              * 
              * <strong>example:</strong>
-             * <p>正常。文本中无风险内容。</p>
+             * <p>Normal. The text contains no risky content</p>
              */
             public Builder outputText(String outputText) {
                 this.outputText = outputText;
@@ -470,7 +470,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The LLM output.</p>
+             * <p>The output content of the large language model.</p>
              */
             public Builder llmContent(LlmContent llmContent) {
                 this.llmContent = llmContent;
@@ -537,10 +537,10 @@ public class TextModerationPlusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The keywords that were hit, separated by commas.</p>
+             * <p>The matched keywords, separated by commas.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>Custom keywords</p>
              */
             public Builder keyWords(String keyWords) {
                 this.keyWords = keyWords;
@@ -548,10 +548,10 @@ public class TextModerationPlusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the keyword library.</p>
+             * <p>The name of the library.</p>
              * 
              * <strong>example:</strong>
-             * <p>测试词库</p>
+             * <p>Test dictionary</p>
              */
             public Builder libName(String libName) {
                 this.libName = libName;
@@ -631,7 +631,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The end position of the non-compliant word.</p>
+             * <p>The end position of the sensitive word.</p>
              * 
              * <strong>example:</strong>
              * <p>6</p>
@@ -642,10 +642,10 @@ public class TextModerationPlusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The non-compliant word.</p>
+             * <p>The violating keyword.</p>
              * 
              * <strong>example:</strong>
-             * <p>词A</p>
+             * <p>Word A</p>
              */
             public Builder riskWord(String riskWord) {
                 this.riskWord = riskWord;
@@ -653,7 +653,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start position of the non-compliant word.</p>
+             * <p>The start position of the sensitive word.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -775,7 +775,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The confidence score. The value ranges from 0 to 100. The value is accurate to two decimal places.</p>
+             * <p>The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.</p>
              * 
              * <strong>example:</strong>
              * <p>81.22</p>
@@ -786,7 +786,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom keywords that were hit.</p>
+             * <p>The custom keyword matches.</p>
              */
             public Builder customizedHit(java.util.List<CustomizedHit> customizedHit) {
                 this.customizedHit = customizedHit;
@@ -794,10 +794,10 @@ public class TextModerationPlusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the label.</p>
+             * <p>The label description.</p>
              * 
              * <strong>example:</strong>
-             * <p>未检测出风险</p>
+             * <p>No risk detected</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -816,7 +816,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The position information of the risk words.</p>
+             * <p>The position information of risk words.</p>
              */
             public Builder riskPositions(java.util.List<RiskPositions> riskPositions) {
                 this.riskPositions = riskPositions;
@@ -824,10 +824,10 @@ public class TextModerationPlusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The risk keywords that were hit.</p>
+             * <p>The matched risk keywords.</p>
              * 
              * <strong>example:</strong>
-             * <p>XXX</p>
+             * <p>Word A, Word B</p>
              */
             public Builder riskWords(String riskWords) {
                 this.riskWords = riskWords;
@@ -923,7 +923,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
              * <p>The description.</p>
              * 
              * <strong>example:</strong>
-             * <p>省份</p>
+             * <p>Province</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1176,7 +1176,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The AccountId from the request.</p>
+             * <p>The AccountId parameter specified in the request.</p>
              * 
              * <strong>example:</strong>
              * <p>123456789</p>
@@ -1187,7 +1187,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The suggested actions.</p>
+             * <p>The suggestion.</p>
              */
             public Builder advice(java.util.List<Advice> advice) {
                 this.advice = advice;
@@ -1206,7 +1206,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The prompt attack detection results.</p>
+             * <p>The prompt attack detection result.</p>
              */
             public Builder attackResult(java.util.List<AttackResult> attackResult) {
                 this.attackResult = attackResult;
@@ -1214,9 +1214,9 @@ public class TextModerationPlusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the data that was moderated.</p>
+             * <p>The data ID of the moderated object.</p>
              * <blockquote>
-             * <p>If you specify the \<code>dataId\\</code> parameter in the request, the value of this parameter is returned.</p>
+             * <p>If dataId is specified in the request parameters, the corresponding data ID is returned here.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1239,7 +1239,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The auxiliary information.</p>
+             * <p>The auxiliary reference information for the text.</p>
              */
             public Builder ext(Ext ext) {
                 this.ext = ext;
@@ -1247,7 +1247,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the manual review task.</p>
+             * <p>The ID of the manual moderation task.</p>
              * 
              * <strong>example:</strong>
              * <p>xxxxx-xxxxx</p>
@@ -1258,7 +1258,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation results.</p>
+             * <p>The result.</p>
              */
             public Builder result(java.util.List<Result> result) {
                 this.result = result;
@@ -1299,7 +1299,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sensitive data detection results.</p>
+             * <p>The sensitive data detection result.</p>
              */
             public Builder sensitiveResult(java.util.List<SensitiveResult> sensitiveResult) {
                 this.sensitiveResult = sensitiveResult;

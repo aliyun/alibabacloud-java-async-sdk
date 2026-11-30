@@ -231,7 +231,7 @@ public class MultiModalGuardResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The confidence score. Valid values: 0 to 100. The value is accurate to two decimal places.</p>
+             * <p>The confidence score, ranging from 0 to 100, rounded to two decimal places.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -242,10 +242,10 @@ public class MultiModalGuardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the label.</p>
+             * <p>The label description.</p>
              * 
              * <strong>example:</strong>
-             * <p>疑似违禁行为</p>
+             * <p>Suspected prohibited behavior</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -253,7 +253,7 @@ public class MultiModalGuardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The extended information about the detection results.</p>
+             * <p>The extended information of the detection results.</p>
              * 
              * <strong>example:</strong>
              * <p>{}</p>
@@ -275,7 +275,13 @@ public class MultiModalGuardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The risk level.</p>
+             * <p>The risk level. Valid values:</p>
+             * <ul>
+             * <li>high: High risk. If a custom dictionary is hit, the risk level defaults to high.</li>
+             * <li>medium: Medium risk.</li>
+             * <li>low: Low risk.</li>
+             * <li>none: No risk detected.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>none</p>
@@ -371,7 +377,13 @@ public class MultiModalGuardResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The risk level.</p>
+             * <p>The risk level. Valid values:</p>
+             * <ul>
+             * <li>high: High risk. If a custom dictionary is hit, the risk level defaults to high.</li>
+             * <li>medium: Medium risk.</li>
+             * <li>low: Low risk.</li>
+             * <li>none: No risk detected.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>none</p>
@@ -390,7 +402,13 @@ public class MultiModalGuardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation suggestion. Valid values: -<strong>block</strong>: The content is non-compliant. -<strong>pass</strong>: The content is compliant.</p>
+             * <p>The moderation suggestion. Valid values:</p>
+             * <ul>
+             * <li>block: Block the content.</li>
+             * <li>pass: Allow the content.</li>
+             * <li>watch: Monitor the content.</li>
+             * <li>mask: Mask the content.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>pass</p>
@@ -401,7 +419,17 @@ public class MultiModalGuardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type.</p>
+             * <p>The detection type. Valid values:</p>
+             * <ul>
+             * <li>contentModeration: content compliance detection.</li>
+             * <li>promptAttack: prompt attack detection.</li>
+             * <li>sensitiveData: sensitive content detection.</li>
+             * <li>modelHallucination: model hallucination.</li>
+             * <li>maliciousFile: malicious file detection.</li>
+             * <li>maliciousUrl: malicious URL detection.</li>
+             * <li>waterMark: digital watermark identifier.</li>
+             * <li>customLabel: custom detection agent.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>contentModeration</p>
@@ -484,7 +512,7 @@ public class MultiModalGuardResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The data ID of the detection object.</p>
+             * <p>The data ID of the detected object.</p>
              * 
              * <strong>example:</strong>
              * <p>data1234</p>
@@ -503,7 +531,13 @@ public class MultiModalGuardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation suggestion. Valid values: -block: The content is non-compliant. -pass: The content is compliant.</p>
+             * <p>The moderation suggestion. Valid values:</p>
+             * <ul>
+             * <li>block: Block the content.</li>
+             * <li>pass: Allow the content.</li>
+             * <li>watch: Monitor the content.</li>
+             * <li>mask: Mask the content.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>pass</p>

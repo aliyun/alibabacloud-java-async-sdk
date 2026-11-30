@@ -93,7 +93,7 @@ public class DescribeMultimodalModerationResultResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code, which matches the HTTP status code.</p>
+         * <p>The error code, which is consistent with the HTTP status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -112,7 +112,7 @@ public class DescribeMultimodalModerationResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message for this request.</p>
+         * <p>The response message for the request.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -192,10 +192,10 @@ public class DescribeMultimodalModerationResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Description of the Label field.</p>
+             * <p>The description of the Label field.</p>
              * 
              * <strong>example:</strong>
-             * <p>疑似含有烟火类内容元素</p>
+             * <p>Suspected to contain fireworks-related content</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -203,7 +203,7 @@ public class DescribeMultimodalModerationResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Risk label.</p>
+             * <p>The risk label.</p>
              * 
              * <strong>example:</strong>
              * <p>violent_explosion</p>
@@ -260,7 +260,7 @@ public class DescribeMultimodalModerationResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Comment moderation results.</p>
+             * <p>The comment moderation results.</p>
              */
             public Builder results(java.util.List<Results> results) {
                 this.results = results;
@@ -327,10 +327,10 @@ public class DescribeMultimodalModerationResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Description of the Label field.</p>
+             * <p>The description of the Label field.</p>
              * 
              * <strong>example:</strong>
-             * <p>疑似含有烟火类内容元素</p>
+             * <p>Suspected to contain fireworks-related content</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -338,7 +338,7 @@ public class DescribeMultimodalModerationResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Risk label.</p>
+             * <p>The risk label.</p>
              * 
              * <strong>example:</strong>
              * <p>violent_explosion</p>
@@ -408,7 +408,7 @@ public class DescribeMultimodalModerationResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Moderation results.</p>
+             * <p>The moderation results.</p>
              */
             public Builder commentDatas(java.util.List<CommentDatas> commentDatas) {
                 this.commentDatas = commentDatas;
@@ -416,7 +416,7 @@ public class DescribeMultimodalModerationResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Comment moderation results.</p>
+             * <p>The comment moderation results.</p>
              */
             public Builder results(java.util.List<CommentDatasResults> results) {
                 this.results = results;
@@ -483,10 +483,10 @@ public class DescribeMultimodalModerationResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Description of the Label field.</p>
+             * <p>The description of the Label field.</p>
              * 
              * <strong>example:</strong>
-             * <p>疑似含有烟火类内容元素</p>
+             * <p>Suspected to contain fireworks-related content</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -494,7 +494,7 @@ public class DescribeMultimodalModerationResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Risk label.</p>
+             * <p>The risk label.</p>
              * 
              * <strong>example:</strong>
              * <p>violent_explosion</p>
@@ -551,7 +551,7 @@ public class DescribeMultimodalModerationResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Main post moderation results.</p>
+             * <p>The main post moderation results.</p>
              */
             public Builder results(java.util.List<MainDataResults> results) {
                 this.results = results;
@@ -657,7 +657,7 @@ public class DescribeMultimodalModerationResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Comment moderation results.</p>
+             * <p>The comment moderation results.</p>
              */
             public Builder commentDatas(java.util.List<DataCommentDatas> commentDatas) {
                 this.commentDatas = commentDatas;
@@ -665,7 +665,7 @@ public class DescribeMultimodalModerationResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The dataId value passed in the API request. This field is absent if no dataId was provided in the request.</p>
+             * <p>The value of the dataId parameter passed in the API request. If this parameter is not passed in the request, this field is not returned.</p>
              * 
              * <strong>example:</strong>
              * <p>data1234</p>
@@ -676,7 +676,7 @@ public class DescribeMultimodalModerationResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Main post moderation results.</p>
+             * <p>The main post moderation results.</p>
              */
             public Builder mainData(MainData mainData) {
                 this.mainData = mainData;
@@ -684,7 +684,7 @@ public class DescribeMultimodalModerationResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ReqId field returned by the asynchronous moderation API.</p>
+             * <p>The ReqId field returned by the asynchronous moderation operation.</p>
              * 
              * <strong>example:</strong>
              * <p>AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****</p>
@@ -695,7 +695,7 @@ public class DescribeMultimodalModerationResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Risk level.</p>
+             * <p>The risk level.</p>
              * 
              * <strong>example:</strong>
              * <p>high</p>

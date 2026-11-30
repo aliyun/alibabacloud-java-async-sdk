@@ -65,7 +65,7 @@ public class ManualModerationResultRequest extends Request {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>\&quot;taskId\&quot;:\&quot;m_tx_8oaprwnGUKuuLYNwV21JRf-VQjzQX3\&quot;</p>
+         * <p>&quot;taskId&quot;:&quot;m_tx_8oaprwnGUKuuLYNwV21JRf-VQjzQX3&quot;</p>
          */
         public Builder serviceParameters(String serviceParameters) {
             this.putBodyParameter("ServiceParameters", serviceParameters);

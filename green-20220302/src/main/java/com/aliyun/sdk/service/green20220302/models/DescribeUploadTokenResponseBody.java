@@ -93,7 +93,7 @@ public class DescribeUploadTokenResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The return code. A value of 200 indicates that the request was successful.</p>
+         * <p>The return code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -281,10 +281,10 @@ public class DescribeUploadTokenResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The temporary authorization secret.</p>
+             * <p>The AccessKey secret of the temporary credential.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxxx</p>
+             * <p>wJalrXUtnFEMIK7MDENGbPxRfiCYEXAMPLEKEY</p>
              */
             public Builder accessKeySecret(String accessKeySecret) {
                 this.accessKeySecret = accessKeySecret;
@@ -292,7 +292,7 @@ public class DescribeUploadTokenResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The bucket name.</p>
+             * <p>The name of the bucket.</p>
              * 
              * <strong>example:</strong>
              * <p>oss-cip-shanghai</p>
@@ -314,7 +314,7 @@ public class DescribeUploadTokenResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file prefix.</p>
+             * <p>The file name prefix.</p>
              * 
              * <strong>example:</strong>
              * <p>upload/1xxb89/</p>
@@ -336,7 +336,7 @@ public class DescribeUploadTokenResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Internet endpoint of OSS.</p>
+             * <p>The public endpoint of OSS.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://oss-cn-shanghai.aliyuncs.com">https://oss-cn-shanghai.aliyuncs.com</a></p>
@@ -350,7 +350,7 @@ public class DescribeUploadTokenResponseBody extends TeaModel {
              * <p>The security token of the temporary credential for file upload.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxxx</p>
+             * <p>CAISrgJ1q6Ft5B2yfSjIr5EXAMPLETOKEN</p>
              */
             public Builder securityToken(String securityToken) {
                 this.securityToken = securityToken;

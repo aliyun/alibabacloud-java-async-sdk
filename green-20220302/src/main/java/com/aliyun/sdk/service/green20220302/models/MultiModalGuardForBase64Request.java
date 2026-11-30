@@ -101,7 +101,7 @@ public class MultiModalGuardForBase64Request extends Request {
         } 
 
         /**
-         * <p>The base64-encoded string of the document.</p>
+         * <p>The Base64-encoded document string.</p>
          * 
          * <strong>example:</strong>
          * <p>{base64}</p>
@@ -113,7 +113,7 @@ public class MultiModalGuardForBase64Request extends Request {
         }
 
         /**
-         * <p>The base64-encoded string of the image.</p>
+         * <p>The Base64-encoded image string.</p>
          * 
          * <strong>example:</strong>
          * <p>{base64}</p>

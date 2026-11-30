@@ -85,10 +85,12 @@ public class TextModerationPlusRequest extends Request {
         }
 
         /**
-         * <p>The set of parameters required for the moderation service. The value must be a JSON string.</p>
+         * <p>The parameter set required for the moderation service. The value is a JSON string.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;content&quot;:&quot;Test content&quot;}</p>
+         * <p>{
+         *         &quot;content&quot;: &quot;Test content&quot;
+         *     }</p>
          */
         public Builder serviceParameters(String serviceParameters) {
             this.putBodyParameter("ServiceParameters", serviceParameters);

@@ -104,7 +104,7 @@ public class MultiModalGuardForBase64ResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response data.</p>
+         * <p>The data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -126,7 +126,7 @@ public class MultiModalGuardForBase64ResponseBody extends TeaModel {
          * <p>The unique identifier of the request.</p>
          * 
          * <strong>example:</strong>
-         * <p>XXXX</p>
+         * <p>9d2573c1-9e19-4d45-a42c-8a63d2170e10</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -253,7 +253,7 @@ public class MultiModalGuardForBase64ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The extension information.</p>
+             * <p>The extended information.</p>
              * 
              * <strong>example:</strong>
              * <p>JSON-formatted data</p>
@@ -390,7 +390,7 @@ public class MultiModalGuardForBase64ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The suggested action.</p>
+             * <p>The recommended action.</p>
              * 
              * <strong>example:</strong>
              * <p>pass</p>
@@ -487,7 +487,7 @@ public class MultiModalGuardForBase64ResponseBody extends TeaModel {
              * <p>The data ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>data-demo-001</p>
              */
             public Builder dataId(String dataId) {
                 this.dataId = dataId;
@@ -503,7 +503,7 @@ public class MultiModalGuardForBase64ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The suggested action.</p>
+             * <p>The recommended action.</p>
              * 
              * <strong>example:</strong>
              * <p>pass</p>
