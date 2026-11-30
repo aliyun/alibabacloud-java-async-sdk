@@ -102,7 +102,10 @@ public class SetUserProfilePathRulesRequest extends Request {
         } 
 
         /**
-         * DesktopGroupId.
+         * <p>The desktop group ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dg-2i8qxpv6t1a03****</p>
          */
         public Builder desktopGroupId(String desktopGroupId) {
             this.putQueryParameter("DesktopGroupId", desktopGroupId);
@@ -111,7 +114,11 @@ public class SetUserProfilePathRulesRequest extends Request {
         }
 
         /**
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.putQueryParameter("RegionId", regionId);
@@ -120,7 +127,7 @@ public class SetUserProfilePathRulesRequest extends Request {
         }
 
         /**
-         * UserProfilePathRule.
+         * <p>The list of folder blacklists and whitelists configurations.</p>
          */
         public Builder userProfilePathRule(java.util.List<UserProfilePathRule> userProfilePathRule) {
             String userProfilePathRuleShrink = shrink(userProfilePathRule, "UserProfilePathRule", "json");
@@ -130,7 +137,10 @@ public class SetUserProfilePathRulesRequest extends Request {
         }
 
         /**
-         * UserProfileRuleType.
+         * <p>The directory type to be configured.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DesktopGroup</p>
          */
         public Builder userProfileRuleType(String userProfileRuleType) {
             this.putQueryParameter("UserProfileRuleType", userProfileRuleType);
@@ -199,7 +209,10 @@ public class SetUserProfilePathRulesRequest extends Request {
             } 
 
             /**
-             * Path.
+             * <p>The blacklist path.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AppLocal/Data</p>
              */
             public Builder path(String path) {
                 this.path = path;
@@ -207,7 +220,10 @@ public class SetUserProfilePathRulesRequest extends Request {
             }
 
             /**
-             * Type.
+             * <p>The path type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>folder</p>
              */
             public Builder type(String type) {
                 this.type = type;
@@ -275,7 +291,10 @@ public class SetUserProfilePathRulesRequest extends Request {
             } 
 
             /**
-             * Path.
+             * <p>The whitelist path.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>whitePath</p>
              */
             public Builder path(String path) {
                 this.path = path;
@@ -283,7 +302,10 @@ public class SetUserProfilePathRulesRequest extends Request {
             }
 
             /**
-             * Type.
+             * <p>The path type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>file</p>
              */
             public Builder type(String type) {
                 this.type = type;
@@ -350,7 +372,7 @@ public class SetUserProfilePathRulesRequest extends Request {
             } 
 
             /**
-             * BlackPath.
+             * <p>The blacklist configuration.</p>
              */
             public Builder blackPath(BlackPath blackPath) {
                 this.blackPath = blackPath;
@@ -358,7 +380,7 @@ public class SetUserProfilePathRulesRequest extends Request {
             }
 
             /**
-             * WhitePaths.
+             * <p>The list of whitelist configurations.</p>
              */
             public Builder whitePaths(java.util.List<WhitePaths> whitePaths) {
                 this.whitePaths = whitePaths;

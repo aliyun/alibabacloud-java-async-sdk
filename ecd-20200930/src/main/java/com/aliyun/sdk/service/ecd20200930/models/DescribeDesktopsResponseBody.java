@@ -119,7 +119,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the cloud desktops.</p>
+         * <p>The details of the cloud desktop.</p>
          */
         public Builder desktops(java.util.List<Desktops> desktops) {
             this.desktops = desktops;
@@ -127,7 +127,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token that is used to start the next query. If NextToken is empty, no more results exist.</p>
+         * <p>The token used to start the next query. An empty value indicates that no next token is available.</p>
          * 
          * <strong>example:</strong>
          * <p>caeba0bbb2be03f84eb48b699f0a4883</p>
@@ -138,7 +138,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The current page number for a paging query.</p>
+         * <p>The page number of the current page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -149,7 +149,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries per page for a paging query.</p>
+         * <p>The maximum number of entries per page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -171,7 +171,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of cloud computers.</p>
+         * <p>The total number of cloud desktops.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -585,10 +585,10 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The disk category. Valid values:</p>
+             * <p>The disk category.</p>
              * <ul>
-             * <li>cloud_efficiency (ultra cloud disk)</li>
-             * <li>cloud_auto (auto cloud disk)</li>
+             * <li>cloud_efficiency (high-performance cloud disk)</li>
+             * <li>cloud_auto (extreme-performance cloud disk)</li>
              * <li>cloud_essd (enhanced standard SSD cloud disk, supported only by specific instance types)</li>
              * </ul>
              * 
@@ -634,8 +634,8 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The performance level of the enhanced standard SSD cloud disk. This parameter is valid only when the cloud disk is an enhanced standard SSD cloud disk.</p>
-             * <p>For more information about the differences between performance levels, see <a href="https://help.aliyun.com/document_detail/122389.html">Enhanced standard SSD cloud disks</a>.</p>
+             * <p>The performance level of the standard SSD (ESSD). This parameter takes effect only when the disk is an ESSD.</p>
+             * <p>For more information about the differences between disks at different performance levels, see <a href="https://help.aliyun.com/document_detail/122389.html">Standard SSDs</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>PL0</p>
@@ -768,7 +768,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version number of the image to which the cloud desktop can be upgraded.</p>
+             * <p>The image version number to which the cloud desktop can be upgraded.</p>
              * 
              * <strong>example:</strong>
              * <p>0.0.0-R-20220307.190736</p>
@@ -793,7 +793,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
              * <p>The English description of the upgradable version.</p>
              * 
              * <strong>example:</strong>
-             * <p>What\&quot;s new</p>
+             * <p>What&quot;s new</p>
              */
             public Builder releaseNoteEn(String releaseNoteEn) {
                 this.releaseNoteEn = releaseNoteEn;
@@ -1011,7 +1011,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of patch packages to be updated.</p>
+             * <p>The number of patches to be updated.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -1022,7 +1022,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of system patch packages.</p>
+             * <p>The list of system patches.</p>
              */
             public Builder packages(java.util.List<Packages> packages) {
                 this.packages = packages;
@@ -1194,7 +1194,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the cloud desktop session was connected. The time follows the ISO 8601 standard in UTC.</p>
+             * <p>The time when the cloud desktop session was connected. The time follows the ISO 8601 standard and is in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-03-07T08:23Z</p>
@@ -2342,7 +2342,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of agents supported by the cloud desktop.</p>
+             * <p>The list of agents supported by the current cloud desktop.</p>
              */
             public Builder agentProviderList(java.util.List<String> agentProviderList) {
                 this.agentProviderList = agentProviderList;
@@ -2350,7 +2350,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of concurrent sessions allowed per cloud desktop in a multi-session cloud desktop pool.</p>
+             * <p>The number of concurrent sessions allowed per cloud desktop in a multi-session cloud desktop pool.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -2416,7 +2416,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time of the cloud desktop. The time is in the ISO 8601 standard (UTC).</p>
+             * <p>The time when the cloud desktop was created. The time follows the ISO 8601 standard in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-11-06T08:28Z</p>
@@ -2472,7 +2472,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cloud desktop ID.</p>
+             * <p>The ID of the cloud desktop.</p>
              * 
              * <strong>example:</strong>
              * <p>ecd-gx2x1dhsmucyy****</p>
@@ -2483,7 +2483,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cloud desktop name.</p>
+             * <p>The name of the cloud desktop.</p>
              * 
              * <strong>example:</strong>
              * <p>DemoComputer01</p>
@@ -2494,7 +2494,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cloud desktop status.</p>
+             * <p>The status of the cloud desktop.</p>
              * 
              * <strong>example:</strong>
              * <p>Running</p>
@@ -2516,7 +2516,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The directory ID. This is the same as the office network ID (OfficeSiteId).</p>
+             * <p>The directory ID. This ID is the same as the office network ID (OfficeSiteId).</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou+dir-363353****</p>
@@ -2559,7 +2559,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of times the specifications can be downgraded.</p>
+             * <p>The number of allowed specification downgrades.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -2570,7 +2570,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of times the specifications have been downgraded.</p>
+             * <p>The number of specification downgrades that have been performed.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -2622,7 +2622,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time of the subscription cloud desktop. The time is in the ISO 8601 standard (UTC).</p>
+             * <p>The expiration time of the subscription cloud desktop. The time follows the ISO 8601 standard in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-12-31T15:59Z</p>
@@ -2782,7 +2782,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the secondary elastic network interface (ENI) created by the cloud desktop service for a RAM or AD user. This ID cannot be modified.</p>
+             * <p>The ID of the secondary ENI created by the cloud desktop service for a RAM or AD user. This ID cannot be modified.</p>
              * 
              * <strong>example:</strong>
              * <p>123456</p>
@@ -2804,7 +2804,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The office network ID.</p>
+             * <p>The ID of the office network.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou+dir-363353****</p>
@@ -2815,7 +2815,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The office network name.</p>
+             * <p>The name of the office network.</p>
              * 
              * <strong>example:</strong>
              * <p>default</p>
@@ -2878,7 +2878,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cloud desktop policy ID.</p>
+             * <p>The ID of the cloud desktop policy.</p>
              * 
              * <strong>example:</strong>
              * <p>system-all-enabled-policy</p>
@@ -2889,7 +2889,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The collection of cloud desktop policy IDs.</p>
+             * <p>The list of cloud desktop policy IDs.</p>
              */
             public Builder policyGroupIdList(java.util.List<String> policyGroupIdList) {
                 this.policyGroupIdList = policyGroupIdList;
@@ -2938,7 +2938,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the resource reservation pool associated with the cloud desktop, such as rp-xxx. This parameter is empty if no pool is associated.</p>
+             * <p>The ID of the resource reservation pool associated with the cloud desktop (rp-xxx). This parameter is empty if no pool is associated.</p>
              * 
              * <strong>example:</strong>
              * <p>rp-xxx</p>
@@ -2998,7 +2998,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The snapshot policy ID.</p>
+             * <p>The ID of the snapshot policy.</p>
              * 
              * <strong>example:</strong>
              * <p>sp-gi007jgyc3kce****</p>
@@ -3020,7 +3020,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the query. The time is expressed in the ISO 8601 standard in UTC+0, in the <code>yyyy-mm-ddthh:mm:ssz</code> format.</p>
+             * <p>The start time of the query. The time follows the ISO 8601 standard and is in UTC+0. Format: <code>yyyy-mm-ddthh:mm:ssz</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-01-27T02:20:10Z</p>
@@ -3031,7 +3031,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the cloud desktop was started for the first time. The time follows the ISO 8601 standard in UTC.</p>
+             * <p>The time when the cloud desktop was first started. The time follows the ISO 8601 standard and is in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-11-06T08:31Z</p>
@@ -3109,7 +3109,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether volume encryption is enabled.</p>
+             * <p>Specifies whether disk encryption is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -3120,7 +3120,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Key Management Service (KMS) key used when volume encryption is enabled. You can obtain the key ID by calling the <a href="https://help.aliyun.com/document_detail/28951.html">ListKeys</a> operation.</p>
+             * <p>The ID of the Key Management Service (KMS) key used when disk encryption is enabled. You can obtain the key ID by calling the <a href="https://help.aliyun.com/document_detail/28951.html">ListKeys</a> operation.</p>
              * 
              * <strong>example:</strong>
              * <p>08c33a6f-4e0a-4a1b-a3fa-7ddfa1d4****</p>
@@ -3142,7 +3142,7 @@ public class DescribeDesktopsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the zone. Default value: <code>AvailabilityZone</code>, which indicates a regular availability zone.</p>
+             * <p>The type of the zone to query. Default value: <code>AvailabilityZone</code>, which indicates a regular availability zone.</p>
              * 
              * <strong>example:</strong>
              * <p>AvailabilityZone</p>

@@ -899,16 +899,16 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you create a cloud desktop, complete the following preparations:</p>
+     * <p>Before creating a cloud desktop, complete the following preparations:</p>
      * <ul>
-     * <li>An office network (formerly workspace) and users are created. For related API operations or documentation, see:<ul>
-     * <li>Convenience office network: <a href="https://help.aliyun.com/document_detail/215416.html">CreateSimpleOfficeSite</a> and <a href="https://help.aliyun.com/document_detail/437832.html">CreateUsers</a>.</li>
-     * <li>AD office network: <a href="https://help.aliyun.com/document_detail/215417.html">CreateADConnectorOfficeSite</a> and <a href="https://help.aliyun.com/document_detail/188619.html">Create an AD user</a>.</li>
+     * <li>An office network (formerly workspace) and users are created. For related API operations or documentation, refer to:<ul>
+     * <li>Simple office network: <a href="https://help.aliyun.com/document_detail/215416.html">CreateSimpleOfficeSite</a> and <a href="https://help.aliyun.com/document_detail/437832.html">CreateUsers</a>.</li>
+     * <li>AD office network: <a href="https://help.aliyun.com/document_detail/215417.html">CreateADConnectorOfficeSite</a> and <a href="https://help.aliyun.com/document_detail/188619.html">Create AD users</a>.</li>
      * </ul>
      * </li>
-     * <li>A policy is created by calling <a href="https://help.aliyun.com/document_detail/188889.html">CreatePolicyGroup</a>, or an existing policy is used.
+     * <li><a href="https://help.aliyun.com/document_detail/188889.html">CreatePolicyGroup</a> is called to create a policy, or an existing policy is used.
      * <strong>Call examples:</strong><details>
-     * <summary>Example of request parameters for creating a cloud desktop by using a template</summary></li>
+     * <summary>Sample request parameters for creating a cloud desktop by using a template</summary></li>
      * </ul>
      * <pre><code>{
      *   &quot;RegionId&quot;: &quot;cn-hangzhou&quot;,
@@ -922,7 +922,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </code></pre>
      * </details>
      * <details>
-     * <summary>Example of creating a cloud desktop without a template</summary>
+     * <summary>Sample request parameters for creating a cloud desktop without a template</summary>
      * ```
      * {
      *   "RegionId": "cn-hangzhou",
@@ -942,7 +942,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * ```
      * </details>
      * <details>
-     * <summary>Example of request parameters for creating a monthly hourly package</summary>
+     * <summary>Sample request parameters for creating a cloud desktop with a monthly hourly plan</summary>
      * ```
      * {
      *   "RegionId": "cn-hangzhou",
@@ -967,7 +967,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * ```
      * </details>
      * <details>
-     * <summary>Example of request parameters for creating an agent resource</summary>
+     * <summary>Sample request parameters for creating agent resources</summary>
      * ```
      * {
      *   "RegionId": "cn-hangzhou",
@@ -987,7 +987,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * }
      * ```
      * </details>
-     * To allow the cloud desktop to automatically execute custom command scripts, you can use the UserCommands field to configure custom commands.
+     * To allow cloud desktops to automatically execute custom command scripts, use the `UserCommands` field to configure custom commands.
      * 
      * @param request the request parameters of CreateDesktops  CreateDesktopsRequest
      * @return CreateDesktopsResponse
@@ -1591,9 +1591,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * <b>description</b> :
-     * <p>You can call the operation to manage client devices.</p>
-     * 
      * @param request the request parameters of DeleteDevices  DeleteDevicesRequest
      * @return DeleteDevicesResponse
      */
@@ -3329,7 +3326,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This API operation is a centralized operation and can only be called by using the endpoints in the China (Shanghai) or Singapore region.</li>
+     * <li>This API operation is centralized and can only be called from the Shanghai or Singapore region.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeResourceStatisticByRegion  DescribeResourceStatisticByRegionRequest
@@ -3644,6 +3641,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<DescribeVulDesktopsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of DescribeVulDetails  DescribeVulDetailsRequest
+     * @return DescribeVulDetailsResponse
+     */
+    @Override
+    public CompletableFuture<DescribeVulDetailsResponse> describeVulDetails(DescribeVulDetailsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeVulDetails").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeVulDetailsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DescribeVulDetailsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -4527,6 +4542,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of ModifyCloudDriveService  ModifyCloudDriveServiceRequest
+     * @return ModifyCloudDriveServiceResponse
+     */
+    @Override
+    public CompletableFuture<ModifyCloudDriveServiceResponse> modifyCloudDriveService(ModifyCloudDriveServiceRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ModifyCloudDriveService").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ModifyCloudDriveServiceResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ModifyCloudDriveServiceResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of ModifyCloudDriveUsers  ModifyCloudDriveUsersRequest
      * @return ModifyCloudDriveUsersResponse
      */
@@ -4924,6 +4957,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of ModifyNetworkPackage  ModifyNetworkPackageRequest
+     * @return ModifyNetworkPackageResponse
+     */
+    @Override
+    public CompletableFuture<ModifyNetworkPackageResponse> modifyNetworkPackage(ModifyNetworkPackageRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ModifyNetworkPackage").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ModifyNetworkPackageResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ModifyNetworkPackageResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of ModifyNetworkPackageBandwidth  ModifyNetworkPackageBandwidthRequest
      * @return ModifyNetworkPackageBandwidthResponse
      */
@@ -5068,6 +5119,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ModifyOfficeSiteMfaEnabledResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ModifyOfficeSiteSecurityProtection  ModifyOfficeSiteSecurityProtectionRequest
+     * @return ModifyOfficeSiteSecurityProtectionResponse
+     */
+    @Override
+    public CompletableFuture<ModifyOfficeSiteSecurityProtectionResponse> modifyOfficeSiteSecurityProtection(ModifyOfficeSiteSecurityProtectionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ModifyOfficeSiteSecurityProtection").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ModifyOfficeSiteSecurityProtectionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ModifyOfficeSiteSecurityProtectionResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

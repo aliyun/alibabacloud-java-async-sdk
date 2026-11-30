@@ -144,7 +144,7 @@ public class DescribeDesktopIdsByVulNamesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The cloud desktop ID.</p>
+             * <p>The ID of the cloud desktop.</p>
              * 
              * <strong>example:</strong>
              * <p>ecd-138dsptkrt00u****</p>
@@ -155,7 +155,7 @@ public class DescribeDesktopIdsByVulNamesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cloud desktop name.</p>
+             * <p>The name of the cloud desktop.</p>
              * 
              * <strong>example:</strong>
              * <p>Graphics-21</p>

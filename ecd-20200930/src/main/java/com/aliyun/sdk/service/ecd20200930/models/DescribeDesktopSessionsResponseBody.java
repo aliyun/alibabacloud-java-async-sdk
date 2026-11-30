@@ -689,7 +689,7 @@ public class DescribeDesktopSessionsResponseBody extends TeaModel {
              * <p>The client operating system.</p>
              * 
              * <strong>example:</strong>
-             * <p>windows_\&quot;Windows10Enterprise\&quot;10.0(Build22000)</p>
+             * <p>windows_&quot;Windows10Enterprise&quot;10.0(Build22000)</p>
              */
             public Builder clientOS(String clientOS) {
                 this.clientOS = clientOS;

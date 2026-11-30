@@ -88,9 +88,9 @@ public class CreateDesktopsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The order ID.</p>
+         * <p>The ID of the order.</p>
          * <blockquote>
-         * <p>This parameter is returned when the ChargeType request parameter is set to PrePaid.</p>
+         * <p>This parameter is returned only when the ChargeType request parameter is set to PrePaid.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class CreateDesktopsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>1CBAFFAB-B697-4049-A9B1-67E1FC5F****</p>

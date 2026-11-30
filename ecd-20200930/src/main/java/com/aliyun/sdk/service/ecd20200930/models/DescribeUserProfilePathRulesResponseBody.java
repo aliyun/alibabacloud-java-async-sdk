@@ -67,7 +67,10 @@ public class DescribeUserProfilePathRulesResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>A87DBB05-653A-5E4B-B72B-5F4A1E07****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -75,7 +78,7 @@ public class DescribeUserProfilePathRulesResponseBody extends TeaModel {
         }
 
         /**
-         * UserProfilePathRule.
+         * <p>The list of directory blacklists and whitelists.</p>
          */
         public Builder userProfilePathRule(UserProfilePathRule userProfilePathRule) {
             this.userProfilePathRule = userProfilePathRule;
@@ -141,7 +144,10 @@ public class DescribeUserProfilePathRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * Path.
+             * <p>The path.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AppLocal/Data</p>
              */
             public Builder path(String path) {
                 this.path = path;
@@ -149,7 +155,10 @@ public class DescribeUserProfilePathRulesResponseBody extends TeaModel {
             }
 
             /**
-             * Type.
+             * <p>The path type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>file</p>
              */
             public Builder type(String type) {
                 this.type = type;
@@ -216,7 +225,10 @@ public class DescribeUserProfilePathRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * Path.
+             * <p>The path.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>games</p>
              */
             public Builder path(String path) {
                 this.path = path;
@@ -224,7 +236,10 @@ public class DescribeUserProfilePathRulesResponseBody extends TeaModel {
             }
 
             /**
-             * Type.
+             * <p>The path type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>folder</p>
              */
             public Builder type(String type) {
                 this.type = type;
@@ -291,7 +306,7 @@ public class DescribeUserProfilePathRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * BlackPath.
+             * <p>The blacklist configuration.</p>
              */
             public Builder blackPath(BlackPath blackPath) {
                 this.blackPath = blackPath;
@@ -299,7 +314,7 @@ public class DescribeUserProfilePathRulesResponseBody extends TeaModel {
             }
 
             /**
-             * WhitePaths.
+             * <p>The whitelist.</p>
              */
             public Builder whitePaths(java.util.List<WhitePaths> whitePaths) {
                 this.whitePaths = whitePaths;
@@ -379,7 +394,10 @@ public class DescribeUserProfilePathRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * DesktopGroupId.
+             * <p>The ID of the desktop group.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>dg-4i8fvpv6tfs03****</p>
              */
             public Builder desktopGroupId(String desktopGroupId) {
                 this.desktopGroupId = desktopGroupId;
@@ -387,7 +405,7 @@ public class DescribeUserProfilePathRulesResponseBody extends TeaModel {
             }
 
             /**
-             * Rules.
+             * <p>The list of directory rules.</p>
              */
             public Builder rules(java.util.List<Rules> rules) {
                 this.rules = rules;
@@ -395,7 +413,10 @@ public class DescribeUserProfilePathRulesResponseBody extends TeaModel {
             }
 
             /**
-             * UserProfileRuleType.
+             * <p>The directory configuration type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Default</p>
              */
             public Builder userProfileRuleType(String userProfileRuleType) {
                 this.userProfileRuleType = userProfileRuleType;

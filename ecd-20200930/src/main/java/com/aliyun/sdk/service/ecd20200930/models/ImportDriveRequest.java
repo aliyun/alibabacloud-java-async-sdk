@@ -133,7 +133,7 @@ public class ImportDriveRequest extends Request {
         } 
 
         /**
-         * <p>The target UPM domain ID. For workspace scenarios, use the UpmDomainId instead of the NAS file system ID.</p>
+         * <p>The domain ID of the target UPM. In workspace scenarios, use the UpmDomainId instead of the NAS file system ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -146,7 +146,7 @@ public class ImportDriveRequest extends Request {
         }
 
         /**
-         * <p>The target ECD end user ID. The caller account is obtained from the authentication context.</p>
+         * <p>The ID of the target ECD end user. The caller account is obtained from the authentication context.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -159,7 +159,7 @@ public class ImportDriveRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to force an update. Default value: false. If the file already exists and this parameter is set to false, the request fails. If this parameter is set to true, the original DriveId is reused for the update.</p>
+         * <p>Specifies whether to force an update. Default value: false. If the resource already exists and this parameter is set to false, the request fails. If this parameter is set to true, the original DriveId is reused for the update.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -171,7 +171,7 @@ public class ImportDriveRequest extends Request {
         }
 
         /**
-         * <p>The relative path of the cloud application UPM. It must be the same as the path specified during upload authorization. For cloud desktops, do not pass this parameter or pass an empty value.</p>
+         * <p>The relative path of the cloud application UPM. It must be consistent with the path specified during upload authorization. For cloud desktops, do not pass this parameter or pass an empty value.</p>
          * 
          * <strong>example:</strong>
          * <p>appv1/ab****</p>

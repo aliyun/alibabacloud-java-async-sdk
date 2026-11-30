@@ -372,7 +372,7 @@ public class QueryHistoryAvgMetricListRequest extends Request {
              * <p>The range label, which is used in the response.</p>
              * 
              * <strong>example:</strong>
-             * <p>label-02\&quot;</p>
+             * <p>label-02&quot;</p>
              */
             public Builder label(String label) {
                 this.label = label;

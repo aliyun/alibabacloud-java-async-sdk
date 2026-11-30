@@ -118,7 +118,7 @@ public class UntagResourcesRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to unbind all tags from the resource. This parameter takes effect only when TagKey.N is not specified. Default value: false.</p>
+         * <p>Specifies whether to remove all tags from the resource. This parameter takes effect only when TagKey.N is not specified. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -130,7 +130,7 @@ public class UntagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/196646.html">DescribeRegions</a> operation to query the list of regions supported by cloud computers.</p>
+         * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/196646.html">DescribeRegions</a> operation to query the regions supported by Wuying Cloud Computer.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -143,7 +143,7 @@ public class UntagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The list of resource IDs, which are the cloud computer IDs. You can specify 1 to 50 IDs.</p>
+         * <p>The list of resource IDs, which are cloud computer IDs. You can specify 1 to 50 IDs.</p>
          * <p>This parameter is required.</p>
          */
         public Builder resourceId(java.util.List<String> resourceId) {

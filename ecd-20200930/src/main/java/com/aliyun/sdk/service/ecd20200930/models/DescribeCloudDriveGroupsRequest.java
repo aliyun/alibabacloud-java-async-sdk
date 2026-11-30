@@ -265,7 +265,7 @@ public class DescribeCloudDriveGroupsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether a workspace is added. By default, this parameter is left empty, which indicates that all workspaces are queried.</p>
+         * <p>Specifies whether a space is added. By default, this parameter is empty, which indicates that all spaces are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>binding</p>
@@ -277,7 +277,7 @@ public class DescribeCloudDriveGroupsRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the team workspaces.</p>
+         * <p>The list of team workspace IDs.</p>
          */
         public Builder groupId(java.util.List<String> groupId) {
             this.putQueryParameter("GroupId", groupId);
@@ -289,7 +289,7 @@ public class DescribeCloudDriveGroupsRequest extends Request {
          * <p>The name of the team workspace. Fuzzy match is supported.</p>
          * 
          * <strong>example:</strong>
-         * <p>TestTeam1</p>
+         * <p>Test Team 1</p>
          */
         public Builder groupName(String groupName) {
             this.putQueryParameter("GroupName", groupName);
@@ -298,7 +298,7 @@ public class DescribeCloudDriveGroupsRequest extends Request {
         }
 
         /**
-         * <p>The team type. By default, this parameter is left empty, which indicates that all types are queried.</p>
+         * <p>The type of the team. By default, this parameter is empty, which indicates that all types are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>org</p>
@@ -310,7 +310,7 @@ public class DescribeCloudDriveGroupsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page during paging in a paged query.</p>
+         * <p>The number of entries to return per page when paging in a paged query.</p>
          * <ul>
          * <li>Maximum value: 100</li>
          * <li>Default value: 20</li>
@@ -326,7 +326,7 @@ public class DescribeCloudDriveGroupsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token. Set the value to the <code>NextToken</code> value returned from the last call. You do not need to specify this parameter for the first call.</p>
+         * <p>The pagination token. Set the value to the <code>NextToken</code> value returned from the previous call. You do not need to specify this parameter for the first call.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAV3MpHK1AP0pfERHZN5pu6lY3I2VNHLwy+nIoSXh****</p>
@@ -338,7 +338,8 @@ public class DescribeCloudDriveGroupsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the parent node of the object to be queried. To query the root node, set this parameter to <code>root</code>. By default, this parameter is left empty, which indicates that all objects are queried.</p>
+         * <p>The ID of the parent node of the object to query. To query the root node, set this parameter to <code>root</code>.</p>
+         * <p>By default, this parameter is empty, which indicates that all objects are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>cg-e70ga4ixp30ur****</p>
@@ -350,7 +351,7 @@ public class DescribeCloudDriveGroupsRequest extends Request {
         }
 
         /**
-         * <p>The region ID. You can call <a href="https://help.aliyun.com/document_detail/196646.html">DescribeRegions</a> to query the list of regions supported by Elastic Desktop Service.</p>
+         * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/196646.html">DescribeRegions</a> operation to query the list of regions supported by Elastic Desktop Service.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

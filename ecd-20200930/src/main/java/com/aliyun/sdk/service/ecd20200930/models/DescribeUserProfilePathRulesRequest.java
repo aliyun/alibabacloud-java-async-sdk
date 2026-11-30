@@ -88,7 +88,10 @@ public class DescribeUserProfilePathRulesRequest extends Request {
         } 
 
         /**
-         * DesktopGroupId.
+         * <p>The ID of the desktop group. This parameter is required when RuleType is set to DesktopGroup.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dg-2i8qxpv6t1a03****</p>
          */
         public Builder desktopGroupId(String desktopGroupId) {
             this.putQueryParameter("DesktopGroupId", desktopGroupId);
@@ -97,7 +100,11 @@ public class DescribeUserProfilePathRulesRequest extends Request {
         }
 
         /**
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.putQueryParameter("RegionId", regionId);
@@ -106,7 +113,10 @@ public class DescribeUserProfilePathRulesRequest extends Request {
         }
 
         /**
-         * RuleType.
+         * <p>The rule type for directory settings.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DesktopGroup</p>
          */
         public Builder ruleType(String ruleType) {
             this.putQueryParameter("RuleType", ruleType);

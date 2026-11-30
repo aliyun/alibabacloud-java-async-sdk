@@ -119,7 +119,7 @@ public class DescribeDesktopIdsByVulNamesRequest extends Request {
         } 
 
         /**
-         * <p>The necessity level for vulnerability fixing, which indicates the urgency of the vulnerability. Valid values:</p>
+         * <p>The necessity level for vulnerability remediation, which indicates the urgency of the vulnerability. Valid values:</p>
          * <ul>
          * <li>asap: high</li>
          * <li>later: medium</li>

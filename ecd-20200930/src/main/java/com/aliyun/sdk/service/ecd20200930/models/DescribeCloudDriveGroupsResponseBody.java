@@ -125,7 +125,7 @@ public class DescribeCloudDriveGroupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token for the next query. If <code>NextToken</code> is empty, no more results are available.</p>
+         * <p>The pagination token for the next query. If <code>NextToken</code> is empty, no more results are available.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAV3MpHK1AP0pfERHZN5pu6nmB7qrRFJ8vmttjxPL****</p>
@@ -136,7 +136,7 @@ public class DescribeCloudDriveGroupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>EF015AE5-B30A-5189-B519-735CEE40****</p>
@@ -317,7 +317,7 @@ public class DescribeCloudDriveGroupsResponseBody extends TeaModel {
              * <p>The nickname of the administrator.</p>
              * 
              * <strong>example:</strong>
-             * <p>John Doe</p>
+             * <p>Zhang San</p>
              */
             public Builder nickName(String nickName) {
                 this.nickName = nickName;
@@ -339,7 +339,7 @@ public class DescribeCloudDriveGroupsResponseBody extends TeaModel {
              * <p>The nickname of the administrator.</p>
              * 
              * <strong>example:</strong>
-             * <p>John Doe</p>
+             * <p>Zhang San</p>
              */
             public Builder realNickName(String realNickName) {
                 this.realNickName = realNickName;
@@ -350,7 +350,7 @@ public class DescribeCloudDriveGroupsResponseBody extends TeaModel {
              * <p>The remarks.</p>
              * 
              * <strong>example:</strong>
-             * <p>John Doe</p>
+             * <p>Zhang San</p>
              */
             public Builder remark(String remark) {
                 this.remark = remark;
@@ -558,7 +558,7 @@ public class DescribeCloudDriveGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the administrators of the team storage management.</p>
+             * <p>The information about the administrators of the team workspace storage management.</p>
              */
             public Builder adminUserInfos(java.util.List<AdminUserInfos> adminUserInfos) {
                 this.adminUserInfos = adminUserInfos;
@@ -613,7 +613,7 @@ public class DescribeCloudDriveGroupsResponseBody extends TeaModel {
              * <p>The name of the team workspace.</p>
              * 
              * <strong>example:</strong>
-             * <p>TestTeam1</p>
+             * <p>Test Team 1</p>
              */
             public Builder groupName(String groupName) {
                 this.groupName = groupName;

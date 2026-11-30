@@ -106,10 +106,10 @@ public class ImportDriveResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The modification result. A value of <code>success</code> indicates success. Otherwise, an error message is returned.</p>
+         * <p>The result code. A value of <code>success</code> indicates that the operation is successful. Otherwise, an error message is returned.</p>
          * 
          * <strong>example:</strong>
-         * <p>Response code. 200 indicates success</p>
+         * <p>The response code. 200 indicates success</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -117,7 +117,7 @@ public class ImportDriveResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The newly created or reused target drive ID. A success response only indicates that the import task has been accepted.</p>
+         * <p>The newly created or reused target drive ID. A success response only indicates that the import task is accepted.</p>
          * 
          * <strong>example:</strong>
          * <p>dri-aaaa****</p>
@@ -131,7 +131,7 @@ public class ImportDriveResponseBody extends TeaModel {
          * <p>The response message.</p>
          * 
          * <strong>example:</strong>
-         * <p>Response message</p>
+         * <p>The response message</p>
          */
         public Builder message(String message) {
             this.message = message;
