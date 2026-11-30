@@ -104,6 +104,7 @@ public class TriggerPatrolRequest extends Request {
         } 
 
         /**
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +117,7 @@ public class TriggerPatrolRequest extends Request {
         }
 
         /**
-         * scopeConfig.
+         * <p>The inspection scope configuration.</p>
          */
         public Builder scopeConfig(ScopeConfig scopeConfig) {
             this.putBodyParameter("scopeConfig", scopeConfig);
@@ -125,6 +126,7 @@ public class TriggerPatrolRequest extends Request {
         }
 
         /**
+         * <p>The inspection scope type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -137,6 +139,7 @@ public class TriggerPatrolRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -208,7 +211,7 @@ public class TriggerPatrolRequest extends Request {
             } 
 
             /**
-             * deploymentIds.
+             * <p>The list of deployment IDs. This parameter is valid only when scopeType is set to DEPLOYMENTS.</p>
              */
             public Builder deploymentIds(java.util.List<String> deploymentIds) {
                 this.deploymentIds = deploymentIds;
@@ -216,7 +219,10 @@ public class TriggerPatrolRequest extends Request {
             }
 
             /**
-             * tags.
+             * <p>The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;environment&quot;:[&quot;production&quot;]}</p>
              */
             public Builder tags(java.util.Map<String, java.util.List<String>> tags) {
                 this.tags = tags;

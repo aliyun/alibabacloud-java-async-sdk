@@ -93,7 +93,10 @@ public class Logging extends TeaModel {
         } 
 
         /**
-         * log4j2ConfigurationTemplate.
+         * <p>Custom log templates.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>xml格式文本</p>
          */
         public Builder log4j2ConfigurationTemplate(String log4j2ConfigurationTemplate) {
             this.log4j2ConfigurationTemplate = log4j2ConfigurationTemplate;
@@ -101,7 +104,7 @@ public class Logging extends TeaModel {
         }
 
         /**
-         * log4jLoggers.
+         * <p>The Log4j configuration.</p>
          */
         public Builder log4jLoggers(java.util.List<Log4jLogger> log4jLoggers) {
             this.log4jLoggers = log4jLoggers;
@@ -109,7 +112,7 @@ public class Logging extends TeaModel {
         }
 
         /**
-         * logReservePolicy.
+         * <p>The log retention policy.</p>
          */
         public Builder logReservePolicy(LogReservePolicy logReservePolicy) {
             this.logReservePolicy = logReservePolicy;
@@ -117,7 +120,16 @@ public class Logging extends TeaModel {
         }
 
         /**
-         * loggingProfile.
+         * <p>The type of the system log template.</p>
+         * <ul>
+         * <li><p>default: The default template is used.</p>
+         * </li>
+         * <li><p>oss: Logs are delivered to Object Storage Service (OSS).</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>oss</p>
          */
         public Builder loggingProfile(String loggingProfile) {
             this.loggingProfile = loggingProfile;

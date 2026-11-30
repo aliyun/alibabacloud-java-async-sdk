@@ -131,6 +131,7 @@ public class ChatAiAgentRequest extends Request {
         } 
 
         /**
+         * <p>The name of the namespace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -143,7 +144,7 @@ public class ChatAiAgentRequest extends Request {
         }
 
         /**
-         * hitlDecisions.
+         * <p>The list of human-in-the-loop (HITL) approval decisions, which is used to resume a session interrupted by a hitlPending event.</p>
          */
         public Builder hitlDecisions(java.util.List<HitlDecisions> hitlDecisions) {
             this.putBodyParameter("hitlDecisions", hitlDecisions);
@@ -152,7 +153,7 @@ public class ChatAiAgentRequest extends Request {
         }
 
         /**
-         * refs.
+         * <p>The resource references, including the list of jobs and skills.</p>
          */
         public Builder refs(Refs refs) {
             this.putBodyParameter("refs", refs);
@@ -161,7 +162,10 @@ public class ChatAiAgentRequest extends Request {
         }
 
         /**
-         * sessionId.
+         * <p>The session ID. If you do not specify this parameter, the server generates a session ID. For multi-turn conversations, you must use the same session ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>019F8CC7-EAD3-5E06-B0BF-3A2A0638B3DD-deliverData-20260723102220-VM8X0A5VZQ</p>
          */
         public Builder sessionId(String sessionId) {
             this.putBodyParameter("sessionId", sessionId);
@@ -170,7 +174,10 @@ public class ChatAiAgentRequest extends Request {
         }
 
         /**
-         * userMessage.
+         * <p>The natural language input from the user (1 to 64,000 characters).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>“”</p>
          */
         public Builder userMessage(String userMessage) {
             this.putBodyParameter("userMessage", userMessage);
@@ -179,6 +186,7 @@ public class ChatAiAgentRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -250,7 +258,10 @@ public class ChatAiAgentRequest extends Request {
             } 
 
             /**
-             * decision.
+             * <p>The approval decision.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>approve</p>
              */
             public Builder decision(String decision) {
                 this.decision = decision;
@@ -258,7 +269,10 @@ public class ChatAiAgentRequest extends Request {
             }
 
             /**
-             * hitlId.
+             * <p>The ID of the approval item in the corresponding hitlPending event.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>hitl-20261109-0001</p>
              */
             public Builder hitlId(String hitlId) {
                 this.hitlId = hitlId;
@@ -325,7 +339,7 @@ public class ChatAiAgentRequest extends Request {
             } 
 
             /**
-             * <p>Deployment ID</p>
+             * <p>The deployment job ID.</p>
              * 
              * <strong>example:</strong>
              * <p>2a63abb7-7ae7-4902-9970-fe5cff4bd7c1</p>
@@ -336,7 +350,7 @@ public class ChatAiAgentRequest extends Request {
             }
 
             /**
-             * <p>Job ID</p>
+             * <p>The job instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>ccb853c3-1d5a-438d-bf98-346815ad875a</p>
@@ -406,7 +420,7 @@ public class ChatAiAgentRequest extends Request {
             } 
 
             /**
-             * jobs.
+             * <p>The list of job references.</p>
              */
             public Builder jobs(java.util.List<Jobs> jobs) {
                 this.jobs = jobs;
@@ -414,7 +428,7 @@ public class ChatAiAgentRequest extends Request {
             }
 
             /**
-             * skills.
+             * <p>The list of skills to inject.</p>
              */
             public Builder skills(java.util.List<String> skills) {
                 this.skills = skills;

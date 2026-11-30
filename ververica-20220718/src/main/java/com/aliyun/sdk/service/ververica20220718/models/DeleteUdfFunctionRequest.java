@@ -133,7 +133,7 @@ public class DeleteUdfFunctionRequest extends Request {
         }
 
         /**
-         * <p>The name of the UDF that you want to delete.</p>
+         * <p>The name of the custom function to delete.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -146,7 +146,7 @@ public class DeleteUdfFunctionRequest extends Request {
         }
 
         /**
-         * <p>The name of the class that corresponds to the UDF.</p>
+         * <p>The class name of the custom function.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -159,7 +159,7 @@ public class DeleteUdfFunctionRequest extends Request {
         }
 
         /**
-         * <p>The name of the resource that corresponds to the UDF that you want to delete.</p>
+         * <p>The name of the custom function resource associated with the custom function to delete.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -108,7 +108,10 @@ public class AiModel extends TeaModel {
         } 
 
         /**
-         * comment.
+         * <p>The comment on the AI model.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Order prediction model</p>
          */
         public Builder comment(String comment) {
             this.comment = comment;
@@ -116,7 +119,7 @@ public class AiModel extends TeaModel {
         }
 
         /**
-         * inputSchema.
+         * <p>The input data structure of the AI model.</p>
          */
         public Builder inputSchema(Schema inputSchema) {
             this.inputSchema = inputSchema;
@@ -124,7 +127,11 @@ public class AiModel extends TeaModel {
         }
 
         /**
+         * <p>The name of the AI model.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>order_prediction</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -132,7 +139,11 @@ public class AiModel extends TeaModel {
         }
 
         /**
+         * <p>The configuration items of the AI model.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;key&quot;:&quot;value&quot;}</p>
          */
         public Builder options(java.util.Map<String, String> options) {
             this.options = options;
@@ -140,7 +151,7 @@ public class AiModel extends TeaModel {
         }
 
         /**
-         * outputSchema.
+         * <p>The output data structure of the AI model.</p>
          */
         public Builder outputSchema(Schema outputSchema) {
             this.outputSchema = outputSchema;

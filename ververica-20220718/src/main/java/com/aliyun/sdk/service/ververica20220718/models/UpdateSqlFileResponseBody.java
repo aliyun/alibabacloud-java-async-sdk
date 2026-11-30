@@ -119,7 +119,10 @@ public class UpdateSqlFileResponseBody extends TeaModel {
         } 
 
         /**
-         * data.
+         * <p>The complete SQL script information returned upon success. This value is valid when success is true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123</p>
          */
         public Builder data(SqlFile data) {
             this.data = data;
@@ -127,7 +130,10 @@ public class UpdateSqlFileResponseBody extends TeaModel {
         }
 
         /**
-         * errorCode.
+         * <p>The business error code. This value is not empty when success is false. This value is empty when success is true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -135,7 +141,10 @@ public class UpdateSqlFileResponseBody extends TeaModel {
         }
 
         /**
-         * errorMessage.
+         * <p>The business error message. This value is not empty when success is false. This value is empty when success is true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -143,7 +152,10 @@ public class UpdateSqlFileResponseBody extends TeaModel {
         }
 
         /**
-         * httpCode.
+         * <p>The business status code, which is uniformly 200. Use success to determine whether the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpCode(Integer httpCode) {
             this.httpCode = httpCode;
@@ -151,7 +163,10 @@ public class UpdateSqlFileResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CBC799F0-ABCD-1D30-8A4F-882ED4DD****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +174,10 @@ public class UpdateSqlFileResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the business request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

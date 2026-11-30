@@ -67,7 +67,10 @@ public class EngineVersionSupportedFeatures extends TeaModel {
         } 
 
         /**
-         * supportNativeSavepoint.
+         * <p>Specifies whether the engine version can be used to create a native savepoint.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder supportNativeSavepoint(Boolean supportNativeSavepoint) {
             this.supportNativeSavepoint = supportNativeSavepoint;
@@ -75,7 +78,10 @@ public class EngineVersionSupportedFeatures extends TeaModel {
         }
 
         /**
-         * useForSqlDeployments.
+         * <p>Specifies whether the engine version can be used to submit an SQL deployment.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder useForSqlDeployments(Boolean useForSqlDeployments) {
             this.useForSqlDeployments = useForSqlDeployments;

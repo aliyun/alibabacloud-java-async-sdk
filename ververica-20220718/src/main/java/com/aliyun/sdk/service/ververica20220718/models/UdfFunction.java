@@ -80,7 +80,10 @@ public class UdfFunction extends TeaModel {
         } 
 
         /**
-         * className.
+         * <p>The class name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>myFunctionTest</p>
          */
         public Builder className(String className) {
             this.className = className;
@@ -88,7 +91,10 @@ public class UdfFunction extends TeaModel {
         }
 
         /**
-         * functionName.
+         * <p>The function name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>myFunction</p>
          */
         public Builder functionName(String functionName) {
             this.functionName = functionName;
@@ -96,7 +102,10 @@ public class UdfFunction extends TeaModel {
         }
 
         /**
-         * udfArtifactName.
+         * <p>The UDF artifact name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>udfCollection.jar</p>
          */
         public Builder udfArtifactName(String udfArtifactName) {
             this.udfArtifactName = udfArtifactName;

@@ -80,7 +80,10 @@ public class SessionClusterRunningInfo extends TeaModel {
         } 
 
         /**
-         * lastUpdateTime.
+         * <p>The update time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794225660</p>
          */
         public Builder lastUpdateTime(Long lastUpdateTime) {
             this.lastUpdateTime = lastUpdateTime;
@@ -88,7 +91,7 @@ public class SessionClusterRunningInfo extends TeaModel {
         }
 
         /**
-         * referenceDeploymentIds.
+         * <p>The IDs of the deployment jobs running on the session cluster.</p>
          */
         public Builder referenceDeploymentIds(java.util.List<String> referenceDeploymentIds) {
             this.referenceDeploymentIds = referenceDeploymentIds;
@@ -96,7 +99,10 @@ public class SessionClusterRunningInfo extends TeaModel {
         }
 
         /**
-         * startedAt.
+         * <p>The start time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794225600</p>
          */
         public Builder startedAt(Long startedAt) {
             this.startedAt = startedAt;

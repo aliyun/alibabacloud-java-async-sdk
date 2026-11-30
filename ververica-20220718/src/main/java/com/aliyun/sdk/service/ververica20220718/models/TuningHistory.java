@@ -184,7 +184,16 @@ public class TuningHistory extends TeaModel {
         } 
 
         /**
-         * actionType.
+         * <p>The action type. Valid values:</p>
+         * <ul>
+         * <li>SCALE_UP_PARALLELISM: scales up parallelism.</li>
+         * <li>SCALE_DOWN_PARALLELISM: scales down parallelism.</li>
+         * <li>SCALE_UP_MEMORY: scales up memory.</li>
+         * <li>RESTART: restarts the job.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>SCALE_UP_PARALLELISM</p>
          */
         public Builder actionType(String actionType) {
             this.actionType = actionType;
@@ -192,7 +201,10 @@ public class TuningHistory extends TeaModel {
         }
 
         /**
-         * annotations.
+         * <p>The additional annotations.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;k&quot;:&quot;v&quot;}</p>
          */
         public Builder annotations(java.util.Map<String, String> annotations) {
             this.annotations = annotations;
@@ -200,7 +212,10 @@ public class TuningHistory extends TeaModel {
         }
 
         /**
-         * deploymentName.
+         * <p>The full path name of the deployment.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>namespaces/ns-xxx/deployments/6aa0d4d1-xxxx-xxxx-xxxx-xxxxxxxxxxxx</p>
          */
         public Builder deploymentName(String deploymentName) {
             this.deploymentName = deploymentName;
@@ -208,7 +223,10 @@ public class TuningHistory extends TeaModel {
         }
 
         /**
-         * isHotUpdate.
+         * <p>Indicates whether this is a hot update. A value of true indicates that the change takes effect without restarting the job. A value of false indicates that the job must be restarted.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder isHotUpdate(Boolean isHotUpdate) {
             this.isHotUpdate = isHotUpdate;
@@ -216,7 +234,10 @@ public class TuningHistory extends TeaModel {
         }
 
         /**
-         * jobId.
+         * <p>The ID of the associated job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>b462c053-xxxx-xxxx-xxxx-xxxxxxxxxxxx</p>
          */
         public Builder jobId(String jobId) {
             this.jobId = jobId;
@@ -224,7 +245,7 @@ public class TuningHistory extends TeaModel {
         }
 
         /**
-         * newResourceSetting.
+         * <p>The resource configuration after tuning. This value may be null if the tuning failed.</p>
          */
         public Builder newResourceSetting(NewResourceSetting newResourceSetting) {
             this.newResourceSetting = newResourceSetting;
@@ -232,7 +253,7 @@ public class TuningHistory extends TeaModel {
         }
 
         /**
-         * oldResourceSetting.
+         * <p>The resource configuration before tuning.</p>
          */
         public Builder oldResourceSetting(OldResourceSetting oldResourceSetting) {
             this.oldResourceSetting = oldResourceSetting;
@@ -240,7 +261,10 @@ public class TuningHistory extends TeaModel {
         }
 
         /**
-         * triggerTime.
+         * <p>The trigger timestamp in milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1718270936000</p>
          */
         public Builder triggerTime(Long triggerTime) {
             this.triggerTime = triggerTime;
@@ -248,7 +272,10 @@ public class TuningHistory extends TeaModel {
         }
 
         /**
-         * tuningId.
+         * <p>The UUID of the tuning record.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>06d81ae2-xxxx-xxxx-xxxx-xxxxxxxxxxxx</p>
          */
         public Builder tuningId(String tuningId) {
             this.tuningId = tuningId;
@@ -256,7 +283,10 @@ public class TuningHistory extends TeaModel {
         }
 
         /**
-         * tuningMessage.
+         * <p>The tuning message. This is an internationalized, human-readable string that is not recommended for programmatic parsing.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Scale up parallelism from 2 to 4</p>
          */
         public Builder tuningMessage(String tuningMessage) {
             this.tuningMessage = tuningMessage;
@@ -264,7 +294,20 @@ public class TuningHistory extends TeaModel {
         }
 
         /**
-         * tuningState.
+         * <p>The tuning state. Valid values:</p>
+         * <ul>
+         * <li>SUCCESS: The tuning succeeded.</li>
+         * <li>FAILED: The tuning failed.</li>
+         * <li>EXECUTING: The tuning is in progress.</li>
+         * <li>TERMINATED: The tuning was terminated.</li>
+         * <li>FAILED_WITH_ROLLBACK_SUCCESS: The tuning failed but the rollback succeeded.</li>
+         * <li>FAILED_WITH_ROLLBACK_FAILED: The tuning failed and the rollback also failed.</li>
+         * <li>FAILED_WITH_RESOURCE_LACK: The tuning failed due to insufficient resources.</li>
+         * <li>FAILED_WITH_SAME_RESOURCE_SETTING: The tuning failed because the resource configuration did not change.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>SUCCESS</p>
          */
         public Builder tuningState(String tuningState) {
             this.tuningState = tuningState;
@@ -343,7 +386,10 @@ public class TuningHistory extends TeaModel {
             } 
 
             /**
-             * cpu.
+             * <p>The number of CPU cores per TaskManager.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1.0</p>
              */
             public Builder cpu(Double cpu) {
                 this.cpu = cpu;
@@ -351,7 +397,10 @@ public class TuningHistory extends TeaModel {
             }
 
             /**
-             * memory.
+             * <p>The memory per TaskManager, in a format such as 4 Gi.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2 Gi</p>
              */
             public Builder memory(String memory) {
                 this.memory = memory;
@@ -359,7 +408,10 @@ public class TuningHistory extends TeaModel {
             }
 
             /**
-             * parallelism.
+             * <p>The parallelism.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>4</p>
              */
             public Builder parallelism(Integer parallelism) {
                 this.parallelism = parallelism;
@@ -439,7 +491,10 @@ public class TuningHistory extends TeaModel {
             } 
 
             /**
-             * cpu.
+             * <p>The number of CPU cores per TaskManager.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1.0</p>
              */
             public Builder cpu(Double cpu) {
                 this.cpu = cpu;
@@ -447,7 +502,10 @@ public class TuningHistory extends TeaModel {
             }
 
             /**
-             * memory.
+             * <p>The memory per TaskManager, in a format such as 4 Gi.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2 Gi</p>
              */
             public Builder memory(String memory) {
                 this.memory = memory;
@@ -455,7 +513,10 @@ public class TuningHistory extends TeaModel {
             }
 
             /**
-             * parallelism.
+             * <p>The parallelism.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder parallelism(Integer parallelism) {
                 this.parallelism = parallelism;

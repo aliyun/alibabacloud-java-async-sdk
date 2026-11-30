@@ -119,7 +119,10 @@ public class NodeExecutionStatusDTO extends TeaModel {
         } 
 
         /**
-         * executionId.
+         * <p>The ID of the execution instance for the workflow node.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>00112233-4455-4677-8899-aabbccddeeff</p>
          */
         public Builder executionId(String executionId) {
             this.executionId = executionId;
@@ -127,7 +130,10 @@ public class NodeExecutionStatusDTO extends TeaModel {
         }
 
         /**
-         * namespace.
+         * <p>The name of the project workspace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test-flink-bigdata-default</p>
          */
         public Builder namespace(String namespace) {
             this.namespace = namespace;
@@ -135,7 +141,10 @@ public class NodeExecutionStatusDTO extends TeaModel {
         }
 
         /**
-         * resourceId.
+         * <p>The ID of the resource associated with the workflow node.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5a27a3aa-c5b9-4dc1-8c86-be57d2d6****</p>
          */
         public Builder resourceId(String resourceId) {
             this.resourceId = resourceId;
@@ -143,7 +152,10 @@ public class NodeExecutionStatusDTO extends TeaModel {
         }
 
         /**
-         * status.
+         * <p>The execution status of the workflow node.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SUCCESS</p>
          */
         public Builder status(String status) {
             this.status = status;
@@ -151,7 +163,10 @@ public class NodeExecutionStatusDTO extends TeaModel {
         }
 
         /**
-         * type.
+         * <p>The type of the workflow node.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>MATERIALIZED_TABLE</p>
          */
         public Builder type(String type) {
             this.type = type;
@@ -159,7 +174,10 @@ public class NodeExecutionStatusDTO extends TeaModel {
         }
 
         /**
-         * workspace.
+         * <p>The workspace ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>710d6a64d8****</p>
          */
         public Builder workspace(String workspace) {
             this.workspace = workspace;

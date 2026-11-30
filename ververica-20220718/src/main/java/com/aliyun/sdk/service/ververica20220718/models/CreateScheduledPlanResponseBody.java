@@ -119,7 +119,7 @@ public class CreateScheduledPlanResponseBody extends TeaModel {
         } 
 
         /**
-         * data.
+         * <p>The data structure that represents the scheduled plan to be created.</p>
          */
         public Builder data(ScheduledPlan data) {
             this.data = data;
@@ -127,7 +127,10 @@ public class CreateScheduledPlanResponseBody extends TeaModel {
         }
 
         /**
-         * errorCode.
+         * <p>The business error code. This field is not empty when the success field is false, and is empty when the success field is true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -135,7 +138,10 @@ public class CreateScheduledPlanResponseBody extends TeaModel {
         }
 
         /**
-         * errorMessage.
+         * <p>The business error message. This field is not empty when the success field is false, and is empty when the success field is true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -143,7 +149,10 @@ public class CreateScheduledPlanResponseBody extends TeaModel {
         }
 
         /**
-         * httpCode.
+         * <p>The business status code, which is always 200. Use the success field to determine whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpCode(Integer httpCode) {
             this.httpCode = httpCode;
@@ -151,7 +160,10 @@ public class CreateScheduledPlanResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CBC799F0-ABCD-1D30-8A4F-882ED4DD****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +171,10 @@ public class CreateScheduledPlanResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>True</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

@@ -119,7 +119,10 @@ public class UpdateDeploymentByNameResponseBody extends TeaModel {
         } 
 
         /**
-         * data.
+         * <p>The updated job content returned when success is true. This parameter is empty when success is false.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123</p>
          */
         public Builder data(Deployment data) {
             this.data = data;
@@ -127,7 +130,10 @@ public class UpdateDeploymentByNameResponseBody extends TeaModel {
         }
 
         /**
-         * errorCode.
+         * <p>The error code. This parameter is not empty when success is false. This parameter is empty when success is true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -135,7 +141,10 @@ public class UpdateDeploymentByNameResponseBody extends TeaModel {
         }
 
         /**
-         * errorMessage.
+         * <p>The error message. This parameter is not empty when success is false. This parameter is empty when success is true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -143,7 +152,10 @@ public class UpdateDeploymentByNameResponseBody extends TeaModel {
         }
 
         /**
-         * httpCode.
+         * <p>The HTTP status code, which is always 200. Use the success field to determine whether the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpCode(Integer httpCode) {
             this.httpCode = httpCode;
@@ -151,7 +163,10 @@ public class UpdateDeploymentByNameResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +174,10 @@ public class UpdateDeploymentByNameResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

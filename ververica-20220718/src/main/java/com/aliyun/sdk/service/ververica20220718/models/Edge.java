@@ -67,7 +67,7 @@ public class Edge extends TeaModel {
         } 
 
         /**
-         * columnLineage.
+         * <p>The field-level data lineage.</p>
          */
         public Builder columnLineage(java.util.List<Relation> columnLineage) {
             this.columnLineage = columnLineage;
@@ -75,7 +75,7 @@ public class Edge extends TeaModel {
         }
 
         /**
-         * tableLineage.
+         * <p>The table-level data lineage.</p>
          */
         public Builder tableLineage(java.util.List<Relation> tableLineage) {
             this.tableLineage = tableLineage;

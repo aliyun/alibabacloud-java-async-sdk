@@ -121,9 +121,6 @@ public class CancelSqlPreviewRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>test-flink-bigdata-default</p>
          */
         public Builder namespace(String namespace) {
             this.putPathParameter("namespace", namespace);
@@ -133,9 +130,6 @@ public class CancelSqlPreviewRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>19426537348647121698828223472</p>
          */
         public Builder queryId(String queryId) {
             this.putQueryParameter("queryId", queryId);
@@ -145,9 +139,6 @@ public class CancelSqlPreviewRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>test-session</p>
          */
         public Builder sessionClusterName(String sessionClusterName) {
             this.putQueryParameter("sessionClusterName", sessionClusterName);
@@ -157,9 +148,6 @@ public class CancelSqlPreviewRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>a737f33bbdb7419db9ee8037bb51e73a</p>
          */
         public Builder sessionId(String sessionId) {
             this.putQueryParameter("sessionId", sessionId);
@@ -169,9 +157,6 @@ public class CancelSqlPreviewRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>a14bd5d90a****</p>
          */
         public Builder workspace(String workspace) {
             this.putHeaderParameter("workspace", workspace);

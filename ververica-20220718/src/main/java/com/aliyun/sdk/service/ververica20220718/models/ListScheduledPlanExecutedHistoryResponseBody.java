@@ -158,7 +158,7 @@ public class ListScheduledPlanExecutedHistoryResponseBody extends TeaModel {
         } 
 
         /**
-         * data.
+         * <p>The list of jobs that meet the conditions. This field is returned when success is true, and is empty when success is false.</p>
          */
         public Builder data(java.util.List<ScheduledPlanExecutedInfo> data) {
             this.data = data;
@@ -166,7 +166,10 @@ public class ListScheduledPlanExecutedHistoryResponseBody extends TeaModel {
         }
 
         /**
-         * errorCode.
+         * <p>The business error code. This field is not empty when success is false, and is empty when success is true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -174,7 +177,10 @@ public class ListScheduledPlanExecutedHistoryResponseBody extends TeaModel {
         }
 
         /**
-         * errorMessage.
+         * <p>The business error message. This field is not empty when success is false, and is empty when success is true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -182,7 +188,10 @@ public class ListScheduledPlanExecutedHistoryResponseBody extends TeaModel {
         }
 
         /**
-         * httpCode.
+         * <p>The business status code, which is always 200. Use the success field to determine whether the business request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpCode(Integer httpCode) {
             this.httpCode = httpCode;
@@ -190,7 +199,10 @@ public class ListScheduledPlanExecutedHistoryResponseBody extends TeaModel {
         }
 
         /**
-         * pageIndex.
+         * <p>The page number for pagination.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageIndex(Integer pageIndex) {
             this.pageIndex = pageIndex;
@@ -198,7 +210,10 @@ public class ListScheduledPlanExecutedHistoryResponseBody extends TeaModel {
         }
 
         /**
-         * pageSize.
+         * <p>The number of entries per page for pagination.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -206,7 +221,10 @@ public class ListScheduledPlanExecutedHistoryResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -214,7 +232,10 @@ public class ListScheduledPlanExecutedHistoryResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the business request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -222,7 +243,10 @@ public class ListScheduledPlanExecutedHistoryResponseBody extends TeaModel {
         }
 
         /**
-         * totalSize.
+         * <p>The total number of entries that meet the query conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4</p>
          */
         public Builder totalSize(Integer totalSize) {
             this.totalSize = totalSize;

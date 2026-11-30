@@ -68,6 +68,7 @@ public class Member extends TeaModel {
         } 
 
         /**
+         * <p>The member UID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -79,7 +80,10 @@ public class Member extends TeaModel {
         }
 
         /**
-         * role.
+         * <p>The member role.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>viewer</p>
          */
         public Builder role(String role) {
             this.role = role;

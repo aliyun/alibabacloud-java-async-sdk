@@ -119,7 +119,7 @@ public class GetLatestJobStartLogResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>If the value of success was false, the latest logs of the deployment were returned. If the value of success was true, a null value was returned.</p>
+         * <p>The latest job run log. This parameter is not empty when success is true, and is empty when success is false.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;[main] INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] - --------------------------------------------------------------------------------\n2024-05-22 11:46:39,871 [main] INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint&quot;</p>
@@ -130,7 +130,7 @@ public class GetLatestJobStartLogResponseBody extends TeaModel {
         }
 
         /**
-         * <p>If the value of success was false, an error code was returned. If the value of success was true, a null value was returned.</p>
+         * <p>The business error code. This parameter is not empty when success is false, and is empty when success is true.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -141,7 +141,7 @@ public class GetLatestJobStartLogResponseBody extends TeaModel {
         }
 
         /**
-         * <p>If the value of success was false, an error message was returned. If the value of success was true, a null value was returned.</p>
+         * <p>The business error message. This parameter is not empty when success is false, and is empty when success is true.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -152,7 +152,7 @@ public class GetLatestJobStartLogResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status code returned. The value was fixed to 200.</p>
+         * <p>The business status code, which is always 200.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -174,7 +174,7 @@ public class GetLatestJobStartLogResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the business request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

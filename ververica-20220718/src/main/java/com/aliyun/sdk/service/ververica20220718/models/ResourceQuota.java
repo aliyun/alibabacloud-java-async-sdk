@@ -80,7 +80,7 @@ public class ResourceQuota extends TeaModel {
         } 
 
         /**
-         * limit.
+         * <p>The allocated resources.</p>
          */
         public Builder limit(ResourceSpec limit) {
             this.limit = limit;
@@ -88,7 +88,7 @@ public class ResourceQuota extends TeaModel {
         }
 
         /**
-         * request.
+         * <p>The guaranteed resources.</p>
          */
         public Builder request(ResourceSpec request) {
             this.request = request;
@@ -96,7 +96,7 @@ public class ResourceQuota extends TeaModel {
         }
 
         /**
-         * used.
+         * <p>The used resources.</p>
          */
         public Builder used(ResourceSpec used) {
             this.used = used;

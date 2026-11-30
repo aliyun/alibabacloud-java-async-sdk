@@ -132,6 +132,7 @@ public class GetEventsRequest extends Request {
         } 
 
         /**
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,7 +145,10 @@ public class GetEventsRequest extends Request {
         }
 
         /**
-         * deploymentId.
+         * <p>The ID of the deployed job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>58718c99-3b29-4c5e-93bb-c9fc4ec6****</p>
          */
         public Builder deploymentId(String deploymentId) {
             this.putQueryParameter("deploymentId", deploymentId);
@@ -153,7 +157,10 @@ public class GetEventsRequest extends Request {
         }
 
         /**
-         * deploymentName.
+         * <p>The name of the deployed job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>deploymentName</p>
          */
         public Builder deploymentName(String deploymentName) {
             this.putQueryParameter("deploymentName", deploymentName);
@@ -162,7 +169,10 @@ public class GetEventsRequest extends Request {
         }
 
         /**
-         * pageIndex.
+         * <p>The page number. Default value: 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageIndex(Integer pageIndex) {
             this.putQueryParameter("pageIndex", pageIndex);
@@ -171,7 +181,10 @@ public class GetEventsRequest extends Request {
         }
 
         /**
-         * pageSize.
+         * <p>The number of elements on the requested page. Default value: 10. Maximum value: 100.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("pageSize", pageSize);
@@ -180,6 +193,7 @@ public class GetEventsRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

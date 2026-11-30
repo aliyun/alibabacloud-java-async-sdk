@@ -90,7 +90,7 @@ public class DeleteCustomConnectorRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

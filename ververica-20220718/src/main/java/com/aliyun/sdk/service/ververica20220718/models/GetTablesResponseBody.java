@@ -119,7 +119,7 @@ public class GetTablesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>If the value of success was true, the list and details of tables that meet the condition were returned. If the value of success was false, a null value was returned.</p>
+         * <p>If success is true, the list and details of the tables that meet the conditions are returned. If success is false, an empty value is returned.</p>
          */
         public Builder data(java.util.List<Table> data) {
             this.data = data;
@@ -127,7 +127,15 @@ public class GetTablesResponseBody extends TeaModel {
         }
 
         /**
-         * errorCode.
+         * <ul>
+         * <li><p>If success is false, the business error code is returned.</p>
+         * </li>
+         * <li><p>If success is true, an empty value is returned.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -135,7 +143,15 @@ public class GetTablesResponseBody extends TeaModel {
         }
 
         /**
-         * errorMessage.
+         * <ul>
+         * <li><p>If success is false, the business error message is returned.</p>
+         * </li>
+         * <li><p>If success is true, an empty value is returned.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -143,7 +159,10 @@ public class GetTablesResponseBody extends TeaModel {
         }
 
         /**
-         * httpCode.
+         * <p>The business status code, which is uniformly set to 200. The success parameter indicates whether the business request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpCode(Integer httpCode) {
             this.httpCode = httpCode;
@@ -151,7 +170,10 @@ public class GetTablesResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ECE641B2-AB0B-4174-9C3B-885881558637</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +181,10 @@ public class GetTablesResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the business request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

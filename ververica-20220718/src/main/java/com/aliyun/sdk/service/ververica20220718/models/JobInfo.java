@@ -67,7 +67,10 @@ public class JobInfo extends TeaModel {
         } 
 
         /**
-         * id.
+         * <p>The job instance ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>664cc64d-5dea-4ad3-9ee4-8432a874****</p>
          */
         public Builder id(String id) {
             this.id = id;
@@ -75,7 +78,10 @@ public class JobInfo extends TeaModel {
         }
 
         /**
-         * properties.
+         * <p>The job details.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;id:xxx&quot;,&quot;createTime:v&quot;}</p>
          */
         public Builder properties(java.util.Map<String, ?> properties) {
             this.properties = properties;

@@ -105,7 +105,7 @@ public class UpdateUdfArtifactRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The name of the project namespace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -118,7 +118,7 @@ public class UpdateUdfArtifactRequest extends Request {
         }
 
         /**
-         * <p>The name of the JAR file of the UDF.</p>
+         * <p>The name of the existing custom function file.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class UpdateUdfArtifactRequest extends Request {
         }
 
         /**
-         * <p>The details of the JAR file of the UDF.</p>
+         * <p>The details of the custom function file.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(UdfArtifact body) {
@@ -141,7 +141,7 @@ public class UpdateUdfArtifactRequest extends Request {
         }
 
         /**
-         * <p>The workspace ID.</p>
+         * <p>The workspace ID. You can view the ID by choosing More &gt; Workspace Details for the target workspace in the Realtime Compute for Apache Flink console, or by calling the ListEditableNamespace operation to query the project namespaces where you have edit permissions. The returned WorkspaceId is the workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -54,7 +54,7 @@ public class Row extends TeaModel {
         } 
 
         /**
-         * cells.
+         * <p>The list of cells corresponding to each column in the row.</p>
          */
         public Builder cells(java.util.List<Cell> cells) {
             this.cells = cells;

@@ -89,7 +89,7 @@ public class GetUdfArtifactsRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The name of the project workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class GetUdfArtifactsRequest extends Request {
         }
 
         /**
-         * <p>The name of the JAR or Python file that corresponds to the UDF.</p>
+         * <p>The name of the JAR or Python file corresponding to the UDF.</p>
          * 
          * <strong>example:</strong>
          * <p>test-udf</p>
@@ -114,7 +114,7 @@ public class GetUdfArtifactsRequest extends Request {
         }
 
         /**
-         * <p>The workspace ID.</p>
+         * <p>The workspace ID. You can view the ID by choosing <strong>More</strong> &gt; <strong>Workspace Details</strong> for the target workspace in the Realtime Compute for Apache Flink console, or call the ListEditableNamespace operation to query the project workspaces on which you have edit permissions (the returned WorkspaceId).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -80,7 +80,10 @@ public class SubmitPreviewResult extends TeaModel {
         } 
 
         /**
-         * queryId.
+         * <p>The query ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>query-1</p>
          */
         public Builder queryId(String queryId) {
             this.queryId = queryId;
@@ -88,7 +91,10 @@ public class SubmitPreviewResult extends TeaModel {
         }
 
         /**
-         * sessionId.
+         * <p>session id</p>
+         * 
+         * <strong>example:</strong>
+         * <p>session-1</p>
          */
         public Builder sessionId(String sessionId) {
             this.sessionId = sessionId;
@@ -96,7 +102,7 @@ public class SubmitPreviewResult extends TeaModel {
         }
 
         /**
-         * tableSchemas.
+         * <p>The list of result table schemas returned by the SQL query preview.</p>
          */
         public Builder tableSchemas(java.util.List<TableSchema> tableSchemas) {
             this.tableSchemas = tableSchemas;

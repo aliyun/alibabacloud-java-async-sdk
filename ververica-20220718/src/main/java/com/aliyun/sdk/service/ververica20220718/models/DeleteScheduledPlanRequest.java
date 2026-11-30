@@ -90,6 +90,7 @@ public class DeleteScheduledPlanRequest extends Request {
         } 
 
         /**
+         * <p>The name of the namespace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,6 +103,7 @@ public class DeleteScheduledPlanRequest extends Request {
         }
 
         /**
+         * <p>The ID of the scheduled plan.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -114,6 +116,7 @@ public class DeleteScheduledPlanRequest extends Request {
         }
 
         /**
+         * <p>The ID of the workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

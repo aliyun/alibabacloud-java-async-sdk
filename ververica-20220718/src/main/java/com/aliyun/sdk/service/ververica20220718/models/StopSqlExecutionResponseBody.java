@@ -127,7 +127,10 @@ public class StopSqlExecutionResponseBody extends TeaModel {
         }
 
         /**
-         * errorCode.
+         * <p>The business error code. This parameter is not empty when success is false, and is empty when success is true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -135,7 +138,10 @@ public class StopSqlExecutionResponseBody extends TeaModel {
         }
 
         /**
-         * errorMessage.
+         * <p>The business error message. This parameter is not empty when success is false, and is empty when success is true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -143,7 +149,10 @@ public class StopSqlExecutionResponseBody extends TeaModel {
         }
 
         /**
-         * httpCode.
+         * <p>The business status code, which is always 200. The success parameter indicates whether the business request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpCode(Integer httpCode) {
             this.httpCode = httpCode;
@@ -151,7 +160,10 @@ public class StopSqlExecutionResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +171,10 @@ public class StopSqlExecutionResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the business request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>True</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -225,7 +240,10 @@ public class StopSqlExecutionResponseBody extends TeaModel {
             } 
 
             /**
-             * message.
+             * <p>The supplementary information about stopping the query script.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>“”</p>
              */
             public Builder message(String message) {
                 this.message = message;
@@ -233,7 +251,10 @@ public class StopSqlExecutionResponseBody extends TeaModel {
             }
 
             /**
-             * success.
+             * <p>Indicates whether the stop command is successfully initiated.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>True</p>
              */
             public Builder success(Boolean success) {
                 this.success = success;

@@ -67,7 +67,7 @@ public class ValidateStatementResult extends TeaModel {
         } 
 
         /**
-         * errorDetails.
+         * <p>The details of verification errors of the SQL syntax.</p>
          */
         public Builder errorDetails(ValidationErrorDetails errorDetails) {
             this.errorDetails = errorDetails;
@@ -75,7 +75,10 @@ public class ValidateStatementResult extends TeaModel {
         }
 
         /**
-         * validationResult.
+         * <p>The verification result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;there have some errors&quot;&quot;</p>
          */
         public Builder validationResult(String validationResult) {
             this.validationResult = validationResult;

@@ -90,7 +90,7 @@ public class DeleteMemberRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The namespace name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -103,7 +103,7 @@ public class DeleteMemberRequest extends Request {
         }
 
         /**
-         * <p>The member ID.</p>
+         * <p>The member UID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -158,7 +158,10 @@ public class UdfArtifact extends TeaModel {
         } 
 
         /**
-         * artifactType.
+         * <p>The type of the JAR file.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ARTIFACT_TYPE_JAVA</p>
          */
         public Builder artifactType(String artifactType) {
             this.artifactType = artifactType;
@@ -166,7 +169,10 @@ public class UdfArtifact extends TeaModel {
         }
 
         /**
-         * createdAt.
+         * <p>The time when the JAR file was created.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1723532876</p>
          */
         public Builder createdAt(Long createdAt) {
             this.createdAt = createdAt;
@@ -174,7 +180,10 @@ public class UdfArtifact extends TeaModel {
         }
 
         /**
-         * creator.
+         * <p>The user that creates the JAR file.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>userA</p>
          */
         public Builder creator(String creator) {
             this.creator = creator;
@@ -182,7 +191,7 @@ public class UdfArtifact extends TeaModel {
         }
 
         /**
-         * dependencyJarUris.
+         * <p>The list of paths in which the additional dependencies of the JAR file are stored.</p>
          */
         public Builder dependencyJarUris(java.util.List<String> dependencyJarUris) {
             this.dependencyJarUris = dependencyJarUris;
@@ -190,7 +199,10 @@ public class UdfArtifact extends TeaModel {
         }
 
         /**
-         * jarUrl.
+         * <p>The path in which the JAR file is stored.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>oss://bucket/udfCollection.jar</p>
          */
         public Builder jarUrl(String jarUrl) {
             this.jarUrl = jarUrl;
@@ -198,7 +210,10 @@ public class UdfArtifact extends TeaModel {
         }
 
         /**
-         * modifiedAt.
+         * <p>The time when the JAR file was modified.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1723537876</p>
          */
         public Builder modifiedAt(Long modifiedAt) {
             this.modifiedAt = modifiedAt;
@@ -206,7 +221,10 @@ public class UdfArtifact extends TeaModel {
         }
 
         /**
-         * name.
+         * <p>The name of the JAR file.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>udfCollection.jar</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -214,7 +232,10 @@ public class UdfArtifact extends TeaModel {
         }
 
         /**
-         * namespace.
+         * <p>The namespace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default-namespace</p>
          */
         public Builder namespace(String namespace) {
             this.namespace = namespace;
@@ -222,7 +243,7 @@ public class UdfArtifact extends TeaModel {
         }
 
         /**
-         * udfClasses.
+         * <p>The list of the class name of the JAR file.</p>
          */
         public Builder udfClasses(java.util.List<UdfClass> udfClasses) {
             this.udfClasses = udfClasses;

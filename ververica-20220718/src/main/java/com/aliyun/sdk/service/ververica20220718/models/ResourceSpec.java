@@ -67,7 +67,10 @@ public class ResourceSpec extends TeaModel {
         } 
 
         /**
-         * cpu.
+         * <p>The CPU size.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1.0</p>
          */
         public Builder cpu(Double cpu) {
             this.cpu = cpu;
@@ -75,7 +78,10 @@ public class ResourceSpec extends TeaModel {
         }
 
         /**
-         * memory.
+         * <p>The memory size.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4Gi</p>
          */
         public Builder memory(String memory) {
             this.memory = memory;

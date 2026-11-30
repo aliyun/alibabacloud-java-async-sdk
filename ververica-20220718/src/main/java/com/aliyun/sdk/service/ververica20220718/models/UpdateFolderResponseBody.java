@@ -119,7 +119,7 @@ public class UpdateFolderResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The information returned after the folder is updated.</p>
+         * <p>The updated folder information.</p>
          */
         public Builder data(Folder data) {
             this.data = data;
@@ -128,8 +128,10 @@ public class UpdateFolderResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was false, an error code was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>If success is false, the business error code is returned.</p>
+         * </li>
+         * <li><p>If success is true, an empty value is returned.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -142,8 +144,10 @@ public class UpdateFolderResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was false, an error message was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>If success is false, the business error message is returned.</p>
+         * </li>
+         * <li><p>If success is true, an empty value is returned.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -155,7 +159,7 @@ public class UpdateFolderResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code. If this parameter was not empty and the value of this parameter was not 200, the request failed.</p>
+         * <p>The business status code. If the value is not empty and is not 200, the business processing failed.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -177,7 +181,7 @@ public class UpdateFolderResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the business request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

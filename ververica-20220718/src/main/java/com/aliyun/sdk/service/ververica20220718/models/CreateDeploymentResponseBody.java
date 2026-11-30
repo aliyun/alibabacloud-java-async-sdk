@@ -119,9 +119,12 @@ public class CreateDeploymentResponseBody extends TeaModel {
         } 
 
         /**
+         * <p>The response data.</p>
          * <ul>
-         * <li>If the value of success was true, the deployment that you created was returned.</li>
-         * <li>If the value of success was false, a null value was returned.</li>
+         * <li><p>If success is true, the created job information is returned.</p>
+         * </li>
+         * <li><p>If success is false, an empty value is returned.</p>
+         * </li>
          * </ul>
          */
         public Builder data(Deployment data) {
@@ -130,13 +133,16 @@ public class CreateDeploymentResponseBody extends TeaModel {
         }
 
         /**
+         * <p>The error code.</p>
          * <ul>
-         * <li>If the value of success was false, an error code was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>If success is false, the business error code is returned.</p>
+         * </li>
+         * <li><p>If success is true, an empty value is returned.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>&quot;&quot;</p>
+         * <p>&quot;400&quot;</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -144,13 +150,16 @@ public class CreateDeploymentResponseBody extends TeaModel {
         }
 
         /**
+         * <p>The error message.</p>
          * <ul>
-         * <li>If the value of success was false, an error message was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>If success is false, the business error message is returned.</p>
+         * </li>
+         * <li><p>If success is true, an empty value is returned.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>&quot;&quot;</p>
+         * <p>&quot;password wrong&quot;</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -158,7 +167,7 @@ public class CreateDeploymentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The value was fixed to 200.</p>
+         * <p>The business status code, which is fixed to 200. The success field indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -180,7 +189,7 @@ public class CreateDeploymentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

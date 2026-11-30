@@ -89,6 +89,7 @@ public class CreateSessionClusterRequest extends Request {
         } 
 
         /**
+         * <p>The namespace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -101,7 +102,7 @@ public class CreateSessionClusterRequest extends Request {
         }
 
         /**
-         * body.
+         * <p>The data structure that represents the session cluster to be created.</p>
          */
         public Builder body(SessionCluster body) {
             this.putBodyParameter("body", body);
@@ -110,6 +111,7 @@ public class CreateSessionClusterRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

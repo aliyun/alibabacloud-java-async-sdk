@@ -132,7 +132,7 @@ public class PeriodicSchedulingPolicy extends TeaModel {
         } 
 
         /**
-         * isFinished.
+         * <p>Indicates whether the one-time trigger is completed.</p>
          */
         public Builder isFinished(Boolean isFinished) {
             this.isFinished = isFinished;
@@ -140,7 +140,10 @@ public class PeriodicSchedulingPolicy extends TeaModel {
         }
 
         /**
-         * onlyOnceTriggerTime.
+         * <p>The one-time trigger time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1723195800000</p>
          */
         public Builder onlyOnceTriggerTime(Long onlyOnceTriggerTime) {
             this.onlyOnceTriggerTime = onlyOnceTriggerTime;
@@ -148,7 +151,10 @@ public class PeriodicSchedulingPolicy extends TeaModel {
         }
 
         /**
-         * onlyOnceTriggerTimeIsExpired.
+         * <p>Indicates whether the one-time trigger has expired.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder onlyOnceTriggerTimeIsExpired(Boolean onlyOnceTriggerTimeIsExpired) {
             this.onlyOnceTriggerTimeIsExpired = onlyOnceTriggerTimeIsExpired;
@@ -156,7 +162,10 @@ public class PeriodicSchedulingPolicy extends TeaModel {
         }
 
         /**
-         * periodicSchedulingLevel.
+         * <p>The trigger cycle.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DAY</p>
          */
         public Builder periodicSchedulingLevel(String periodicSchedulingLevel) {
             this.periodicSchedulingLevel = periodicSchedulingLevel;
@@ -164,7 +173,7 @@ public class PeriodicSchedulingPolicy extends TeaModel {
         }
 
         /**
-         * periodicSchedulingValues.
+         * <p>The periodic trigger values.</p>
          */
         public Builder periodicSchedulingValues(java.util.List<Integer> periodicSchedulingValues) {
             this.periodicSchedulingValues = periodicSchedulingValues;
@@ -172,7 +181,10 @@ public class PeriodicSchedulingPolicy extends TeaModel {
         }
 
         /**
-         * periodicTriggerTime.
+         * <p>The periodic trigger time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1723199340000</p>
          */
         public Builder periodicTriggerTime(Long periodicTriggerTime) {
             this.periodicTriggerTime = periodicTriggerTime;
@@ -180,7 +192,7 @@ public class PeriodicSchedulingPolicy extends TeaModel {
         }
 
         /**
-         * resourceSetting.
+         * <p>The job resource settings.</p>
          */
         public Builder resourceSetting(BriefResourceSetting resourceSetting) {
             this.resourceSetting = resourceSetting;

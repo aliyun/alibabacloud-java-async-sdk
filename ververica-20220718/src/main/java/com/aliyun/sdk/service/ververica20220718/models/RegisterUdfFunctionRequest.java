@@ -120,7 +120,7 @@ public class RegisterUdfFunctionRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The namespace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -133,7 +133,7 @@ public class RegisterUdfFunctionRequest extends Request {
         }
 
         /**
-         * <p>The name of the class that corresponds to the UDF.</p>
+         * <p>The class name corresponding to the user-defined function.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -146,7 +146,7 @@ public class RegisterUdfFunctionRequest extends Request {
         }
 
         /**
-         * <p>The name of the UDF. In most cases, the name of the UDF is the same as the class name. You can specify a name for the UDF.</p>
+         * <p>The function name. It is generally the same as the class name, but you can specify a custom name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -159,7 +159,7 @@ public class RegisterUdfFunctionRequest extends Request {
         }
 
         /**
-         * <p>The name of the JAR or Python file that corresponds to the UDF.</p>
+         * <p>The name of the JAR or Python file corresponding to the user-defined function.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

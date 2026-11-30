@@ -119,7 +119,7 @@ public class GetDeploymentsByNameResponseBody extends TeaModel {
         } 
 
         /**
-         * data.
+         * <p>The response data.</p>
          */
         public Builder data(java.util.List<Deployment> data) {
             this.data = data;
@@ -127,7 +127,10 @@ public class GetDeploymentsByNameResponseBody extends TeaModel {
         }
 
         /**
-         * errorCode.
+         * <p>The error code. This parameter is not empty when the success parameter is set to false, and is empty when the success parameter is set to true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -135,7 +138,10 @@ public class GetDeploymentsByNameResponseBody extends TeaModel {
         }
 
         /**
-         * errorMessage.
+         * <p>The error message. This parameter is not empty when the success parameter is set to false, and is empty when the success parameter is set to true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -143,7 +149,10 @@ public class GetDeploymentsByNameResponseBody extends TeaModel {
         }
 
         /**
-         * httpCode.
+         * <p>The HTTP status code. The value is always 200. Use the success parameter to check whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpCode(Integer httpCode) {
             this.httpCode = httpCode;
@@ -151,7 +160,10 @@ public class GetDeploymentsByNameResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +171,10 @@ public class GetDeploymentsByNameResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

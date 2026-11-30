@@ -90,7 +90,7 @@ public class RegisterCustomConnectorRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -103,7 +103,7 @@ public class RegisterCustomConnectorRequest extends Request {
         }
 
         /**
-         * <p>The URL in which the JAR package of the custom connector is stored. The platform must be able to access this address.</p>
+         * <p>The URL where the JAR package of the custom connector is stored. The platform must be able to access this URL.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

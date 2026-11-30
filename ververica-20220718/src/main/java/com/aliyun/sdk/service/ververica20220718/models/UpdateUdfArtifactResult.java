@@ -106,7 +106,7 @@ public class UpdateUdfArtifactResult extends TeaModel {
         } 
 
         /**
-         * collidingClasses.
+         * <p>The colliding classes.</p>
          */
         public Builder collidingClasses(java.util.List<UdfClass> collidingClasses) {
             this.collidingClasses = collidingClasses;
@@ -114,7 +114,10 @@ public class UpdateUdfArtifactResult extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The update message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>The UDF resource is updated successfully.</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -122,7 +125,7 @@ public class UpdateUdfArtifactResult extends TeaModel {
         }
 
         /**
-         * missingClasses.
+         * <p>The missing classes.</p>
          */
         public Builder missingClasses(java.util.List<UdfClass> missingClasses) {
             this.missingClasses = missingClasses;
@@ -130,7 +133,7 @@ public class UpdateUdfArtifactResult extends TeaModel {
         }
 
         /**
-         * udfArtifact.
+         * <p>The updated UDF artifact.</p>
          */
         public Builder udfArtifact(UdfArtifact udfArtifact) {
             this.udfArtifact = udfArtifact;
@@ -138,7 +141,7 @@ public class UpdateUdfArtifactResult extends TeaModel {
         }
 
         /**
-         * updateSuccess.
+         * <p>Indicates whether the update was successful.</p>
          */
         public Builder updateSuccess(Boolean updateSuccess) {
             this.updateSuccess = updateSuccess;

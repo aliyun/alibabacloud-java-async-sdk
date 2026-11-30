@@ -105,7 +105,7 @@ public class UpdateVariableRequest extends Request {
         } 
 
         /**
-         * <p>The name of the workspace.</p>
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -118,7 +118,7 @@ public class UpdateVariableRequest extends Request {
         }
 
         /**
-         * <p>The name of the variable.</p>
+         * <p>The variable name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class UpdateVariableRequest extends Request {
         }
 
         /**
-         * <p>The information about the variable after the update.</p>
+         * <p>The complete data content of the updated variable.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(Variable body) {

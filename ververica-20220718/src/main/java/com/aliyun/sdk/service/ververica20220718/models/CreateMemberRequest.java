@@ -89,7 +89,7 @@ public class CreateMemberRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class CreateMemberRequest extends Request {
         }
 
         /**
-         * <p>The mappings between the ID and permissions of the member.</p>
+         * <p>The mapping between member accounts and permissions.</p>
          */
         public Builder body(Member body) {
             this.putBodyParameter("body", body);

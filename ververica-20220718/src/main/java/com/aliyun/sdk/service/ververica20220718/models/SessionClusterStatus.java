@@ -80,7 +80,10 @@ public class SessionClusterStatus extends TeaModel {
         } 
 
         /**
-         * currentSessionClusterStatus.
+         * <p>The current status of the session cluster.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>RUNNING</p>
          */
         public Builder currentSessionClusterStatus(String currentSessionClusterStatus) {
             this.currentSessionClusterStatus = currentSessionClusterStatus;
@@ -88,7 +91,7 @@ public class SessionClusterStatus extends TeaModel {
         }
 
         /**
-         * failure.
+         * <p>The session cluster failure information.</p>
          */
         public Builder failure(SessionClusterFailureInfo failure) {
             this.failure = failure;
@@ -96,7 +99,7 @@ public class SessionClusterStatus extends TeaModel {
         }
 
         /**
-         * running.
+         * <p>The session cluster running information.</p>
          */
         public Builder running(SessionClusterRunningInfo running) {
             this.running = running;

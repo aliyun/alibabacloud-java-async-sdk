@@ -106,7 +106,10 @@ public class Lock extends TeaModel {
         } 
 
         /**
-         * holderId.
+         * <p>The ID of the lock holder.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>18389966****</p>
          */
         public Builder holderId(String holderId) {
             this.holderId = holderId;
@@ -114,7 +117,10 @@ public class Lock extends TeaModel {
         }
 
         /**
-         * holderName.
+         * <p>The username of the lock holder.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>userA</p>
          */
         public Builder holderName(String holderName) {
             this.holderName = holderName;
@@ -122,7 +128,10 @@ public class Lock extends TeaModel {
         }
 
         /**
-         * id.
+         * <p>The lock ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>stt-fu1658tbk6mnkk2****</p>
          */
         public Builder id(String id) {
             this.id = id;
@@ -130,7 +139,10 @@ public class Lock extends TeaModel {
         }
 
         /**
-         * namespace.
+         * <p>The name of the namespace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default-namespace</p>
          */
         public Builder namespace(String namespace) {
             this.namespace = namespace;
@@ -138,7 +150,10 @@ public class Lock extends TeaModel {
         }
 
         /**
-         * workspace.
+         * <p>The workspace ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>a14bd5d90a****</p>
          */
         public Builder workspace(String workspace) {
             this.workspace = workspace;

@@ -197,7 +197,10 @@ public class Savepoint extends TeaModel {
         } 
 
         /**
-         * createdAt.
+         * <p>The time when the savepoint was created.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1659066711</p>
          */
         public Builder createdAt(Long createdAt) {
             this.createdAt = createdAt;
@@ -205,7 +208,10 @@ public class Savepoint extends TeaModel {
         }
 
         /**
-         * deploymentId.
+         * <p>The deployment ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1d716b22-6aad-4be2-85c2-50cfc757****</p>
          */
         public Builder deploymentId(String deploymentId) {
             this.deploymentId = deploymentId;
@@ -213,7 +219,10 @@ public class Savepoint extends TeaModel {
         }
 
         /**
-         * description.
+         * <p>The description of the savepoint.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>作业快照1</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -221,7 +230,10 @@ public class Savepoint extends TeaModel {
         }
 
         /**
-         * jobId.
+         * <p>The job ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5af678c0-7db0-4650-94c2-d2604f0a****</p>
          */
         public Builder jobId(String jobId) {
             this.jobId = jobId;
@@ -229,7 +241,10 @@ public class Savepoint extends TeaModel {
         }
 
         /**
-         * modifiedAt.
+         * <p>The time when the savepoint was last modified.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1659069473</p>
          */
         public Builder modifiedAt(Long modifiedAt) {
             this.modifiedAt = modifiedAt;
@@ -237,7 +252,10 @@ public class Savepoint extends TeaModel {
         }
 
         /**
-         * namespace.
+         * <p>The name of the namespace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>namespacetest</p>
          */
         public Builder namespace(String namespace) {
             this.namespace = namespace;
@@ -245,7 +263,10 @@ public class Savepoint extends TeaModel {
         }
 
         /**
-         * nativeFormat.
+         * <p>Specifies whether the savepoint is in native format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TRUE</p>
          */
         public Builder nativeFormat(Boolean nativeFormat) {
             this.nativeFormat = nativeFormat;
@@ -253,7 +274,10 @@ public class Savepoint extends TeaModel {
         }
 
         /**
-         * savepointId.
+         * <p>The savepoint ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>354dde66-a3ae-463e-967a-0b4107fd****</p>
          */
         public Builder savepointId(String savepointId) {
             this.savepointId = savepointId;
@@ -261,7 +285,10 @@ public class Savepoint extends TeaModel {
         }
 
         /**
-         * savepointLocation.
+         * <p>The storage URL of the savepoint.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://oss/bucket/flink/flink-jobs/namespaces/vvp-team/deployments/5a19a71b-1c42-4f34-94fd-86cf60782c81/checkpoints/sp-3285">https://oss/bucket/flink/flink-jobs/namespaces/vvp-team/deployments/5a19a71b-1c42-4f34-94fd-86cf60782c81/checkpoints/sp-3285</a></p>
          */
         public Builder savepointLocation(String savepointLocation) {
             this.savepointLocation = savepointLocation;
@@ -269,7 +296,18 @@ public class Savepoint extends TeaModel {
         }
 
         /**
-         * savepointOrigin.
+         * <p>The method that is used to create a savepoint.</p>
+         * <ul>
+         * <li><p><code>USER_REQUEST</code>: The savepoint is manually created.</p>
+         * </li>
+         * <li><p><code>STOP_WITH_SAVEPOINT</code>: The savepoint is created when you cancel the deployment.</p>
+         * </li>
+         * <li><p><code>RETAINED_CHECKPOINT</code>: The savepoint is created based on the returned checkpoint.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>USER_REQUEST</p>
          */
         public Builder savepointOrigin(String savepointOrigin) {
             this.savepointOrigin = savepointOrigin;
@@ -277,7 +315,7 @@ public class Savepoint extends TeaModel {
         }
 
         /**
-         * status.
+         * <p>The status of the savepoint.</p>
          */
         public Builder status(SavepointStatus status) {
             this.status = status;
@@ -285,7 +323,10 @@ public class Savepoint extends TeaModel {
         }
 
         /**
-         * stopWithDrainEnabled.
+         * <p>Specifies whether to use the stop-with-drain mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TRUE</p>
          */
         public Builder stopWithDrainEnabled(Boolean stopWithDrainEnabled) {
             this.stopWithDrainEnabled = stopWithDrainEnabled;

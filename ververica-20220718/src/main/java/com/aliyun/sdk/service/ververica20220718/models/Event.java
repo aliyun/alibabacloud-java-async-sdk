@@ -145,7 +145,10 @@ public class Event extends TeaModel {
         } 
 
         /**
-         * createdAt.
+         * <p>The creation time of the run event.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2024-08-13T10:00:00Z</p>
          */
         public Builder createdAt(String createdAt) {
             this.createdAt = createdAt;
@@ -153,7 +156,10 @@ public class Event extends TeaModel {
         }
 
         /**
-         * deploymentId.
+         * <p>The job ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>00000000-0000-0000-0000-000000680003</p>
          */
         public Builder deploymentId(String deploymentId) {
             this.deploymentId = deploymentId;
@@ -161,7 +167,10 @@ public class Event extends TeaModel {
         }
 
         /**
-         * eventId.
+         * <p>The run event ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>00000000-0000-0000-0000-000000000001</p>
          */
         public Builder eventId(String eventId) {
             this.eventId = eventId;
@@ -169,7 +178,10 @@ public class Event extends TeaModel {
         }
 
         /**
-         * eventName.
+         * <p>The run event name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>STATE_TRANSITION_IS_COMPLETED</p>
          */
         public Builder eventName(String eventName) {
             this.eventName = eventName;
@@ -177,7 +189,10 @@ public class Event extends TeaModel {
         }
 
         /**
-         * jobId.
+         * <p>The job instance ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>00000000-0000-0000-0000-000000005043</p>
          */
         public Builder jobId(String jobId) {
             this.jobId = jobId;
@@ -185,7 +200,10 @@ public class Event extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The run event message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Job status transition completed</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -193,7 +211,10 @@ public class Event extends TeaModel {
         }
 
         /**
-         * namespace.
+         * <p>The project.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default-namespace</p>
          */
         public Builder namespace(String namespace) {
             this.namespace = namespace;
@@ -201,7 +222,10 @@ public class Event extends TeaModel {
         }
 
         /**
-         * workspace.
+         * <p>The workspace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>edcef******b4f</p>
          */
         public Builder workspace(String workspace) {
             this.workspace = workspace;

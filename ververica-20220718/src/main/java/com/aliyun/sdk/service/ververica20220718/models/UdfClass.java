@@ -93,7 +93,10 @@ public class UdfClass extends TeaModel {
         } 
 
         /**
-         * className.
+         * <p>The name of the class.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>myfunctionTest</p>
          */
         public Builder className(String className) {
             this.className = className;
@@ -101,7 +104,10 @@ public class UdfClass extends TeaModel {
         }
 
         /**
-         * classType.
+         * <p>The type of the class.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>UDF_TYPE_TABLE_AGGREGATE</p>
          */
         public Builder classType(String classType) {
             this.classType = classType;
@@ -109,7 +115,7 @@ public class UdfClass extends TeaModel {
         }
 
         /**
-         * functionNames.
+         * <p>The list of UDF names.</p>
          */
         public Builder functionNames(java.util.List<String> functionNames) {
             this.functionNames = functionNames;
@@ -117,7 +123,10 @@ public class UdfClass extends TeaModel {
         }
 
         /**
-         * udfArtifactName.
+         * <p>The name of the UDF JAR file.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>udfCollection.jar</p>
          */
         public Builder udfArtifactName(String udfArtifactName) {
             this.udfArtifactName = udfArtifactName;

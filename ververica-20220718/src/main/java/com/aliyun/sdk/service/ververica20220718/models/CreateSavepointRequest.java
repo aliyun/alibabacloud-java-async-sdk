@@ -118,7 +118,7 @@ public class CreateSavepointRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The namespace name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,7 +144,10 @@ public class CreateSavepointRequest extends Request {
         }
 
         /**
-         * <p>The description of the savepoint.</p>
+         * <p>The description of the job snapshot.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Retained for version upgrade</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("description", description);
@@ -155,8 +158,10 @@ public class CreateSavepointRequest extends Request {
         /**
          * <p>Specifies whether to use the native format mode. Valid values:</p>
          * <ul>
-         * <li>true: The native format mode is used.</li>
-         * <li>false: The native format mode is not used.</li>
+         * <li><p>true: Use.</p>
+         * </li>
+         * <li><p>false: Do not use.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

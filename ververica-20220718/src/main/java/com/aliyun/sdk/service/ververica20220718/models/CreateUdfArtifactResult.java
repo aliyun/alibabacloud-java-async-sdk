@@ -93,7 +93,7 @@ public class CreateUdfArtifactResult extends TeaModel {
         } 
 
         /**
-         * collidingClasses.
+         * <p>All classes in conflict.</p>
          */
         public Builder collidingClasses(java.util.List<UdfClass> collidingClasses) {
             this.collidingClasses = collidingClasses;
@@ -101,7 +101,10 @@ public class CreateUdfArtifactResult extends TeaModel {
         }
 
         /**
-         * createSuccess.
+         * <p>Indicates whether the JAR file was created.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder createSuccess(Boolean createSuccess) {
             this.createSuccess = createSuccess;
@@ -109,7 +112,10 @@ public class CreateUdfArtifactResult extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The message used to create the JAR file.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>“”</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -117,7 +123,7 @@ public class CreateUdfArtifactResult extends TeaModel {
         }
 
         /**
-         * udfArtifact.
+         * <p>The JAR file that you created.</p>
          */
         public Builder udfArtifact(UdfArtifact udfArtifact) {
             this.udfArtifact = udfArtifact;

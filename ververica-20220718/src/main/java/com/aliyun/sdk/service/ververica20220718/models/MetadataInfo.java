@@ -67,7 +67,10 @@ public class MetadataInfo extends TeaModel {
         } 
 
         /**
-         * key.
+         * <p>The metadata field.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>topic</p>
          */
         public Builder key(String key) {
             this.key = key;
@@ -75,7 +78,7 @@ public class MetadataInfo extends TeaModel {
         }
 
         /**
-         * virtual.
+         * <p>Specifies whether the metadata is read only.</p>
          */
         public Builder virtual(Boolean virtual) {
             this.virtual = virtual;

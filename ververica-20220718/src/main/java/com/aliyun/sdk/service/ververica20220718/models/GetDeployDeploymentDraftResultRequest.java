@@ -90,6 +90,7 @@ public class GetDeployDeploymentDraftResultRequest extends Request {
         } 
 
         /**
+         * <p>The namespace name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,6 +103,7 @@ public class GetDeployDeploymentDraftResultRequest extends Request {
         }
 
         /**
+         * <p>The ID of the asynchronous ticket. You can obtain the ID by submitting an asynchronous operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -114,6 +116,7 @@ public class GetDeployDeploymentDraftResultRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

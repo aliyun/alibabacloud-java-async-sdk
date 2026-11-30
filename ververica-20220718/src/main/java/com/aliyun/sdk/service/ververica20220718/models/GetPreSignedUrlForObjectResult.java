@@ -67,7 +67,10 @@ public class GetPreSignedUrlForObjectResult extends TeaModel {
         } 
 
         /**
-         * jarUrl.
+         * <p>The JAR storage path.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>oss://bucket/udfCollection.jar</p>
          */
         public Builder jarUrl(String jarUrl) {
             this.jarUrl = jarUrl;
@@ -75,7 +78,10 @@ public class GetPreSignedUrlForObjectResult extends TeaModel {
         }
 
         /**
-         * preSignedUrl.
+         * <p>The presigned URL.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://example-bucket.oss-cn-hangzhou.aliyuncs.com/example.jar?OSSAccessKeyId=LTAI5tDemo****Key1234&Expires=1794225600&Signature=demo****signature">https://example-bucket.oss-cn-hangzhou.aliyuncs.com/example.jar?OSSAccessKeyId=LTAI5tDemo****Key1234&amp;Expires=1794225600&amp;Signature=demo****signature</a></p>
          */
         public Builder preSignedUrl(String preSignedUrl) {
             this.preSignedUrl = preSignedUrl;

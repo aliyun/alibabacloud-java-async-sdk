@@ -104,6 +104,7 @@ public class UpdateDeploymentTargetRequest extends Request {
         } 
 
         /**
+         * <p>The name of the namespace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,6 +117,7 @@ public class UpdateDeploymentTargetRequest extends Request {
         }
 
         /**
+         * <p>The name of the deployment target.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -128,7 +130,7 @@ public class UpdateDeploymentTargetRequest extends Request {
         }
 
         /**
-         * body.
+         * <p>The resource specifications for the updated deployment target.</p>
          */
         public Builder body(ResourceSpec body) {
             this.putBodyParameter("body", body);
@@ -137,6 +139,7 @@ public class UpdateDeploymentTargetRequest extends Request {
         }
 
         /**
+         * <p>The ID of the workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

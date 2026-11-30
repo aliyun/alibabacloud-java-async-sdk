@@ -67,7 +67,7 @@ public class HotUpdateJobParams extends TeaModel {
         } 
 
         /**
-         * rescaleJobParam.
+         * <p>The dynamic update of resources.</p>
          */
         public Builder rescaleJobParam(RescaleJobParam rescaleJobParam) {
             this.rescaleJobParam = rescaleJobParam;
@@ -75,7 +75,7 @@ public class HotUpdateJobParams extends TeaModel {
         }
 
         /**
-         * updateJobConfigParam.
+         * <p>The dynamic update of runtime parameters.</p>
          */
         public Builder updateJobConfigParam(UpdateJobConfigParam updateJobConfigParam) {
             this.updateJobConfigParam = updateJobConfigParam;

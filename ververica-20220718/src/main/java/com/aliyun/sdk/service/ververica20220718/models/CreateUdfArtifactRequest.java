@@ -90,7 +90,7 @@ public class CreateUdfArtifactRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The project name. The default value is Workspace name-default (or Workspace name-default-ha for cross-zone workspaces). You can also choose More &gt; Add Project in the Actions column of the target workspace in the Realtime Compute for Apache Flink console to add a project, or call the ListEditableNamespace operation to query the projects on which you have edit permissions (the returned Namespace).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -103,7 +103,7 @@ public class CreateUdfArtifactRequest extends Request {
         }
 
         /**
-         * <p>The resource file of the UDF.</p>
+         * <p>The custom function resource file.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(UdfArtifact body) {
@@ -113,7 +113,7 @@ public class CreateUdfArtifactRequest extends Request {
         }
 
         /**
-         * <p>The workspace ID.</p>
+         * <p>The workspace ID. You can view the ID by choosing More &gt; Workspace Details for the target workspace in the Realtime Compute for Apache Flink console, or call the ListEditableNamespace operation to query the projects on which you have edit permissions (the returned WorkspaceId).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

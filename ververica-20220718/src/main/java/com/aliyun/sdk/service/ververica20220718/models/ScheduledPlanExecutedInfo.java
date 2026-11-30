@@ -223,7 +223,10 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
         } 
 
         /**
-         * createdAt.
+         * <p>The creation time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1723197248</p>
          */
         public Builder createdAt(String createdAt) {
             this.createdAt = createdAt;
@@ -231,7 +234,10 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
         }
 
         /**
-         * creator.
+         * <p>The creator.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>27846363877456****</p>
          */
         public Builder creator(String creator) {
             this.creator = creator;
@@ -239,7 +245,10 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
         }
 
         /**
-         * creatorName.
+         * <p>The creator name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>****@streamcompute.onaliyun.com</p>
          */
         public Builder creatorName(String creatorName) {
             this.creatorName = creatorName;
@@ -247,7 +256,10 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
         }
 
         /**
-         * deploymentId.
+         * <p>The job ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>00000000-0000-0000-0000-000000000001</p>
          */
         public Builder deploymentId(String deploymentId) {
             this.deploymentId = deploymentId;
@@ -255,7 +267,10 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
         }
 
         /**
-         * jobResourceUpgradingId.
+         * <p>The execution ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0e6d3bab-2277-4ed1-b573-9de6413d****</p>
          */
         public Builder jobResourceUpgradingId(String jobResourceUpgradingId) {
             this.jobResourceUpgradingId = jobResourceUpgradingId;
@@ -263,7 +278,10 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
         }
 
         /**
-         * modifiedAt.
+         * <p>The modification time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1723197248</p>
          */
         public Builder modifiedAt(String modifiedAt) {
             this.modifiedAt = modifiedAt;
@@ -271,7 +289,10 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
         }
 
         /**
-         * modifier.
+         * <p>The modifier.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>27846363877456****</p>
          */
         public Builder modifier(String modifier) {
             this.modifier = modifier;
@@ -279,7 +300,10 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
         }
 
         /**
-         * modifierName.
+         * <p>The modifier name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>****@streamcompute.onaliyun.com</p>
          */
         public Builder modifierName(String modifierName) {
             this.modifierName = modifierName;
@@ -287,7 +311,10 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
         }
 
         /**
-         * name.
+         * <p>The execution name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test-scheduled-plan</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -295,7 +322,10 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
         }
 
         /**
-         * namespace.
+         * <p>The namespace ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default-namespace</p>
          */
         public Builder namespace(String namespace) {
             this.namespace = namespace;
@@ -303,7 +333,10 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
         }
 
         /**
-         * origin.
+         * <p>The execution source.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SCHEDULED_PLAN</p>
          */
         public Builder origin(String origin) {
             this.origin = origin;
@@ -311,7 +344,10 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
         }
 
         /**
-         * originJobId.
+         * <p>The job instance ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>f8a2d5d9-9fc5-4273-bfcc-2a3cd354****</p>
          */
         public Builder originJobId(String originJobId) {
             this.originJobId = originJobId;
@@ -319,7 +355,7 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
         }
 
         /**
-         * status.
+         * <p>The job resource change status.</p>
          */
         public Builder status(ScheduledPlanExecutedStatus status) {
             this.status = status;
@@ -327,7 +363,10 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
         }
 
         /**
-         * workspace.
+         * <p>The workspace ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>edcef******b4f</p>
          */
         public Builder workspace(String workspace) {
             this.workspace = workspace;

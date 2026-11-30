@@ -106,7 +106,7 @@ public class LineageTable extends TeaModel {
         } 
 
         /**
-         * columns.
+         * <p>The information about columns.</p>
          */
         public Builder columns(java.util.List<LineageColumn> columns) {
             this.columns = columns;
@@ -114,7 +114,10 @@ public class LineageTable extends TeaModel {
         }
 
         /**
-         * id.
+         * <p>The table ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>434508</p>
          */
         public Builder id(String id) {
             this.id = id;
@@ -122,7 +125,10 @@ public class LineageTable extends TeaModel {
         }
 
         /**
-         * properties.
+         * <p>The information about the table. The information includes the user who creates the table, the user who modifies the table, and the creation time and modification time of the table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;createdAt&quot;:&quot;1794225600000&quot;,&quot;modifiedAt&quot;:&quot;1794225660000&quot;,&quot;creator&quot;:&quot;data-team&quot;,&quot;modifier&quot;:&quot;data-team&quot;}</p>
          */
         public Builder properties(java.util.Map<String, ?> properties) {
             this.properties = properties;
@@ -130,7 +136,10 @@ public class LineageTable extends TeaModel {
         }
 
         /**
-         * tableName.
+         * <p>The name of the table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>order-test</p>
          */
         public Builder tableName(String tableName) {
             this.tableName = tableName;
@@ -138,7 +147,10 @@ public class LineageTable extends TeaModel {
         }
 
         /**
-         * with.
+         * <p>The parameters of the table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;connector&quot;:&quot;kafka&quot;}</p>
          */
         public Builder with(java.util.Map<String, ?> with) {
             this.with = with;

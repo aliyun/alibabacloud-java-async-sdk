@@ -104,6 +104,7 @@ public class UpdateSessionClusterRequest extends Request {
         } 
 
         /**
+         * <p>The namespace name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,6 +117,7 @@ public class UpdateSessionClusterRequest extends Request {
         }
 
         /**
+         * <p>The name of the session cluster.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -128,7 +130,7 @@ public class UpdateSessionClusterRequest extends Request {
         }
 
         /**
-         * body.
+         * <p>The data structure representing the session cluster to be updated.</p>
          */
         public Builder body(SessionCluster body) {
             this.putBodyParameter("body", body);
@@ -137,6 +139,7 @@ public class UpdateSessionClusterRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

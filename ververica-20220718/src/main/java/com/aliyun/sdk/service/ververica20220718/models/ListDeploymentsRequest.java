@@ -216,7 +216,7 @@ public class ListDeploymentsRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The namespace name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -229,7 +229,7 @@ public class ListDeploymentsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the user who creates the deployment.</p>
+         * <p>The UID of the creator.</p>
          * 
          * <strong>example:</strong>
          * <p>183899668*******</p>
@@ -242,11 +242,6 @@ public class ListDeploymentsRequest extends Request {
 
         /**
          * <p>The execution mode of the deployment.</p>
-         * <p>Valid values:</p>
-         * <ul>
-         * <li>BATCH</li>
-         * <li>STREAMING</li>
-         * </ul>
          * 
          * <strong>example:</strong>
          * <p>STREAMING</p>
@@ -258,7 +253,7 @@ public class ListDeploymentsRequest extends Request {
         }
 
         /**
-         * <p>The tag key.</p>
+         * <p>The label name.</p>
          * 
          * <strong>example:</strong>
          * <p>key</p>
@@ -270,7 +265,7 @@ public class ListDeploymentsRequest extends Request {
         }
 
         /**
-         * <p>The tag value. Separate multiple values with semicolon (;).</p>
+         * <p>The label values. Separate multiple values with semicolons.</p>
          * 
          * <strong>example:</strong>
          * <p>value1,value2</p>
@@ -282,7 +277,7 @@ public class ListDeploymentsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the user who modifies the deployment.</p>
+         * <p>The UID of the modifier.</p>
          * 
          * <strong>example:</strong>
          * <p>183899668*******</p>
@@ -294,7 +289,7 @@ public class ListDeploymentsRequest extends Request {
         }
 
         /**
-         * <p>The name of the deployment.</p>
+         * <p>The deployment name.</p>
          * 
          * <strong>example:</strong>
          * <p>vvp_ds_0522</p>
@@ -306,7 +301,7 @@ public class ListDeploymentsRequest extends Request {
         }
 
         /**
-         * <p>The page number. Minimum value: 1. Default value: 1.</p>
+         * <p>The index of the requested page. Minimum value: 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -318,7 +313,7 @@ public class ListDeploymentsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: 1 to 100. Default value: 10.</p>
+         * <p>The number of elements on the requested page. Maximum value: 100. Minimum value: 1. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -330,7 +325,10 @@ public class ListDeploymentsRequest extends Request {
         }
 
         /**
-         * sortName.
+         * <p>The sorting method. Data can be returned in descending order of creation time or modification time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gmt_create</p>
          */
         public Builder sortName(String sortName) {
             this.putQueryParameter("sortName", sortName);
@@ -339,15 +337,7 @@ public class ListDeploymentsRequest extends Request {
         }
 
         /**
-         * <p>The latest status of the deployment.</p>
-         * <p>Valid values:</p>
-         * <ul>
-         * <li>CANCELLED</li>
-         * <li>FAILED</li>
-         * <li>RUNNING</li>
-         * <li>TRANSITIONING</li>
-         * <li>FINISHED</li>
-         * </ul>
+         * <p>The latest job status of the deployment.</p>
          * 
          * <strong>example:</strong>
          * <p>RUNNING</p>

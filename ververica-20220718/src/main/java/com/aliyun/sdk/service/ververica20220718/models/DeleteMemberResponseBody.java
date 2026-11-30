@@ -107,8 +107,10 @@ public class DeleteMemberResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was false, an error code was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>The business error code returned when success is false.</p>
+         * </li>
+         * <li><p>An empty value returned when success is true.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -121,8 +123,10 @@ public class DeleteMemberResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was false, an error message was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>The business error message returned when success is false.</p>
+         * </li>
+         * <li><p>An empty value returned when success is true.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -134,7 +138,7 @@ public class DeleteMemberResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.</p>
+         * <p>The business status code, which is uniformly 200. The success field indicates whether the business request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -156,7 +160,7 @@ public class DeleteMemberResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the business request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

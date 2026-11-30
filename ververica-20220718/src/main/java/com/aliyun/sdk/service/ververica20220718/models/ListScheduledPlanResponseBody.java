@@ -158,7 +158,7 @@ public class ListScheduledPlanResponseBody extends TeaModel {
         } 
 
         /**
-         * data.
+         * <p>The list of scheduled plans that meet the filter criteria. This parameter is returned only if the request is successful. If the request fails, this parameter is empty.</p>
          */
         public Builder data(java.util.List<ScheduledPlan> data) {
             this.data = data;
@@ -166,7 +166,10 @@ public class ListScheduledPlanResponseBody extends TeaModel {
         }
 
         /**
-         * errorCode.
+         * <p>The error code returned if the request fails. This parameter is empty if the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -174,7 +177,10 @@ public class ListScheduledPlanResponseBody extends TeaModel {
         }
 
         /**
-         * errorMessage.
+         * <p>The error message returned if the request fails. This parameter is empty if the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -182,7 +188,10 @@ public class ListScheduledPlanResponseBody extends TeaModel {
         }
 
         /**
-         * httpCode.
+         * <p>The HTTP status code. The value is always 200. Use the `success` parameter to determine if the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpCode(Integer httpCode) {
             this.httpCode = httpCode;
@@ -190,7 +199,10 @@ public class ListScheduledPlanResponseBody extends TeaModel {
         }
 
         /**
-         * pageIndex.
+         * <p>A paging parameter that specifies the page index to return.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageIndex(Integer pageIndex) {
             this.pageIndex = pageIndex;
@@ -198,7 +210,10 @@ public class ListScheduledPlanResponseBody extends TeaModel {
         }
 
         /**
-         * pageSize.
+         * <p>The number of entries on the returned page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -206,7 +221,10 @@ public class ListScheduledPlanResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -214,7 +232,10 @@ public class ListScheduledPlanResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -222,7 +243,10 @@ public class ListScheduledPlanResponseBody extends TeaModel {
         }
 
         /**
-         * totalSize.
+         * <p>The total number of entries that match the query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4</p>
          */
         public Builder totalSize(Integer totalSize) {
             this.totalSize = totalSize;

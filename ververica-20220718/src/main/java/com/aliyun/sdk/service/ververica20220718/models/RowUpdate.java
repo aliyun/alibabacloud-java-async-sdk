@@ -67,7 +67,7 @@ public class RowUpdate extends TeaModel {
         } 
 
         /**
-         * row.
+         * <p>The changed row data.</p>
          */
         public Builder row(Row row) {
             this.row = row;
@@ -75,7 +75,10 @@ public class RowUpdate extends TeaModel {
         }
 
         /**
-         * rowKind.
+         * <p>The change type of the row data.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ROW_KIND_INSERT</p>
          */
         public Builder rowKind(String rowKind) {
             this.rowKind = rowKind;

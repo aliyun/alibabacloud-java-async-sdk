@@ -197,7 +197,10 @@ public class Connector extends TeaModel {
         } 
 
         /**
-         * creator.
+         * <p>The ID of the user who creates the connector.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>183899668*******</p>
          */
         public Builder creator(String creator) {
             this.creator = creator;
@@ -205,7 +208,10 @@ public class Connector extends TeaModel {
         }
 
         /**
-         * creatorName.
+         * <p>The nickname of the user who creates the connector.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>userA</p>
          */
         public Builder creatorName(String creatorName) {
             this.creatorName = creatorName;
@@ -213,7 +219,7 @@ public class Connector extends TeaModel {
         }
 
         /**
-         * dependencies.
+         * <p>The additional dependency files.</p>
          */
         public Builder dependencies(java.util.List<String> dependencies) {
             this.dependencies = dependencies;
@@ -221,7 +227,10 @@ public class Connector extends TeaModel {
         }
 
         /**
-         * lookup.
+         * <p>Indicates whether the connector can be used as a lookup table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder lookup(Boolean lookup) {
             this.lookup = lookup;
@@ -229,7 +238,10 @@ public class Connector extends TeaModel {
         }
 
         /**
-         * modifier.
+         * <p>The ID of the user who modifies the connector.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>183899668*******</p>
          */
         public Builder modifier(String modifier) {
             this.modifier = modifier;
@@ -237,7 +249,10 @@ public class Connector extends TeaModel {
         }
 
         /**
-         * modifierName.
+         * <p>The nickname of the user who modifies the connector.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>userA</p>
          */
         public Builder modifierName(String modifierName) {
             this.modifierName = modifierName;
@@ -245,7 +260,10 @@ public class Connector extends TeaModel {
         }
 
         /**
-         * name.
+         * <p>The name of the connector.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>mysql-test</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -253,7 +271,7 @@ public class Connector extends TeaModel {
         }
 
         /**
-         * properties.
+         * <p>The parameter configurations.</p>
          */
         public Builder properties(java.util.List<Property> properties) {
             this.properties = properties;
@@ -261,7 +279,10 @@ public class Connector extends TeaModel {
         }
 
         /**
-         * sink.
+         * <p>Indicates whether the connector can be used as the sink.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder sink(Boolean sink) {
             this.sink = sink;
@@ -269,7 +290,10 @@ public class Connector extends TeaModel {
         }
 
         /**
-         * source.
+         * <p>Indicates whether the connector can be used as the source.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder source(Boolean source) {
             this.source = source;
@@ -277,7 +301,7 @@ public class Connector extends TeaModel {
         }
 
         /**
-         * supportedFormats.
+         * <p>The array of formats that are supported by the connector.</p>
          */
         public Builder supportedFormats(java.util.List<String> supportedFormats) {
             this.supportedFormats = supportedFormats;
@@ -285,7 +309,10 @@ public class Connector extends TeaModel {
         }
 
         /**
-         * type.
+         * <p>The type of the connector.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>mysql-test</p>
          */
         public Builder type(String type) {
             this.type = type;

@@ -90,7 +90,7 @@ public class GetMemberRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -103,7 +103,7 @@ public class GetMemberRequest extends Request {
         }
 
         /**
-         * <p>The display name of the member.</p>
+         * <p>The name of the member.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

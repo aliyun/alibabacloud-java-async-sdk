@@ -80,7 +80,10 @@ public class SessionClusterFailureInfo extends TeaModel {
         } 
 
         /**
-         * failedAt.
+         * <p>The failure time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1660120062</p>
          */
         public Builder failedAt(Long failedAt) {
             this.failedAt = failedAt;
@@ -88,7 +91,10 @@ public class SessionClusterFailureInfo extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The failure message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Session集群启动失败。</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -96,7 +102,10 @@ public class SessionClusterFailureInfo extends TeaModel {
         }
 
         /**
-         * reason.
+         * <p>The failure cause.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>KubernetesDeploymentNotProgressing</p>
          */
         public Builder reason(String reason) {
             this.reason = reason;

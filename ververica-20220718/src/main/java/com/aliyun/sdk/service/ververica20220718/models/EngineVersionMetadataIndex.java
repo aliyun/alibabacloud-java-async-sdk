@@ -67,7 +67,10 @@ public class EngineVersionMetadataIndex extends TeaModel {
         } 
 
         /**
-         * defaultEngineVersion.
+         * <p>The default engine version that is used for a deployment.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vvr-6.0.1-flink-1.15</p>
          */
         public Builder defaultEngineVersion(String defaultEngineVersion) {
             this.defaultEngineVersion = defaultEngineVersion;
@@ -75,7 +78,7 @@ public class EngineVersionMetadataIndex extends TeaModel {
         }
 
         /**
-         * engineVersionMetadata.
+         * <p>The information about all supported engine versions.</p>
          */
         public Builder engineVersionMetadata(java.util.List<EngineVersionMetadata> engineVersionMetadata) {
             this.engineVersionMetadata = engineVersionMetadata;

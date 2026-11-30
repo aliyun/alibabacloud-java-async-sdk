@@ -119,7 +119,7 @@ public class ListAutopilotTuningHistoriesResponseBody extends TeaModel {
         } 
 
         /**
-         * data.
+         * <p>The tuning history list result.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -127,7 +127,10 @@ public class ListAutopilotTuningHistoriesResponseBody extends TeaModel {
         }
 
         /**
-         * errorCode.
+         * <p>When success is false, this value is not empty and indicates the business error code. When success is true, this value is empty.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -135,7 +138,10 @@ public class ListAutopilotTuningHistoriesResponseBody extends TeaModel {
         }
 
         /**
-         * errorMessage.
+         * <p>When success is false, this value is not empty and indicates the business error message. When success is true, this value is empty.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -143,7 +149,10 @@ public class ListAutopilotTuningHistoriesResponseBody extends TeaModel {
         }
 
         /**
-         * httpCode.
+         * <p>The business status code, which is always 200. Use success to determine whether the business request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpCode(Integer httpCode) {
             this.httpCode = httpCode;
@@ -151,7 +160,10 @@ public class ListAutopilotTuningHistoriesResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +171,10 @@ public class ListAutopilotTuningHistoriesResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the business request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -251,7 +266,10 @@ public class ListAutopilotTuningHistoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * pageNumber.
+             * <p>The current page number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder pageNumber(Integer pageNumber) {
                 this.pageNumber = pageNumber;
@@ -259,7 +277,10 @@ public class ListAutopilotTuningHistoriesResponseBody extends TeaModel {
             }
 
             /**
-             * pageSize.
+             * <p>The number of entries per page.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>20</p>
              */
             public Builder pageSize(Integer pageSize) {
                 this.pageSize = pageSize;
@@ -267,7 +288,10 @@ public class ListAutopilotTuningHistoriesResponseBody extends TeaModel {
             }
 
             /**
-             * totalCount.
+             * <p>The total number of records.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>42</p>
              */
             public Builder totalCount(Integer totalCount) {
                 this.totalCount = totalCount;
@@ -275,7 +299,7 @@ public class ListAutopilotTuningHistoriesResponseBody extends TeaModel {
             }
 
             /**
-             * tuningHistories.
+             * <p>The list of tuning history records.</p>
              */
             public Builder tuningHistories(java.util.List<TuningHistory> tuningHistories) {
                 this.tuningHistories = tuningHistories;

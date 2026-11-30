@@ -104,7 +104,7 @@ public class GenerateResourcePlanWithFlinkConfAsyncRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The namespace name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -117,7 +117,7 @@ public class GenerateResourcePlanWithFlinkConfAsyncRequest extends Request {
         }
 
         /**
-         * <p>The deployment ID, which is the unique identifier of the deployment.</p>
+         * <p>The unique identifier of the deployment.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,7 +130,7 @@ public class GenerateResourcePlanWithFlinkConfAsyncRequest extends Request {
         }
 
         /**
-         * <p>The Flink configuration that is used to generate a resource plan.</p>
+         * <p>The Flink configuration required to generate the resource plan.</p>
          */
         public Builder body(java.util.Map<String, ?> body) {
             this.putBodyParameter("body", body);

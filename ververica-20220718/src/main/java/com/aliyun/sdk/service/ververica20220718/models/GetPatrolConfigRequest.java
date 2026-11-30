@@ -75,6 +75,7 @@ public class GetPatrolConfigRequest extends Request {
         } 
 
         /**
+         * <p>The project name. The default value is &quot;Workspace name-default&quot; (&quot;Workspace name-default-ha&quot; for cross-zone workspaces). You can also choose <strong>More</strong> &gt; <strong>Add Project</strong> in the Actions column of the target workspace in the Realtime Compute for Apache Flink console to add a project, or call the ListEditableNamespace operation to query the projects that you have permissions to edit. The Namespace parameter is returned.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,6 +88,7 @@ public class GetPatrolConfigRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID. You can view the ID by choosing <strong>More</strong> &gt; <strong>Workspace Details</strong> for the target workspace in the Realtime Compute for Apache Flink console, or call the ListEditableNamespace operation to query the projects that you have permissions to edit. The WorkspaceId parameter is returned.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

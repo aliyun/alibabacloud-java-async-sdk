@@ -80,7 +80,10 @@ public class SavepointFailure extends TeaModel {
         } 
 
         /**
-         * failedAt.
+         * <p>The time when the deployment fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1655006835</p>
          */
         public Builder failedAt(Long failedAt) {
             this.failedAt = failedAt;
@@ -88,7 +91,10 @@ public class SavepointFailure extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The failure information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>create savepoint failed</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -96,7 +102,10 @@ public class SavepointFailure extends TeaModel {
         }
 
         /**
-         * reason.
+         * <p>The reason for the failure.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>IO Exception</p>
          */
         public Builder reason(String reason) {
             this.reason = reason;

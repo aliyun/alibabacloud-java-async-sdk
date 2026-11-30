@@ -119,7 +119,7 @@ public class GetPreSignedUrlForPutObjectResponseBody extends TeaModel {
         } 
 
         /**
-         * data.
+         * <p>The file upload URL.</p>
          */
         public Builder data(GetPreSignedUrlForObjectResult data) {
             this.data = data;
@@ -127,7 +127,10 @@ public class GetPreSignedUrlForPutObjectResponseBody extends TeaModel {
         }
 
         /**
-         * errorCode.
+         * <p>The business error code. This parameter is not empty when success is false, and is empty when success is true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>990301</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -135,7 +138,10 @@ public class GetPreSignedUrlForPutObjectResponseBody extends TeaModel {
         }
 
         /**
-         * errorMessage.
+         * <p>The business error message. This parameter is not empty when success is false, and is empty when success is true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>The file does not exist</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -143,7 +149,10 @@ public class GetPreSignedUrlForPutObjectResponseBody extends TeaModel {
         }
 
         /**
-         * httpCode.
+         * <p>The business status code, which is always 200. The success parameter indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpCode(Integer httpCode) {
             this.httpCode = httpCode;
@@ -151,7 +160,10 @@ public class GetPreSignedUrlForPutObjectResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +171,7 @@ public class GetPreSignedUrlForPutObjectResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the request is successful.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

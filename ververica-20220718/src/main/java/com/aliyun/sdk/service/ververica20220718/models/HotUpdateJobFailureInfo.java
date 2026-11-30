@@ -80,7 +80,10 @@ public class HotUpdateJobFailureInfo extends TeaModel {
         } 
 
         /**
-         * failureSeverity.
+         * <p>The error severity.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>LOW</p>
          */
         public Builder failureSeverity(String failureSeverity) {
             this.failureSeverity = failureSeverity;
@@ -88,7 +91,10 @@ public class HotUpdateJobFailureInfo extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>“”</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -96,7 +102,10 @@ public class HotUpdateJobFailureInfo extends TeaModel {
         }
 
         /**
-         * reason.
+         * <p>The error cause.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>“”</p>
          */
         public Builder reason(String reason) {
             this.reason = reason;

@@ -159,8 +159,10 @@ public class ListSavepointsResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was true, a list of savepoints was returned.</li>
-         * <li>If the value of success was false, a null value was returned.</li>
+         * <li><p>If success is true, a list of snapshots that meet the query conditions is returned.</p>
+         * </li>
+         * <li><p>If success is false, an empty value is returned.</p>
+         * </li>
          * </ul>
          */
         public Builder data(java.util.List<Savepoint> data) {
@@ -170,8 +172,10 @@ public class ListSavepointsResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was false, an error code was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>If success is false, the error code is returned.</p>
+         * </li>
+         * <li><p>If success is true, an empty value is returned.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -184,8 +188,10 @@ public class ListSavepointsResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was false, an error message was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>If success is false, the error message is returned.</p>
+         * </li>
+         * <li><p>If success is true, an empty value is returned.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -197,7 +203,7 @@ public class ListSavepointsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The value was fixed to 200.</p>
+         * <p>The HTTP status code. Fixed value: 200.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -241,7 +247,7 @@ public class ListSavepointsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -252,7 +258,7 @@ public class ListSavepointsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

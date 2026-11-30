@@ -89,6 +89,7 @@ public class CreateScheduledPlanRequest extends Request {
         } 
 
         /**
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -101,7 +102,7 @@ public class CreateScheduledPlanRequest extends Request {
         }
 
         /**
-         * body.
+         * <p>The data structure that represents the scheduled plan to be created.</p>
          */
         public Builder body(ScheduledPlan body) {
             this.putBodyParameter("body", body);
@@ -110,6 +111,7 @@ public class CreateScheduledPlanRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

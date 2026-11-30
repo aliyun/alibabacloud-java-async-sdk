@@ -54,7 +54,10 @@ public class Cell extends TeaModel {
         } 
 
         /**
-         * value.
+         * <p>The string value of the cell.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Alice</p>
          */
         public Builder value(String value) {
             this.value = value;

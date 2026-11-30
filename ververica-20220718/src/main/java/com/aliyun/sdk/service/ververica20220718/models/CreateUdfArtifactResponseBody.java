@@ -119,7 +119,7 @@ public class CreateUdfArtifactResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The result of creating an artifact configuration for the UDF.</p>
+         * <p>The result of creating the custom function file.</p>
          */
         public Builder data(CreateUdfArtifactResult data) {
             this.data = data;
@@ -128,8 +128,10 @@ public class CreateUdfArtifactResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was false, an error code was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>If success is false, a business error code is returned.</p>
+         * </li>
+         * <li><p>If success is true, null is returned.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -142,8 +144,10 @@ public class CreateUdfArtifactResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was false, an error message was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>If success is false, a business error message is returned.</p>
+         * </li>
+         * <li><p>If success is true, null is returned.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -155,7 +159,7 @@ public class CreateUdfArtifactResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.</p>
+         * <p>The business status code, which is always 200. The success field indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -177,7 +181,7 @@ public class CreateUdfArtifactResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>

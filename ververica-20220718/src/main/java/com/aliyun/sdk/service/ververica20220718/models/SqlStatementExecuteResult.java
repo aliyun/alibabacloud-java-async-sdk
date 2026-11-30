@@ -80,7 +80,7 @@ public class SqlStatementExecuteResult extends TeaModel {
         } 
 
         /**
-         * errorDetails.
+         * <p>The error details returned.</p>
          */
         public Builder errorDetails(ErrorDetails errorDetails) {
             this.errorDetails = errorDetails;
@@ -88,7 +88,10 @@ public class SqlStatementExecuteResult extends TeaModel {
         }
 
         /**
-         * executeSuccess.
+         * <p>Indicates whether the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder executeSuccess(Boolean executeSuccess) {
             this.executeSuccess = executeSuccess;
@@ -96,7 +99,10 @@ public class SqlStatementExecuteResult extends TeaModel {
         }
 
         /**
-         * statement.
+         * <p>The statement that was executed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>“show create table order”</p>
          */
         public Builder statement(String statement) {
             this.statement = statement;

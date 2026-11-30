@@ -89,7 +89,7 @@ public class UpdateMemberRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The name of the project workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class UpdateMemberRequest extends Request {
         }
 
         /**
-         * <p>The permission information about the member.</p>
+         * <p>The details of the member authorization information.</p>
          */
         public Builder body(Member body) {
             this.putBodyParameter("body", body);

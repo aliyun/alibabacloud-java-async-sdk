@@ -133,6 +133,7 @@ public class GetDeploymentsByLabelRequest extends Request {
         } 
 
         /**
+         * <p>The namespace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -145,7 +146,10 @@ public class GetDeploymentsByLabelRequest extends Request {
         }
 
         /**
-         * ignoreJobSummary.
+         * <p>Specifies whether to ignore the job summary information (such as jobName and status) in the response and return only the JobId to improve performance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder ignoreJobSummary(Boolean ignoreJobSummary) {
             this.putQueryParameter("ignoreJobSummary", ignoreJobSummary);
@@ -154,7 +158,10 @@ public class GetDeploymentsByLabelRequest extends Request {
         }
 
         /**
-         * ignoreResourceSetting.
+         * <p>Specifies whether to ignore the resource configuration information (such as parallelism and the number of CUs) to reduce the response data size.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder ignoreResourceSetting(Boolean ignoreResourceSetting) {
             this.putQueryParameter("ignoreResourceSetting", ignoreResourceSetting);
@@ -163,6 +170,7 @@ public class GetDeploymentsByLabelRequest extends Request {
         }
 
         /**
+         * <p>The label key used for label filtering.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -175,6 +183,7 @@ public class GetDeploymentsByLabelRequest extends Request {
         }
 
         /**
+         * <p>The label value. Multiple values can be separated by commas (,) to indicate an OR relationship.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -187,6 +196,7 @@ public class GetDeploymentsByLabelRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

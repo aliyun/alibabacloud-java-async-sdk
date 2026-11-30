@@ -93,7 +93,7 @@ public class AsyncDraftValidateResult extends TeaModel {
         } 
 
         /**
-         * draftValidationDetail.
+         * <p>The detailed results of the deep check for the job draft.</p>
          */
         public Builder draftValidationDetail(DraftValidationDetail draftValidationDetail) {
             this.draftValidationDetail = draftValidationDetail;
@@ -101,7 +101,10 @@ public class AsyncDraftValidateResult extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The result message of the deep check for the job draft.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Validation error: SQL validate failed</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -109,7 +112,7 @@ public class AsyncDraftValidateResult extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the deep check for the job draft was successful.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -117,7 +120,10 @@ public class AsyncDraftValidateResult extends TeaModel {
         }
 
         /**
-         * ticketStatus.
+         * <p>The status of the asynchronous check task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>FINISHED</p>
          */
         public Builder ticketStatus(String ticketStatus) {
             this.ticketStatus = ticketStatus;

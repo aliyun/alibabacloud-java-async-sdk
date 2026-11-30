@@ -108,7 +108,7 @@ public class SqlStatementWithContext extends TeaModel {
         } 
 
         /**
-         * additionalDependencies.
+         * <p>The additional dependencies.</p>
          */
         public Builder additionalDependencies(java.util.List<String> additionalDependencies) {
             this.additionalDependencies = additionalDependencies;
@@ -116,7 +116,11 @@ public class SqlStatementWithContext extends TeaModel {
         }
 
         /**
+         * <p>Specifies whether the job is a batch job.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder batchMode(Boolean batchMode) {
             this.batchMode = batchMode;
@@ -124,7 +128,10 @@ public class SqlStatementWithContext extends TeaModel {
         }
 
         /**
-         * flinkConfiguration.
+         * <p>The Flink configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;execution.checkpointing.interval&quot;:&quot;180s&quot;}</p>
          */
         public Builder flinkConfiguration(java.util.Map<String, ?> flinkConfiguration) {
             this.flinkConfiguration = flinkConfiguration;
@@ -132,7 +139,16 @@ public class SqlStatementWithContext extends TeaModel {
         }
 
         /**
+         * <p>The code content.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CREATE TEMPORARY TABLE datagen_source (
+         *     name VARCHAR,
+         *     score BIGINT
+         * ) WITH (
+         *    &quot;connector&quot; = &quot;datagen&quot;
+         * );</p>
          */
         public Builder statement(String statement) {
             this.statement = statement;
@@ -140,7 +156,10 @@ public class SqlStatementWithContext extends TeaModel {
         }
 
         /**
-         * versionName.
+         * <p>The DPI engine version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vvr-8.0.6-flink-1.17</p>
          */
         public Builder versionName(String versionName) {
             this.versionName = versionName;

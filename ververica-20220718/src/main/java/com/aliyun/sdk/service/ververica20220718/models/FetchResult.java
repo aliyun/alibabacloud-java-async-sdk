@@ -80,7 +80,10 @@ public class FetchResult extends TeaModel {
         } 
 
         /**
-         * resultMessage.
+         * <p>The message returned when retrieving the query result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>查询结果获取成功。</p>
          */
         public Builder resultMessage(String resultMessage) {
             this.resultMessage = resultMessage;
@@ -88,7 +91,10 @@ public class FetchResult extends TeaModel {
         }
 
         /**
-         * resultType.
+         * <p>The type of the query result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>RESULT_TYPE_FINISHED</p>
          */
         public Builder resultType(String resultType) {
             this.resultType = resultType;
@@ -96,7 +102,7 @@ public class FetchResult extends TeaModel {
         }
 
         /**
-         * tableResults.
+         * <p>The list of result tables in the query result.</p>
          */
         public Builder tableResults(java.util.List<TableResult> tableResults) {
             this.tableResults = tableResults;

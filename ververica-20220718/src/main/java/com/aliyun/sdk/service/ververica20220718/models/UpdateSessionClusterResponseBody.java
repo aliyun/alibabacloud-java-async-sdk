@@ -119,7 +119,7 @@ public class UpdateSessionClusterResponseBody extends TeaModel {
         } 
 
         /**
-         * data.
+         * <p>The data structure representing the session cluster to be updated.</p>
          */
         public Builder data(SessionCluster data) {
             this.data = data;
@@ -127,7 +127,10 @@ public class UpdateSessionClusterResponseBody extends TeaModel {
         }
 
         /**
-         * errorCode.
+         * <p>The business error code. This parameter is not empty when success is set to false, and is empty when success is set to true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -135,7 +138,10 @@ public class UpdateSessionClusterResponseBody extends TeaModel {
         }
 
         /**
-         * errorMessage.
+         * <p>The business error message. This parameter is not empty when success is set to false, and is empty when success is set to true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -143,7 +149,10 @@ public class UpdateSessionClusterResponseBody extends TeaModel {
         }
 
         /**
-         * httpCode.
+         * <p>The business status code, which is always 200. The success field indicates whether the business request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpCode(Integer httpCode) {
             this.httpCode = httpCode;
@@ -151,7 +160,10 @@ public class UpdateSessionClusterResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1EF03B0C-F44F-47AD-BB48-D002D0F7B8C9</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +171,10 @@ public class UpdateSessionClusterResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the business request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

@@ -90,7 +90,7 @@ public class CreateVariableRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -103,7 +103,7 @@ public class CreateVariableRequest extends Request {
         }
 
         /**
-         * <p>The parameter that is used to create the variable.</p>
+         * <p>The data content for creating a variable.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(Variable body) {

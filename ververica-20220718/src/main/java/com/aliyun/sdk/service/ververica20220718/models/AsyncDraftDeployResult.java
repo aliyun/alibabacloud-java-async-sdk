@@ -106,7 +106,7 @@ public class AsyncDraftDeployResult extends TeaModel {
         } 
 
         /**
-         * artifactValidationDetail.
+         * <p>The verification result of the SQL syntax.</p>
          */
         public Builder artifactValidationDetail(ValidateStatementResult artifactValidationDetail) {
             this.artifactValidationDetail = artifactValidationDetail;
@@ -114,7 +114,10 @@ public class AsyncDraftDeployResult extends TeaModel {
         }
 
         /**
-         * deploymentId.
+         * <p>The deployment ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</p>
          */
         public Builder deploymentId(String deploymentId) {
             this.deploymentId = deploymentId;
@@ -122,7 +125,10 @@ public class AsyncDraftDeployResult extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The information about the deployment result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;Validation error: SQL validate failed&quot;</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -130,7 +136,10 @@ public class AsyncDraftDeployResult extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -138,7 +147,10 @@ public class AsyncDraftDeployResult extends TeaModel {
         }
 
         /**
-         * ticketStatus.
+         * <p>The state of the execution.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>FINISHED</p>
          */
         public Builder ticketStatus(String ticketStatus) {
             this.ticketStatus = ticketStatus;

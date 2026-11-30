@@ -103,6 +103,7 @@ public class GetFolderRequest extends Request {
         } 
 
         /**
+         * <p>The name of the project workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +116,10 @@ public class GetFolderRequest extends Request {
         }
 
         /**
-         * folderId.
+         * <p>The folder ID. If this parameter is left empty, the root folder is returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>89097</p>
          */
         public Builder folderId(String folderId) {
             this.putQueryParameter("folderId", folderId);
@@ -124,7 +128,10 @@ public class GetFolderRequest extends Request {
         }
 
         /**
-         * rootType.
+         * <p>The folder type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DEVELOPMENT</p>
          */
         public Builder rootType(String rootType) {
             this.putQueryParameter("rootType", rootType);
@@ -133,6 +140,7 @@ public class GetFolderRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID. You can view the ID by clicking <strong>More</strong> &gt; <strong>Workspace Details</strong> for the target workspace in the Realtime Compute console, or call the ListEditableNamespace operation to query project workspaces where you have edit permissions. The returned parameter is WorkspaceId.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

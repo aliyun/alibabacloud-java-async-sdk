@@ -90,6 +90,7 @@ public class GetHotUpdateJobResultRequest extends Request {
         } 
 
         /**
+         * <p>The name of the namespace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,6 +103,7 @@ public class GetHotUpdateJobResultRequest extends Request {
         }
 
         /**
+         * <p>The dynamic update ID. You can obtain this ID after you call the HotUpdateJob operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -114,6 +116,7 @@ public class GetHotUpdateJobResultRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

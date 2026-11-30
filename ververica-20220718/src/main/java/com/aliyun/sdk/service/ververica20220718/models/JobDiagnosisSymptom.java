@@ -80,7 +80,10 @@ public class JobDiagnosisSymptom extends TeaModel {
         } 
 
         /**
-         * description.
+         * <p>The diagnostic result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>JM资源配置过低导致作业启动慢</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -88,7 +91,10 @@ public class JobDiagnosisSymptom extends TeaModel {
         }
 
         /**
-         * name.
+         * <p>The diagnostic task name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>启动速度分析</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -96,7 +102,10 @@ public class JobDiagnosisSymptom extends TeaModel {
         }
 
         /**
-         * recommendation.
+         * <p>The fixing suggestions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>将 JOBManager 内存从 1Gi 改为 4Gi</p>
          */
         public Builder recommendation(String recommendation) {
             this.recommendation = recommendation;

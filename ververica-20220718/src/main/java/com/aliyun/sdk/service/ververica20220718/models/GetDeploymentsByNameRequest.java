@@ -118,6 +118,7 @@ public class GetDeploymentsByNameRequest extends Request {
         } 
 
         /**
+         * <p>The project name. The default value is in the &quot;Workspace name-default&quot; format. For cross-zone workspaces, the default value is in the &quot;Workspace name-default-ha&quot; format. You can also choose <strong>More</strong> &gt; <strong>Add Project</strong> in the Actions column of the target workspace in the Realtime Compute for Apache Flink console to add a project, or call the ListEditableNamespace operation to query projects on which you have edit permissions. The returned parameter is Namespace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,6 +131,7 @@ public class GetDeploymentsByNameRequest extends Request {
         }
 
         /**
+         * <p>The name of the deployment.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -142,7 +144,10 @@ public class GetDeploymentsByNameRequest extends Request {
         }
 
         /**
-         * ignoreJobSummary.
+         * <p>Specifies whether to ignore the job summary information, such as jobName and status, in the response and return only the JobId to improve performance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder ignoreJobSummary(Boolean ignoreJobSummary) {
             this.putQueryParameter("ignoreJobSummary", ignoreJobSummary);
@@ -151,7 +156,10 @@ public class GetDeploymentsByNameRequest extends Request {
         }
 
         /**
-         * ignoreResourceSetting.
+         * <p>Specifies whether to ignore the resource configuration information, such as parallelism and the number of CUs, to reduce the response data size.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder ignoreResourceSetting(Boolean ignoreResourceSetting) {
             this.putQueryParameter("ignoreResourceSetting", ignoreResourceSetting);
@@ -160,6 +168,7 @@ public class GetDeploymentsByNameRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID. You can view the ID by choosing <strong>More</strong> &gt; <strong>Workspace Details</strong> for the target workspace in the Realtime Compute for Apache Flink console, or call the ListEditableNamespace operation to query the projects on which you have edit permissions. The returned parameter is WorkspaceId.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

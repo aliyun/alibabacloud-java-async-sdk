@@ -90,7 +90,7 @@ public class GetSavepointRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -103,7 +103,7 @@ public class GetSavepointRequest extends Request {
         }
 
         /**
-         * <p>The savepoint ID.</p>
+         * <p>The ID of the savepoint or system checkpoint.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

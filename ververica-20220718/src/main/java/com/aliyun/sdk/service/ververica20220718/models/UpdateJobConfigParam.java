@@ -54,7 +54,10 @@ public class UpdateJobConfigParam extends TeaModel {
         } 
 
         /**
-         * newFlinkConf.
+         * <p>The job parameter settings.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;table.exec.parallelism：4&quot;}</p>
          */
         public Builder newFlinkConf(java.util.Map<String, ?> newFlinkConf) {
             this.newFlinkConf = newFlinkConf;

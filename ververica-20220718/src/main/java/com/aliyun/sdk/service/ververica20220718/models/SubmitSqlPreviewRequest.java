@@ -128,7 +128,7 @@ public class SubmitSqlPreviewRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>test-session</p>
+         * <p>sessioncluster-test</p>
          */
         public Builder sessionClusterName(String sessionClusterName) {
             this.putQueryParameter("sessionClusterName", sessionClusterName);
@@ -140,7 +140,7 @@ public class SubmitSqlPreviewRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>a14bd5d90a****</p>
+         * <p>aaych***uijn</p>
          */
         public Builder workspace(String workspace) {
             this.putHeaderParameter("workspace", workspace);

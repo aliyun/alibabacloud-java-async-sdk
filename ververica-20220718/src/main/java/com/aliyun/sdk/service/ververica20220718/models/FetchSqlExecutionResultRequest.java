@@ -87,7 +87,10 @@ public class FetchSqlExecutionResultRequest extends Request {
         } 
 
         /**
-         * namespace.
+         * <p>The name of the project.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default-namespace</p>
          */
         public Builder namespace(String namespace) {
             this.putPathParameter("namespace", namespace);
@@ -96,7 +99,10 @@ public class FetchSqlExecutionResultRequest extends Request {
         }
 
         /**
-         * sqlExecutionId.
+         * <p>The unique ID of the SQL query execution result. This ID is returned by the StartSqlExecution operation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>exec-sql-20250405abc</p>
          */
         public Builder sqlExecutionId(String sqlExecutionId) {
             this.putPathParameter("sqlExecutionId", sqlExecutionId);
@@ -105,7 +111,10 @@ public class FetchSqlExecutionResultRequest extends Request {
         }
 
         /**
-         * workspace.
+         * <p>The workspace ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>a14bd5d90a****</p>
          */
         public Builder workspace(String workspace) {
             this.putHeaderParameter("workspace", workspace);

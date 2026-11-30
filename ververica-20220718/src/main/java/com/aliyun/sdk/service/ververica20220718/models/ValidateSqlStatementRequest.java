@@ -90,7 +90,7 @@ public class ValidateSqlStatementRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -103,7 +103,7 @@ public class ValidateSqlStatementRequest extends Request {
         }
 
         /**
-         * <p>The content of the code that you want to verify.</p>
+         * <p>The SQL content to be validated.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(SqlStatementWithContext body) {

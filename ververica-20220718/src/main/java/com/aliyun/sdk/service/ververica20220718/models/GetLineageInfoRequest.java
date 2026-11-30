@@ -74,7 +74,7 @@ public class GetLineageInfoRequest extends Request {
         } 
 
         /**
-         * <p>The parameters about the lineage information.</p>
+         * <p>The parameter struct for lineage information.</p>
          */
         public Builder body(GetLineageInfoParams body) {
             this.putBodyParameter("body", body);

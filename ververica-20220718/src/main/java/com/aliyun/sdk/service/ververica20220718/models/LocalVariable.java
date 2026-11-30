@@ -67,7 +67,10 @@ public class LocalVariable extends TeaModel {
         } 
 
         /**
-         * name.
+         * <p>The name of the variable.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -75,7 +78,10 @@ public class LocalVariable extends TeaModel {
         }
 
         /**
-         * value.
+         * <p>The value of the variable.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>datagen</p>
          */
         public Builder value(String value) {
             this.value = value;

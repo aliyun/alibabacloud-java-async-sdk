@@ -88,7 +88,10 @@ public class StartSqlExecutionRequest extends Request {
         } 
 
         /**
-         * namespace.
+         * <p>The namespace name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default-namespace</p>
          */
         public Builder namespace(String namespace) {
             this.putPathParameter("namespace", namespace);
@@ -97,7 +100,7 @@ public class StartSqlExecutionRequest extends Request {
         }
 
         /**
-         * body.
+         * <p>The request body, which contains the SQL content to execute and description information.</p>
          */
         public Builder body(StartSqlExecutionBody body) {
             this.putBodyParameter("body", body);
@@ -106,6 +109,7 @@ public class StartSqlExecutionRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

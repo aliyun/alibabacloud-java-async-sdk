@@ -275,7 +275,7 @@ public class DeploymentDraft extends TeaModel {
         } 
 
         /**
-         * artifact.
+         * <p>The artifact. Supported types include SQLSCRIPT and CDCYAML.</p>
          */
         public Builder artifact(Artifact artifact) {
             this.artifact = artifact;
@@ -283,7 +283,10 @@ public class DeploymentDraft extends TeaModel {
         }
 
         /**
-         * createdAt.
+         * <p>Output only. The creation time, represented as a Unix timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1723537978</p>
          */
         public Builder createdAt(Long createdAt) {
             this.createdAt = createdAt;
@@ -291,7 +294,10 @@ public class DeploymentDraft extends TeaModel {
         }
 
         /**
-         * creator.
+         * <p>Output only. The ID of the creator.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>27846363877456****</p>
          */
         public Builder creator(String creator) {
             this.creator = creator;
@@ -299,7 +305,10 @@ public class DeploymentDraft extends TeaModel {
         }
 
         /**
-         * creatorName.
+         * <p>Output only. The name of the creator.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>****@streamcompute.onaliyun.com</p>
          */
         public Builder creatorName(String creatorName) {
             this.creatorName = creatorName;
@@ -307,7 +316,10 @@ public class DeploymentDraft extends TeaModel {
         }
 
         /**
-         * deploymentDraftId.
+         * <p>The deployment draft ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>00000000-0000-0000-0000-00000012****</p>
          */
         public Builder deploymentDraftId(String deploymentDraftId) {
             this.deploymentDraftId = deploymentDraftId;
@@ -315,7 +327,10 @@ public class DeploymentDraft extends TeaModel {
         }
 
         /**
-         * engineVersion.
+         * <p>The engine version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vvr-6.0.7-flink-1.15</p>
          */
         public Builder engineVersion(String engineVersion) {
             this.engineVersion = engineVersion;
@@ -323,7 +338,10 @@ public class DeploymentDraft extends TeaModel {
         }
 
         /**
-         * executionMode.
+         * <p>The execution mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>STREAMING</p>
          */
         public Builder executionMode(String executionMode) {
             this.executionMode = executionMode;
@@ -331,7 +349,10 @@ public class DeploymentDraft extends TeaModel {
         }
 
         /**
-         * labels.
+         * <p>Key-value pairs to apply as labels.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;environment&quot;:&quot;production&quot;}</p>
          */
         public Builder labels(java.util.Map<String, ?> labels) {
             this.labels = labels;
@@ -339,7 +360,7 @@ public class DeploymentDraft extends TeaModel {
         }
 
         /**
-         * localVariables.
+         * <p>The local variables.</p>
          */
         public Builder localVariables(java.util.List<LocalVariable> localVariables) {
             this.localVariables = localVariables;
@@ -347,7 +368,7 @@ public class DeploymentDraft extends TeaModel {
         }
 
         /**
-         * lock.
+         * <p>The deployment draft lock.</p>
          */
         public Builder lock(Lock lock) {
             this.lock = lock;
@@ -355,7 +376,10 @@ public class DeploymentDraft extends TeaModel {
         }
 
         /**
-         * modifiedAt.
+         * <p>Output only. The modification time, represented as a Unix timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1723537978</p>
          */
         public Builder modifiedAt(Long modifiedAt) {
             this.modifiedAt = modifiedAt;
@@ -363,7 +387,10 @@ public class DeploymentDraft extends TeaModel {
         }
 
         /**
-         * modifier.
+         * <p>Output only. The ID of the modifier.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>27846363877456****</p>
          */
         public Builder modifier(String modifier) {
             this.modifier = modifier;
@@ -371,7 +398,10 @@ public class DeploymentDraft extends TeaModel {
         }
 
         /**
-         * modifierName.
+         * <p>Output only. The name of the modifier.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>****@streamcompute.onaliyun.com</p>
          */
         public Builder modifierName(String modifierName) {
             this.modifierName = modifierName;
@@ -379,7 +409,10 @@ public class DeploymentDraft extends TeaModel {
         }
 
         /**
-         * name.
+         * <p>The deployment draft name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test-draft</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -387,7 +420,10 @@ public class DeploymentDraft extends TeaModel {
         }
 
         /**
-         * namespace.
+         * <p>The namespace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default-namespace</p>
          */
         public Builder namespace(String namespace) {
             this.namespace = namespace;
@@ -395,7 +431,10 @@ public class DeploymentDraft extends TeaModel {
         }
 
         /**
-         * parentId.
+         * <p>The parent ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>00000000-0000-0000-0000-00000013****</p>
          */
         public Builder parentId(String parentId) {
             this.parentId = parentId;
@@ -403,7 +442,10 @@ public class DeploymentDraft extends TeaModel {
         }
 
         /**
-         * referencedDeploymentId.
+         * <p>The referenced deployment ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>00000000-0000-0000-0000-0000012312****</p>
          */
         public Builder referencedDeploymentId(String referencedDeploymentId) {
             this.referencedDeploymentId = referencedDeploymentId;
@@ -411,7 +453,10 @@ public class DeploymentDraft extends TeaModel {
         }
 
         /**
-         * workspace.
+         * <p>The workspace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>edcef******b4f</p>
          */
         public Builder workspace(String workspace) {
             this.workspace = workspace;

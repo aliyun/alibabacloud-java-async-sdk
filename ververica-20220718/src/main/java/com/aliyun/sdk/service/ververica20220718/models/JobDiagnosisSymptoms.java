@@ -119,7 +119,7 @@ public class JobDiagnosisSymptoms extends TeaModel {
         } 
 
         /**
-         * autopilot.
+         * <p>Job resource diagnosis.</p>
          */
         public Builder autopilot(JobDiagnosisSymptom autopilot) {
             this.autopilot = autopilot;
@@ -127,7 +127,7 @@ public class JobDiagnosisSymptoms extends TeaModel {
         }
 
         /**
-         * others.
+         * <p>Other namespace diagnosis.</p>
          */
         public Builder others(java.util.List<JobDiagnosisSymptom> others) {
             this.others = others;
@@ -135,7 +135,7 @@ public class JobDiagnosisSymptoms extends TeaModel {
         }
 
         /**
-         * runtime.
+         * <p>Run diagnosis.</p>
          */
         public Builder runtime(java.util.List<JobDiagnosisSymptom> runtime) {
             this.runtime = runtime;
@@ -143,7 +143,7 @@ public class JobDiagnosisSymptoms extends TeaModel {
         }
 
         /**
-         * startup.
+         * <p>Startup procedure diagnosis.</p>
          */
         public Builder startup(java.util.List<JobDiagnosisSymptom> startup) {
             this.startup = startup;
@@ -151,7 +151,7 @@ public class JobDiagnosisSymptoms extends TeaModel {
         }
 
         /**
-         * state.
+         * <p>Job status diagnosis.</p>
          */
         public Builder state(java.util.List<JobDiagnosisSymptom> state) {
             this.state = state;
@@ -159,7 +159,7 @@ public class JobDiagnosisSymptoms extends TeaModel {
         }
 
         /**
-         * troubleshooting.
+         * <p>Underlying abnormal diagnosis.</p>
          */
         public Builder troubleshooting(java.util.List<JobDiagnosisSymptom> troubleshooting) {
             this.troubleshooting = troubleshooting;

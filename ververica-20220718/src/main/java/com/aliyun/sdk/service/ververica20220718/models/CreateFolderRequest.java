@@ -89,7 +89,7 @@ public class CreateFolderRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class CreateFolderRequest extends Request {
         }
 
         /**
-         * <p>The structure of data in the folder.</p>
+         * <p>The data structure of the folder.</p>
          */
         public Builder body(Folder body) {
             this.putBodyParameter("body", body);

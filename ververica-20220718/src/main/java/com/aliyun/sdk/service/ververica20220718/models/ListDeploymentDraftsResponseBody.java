@@ -158,7 +158,7 @@ public class ListDeploymentDraftsResponseBody extends TeaModel {
         } 
 
         /**
-         * data.
+         * <p>The list of job drafts that meet the query conditions. If success is false, this value is empty.</p>
          */
         public Builder data(java.util.List<DeploymentDraft> data) {
             this.data = data;
@@ -166,7 +166,15 @@ public class ListDeploymentDraftsResponseBody extends TeaModel {
         }
 
         /**
-         * errorCode.
+         * <ul>
+         * <li><p>If success is false, the business error code is returned.</p>
+         * </li>
+         * <li><p>If success is true, a null value is returned.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -174,7 +182,15 @@ public class ListDeploymentDraftsResponseBody extends TeaModel {
         }
 
         /**
-         * errorMessage.
+         * <ul>
+         * <li><p>If success is false, the business error message is returned.</p>
+         * </li>
+         * <li><p>If success is true, a null value is returned.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -182,7 +198,10 @@ public class ListDeploymentDraftsResponseBody extends TeaModel {
         }
 
         /**
-         * httpCode.
+         * <p>The business status code. If the value is not empty and is not 200, the business processing failed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpCode(Integer httpCode) {
             this.httpCode = httpCode;
@@ -190,7 +209,10 @@ public class ListDeploymentDraftsResponseBody extends TeaModel {
         }
 
         /**
-         * pageIndex.
+         * <p>The page number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageIndex(Integer pageIndex) {
             this.pageIndex = pageIndex;
@@ -198,7 +220,10 @@ public class ListDeploymentDraftsResponseBody extends TeaModel {
         }
 
         /**
-         * pageSize.
+         * <p>The number of elements on the requested page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -206,7 +231,10 @@ public class ListDeploymentDraftsResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -214,7 +242,10 @@ public class ListDeploymentDraftsResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the business request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -222,7 +253,10 @@ public class ListDeploymentDraftsResponseBody extends TeaModel {
         }
 
         /**
-         * totalSize.
+         * <p>The total number of elements that meet the query conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>69</p>
          */
         public Builder totalSize(Integer totalSize) {
             this.totalSize = totalSize;

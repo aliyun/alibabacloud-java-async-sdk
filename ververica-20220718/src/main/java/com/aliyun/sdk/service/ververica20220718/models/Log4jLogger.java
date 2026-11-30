@@ -67,7 +67,10 @@ public class Log4jLogger extends TeaModel {
         } 
 
         /**
-         * loggerLevel.
+         * <p>The level of the output log.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ERROR</p>
          */
         public Builder loggerLevel(String loggerLevel) {
             this.loggerLevel = loggerLevel;
@@ -75,7 +78,10 @@ public class Log4jLogger extends TeaModel {
         }
 
         /**
-         * loggerName.
+         * <p>The name of the class of the output log.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>StdOutErrConsoleAppender</p>
          */
         public Builder loggerName(String loggerName) {
             this.loggerName = loggerName;

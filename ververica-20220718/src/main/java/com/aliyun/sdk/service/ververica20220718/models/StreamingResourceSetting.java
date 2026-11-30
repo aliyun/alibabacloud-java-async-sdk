@@ -80,7 +80,7 @@ public class StreamingResourceSetting extends TeaModel {
         } 
 
         /**
-         * basicResourceSetting.
+         * <p>The resource settings for basic mode.</p>
          */
         public Builder basicResourceSetting(BasicResourceSetting basicResourceSetting) {
             this.basicResourceSetting = basicResourceSetting;
@@ -88,7 +88,7 @@ public class StreamingResourceSetting extends TeaModel {
         }
 
         /**
-         * expertResourceSetting.
+         * <p>The resource settings for expert mode.</p>
          */
         public Builder expertResourceSetting(ExpertResourceSetting expertResourceSetting) {
             this.expertResourceSetting = expertResourceSetting;
@@ -96,7 +96,14 @@ public class StreamingResourceSetting extends TeaModel {
         }
 
         /**
-         * resourceSettingMode.
+         * <p>The resource mode used in stream mode. Valid values:</p>
+         * <ul>
+         * <li>EXPERT: expert mode.</li>
+         * <li>BASIC: basic mode.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>EXPERT</p>
          */
         public Builder resourceSettingMode(String resourceSettingMode) {
             this.resourceSettingMode = resourceSettingMode;

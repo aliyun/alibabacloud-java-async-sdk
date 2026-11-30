@@ -90,6 +90,7 @@ public class DeleteDeploymentByNameRequest extends Request {
         } 
 
         /**
+         * <p>The namespace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,6 +103,7 @@ public class DeleteDeploymentByNameRequest extends Request {
         }
 
         /**
+         * <p>The name of the deployed job, which is typically specified by the user when submitting the job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -114,6 +116,7 @@ public class DeleteDeploymentByNameRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

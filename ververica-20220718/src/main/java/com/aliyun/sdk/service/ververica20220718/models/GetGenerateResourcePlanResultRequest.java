@@ -103,7 +103,7 @@ public class GetGenerateResourcePlanResultRequest extends Request {
         }
 
         /**
-         * <p>The ID of the asynchronous ticket. You can submit an application for an asynchronous operation to obtain this ticket ID.</p>
+         * <p>The receipt ID, which is obtained by calling the GenerateResourcePlanWithFlinkConfAsync operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -119,7 +119,7 @@ public class DeleteSessionClusterResponseBody extends TeaModel {
         } 
 
         /**
-         * data.
+         * <p>The data structure that represents the deleted session cluster.</p>
          */
         public Builder data(SessionCluster data) {
             this.data = data;
@@ -127,7 +127,10 @@ public class DeleteSessionClusterResponseBody extends TeaModel {
         }
 
         /**
-         * errorCode.
+         * <p>The business error code. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -135,7 +138,10 @@ public class DeleteSessionClusterResponseBody extends TeaModel {
         }
 
         /**
-         * errorMessage.
+         * <p>The business error message. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -143,7 +149,10 @@ public class DeleteSessionClusterResponseBody extends TeaModel {
         }
 
         /**
-         * httpCode.
+         * <p>The business status code. The value is fixed to 200. Use the success parameter to check whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpCode(Integer httpCode) {
             this.httpCode = httpCode;
@@ -151,7 +160,10 @@ public class DeleteSessionClusterResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CBC799F0-ABCD-1D30-8A4F-882ED4DD****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +171,10 @@ public class DeleteSessionClusterResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the business request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

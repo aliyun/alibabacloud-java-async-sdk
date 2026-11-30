@@ -89,6 +89,7 @@ public class GetCatalogsRequest extends Request {
         } 
 
         /**
+         * <p>The namespace name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -101,7 +102,10 @@ public class GetCatalogsRequest extends Request {
         }
 
         /**
-         * catalogName.
+         * <p>The catalog name. If this parameter is left empty, all catalogs are listed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>paimon</p>
          */
         public Builder catalogName(String catalogName) {
             this.putQueryParameter("catalogName", catalogName);
@@ -110,6 +114,7 @@ public class GetCatalogsRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

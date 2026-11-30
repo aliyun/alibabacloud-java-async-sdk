@@ -145,6 +145,7 @@ public class UpdatePatrolConfigRequest extends Request {
         } 
 
         /**
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -157,7 +158,10 @@ public class UpdatePatrolConfigRequest extends Request {
         }
 
         /**
-         * cron.
+         * <p>The Cron expression that defines the inspection schedule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0 2 * * *</p>
          */
         public Builder cron(String cron) {
             this.putBodyParameter("cron", cron);
@@ -166,7 +170,10 @@ public class UpdatePatrolConfigRequest extends Request {
         }
 
         /**
-         * enabled.
+         * <p>Specifies whether to enable inspection.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder enabled(Boolean enabled) {
             this.putBodyParameter("enabled", enabled);
@@ -175,7 +182,7 @@ public class UpdatePatrolConfigRequest extends Request {
         }
 
         /**
-         * scopeConfig.
+         * <p>The inspection scope configuration.</p>
          */
         public Builder scopeConfig(ScopeConfig scopeConfig) {
             this.putBodyParameter("scopeConfig", scopeConfig);
@@ -184,7 +191,10 @@ public class UpdatePatrolConfigRequest extends Request {
         }
 
         /**
-         * scopeType.
+         * <p>The inspection scope type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ALL</p>
          */
         public Builder scopeType(String scopeType) {
             this.putBodyParameter("scopeType", scopeType);
@@ -193,7 +203,10 @@ public class UpdatePatrolConfigRequest extends Request {
         }
 
         /**
-         * timezone.
+         * <p>The time zone.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Asia/Shanghai</p>
          */
         public Builder timezone(String timezone) {
             this.putBodyParameter("timezone", timezone);
@@ -202,6 +215,7 @@ public class UpdatePatrolConfigRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -273,7 +287,7 @@ public class UpdatePatrolConfigRequest extends Request {
             } 
 
             /**
-             * deploymentIds.
+             * <p>The list of deployment IDs. This parameter is valid only when scopeType is set to DEPLOYMENTS.</p>
              */
             public Builder deploymentIds(java.util.List<String> deploymentIds) {
                 this.deploymentIds = deploymentIds;
@@ -281,7 +295,10 @@ public class UpdatePatrolConfigRequest extends Request {
             }
 
             /**
-             * tags.
+             * <p>The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;environment&quot;:[&quot;production&quot;]}</p>
              */
             public Builder tags(java.util.Map<String, java.util.List<String>> tags) {
                 this.tags = tags;

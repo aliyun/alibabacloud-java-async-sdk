@@ -159,8 +159,8 @@ public class ListDeploymentsResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was true, the list of all deployments was returned.</li>
-         * <li>If the value of success was false, a null value was returned.</li>
+         * <li>If success is true, the list of jobs that meet the query conditions is returned.</li>
+         * <li>If success is false, a null value is returned.</li>
          * </ul>
          */
         public Builder data(java.util.List<Deployment> data) {
@@ -170,8 +170,8 @@ public class ListDeploymentsResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was false, an error code was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li>If success is false, the business error code is returned.</li>
+         * <li>If success is true, a null value is returned.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -184,8 +184,8 @@ public class ListDeploymentsResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was false, an error message was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li>If success is false, the business error message is returned.</li>
+         * <li>If success is true, a null value is returned.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -197,7 +197,7 @@ public class ListDeploymentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The value was fixed to 200.</p>
+         * <p>Fixed value: 200.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -208,7 +208,7 @@ public class ListDeploymentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number.</p>
+         * <p>The index of the requested page.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -219,7 +219,7 @@ public class ListDeploymentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of elements on the requested page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -241,7 +241,7 @@ public class ListDeploymentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the business request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -252,7 +252,7 @@ public class ListDeploymentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of elements that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

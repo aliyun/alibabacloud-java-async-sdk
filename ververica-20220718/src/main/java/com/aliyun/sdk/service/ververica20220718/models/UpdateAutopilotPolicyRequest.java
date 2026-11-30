@@ -118,6 +118,7 @@ public class UpdateAutopilotPolicyRequest extends Request {
         } 
 
         /**
+         * <p>The project space name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,6 +131,7 @@ public class UpdateAutopilotPolicyRequest extends Request {
         }
 
         /**
+         * <p>The job ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -142,7 +144,10 @@ public class UpdateAutopilotPolicyRequest extends Request {
         }
 
         /**
-         * enabled.
+         * <p>Specifies whether to enable automatic tuning. A value of true enables automatic tuning (ACTIVE), and a value of false disables tuning (DISABLED). If this parameter is not specified, the current status is not changed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder enabled(Boolean enabled) {
             this.putBodyParameter("enabled", enabled);
@@ -151,7 +156,7 @@ public class UpdateAutopilotPolicyRequest extends Request {
         }
 
         /**
-         * policyConfig.
+         * <p>The tuning policy configuration. This parameter uses full PUT mode: when specified, the complete policy object replaces the existing configuration entirely (fields not included are cleared). If this parameter is not specified, the existing configuration is retained.</p>
          */
         public Builder policyConfig(AutopilotPolicy policyConfig) {
             this.putBodyParameter("policyConfig", policyConfig);
@@ -160,6 +165,7 @@ public class UpdateAutopilotPolicyRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

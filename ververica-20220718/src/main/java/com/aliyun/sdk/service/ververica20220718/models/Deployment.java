@@ -353,7 +353,7 @@ public class Deployment extends TeaModel {
         } 
 
         /**
-         * artifact.
+         * <p>The data structure that is required for a user to start a deployed job.</p>
          */
         public Builder artifact(Artifact artifact) {
             this.artifact = artifact;
@@ -361,7 +361,7 @@ public class Deployment extends TeaModel {
         }
 
         /**
-         * batchResourceSetting.
+         * <p>The batch job resource settings.</p>
          */
         public Builder batchResourceSetting(BatchResourceSetting batchResourceSetting) {
             this.batchResourceSetting = batchResourceSetting;
@@ -369,7 +369,10 @@ public class Deployment extends TeaModel {
         }
 
         /**
-         * createdAt.
+         * <p>The creation time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1714058507</p>
          */
         public Builder createdAt(String createdAt) {
             this.createdAt = createdAt;
@@ -377,7 +380,10 @@ public class Deployment extends TeaModel {
         }
 
         /**
-         * creator.
+         * <p>The creator.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>27846363877456****</p>
          */
         public Builder creator(String creator) {
             this.creator = creator;
@@ -385,7 +391,10 @@ public class Deployment extends TeaModel {
         }
 
         /**
-         * creatorName.
+         * <p>The name of the creator.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>****@streamcompute.onaliyun.com</p>
          */
         public Builder creatorName(String creatorName) {
             this.creatorName = creatorName;
@@ -393,7 +402,10 @@ public class Deployment extends TeaModel {
         }
 
         /**
-         * deploymentHasChanged.
+         * <p>The flag that indicates whether the deployed job has been modified after it was started.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder deploymentHasChanged(Boolean deploymentHasChanged) {
             this.deploymentHasChanged = deploymentHasChanged;
@@ -401,7 +413,10 @@ public class Deployment extends TeaModel {
         }
 
         /**
-         * deploymentId.
+         * <p>The ID of the deployed job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>00000000-0000-0000-0000-0000012312****</p>
          */
         public Builder deploymentId(String deploymentId) {
             this.deploymentId = deploymentId;
@@ -409,7 +424,7 @@ public class Deployment extends TeaModel {
         }
 
         /**
-         * deploymentTarget.
+         * <p>The deployment target.</p>
          */
         public Builder deploymentTarget(BriefDeploymentTarget deploymentTarget) {
             this.deploymentTarget = deploymentTarget;
@@ -417,7 +432,10 @@ public class Deployment extends TeaModel {
         }
 
         /**
-         * description.
+         * <p>The description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>this is a deployment description</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -425,7 +443,10 @@ public class Deployment extends TeaModel {
         }
 
         /**
-         * engineVersion.
+         * <p>The DPI engine version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vvr-6.0.0-flink-1.15</p>
          */
         public Builder engineVersion(String engineVersion) {
             this.engineVersion = engineVersion;
@@ -433,7 +454,14 @@ public class Deployment extends TeaModel {
         }
 
         /**
-         * executionMode.
+         * <p>The execution mode. Valid values:</p>
+         * <ul>
+         * <li>STREAMING: streaming mode</li>
+         * <li>BATCH: batch mode</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>STREAMING</p>
          */
         public Builder executionMode(String executionMode) {
             this.executionMode = executionMode;
@@ -441,7 +469,10 @@ public class Deployment extends TeaModel {
         }
 
         /**
-         * flinkConf.
+         * <p>The Flink configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;taskmanager.numberOfTaskSlots&quot;:&quot;1&quot;}</p>
          */
         public Builder flinkConf(java.util.Map<String, ?> flinkConf) {
             this.flinkConf = flinkConf;
@@ -449,7 +480,7 @@ public class Deployment extends TeaModel {
         }
 
         /**
-         * jobSummary.
+         * <p>The summary of job instance information for the deployed job.</p>
          */
         public Builder jobSummary(JobSummary jobSummary) {
             this.jobSummary = jobSummary;
@@ -457,7 +488,10 @@ public class Deployment extends TeaModel {
         }
 
         /**
-         * labels.
+         * <p>The job labels.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;environment&quot;:&quot;production&quot;}</p>
          */
         public Builder labels(java.util.Map<String, ?> labels) {
             this.labels = labels;
@@ -465,7 +499,7 @@ public class Deployment extends TeaModel {
         }
 
         /**
-         * localVariables.
+         * <p>The job variables.</p>
          */
         public Builder localVariables(java.util.List<LocalVariable> localVariables) {
             this.localVariables = localVariables;
@@ -473,7 +507,7 @@ public class Deployment extends TeaModel {
         }
 
         /**
-         * logging.
+         * <p>The log configuration.</p>
          */
         public Builder logging(Logging logging) {
             this.logging = logging;
@@ -481,7 +515,10 @@ public class Deployment extends TeaModel {
         }
 
         /**
-         * modifiedAt.
+         * <p>The modification time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1714058843</p>
          */
         public Builder modifiedAt(String modifiedAt) {
             this.modifiedAt = modifiedAt;
@@ -489,7 +526,10 @@ public class Deployment extends TeaModel {
         }
 
         /**
-         * modifier.
+         * <p>The modifier.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>27846363877456****</p>
          */
         public Builder modifier(String modifier) {
             this.modifier = modifier;
@@ -497,7 +537,10 @@ public class Deployment extends TeaModel {
         }
 
         /**
-         * modifierName.
+         * <p>The name of the modifier.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>****@streamcompute.onaliyun.com</p>
          */
         public Builder modifierName(String modifierName) {
             this.modifierName = modifierName;
@@ -505,7 +548,10 @@ public class Deployment extends TeaModel {
         }
 
         /**
-         * name.
+         * <p>The name of the deployed job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>deploymentName</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -513,7 +559,10 @@ public class Deployment extends TeaModel {
         }
 
         /**
-         * namespace.
+         * <p>The name of the project space.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default-namespace</p>
          */
         public Builder namespace(String namespace) {
             this.namespace = namespace;
@@ -521,7 +570,10 @@ public class Deployment extends TeaModel {
         }
 
         /**
-         * referencedDeploymentDraftId.
+         * <p>The ID of the associated job draft.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>00000000-0000-0000-0000-000000000003</p>
          */
         public Builder referencedDeploymentDraftId(String referencedDeploymentDraftId) {
             this.referencedDeploymentDraftId = referencedDeploymentDraftId;
@@ -529,7 +581,7 @@ public class Deployment extends TeaModel {
         }
 
         /**
-         * streamingResourceSetting.
+         * <p>The streaming job resource settings.</p>
          */
         public Builder streamingResourceSetting(StreamingResourceSetting streamingResourceSetting) {
             this.streamingResourceSetting = streamingResourceSetting;
@@ -537,7 +589,10 @@ public class Deployment extends TeaModel {
         }
 
         /**
-         * workspace.
+         * <p>The workspace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>edcef******b4f</p>
          */
         public Builder workspace(String workspace) {
             this.workspace = workspace;

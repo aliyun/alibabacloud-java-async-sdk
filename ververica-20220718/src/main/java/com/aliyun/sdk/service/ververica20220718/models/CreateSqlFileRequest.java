@@ -87,7 +87,10 @@ public class CreateSqlFileRequest extends Request {
         } 
 
         /**
-         * namespace.
+         * <p>The project name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default-namespace</p>
          */
         public Builder namespace(String namespace) {
             this.putPathParameter("namespace", namespace);
@@ -96,7 +99,7 @@ public class CreateSqlFileRequest extends Request {
         }
 
         /**
-         * body.
+         * <p>The request body, which contains the content and related metadata of the SQL file to be created.</p>
          */
         public Builder body(SqlFile body) {
             this.putBodyParameter("body", body);
@@ -105,7 +108,10 @@ public class CreateSqlFileRequest extends Request {
         }
 
         /**
-         * workspace.
+         * <p>The workspace ID. You can view the ID by choosing More &gt; Workspace Details for the target workspace in the Realtime Compute console, or call the ListEditableNamespace operation to query the workspaces on which you have edit permissions. The returned parameter is WorkspaceId.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>a14bda1c4a****</p>
          */
         public Builder workspace(String workspace) {
             this.putHeaderParameter("workspace", workspace);

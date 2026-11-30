@@ -67,7 +67,10 @@ public class JobMetric extends TeaModel {
         } 
 
         /**
-         * totalCpu.
+         * <p>The number of CPU cores.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder totalCpu(Double totalCpu) {
             this.totalCpu = totalCpu;
@@ -75,7 +78,10 @@ public class JobMetric extends TeaModel {
         }
 
         /**
-         * totalMemoryByte.
+         * <p>The memory size. Unit: bytes.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4096</p>
          */
         public Builder totalMemoryByte(Long totalMemoryByte) {
             this.totalMemoryByte = totalMemoryByte;

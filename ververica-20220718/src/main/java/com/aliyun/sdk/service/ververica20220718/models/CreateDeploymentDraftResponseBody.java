@@ -119,7 +119,7 @@ public class CreateDeploymentDraftResponseBody extends TeaModel {
         } 
 
         /**
-         * data.
+         * <p>The data structure for the job draft.</p>
          */
         public Builder data(DeploymentDraft data) {
             this.data = data;
@@ -127,7 +127,15 @@ public class CreateDeploymentDraftResponseBody extends TeaModel {
         }
 
         /**
-         * errorCode.
+         * <ul>
+         * <li><p>When success is false, the business error code is returned.</p>
+         * </li>
+         * <li><p>When success is true, an empty value is returned.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -135,7 +143,15 @@ public class CreateDeploymentDraftResponseBody extends TeaModel {
         }
 
         /**
-         * errorMessage.
+         * <ul>
+         * <li><p>When success is false, the business error message is returned.</p>
+         * </li>
+         * <li><p>When success is true, an empty value is returned.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -143,7 +159,10 @@ public class CreateDeploymentDraftResponseBody extends TeaModel {
         }
 
         /**
-         * httpCode.
+         * <p>The business status code, which is uniformly 200. If the value is not empty and not 200, the request failed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpCode(Integer httpCode) {
             this.httpCode = httpCode;
@@ -151,7 +170,10 @@ public class CreateDeploymentDraftResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +181,10 @@ public class CreateDeploymentDraftResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

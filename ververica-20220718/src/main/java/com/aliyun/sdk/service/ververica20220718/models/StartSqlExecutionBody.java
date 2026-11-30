@@ -80,7 +80,10 @@ public class StartSqlExecutionBody extends TeaModel {
         } 
 
         /**
-         * description.
+         * <p>The execution description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Order data query</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -88,7 +91,10 @@ public class StartSqlExecutionBody extends TeaModel {
         }
 
         /**
-         * sqlFileId.
+         * <p>The ID of the associated query script. This is a required parameter that provides execution environment configurations, such as Session Cluster and Flink configurations, and serves as the parentResourceId for deduplication.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sql-f-abc123xyz</p>
          */
         public Builder sqlFileId(String sqlFileId) {
             this.sqlFileId = sqlFileId;
@@ -96,7 +102,10 @@ public class StartSqlExecutionBody extends TeaModel {
         }
 
         /**
-         * sqlScript.
+         * <p>The content of the SQL script to execute.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SELECT * FROM orders;</p>
          */
         public Builder sqlScript(String sqlScript) {
             this.sqlScript = sqlScript;

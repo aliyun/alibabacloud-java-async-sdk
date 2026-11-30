@@ -158,9 +158,12 @@ public class ListMembersResponseBody extends TeaModel {
         } 
 
         /**
+         * <p>The data.</p>
          * <ul>
-         * <li>If the value of success was false, a null value was returned.</li>
-         * <li>If the value of success was true, the authorization information was returned.</li>
+         * <li><p>If success is false, no value is returned.</p>
+         * </li>
+         * <li><p>If success is true, the authorization information is returned.</p>
+         * </li>
          * </ul>
          */
         public Builder data(java.util.List<Member> data) {
@@ -169,9 +172,12 @@ public class ListMembersResponseBody extends TeaModel {
         }
 
         /**
+         * <p>The error code.</p>
          * <ul>
-         * <li>If the value of success was false, an error code was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>If success is false, an error code is returned.</p>
+         * </li>
+         * <li><p>If success is true, no value is returned.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -183,9 +189,12 @@ public class ListMembersResponseBody extends TeaModel {
         }
 
         /**
+         * <p>The error message.</p>
          * <ul>
-         * <li>If the value of success was false, an error message was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>If success is false, an error message is returned.</p>
+         * </li>
+         * <li><p>If success is true, no value is returned.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -197,7 +206,7 @@ public class ListMembersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.</p>
+         * <p>The HTTP status code. The value is always 200. Use the success field to check whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -241,7 +250,7 @@ public class ListMembersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -252,7 +261,7 @@ public class ListMembersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>

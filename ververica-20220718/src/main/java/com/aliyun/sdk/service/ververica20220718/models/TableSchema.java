@@ -80,7 +80,10 @@ public class TableSchema extends TeaModel {
         } 
 
         /**
-         * collectSinkOperatorId.
+         * <p>The ID of the collection operator corresponding to the result table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>7b9d2965-0716-46d3-b0c2-673e245943a2</p>
          */
         public Builder collectSinkOperatorId(String collectSinkOperatorId) {
             this.collectSinkOperatorId = collectSinkOperatorId;
@@ -88,7 +91,7 @@ public class TableSchema extends TeaModel {
         }
 
         /**
-         * schema.
+         * <p>The structural information of the result table, such as columns and data types.</p>
          */
         public Builder schema(Schema schema) {
             this.schema = schema;
@@ -96,7 +99,10 @@ public class TableSchema extends TeaModel {
         }
 
         /**
-         * tableName.
+         * <p>The name of the result table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>orders</p>
          */
         public Builder tableName(String tableName) {
             this.tableName = tableName;

@@ -119,7 +119,7 @@ public class PythonArtifact extends TeaModel {
         } 
 
         /**
-         * additionalDependencies.
+         * <p>The URL of the additional dependency file.</p>
          */
         public Builder additionalDependencies(java.util.List<String> additionalDependencies) {
             this.additionalDependencies = additionalDependencies;
@@ -127,7 +127,7 @@ public class PythonArtifact extends TeaModel {
         }
 
         /**
-         * additionalPythonArchives.
+         * <p>The Python archive file on which the deployment depends.</p>
          */
         public Builder additionalPythonArchives(java.util.List<String> additionalPythonArchives) {
             this.additionalPythonArchives = additionalPythonArchives;
@@ -135,7 +135,7 @@ public class PythonArtifact extends TeaModel {
         }
 
         /**
-         * additionalPythonLibraries.
+         * <p>The Python library file on which the deployment depends.</p>
          */
         public Builder additionalPythonLibraries(java.util.List<String> additionalPythonLibraries) {
             this.additionalPythonLibraries = additionalPythonLibraries;
@@ -143,7 +143,10 @@ public class PythonArtifact extends TeaModel {
         }
 
         /**
-         * entryModule.
+         * <p>The startup module for the Python deployment.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test.py</p>
          */
         public Builder entryModule(String entryModule) {
             this.entryModule = entryModule;
@@ -151,7 +154,10 @@ public class PythonArtifact extends TeaModel {
         }
 
         /**
-         * mainArgs.
+         * <p>The startup parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>start from main</p>
          */
         public Builder mainArgs(String mainArgs) {
             this.mainArgs = mainArgs;
@@ -159,7 +165,10 @@ public class PythonArtifact extends TeaModel {
         }
 
         /**
-         * pythonArtifactUri.
+         * <p>The full URL for the Python deployment.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://oss/bucket/test.py">https://oss/bucket/test.py</a></p>
          */
         public Builder pythonArtifactUri(String pythonArtifactUri) {
             this.pythonArtifactUri = pythonArtifactUri;

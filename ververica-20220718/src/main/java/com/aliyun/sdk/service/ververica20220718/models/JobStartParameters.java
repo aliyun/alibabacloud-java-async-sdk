@@ -106,7 +106,10 @@ public class JobStartParameters extends TeaModel {
         } 
 
         /**
-         * deploymentId.
+         * <p>The job ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>737d0921-c5ac-47fc-9ba9-07a1e0b4****</p>
          */
         public Builder deploymentId(String deploymentId) {
             this.deploymentId = deploymentId;
@@ -114,7 +117,10 @@ public class JobStartParameters extends TeaModel {
         }
 
         /**
-         * jobId.
+         * <p>The job instance ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>00000000-0000-0000-0000-000000005043</p>
          */
         public Builder jobId(String jobId) {
             this.jobId = jobId;
@@ -122,7 +128,7 @@ public class JobStartParameters extends TeaModel {
         }
 
         /**
-         * localVariables.
+         * <p>The job variables.</p>
          */
         public Builder localVariables(java.util.List<LocalVariable> localVariables) {
             this.localVariables = localVariables;
@@ -130,7 +136,10 @@ public class JobStartParameters extends TeaModel {
         }
 
         /**
-         * resourceQueueName.
+         * <p>The resource queue for job execution.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default-queue</p>
          */
         public Builder resourceQueueName(String resourceQueueName) {
             this.resourceQueueName = resourceQueueName;
@@ -138,7 +147,7 @@ public class JobStartParameters extends TeaModel {
         }
 
         /**
-         * restoreStrategy.
+         * <p>The job startup position settings.</p>
          */
         public Builder restoreStrategy(DeploymentRestoreStrategy restoreStrategy) {
             this.restoreStrategy = restoreStrategy;

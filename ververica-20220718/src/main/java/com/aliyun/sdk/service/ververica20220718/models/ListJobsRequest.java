@@ -160,7 +160,7 @@ public class ListJobsRequest extends Request {
         }
 
         /**
-         * <p>The deployment ID.</p>
+         * <p>The ID of the deployment.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -197,13 +197,7 @@ public class ListJobsRequest extends Request {
         }
 
         /**
-         * <p>The collation.</p>
-         * <p>Valid values:</p>
-         * <ul>
-         * <li>gmt_create</li>
-         * <li>job_id</li>
-         * <li>status</li>
-         * </ul>
+         * <p>The sorting rule.</p>
          * 
          * <strong>example:</strong>
          * <p>gmt_create</p>
@@ -215,7 +209,10 @@ public class ListJobsRequest extends Request {
         }
 
         /**
-         * sortOrder.
+         * <p>The sort order. Valid values: asc (ascending) and desc (descending).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>desc</p>
          */
         public Builder sortOrder(String sortOrder) {
             this.putQueryParameter("sortOrder", sortOrder);

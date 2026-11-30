@@ -90,6 +90,7 @@ public class CreateDeploymentDraftRequest extends Request {
         } 
 
         /**
+         * <p>The namespace name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,6 +103,7 @@ public class CreateDeploymentDraftRequest extends Request {
         }
 
         /**
+         * <p>The data structure for the job draft.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(DeploymentDraft body) {
@@ -111,6 +113,7 @@ public class CreateDeploymentDraftRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

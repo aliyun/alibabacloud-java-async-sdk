@@ -80,7 +80,10 @@ public class DqlResult extends TeaModel {
         } 
 
         /**
-         * statementIndex.
+         * <p>The index of the corresponding SQL statement.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder statementIndex(Integer statementIndex) {
             this.statementIndex = statementIndex;
@@ -88,7 +91,7 @@ public class DqlResult extends TeaModel {
         }
 
         /**
-         * submitPreviewResult.
+         * <p>The preview submission result.</p>
          */
         public Builder submitPreviewResult(SubmitPreviewResult submitPreviewResult) {
             this.submitPreviewResult = submitPreviewResult;
@@ -96,7 +99,7 @@ public class DqlResult extends TeaModel {
         }
 
         /**
-         * tableResults.
+         * <p>The list of table query results.</p>
          */
         public Builder tableResults(java.util.List<TableResult> tableResults) {
             this.tableResults = tableResults;

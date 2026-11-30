@@ -67,7 +67,11 @@ public class LogReservePolicy extends TeaModel {
         } 
 
         /**
-         * expirationDays.
+         * <p>The number of days for which logs are retained after you enable the
+         * log archiving feature.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>7</p>
          */
         public Builder expirationDays(Long expirationDays) {
             this.expirationDays = expirationDays;
@@ -75,7 +79,10 @@ public class LogReservePolicy extends TeaModel {
         }
 
         /**
-         * openHistory.
+         * <p>Specifies whether to enable the log archiving feature.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder openHistory(Boolean openHistory) {
             this.openHistory = openHistory;

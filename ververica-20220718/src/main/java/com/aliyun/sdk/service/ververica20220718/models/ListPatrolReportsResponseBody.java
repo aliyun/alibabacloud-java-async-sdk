@@ -119,7 +119,7 @@ public class ListPatrolReportsResponseBody extends TeaModel {
         } 
 
         /**
-         * data.
+         * <p>The paged data of inspection reports.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -127,7 +127,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
         }
 
         /**
-         * errorCode.
+         * <p>The business error code. This field is not empty when success is false, and is empty when success is true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -135,7 +138,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
         }
 
         /**
-         * errorMessage.
+         * <p>The business error message. This field is not empty when success is false, and is empty when success is true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -143,7 +149,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
         }
 
         /**
-         * httpCode.
+         * <p>The business status code, which is always 200. Use the success field to determine whether the business request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpCode(Integer httpCode) {
             this.httpCode = httpCode;
@@ -151,7 +160,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +171,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the business request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -225,7 +240,7 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             } 
 
             /**
-             * deploymentIds.
+             * <p>The list of deployment IDs. This field is valid only when scopeType is set to DEPLOYMENTS.</p>
              */
             public Builder deploymentIds(java.util.List<String> deploymentIds) {
                 this.deploymentIds = deploymentIds;
@@ -233,7 +248,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             }
 
             /**
-             * tags.
+             * <p>The tag mappings. This field is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;environment&quot;:[&quot;production&quot;]}</p>
              */
             public Builder tags(java.util.Map<String, java.util.List<String>> tags) {
                 this.tags = tags;
@@ -534,6 +552,7 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             } 
 
             /**
+             * <p>The inspection completion time.</p>
              * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
              * 
              * <strong>example:</strong>
@@ -545,6 +564,7 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
              * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
              * 
              * <strong>example:</strong>
@@ -556,7 +576,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             }
 
             /**
-             * errorMessage.
+             * <p>The error message.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>&quot;&quot;</p>
              */
             public Builder errorMessage(String errorMessage) {
                 this.errorMessage = errorMessage;
@@ -564,7 +587,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             }
 
             /**
-             * inspectedJobs.
+             * <p>The number of inspected jobs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder inspectedJobs(Integer inspectedJobs) {
                 this.inspectedJobs = inspectedJobs;
@@ -572,7 +598,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             }
 
             /**
-             * namespace.
+             * <p>The project name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>default-namespace</p>
              */
             public Builder namespace(String namespace) {
                 this.namespace = namespace;
@@ -580,7 +609,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             }
 
             /**
-             * problemDelayBackpressureCount.
+             * <p>The number of jobs with latency and backpressure.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder problemDelayBackpressureCount(Integer problemDelayBackpressureCount) {
                 this.problemDelayBackpressureCount = problemDelayBackpressureCount;
@@ -588,7 +620,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             }
 
             /**
-             * problemUnhealthyCheckpointCount.
+             * <p>The number of jobs with unhealthy checkpoints.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder problemUnhealthyCheckpointCount(Integer problemUnhealthyCheckpointCount) {
                 this.problemUnhealthyCheckpointCount = problemUnhealthyCheckpointCount;
@@ -596,7 +631,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             }
 
             /**
-             * problemUnhealthyCount.
+             * <p>The number of unhealthy jobs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder problemUnhealthyCount(Integer problemUnhealthyCount) {
                 this.problemUnhealthyCount = problemUnhealthyCount;
@@ -604,7 +642,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             }
 
             /**
-             * reportId.
+             * <p>The report ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>e7fd2601edc24a37baaba7eec5f64312</p>
              */
             public Builder reportId(String reportId) {
                 this.reportId = reportId;
@@ -612,7 +653,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             }
 
             /**
-             * riskCriticalCount.
+             * <p>The number of jobs with a critical risk level.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder riskCriticalCount(Integer riskCriticalCount) {
                 this.riskCriticalCount = riskCriticalCount;
@@ -620,7 +664,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             }
 
             /**
-             * riskInfoCount.
+             * <p>The number of jobs with an info risk level.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder riskInfoCount(Integer riskInfoCount) {
                 this.riskInfoCount = riskInfoCount;
@@ -628,7 +675,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             }
 
             /**
-             * riskWarningCount.
+             * <p>The number of jobs with a warning risk level.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder riskWarningCount(Integer riskWarningCount) {
                 this.riskWarningCount = riskWarningCount;
@@ -636,7 +686,7 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             }
 
             /**
-             * scopeConfig.
+             * <p>The inspection scope configuration.</p>
              */
             public Builder scopeConfig(ScopeConfig scopeConfig) {
                 this.scopeConfig = scopeConfig;
@@ -644,7 +694,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             }
 
             /**
-             * scopeType.
+             * <p>The inspection scope type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ALL</p>
              */
             public Builder scopeType(String scopeType) {
                 this.scopeType = scopeType;
@@ -652,6 +705,7 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The inspection start time.</p>
              * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
              * 
              * <strong>example:</strong>
@@ -663,7 +717,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             }
 
             /**
-             * status.
+             * <p>The report status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PENDING</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -671,7 +728,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             }
 
             /**
-             * totalJobs.
+             * <p>The total number of jobs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
              */
             public Builder totalJobs(Integer totalJobs) {
                 this.totalJobs = totalJobs;
@@ -679,7 +739,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             }
 
             /**
-             * triggerType.
+             * <p>The trigger type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CRON</p>
              */
             public Builder triggerType(String triggerType) {
                 this.triggerType = triggerType;
@@ -687,6 +750,7 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The update time. The value is a UNIX timestamp in milliseconds.</p>
              * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
              * 
              * <strong>example:</strong>
@@ -698,7 +762,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             }
 
             /**
-             * workspace.
+             * <p>The workspace ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>a14bd5d90a****</p>
              */
             public Builder workspace(String workspace) {
                 this.workspace = workspace;
@@ -791,7 +858,7 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             } 
 
             /**
-             * items.
+             * <p>The list of inspection reports.</p>
              */
             public Builder items(java.util.List<Items> items) {
                 this.items = items;
@@ -799,7 +866,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             }
 
             /**
-             * page.
+             * <p>The current page number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder page(Integer page) {
                 this.page = page;
@@ -807,7 +877,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             }
 
             /**
-             * size.
+             * <p>The number of entries per page.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>20</p>
              */
             public Builder size(Integer size) {
                 this.size = size;
@@ -815,7 +888,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
             }
 
             /**
-             * total.
+             * <p>The total number of entries.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
              */
             public Builder total(Integer total) {
                 this.total = total;

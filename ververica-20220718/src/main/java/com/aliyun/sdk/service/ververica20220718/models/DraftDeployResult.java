@@ -93,7 +93,7 @@ public class DraftDeployResult extends TeaModel {
         } 
 
         /**
-         * artifactValidationDetail.
+         * <p>The verification result of the SQL syntax.</p>
          */
         public Builder artifactValidationDetail(ValidateStatementResult artifactValidationDetail) {
             this.artifactValidationDetail = artifactValidationDetail;
@@ -101,7 +101,10 @@ public class DraftDeployResult extends TeaModel {
         }
 
         /**
-         * deploymentId.
+         * <p>The deployment ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>58718c99-3b29-4c5e-93bb-c9fc4ec6****</p>
          */
         public Builder deploymentId(String deploymentId) {
             this.deploymentId = deploymentId;
@@ -109,7 +112,10 @@ public class DraftDeployResult extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The deployment information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -117,7 +123,10 @@ public class DraftDeployResult extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

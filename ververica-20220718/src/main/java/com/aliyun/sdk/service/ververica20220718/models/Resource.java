@@ -68,7 +68,7 @@ public class Resource extends TeaModel {
         } 
 
         /**
-         * elasticResource.
+         * <p>The specification configuration of the elastic resource.</p>
          */
         public Builder elasticResource(ResourceSpec elasticResource) {
             this.elasticResource = elasticResource;
@@ -76,6 +76,7 @@ public class Resource extends TeaModel {
         }
 
         /**
+         * <p>The fixed resource.</p>
          * <p>This parameter is required.</p>
          */
         public Builder fixedResource(ResourceSpec fixedResource) {

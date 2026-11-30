@@ -80,7 +80,7 @@ public class Schema extends TeaModel {
         } 
 
         /**
-         * columns.
+         * <p>The information about columns.</p>
          */
         public Builder columns(java.util.List<TableColumn> columns) {
             this.columns = columns;
@@ -88,7 +88,7 @@ public class Schema extends TeaModel {
         }
 
         /**
-         * primaryKey.
+         * <p>The information about the primary key.</p>
          */
         public Builder primaryKey(PrimaryKey primaryKey) {
             this.primaryKey = primaryKey;
@@ -96,7 +96,7 @@ public class Schema extends TeaModel {
         }
 
         /**
-         * watermarkSpecs.
+         * <p>The watermark information.</p>
          */
         public Builder watermarkSpecs(java.util.List<WatermarkSpec> watermarkSpecs) {
             this.watermarkSpecs = watermarkSpecs;

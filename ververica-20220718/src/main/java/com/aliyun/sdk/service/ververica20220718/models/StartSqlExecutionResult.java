@@ -80,7 +80,7 @@ public class StartSqlExecutionResult extends TeaModel {
         } 
 
         /**
-         * newlyCreated.
+         * <p>Indicates whether the execution is newly created. A value of false indicates that an existing non-terminal execution is reused.</p>
          */
         public Builder newlyCreated(Boolean newlyCreated) {
             this.newlyCreated = newlyCreated;
@@ -88,7 +88,10 @@ public class StartSqlExecutionResult extends TeaModel {
         }
 
         /**
-         * sqlExecutionId.
+         * <p>The ID of the SQL execution in UUID format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>exec-sql-20250405abc</p>
          */
         public Builder sqlExecutionId(String sqlExecutionId) {
             this.sqlExecutionId = sqlExecutionId;
@@ -96,7 +99,7 @@ public class StartSqlExecutionResult extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the operation is successful.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

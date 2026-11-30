@@ -80,7 +80,10 @@ public class DraftDeployParams extends TeaModel {
         } 
 
         /**
-         * deploymentDraftId.
+         * <p>The draft ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>c84d73be-40ad-4627-8bdd-fa1eba51****</p>
          */
         public Builder deploymentDraftId(String deploymentDraftId) {
             this.deploymentDraftId = deploymentDraftId;
@@ -88,7 +91,7 @@ public class DraftDeployParams extends TeaModel {
         }
 
         /**
-         * deploymentTarget.
+         * <p>The cluster on which the deployment is deployed.</p>
          */
         public Builder deploymentTarget(BriefDeploymentTarget deploymentTarget) {
             this.deploymentTarget = deploymentTarget;
@@ -96,7 +99,10 @@ public class DraftDeployParams extends TeaModel {
         }
 
         /**
-         * skipValidate.
+         * <p>Specifies whether to skip the syntax check.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder skipValidate(Boolean skipValidate) {
             this.skipValidate = skipValidate;

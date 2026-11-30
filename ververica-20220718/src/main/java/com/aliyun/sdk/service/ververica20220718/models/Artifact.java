@@ -106,7 +106,7 @@ public class Artifact extends TeaModel {
         } 
 
         /**
-         * cdcYamlArtifact.
+         * <p>Required for a data ingestion job.</p>
          */
         public Builder cdcYamlArtifact(CdcYamlArtifact cdcYamlArtifact) {
             this.cdcYamlArtifact = cdcYamlArtifact;
@@ -114,7 +114,7 @@ public class Artifact extends TeaModel {
         }
 
         /**
-         * jarArtifact.
+         * <p>Required for a JAR job.</p>
          */
         public Builder jarArtifact(JarArtifact jarArtifact) {
             this.jarArtifact = jarArtifact;
@@ -122,7 +122,20 @@ public class Artifact extends TeaModel {
         }
 
         /**
-         * kind.
+         * <p>Specifies the kind of job. This field is required and cannot be changed after creation.</p>
+         * <ul>
+         * <li><p>SQLSCRIPT: An SQL job.</p>
+         * </li>
+         * <li><p>JAR: A JAR job.</p>
+         * </li>
+         * <li><p>PYTHON: A Python job.</p>
+         * </li>
+         * <li><p>CDCYAML: A CDC data ingestion job.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>SQLSCRIPT</p>
          */
         public Builder kind(String kind) {
             this.kind = kind;
@@ -130,7 +143,7 @@ public class Artifact extends TeaModel {
         }
 
         /**
-         * pythonArtifact.
+         * <p>Required for a Python job.</p>
          */
         public Builder pythonArtifact(PythonArtifact pythonArtifact) {
             this.pythonArtifact = pythonArtifact;
@@ -138,7 +151,7 @@ public class Artifact extends TeaModel {
         }
 
         /**
-         * sqlArtifact.
+         * <p>Required for an SQL job.</p>
          */
         public Builder sqlArtifact(SqlArtifact sqlArtifact) {
             this.sqlArtifact = sqlArtifact;

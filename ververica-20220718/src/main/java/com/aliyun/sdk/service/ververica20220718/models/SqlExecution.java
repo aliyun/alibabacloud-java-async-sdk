@@ -197,7 +197,7 @@ public class SqlExecution extends TeaModel {
         } 
 
         /**
-         * batchMode.
+         * <p>Specifies whether the batch mode is used.</p>
          */
         public Builder batchMode(Boolean batchMode) {
             this.batchMode = batchMode;
@@ -205,7 +205,10 @@ public class SqlExecution extends TeaModel {
         }
 
         /**
-         * description.
+         * <p>The description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Order data query</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -213,7 +216,10 @@ public class SqlExecution extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The error or status message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SQL execution failed</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -221,7 +227,10 @@ public class SqlExecution extends TeaModel {
         }
 
         /**
-         * name.
+         * <p>The name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sql-query-1</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -229,7 +238,10 @@ public class SqlExecution extends TeaModel {
         }
 
         /**
-         * namespace.
+         * <p>The namespace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default-namespace</p>
          */
         public Builder namespace(String namespace) {
             this.namespace = namespace;
@@ -237,7 +249,10 @@ public class SqlExecution extends TeaModel {
         }
 
         /**
-         * sessionClusterName.
+         * <p>The session cluster name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test-session</p>
          */
         public Builder sessionClusterName(String sessionClusterName) {
             this.sessionClusterName = sessionClusterName;
@@ -245,7 +260,10 @@ public class SqlExecution extends TeaModel {
         }
 
         /**
-         * sqlExecutionId.
+         * <p>The SQL execution ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>exec-sql-20250405abc</p>
          */
         public Builder sqlExecutionId(String sqlExecutionId) {
             this.sqlExecutionId = sqlExecutionId;
@@ -253,7 +271,10 @@ public class SqlExecution extends TeaModel {
         }
 
         /**
-         * sqlFileId.
+         * <p>The associated SQL file ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sql-f-abc123xyz</p>
          */
         public Builder sqlFileId(String sqlFileId) {
             this.sqlFileId = sqlFileId;
@@ -261,7 +282,10 @@ public class SqlExecution extends TeaModel {
         }
 
         /**
-         * sqlScript.
+         * <p>The SQL script content.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SELECT * FROM orders;</p>
          */
         public Builder sqlScript(String sqlScript) {
             this.sqlScript = sqlScript;
@@ -269,7 +293,10 @@ public class SqlExecution extends TeaModel {
         }
 
         /**
-         * state.
+         * <p>The execution status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>FINISHED</p>
          */
         public Builder state(String state) {
             this.state = state;
@@ -277,7 +304,7 @@ public class SqlExecution extends TeaModel {
         }
 
         /**
-         * statements.
+         * <p>The execution information of each statement in the SQL script.</p>
          */
         public Builder statements(java.util.List<SqlStatement> statements) {
             this.statements = statements;
@@ -285,7 +312,10 @@ public class SqlExecution extends TeaModel {
         }
 
         /**
-         * workspace.
+         * <p>The workspace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>edcef******b4f</p>
          */
         public Builder workspace(String workspace) {
             this.workspace = workspace;

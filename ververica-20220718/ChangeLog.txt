@@ -1,3 +1,6 @@
+2026-11-30 Version: 1.0.23
+- Generated java-async 2022-07-18 for ververica.
+
 2026-08-28 Version: 1.0.22
 - Generated java-async 2022-07-18 for ververica.
 

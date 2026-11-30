@@ -134,7 +134,10 @@ public class Table extends TeaModel {
         } 
 
         /**
-         * comment.
+         * <p>The comment.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Test order table</p>
          */
         public Builder comment(String comment) {
             this.comment = comment;
@@ -142,7 +145,10 @@ public class Table extends TeaModel {
         }
 
         /**
-         * metadata.
+         * <p>The table metadata.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;key&quot;:&quot;value&quot;}</p>
          */
         public Builder metadata(java.util.Map<String, String> metadata) {
             this.metadata = metadata;
@@ -150,7 +156,11 @@ public class Table extends TeaModel {
         }
 
         /**
+         * <p>The table name.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>order-test</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -158,7 +168,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * partitionKeys.
+         * <p>The partition keys.</p>
          */
         public Builder partitionKeys(java.util.List<String> partitionKeys) {
             this.partitionKeys = partitionKeys;
@@ -166,7 +176,10 @@ public class Table extends TeaModel {
         }
 
         /**
-         * properties.
+         * <p>The table parameter settings.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;key&quot;:&quot;value&quot;}</p>
          */
         public Builder properties(java.util.Map<String, ?> properties) {
             this.properties = properties;
@@ -174,7 +187,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * schema.
+         * <p>The table schema information.</p>
          */
         public Builder schema(Schema schema) {
             this.schema = schema;
@@ -182,7 +195,13 @@ public class Table extends TeaModel {
         }
 
         /**
+         * <p>TABLE;
+         *   MATERIALIZED_TABLE;
+         *   VIEW;</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TABLE</p>
          */
         public Builder tableType(String tableType) {
             this.tableType = tableType;

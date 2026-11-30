@@ -87,7 +87,10 @@ public class GetSqlFileRequest extends Request {
         } 
 
         /**
-         * namespace.
+         * <p>The namespace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test-flink-bigdata-default</p>
          */
         public Builder namespace(String namespace) {
             this.putPathParameter("namespace", namespace);
@@ -96,7 +99,10 @@ public class GetSqlFileRequest extends Request {
         }
 
         /**
-         * sqlFileId.
+         * <p>The unique ID of the SQL script to retrieve.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sql-f-abc123xyz</p>
          */
         public Builder sqlFileId(String sqlFileId) {
             this.putPathParameter("sqlFileId", sqlFileId);
@@ -105,7 +111,10 @@ public class GetSqlFileRequest extends Request {
         }
 
         /**
-         * workspace.
+         * <p>The workspace ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>a14bd5d90a****</p>
          */
         public Builder workspace(String workspace) {
             this.putHeaderParameter("workspace", workspace);

@@ -101,7 +101,10 @@ public class UpdateSqlFileRequest extends Request {
         } 
 
         /**
-         * namespace.
+         * <p>The namespace name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default-namespace</p>
          */
         public Builder namespace(String namespace) {
             this.putPathParameter("namespace", namespace);
@@ -110,7 +113,10 @@ public class UpdateSqlFileRequest extends Request {
         }
 
         /**
-         * sqlFileId.
+         * <p>The unique ID of the SQL script to delete.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sql-f-abc123xyz</p>
          */
         public Builder sqlFileId(String sqlFileId) {
             this.putPathParameter("sqlFileId", sqlFileId);
@@ -119,7 +125,7 @@ public class UpdateSqlFileRequest extends Request {
         }
 
         /**
-         * body.
+         * <p>The SQL script information to update.</p>
          */
         public Builder body(SqlFile body) {
             this.putBodyParameter("body", body);
@@ -128,7 +134,10 @@ public class UpdateSqlFileRequest extends Request {
         }
 
         /**
-         * workspace.
+         * <p>The workspace ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>a14bd5d90a****</p>
          */
         public Builder workspace(String workspace) {
             this.putHeaderParameter("workspace", workspace);

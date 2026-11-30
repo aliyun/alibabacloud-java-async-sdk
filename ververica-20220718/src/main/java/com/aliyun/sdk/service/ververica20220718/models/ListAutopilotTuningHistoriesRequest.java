@@ -160,7 +160,11 @@ public class ListAutopilotTuningHistoriesRequest extends Request {
         } 
 
         /**
+         * <p>The project namespace.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default-namespace</p>
          */
         public Builder namespace(String namespace) {
             this.putPathParameter("namespace", namespace);
@@ -169,7 +173,11 @@ public class ListAutopilotTuningHistoriesRequest extends Request {
         }
 
         /**
+         * <p>The job ID.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>737d0921-c5ac-47fc-9ba9-07a1e0b4****</p>
          */
         public Builder deploymentId(String deploymentId) {
             this.putPathParameter("deploymentId", deploymentId);
@@ -178,7 +186,10 @@ public class ListAutopilotTuningHistoriesRequest extends Request {
         }
 
         /**
-         * Accept-Language.
+         * <p>The language type. Default value: en-US. Set this to zh-CN for Chinese.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>en-US</p>
          */
         public Builder acceptLanguage(String acceptLanguage) {
             this.putHeaderParameter("Accept-Language", acceptLanguage);
@@ -187,7 +198,10 @@ public class ListAutopilotTuningHistoriesRequest extends Request {
         }
 
         /**
-         * endTime.
+         * <p>The query end timestamp in milliseconds. If not specified, the default is the current time. The time span between startTime and endTime cannot exceed 30 days.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1689321600000</p>
          */
         public Builder endTime(Long endTime) {
             this.putQueryParameter("endTime", endTime);
@@ -196,7 +210,10 @@ public class ListAutopilotTuningHistoriesRequest extends Request {
         }
 
         /**
-         * pageNumber.
+         * <p>The page number, starting from 1. Default value: 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.putQueryParameter("pageNumber", pageNumber);
@@ -205,7 +222,10 @@ public class ListAutopilotTuningHistoriesRequest extends Request {
         }
 
         /**
-         * pageSize.
+         * <p>The number of entries per page. Default value: 20. Maximum value: 100.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("pageSize", pageSize);
@@ -214,7 +234,10 @@ public class ListAutopilotTuningHistoriesRequest extends Request {
         }
 
         /**
-         * startTime.
+         * <p>The query start timestamp in milliseconds. If not specified, the default is the last 3 days.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1689235200000</p>
          */
         public Builder startTime(Long startTime) {
             this.putQueryParameter("startTime", startTime);
@@ -223,7 +246,11 @@ public class ListAutopilotTuningHistoriesRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>a14bd5d90a****</p>
          */
         public Builder workspace(String workspace) {
             this.putHeaderParameter("workspace", workspace);

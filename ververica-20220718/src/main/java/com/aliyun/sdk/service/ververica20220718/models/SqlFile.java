@@ -159,7 +159,7 @@ public class SqlFile extends TeaModel {
         } 
 
         /**
-         * batchMode.
+         * <p>Specifies whether to run the query script in batch mode.</p>
          */
         public Builder batchMode(String batchMode) {
             this.batchMode = batchMode;
@@ -167,7 +167,10 @@ public class SqlFile extends TeaModel {
         }
 
         /**
-         * description.
+         * <p>The description of the query script file.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Order data query script</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -175,7 +178,10 @@ public class SqlFile extends TeaModel {
         }
 
         /**
-         * name.
+         * <p>The name of the query script. This field is required when you create a SqlFile.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>orders-query</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -183,7 +189,10 @@ public class SqlFile extends TeaModel {
         }
 
         /**
-         * namespace.
+         * <p>The name of the project workspace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test-flink-bigdata-default</p>
          */
         public Builder namespace(String namespace) {
             this.namespace = namespace;
@@ -191,7 +200,10 @@ public class SqlFile extends TeaModel {
         }
 
         /**
-         * parentId.
+         * <p>The ID of the parent folder. This field is required when you create a SqlFile.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>95c0787c-408f-4e1f-88ba-ef0a84a2c2ee</p>
          */
         public Builder parentId(String parentId) {
             this.parentId = parentId;
@@ -199,7 +211,10 @@ public class SqlFile extends TeaModel {
         }
 
         /**
-         * sessionClusterName.
+         * <p>The session cluster used to run the query script. This field is required when you create a SqlFile.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test-session</p>
          */
         public Builder sessionClusterName(String sessionClusterName) {
             this.sessionClusterName = sessionClusterName;
@@ -207,7 +222,10 @@ public class SqlFile extends TeaModel {
         }
 
         /**
-         * sqlFileId.
+         * <p>The unique ID of the query script file.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sql-f-abc123xyz</p>
          */
         public Builder sqlFileId(String sqlFileId) {
             this.sqlFileId = sqlFileId;
@@ -215,7 +233,10 @@ public class SqlFile extends TeaModel {
         }
 
         /**
-         * sqlScript.
+         * <p>The SQL script. This field is required when you create a SqlFile.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SELECT * FROM orders;</p>
          */
         public Builder sqlScript(String sqlScript) {
             this.sqlScript = sqlScript;
@@ -223,7 +244,10 @@ public class SqlFile extends TeaModel {
         }
 
         /**
-         * workspace.
+         * <p>The workspace ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>710d6a64d8****</p>
          */
         public Builder workspace(String workspace) {
             this.workspace = workspace;

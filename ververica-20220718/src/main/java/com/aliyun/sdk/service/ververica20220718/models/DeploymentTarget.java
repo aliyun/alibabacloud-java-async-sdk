@@ -80,7 +80,10 @@ public class DeploymentTarget extends TeaModel {
         } 
 
         /**
-         * name.
+         * <p>The name of the perjob deployment target.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>deployment target</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -88,7 +91,10 @@ public class DeploymentTarget extends TeaModel {
         }
 
         /**
-         * namespace.
+         * <p>The namespace name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>namespace</p>
          */
         public Builder namespace(String namespace) {
             this.namespace = namespace;
@@ -96,7 +102,7 @@ public class DeploymentTarget extends TeaModel {
         }
 
         /**
-         * quota.
+         * <p>The resource quota.</p>
          */
         public Builder quota(ResourceQuota quota) {
             this.quota = quota;

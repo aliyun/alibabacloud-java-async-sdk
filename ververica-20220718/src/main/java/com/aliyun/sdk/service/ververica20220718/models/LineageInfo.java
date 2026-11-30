@@ -80,7 +80,7 @@ public class LineageInfo extends TeaModel {
         } 
 
         /**
-         * edges.
+         * <p>The edge information.</p>
          */
         public Builder edges(Edge edges) {
             this.edges = edges;
@@ -88,7 +88,7 @@ public class LineageInfo extends TeaModel {
         }
 
         /**
-         * jobInfos.
+         * <p>The deployments.</p>
          */
         public Builder jobInfos(java.util.List<JobInfo> jobInfos) {
             this.jobInfos = jobInfos;
@@ -96,7 +96,7 @@ public class LineageInfo extends TeaModel {
         }
 
         /**
-         * nodes.
+         * <p>The nodes.</p>
          */
         public Builder nodes(java.util.List<Node> nodes) {
             this.nodes = nodes;

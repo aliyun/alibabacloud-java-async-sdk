@@ -80,7 +80,10 @@ public class WatermarkSpec extends TeaModel {
         } 
 
         /**
-         * column.
+         * <p>The column for the event time property.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>time</p>
          */
         public Builder column(String column) {
             this.column = column;
@@ -88,7 +91,10 @@ public class WatermarkSpec extends TeaModel {
         }
 
         /**
-         * watermarkExpression.
+         * <p>The watermark expression.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>INTERVAL &quot;5&quot; SECOND</p>
          */
         public Builder watermarkExpression(String watermarkExpression) {
             this.watermarkExpression = watermarkExpression;
@@ -96,7 +102,10 @@ public class WatermarkSpec extends TeaModel {
         }
 
         /**
-         * watermarkType.
+         * <p>The watermark type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PERIODIC</p>
          */
         public Builder watermarkType(String watermarkType) {
             this.watermarkType = watermarkType;

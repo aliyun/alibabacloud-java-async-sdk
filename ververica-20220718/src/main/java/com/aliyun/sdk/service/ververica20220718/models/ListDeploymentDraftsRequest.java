@@ -104,6 +104,7 @@ public class ListDeploymentDraftsRequest extends Request {
         } 
 
         /**
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +117,10 @@ public class ListDeploymentDraftsRequest extends Request {
         }
 
         /**
-         * pageIndex.
+         * <p>The page number to return. Default value: 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageIndex(Integer pageIndex) {
             this.putQueryParameter("pageIndex", pageIndex);
@@ -125,7 +129,10 @@ public class ListDeploymentDraftsRequest extends Request {
         }
 
         /**
-         * pageSize.
+         * <p>The number of elements on the requested page. Default value: 10. Maximum value: 100.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("pageSize", pageSize);
@@ -134,6 +141,7 @@ public class ListDeploymentDraftsRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -119,7 +119,7 @@ public class ListCustomConnectorsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>If the value of success was true, the list of custom connectors in the namespace was returned. If the value of success was false, a null value was returned.</p>
+         * <p>The list of custom connectors in the project. If success is true, the list of custom connectors in the project is returned. If success is false, this parameter is empty.</p>
          */
         public Builder data(java.util.List<Connector> data) {
             this.data = data;
@@ -128,8 +128,10 @@ public class ListCustomConnectorsResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was false, an error code was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>If success is false, a business error code is returned.</p>
+         * </li>
+         * <li><p>If success is true, an empty value is returned.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -142,8 +144,10 @@ public class ListCustomConnectorsResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was false, an error message was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>If success is false, a business error message is returned.</p>
+         * </li>
+         * <li><p>If success is true, an empty value is returned.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -155,7 +159,7 @@ public class ListCustomConnectorsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.</p>
+         * <p>The business status code. The value is uniformly 200. The success parameter indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -177,7 +181,7 @@ public class ListCustomConnectorsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

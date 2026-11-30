@@ -82,7 +82,10 @@ public class Catalog extends TeaModel {
         } 
 
         /**
-         * extensionConf.
+         * <p>The catalog extension configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;key&quot;:&quot;value&quot;}</p>
          */
         public Builder extensionConf(java.util.Map<String, String> extensionConf) {
             this.extensionConf = extensionConf;
@@ -90,7 +93,11 @@ public class Catalog extends TeaModel {
         }
 
         /**
+         * <p>The catalog name.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>paimon-test</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -98,7 +105,11 @@ public class Catalog extends TeaModel {
         }
 
         /**
+         * <p>The catalog configuration parameters.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;key&quot;:&quot;value&quot;}</p>
          */
         public Builder properties(java.util.Map<String, ?> properties) {
             this.properties = properties;

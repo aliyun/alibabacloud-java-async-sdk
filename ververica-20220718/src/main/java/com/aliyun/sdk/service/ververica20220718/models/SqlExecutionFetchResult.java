@@ -67,7 +67,7 @@ public class SqlExecutionFetchResult extends TeaModel {
         } 
 
         /**
-         * dqlResult.
+         * <p>The data results of the SQL query statement.</p>
          */
         public Builder dqlResult(DqlResult dqlResult) {
             this.dqlResult = dqlResult;
@@ -75,7 +75,7 @@ public class SqlExecutionFetchResult extends TeaModel {
         }
 
         /**
-         * sqlExecution.
+         * <p>The execution information of the SQL script.</p>
          */
         public Builder sqlExecution(SqlExecution sqlExecution) {
             this.sqlExecution = sqlExecution;

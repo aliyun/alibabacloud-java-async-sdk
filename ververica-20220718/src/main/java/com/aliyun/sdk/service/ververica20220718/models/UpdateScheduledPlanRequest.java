@@ -104,6 +104,7 @@ public class UpdateScheduledPlanRequest extends Request {
         } 
 
         /**
+         * <p>The name of the namespace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,6 +117,7 @@ public class UpdateScheduledPlanRequest extends Request {
         }
 
         /**
+         * <p>The ID of the scheduled plan.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -128,7 +130,7 @@ public class UpdateScheduledPlanRequest extends Request {
         }
 
         /**
-         * body.
+         * <p>The data structure of the scheduled plan to be updated.</p>
          */
         public Builder body(ScheduledPlan body) {
             this.putBodyParameter("body", body);
@@ -137,6 +139,7 @@ public class UpdateScheduledPlanRequest extends Request {
         }
 
         /**
+         * <p>The ID of the workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

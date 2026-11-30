@@ -106,7 +106,10 @@ public class SqlStatement extends TeaModel {
         } 
 
         /**
-         * index.
+         * <p>The statement index.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder index(Integer index) {
             this.index = index;
@@ -114,7 +117,10 @@ public class SqlStatement extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The error or status information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SQL execution failed</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -122,7 +128,10 @@ public class SqlStatement extends TeaModel {
         }
 
         /**
-         * sqlScript.
+         * <p>The single SQL script.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SELECT * FROM orders;</p>
          */
         public Builder sqlScript(String sqlScript) {
             this.sqlScript = sqlScript;
@@ -130,7 +139,10 @@ public class SqlStatement extends TeaModel {
         }
 
         /**
-         * statusState.
+         * <p>The statement status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>FINISHED</p>
          */
         public Builder statusState(String statusState) {
             this.statusState = statusState;
@@ -138,7 +150,10 @@ public class SqlStatement extends TeaModel {
         }
 
         /**
-         * type.
+         * <p>The statement type (DQL / DML_OR_DDL).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DQL</p>
          */
         public Builder type(String type) {
             this.type = type;

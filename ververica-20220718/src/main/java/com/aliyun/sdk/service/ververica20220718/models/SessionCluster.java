@@ -262,7 +262,7 @@ public class SessionCluster extends TeaModel {
         } 
 
         /**
-         * basicResourceSetting.
+         * <p>The resource settings.</p>
          */
         public Builder basicResourceSetting(BasicResourceSetting basicResourceSetting) {
             this.basicResourceSetting = basicResourceSetting;
@@ -270,7 +270,10 @@ public class SessionCluster extends TeaModel {
         }
 
         /**
-         * createdAt.
+         * <p>The creation time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1723537978</p>
          */
         public Builder createdAt(Long createdAt) {
             this.createdAt = createdAt;
@@ -278,7 +281,10 @@ public class SessionCluster extends TeaModel {
         }
 
         /**
-         * creator.
+         * <p>The creator.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>27846363877456****</p>
          */
         public Builder creator(String creator) {
             this.creator = creator;
@@ -286,7 +292,10 @@ public class SessionCluster extends TeaModel {
         }
 
         /**
-         * creatorName.
+         * <p>The name of the creator.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>****@streamcompute.onaliyun.com</p>
          */
         public Builder creatorName(String creatorName) {
             this.creatorName = creatorName;
@@ -294,7 +303,10 @@ public class SessionCluster extends TeaModel {
         }
 
         /**
-         * deploymentTargetName.
+         * <p>The deployment target.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default-queue</p>
          */
         public Builder deploymentTargetName(String deploymentTargetName) {
             this.deploymentTargetName = deploymentTargetName;
@@ -302,7 +314,10 @@ public class SessionCluster extends TeaModel {
         }
 
         /**
-         * engineVersion.
+         * <p>The DPI engine version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vvr-6.0.7-flink-1.15</p>
          */
         public Builder engineVersion(String engineVersion) {
             this.engineVersion = engineVersion;
@@ -310,7 +325,10 @@ public class SessionCluster extends TeaModel {
         }
 
         /**
-         * flinkConf.
+         * <p>The Flink configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;taskmanager.numberOfTaskSlots&quot;:&quot;1&quot;}</p>
          */
         public Builder flinkConf(java.util.Map<String, ?> flinkConf) {
             this.flinkConf = flinkConf;
@@ -318,7 +336,10 @@ public class SessionCluster extends TeaModel {
         }
 
         /**
-         * labels.
+         * <p>The job labels.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;environment&quot;:&quot;production&quot;}</p>
          */
         public Builder labels(java.util.Map<String, ?> labels) {
             this.labels = labels;
@@ -326,7 +347,7 @@ public class SessionCluster extends TeaModel {
         }
 
         /**
-         * logging.
+         * <p>The log configuration.</p>
          */
         public Builder logging(Logging logging) {
             this.logging = logging;
@@ -334,7 +355,10 @@ public class SessionCluster extends TeaModel {
         }
 
         /**
-         * modifiedAt.
+         * <p>The modification time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1723537978</p>
          */
         public Builder modifiedAt(Long modifiedAt) {
             this.modifiedAt = modifiedAt;
@@ -342,7 +366,10 @@ public class SessionCluster extends TeaModel {
         }
 
         /**
-         * modifier.
+         * <p>The modifier.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>27846363877456****</p>
          */
         public Builder modifier(String modifier) {
             this.modifier = modifier;
@@ -350,7 +377,10 @@ public class SessionCluster extends TeaModel {
         }
 
         /**
-         * modifierName.
+         * <p>The name of the modifier.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>****@streamcompute.onaliyun.com</p>
          */
         public Builder modifierName(String modifierName) {
             this.modifierName = modifierName;
@@ -358,7 +388,10 @@ public class SessionCluster extends TeaModel {
         }
 
         /**
-         * name.
+         * <p>The name of the session cluster.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test-sessionCluster</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -366,7 +399,10 @@ public class SessionCluster extends TeaModel {
         }
 
         /**
-         * namespace.
+         * <p>The namespace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default-namespace</p>
          */
         public Builder namespace(String namespace) {
             this.namespace = namespace;
@@ -374,7 +410,10 @@ public class SessionCluster extends TeaModel {
         }
 
         /**
-         * sessionClusterId.
+         * <p>The ID of the session cluster.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1f68a52c-1760-43c6-97fb-afe0674b****</p>
          */
         public Builder sessionClusterId(String sessionClusterId) {
             this.sessionClusterId = sessionClusterId;
@@ -382,7 +421,7 @@ public class SessionCluster extends TeaModel {
         }
 
         /**
-         * status.
+         * <p>The status information of the session cluster.</p>
          */
         public Builder status(SessionClusterStatus status) {
             this.status = status;
@@ -390,7 +429,10 @@ public class SessionCluster extends TeaModel {
         }
 
         /**
-         * workspace.
+         * <p>The workspace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>edcef******b4f</p>
          */
         public Builder workspace(String workspace) {
             this.workspace = workspace;

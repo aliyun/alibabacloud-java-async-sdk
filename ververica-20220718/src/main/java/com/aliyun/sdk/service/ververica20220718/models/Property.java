@@ -119,7 +119,10 @@ public class Property extends TeaModel {
         } 
 
         /**
-         * defaultValue.
+         * <p>The default value of the parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>userA</p>
          */
         public Builder defaultValue(String defaultValue) {
             this.defaultValue = defaultValue;
@@ -127,7 +130,10 @@ public class Property extends TeaModel {
         }
 
         /**
-         * definesFormat.
+         * <p>Indicates whether the format is defined.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>flase</p>
          */
         public Builder definesFormat(Boolean definesFormat) {
             this.definesFormat = definesFormat;
@@ -135,7 +141,10 @@ public class Property extends TeaModel {
         }
 
         /**
-         * description.
+         * <p>The description of the parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>用户名</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -143,7 +152,10 @@ public class Property extends TeaModel {
         }
 
         /**
-         * key.
+         * <p>The name of the parameter key.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>username</p>
          */
         public Builder key(String key) {
             this.key = key;
@@ -151,7 +163,10 @@ public class Property extends TeaModel {
         }
 
         /**
-         * required.
+         * <p>Indicates whether the parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder required(Boolean required) {
             this.required = required;
@@ -159,7 +174,10 @@ public class Property extends TeaModel {
         }
 
         /**
-         * sensitive.
+         * <p>Indiactes whether the data is sensitive.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder sensitive(Boolean sensitive) {
             this.sensitive = sensitive;

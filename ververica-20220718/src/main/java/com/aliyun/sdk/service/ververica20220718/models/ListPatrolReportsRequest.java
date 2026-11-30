@@ -173,6 +173,7 @@ public class ListPatrolReportsRequest extends Request {
         } 
 
         /**
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -185,7 +186,10 @@ public class ListPatrolReportsRequest extends Request {
         }
 
         /**
-         * endDate.
+         * <p>The end time for the query, in milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1718086400000</p>
          */
         public Builder endDate(Long endDate) {
             this.putQueryParameter("endDate", endDate);
@@ -194,7 +198,10 @@ public class ListPatrolReportsRequest extends Request {
         }
 
         /**
-         * page.
+         * <p>The page number. Pages start from 1. Default value: 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder page(Integer page) {
             this.putQueryParameter("page", page);
@@ -203,7 +210,10 @@ public class ListPatrolReportsRequest extends Request {
         }
 
         /**
-         * scopeType.
+         * <p>The inspection scope type filter. Valid values: ALL, TAGS, and DEPLOYMENTS.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ALL</p>
          */
         public Builder scopeType(String scopeType) {
             this.putQueryParameter("scopeType", scopeType);
@@ -212,7 +222,10 @@ public class ListPatrolReportsRequest extends Request {
         }
 
         /**
-         * size.
+         * <p>The number of entries per page. Default value: 20. Maximum value: 200.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder size(Integer size) {
             this.putQueryParameter("size", size);
@@ -221,7 +234,10 @@ public class ListPatrolReportsRequest extends Request {
         }
 
         /**
-         * startDate.
+         * <p>The start time for the query, in milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1718000000000</p>
          */
         public Builder startDate(Long startDate) {
             this.putQueryParameter("startDate", startDate);
@@ -230,7 +246,10 @@ public class ListPatrolReportsRequest extends Request {
         }
 
         /**
-         * status.
+         * <p>The report status filter. Valid values: PENDING, IN_PROGRESS, COMPLETED, and FAILED.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PENDING</p>
          */
         public Builder status(String status) {
             this.putQueryParameter("status", status);
@@ -239,7 +258,10 @@ public class ListPatrolReportsRequest extends Request {
         }
 
         /**
-         * triggerType.
+         * <p>The trigger type filter. Valid values: CRON, MANUAL, and INNER_API.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CRON</p>
          */
         public Builder triggerType(String triggerType) {
             this.putQueryParameter("triggerType", triggerType);
@@ -248,6 +270,7 @@ public class ListPatrolReportsRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -171,7 +171,10 @@ public class ListJobsResponseBody extends TeaModel {
         } 
 
         /**
-         * accessDeniedDetail.
+         * <p>The details of the access denial. This parameter is returned only when the user does not have the required permissions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -180,8 +183,10 @@ public class ListJobsResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was true, all jobs that meet the condition were returned.</li>
-         * <li>If the value of success was false, a null value was returned.</li>
+         * <li><p>If success is true, the information of all instances that meet the conditions is returned.</p>
+         * </li>
+         * <li><p>If success is false, null is returned.</p>
+         * </li>
          * </ul>
          */
         public Builder data(java.util.List<Job> data) {
@@ -191,8 +196,10 @@ public class ListJobsResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was false, an error code was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>If success is false, the error code is returned.</p>
+         * </li>
+         * <li><p>If success is true, null is returned.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -205,8 +212,10 @@ public class ListJobsResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was false, an error message was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>If success is false, the error message is returned.</p>
+         * </li>
+         * <li><p>If success is true, null is returned.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -218,7 +227,7 @@ public class ListJobsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The value was fixed to 200.</p>
+         * <p>The HTTP status code. Fixed value: 200.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -262,7 +271,7 @@ public class ListJobsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -273,7 +282,7 @@ public class ListJobsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

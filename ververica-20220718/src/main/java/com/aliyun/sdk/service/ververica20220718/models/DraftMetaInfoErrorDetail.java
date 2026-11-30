@@ -67,7 +67,10 @@ public class DraftMetaInfoErrorDetail extends TeaModel {
         } 
 
         /**
-         * message.
+         * <p>The error message of the metadata validation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Job draft metadata validation failed</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -75,7 +78,10 @@ public class DraftMetaInfoErrorDetail extends TeaModel {
         }
 
         /**
-         * reason.
+         * <p>The reason for the metadata validation failure.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SQL语句引用的表不存在。</p>
          */
         public Builder reason(String reason) {
             this.reason = reason;

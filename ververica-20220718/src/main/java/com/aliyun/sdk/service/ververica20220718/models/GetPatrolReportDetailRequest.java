@@ -117,6 +117,7 @@ public class GetPatrolReportDetailRequest extends Request {
         } 
 
         /**
+         * <p>The namespace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -129,7 +130,10 @@ public class GetPatrolReportDetailRequest extends Request {
         }
 
         /**
-         * date.
+         * <p>The report date in ISO format, such as 2026-08-13, or a special value such as today or yesterday. Specify either this parameter or reportId to retrieve the latest report for the specified date.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20260416</p>
          */
         public Builder date(String date) {
             this.putQueryParameter("date", date);
@@ -138,7 +142,10 @@ public class GetPatrolReportDetailRequest extends Request {
         }
 
         /**
-         * reportId.
+         * <p>The report ID. Specify either this parameter or date. The reportId parameter takes precedence.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>d72edfd9f3ef475ca310456ecdb09fe8</p>
          */
         public Builder reportId(String reportId) {
             this.putQueryParameter("reportId", reportId);
@@ -147,7 +154,10 @@ public class GetPatrolReportDetailRequest extends Request {
         }
 
         /**
-         * timezone.
+         * <p>The time zone used in conjunction with the date parameter. Default value: UTC.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>UTC</p>
          */
         public Builder timezone(String timezone) {
             this.putQueryParameter("timezone", timezone);
@@ -156,6 +166,7 @@ public class GetPatrolReportDetailRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

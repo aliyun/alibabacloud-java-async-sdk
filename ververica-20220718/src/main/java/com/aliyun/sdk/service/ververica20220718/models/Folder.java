@@ -145,7 +145,10 @@ public class Folder extends TeaModel {
         } 
 
         /**
-         * createdAt.
+         * <p>The time when the folder was created.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1723537978</p>
          */
         public Builder createdAt(Long createdAt) {
             this.createdAt = createdAt;
@@ -153,7 +156,10 @@ public class Folder extends TeaModel {
         }
 
         /**
-         * folderId.
+         * <p>The ID of the folder.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>00000000-0000-0000-0000-0000012312****</p>
          */
         public Builder folderId(String folderId) {
             this.folderId = folderId;
@@ -161,7 +167,10 @@ public class Folder extends TeaModel {
         }
 
         /**
-         * modifiedAt.
+         * <p>The time when the folder was modified.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1723537978</p>
          */
         public Builder modifiedAt(Long modifiedAt) {
             this.modifiedAt = modifiedAt;
@@ -169,7 +178,10 @@ public class Folder extends TeaModel {
         }
 
         /**
-         * name.
+         * <p>The name of the folder.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -177,7 +189,10 @@ public class Folder extends TeaModel {
         }
 
         /**
-         * namespace.
+         * <p>The name of the namespace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default-namespace</p>
          */
         public Builder namespace(String namespace) {
             this.namespace = namespace;
@@ -185,7 +200,10 @@ public class Folder extends TeaModel {
         }
 
         /**
-         * parentId.
+         * <p>The ID of the parent folder.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>00000000-0000-0000-0000-0000012390****</p>
          */
         public Builder parentId(String parentId) {
             this.parentId = parentId;
@@ -193,7 +211,7 @@ public class Folder extends TeaModel {
         }
 
         /**
-         * subFolder.
+         * <p>The list of subfolders.</p>
          */
         public Builder subFolder(java.util.List<SubFolder> subFolder) {
             this.subFolder = subFolder;
@@ -201,7 +219,10 @@ public class Folder extends TeaModel {
         }
 
         /**
-         * workspace.
+         * <p>The workspace ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>edcef******b4f</p>
          */
         public Builder workspace(String workspace) {
             this.workspace = workspace;

@@ -90,7 +90,7 @@ public class StartJobRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The namespace name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -103,7 +103,7 @@ public class StartJobRequest extends Request {
         }
 
         /**
-         * <p>The parameter that is used to start the job.</p>
+         * <p>The parameters for starting the instance.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(StartJobRequestBody body) {

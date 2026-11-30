@@ -159,6 +159,7 @@ public class GetDeploymentsByIpRequest extends Request {
         } 
 
         /**
+         * <p>The name of the project workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -171,7 +172,10 @@ public class GetDeploymentsByIpRequest extends Request {
         }
 
         /**
-         * dstIp.
+         * <p>The destination IP address, which is used to match the destination write address of the job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10.100.2.200</p>
          */
         public Builder dstIp(String dstIp) {
             this.putQueryParameter("dstIp", dstIp);
@@ -180,7 +184,10 @@ public class GetDeploymentsByIpRequest extends Request {
         }
 
         /**
-         * dstPort.
+         * <p>The destination port, which is used together with dstIp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>9092</p>
          */
         public Builder dstPort(String dstPort) {
             this.putQueryParameter("dstPort", dstPort);
@@ -189,7 +196,10 @@ public class GetDeploymentsByIpRequest extends Request {
         }
 
         /**
-         * ignoreJobSummary.
+         * <p>Specifies whether to ignore the job summary information in the response and return only the deployment job information to improve performance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder ignoreJobSummary(Boolean ignoreJobSummary) {
             this.putQueryParameter("ignoreJobSummary", ignoreJobSummary);
@@ -198,7 +208,10 @@ public class GetDeploymentsByIpRequest extends Request {
         }
 
         /**
-         * ignoreResourceSetting.
+         * <p>Specifies whether to ignore the resource configuration information to reduce the response size.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder ignoreResourceSetting(Boolean ignoreResourceSetting) {
             this.putQueryParameter("ignoreResourceSetting", ignoreResourceSetting);
@@ -207,7 +220,10 @@ public class GetDeploymentsByIpRequest extends Request {
         }
 
         /**
-         * srcIp.
+         * <p>The source IP address, which is used to match the input source address of the job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>192.168.1.100</p>
          */
         public Builder srcIp(String srcIp) {
             this.putQueryParameter("srcIp", srcIp);
@@ -216,7 +232,10 @@ public class GetDeploymentsByIpRequest extends Request {
         }
 
         /**
-         * srcPort.
+         * <p>The source port, which is used together with srcIp for an exact match of the connection.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>54321</p>
          */
         public Builder srcPort(String srcPort) {
             this.putQueryParameter("srcPort", srcPort);
@@ -225,6 +244,7 @@ public class GetDeploymentsByIpRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID. You can view the ID by choosing More &gt; Workspace Details for the target workspace in the Realtime Compute for Apache Flink console, or call the ListEditableNamespace operation to query project workspaces on which you have edit permissions. The returned parameter is WorkspaceId.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

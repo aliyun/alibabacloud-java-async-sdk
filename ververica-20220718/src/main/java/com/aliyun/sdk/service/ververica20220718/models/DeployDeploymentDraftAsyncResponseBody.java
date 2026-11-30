@@ -119,7 +119,7 @@ public class DeployDeploymentDraftAsyncResponseBody extends TeaModel {
         } 
 
         /**
-         * data.
+         * <p>The asynchronous operation result information. This parameter is returned when success is true.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -127,7 +127,15 @@ public class DeployDeploymentDraftAsyncResponseBody extends TeaModel {
         }
 
         /**
-         * errorCode.
+         * <ul>
+         * <li><p>If success is false, the business error code is returned.</p>
+         * </li>
+         * <li><p>If success is true, an empty value is returned.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -135,7 +143,15 @@ public class DeployDeploymentDraftAsyncResponseBody extends TeaModel {
         }
 
         /**
-         * errorMessage.
+         * <ul>
+         * <li><p>If success is false, the business error message is returned.</p>
+         * </li>
+         * <li><p>If success is true, an empty value is returned.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -143,7 +159,10 @@ public class DeployDeploymentDraftAsyncResponseBody extends TeaModel {
         }
 
         /**
-         * httpCode.
+         * <p>Indicates whether the business request is successful. If the value is not empty and is not 200, the business processing fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpCode(Integer httpCode) {
             this.httpCode = httpCode;
@@ -151,7 +170,10 @@ public class DeployDeploymentDraftAsyncResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +181,10 @@ public class DeployDeploymentDraftAsyncResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the business request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -212,7 +237,10 @@ public class DeployDeploymentDraftAsyncResponseBody extends TeaModel {
             } 
 
             /**
-             * ticketId.
+             * <p>The asynchronous ticket ID. You can use this ID to query the asynchronous operation result.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>b3dcdb25-bf36-457d-92ba-a36077e8****</p>
              */
             public Builder ticketId(String ticketId) {
                 this.ticketId = ticketId;

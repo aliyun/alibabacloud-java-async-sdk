@@ -97,6 +97,7 @@ public class PrimaryKey extends TeaModel {
         } 
 
         /**
+         * <p>The primary key column group.</p>
          * <p>This parameter is required.</p>
          */
         public Builder columns(java.util.List<String> columns) {
@@ -105,7 +106,11 @@ public class PrimaryKey extends TeaModel {
         }
 
         /**
+         * <p>The constraint name.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>pk</p>
          */
         public Builder constraintName(String constraintName) {
             this.constraintName = constraintName;
@@ -113,7 +118,13 @@ public class PrimaryKey extends TeaModel {
         }
 
         /**
+         * <p>CONSTRAINT_TYPE_INVALID;
+         * CONSTRAINT_TYPE_PRIMARY_KEY;
+         * CONSTRAINT_TYPE_UNIQUE;</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CONSTRAINT_TYPE_PRIMARY_KEY</p>
          */
         public Builder constraintType(String constraintType) {
             this.constraintType = constraintType;
@@ -121,6 +132,7 @@ public class PrimaryKey extends TeaModel {
         }
 
         /**
+         * <p>Specifies whether the primary key constraint is enforced by the system.</p>
          * <p>This parameter is required.</p>
          */
         public Builder enforced(Boolean enforced) {

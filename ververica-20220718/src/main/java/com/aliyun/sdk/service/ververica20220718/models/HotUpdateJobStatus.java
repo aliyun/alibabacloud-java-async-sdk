@@ -80,7 +80,7 @@ public class HotUpdateJobStatus extends TeaModel {
         } 
 
         /**
-         * failure.
+         * <p>The error message of the dynamical update.</p>
          */
         public Builder failure(HotUpdateJobFailureInfo failure) {
             this.failure = failure;
@@ -88,7 +88,10 @@ public class HotUpdateJobStatus extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -96,7 +99,10 @@ public class HotUpdateJobStatus extends TeaModel {
         }
 
         /**
-         * status.
+         * <p>The status of the dynamic update.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>HOT_UPDATED</p>
          */
         public Builder status(String status) {
             this.status = status;

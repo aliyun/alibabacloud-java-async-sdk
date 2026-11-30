@@ -80,7 +80,7 @@ public class BriefResourceSetting extends TeaModel {
         } 
 
         /**
-         * batchResourceSetting.
+         * <p>The resource settings for running in batch mode. This parameter is required when batch mode is selected.</p>
          */
         public Builder batchResourceSetting(BatchResourceSetting batchResourceSetting) {
             this.batchResourceSetting = batchResourceSetting;
@@ -88,7 +88,10 @@ public class BriefResourceSetting extends TeaModel {
         }
 
         /**
-         * flinkConf.
+         * <p>The Flink configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>“execution.checkpointing.interval: 180s”</p>
          */
         public Builder flinkConf(java.util.Map<String, ?> flinkConf) {
             this.flinkConf = flinkConf;
@@ -96,7 +99,7 @@ public class BriefResourceSetting extends TeaModel {
         }
 
         /**
-         * streamingResourceSetting.
+         * <p>The resource settings for running in streaming mode. This parameter is required when streaming mode is selected.</p>
          */
         public Builder streamingResourceSetting(StreamingResourceSetting streamingResourceSetting) {
             this.streamingResourceSetting = streamingResourceSetting;

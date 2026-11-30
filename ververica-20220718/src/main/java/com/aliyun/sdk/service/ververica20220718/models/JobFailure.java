@@ -80,7 +80,10 @@ public class JobFailure extends TeaModel {
         } 
 
         /**
-         * failedAt.
+         * <p>The time when the deployment fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1660120062</p>
          */
         public Builder failedAt(Long failedAt) {
             this.failedAt = failedAt;
@@ -88,7 +91,10 @@ public class JobFailure extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The details of the failure.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Kubernetes deployment resource with name job-8b7db913-5b1f-4ac5-a332-8d50f342**** is not progressing.</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -96,7 +102,10 @@ public class JobFailure extends TeaModel {
         }
 
         /**
-         * reason.
+         * <p>The reason for the failure.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>KubernetesDeploymentNotProgressing</p>
          */
         public Builder reason(String reason) {
             this.reason = reason;

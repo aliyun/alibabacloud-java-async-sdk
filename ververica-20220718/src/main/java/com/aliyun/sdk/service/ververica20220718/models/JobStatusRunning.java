@@ -67,7 +67,10 @@ public class JobStatusRunning extends TeaModel {
         } 
 
         /**
-         * observedFlinkJobRestarts.
+         * <p>The number of times the job is restarted.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4</p>
          */
         public Builder observedFlinkJobRestarts(Long observedFlinkJobRestarts) {
             this.observedFlinkJobRestarts = observedFlinkJobRestarts;
@@ -75,7 +78,10 @@ public class JobStatusRunning extends TeaModel {
         }
 
         /**
-         * observedFlinkJobStatus.
+         * <p>The status of the Flink job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>RUNNING</p>
          */
         public Builder observedFlinkJobStatus(String observedFlinkJobStatus) {
             this.observedFlinkJobStatus = observedFlinkJobStatus;

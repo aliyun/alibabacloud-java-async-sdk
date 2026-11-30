@@ -67,7 +67,7 @@ public class SavepointStatus extends TeaModel {
         } 
 
         /**
-         * failure.
+         * <p>The details of the failure to create a savepoint for the deployment.</p>
          */
         public Builder failure(SavepointFailure failure) {
             this.failure = failure;
@@ -75,7 +75,15 @@ public class SavepointStatus extends TeaModel {
         }
 
         /**
-         * state.
+         * <p>The status of the savepoint that is created for the deployment. Valid values:</p>
+         * <ul>
+         * <li>STARTED</li>
+         * <li>COMPLETED</li>
+         * <li>FAILED</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>COMPLETED</p>
          */
         public Builder state(String state) {
             this.state = state;

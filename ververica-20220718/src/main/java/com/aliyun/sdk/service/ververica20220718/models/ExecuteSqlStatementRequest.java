@@ -89,6 +89,7 @@ public class ExecuteSqlStatementRequest extends Request {
         } 
 
         /**
+         * <p>The namespace name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -101,7 +102,7 @@ public class ExecuteSqlStatementRequest extends Request {
         }
 
         /**
-         * <p>The SQL statement to query the metadata.</p>
+         * <p>The metadata-related SQL statement.</p>
          */
         public Builder body(SqlStatementWithContext body) {
             this.putBodyParameter("body", body);
@@ -110,6 +111,7 @@ public class ExecuteSqlStatementRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

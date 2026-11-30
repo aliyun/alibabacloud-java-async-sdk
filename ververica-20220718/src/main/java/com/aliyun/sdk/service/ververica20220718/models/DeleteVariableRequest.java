@@ -90,7 +90,7 @@ public class DeleteVariableRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The namespace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -103,7 +103,7 @@ public class DeleteVariableRequest extends Request {
         }
 
         /**
-         * <p>The name of the variable that you want to delete.</p>
+         * <p>The name of the variable to delete.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

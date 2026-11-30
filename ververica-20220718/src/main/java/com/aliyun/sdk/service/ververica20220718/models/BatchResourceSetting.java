@@ -67,7 +67,7 @@ public class BatchResourceSetting extends TeaModel {
         } 
 
         /**
-         * basicResourceSetting.
+         * <p>The basic mode resource settings.</p>
          */
         public Builder basicResourceSetting(BasicResourceSetting basicResourceSetting) {
             this.basicResourceSetting = basicResourceSetting;
@@ -75,7 +75,10 @@ public class BatchResourceSetting extends TeaModel {
         }
 
         /**
-         * maxSlot.
+         * <p>The maximum number of slots.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder maxSlot(Long maxSlot) {
             this.maxSlot = maxSlot;

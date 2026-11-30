@@ -67,7 +67,10 @@ public class BasicResourceSettingSpec extends TeaModel {
         } 
 
         /**
-         * cpu.
+         * <p>The number of CPU cores.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2.0</p>
          */
         public Builder cpu(Double cpu) {
             this.cpu = cpu;
@@ -75,7 +78,10 @@ public class BasicResourceSettingSpec extends TeaModel {
         }
 
         /**
-         * memory.
+         * <p>The memory size, in GiB.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4 GiB</p>
          */
         public Builder memory(String memory) {
             this.memory = memory;

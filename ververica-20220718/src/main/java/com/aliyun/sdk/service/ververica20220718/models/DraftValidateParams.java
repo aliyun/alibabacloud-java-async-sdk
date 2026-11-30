@@ -67,7 +67,10 @@ public class DraftValidateParams extends TeaModel {
         } 
 
         /**
-         * deploymentDraftId.
+         * <p>The ID of the job draft to be validated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>c84d73be-40ad-4627-8bdd-fa1eba51b234</p>
          */
         public Builder deploymentDraftId(String deploymentDraftId) {
             this.deploymentDraftId = deploymentDraftId;
@@ -75,7 +78,10 @@ public class DraftValidateParams extends TeaModel {
         }
 
         /**
-         * deploymentTargetName.
+         * <p>The name of the deployment target used for validation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test-dt</p>
          */
         public Builder deploymentTargetName(String deploymentTargetName) {
             this.deploymentTargetName = deploymentTargetName;

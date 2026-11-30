@@ -120,7 +120,10 @@ public class TableColumn extends TeaModel {
         } 
 
         /**
-         * expression.
+         * <p>The computed column.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>“”</p>
          */
         public Builder expression(String expression) {
             this.expression = expression;
@@ -128,7 +131,10 @@ public class TableColumn extends TeaModel {
         }
 
         /**
-         * logicalType.
+         * <p>The logical data type of the column.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>VARCHAR(20)</p>
          */
         public Builder logicalType(String logicalType) {
             this.logicalType = logicalType;
@@ -136,7 +142,7 @@ public class TableColumn extends TeaModel {
         }
 
         /**
-         * metadataInfo.
+         * <p>The metadata information.</p>
          */
         public Builder metadataInfo(MetadataInfo metadataInfo) {
             this.metadataInfo = metadataInfo;
@@ -144,7 +150,11 @@ public class TableColumn extends TeaModel {
         }
 
         /**
+         * <p>The column name.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>name</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -152,7 +162,10 @@ public class TableColumn extends TeaModel {
         }
 
         /**
-         * nullable.
+         * <p>Indicates whether the column is nullable.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder nullable(Boolean nullable) {
             this.nullable = nullable;
@@ -160,7 +173,10 @@ public class TableColumn extends TeaModel {
         }
 
         /**
-         * type.
+         * <p>The field type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>string</p>
          */
         public Builder type(String type) {
             this.type = type;

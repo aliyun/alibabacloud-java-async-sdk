@@ -120,8 +120,10 @@ public class UpdateDeploymentResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was true, the information about the deployment after the update was returned.</li>
-         * <li>If the value of success was false, a null value was returned.</li>
+         * <li><p>If success is true, the updated job information is returned.</p>
+         * </li>
+         * <li><p>If success is false, a null value is returned.</p>
+         * </li>
          * </ul>
          */
         public Builder data(Deployment data) {
@@ -131,8 +133,10 @@ public class UpdateDeploymentResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was false, an error code was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>If success is false, a business error code is returned.</p>
+         * </li>
+         * <li><p>If success is true, a null value is returned.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -145,8 +149,10 @@ public class UpdateDeploymentResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was false, an error message was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>If success is false, a business error message is returned.</p>
+         * </li>
+         * <li><p>If success is true, a null value is returned.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -158,7 +164,7 @@ public class UpdateDeploymentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The value was fixed to 200.</p>
+         * <p>The fixed value 200.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -180,7 +186,7 @@ public class UpdateDeploymentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the business request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

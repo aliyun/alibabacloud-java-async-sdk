@@ -80,7 +80,10 @@ public class DeleteUdfArtifactResult extends TeaModel {
         } 
 
         /**
-         * deleteSuccess.
+         * <p>Indicates whether the JAR file was deleted.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder deleteSuccess(Boolean deleteSuccess) {
             this.deleteSuccess = deleteSuccess;
@@ -88,7 +91,10 @@ public class DeleteUdfArtifactResult extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The message used to delete the JAR file.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>“”</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -96,7 +102,7 @@ public class DeleteUdfArtifactResult extends TeaModel {
         }
 
         /**
-         * referencedClasses.
+         * <p>All associated classes.</p>
          */
         public Builder referencedClasses(java.util.List<UdfClass> referencedClasses) {
             this.referencedClasses = referencedClasses;

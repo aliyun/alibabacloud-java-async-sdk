@@ -80,7 +80,10 @@ public class TableResult extends TeaModel {
         } 
 
         /**
-         * collectSinkOperatorId.
+         * <p>The ID of the collect sink operator corresponding to the result table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>7b9d2965-0716-46d3-b0c2-673e245943a2</p>
          */
         public Builder collectSinkOperatorId(String collectSinkOperatorId) {
             this.collectSinkOperatorId = collectSinkOperatorId;
@@ -88,7 +91,7 @@ public class TableResult extends TeaModel {
         }
 
         /**
-         * rowUpdates.
+         * <p>The change information for each row in the result table.</p>
          */
         public Builder rowUpdates(java.util.List<RowUpdate> rowUpdates) {
             this.rowUpdates = rowUpdates;
@@ -96,7 +99,10 @@ public class TableResult extends TeaModel {
         }
 
         /**
-         * tableName.
+         * <p>The name of the result table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>orders</p>
          */
         public Builder tableName(String tableName) {
             this.tableName = tableName;

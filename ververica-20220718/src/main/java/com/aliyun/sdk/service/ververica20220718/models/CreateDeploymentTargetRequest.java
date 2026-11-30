@@ -104,6 +104,7 @@ public class CreateDeploymentTargetRequest extends Request {
         } 
 
         /**
+         * <p>The project workspace name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +117,7 @@ public class CreateDeploymentTargetRequest extends Request {
         }
 
         /**
-         * body.
+         * <p>The data structure that represents the resources of the deployment target.</p>
          */
         public Builder body(ResourceSpec body) {
             this.putBodyParameter("body", body);
@@ -125,6 +126,7 @@ public class CreateDeploymentTargetRequest extends Request {
         }
 
         /**
+         * <p>The deployment target name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -137,6 +139,7 @@ public class CreateDeploymentTargetRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

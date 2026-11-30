@@ -119,7 +119,7 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * data.
+         * <p>The response data for the inspection configuration.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -127,7 +127,10 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
         }
 
         /**
-         * errorCode.
+         * <p>The business error code. This parameter is not empty when success is false, and is empty when success is true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -135,7 +138,10 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
         }
 
         /**
-         * errorMessage.
+         * <p>The business error message. This parameter is not empty when success is false, and is empty when success is true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -143,7 +149,10 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
         }
 
         /**
-         * httpCode.
+         * <p>The business status code, which is uniformly set to 200. Use the success parameter to indicate whether the business request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpCode(Integer httpCode) {
             this.httpCode = httpCode;
@@ -151,7 +160,10 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +171,10 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the business request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -225,7 +240,7 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * deploymentIds.
+             * <p>The list of deployment IDs. This parameter is valid only when scopeType is set to DEPLOYMENTS.</p>
              */
             public Builder deploymentIds(java.util.List<String> deploymentIds) {
                 this.deploymentIds = deploymentIds;
@@ -233,7 +248,10 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
             }
 
             /**
-             * tags.
+             * <p>The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;environment&quot;:[&quot;production&quot;]}</p>
              */
             public Builder tags(java.util.Map<String, java.util.List<String>> tags) {
                 this.tags = tags;
@@ -404,7 +422,10 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * configCreatedAt.
+             * <p>The time when the configuration was created. The value is a UNIX timestamp in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1756200000000</p>
              */
             public Builder configCreatedAt(Long configCreatedAt) {
                 this.configCreatedAt = configCreatedAt;
@@ -412,7 +433,10 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
             }
 
             /**
-             * configUpdatedAt.
+             * <p>The time when the configuration was updated. The value is a UNIX timestamp in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1756250000000</p>
              */
             public Builder configUpdatedAt(Long configUpdatedAt) {
                 this.configUpdatedAt = configUpdatedAt;
@@ -420,7 +444,10 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
             }
 
             /**
-             * cron.
+             * <p>The Cron expression that defines the inspection schedule.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0 2 * * *</p>
              */
             public Builder cron(String cron) {
                 this.cron = cron;
@@ -428,7 +455,10 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
             }
 
             /**
-             * enabled.
+             * <p>Specifies whether to enable inspection.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -436,7 +466,10 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
             }
 
             /**
-             * namespace.
+             * <p>The project name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>default-namespace</p>
              */
             public Builder namespace(String namespace) {
                 this.namespace = namespace;
@@ -444,7 +477,10 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
             }
 
             /**
-             * nextPatrolAt.
+             * <p>The next inspection time. The value is a UNIX timestamp in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1756260000000</p>
              */
             public Builder nextPatrolAt(Long nextPatrolAt) {
                 this.nextPatrolAt = nextPatrolAt;
@@ -452,7 +488,7 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
             }
 
             /**
-             * scopeConfig.
+             * <p>The inspection scope configuration.</p>
              */
             public Builder scopeConfig(ScopeConfig scopeConfig) {
                 this.scopeConfig = scopeConfig;
@@ -460,7 +496,10 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
             }
 
             /**
-             * scopeType.
+             * <p>The inspection scope type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ALL</p>
              */
             public Builder scopeType(String scopeType) {
                 this.scopeType = scopeType;
@@ -468,7 +507,10 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
             }
 
             /**
-             * timezone.
+             * <p>The time zone.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Asia/Shanghai</p>
              */
             public Builder timezone(String timezone) {
                 this.timezone = timezone;
@@ -476,7 +518,10 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
             }
 
             /**
-             * workspace.
+             * <p>The workspace ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>a14bda1c4a****</p>
              */
             public Builder workspace(String workspace) {
                 this.workspace = workspace;

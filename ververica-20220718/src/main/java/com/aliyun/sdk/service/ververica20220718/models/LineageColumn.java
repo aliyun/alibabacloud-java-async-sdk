@@ -171,7 +171,10 @@ public class LineageColumn extends TeaModel {
         } 
 
         /**
-         * columnName.
+         * <p>The name of the column.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>name</p>
          */
         public Builder columnName(String columnName) {
             this.columnName = columnName;
@@ -179,7 +182,10 @@ public class LineageColumn extends TeaModel {
         }
 
         /**
-         * columnNativeType.
+         * <p>The original type of the column.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>string</p>
          */
         public Builder columnNativeType(String columnNativeType) {
             this.columnNativeType = columnNativeType;
@@ -187,7 +193,10 @@ public class LineageColumn extends TeaModel {
         }
 
         /**
-         * columnType.
+         * <p>The column type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>string</p>
          */
         public Builder columnType(String columnType) {
             this.columnType = columnType;
@@ -195,7 +204,10 @@ public class LineageColumn extends TeaModel {
         }
 
         /**
-         * createdAt.
+         * <p>The creation time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1723537978</p>
          */
         public Builder createdAt(Long createdAt) {
             this.createdAt = createdAt;
@@ -203,7 +215,10 @@ public class LineageColumn extends TeaModel {
         }
 
         /**
-         * creator.
+         * <p>The user that creates the column.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>userA</p>
          */
         public Builder creator(String creator) {
             this.creator = creator;
@@ -211,7 +226,10 @@ public class LineageColumn extends TeaModel {
         }
 
         /**
-         * description.
+         * <p>The description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>订单用户名称</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -219,7 +237,10 @@ public class LineageColumn extends TeaModel {
         }
 
         /**
-         * id.
+         * <p>The field ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123ss3</p>
          */
         public Builder id(String id) {
             this.id = id;
@@ -227,7 +248,10 @@ public class LineageColumn extends TeaModel {
         }
 
         /**
-         * modifiedAt.
+         * <p>The modification time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1723537978</p>
          */
         public Builder modifiedAt(Long modifiedAt) {
             this.modifiedAt = modifiedAt;
@@ -235,7 +259,10 @@ public class LineageColumn extends TeaModel {
         }
 
         /**
-         * modifier.
+         * <p>The ID of the account that is used to modify the column.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>userA</p>
          */
         public Builder modifier(String modifier) {
             this.modifier = modifier;
@@ -243,7 +270,10 @@ public class LineageColumn extends TeaModel {
         }
 
         /**
-         * nullable.
+         * <p>Indicates whether the value is nullable.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder nullable(Boolean nullable) {
             this.nullable = nullable;

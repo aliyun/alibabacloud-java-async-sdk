@@ -104,6 +104,7 @@ public class ListScheduledPlanExecutedHistoryRequest extends Request {
         } 
 
         /**
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,6 +117,7 @@ public class ListScheduledPlanExecutedHistoryRequest extends Request {
         }
 
         /**
+         * <p>The ID of the deployed job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -128,7 +130,10 @@ public class ListScheduledPlanExecutedHistoryRequest extends Request {
         }
 
         /**
-         * origin.
+         * <p>The execution source.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SCHEDULED_PLAN</p>
          */
         public Builder origin(String origin) {
             this.putQueryParameter("origin", origin);
@@ -137,6 +142,7 @@ public class ListScheduledPlanExecutedHistoryRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

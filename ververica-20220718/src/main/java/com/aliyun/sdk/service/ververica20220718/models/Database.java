@@ -80,7 +80,10 @@ public class Database extends TeaModel {
         } 
 
         /**
-         * comment.
+         * <p>The comment.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>测试数据库。</p>
          */
         public Builder comment(String comment) {
             this.comment = comment;
@@ -88,7 +91,10 @@ public class Database extends TeaModel {
         }
 
         /**
-         * name.
+         * <p>The name of the database.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>database-test</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -96,7 +102,10 @@ public class Database extends TeaModel {
         }
 
         /**
-         * properties.
+         * <p>The parameters of the database.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>“”</p>
          */
         public Builder properties(java.util.Map<String, ?> properties) {
             this.properties = properties;

@@ -132,7 +132,10 @@ public class GetJobDiagnosisResponseBody extends TeaModel {
         } 
 
         /**
-         * accessDeniedDetail.
+         * <p>The details of the abnormal diagnostic items.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>“”</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -140,7 +143,10 @@ public class GetJobDiagnosisResponseBody extends TeaModel {
         }
 
         /**
-         * data.
+         * <p>The diagnosis result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>As shown in the response example</p>
          */
         public Builder data(JobDiagnosis data) {
             this.data = data;
@@ -148,7 +154,10 @@ public class GetJobDiagnosisResponseBody extends TeaModel {
         }
 
         /**
-         * errorCode.
+         * <p>The business error code. This parameter is returned when success is false and is empty when success is true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -156,7 +165,10 @@ public class GetJobDiagnosisResponseBody extends TeaModel {
         }
 
         /**
-         * errorMessage.
+         * <p>The business error message. This parameter is returned when success is false and is empty when success is true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -164,7 +176,10 @@ public class GetJobDiagnosisResponseBody extends TeaModel {
         }
 
         /**
-         * httpCode.
+         * <p>The business status code. The value is always 200. Use the success parameter to check whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpCode(Integer httpCode) {
             this.httpCode = httpCode;
@@ -172,7 +187,10 @@ public class GetJobDiagnosisResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -180,7 +198,10 @@ public class GetJobDiagnosisResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the business request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

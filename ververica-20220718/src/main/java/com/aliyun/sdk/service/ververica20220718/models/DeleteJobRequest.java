@@ -103,7 +103,7 @@ public class DeleteJobRequest extends Request {
         }
 
         /**
-         * <p>The job ID.</p>
+         * <p>The job instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

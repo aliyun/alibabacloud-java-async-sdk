@@ -123,7 +123,11 @@ public class Function extends TeaModel {
         } 
 
         /**
+         * <p>The name of the function implementation class.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>com.example.flink.MyFunction</p>
          */
         public Builder className(String className) {
             this.className = className;
@@ -131,7 +135,10 @@ public class Function extends TeaModel {
         }
 
         /**
-         * description.
+         * <p>The description of the function.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Custom function description</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -139,7 +146,11 @@ public class Function extends TeaModel {
         }
 
         /**
+         * <p>FUNCTION_LANGUAGE_INVALID: <code>FUNCTION_LANGUAGE_INVALID = 0;</code>, FUNCTION_LANGUAGE_JAVA: <code>FUNCTION_LANGUAGE_JAVA = 1;</code>, FUNCTION_LANGUAGE_SCALA: <code>FUNCTION_LANGUAGE_SCALA = 2;</code>, FUNCTION_LANGUAGE_PYTHON: <code>FUNCTION_LANGUAGE_PYTHON = 3;</code></p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>FUNCTION_LANGUAGE_JAVA</p>
          */
         public Builder functionLanguage(String functionLanguage) {
             this.functionLanguage = functionLanguage;
@@ -147,7 +158,11 @@ public class Function extends TeaModel {
         }
 
         /**
+         * <p>FUNCTION_TYPE_INVALID: <code>FUNCTION_TYPE_INVALID = 0;</code>, FUNCTION_TYPE_FLINK: <code>FUNCTION_TYPE_FLINK = 1;</code>, FUNCTION_TYPE_UNKNOWN_EXTERNAL: <code>FUNCTION_TYPE_UNKNOWN_EXTERNAL = 2;</code></p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>FUNCTION_TYPE_FLINK</p>
          */
         public Builder functionType(String functionType) {
             this.functionType = functionType;
@@ -155,7 +170,10 @@ public class Function extends TeaModel {
         }
 
         /**
-         * gmtModified.
+         * <p>The timestamp of the last modification of the function.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794225600000</p>
          */
         public Builder gmtModified(Long gmtModified) {
             this.gmtModified = gmtModified;
@@ -163,7 +181,11 @@ public class Function extends TeaModel {
         }
 
         /**
+         * <p>The name of the function.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>myFunction</p>
          */
         public Builder name(String name) {
             this.name = name;

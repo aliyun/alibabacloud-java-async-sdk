@@ -105,7 +105,7 @@ public class StopJobRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The namespace name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -118,7 +118,7 @@ public class StopJobRequest extends Request {
         }
 
         /**
-         * <p>The job ID.</p>
+         * <p>The job instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class StopJobRequest extends Request {
         }
 
         /**
-         * <p>The parameter that is used to stop the job.</p>
+         * <p>The parameters for stopping a job instance.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(StopJobRequestBody body) {

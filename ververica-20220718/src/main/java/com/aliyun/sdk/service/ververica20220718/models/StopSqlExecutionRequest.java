@@ -88,7 +88,10 @@ public class StopSqlExecutionRequest extends Request {
         } 
 
         /**
-         * namespace.
+         * <p>The name of the project workspace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default-namespace</p>
          */
         public Builder namespace(String namespace) {
             this.putPathParameter("namespace", namespace);
@@ -97,7 +100,10 @@ public class StopSqlExecutionRequest extends Request {
         }
 
         /**
-         * sqlExecutionId.
+         * <p>The unique ID of the SQL query execution result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>exec-sql-20250405abc</p>
          */
         public Builder sqlExecutionId(String sqlExecutionId) {
             this.putPathParameter("sqlExecutionId", sqlExecutionId);
@@ -106,6 +112,7 @@ public class StopSqlExecutionRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

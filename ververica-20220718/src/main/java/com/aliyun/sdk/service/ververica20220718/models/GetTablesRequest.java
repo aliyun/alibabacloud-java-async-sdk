@@ -119,6 +119,7 @@ public class GetTablesRequest extends Request {
         } 
 
         /**
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,6 +132,7 @@ public class GetTablesRequest extends Request {
         }
 
         /**
+         * <p>The catalog name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -143,6 +145,7 @@ public class GetTablesRequest extends Request {
         }
 
         /**
+         * <p>The database name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -155,7 +158,10 @@ public class GetTablesRequest extends Request {
         }
 
         /**
-         * tableName.
+         * <p>The table name. If this parameter is left empty, the information of all tables is returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>item</p>
          */
         public Builder tableName(String tableName) {
             this.putQueryParameter("tableName", tableName);
@@ -164,6 +170,7 @@ public class GetTablesRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID. You can view the ID by clicking <strong>More</strong> &gt; <strong>Workspace Details</strong> for the target workspace in the Realtime Compute for Apache Flink console, or call the ListEditableNamespace operation to query the workspaces on which you have edit permissions. The returned WorkspaceId is the workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

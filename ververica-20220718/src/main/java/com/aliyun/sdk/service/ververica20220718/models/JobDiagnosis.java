@@ -132,7 +132,10 @@ public class JobDiagnosis extends TeaModel {
         } 
 
         /**
-         * diagnoseId.
+         * <p>The diagnostic ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ba30cd99-37a5-4a20-8cd9-ed4b*****</p>
          */
         public Builder diagnoseId(String diagnoseId) {
             this.diagnoseId = diagnoseId;
@@ -140,7 +143,10 @@ public class JobDiagnosis extends TeaModel {
         }
 
         /**
-         * diagnoseTime.
+         * <p>The diagnostic time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1740389560871</p>
          */
         public Builder diagnoseTime(Long diagnoseTime) {
             this.diagnoseTime = diagnoseTime;
@@ -148,7 +154,10 @@ public class JobDiagnosis extends TeaModel {
         }
 
         /**
-         * healthScore.
+         * <p>The health score. Valid values: 0 to 100 when not null.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
          */
         public Builder healthScore(Integer healthScore) {
             this.healthScore = healthScore;
@@ -156,7 +165,10 @@ public class JobDiagnosis extends TeaModel {
         }
 
         /**
-         * namespace.
+         * <p>The project namespace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default-namespace-*****</p>
          */
         public Builder namespace(String namespace) {
             this.namespace = namespace;
@@ -164,7 +176,10 @@ public class JobDiagnosis extends TeaModel {
         }
 
         /**
-         * riskLevel.
+         * <p>The risk level.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>RISK_LEVEL_LOW</p>
          */
         public Builder riskLevel(String riskLevel) {
             this.riskLevel = riskLevel;
@@ -172,7 +187,7 @@ public class JobDiagnosis extends TeaModel {
         }
 
         /**
-         * symptoms.
+         * <p>The diagnostic details.</p>
          */
         public Builder symptoms(JobDiagnosisSymptoms symptoms) {
             this.symptoms = symptoms;
@@ -180,7 +195,10 @@ public class JobDiagnosis extends TeaModel {
         }
 
         /**
-         * workspace.
+         * <p>The workspace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>a14bd5d90a****</p>
          */
         public Builder workspace(String workspace) {
             this.workspace = workspace;

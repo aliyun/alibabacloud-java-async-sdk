@@ -128,8 +128,10 @@ public class HotUpdateJobResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was false, an error code was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>The error code. This value is returned when success is false.</p>
+         * </li>
+         * <li><p>If success is true, this value is empty.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -142,8 +144,10 @@ public class HotUpdateJobResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was false, an error message was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>The error message. This value is returned when success is false.</p>
+         * </li>
+         * <li><p>If success is true, this value is empty.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -155,7 +159,7 @@ public class HotUpdateJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.</p>
+         * <p>The HTTP status code. The value is always 200. Use the success parameter to check whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -177,7 +181,7 @@ public class HotUpdateJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

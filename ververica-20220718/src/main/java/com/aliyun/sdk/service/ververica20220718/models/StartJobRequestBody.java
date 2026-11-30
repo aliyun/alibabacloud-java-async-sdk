@@ -80,7 +80,10 @@ public class StartJobRequestBody extends TeaModel {
         } 
 
         /**
-         * deploymentId.
+         * <p>The ID of the deployed job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5a19a71b-1c42-4f34-94fd-86cf6078****</p>
          */
         public Builder deploymentId(String deploymentId) {
             this.deploymentId = deploymentId;
@@ -88,7 +91,7 @@ public class StartJobRequestBody extends TeaModel {
         }
 
         /**
-         * resourceSettingSpec.
+         * <p>The job resource settings.</p>
          */
         public Builder resourceSettingSpec(BriefResourceSetting resourceSettingSpec) {
             this.resourceSettingSpec = resourceSettingSpec;
@@ -96,7 +99,7 @@ public class StartJobRequestBody extends TeaModel {
         }
 
         /**
-         * restoreStrategy.
+         * <p>The startup position settings for the job instance.</p>
          */
         public Builder restoreStrategy(DeploymentRestoreStrategy restoreStrategy) {
             this.restoreStrategy = restoreStrategy;

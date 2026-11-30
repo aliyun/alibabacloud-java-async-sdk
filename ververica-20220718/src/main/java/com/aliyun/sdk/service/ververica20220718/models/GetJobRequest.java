@@ -90,7 +90,7 @@ public class GetJobRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -103,7 +103,7 @@ public class GetJobRequest extends Request {
         }
 
         /**
-         * <p>The job ID.</p>
+         * <p>The job instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -119,9 +119,12 @@ public class CreateMemberResponseBody extends TeaModel {
         } 
 
         /**
+         * <p>The member data.</p>
          * <ul>
-         * <li>If the value of success was false, a null value was returned.</li>
-         * <li>If the value of success was true, the authorization information was returned.</li>
+         * <li><p>If success is false, an empty value is returned.</p>
+         * </li>
+         * <li><p>If success is true, the authorization information is returned.</p>
+         * </li>
          * </ul>
          */
         public Builder data(Member data) {
@@ -130,9 +133,12 @@ public class CreateMemberResponseBody extends TeaModel {
         }
 
         /**
+         * <p>The business error code.</p>
          * <ul>
-         * <li>If the value of success was false, an error code was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>If success is false, a business error code is returned.</p>
+         * </li>
+         * <li><p>If success is true, an empty value is returned.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -144,9 +150,12 @@ public class CreateMemberResponseBody extends TeaModel {
         }
 
         /**
+         * <p>The business error message.</p>
          * <ul>
-         * <li>If the value of success was false, an error message was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>If success is false, a business error message is returned.</p>
+         * </li>
+         * <li><p>If success is true, an empty value is returned.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -158,7 +167,7 @@ public class CreateMemberResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.</p>
+         * <p>The business status code. The value is always 200. Use the success parameter to determine whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -180,7 +189,7 @@ public class CreateMemberResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>

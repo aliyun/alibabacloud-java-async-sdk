@@ -135,7 +135,7 @@ public class FetchSqlPreviewResultsRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>19426537348647121698828223472</p>
+         * <p>00000000-0000-0000-0000-00000022****</p>
          */
         public Builder queryId(String queryId) {
             this.putQueryParameter("queryId", queryId);
@@ -147,7 +147,7 @@ public class FetchSqlPreviewResultsRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>test-session</p>
+         * <p>session-test</p>
          */
         public Builder sessionClusterName(String sessionClusterName) {
             this.putQueryParameter("sessionClusterName", sessionClusterName);
@@ -159,7 +159,7 @@ public class FetchSqlPreviewResultsRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>5f581795-4c5b-43f1-bdae-d7b0871080a1</p>
+         * <p>00000000-0000-0000-0000-00000033****</p>
          */
         public Builder sessionId(String sessionId) {
             this.putQueryParameter("sessionId", sessionId);

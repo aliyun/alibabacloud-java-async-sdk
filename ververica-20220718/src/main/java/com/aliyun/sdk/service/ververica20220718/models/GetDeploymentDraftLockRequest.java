@@ -90,6 +90,7 @@ public class GetDeploymentDraftLockRequest extends Request {
         } 
 
         /**
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,6 +103,7 @@ public class GetDeploymentDraftLockRequest extends Request {
         }
 
         /**
+         * <p>The ID of the job draft. You can obtain the ID by calling the ListDeploymentDrafts operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -114,6 +116,7 @@ public class GetDeploymentDraftLockRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID. You can view the ID by choosing <strong>More</strong> &gt; <strong>Workspace Details</strong> for the target workspace in the Realtime Compute for Apache Flink console, or call the ListEditableNamespace operation to query the projects on which you have edit permissions. The returned parameter is WorkspaceId.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

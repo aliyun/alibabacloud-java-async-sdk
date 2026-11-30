@@ -80,7 +80,10 @@ public class TableMeta extends TeaModel {
         } 
 
         /**
-         * catalogName.
+         * <p>The catalog name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>paimon</p>
          */
         public Builder catalogName(String catalogName) {
             this.catalogName = catalogName;
@@ -88,7 +91,10 @@ public class TableMeta extends TeaModel {
         }
 
         /**
-         * databaseName.
+         * <p>The database name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>paimon-ods</p>
          */
         public Builder databaseName(String databaseName) {
             this.databaseName = databaseName;
@@ -96,7 +102,10 @@ public class TableMeta extends TeaModel {
         }
 
         /**
-         * tableName.
+         * <p>The table name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>order-table</p>
          */
         public Builder tableName(String tableName) {
             this.tableName = tableName;

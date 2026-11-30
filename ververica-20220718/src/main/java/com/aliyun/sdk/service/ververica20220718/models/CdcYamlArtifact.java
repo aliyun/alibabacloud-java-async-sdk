@@ -67,7 +67,7 @@ public class CdcYamlArtifact extends TeaModel {
         } 
 
         /**
-         * additionalDependencies.
+         * <p>The full URL paths of additional dependency files.</p>
          */
         public Builder additionalDependencies(java.util.List<String> additionalDependencies) {
             this.additionalDependencies = additionalDependencies;
@@ -75,7 +75,22 @@ public class CdcYamlArtifact extends TeaModel {
         }
 
         /**
-         * cdcYaml.
+         * <p>The code for the data ingestion job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>source:
+         *   type: mysql
+         *   name: MySQL Source
+         *   host: localhost
+         *   port: 3306
+         *   username: admin
+         *   password: <yourPassword>
+         *   tables: mydb.orders
+         * sink:
+         *   type: paimon
+         *   name: Paimon Sink
+         *   catalog.properties.metastore: filesystem
+         *   catalog.properties.warehouse: /path/warehouse</p>
          */
         public Builder cdcYaml(String cdcYaml) {
             this.cdcYaml = cdcYaml;

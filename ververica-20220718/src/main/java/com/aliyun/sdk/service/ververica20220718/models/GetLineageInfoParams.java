@@ -145,7 +145,10 @@ public class GetLineageInfoParams extends TeaModel {
         } 
 
         /**
-         * depth.
+         * <p>The depth of the data lineage.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder depth(Long depth) {
             this.depth = depth;
@@ -153,7 +156,15 @@ public class GetLineageInfoParams extends TeaModel {
         }
 
         /**
-         * direction.
+         * <p>The direction of the lineage. Valid values:</p>
+         * <ul>
+         * <li>UPSTREAM: searches for upstream operators.</li>
+         * <li>DOWNSTREAM: searches for downstream operators.</li>
+         * <li>BOTH: searches for both upstream and downstream operators.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Both</p>
          */
         public Builder direction(String direction) {
             this.direction = direction;
@@ -161,7 +172,10 @@ public class GetLineageInfoParams extends TeaModel {
         }
 
         /**
-         * id.
+         * <p>The job ID or the table ID. You can call the ListJobs operation to obtain the job ID or call the ListTables operation to obtain the table ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>664cc64d-5dea-4ad3-9ee4-8432a874****</p>
          */
         public Builder id(String id) {
             this.id = id;
@@ -169,7 +183,10 @@ public class GetLineageInfoParams extends TeaModel {
         }
 
         /**
-         * idType.
+         * <p>The data type of the job or table. If the id parameter is set to the job ID, the value of this parameter is the data type of the job. If the id parameter is set to the table ID, the value of this parameter is the data type of the table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>JOB</p>
          */
         public Builder idType(String idType) {
             this.idType = idType;
@@ -177,7 +194,10 @@ public class GetLineageInfoParams extends TeaModel {
         }
 
         /**
-         * isColumnLevel.
+         * <p>The lineage type. The value true indicates a field-level lineage. The value false indicates a table-level lineage.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder isColumnLevel(Boolean isColumnLevel) {
             this.isColumnLevel = isColumnLevel;
@@ -185,7 +205,10 @@ public class GetLineageInfoParams extends TeaModel {
         }
 
         /**
-         * isTemporary.
+         * <p>Indicates whether the table was a temporary table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder isTemporary(Boolean isTemporary) {
             this.isTemporary = isTemporary;
@@ -193,7 +216,10 @@ public class GetLineageInfoParams extends TeaModel {
         }
 
         /**
-         * namespace.
+         * <p>The name of the namespace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default-namespace</p>
          */
         public Builder namespace(String namespace) {
             this.namespace = namespace;
@@ -201,7 +227,10 @@ public class GetLineageInfoParams extends TeaModel {
         }
 
         /**
-         * workspace.
+         * <p>The workspace ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>a14bd5d90a****</p>
          */
         public Builder workspace(String workspace) {
             this.workspace = workspace;

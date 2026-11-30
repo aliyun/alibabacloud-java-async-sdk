@@ -90,7 +90,7 @@ public class CreateDeploymentRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The namespace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -103,7 +103,7 @@ public class CreateDeploymentRequest extends Request {
         }
 
         /**
-         * <p>The content of the deployment.</p>
+         * <p>The deployment content.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(Deployment body) {

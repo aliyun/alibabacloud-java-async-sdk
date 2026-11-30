@@ -105,7 +105,7 @@ public class UpdateDeploymentRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -118,7 +118,7 @@ public class UpdateDeploymentRequest extends Request {
         }
 
         /**
-         * <p>The deployment ID.</p>
+         * <p>The job ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class UpdateDeploymentRequest extends Request {
         }
 
         /**
-         * <p>The information about the deployment that you want to update.</p>
+         * <p>The job content to update.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(Deployment body) {

@@ -80,7 +80,7 @@ public class BasicResourceSetting extends TeaModel {
         } 
 
         /**
-         * jobmanagerResourceSettingSpec.
+         * <p>The JobManager resource settings.</p>
          */
         public Builder jobmanagerResourceSettingSpec(BasicResourceSettingSpec jobmanagerResourceSettingSpec) {
             this.jobmanagerResourceSettingSpec = jobmanagerResourceSettingSpec;
@@ -88,7 +88,10 @@ public class BasicResourceSetting extends TeaModel {
         }
 
         /**
-         * parallelism.
+         * <p>The concurrency.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4</p>
          */
         public Builder parallelism(Long parallelism) {
             this.parallelism = parallelism;
@@ -96,7 +99,7 @@ public class BasicResourceSetting extends TeaModel {
         }
 
         /**
-         * taskmanagerResourceSettingSpec.
+         * <p>The TaskManager resource settings.</p>
          */
         public Builder taskmanagerResourceSettingSpec(BasicResourceSettingSpec taskmanagerResourceSettingSpec) {
             this.taskmanagerResourceSettingSpec = taskmanagerResourceSettingSpec;

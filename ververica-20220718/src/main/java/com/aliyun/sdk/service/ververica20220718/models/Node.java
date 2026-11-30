@@ -119,7 +119,10 @@ public class Node extends TeaModel {
         } 
 
         /**
-         * catalogName.
+         * <p>The name of the catalog.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>paimon</p>
          */
         public Builder catalogName(String catalogName) {
             this.catalogName = catalogName;
@@ -127,7 +130,10 @@ public class Node extends TeaModel {
         }
 
         /**
-         * connector.
+         * <p>The name of the connector.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>paimon</p>
          */
         public Builder connector(String connector) {
             this.connector = connector;
@@ -135,7 +141,10 @@ public class Node extends TeaModel {
         }
 
         /**
-         * databaseName.
+         * <p>The name of the database.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>paimon-ods</p>
          */
         public Builder databaseName(String databaseName) {
             this.databaseName = databaseName;
@@ -143,7 +152,10 @@ public class Node extends TeaModel {
         }
 
         /**
-         * id.
+         * <p>The ID of the node.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>97383</p>
          */
         public Builder id(String id) {
             this.id = id;
@@ -151,7 +163,10 @@ public class Node extends TeaModel {
         }
 
         /**
-         * isTemporary.
+         * <p>Specifies whether the table is a temporary table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder isTemporary(Boolean isTemporary) {
             this.isTemporary = isTemporary;
@@ -159,7 +174,7 @@ public class Node extends TeaModel {
         }
 
         /**
-         * tables.
+         * <p>The information about the table.</p>
          */
         public Builder tables(java.util.List<LineageTable> tables) {
             this.tables = tables;

@@ -118,6 +118,7 @@ public class ListScheduledPlanRequest extends Request {
         } 
 
         /**
+         * <p>The name of the namespace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,7 +131,10 @@ public class ListScheduledPlanRequest extends Request {
         }
 
         /**
-         * deploymentId.
+         * <p>The ID of the job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>737d0921-c5ac-47fc-9ba9-07a1e0b4****</p>
          */
         public Builder deploymentId(String deploymentId) {
             this.putQueryParameter("deploymentId", deploymentId);
@@ -139,7 +143,10 @@ public class ListScheduledPlanRequest extends Request {
         }
 
         /**
-         * pageIndex.
+         * <p>The page number to return. The default value is 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageIndex(Integer pageIndex) {
             this.putQueryParameter("pageIndex", pageIndex);
@@ -148,7 +155,10 @@ public class ListScheduledPlanRequest extends Request {
         }
 
         /**
-         * pageSize.
+         * <p>The number of entries to return on each page. The default value is 10. The maximum value is 100.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("pageSize", pageSize);
@@ -157,6 +167,7 @@ public class ListScheduledPlanRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

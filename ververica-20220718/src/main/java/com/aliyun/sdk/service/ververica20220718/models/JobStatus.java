@@ -106,7 +106,18 @@ public class JobStatus extends TeaModel {
         } 
 
         /**
-         * currentJobStatus.
+         * <p>The current status of the instance. Valid values:</p>
+         * <ul>
+         * <li>STARTING: Starting.</li>
+         * <li>RUNNING: Running.</li>
+         * <li>CANCELLING: Stopping.</li>
+         * <li>FAILED: Failed.</li>
+         * <li>CANCELLED: Stopped.</li>
+         * <li>FINISHED: Completed.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>RUNNING</p>
          */
         public Builder currentJobStatus(String currentJobStatus) {
             this.currentJobStatus = currentJobStatus;
@@ -114,7 +125,7 @@ public class JobStatus extends TeaModel {
         }
 
         /**
-         * failure.
+         * <p>The instance failure information. This data structure has a value when the job status is FAILED.</p>
          */
         public Builder failure(JobFailure failure) {
             this.failure = failure;
@@ -122,7 +133,10 @@ public class JobStatus extends TeaModel {
         }
 
         /**
-         * healthScore.
+         * <p>The health score. The value ranges from 0 to 100 when it is not empty.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
          */
         public Builder healthScore(Integer healthScore) {
             this.healthScore = healthScore;
@@ -130,7 +144,10 @@ public class JobStatus extends TeaModel {
         }
 
         /**
-         * riskLevel.
+         * <p>The risk level.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>RISK_LEVEL_LOW</p>
          */
         public Builder riskLevel(String riskLevel) {
             this.riskLevel = riskLevel;
@@ -138,7 +155,7 @@ public class JobStatus extends TeaModel {
         }
 
         /**
-         * running.
+         * <p>The instance running information. This data structure has a value when the job status is RUNNING.</p>
          */
         public Builder running(JobStatusRunning running) {
             this.running = running;

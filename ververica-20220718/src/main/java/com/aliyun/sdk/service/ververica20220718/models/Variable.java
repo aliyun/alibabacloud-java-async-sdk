@@ -96,7 +96,10 @@ public class Variable extends TeaModel {
         } 
 
         /**
-         * description.
+         * <p>The description of the variable.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -104,10 +107,11 @@ public class Variable extends TeaModel {
         }
 
         /**
+         * <p>The type of the variable. <code>Clear</code> indicates plaintext and <code>Encrypted</code> indicates ciphertext.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Plain</p>
+         * <p>Encrypted</p>
          */
         public Builder kind(String kind) {
             this.kind = kind;
@@ -115,10 +119,11 @@ public class Variable extends TeaModel {
         }
 
         /**
+         * <p>The name of the variable.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>variableName</p>
+         * <p>mysqlPassword</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -126,10 +131,11 @@ public class Variable extends TeaModel {
         }
 
         /**
+         * <p>The value of the variable.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>variableValue</p>
+         * <p>myPassword</p>
          */
         public Builder value(String value) {
             this.value = value;

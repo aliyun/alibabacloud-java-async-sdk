@@ -119,7 +119,7 @@ public class GetLineageInfoResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The lineage information.</p>
+         * <p>The details of the lineage information.</p>
          */
         public Builder data(LineageInfo data) {
             this.data = data;
@@ -128,8 +128,10 @@ public class GetLineageInfoResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was false, an error code was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>When success is false, returns the business error code.</p>
+         * </li>
+         * <li><p>When success is true, returns an empty value.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -142,8 +144,10 @@ public class GetLineageInfoResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>If the value of success was false, an error message was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li><p>When success is false, returns the business error message.</p>
+         * </li>
+         * <li><p>When success is true, returns an empty value.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -155,7 +159,7 @@ public class GetLineageInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.</p>
+         * <p>The business status code, which is always 200. The success parameter indicates whether the business request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -177,7 +181,7 @@ public class GetLineageInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the business request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

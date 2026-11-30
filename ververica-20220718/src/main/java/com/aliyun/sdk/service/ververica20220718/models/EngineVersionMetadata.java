@@ -82,6 +82,7 @@ public class EngineVersionMetadata extends TeaModel {
         } 
 
         /**
+         * <p>The engine version.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -93,7 +94,7 @@ public class EngineVersionMetadata extends TeaModel {
         }
 
         /**
-         * features.
+         * <p>The features supported by the engine version.</p>
          */
         public Builder features(EngineVersionSupportedFeatures features) {
             this.features = features;
@@ -101,6 +102,13 @@ public class EngineVersionMetadata extends TeaModel {
         }
 
         /**
+         * <p>The status of the engine version.</p>
+         * <ul>
+         * <li>STABLE</li>
+         * <li>BETA</li>
+         * <li>DEPRECATED</li>
+         * <li>EXPIRED</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

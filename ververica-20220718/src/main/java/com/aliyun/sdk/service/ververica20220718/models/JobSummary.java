@@ -119,7 +119,10 @@ public class JobSummary extends TeaModel {
         } 
 
         /**
-         * cancelled.
+         * <p>The number of jobs that are in the cancelled state.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
          */
         public Builder cancelled(Integer cancelled) {
             this.cancelled = cancelled;
@@ -127,7 +130,10 @@ public class JobSummary extends TeaModel {
         }
 
         /**
-         * cancelling.
+         * <p>The number of jobs that are in the cancelling state.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder cancelling(Integer cancelling) {
             this.cancelling = cancelling;
@@ -135,7 +141,10 @@ public class JobSummary extends TeaModel {
         }
 
         /**
-         * failed.
+         * <p>The number of jobs that are in the failed state.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>6</p>
          */
         public Builder failed(Integer failed) {
             this.failed = failed;
@@ -143,7 +152,10 @@ public class JobSummary extends TeaModel {
         }
 
         /**
-         * finished.
+         * <p>The number of jobs that are in the finished state.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4</p>
          */
         public Builder finished(Integer finished) {
             this.finished = finished;
@@ -151,7 +163,10 @@ public class JobSummary extends TeaModel {
         }
 
         /**
-         * running.
+         * <p>The number of jobs that are in the running state.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder running(Integer running) {
             this.running = running;
@@ -159,7 +174,10 @@ public class JobSummary extends TeaModel {
         }
 
         /**
-         * starting.
+         * <p>The number of jobs that are in the starting state.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder starting(Integer starting) {
             this.starting = starting;

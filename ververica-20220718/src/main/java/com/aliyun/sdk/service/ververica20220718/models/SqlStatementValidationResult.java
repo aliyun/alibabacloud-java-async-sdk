@@ -93,7 +93,7 @@ public class SqlStatementValidationResult extends TeaModel {
         } 
 
         /**
-         * errorDetails.
+         * <p>The error message of the verification result.</p>
          */
         public Builder errorDetails(ErrorDetails errorDetails) {
             this.errorDetails = errorDetails;
@@ -101,7 +101,10 @@ public class SqlStatementValidationResult extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The verification information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>“”</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -109,7 +112,10 @@ public class SqlStatementValidationResult extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>True</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -117,7 +123,10 @@ public class SqlStatementValidationResult extends TeaModel {
         }
 
         /**
-         * validationResult.
+         * <p>The verification result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>VALIDATION_RESULT_INVALID</p>
          */
         public Builder validationResult(String validationResult) {
             this.validationResult = validationResult;

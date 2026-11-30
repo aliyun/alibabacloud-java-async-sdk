@@ -67,7 +67,10 @@ public class BriefDeploymentTarget extends TeaModel {
         } 
 
         /**
-         * mode.
+         * <p>The deployment mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PER_JOB</p>
          */
         public Builder mode(String mode) {
             this.mode = mode;
@@ -75,7 +78,14 @@ public class BriefDeploymentTarget extends TeaModel {
         }
 
         /**
-         * name.
+         * <p>The name.</p>
+         * <ul>
+         * <li>perjob type: Use the deployment target name, which can be obtained by calling the ListDeploymentTargets operation.</li>
+         * <li>session type: Use the session cluster name.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>default-queue</p>
          */
         public Builder name(String name) {
             this.name = name;

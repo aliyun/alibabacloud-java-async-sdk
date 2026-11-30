@@ -80,7 +80,10 @@ public class EditableNamespace extends TeaModel {
         } 
 
         /**
-         * Namespace.
+         * <p>The project name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test-flink-bigdata-default</p>
          */
         public Builder namespace(String namespace) {
             this.namespace = namespace;
@@ -88,7 +91,10 @@ public class EditableNamespace extends TeaModel {
         }
 
         /**
-         * Role.
+         * <p>The user role.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>EDITOR</p>
          */
         public Builder role(String role) {
             this.role = role;
@@ -96,7 +102,10 @@ public class EditableNamespace extends TeaModel {
         }
 
         /**
-         * WorkspaceId.
+         * <p>The workspace ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>710d6a64d8****</p>
          */
         public Builder workspaceId(String workspaceId) {
             this.workspaceId = workspaceId;

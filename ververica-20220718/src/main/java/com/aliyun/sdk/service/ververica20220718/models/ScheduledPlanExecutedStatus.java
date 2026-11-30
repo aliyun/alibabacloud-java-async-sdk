@@ -67,7 +67,10 @@ public class ScheduledPlanExecutedStatus extends TeaModel {
         } 
 
         /**
-         * restartType.
+         * <p>The restart type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>HOT_UPDATE</p>
          */
         public Builder restartType(String restartType) {
             this.restartType = restartType;
@@ -75,7 +78,10 @@ public class ScheduledPlanExecutedStatus extends TeaModel {
         }
 
         /**
-         * statusState.
+         * <p>The current status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>UPGRADED</p>
          */
         public Builder statusState(String statusState) {
             this.statusState = statusState;

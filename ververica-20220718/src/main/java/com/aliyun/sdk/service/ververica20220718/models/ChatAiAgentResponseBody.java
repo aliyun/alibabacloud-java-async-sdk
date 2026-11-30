@@ -223,7 +223,10 @@ public class ChatAiAgentResponseBody extends TeaModel {
         } 
 
         /**
-         * completed.
+         * <p>Specifies whether the text segment is completed, indicating that it is the last segment of the message to which it belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder completed(Boolean completed) {
             this.completed = completed;
@@ -231,7 +234,10 @@ public class ChatAiAgentResponseBody extends TeaModel {
         }
 
         /**
-         * displayName.
+         * <p>The localized display name of the tool.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder displayName(String displayName) {
             this.displayName = displayName;
@@ -239,7 +245,10 @@ public class ChatAiAgentResponseBody extends TeaModel {
         }
 
         /**
-         * errorMessage.
+         * <p>The error message when the call fails. This parameter is returned only when success is false.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TIMEOUT</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -247,7 +256,10 @@ public class ChatAiAgentResponseBody extends TeaModel {
         }
 
         /**
-         * errorType.
+         * <p>The error type when the call fails. This parameter is returned only when success is false.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TIMEOUT</p>
          */
         public Builder errorType(String errorType) {
             this.errorType = errorType;
@@ -255,7 +267,10 @@ public class ChatAiAgentResponseBody extends TeaModel {
         }
 
         /**
-         * event.
+         * <p>The event type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>hitlPending</p>
          */
         public Builder event(String event) {
             this.event = event;
@@ -263,7 +278,10 @@ public class ChatAiAgentResponseBody extends TeaModel {
         }
 
         /**
-         * input.
+         * <p>The key-value pairs of the tool input parameters. The structure varies based on the toolName.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{ &quot;namespace&quot;: &quot;vvp-dev-team&quot;, &quot;jobId&quot;: &quot;aa91ec66-...&quot;, &quot;deploymentId&quot;: &quot;b78aae4c-...&quot; }</p>
          */
         public Builder input(Object input) {
             this.input = input;
@@ -271,7 +289,7 @@ public class ChatAiAgentResponseBody extends TeaModel {
         }
 
         /**
-         * items.
+         * <p>The list of pending approval items.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -279,7 +297,10 @@ public class ChatAiAgentResponseBody extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The error message for an error event.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>“”</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -287,7 +308,10 @@ public class ChatAiAgentResponseBody extends TeaModel {
         }
 
         /**
-         * sessionId.
+         * <p>The ID of the current session.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>462E2707-590E-51B6-9940-0AB33044828B-deliverData-202603020950-WCSN4MEC8T</p>
          */
         public Builder sessionId(String sessionId) {
             this.sessionId = sessionId;
@@ -295,7 +319,10 @@ public class ChatAiAgentResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Specifies whether the tool invoke is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(String success) {
             this.success = success;
@@ -303,7 +330,10 @@ public class ChatAiAgentResponseBody extends TeaModel {
         }
 
         /**
-         * text.
+         * <p>The text output from the assistant.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Confirm whether to perform this operation</p>
          */
         public Builder text(String text) {
             this.text = text;
@@ -311,7 +341,10 @@ public class ChatAiAgentResponseBody extends TeaModel {
         }
 
         /**
-         * toolCallId.
+         * <p>The tool invoke ID, which is used to pair the invoke and result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;c1&quot;</p>
          */
         public Builder toolCallId(String toolCallId) {
             this.toolCallId = toolCallId;
@@ -319,7 +352,10 @@ public class ChatAiAgentResponseBody extends TeaModel {
         }
 
         /**
-         * toolName.
+         * <p>The name of the tool function.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;get_job_events&quot;</p>
          */
         public Builder toolName(String toolName) {
             this.toolName = toolName;
@@ -327,7 +363,7 @@ public class ChatAiAgentResponseBody extends TeaModel {
         }
 
         /**
-         * usage.
+         * <p>The token usage.</p>
          */
         public Builder usage(Usage usage) {
             this.usage = usage;
@@ -419,7 +455,10 @@ public class ChatAiAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * args.
+             * <p>The original key-value pairs of the tool parameters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[]</p>
              */
             public Builder args(Object args) {
                 this.args = args;
@@ -427,7 +466,10 @@ public class ChatAiAgentResponseBody extends TeaModel {
             }
 
             /**
-             * displayName.
+             * <p>The display name of the tool.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>“”</p>
              */
             public Builder displayName(String displayName) {
                 this.displayName = displayName;
@@ -435,7 +477,10 @@ public class ChatAiAgentResponseBody extends TeaModel {
             }
 
             /**
-             * hitlId.
+             * <p>The ID of the approval item, which is used when passing back hitlDecisions.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>&quot;&quot;</p>
              */
             public Builder hitlId(String hitlId) {
                 this.hitlId = hitlId;
@@ -443,7 +488,10 @@ public class ChatAiAgentResponseBody extends TeaModel {
             }
 
             /**
-             * toolName.
+             * <p>The name of the intercepted tool.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>“”</p>
              */
             public Builder toolName(String toolName) {
                 this.toolName = toolName;
@@ -523,7 +571,10 @@ public class ChatAiAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * inputTokens.
+             * <p>The number of input tokens.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
              */
             public Builder inputTokens(Long inputTokens) {
                 this.inputTokens = inputTokens;
@@ -531,7 +582,10 @@ public class ChatAiAgentResponseBody extends TeaModel {
             }
 
             /**
-             * outputTokens.
+             * <p>The number of output tokens.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
              */
             public Builder outputTokens(Long outputTokens) {
                 this.outputTokens = outputTokens;
@@ -539,7 +593,10 @@ public class ChatAiAgentResponseBody extends TeaModel {
             }
 
             /**
-             * totalTokens.
+             * <p>The total number of tokens.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>15</p>
              */
             public Builder totalTokens(Long totalTokens) {
                 this.totalTokens = totalTokens;

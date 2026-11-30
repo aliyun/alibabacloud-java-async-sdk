@@ -106,7 +106,7 @@ public class HotUpdateJobResult extends TeaModel {
         } 
 
         /**
-         * hotUpdateParams.
+         * <p>The hot update parameters.</p>
          */
         public Builder hotUpdateParams(HotUpdateJobParams hotUpdateParams) {
             this.hotUpdateParams = hotUpdateParams;
@@ -114,7 +114,10 @@ public class HotUpdateJobResult extends TeaModel {
         }
 
         /**
-         * jobHotUpdateId.
+         * <p>The hot update ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123hashd****</p>
          */
         public Builder jobHotUpdateId(String jobHotUpdateId) {
             this.jobHotUpdateId = jobHotUpdateId;
@@ -122,7 +125,10 @@ public class HotUpdateJobResult extends TeaModel {
         }
 
         /**
-         * jobId.
+         * <p>The job instance ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5af678c0-7db0-4650-94c2-d2604f0a****</p>
          */
         public Builder jobId(String jobId) {
             this.jobId = jobId;
@@ -130,7 +136,7 @@ public class HotUpdateJobResult extends TeaModel {
         }
 
         /**
-         * status.
+         * <p>The hot update status.</p>
          */
         public Builder status(HotUpdateJobStatus status) {
             this.status = status;
@@ -138,7 +144,7 @@ public class HotUpdateJobResult extends TeaModel {
         }
 
         /**
-         * targetResourceSetting.
+         * <p>The target job resource configuration.</p>
          */
         public Builder targetResourceSetting(BriefResourceSetting targetResourceSetting) {
             this.targetResourceSetting = targetResourceSetting;

@@ -89,7 +89,7 @@ public class StartJobWithParamsRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The namespace name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class StartJobWithParamsRequest extends Request {
         }
 
         /**
-         * <p>The parameter that is used to start the job.</p>
+         * <p>The startup parameters for the job instance.</p>
          */
         public Builder body(JobStartParameters body) {
             this.putBodyParameter("body", body);

@@ -54,7 +54,10 @@ public class RescaleJobParam extends TeaModel {
         } 
 
         /**
-         * jobParallelism.
+         * <p>The parallelism.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder jobParallelism(Long jobParallelism) {
             this.jobParallelism = jobParallelism;

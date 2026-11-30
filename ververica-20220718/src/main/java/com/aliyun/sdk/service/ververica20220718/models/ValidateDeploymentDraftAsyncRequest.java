@@ -89,6 +89,7 @@ public class ValidateDeploymentDraftAsyncRequest extends Request {
         } 
 
         /**
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -101,7 +102,7 @@ public class ValidateDeploymentDraftAsyncRequest extends Request {
         }
 
         /**
-         * body.
+         * <p>The job draft parameter object.</p>
          */
         public Builder body(DraftValidateParams body) {
             this.putBodyParameter("body", body);
@@ -110,6 +111,7 @@ public class ValidateDeploymentDraftAsyncRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

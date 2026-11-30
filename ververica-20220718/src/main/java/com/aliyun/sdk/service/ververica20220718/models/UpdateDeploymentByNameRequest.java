@@ -105,6 +105,7 @@ public class UpdateDeploymentByNameRequest extends Request {
         } 
 
         /**
+         * <p>The project namespace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -117,6 +118,7 @@ public class UpdateDeploymentByNameRequest extends Request {
         }
 
         /**
+         * <p>The collection of fields to update. Partial updates are supported.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(Deployment body) {
@@ -126,6 +128,7 @@ public class UpdateDeploymentByNameRequest extends Request {
         }
 
         /**
+         * <p>The deployment job name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -138,6 +141,7 @@ public class UpdateDeploymentByNameRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -104,6 +104,7 @@ public class GetDatabasesRequest extends Request {
         } 
 
         /**
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,6 +117,7 @@ public class GetDatabasesRequest extends Request {
         }
 
         /**
+         * <p>The catalog name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -128,7 +130,10 @@ public class GetDatabasesRequest extends Request {
         }
 
         /**
-         * databaseName.
+         * <p>The database name. If this parameter is left empty, the information of all databases is returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>paimon-ods</p>
          */
         public Builder databaseName(String databaseName) {
             this.putQueryParameter("databaseName", databaseName);
@@ -137,6 +142,7 @@ public class GetDatabasesRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

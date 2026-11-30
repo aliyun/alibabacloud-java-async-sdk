@@ -119,7 +119,10 @@ public class ErrorDetails extends TeaModel {
         } 
 
         /**
-         * columnNumber.
+         * <p>The number of the column at which the error starts.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder columnNumber(String columnNumber) {
             this.columnNumber = columnNumber;
@@ -127,7 +130,10 @@ public class ErrorDetails extends TeaModel {
         }
 
         /**
-         * endColumnNumber.
+         * <p>The number of the column at which the error ends.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>11</p>
          */
         public Builder endColumnNumber(String endColumnNumber) {
             this.endColumnNumber = endColumnNumber;
@@ -135,7 +141,10 @@ public class ErrorDetails extends TeaModel {
         }
 
         /**
-         * endLineNumber.
+         * <p>The number of the row at which the error ends.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
          */
         public Builder endLineNumber(String endLineNumber) {
             this.endLineNumber = endLineNumber;
@@ -143,7 +152,7 @@ public class ErrorDetails extends TeaModel {
         }
 
         /**
-         * invalidflinkConf.
+         * <p>The list of invalid configurations of Realtime Compute for Apache Flink.</p>
          */
         public Builder invalidflinkConf(java.util.List<String> invalidflinkConf) {
             this.invalidflinkConf = invalidflinkConf;
@@ -151,7 +160,10 @@ public class ErrorDetails extends TeaModel {
         }
 
         /**
-         * lineNumber.
+         * <p>The number the row at which the error starts.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
          */
         public Builder lineNumber(String lineNumber) {
             this.lineNumber = lineNumber;
@@ -159,7 +171,10 @@ public class ErrorDetails extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder message(String message) {
             this.message = message;

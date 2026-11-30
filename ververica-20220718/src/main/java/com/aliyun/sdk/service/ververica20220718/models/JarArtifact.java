@@ -93,7 +93,7 @@ public class JarArtifact extends TeaModel {
         } 
 
         /**
-         * additionalDependencies.
+         * <p>The full URL of the additional dependency file. You can enter the dependency file for the JAR deployment.</p>
          */
         public Builder additionalDependencies(java.util.List<String> additionalDependencies) {
             this.additionalDependencies = additionalDependencies;
@@ -101,7 +101,10 @@ public class JarArtifact extends TeaModel {
         }
 
         /**
-         * entryClass.
+         * <p>The entry class. You must enter the full name of the class.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>org.apapche.flink.test</p>
          */
         public Builder entryClass(String entryClass) {
             this.entryClass = entryClass;
@@ -109,7 +112,10 @@ public class JarArtifact extends TeaModel {
         }
 
         /**
-         * jarUri.
+         * <p>The full URL for the JAR deployment.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://oss/bucket/test.jar">https://oss/bucket/test.jar</a></p>
          */
         public Builder jarUri(String jarUri) {
             this.jarUri = jarUri;
@@ -117,7 +123,10 @@ public class JarArtifact extends TeaModel {
         }
 
         /**
-         * mainArgs.
+         * <p>The parameters required by the entry class.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>start from main</p>
          */
         public Builder mainArgs(String mainArgs) {
             this.mainArgs = mainArgs;

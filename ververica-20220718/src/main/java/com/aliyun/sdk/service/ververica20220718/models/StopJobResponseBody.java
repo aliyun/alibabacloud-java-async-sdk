@@ -132,7 +132,10 @@ public class StopJobResponseBody extends TeaModel {
         } 
 
         /**
-         * accessDeniedDetail.
+         * <p>The access denial details. This parameter is returned only when the user does not have the required permissions to perform the operation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -140,9 +143,10 @@ public class StopJobResponseBody extends TeaModel {
         }
 
         /**
+         * <p>The instance data.</p>
          * <ul>
-         * <li>If the value of success was true, the job that you stopped was returned.</li>
-         * <li>If the value of success was false, a null value was returned.</li>
+         * <li>If success is true, the data of the stopped instance is returned.</li>
+         * <li>If success is false, an empty value is returned.</li>
          * </ul>
          */
         public Builder data(Job data) {
@@ -151,9 +155,10 @@ public class StopJobResponseBody extends TeaModel {
         }
 
         /**
+         * <p>The business error code.</p>
          * <ul>
-         * <li>If the value of success was false, an error code was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li>If success is false, a business error code is returned.</li>
+         * <li>If success is true, an empty value is returned.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -165,9 +170,10 @@ public class StopJobResponseBody extends TeaModel {
         }
 
         /**
+         * <p>The business error message.</p>
          * <ul>
-         * <li>If the value of success was false, an error message was returned.</li>
-         * <li>If the value of success was true, a null value was returned.</li>
+         * <li>If success is false, a business error message is returned.</li>
+         * <li>If success is true, an empty value is returned.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -179,7 +185,7 @@ public class StopJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The value was fixed to 200.</p>
+         * <p>The business status code, which is fixed at 200.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -201,7 +207,7 @@ public class StopJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

@@ -119,7 +119,7 @@ public class GetAutopilotPolicyResponseBody extends TeaModel {
         } 
 
         /**
-         * data.
+         * <p>The Autopilot tuning policy response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -127,7 +127,10 @@ public class GetAutopilotPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * errorCode.
+         * <p>The error code. This field is not empty when success is false. This field is empty when success is true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -135,7 +138,10 @@ public class GetAutopilotPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * errorMessage.
+         * <p>The error message. This field is not empty when success is false. This field is empty when success is true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -143,7 +149,10 @@ public class GetAutopilotPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * httpCode.
+         * <p>The business status code, which is always 200. Use the success field to determine whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpCode(Integer httpCode) {
             this.httpCode = httpCode;
@@ -151,7 +160,10 @@ public class GetAutopilotPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +171,10 @@ public class GetAutopilotPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -225,7 +240,10 @@ public class GetAutopilotPolicyResponseBody extends TeaModel {
             } 
 
             /**
-             * enabled.
+             * <p>Indicates whether automatic tuning is enabled. A value of true indicates that automatic tuning is active (ACTIVE). A value of false indicates that tuning is not enabled.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -233,7 +251,7 @@ public class GetAutopilotPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>当前完整的调优策略配置，始终返回。</p>
+             * <p>The tuning policy configuration.</p>
              */
             public Builder policyConfig(AutopilotPolicy policyConfig) {
                 this.policyConfig = policyConfig;

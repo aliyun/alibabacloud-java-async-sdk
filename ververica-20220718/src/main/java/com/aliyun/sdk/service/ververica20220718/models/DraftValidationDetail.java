@@ -80,7 +80,7 @@ public class DraftValidationDetail extends TeaModel {
         } 
 
         /**
-         * draftMetaInfoErrorDetails.
+         * <p>The list of fault details for the data validation of the job draft metadata.</p>
          */
         public Builder draftMetaInfoErrorDetails(java.util.List<DraftMetaInfoErrorDetail> draftMetaInfoErrorDetails) {
             this.draftMetaInfoErrorDetails = draftMetaInfoErrorDetails;
@@ -88,7 +88,7 @@ public class DraftValidationDetail extends TeaModel {
         }
 
         /**
-         * sqlErrorDetail.
+         * <p>The error details of the SQL check.</p>
          */
         public Builder sqlErrorDetail(ValidationErrorDetails sqlErrorDetail) {
             this.sqlErrorDetail = sqlErrorDetail;
@@ -96,7 +96,10 @@ public class DraftValidationDetail extends TeaModel {
         }
 
         /**
-         * sqlValidationResult.
+         * <p>The SQL check result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>VALIDATION_RESULT_VALID_INSERT_QUERY</p>
          */
         public Builder sqlValidationResult(String sqlValidationResult) {
             this.sqlValidationResult = sqlValidationResult;
