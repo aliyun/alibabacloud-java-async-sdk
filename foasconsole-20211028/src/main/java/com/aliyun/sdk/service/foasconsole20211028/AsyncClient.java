@@ -65,6 +65,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ConvertPrepayInstanceResponse> convertPrepayInstance(ConvertPrepayInstanceRequest request);
 
     /**
+     * @param request the request parameters of CreateFlussInstance  CreateFlussInstanceRequest
+     * @return CreateFlussInstanceResponse
+     */
+    CompletableFuture<CreateFlussInstanceResponse> createFlussInstance(CreateFlussInstanceRequest request);
+
+    /**
      * <b>description</b> :
      * <p><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/help/en/flink/product-overview/billing-overview">pricing</a> of fully managed Flink.</em>*</p>
      * <blockquote>
@@ -102,6 +108,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DeleteNamespaceResponse
      */
     CompletableFuture<DeleteNamespaceResponse> deleteNamespace(DeleteNamespaceRequest request);
+
+    /**
+     * @param request the request parameters of DescribeFlussInstances  DescribeFlussInstancesRequest
+     * @return DescribeFlussInstancesResponse
+     */
+    CompletableFuture<DescribeFlussInstancesResponse> describeFlussInstances(DescribeFlussInstancesRequest request);
 
     /**
      * <b>description</b> :
@@ -209,6 +221,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ModifyElasticResourceSpecResponse> modifyElasticResourceSpec(ModifyElasticResourceSpecRequest request);
 
     /**
+     * @param request the request parameters of ModifyFlussInstanceSpec  ModifyFlussInstanceSpecRequest
+     * @return ModifyFlussInstanceSpecResponse
+     */
+    CompletableFuture<ModifyFlussInstanceSpecResponse> modifyFlussInstanceSpec(ModifyFlussInstanceSpecRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/flink/user-guide/reconfigure-resources#task-2507532">billing methods</a> and pricing of Realtime Compute for Apache Flink before you call this operation.</p>
      * 
@@ -309,6 +327,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return TagResourcesResponse
      */
     CompletableFuture<TagResourcesResponse> tagResources(TagResourcesRequest request);
+
+    /**
+     * @param request the request parameters of TerminateHybridInstance  TerminateHybridInstanceRequest
+     * @return TerminateHybridInstanceResponse
+     */
+    CompletableFuture<TerminateHybridInstanceResponse> terminateHybridInstance(TerminateHybridInstanceRequest request);
 
     /**
      * @param request the request parameters of UntagResources  UntagResourcesRequest
