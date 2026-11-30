@@ -108,7 +108,7 @@ public class DisableSiteMonitorsResponseBody extends TeaModel {
         /**
          * <p>The status code.</p>
          * <blockquote>
-         * <p>The value 200 indicates success.</p>
+         * <p>A value of 200 indicates success.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -120,7 +120,7 @@ public class DisableSiteMonitorsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of detection point records affected by the site monitoring task.</p>
+         * <p>The number of detection point records affected by the site monitoring tasks.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -150,11 +150,11 @@ public class DisableSiteMonitorsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation was successful. Valid values:</p>
+         * <p>Indicates whether the operation is successful. Valid values:</p>
          * <ul>
-         * <li><p>true: The operation was successful.</p>
+         * <li><p>true: Successful.</p>
          * </li>
-         * <li><p>false: The operation failed.</p>
+         * <li><p>false: Failed.</p>
          * </li>
          * </ul>
          * 

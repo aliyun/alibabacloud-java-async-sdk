@@ -18,12 +18,17 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DisableSiteMonitorsRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DryRun")
+    private Boolean dryRun;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TaskIds")
     @com.aliyun.core.annotation.Validation(required = true)
     private String taskIds;
 
     private DisableSiteMonitorsRequest(Builder builder) {
         super(builder);
+        this.dryRun = builder.dryRun;
         this.taskIds = builder.taskIds;
     }
 
@@ -41,6 +46,13 @@ public class DisableSiteMonitorsRequest extends Request {
     }
 
     /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
+    }
+
+    /**
      * @return taskIds
      */
     public String getTaskIds() {
@@ -48,6 +60,7 @@ public class DisableSiteMonitorsRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DisableSiteMonitorsRequest, Builder> {
+        private Boolean dryRun; 
         private String taskIds; 
 
         private Builder() {
@@ -56,11 +69,26 @@ public class DisableSiteMonitorsRequest extends Request {
 
         private Builder(DisableSiteMonitorsRequest request) {
             super(request);
+            this.dryRun = request.dryRun;
             this.taskIds = request.taskIds;
         } 
 
         /**
-         * <p>The IDs of site monitoring tasks. Separate multiple IDs with commas (,).</p>
+         * <p>Specifies whether to perform a dry run. Valid values:</p>
+         * <ul>
+         * <li>true: performs a dry run. The system validates parameters, permissions, resources, quotas, and dependencies. No resources are created or modified, and no probes, billing, or notifications are triggered. If the validation passes, an HTTP 400 error with the DryRunOperation code is returned. If the validation fails, the actual business error is returned.</li>
+         * <li>false: performs the actual operation.
+         * Default value: false.</li>
+         * </ul>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("DryRun", dryRun);
+            this.dryRun = dryRun;
+            return this;
+        }
+
+        /**
+         * <p>The IDs of the site monitoring tasks. Separate multiple IDs with commas (,).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

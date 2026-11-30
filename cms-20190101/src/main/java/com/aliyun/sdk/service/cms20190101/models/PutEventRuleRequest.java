@@ -380,7 +380,7 @@ public class PutEventRuleRequest extends Request {
              * </li>
              * <li><p>Maintenance: O&amp;M.</p>
              * </li>
-             * <li><p>\*: unlimited.</p>
+             * <li><p>*: unlimited.</p>
              * </li>
              * </ul>
              * 
@@ -401,7 +401,7 @@ public class PutEventRuleRequest extends Request {
              * </li>
              * <li><p>INFO: information.</p>
              * </li>
-             * <li><p>\*: all levels.</p>
+             * <li><p>*: all levels.</p>
              * </li>
              * </ul>
              * 

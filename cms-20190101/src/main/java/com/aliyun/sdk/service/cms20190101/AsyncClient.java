@@ -217,7 +217,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example of creating a site monitoring task named <code>HanZhou_ECS1</code>. The monitored address of the task is <code>https://www.aliyun.com</code> and the monitoring type is <code>HTTPS</code>.</p>
+     * <p>This topic provides an example of creating a site monitoring task named <code>HanZhou_ECS1</code>. The monitored address of the task is <code>https://www.aliyun.com</code>, and the monitoring type is <code>HTTP</code>.</p>
      * 
      * @param request the request parameters of CreateSiteMonitor  CreateSiteMonitorRequest
      * @return CreateSiteMonitorResponse
@@ -1178,7 +1178,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>本接口操作已创建的站点监控任务。请先调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> 查询目标账号下的任务并取得 <code>TaskId</code>；没有任务时先使用 CreateSiteMonitor 创建。创建前请调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> 核对 <code>ResourceQuota.SiteMonitorTask</code> 的配额和使用量，以及 <code>SuitInfo</code> 套餐信息；没有可用创建配额时先调整套餐或配额。</p>
+     * <p>This operation modifies an existing site monitoring task. Before calling this operation, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks under the target account and obtain the <code>TaskId</code>. If no task exists, call CreateSiteMonitor to create one first. Before creating a task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to check the quota and usage of <code>ResourceQuota.SiteMonitorTask</code>, as well as the <code>SuitInfo</code> package information. If no available quota exists, adjust the package or quota first.</p>
      * 
      * @param request the request parameters of ModifySiteMonitor  ModifySiteMonitorRequest
      * @return ModifySiteMonitorResponse

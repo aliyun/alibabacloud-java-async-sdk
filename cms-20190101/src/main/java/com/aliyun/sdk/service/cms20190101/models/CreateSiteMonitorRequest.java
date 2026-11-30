@@ -35,6 +35,10 @@ public class CreateSiteMonitorRequest extends Request {
     private String customSchedule;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DryRun")
+    private Boolean dryRun;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Interval")
     private String interval;
 
@@ -66,6 +70,7 @@ public class CreateSiteMonitorRequest extends Request {
         this.agentGroup = builder.agentGroup;
         this.alertIds = builder.alertIds;
         this.customSchedule = builder.customSchedule;
+        this.dryRun = builder.dryRun;
         this.interval = builder.interval;
         this.ispCities = builder.ispCities;
         this.optionsJson = builder.optionsJson;
@@ -116,6 +121,13 @@ public class CreateSiteMonitorRequest extends Request {
     }
 
     /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
+    }
+
+    /**
      * @return interval
      */
     public String getInterval() {
@@ -162,6 +174,7 @@ public class CreateSiteMonitorRequest extends Request {
         private String agentGroup; 
         private String alertIds; 
         private String customSchedule; 
+        private Boolean dryRun; 
         private String interval; 
         private String ispCities; 
         private String optionsJson; 
@@ -179,6 +192,7 @@ public class CreateSiteMonitorRequest extends Request {
             this.agentGroup = request.agentGroup;
             this.alertIds = request.alertIds;
             this.customSchedule = request.customSchedule;
+            this.dryRun = request.dryRun;
             this.interval = request.interval;
             this.ispCities = request.ispCities;
             this.optionsJson = request.optionsJson;
@@ -225,7 +239,7 @@ public class CreateSiteMonitorRequest extends Request {
         }
 
         /**
-         * <p>The custom detection period. You can only select a specific time period from Monday to Sunday for detection.</p>
+         * <p>The custom detection cycle. You can only select a specific time period from Monday to Sunday for detection.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;start_hour&quot;:0,&quot;end_hour&quot;:24, &quot;days&quot;:[0], &quot;time_zone&quot;:&quot;Local&quot;}</p>
@@ -233,6 +247,20 @@ public class CreateSiteMonitorRequest extends Request {
         public Builder customSchedule(String customSchedule) {
             this.putQueryParameter("CustomSchedule", customSchedule);
             this.customSchedule = customSchedule;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to perform only a dry run. Valid values:</p>
+         * <ul>
+         * <li>true: checks parameters, permissions, resources, quotas, and dependencies without creating or modifying resources, or triggering monitoring, billing, or notifications. If the check passes, the system returns HTTP 400 and DryRunOperation. If the check fails, the system returns an actual business error.</li>
+         * <li>false: performs the actual operation.
+         * Default value: false.</li>
+         * </ul>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("DryRun", dryRun);
+            this.dryRun = dryRun;
             return this;
         }
 
@@ -286,7 +314,7 @@ public class CreateSiteMonitorRequest extends Request {
         }
 
         /**
-         * <p>The monitoring type of the site monitoring node. Currently, site monitoring nodes support the following types: HTTP(S), PING, TCP, UDP, DNS, SMTP, POP3, FTP, and WEBSOCKET.</p>
+         * <p>The monitoring type of the monitoring task. Site monitoring tasks support the following types: HTTP, PING, TCP, UDP, DNS, SMTP, POP3, FTP, and WEBSOCKET. The HTTP type applies to both HTTP and HTTPS addresses. There is no separate HTTPS type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
