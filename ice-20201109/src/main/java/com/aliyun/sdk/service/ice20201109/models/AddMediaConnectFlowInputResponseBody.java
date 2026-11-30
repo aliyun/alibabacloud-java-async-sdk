@@ -101,7 +101,7 @@ public class AddMediaConnectFlowInputResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the API call.</p>
+         * <p>The API call description.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -192,7 +192,7 @@ public class AddMediaConnectFlowInputResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The internal stream pushing IP address. This parameter is valid only when you connect to the cloud through an Express Connect circuit.</p>
+             * <p>The internal network push IP address. This parameter is valid only when cloud access is established through an Express Connect circuit.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;&quot;</p>

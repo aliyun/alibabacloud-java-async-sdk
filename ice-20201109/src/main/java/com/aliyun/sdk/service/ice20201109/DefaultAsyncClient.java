@@ -200,13 +200,13 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <li>If the specified flow instance ID does not exist, the API returns an error.</li>
      * <li>By default, a flow can have only one input. After you enable dual-stream disaster recovery, you can add another input.</li>
      * </ul>
-     * <h3>Input type descriptions</h3>
+     * <h3>Input types</h3>
      * <ul>
-     * <li>RTMP-PUSH: Creates an RTMP listener input. You can push streams to the URL returned by the API by using the RTMP protocol.</li>
-     * <li>RTMP-PULL: Creates an RTMP back-to-origin pull input. The flow pulls RTMP live streams from the origin server that you specify.</li>
-     * <li>SRT-Listener: Creates an SRT listener input. You can push streams to the URL returned by the API by using the SRT protocol.</li>
-     * <li>SRT-Caller: Creates an SRT back-to-origin pull input. The flow pulls SRT live streams from the origin server that you specify.</li>
-     * <li>Flow: Uses the output of another upstream flow instance as the input. You must specify both the instance ID and the output name of the peer flow. The output of the upstream flow instance must be of the SRT-Listener or RTMP-PULL type. When flow instances are cascaded, Express Connect circuits are used by default. This can be used for cross-region distribution among multiple flows.</li>
+     * <li>RTMP-PUSH: Creates an RTMP listener-type input. You can push streams to the URL returned in the API response by using the RTMP protocol.</li>
+     * <li>RTMP-PULL: Creates an RTMP origin pull-type input. The flow pulls an RTMP live stream from the origin server that you specify.</li>
+     * <li>SRT-Listener: Creates an SRT listener-type input. You can push streams to the URL returned in the API response by using the SRT protocol.</li>
+     * <li>SRT-Caller: Creates an SRT origin pull-type input. The flow pulls an SRT live stream from the origin server that you specify.</li>
+     * <li>Flow: Uses the output of another upstream flow instance as the input. You must specify both the instance ID and the output name of the peer flow. The output of the upstream flow instance must be of the SRT-Listener or RTMP-PULL type. By default, Express Connect circuits are used when flow instances are cascaded. This can be used for cross-region distribution among multiple flows.</li>
      * </ul>
      * 
      * @param request the request parameters of AddMediaConnectFlowInput  AddMediaConnectFlowInputRequest
@@ -236,11 +236,11 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </ul>
      * <h3>Output type descriptions</h3>
      * <ul>
-     * <li>RTMP-PUSH: Creates an RTMP push output. The flow uses the RTMP protocol to push the live stream to the origin server in Settings.</li>
+     * <li>RTMP-PUSH: Creates an RTMP push output. The flow uses the RTMP protocol to push the live stream to the origin server configured in Settings.</li>
      * <li>RTMP-PULL: Creates an RTMP pull output. You can use the RTMP protocol to pull the stream from the URL returned in the API response.</li>
-     * <li>SRT-Caller: Creates an SRT push output. The flow uses the SRT protocol to push the live stream to the origin server in Settings.</li>
-     * <li>SRT-Listener: Creates an SRT pull output. You can use the SRT protocol to pull the stream from the URL returned in the API response.</li>
-     * <li>Flow: Uses the input of another downstream flow instance as the output. You must specify both the instance ID and the input name of the peer flow. The input type of the downstream flow instance must be a listener type, such as SRT-Listener or RTMP-PUSH. This instance pushes the live stream to the downstream flow. When flow instances are cascaded, Express Connect circuits are used by default, which is active for cross-area distribution among multiple flows.</li>
+     * <li>SRT-Caller: Creates an SRT caller output. The flow uses the SRT protocol to push the live stream to the origin server configured in Settings.</li>
+     * <li>SRT-Listener: Creates an SRT listener output. You can use the SRT protocol to pull the stream from the URL returned in the API response.</li>
+     * <li>Flow: Uses the input of another downstream flow instance as the output. You must specify both the instance ID and the input name of the peer flow. The input type of the downstream flow instance must be a listener type, such as SRT-Listener or RTMP-PUSH. The current instance pushes the live stream to the downstream flow. When flow instances are cascaded, Express Connect circuits are used by default, making it active for cross-area distribution among multiple flows.</li>
      * </ul>
      * 
      * @param request the request parameters of AddMediaConnectFlowOutput  AddMediaConnectFlowOutputRequest
@@ -280,7 +280,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Tags media assets created from live streams.</p>
+     * <p>Tags media assets created for live streams.</p>
      * 
      * @param request the request parameters of AddStreamTagToSearchLib  AddStreamTagToSearchLibRequest
      * @return AddStreamTagToSearchLibResponse
@@ -303,11 +303,11 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h3>Usage notes</h3>
      * <ul>
-     * <li>To use standard templates, refer to <a href="https://help.aliyun.com/document_detail/445399.html">Quick start for standard templates</a>.</li>
+     * <li>To use common templates, refer to <a href="https://help.aliyun.com/document_detail/445399.html">Quick start for common templates</a>.</li>
      * <li>To use advanced templates, refer to <a href="https://help.aliyun.com/document_detail/445389.html">Create and use advanced templates</a>.</li>
      * </ul>
      * <h3>Limits</h3>
-     * <p>After an advanced template is created, it requires parsing time and its status is Processing. During this period, the template is unavailable. You can use the template only when its status changes to Available. The parsing time depends on the template file size and typically ranges from 10 seconds to 5 minutes.</p>
+     * <p>After an advanced template is created, it requires parsing time. During this period, the template status is Processing and the template is unavailable. You can use the template only when its status changes to Available. The parsing time depends on the template file size and typically ranges from 10 seconds to 5 minutes.</p>
      * 
      * @param request the request parameters of AddTemplate  AddTemplateRequest
      * @return AddTemplateResponse
@@ -533,7 +533,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If the instance has two inputs, you cannot disable dual-stream disaster recovery. You must delete one input before the call can succeed.</li>
+     * <li>If the instance has two inputs, you cannot disable dual-stream disaster recovery. You must delete one input before calling this operation.</li>
      * </ul>
      * 
      * @param request the request parameters of CloseMediaConnectFlowFailover  CloseMediaConnectFlowFailoverRequest
@@ -648,9 +648,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;- Voice cloning billing is divided into two dimensions: customization and usage. For more information, see <a href="~~2399891#section-gy3-80e-clt~~">Voice cloning billing</a>.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;- Voice cloning billing items are divided into two dimensions: customization and usage. For more information, see <a href="~~2399891#section-gy3-80e-clt~~">Voice cloning billing</a>.</p>
      * <ul>
-     * <li>To achieve entertainment-level effects, call this operation. When using it, you need to record 20 fixed script texts. The system extracts key voiceprint features, enabling quick and low-cost voice cloning customization.</li>
+     * <li>To achieve entertainment-level effects, you can call this operation. When using this operation, you need to record a fixed script of 20 sentences. The system extracts key voiceprint features to quickly and cost-effectively customize voice cloning.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateCustomizedVoiceJob  CreateCustomizedVoiceJobRequest
@@ -893,8 +893,8 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The flow names cannot be duplicated in the same region.</li>
-     * <li>Take note of the returned flow ID. You may reference it in other API operations.</li>
+     * <li>The name of a flow must be unique within a region.</li>
+     * <li>The flow instance ID is returned in a successful response. Keep the ID secure.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateMediaConnectFlow  CreateMediaConnectFlowRequest
@@ -1094,7 +1094,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;Before using this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/2840897.html">billing</a> methods and pricing of intelligent retrieval.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;Before calling this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/2840897.html">billing methods and pricing of Intelligent Search</a>.</p>
      * 
      * @param request the request parameters of CreateSearchIndex  CreateSearchIndexRequest
      * @return CreateSearchIndexResponse
@@ -1790,9 +1790,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>When the specified flow ID is not available, an error code is returned.</li>
-     * <li>When a flow is deleted, its source and outputs are also deleted.</li>
-     * <li>When a flow is in the online state, it cannot be deleted.</li>
+     * <li>If the specified flow instance ID does not exist, the API operation returns an error.</li>
+     * <li>When a flow instance is deleted, the inputs and outputs associated with the flow are also deleted.</li>
+     * <li>You cannot delete a flow instance that is in the online state.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteMediaConnectFlow  DeleteMediaConnectFlowRequest
@@ -1815,9 +1815,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If the provided Flow instance ID does not exist, the interface will return an error.</li>
-     * <li>When the Flow instance status is online, the input cannot be deleted.</li>
-     * <li>Only after all outputs under the Flow instance have been deleted can the input be deleted.</li>
+     * <li>If the specified flow instance ID does not exist, the API returns a fault.</li>
+     * <li>You cannot delete an input when the flow instance status is online.</li>
+     * <li>You can delete an input only after all outputs of the flow instance are deleted.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteMediaConnectFlowInput  DeleteMediaConnectFlowInputRequest
@@ -1840,8 +1840,8 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>When the specified flow ID is not available, an error code is returned.</li>
-     * <li>When a flow is in the online state, its outputs cannot be deleted.</li>
+     * <li>If the specified flow instance ID does not exist, the API operation returns a fault.</li>
+     * <li>You cannot delete an output when the instance status of the flow is online.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteMediaConnectFlowOutput  DeleteMediaConnectFlowOutputRequest
@@ -2277,7 +2277,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <ul>
      * <li><strong>Feature description</strong>: This operation queries the details of a specified agent instance.</li>
-     * <li><strong>Scenarios</strong>: Call this operation to obtain the required data when you need to monitor or analyze the performance of an agent during a call, or debug the configuration effects of the agent.</li>
+     * <li><strong>Scenarios</strong>: You can call this operation to obtain required data when you need to monitor or analyze the performance of an agent during a call, or debug the configuration effects of the agent.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeAIAgentInstance  DescribeAIAgentInstanceRequest
@@ -2389,7 +2389,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the event callback configuration for a specified AIAgent.</p>
+     * <p><em>Feature description</em>*: This operation queries the event callback configuration details of a specified agent.</p>
      * 
      * @param request the request parameters of DescribeNotifyConfig  DescribeNotifyConfigRequest
      * @return DescribeNotifyConfigResponse
@@ -2536,9 +2536,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>This API allows you to create an agent instance based on the provided AI agent ID (AIAgentId). You can use the information in the API response to join the corresponding room and converse with the agent.</p>
+     * <p>Creates an agent instance based on the specified AI agent ID (AIAgentId). You can use the information in the API response to join the corresponding room and converse with the agent.</p>
      * <blockquote>
-     * <p>Notice: Ensure that the provided AI agent ID is valid and configure optional parameters based on common scenarios.</notice></p>
+     * <p>Notice: Ensure that the provided AI agent ID is valid and configure optional parameters based on common scenarios.</p>
      * </blockquote>
      * 
      * @param request the request parameters of GenerateAIAgentCall  GenerateAIAgentCallRequest
@@ -3348,7 +3348,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If the specified flow instance ID does not exist, the API operation returns an error.</li>
+     * <li>If the specified flow instance ID does not exist, the API returns an error.</li>
      * </ul>
      * 
      * @param request the request parameters of GetMediaConnectFlowOutput  GetMediaConnectFlowOutputRequest
@@ -3515,7 +3515,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <h3>Limits</h3>
-     * <p>This operation supports querying data of video editing tasks from the last three months.</p>
+     * <p>This operation supports querying editing task data only for the last three months.</p>
      * 
      * @param request the request parameters of GetMediaProducingJob  GetMediaProducingJobRequest
      * @return GetMediaProducingJobResponse
@@ -4075,8 +4075,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>Prerequisites</h3>
-     * <p>Before inserting a media asset into the search library, you must call the <a href="https://help.aliyun.com/document_detail/2584454.html">CreateSearchLib</a> API to create the search library.</p>
+     * <h3>Before you begin</h3>
+     * <p>Before you insert a media asset into a search library, you must call the <a href="https://help.aliyun.com/document_detail/2584454.html">CreateSearchLib</a> operation to create the search library.</p>
      * 
      * @param request the request parameters of InsertMediaToSearchLib  InsertMediaToSearchLibRequest
      * @return InsertMediaToSearchLibResponse
@@ -4115,9 +4115,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>This operation allows you to query a list of AI agent instances based on a specified agent ID (<code>AIAgentId</code>), and optional parameters such as the time range (<code>StartTime</code> and <code>EndTime</code>), number of entries per page (<code>PageSize</code>), and current page number (<code>PageNumber</code>). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call logs of each instance.</p>
+     * <p>Queries a list of AI agent instances based on a specified agent ID (<code>AIAgentId</code>), an optional time range (<code>StartTime</code> and <code>EndTime</code>), page size (<code>PageSize</code>), and page number (<code>PageNumber</code>). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call log of each instance.</p>
      * <blockquote>
-     * <p>Notice: Default values for pagination parameters: PageSize is 10, and PageNumber is 1.</p>
+     * <p>Notice: Default values for pagination parameters: PageSize is 10 and PageNumber is 1.</notice></p>
      * </blockquote>
      * 
      * @param request the request parameters of ListAIAgentInstance  ListAIAgentInstanceRequest
@@ -5017,6 +5017,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Calls the ListSchedules operation to retrieve the program schedule.</p>
+     * 
      * @param request the request parameters of ListSchedules  ListSchedulesRequest
      * @return ListSchedulesResponse
      */
@@ -5366,8 +5369,8 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before this operation, you must add a source to the flow.</li>
-     * <li>After Source Failover is enabled, you can add an additional source. The input type of the two sources must be identical.</li>
+     * <li>Add an input before calling this operation to enable dual-stream disaster recovery.</li>
+     * <li>After you enable dual-stream disaster recovery, you can add another input. The input types of the two inputs must be the same.</li>
      * </ul>
      * 
      * @param request the request parameters of OpenMediaConnectFlowFailover  OpenMediaConnectFlowFailoverRequest
@@ -5522,6 +5525,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Query only the content moderation jobs within the most recent three months.</p>
+     * 
      * @param request the request parameters of QueryMediaCensorJobList  QueryMediaCensorJobListRequest
      * @return QueryMediaCensorJobListResponse
      */
@@ -5846,7 +5852,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>For usage inquiries or consultations regarding the intelligent media asset search feature of Intelligent Media Services, search for the DingTalk group ID 30415005038 to join the IMS Multimodal Search Customer Support group and contact us.</p>
+     * <p>For questions or consultations about the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group ID 30415005038 to join the Intelligent Media Services multimodal search customer Q&amp;A group and retrieve support from us.</p>
      * 
      * @param request the request parameters of SearchMedia  SearchMediaRequest
      * @return SearchMediaResponse
@@ -5867,7 +5873,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Performs a multimodal search based on person names, subtitles, and AI categories. Coarse search returns results at the media asset granularity, while precise search returns matched segment information within the media asset.</p>
+     * <p>Performs multimodal search based on person names, subtitles, and AI categories. Coarse search returns results at the media asset level, while fine search returns hit segment information within media assets.</p>
      * 
      * @param request the request parameters of SearchMediaByAILabel  SearchMediaByAILabelRequest
      * @return SearchMediaByAILabelResponse
@@ -5888,7 +5894,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>To use the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services or to consult about related issues, search for DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer support group and contact us.</p>
+     * <p>For usage inquiries or consultations regarding the intelligent media asset search feature of Intelligent Media Services (IMS), search for the DingTalk group (30415005038) to join the IMS multimodal search customer support group and contact us.</p>
      * 
      * @param request the request parameters of SearchMediaByFace  SearchMediaByFaceRequest
      * @return SearchMediaByFaceResponse
@@ -5909,7 +5915,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>For usage inquiries or consultations regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer support group and contact us.</p>
+     * <p>To use the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services or consult about related issues, search for the DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer Q&amp;A group and contact us.</p>
      * 
      * @param request the request parameters of SearchMediaByHybrid  SearchMediaByHybridRequest
      * @return SearchMediaByHybridResponse
@@ -5930,7 +5936,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>For usage inquiries or consultations regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group 30415005038 to join the Intelligent Media Services multimodal search customer support group and contact us.</p>
+     * <p>For usage inquiries or consultations regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer support group and contact us.</p>
      * 
      * @param request the request parameters of SearchMediaByMultimodal  SearchMediaByMultimodalRequest
      * @return SearchMediaByMultimodalResponse
@@ -5951,7 +5957,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>For usage inquiries or consultations regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group 30415005038 to join the Intelligent Media Services multimodal search customer support group and contact us.</p>
+     * <p>For usage or consultation regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer Q&amp;A group and contact us.</p>
      * 
      * @param request the request parameters of SearchMediaClipByFace  SearchMediaClipByFaceRequest
      * @return SearchMediaClipByFaceResponse
@@ -6206,8 +6212,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h2>Description</h2>
-     * <p>This operation configures event notification settings for an AI Agent instance. You can enable or disable event notifications, specify the Callback URL, and define the Event Types to subscribe to. You can also provide an Authentication Token for enhanced security. A successful request returns a unique Request ID for tracking and troubleshooting.</p>
+     * <h2>Request description</h2>
+     * <p>This operation configures the event notification settings for an agent instance. You can use this operation to enable or disable the event notification feature (<code>EnableNotify</code>), set the callback URL for receiving notifications (<code>CallbackUrl</code>), and specify the types of event notifications to receive (<code>EventTypes</code>). Additionally, you can pass a verification token (<code>Token</code>) to enhance security. Upon a successful request, a unique request ID (<code>RequestId</code>) is returned for subsequent tracking.</p>
      * 
      * @param request the request parameters of SetNotifyConfig  SetNotifyConfigRequest
      * @return SetNotifyConfigResponse
@@ -6246,7 +6252,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Use this API to start a configured AI agent instance and engage it in a conversation. You must provide the agent ID (<code>AIAgentId</code>) and runtime configuration (<code>RuntimeConfig</code>). Optional parameters include the template configuration (<code>TemplateConfig</code>) and user-defined information (<code>UserData</code>). After the agent instance is successfully started, a unique <code>InstanceId</code> is returned for subsequent tracking or operations.</p>
+     * <p>You can use this API to start a configured AI agent instance and add it to a conversation. You must specify the agent ID (<code>AIAgentId</code>) and runtime configuration (<code>RuntimeConfig</code>). Optional parameters include the template configuration (<code>TemplateConfig</code>) and user data (<code>UserData</code>). After the agent instance is successfully started, a unique <code>InstanceId</code> is returned for subsequent tracking or operations.</p>
      * 
      * @param request the request parameters of StartAIAgentInstance  StartAIAgentInstanceRequest
      * @return StartAIAgentInstanceResponse
@@ -6869,7 +6875,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>This operation is an <a href="https://help.aliyun.com/document_detail/3027141.html">asynchronous operation</a>. After the job is submitted, a job ID is returned. The job is not yet complete and is queued for asynchronous execution in the background. The final result is sent through a callback notification. You can also call the <a href="https://help.aliyun.com/document_detail/441215.html">Query intelligent production job</a> operation to query the job status.</p>
+     * <p>This operation is an <a href="https://help.aliyun.com/document_detail/3027141.html">asynchronous operation</a>. After a job is submitted, a job ID is returned. The job is not yet complete and enters a background queue for asynchronous execution. The final result is delivered through a callback notification. You can also proactively query the job status by calling <a href="https://help.aliyun.com/document_detail/441215.html">Query an intelligent production job</a>.</p>
      * 
      * @param request the request parameters of SubmitIProductionJob  SubmitIProductionJobRequest
      * @return SubmitIProductionJobResponse
@@ -7500,7 +7506,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>This operation is an <a href="https://help.aliyun.com/document_detail/3027141.html">asynchronous operation</a>. After you submit a task, a task ID is returned. The task is not completed immediately and is queued for asynchronous execution in the background. The final result is delivered through a callback notification. You can also query the task status by calling the <a href="https://help.aliyun.com/document_detail/2975154.html">Query intelligent content understanding tasks</a> operation.</p>
+     * <p>This operation is an <a href="https://help.aliyun.com/document_detail/3027141.html">asynchronous operation</a>. After a task is submitted, a task ID is returned. The task is not immediately completed and is queued for asynchronous execution in the background. The final result is delivered through a callback notification. You can also query the task status by calling the <a href="https://help.aliyun.com/document_detail/2975154.html">Query intelligent content understanding tasks</a> operation.</p>
      * 
      * @param request the request parameters of SubmitVideoCognitionJob  SubmitVideoCognitionJobRequest
      * @return SubmitVideoCognitionJobResponse
@@ -7604,7 +7610,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Allows you to specify an agent instance ID and configuration to update the agent configuration, such as the voice.</p>
+     * <p>Allows you to update the configuration of an agent, such as the voice, by specifying the agent instance ID and configuration.</p>
      * 
      * @param request the request parameters of UpdateAIAgentInstance  UpdateAIAgentInstanceRequest
      * @return UpdateAIAgentInstanceResponse
@@ -7952,8 +7958,8 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The input can only be modified when the Flow instance status is offline.</li>
-     * <li>The input type cannot be modified.</li>
+     * <li>You can modify the input only when the flow instance status is offline.</li>
+     * <li>You cannot modify the input type.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateMediaConnectFlowInput  UpdateMediaConnectFlowInputRequest
@@ -7976,8 +7982,8 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can modify an output only when the flow is in the offline state.</li>
-     * <li>The output type cannot be modified.</li>
+     * <li>You can modify an output only when the instance status of the flow is offline.</li>
+     * <li>You cannot modify the output type.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateMediaConnectFlowOutput  UpdateMediaConnectFlowOutputRequest

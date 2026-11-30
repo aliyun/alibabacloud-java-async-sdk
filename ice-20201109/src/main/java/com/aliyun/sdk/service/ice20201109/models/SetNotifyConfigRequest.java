@@ -145,7 +145,7 @@ public class SetNotifyConfigRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AI Agent.</p>
+         * <p>The agent ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -158,7 +158,10 @@ public class SetNotifyConfigRequest extends Request {
         }
 
         /**
-         * AudioOssPath.
+         * <p>Required when custom OSS recording is enabled. The Object Storage Service (OSS) output directory prefix for sentence-level audio recording, in the format of <code>oss://&lt;bucket&gt;/&lt;prefix&gt;/</code>. The service automatically generates the recording directory and WAV file names under this prefix. This is not the path to a specific final WAV file, nor is it an HTTPS download URL.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>oss://example-bucket/ai-agent-recordings/</p>
          */
         public Builder audioOssPath(String audioOssPath) {
             this.putQueryParameter("AudioOssPath", audioOssPath);
@@ -167,7 +170,7 @@ public class SetNotifyConfigRequest extends Request {
         }
 
         /**
-         * <p>The callback URL for receiving event notifications. This is not set by default.</p>
+         * <p>The URL for receiving callback notifications. By default, this parameter is not specified.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://customer.com/callback">http://customer.com/callback</a></p>
@@ -179,7 +182,15 @@ public class SetNotifyConfigRequest extends Request {
         }
 
         /**
-         * EnableAudioRecording.
+         * <p>Specifies whether to enable user OSS output for sentence-level audio recording. Valid values:</p>
+         * <ul>
+         * <li>true: Enabled.</li>
+         * <li>false: Disabled.
+         * When this feature is enabled, you must also enable notifications, configure a callback URL, specify a valid OSS directory, and subscribe to the corresponding recording events.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder enableAudioRecording(Boolean enableAudioRecording) {
             this.putQueryParameter("EnableAudioRecording", enableAudioRecording);
@@ -188,7 +199,7 @@ public class SetNotifyConfigRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable or disable event notifications.</p>
+         * <p>Specifies whether to enable or disable event callbacks.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -201,14 +212,12 @@ public class SetNotifyConfigRequest extends Request {
         }
 
         /**
-         * <p>The event types. If you do not specify this parameter, all event types are subscribed to by default. Valid values:</p>
+         * <p>The event types. If you do not specify this parameter, all event types are selected. Valid values:</p>
          * <ul>
-         * <li><p>agent_start</p>
-         * </li>
-         * <li><p>agent_stop</p>
-         * </li>
-         * <li><p>error</p>
-         * </li>
+         * <li>agent_start: The agent is ready.</li>
+         * <li>agent_stop: The agent is stopped.</li>
+         * <li>error: A task error occurs.</li>
+         * <li>session_start: The session is ready.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -221,7 +230,7 @@ public class SetNotifyConfigRequest extends Request {
         }
 
         /**
-         * <p>An authentication token for event callbacks. The service includes this token in the <code>Authorization</code> header of each callback request.</p>
+         * <p>The authentication token for callbacks. This token is included in the Authorization header of the callback request. By default, this parameter is not specified.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJhcHBpZCI6ICIxMjM0MTIzNxxxxx</p>

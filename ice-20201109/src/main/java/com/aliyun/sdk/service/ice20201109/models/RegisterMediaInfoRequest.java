@@ -369,7 +369,7 @@ public class RegisterMediaInfoRequest extends Request {
          * <ul>
          * <li>VOD media asset:</li>
          * </ul>
-         * <p>vod://\<em>\</em>\<em>20b48fb04483915d4f2cd8ac</em>***</p>
+         * <p>vod://***20b48fb04483915d4f2cd8ac****</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

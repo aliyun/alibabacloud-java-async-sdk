@@ -183,8 +183,8 @@ public class GetCategoriesRequest extends Request {
 
         /**
          * <p>The sorting rule of results. Valid values:</p>
-         * <p>\- CreationTime:Desc (default): The results are sorted in reverse chronological order based on the creation time.</p>
-         * <p>\- CreationTime:Asc: The results are sorted in chronological order based on the creation time.</p>
+         * <p>- CreationTime:Desc (default): The results are sorted in reverse chronological order based on the creation time.</p>
+         * <p>- CreationTime:Asc: The results are sorted in chronological order based on the creation time.</p>
          * 
          * <strong>example:</strong>
          * <p>CreationTime:Desc</p>

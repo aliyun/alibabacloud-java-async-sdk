@@ -67,7 +67,7 @@ public class ListAllPublicMediaTagsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of tags in the public media asset library.</p>
+         * <p>The list of tags in the public material library.</p>
          */
         public Builder mediaTagList(java.util.List<MediaTagList> mediaTagList) {
             this.mediaTagList = mediaTagList;
@@ -75,7 +75,7 @@ public class ListAllPublicMediaTagsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>B45F83B7-7F87-4792-BFE9-63CD2137CAF0</p>
@@ -275,7 +275,7 @@ public class ListAllPublicMediaTagsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the media asset tag.</p>
+             * <p>The ID of the media tag.</p>
              * 
              * <strong>example:</strong>
              * <p>sticker-gif</p>
@@ -286,7 +286,7 @@ public class ListAllPublicMediaTagsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Chinese name of the media asset tag.</p>
+             * <p>The Chinese name of the media tag.</p>
              * 
              * <strong>example:</strong>
              * <p>动图</p>
@@ -297,7 +297,7 @@ public class ListAllPublicMediaTagsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The English name of the media asset tag.</p>
+             * <p>The English name of the media tag.</p>
              * 
              * <strong>example:</strong>
              * <p>Gif</p>

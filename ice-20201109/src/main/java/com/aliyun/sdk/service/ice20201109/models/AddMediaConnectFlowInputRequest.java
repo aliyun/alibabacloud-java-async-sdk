@@ -253,7 +253,7 @@ public class AddMediaConnectFlowInputRequest extends Request {
         }
 
         /**
-         * <p>The name of the input.</p>
+         * <p>The input name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -291,7 +291,7 @@ public class AddMediaConnectFlowInputRequest extends Request {
         }
 
         /**
-         * <p>The ID of the peer flow. This parameter is required only when the input type is Flow.</p>
+         * <p>The peer flow ID. This parameter is required only when the input type is Flow.</p>
          * 
          * <strong>example:</strong>
          * <p>805fbdd0-575e-4146-b35d-ec7f63937b20</p>
@@ -327,7 +327,7 @@ public class AddMediaConnectFlowInputRequest extends Request {
         }
 
         /**
-         * <p>The SRT encryption passphrase. This parameter is required only when the input type is SRT-Listener or SRT-Caller.</p>
+         * <p>The SRT passphrase. This parameter is required only when the input type is SRT-Listener or SRT-Caller.</p>
          * 
          * <strong>example:</strong>
          * <p>BETTERG08S01</p>
@@ -351,7 +351,7 @@ public class AddMediaConnectFlowInputRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to return the internal stream pushing IP address. This parameter is valid only when you connect to the cloud through an Express Connect circuit.</p>
+         * <p>Specifies whether to return the internal network push IP address. This parameter is valid only when cloud access is established through an Express Connect circuit.</p>
          * 
          * <strong>example:</strong>
          * <p>off</p>

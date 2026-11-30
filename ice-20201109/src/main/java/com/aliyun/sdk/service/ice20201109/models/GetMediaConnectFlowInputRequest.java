@@ -74,7 +74,7 @@ public class GetMediaConnectFlowInputRequest extends Request {
         } 
 
         /**
-         * <p>The flow instance ID.</p>
+         * <p>The instance ID of the flow.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,7 +87,7 @@ public class GetMediaConnectFlowInputRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to return the internal IP address for stream ingestion. This parameter is valid only when cloud access is established over an Express Connect circuit.</p>
+         * <p>Specifies whether to return the internal IP address for stream pushing. This parameter is valid only when cloud access is established through an Express Connect circuit.</p>
          * 
          * <strong>example:</strong>
          * <p>on</p>

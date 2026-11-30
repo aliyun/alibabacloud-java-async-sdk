@@ -199,7 +199,7 @@ public class CreateUploadMediaRequest extends Request {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;Type\&quot;:\&quot;video\&quot;,\&quot;Name\&quot;:\&quot;test\&quot;,\&quot;Size\&quot;:108078336,\&quot;Ext\&quot;:\&quot;mp4\&quot;}</p>
+         * <p>{&quot;Type&quot;:&quot;video&quot;,&quot;Name&quot;:&quot;test&quot;,&quot;Size&quot;:108078336,&quot;Ext&quot;:&quot;mp4&quot;}</p>
          */
         public Builder fileInfo(String fileInfo) {
             this.putQueryParameter("FileInfo", fileInfo);
@@ -239,7 +239,7 @@ public class CreateUploadMediaRequest extends Request {
          * <p>DynamicMetaData: the dynamic metadata. The value is a string.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;Title\&quot;: \&quot;UploadTest\&quot;, \&quot;Description\&quot;: \&quot;UploadImageTest\&quot;, \&quot;Tags\&quot;: \&quot;tag1,tag2\&quot;,\&quot;BusinessType\&quot;:\&quot;cover\&quot;}</p>
+         * <p>{&quot;Title&quot;: &quot;UploadTest&quot;, &quot;Description&quot;: &quot;UploadImageTest&quot;, &quot;Tags&quot;: &quot;tag1,tag2&quot;,&quot;BusinessType&quot;:&quot;cover&quot;}</p>
          */
         public Builder mediaMetaData(String mediaMetaData) {
             this.putQueryParameter("MediaMetaData", mediaMetaData);
@@ -257,7 +257,7 @@ public class CreateUploadMediaRequest extends Request {
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;ProcessType\&quot;:\&quot;Workflow\&quot;,\&quot;ProcessID\&quot;:\&quot;74ba870f1a4873a3ba238e0bf6fa9***\&quot;}</p>
+         * <p>{&quot;ProcessType&quot;:&quot;Workflow&quot;,&quot;ProcessID&quot;:&quot;74ba870f1a4873a3ba238e0bf6fa9***&quot;}</p>
          */
         public Builder postProcessConfig(String postProcessConfig) {
             this.putQueryParameter("PostProcessConfig", postProcessConfig);
@@ -273,7 +273,7 @@ public class CreateUploadMediaRequest extends Request {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;StorageType\&quot;:\&quot;oss\&quot;,\&quot;StorageLocation\&quot;:\&quot;outin-***.oss-cn-shanghai.aliyuncs.com\&quot;}</p>
+         * <p>{&quot;StorageType&quot;:&quot;oss&quot;,&quot;StorageLocation&quot;:&quot;outin-***.oss-cn-shanghai.aliyuncs.com&quot;}</p>
          */
         public Builder uploadTargetConfig(String uploadTargetConfig) {
             this.putQueryParameter("UploadTargetConfig", uploadTargetConfig);

@@ -60,7 +60,7 @@ public class DeleteMediaConnectFlowRequest extends Request {
         } 
 
         /**
-         * <p>The flow ID.</p>
+         * <p>The instance ID of the flow.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

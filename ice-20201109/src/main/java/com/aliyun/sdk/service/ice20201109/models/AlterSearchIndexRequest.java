@@ -142,8 +142,8 @@ public class AlterSearchIndexRequest extends Request {
         /**
          * <p>The index status. Default value: Active. Valid values:</p>
          * <ul>
-         * <li>Active: Activated.</li>
-         * <li>Deactive: Deactivated.</li>
+         * <li>Active: Active.</li>
+         * <li>Deactive: Inactive.</li>
          * </ul>
          * <blockquote>
          * <p>Notice:  You must specify either the IndexStatus or IndexConfig parameter.</p>
@@ -161,7 +161,7 @@ public class AlterSearchIndexRequest extends Request {
         /**
          * <p>The index type. Valid values:</p>
          * <ul>
-         * <li>mm: Large model.</li>
+         * <li>mm: Foundation model.</li>
          * <li>face: Face.</li>
          * <li>aiLabel: Intelligent tag.</li>
          * </ul>
@@ -179,8 +179,8 @@ public class AlterSearchIndexRequest extends Request {
         /**
          * <p>The name of the search library.</p>
          * <ul>
-         * <li>If you do not specify the search library name, the search index is created in the default search library of IMS. Default value: ims-default-search-lib.</li>
-         * <li>You can also call the <a href="https://help.aliyun.com/document_detail/2584455.html">QuerySearchLib</a> operation to query existing search library information.</li>
+         * <li>If you do not specify the search library name, the search index is created in the default search library of IMS by default. Default value: ims-default-search-lib.</li>
+         * <li>You can also call the <a href="https://help.aliyun.com/document_detail/2584455.html">QuerySearchLib</a> operation to query information about existing search libraries.</li>
          * </ul>
          * 
          * <strong>example:</strong>

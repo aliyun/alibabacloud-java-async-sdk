@@ -132,7 +132,7 @@ public class QuerySearchLibResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code.</p>
+         * <p>The return code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -184,7 +184,12 @@ public class QuerySearchLibResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status of the search library.</p>
+         * <p>The status. Valid values:</p>
+         * <ul>
+         * <li>Normal</li>
+         * <li>Deleting</li>
+         * <li>Deletion failed</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>normal</p>
@@ -195,12 +200,10 @@ public class QuerySearchLibResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful.</p>
+         * <p>Indicates whether the call is successful. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: The call was successful.</p>
-         * </li>
-         * <li><p><strong>false</strong>: The call failed.</p>
-         * </li>
+         * <li>true: The call is successful.</li>
+         * <li>false: The call fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -283,14 +286,11 @@ public class QuerySearchLibResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The readiness status of the index. Valid values:</p>
+             * <p>The index readiness status. Valid values:</p>
              * <ul>
-             * <li><p>Initializing: The index is being initialized.</p>
-             * </li>
-             * <li><p>Normal: The index is ready.</p>
-             * </li>
-             * <li><p>Fail: The index failed to be created.</p>
-             * </li>
+             * <li>Initializing: Initializing.</li>
+             * <li>Normal: Normal.</li>
+             * <li>Fail: Failed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -302,12 +302,10 @@ public class QuerySearchLibResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the index. Valid values:</p>
+             * <p>The index status. Valid values:</p>
              * <ul>
-             * <li><p>Active: The index is active.</p>
-             * </li>
-             * <li><p>Deactive: The index is inactive.</p>
-             * </li>
+             * <li>Active: Active.</li>
+             * <li>Deactive: Inactive.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -321,12 +319,9 @@ public class QuerySearchLibResponseBody extends TeaModel {
             /**
              * <p>The index type. Valid values:</p>
              * <ul>
-             * <li><p>mm: Large language model (LLM).</p>
-             * </li>
-             * <li><p>face: Face recognition.</p>
-             * </li>
-             * <li><p>aiLabel: Smart tagging.</p>
-             * </li>
+             * <li>mm: Large model.</li>
+             * <li>face: Face.</li>
+             * <li>aiLabel: Intelligent tag.</li>
              * </ul>
              * 
              * <strong>example:</strong>

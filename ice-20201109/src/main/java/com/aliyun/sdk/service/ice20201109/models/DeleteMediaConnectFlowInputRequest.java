@@ -74,7 +74,7 @@ public class DeleteMediaConnectFlowInputRequest extends Request {
         } 
 
         /**
-         * <p>The flow ID.</p>
+         * <p>The flow instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,7 +87,7 @@ public class DeleteMediaConnectFlowInputRequest extends Request {
         }
 
         /**
-         * <p>Input name. Required when primary/standby input is enabled for the instance.</p>
+         * <p>The name of the input. This parameter is required when active/standby inputs are enabled for the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>input</p>

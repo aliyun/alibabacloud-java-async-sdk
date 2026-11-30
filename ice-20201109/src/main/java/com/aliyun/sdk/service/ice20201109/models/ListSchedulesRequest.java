@@ -103,7 +103,7 @@ public class ListSchedulesRequest extends Request {
         } 
 
         /**
-         * <p>The name of the channel.</p>
+         * <p>The channel name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class ListSchedulesRequest extends Request {
         }
 
         /**
-         * <p>The page number. Default value: 1.</p>
+         * <p>The current page number. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -140,7 +140,7 @@ public class ListSchedulesRequest extends Request {
         }
 
         /**
-         * <p>The time window of the program schedule.</p>
+         * <p>The duration of the schedule window.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

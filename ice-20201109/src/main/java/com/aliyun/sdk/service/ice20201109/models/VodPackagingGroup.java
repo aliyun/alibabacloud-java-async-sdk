@@ -119,7 +119,10 @@ public class VodPackagingGroup extends TeaModel {
         } 
 
         /**
-         * <p>The approximate number of packaging assets in the packaging group.</p>
+         * <p>The approximate number of packaged assets in the packaging group. This value cannot be used as a strict real-time count.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder approximateAssetCount(Long approximateAssetCount) {
             this.approximateAssetCount = approximateAssetCount;
@@ -128,6 +131,9 @@ public class VodPackagingGroup extends TeaModel {
 
         /**
          * <p>The number of packaging configurations in the packaging group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder configurationCount(Long configurationCount) {
             this.configurationCount = configurationCount;
@@ -135,7 +141,10 @@ public class VodPackagingGroup extends TeaModel {
         }
 
         /**
-         * <p>The creation time of the packaging group.</p>
+         * <p>The creation time of the packaging group. This value is returned by the service.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2024-11-21T06:45:32Z</p>
          */
         public Builder createTime(String createTime) {
             this.createTime = createTime;
@@ -144,6 +153,9 @@ public class VodPackagingGroup extends TeaModel {
 
         /**
          * <p>The description of the packaging group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Course video VOD packaging group</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -151,7 +163,10 @@ public class VodPackagingGroup extends TeaModel {
         }
 
         /**
-         * <p>The playback domain name of the packaging group. All VOD packaging assets in the same packaging group share the same domain name.</p>
+         * <p>The playback domain name of the packaging group. All VOD packaged assets in the same packaging group share the same domain name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vod.example.com</p>
          */
         public Builder domainName(String domainName) {
             this.domainName = domainName;
@@ -159,7 +174,7 @@ public class VodPackagingGroup extends TeaModel {
         }
 
         /**
-         * <p>The name of the packaging group. The name must be unique per user, up to 128 characters in length, and match the format [A-Za-z0-9_-]+.</p>
+         * <p>The name of the packaging group. It is unique per user, up to 128 characters in length, and matches the format [A-Za-z0-9_-]+.</p>
          * 
          * <strong>example:</strong>
          * <p>example-group</p>

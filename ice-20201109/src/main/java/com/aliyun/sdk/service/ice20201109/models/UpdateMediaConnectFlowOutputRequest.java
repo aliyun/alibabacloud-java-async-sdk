@@ -171,7 +171,7 @@ public class UpdateMediaConnectFlowOutputRequest extends Request {
         }
 
         /**
-         * <p>The flow ID.</p>
+         * <p>The instance ID of the flow.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -184,7 +184,7 @@ public class UpdateMediaConnectFlowOutputRequest extends Request {
         }
 
         /**
-         * <p>The output name.</p>
+         * <p>The name of the output.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -197,7 +197,7 @@ public class UpdateMediaConnectFlowOutputRequest extends Request {
         }
 
         /**
-         * <p>The output URL. You can modify this parameter only when the output type is RTMP-PUSH or SRT-Caller.</p>
+         * <p>The output URL. You can modify this parameter when the output type is RTMP-PUSH or SRT-Caller.</p>
          * 
          * <strong>example:</strong>
          * <p>rtmp://push.test.alivecdn.com/live/alitest</p>
@@ -209,7 +209,7 @@ public class UpdateMediaConnectFlowOutputRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of viewers.</p>
+         * <p>The maximum number of concurrent viewers.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -221,7 +221,7 @@ public class UpdateMediaConnectFlowOutputRequest extends Request {
         }
 
         /**
-         * <p>The latency for the SRT stream. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.</p>
+         * <p>The SRT latency. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -233,7 +233,7 @@ public class UpdateMediaConnectFlowOutputRequest extends Request {
         }
 
         /**
-         * <p>The SRT key. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.</p>
+         * <p>The SRT encryption passphrase. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.</p>
          * 
          * <strong>example:</strong>
          * <p>FICUBPX4Q77DYHRF</p>
@@ -245,7 +245,7 @@ public class UpdateMediaConnectFlowOutputRequest extends Request {
         }
 
         /**
-         * <p>The encryption key length. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.</p>
+         * <p>The SRT encryption key length. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.</p>
          * 
          * <strong>example:</strong>
          * <p>32</p>

@@ -249,7 +249,7 @@ public class DescribeAIAgentInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The agent template configuration.</p>
+             * <p>The template configuration of the agent.</p>
              */
             public Builder agentConfig(AIAgentConfig agentConfig) {
                 this.agentConfig = agentConfig;
@@ -257,7 +257,7 @@ public class DescribeAIAgentInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The PSTN call details. This field may be empty if the call has not ended.</p>
+             * <p>The PSTN call details. This parameter may be empty if the call has not ended.</p>
              */
             public Builder callInfo(AIAgentCallInfo callInfo) {
                 this.callInfo = callInfo;
@@ -287,7 +287,7 @@ public class DescribeAIAgentInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update time (UTC).</p>
+             * <p>The modification time (UTC).</p>
              * 
              * <strong>example:</strong>
              * <p>2025-07-18T06:40:12.000+00:00</p>
@@ -320,7 +320,7 @@ public class DescribeAIAgentInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the agent instance, such as Finished or Executing.</p>
+             * <p>The status of the agent instance, such as Finished and Executing.</p>
              * 
              * <strong>example:</strong>
              * <p>Finished</p>
@@ -331,7 +331,7 @@ public class DescribeAIAgentInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The agent template configuration.</p>
+             * <p>The template configuration of the agent.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;VoiceChat&quot;: {&quot;AppId&quot;: &quot;your_voice_chat_app_id&quot;}}</p>
@@ -342,7 +342,7 @@ public class DescribeAIAgentInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user-defined data.</p>
+             * <p>The custom user data.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;Email&quot;:&quot;<a href="mailto:johndoe@example.com">johndoe@example.com</a>&quot;,&quot;Preferences&quot;:{&quot;Language&quot;:&quot;en&quot;}}</p>

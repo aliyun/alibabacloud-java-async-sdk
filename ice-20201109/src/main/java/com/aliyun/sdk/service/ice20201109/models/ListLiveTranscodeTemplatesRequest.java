@@ -145,8 +145,8 @@ public class ListLiveTranscodeTemplatesRequest extends Request {
         /**
          * <p>The template category. Valid values:</p>
          * <ul>
-         * <li>system: system template.</li>
-         * <li>customized: custom template.</li>
+         * <li>system: System.</li>
+         * <li>customized: Custom.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -159,7 +159,7 @@ public class ListLiveTranscodeTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The search keyword. You can search by template ID or name. Name supports fuzzy match.</p>
+         * <p>The search keyword. You can search by template ID or name. Fuzzy match is supported for template names.</p>
          * 
          * <strong>example:</strong>
          * <p>my_template</p>
@@ -195,10 +195,10 @@ public class ListLiveTranscodeTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The sorting order. Sorts by CreateTime. Default value: desc. Valid values:</p>
+         * <p>The sort order. The results are sorted by creation time. Default value: desc. Valid values:</p>
          * <ul>
-         * <li>asc: ascending order.</li>
-         * <li>desc: descending order.</li>
+         * <li>asc: Ascending.</li>
+         * <li>desc: Descending.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -213,10 +213,10 @@ public class ListLiveTranscodeTemplatesRequest extends Request {
         /**
          * <p>The template type. Valid values:</p>
          * <ul>
-         * <li>normal: standard.</li>
-         * <li>narrow-band: narrowband HD.</li>
-         * <li>audio-only: audio only.</li>
-         * <li>origin: original quality.</li>
+         * <li>normal: Standard.</li>
+         * <li>narrow-band: Narrowband HD.</li>
+         * <li>audio-only: Audio-only.</li>
+         * <li>origin: Original quality.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -195,7 +195,7 @@ public class SearchPublicMediaInfoRequest extends Request {
          * <p>The matching conditions for dynamic metadata search.</p>
          * 
          * <strong>example:</strong>
-         * <p>&quot;ApprovalStatus=\&quot;Available\&quot;&amp;MaterialBags=\&quot;boutiquemusic\&quot;&amp;Mood=\&quot;Nervous\&quot;&quot;</p>
+         * <p>&quot;ApprovalStatus=&quot;Available&quot;&amp;MaterialBags=&quot;boutiquemusic&quot;&amp;Mood=&quot;Nervous&quot;&quot;</p>
          */
         public Builder dynamicMetaDataMatchFields(String dynamicMetaDataMatchFields) {
             this.putQueryParameter("DynamicMetaDataMatchFields", dynamicMetaDataMatchFields);

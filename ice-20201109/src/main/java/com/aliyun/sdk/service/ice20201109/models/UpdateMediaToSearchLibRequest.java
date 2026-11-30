@@ -139,7 +139,7 @@ public class UpdateMediaToSearchLibRequest extends Request {
         }
 
         /**
-         * <p>The message body.</p>
+         * <p>The message body of the media asset information.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -164,7 +164,7 @@ public class UpdateMediaToSearchLibRequest extends Request {
         }
 
         /**
-         * <p>The name of the search library. Default value: ims-default-search-lib.</p>
+         * <p>The name of the search library. You must call the CreateSearchLib operation to create the search library in advance.</p>
          * 
          * <strong>example:</strong>
          * <p>test1</p>

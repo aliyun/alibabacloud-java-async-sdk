@@ -214,6 +214,9 @@ public class VodPackagingAsset extends TeaModel {
 
             /**
              * <p>The input media asset. Currently, only OSS paths are supported, such as OSS://test-bucket/video/202208/test.m3u8. Only inputs with the .m3u8 extension are supported.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>OSS://test-bucket/video/202208/test.m3u8</p>
              */
             public Builder media(String media) {
                 this.media = media;
@@ -222,6 +225,9 @@ public class VodPackagingAsset extends TeaModel {
 
             /**
              * <p>The input type. Currently, only OSS is supported.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>OSS</p>
              */
             public Builder type(String type) {
                 this.type = type;

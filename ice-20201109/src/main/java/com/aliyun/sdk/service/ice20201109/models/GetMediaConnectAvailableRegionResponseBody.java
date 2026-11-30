@@ -192,7 +192,7 @@ public class GetMediaConnectAvailableRegionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The default region information. You can ignore this field.</p>
+             * <p>The default region information, which can be ignored.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-shanghai</p>

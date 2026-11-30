@@ -106,7 +106,7 @@ public class ListSearchLibResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code.</p>
+         * <p>The return code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -128,7 +128,7 @@ public class ListSearchLibResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Search library information.</p>
+         * <p>The list of search library information.</p>
          */
         public Builder searchLibInfoList(java.util.List<SearchLibInfoList> searchLibInfoList) {
             this.searchLibInfoList = searchLibInfoList;
@@ -136,7 +136,7 @@ public class ListSearchLibResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -147,7 +147,7 @@ public class ListSearchLibResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries.</p>
+         * <p>The total count.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>
@@ -229,14 +229,11 @@ public class ListSearchLibResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The readiness status of the index. Valid values:</p>
+             * <p>The index readiness status. Valid values:</p>
              * <ul>
-             * <li><p>Initializing: The index is being initialized.</p>
-             * </li>
-             * <li><p>Normal: The index is ready.</p>
-             * </li>
-             * <li><p>Fail: The index failed to be created.</p>
-             * </li>
+             * <li>Initializing: Active.</li>
+             * <li>Normal: Inactive.</li>
+             * <li>Fail: Failed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -248,13 +245,10 @@ public class ListSearchLibResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The index status.</p>
-             * <p>Default value: Active. Valid values:</p>
+             * <p>The index status. Default value: Active. Valid values:</p>
              * <ul>
-             * <li><p>Active: The index is active.</p>
-             * </li>
-             * <li><p>Deactive: The index is inactive.</p>
-             * </li>
+             * <li>Active: Active.</li>
+             * <li>Deactive: Inactive.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -268,12 +262,9 @@ public class ListSearchLibResponseBody extends TeaModel {
             /**
              * <p>The index type. Valid values:</p>
              * <ul>
-             * <li><p>mm: Large language model (LLM).</p>
-             * </li>
-             * <li><p>face: Face recognition.</p>
-             * </li>
-             * <li><p>aiLabel: Smart tagging.</p>
-             * </li>
+             * <li>mm: Large model.</li>
+             * <li>face: Face.</li>
+             * <li>aiLabel: Intelligent tag.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -389,7 +380,7 @@ public class ListSearchLibResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The search library.</p>
+             * <p>The search library name.</p>
              * 
              * <strong>example:</strong>
              * <p>faceSearchLib</p>
@@ -400,7 +391,12 @@ public class ListSearchLibResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the search library.</p>
+             * <p>The status. Valid values:</p>
+             * <ul>
+             * <li>normal: Normal.</li>
+             * <li>deleting: Deleting.</li>
+             * <li>deleteFail: Deletion failed.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>normal</p>

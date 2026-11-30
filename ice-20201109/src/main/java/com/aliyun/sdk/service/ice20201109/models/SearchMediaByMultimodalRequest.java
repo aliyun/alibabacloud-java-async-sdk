@@ -180,11 +180,11 @@ public class SearchMediaByMultimodalRequest extends Request {
         }
 
         /**
-         * <p>The custom filters. The value is a JSON string. Supported fields include the integer field intField1 and the string fields strField1 and strField2. You can specify at most one match type for a single field. Filters for different fields are combined by using the AND operator. Examples:</p>
+         * <p>The custom filters. The value is a JSON string. Supported fields include the integer field intField1 and the string fields strField1 and strField2. You can specify at most one match type for a single field. Filters for different fields are combined by using the AND logical operator. Examples:</p>
          * <ul>
-         * <li>Exact match, such as {&quot;intField1&quot;:12,&quot;strField1&quot;:&quot;abc&quot;}.</li>
-         * <li>Multi-value match, such as {&quot;intField1&quot;:[12,13],&quot;strField1&quot;:[&quot;abc&quot;,&quot;cd&quot;]}.</li>
-         * <li>Range match, such as {&quot;intField1&quot;:{&quot;gte&quot;:12,&quot;lte&quot;:13}}.</li>
+         * <li>Exact match, such as {&quot;intField1&quot;:12,&quot;strField1&quot;:&quot;abc&quot;}</li>
+         * <li>Multi-value match, such as {&quot;intField1&quot;:[12,13],&quot;strField1&quot;:[&quot;abc&quot;,&quot;cd&quot;]}</li>
+         * <li>Range match, such as {&quot;intField1&quot;:{&quot;gte&quot;:12,&quot;lte&quot;:13}}</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -199,8 +199,8 @@ public class SearchMediaByMultimodalRequest extends Request {
         /**
          * <p>The media asset type. Default value: video. Valid values:</p>
          * <ul>
-         * <li>image: Image.</li>
-         * <li>video: Video.</li>
+         * <li>image: Images.</li>
+         * <li>video: Videos.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -273,9 +273,9 @@ public class SearchMediaByMultimodalRequest extends Request {
         }
 
         /**
-         * <p>The creation time. The value is a timestamp in milliseconds. gte specifies greater than or equal to, and lte specifies less than or equal to. Example:</p>
+         * <p>The creation time. The value is a timestamp in milliseconds. gte indicates greater than or equal to, and lte indicates less than or equal to.</p>
          * <ul>
-         * <li>Range match, such as {&quot;gte&quot;:1761205662998,&quot;lte&quot;:1771205662998}.</li>
+         * <li>Range match, such as {&quot;gte&quot;:1761205662998,&quot;lte&quot;:1771205662998}</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -75,7 +75,7 @@ public class GetMediaConnectFlowOutputRequest extends Request {
         } 
 
         /**
-         * <p>The flow instance ID.</p>
+         * <p>The Flow instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

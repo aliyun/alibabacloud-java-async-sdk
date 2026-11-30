@@ -117,7 +117,7 @@ public class SearchMediaByHybridResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The collection of matched media assets.</p>
+         * <p>The collection of media assets that meet the requirements.</p>
          */
         public Builder mediaList(java.util.List<MediaList> mediaList) {
             this.mediaList = mediaList;
@@ -138,8 +138,8 @@ public class SearchMediaByHybridResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the operation is successful. Valid values:</p>
          * <ul>
-         * <li>true: Successful.</li>
-         * <li>false: Failed.</li>
+         * <li>true: The operation is successful.</li>
+         * <li>false: The operation fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>

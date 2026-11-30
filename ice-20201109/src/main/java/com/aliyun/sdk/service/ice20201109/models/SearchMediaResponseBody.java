@@ -119,7 +119,7 @@ public class SearchMediaResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The return code.</p>
+         * <p>The response code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -130,7 +130,7 @@ public class SearchMediaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The collection of media assets that meet the requirements.</p>
+         * <p>The matching media assets.</p>
          */
         public Builder mediaInfoList(java.util.List<MediaInfoList> mediaInfoList) {
             this.mediaInfoList = mediaInfoList;
@@ -482,7 +482,7 @@ public class SearchMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the segment.</p>
+             * <p>The start time of the clip.</p>
              * 
              * <strong>example:</strong>
              * <p>1.4</p>
@@ -526,7 +526,7 @@ public class SearchMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the segment.</p>
+             * <p>The end time of the clip.</p>
              * 
              * <strong>example:</strong>
              * <p>2.5</p>
@@ -537,7 +537,7 @@ public class SearchMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The track sequence.</p>
+             * <p>The list of tracks.</p>
              */
             public Builder tracks(java.util.List<Tracks> tracks) {
                 this.tracks = tracks;
@@ -735,7 +735,7 @@ public class SearchMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of segments.</p>
+             * <p>The list of occurrences.</p>
              */
             public Builder occurrences(java.util.List<Occurrences> occurrences) {
                 this.occurrences = occurrences;
@@ -874,7 +874,7 @@ public class SearchMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the segment.</p>
+             * <p>The start time of the clip.</p>
              * 
              * <strong>example:</strong>
              * <p>1.4</p>
@@ -885,7 +885,7 @@ public class SearchMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp of the segment.</p>
+             * <p>The timestamp of the clip.</p>
              * 
              * <strong>example:</strong>
              * <p>1.4</p>
@@ -896,7 +896,7 @@ public class SearchMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the segment.</p>
+             * <p>The end time of the clip.</p>
              * 
              * <strong>example:</strong>
              * <p>2.5</p>
@@ -1027,7 +1027,7 @@ public class SearchMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the segment.</p>
+             * <p>The start time of the clip.</p>
              * 
              * <strong>example:</strong>
              * <p>1.4</p>
@@ -1038,7 +1038,7 @@ public class SearchMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp of the segment.</p>
+             * <p>The timestamp of the clip.</p>
              * 
              * <strong>example:</strong>
              * <p>1.4</p>
@@ -1049,7 +1049,7 @@ public class SearchMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the segment.</p>
+             * <p>The end time of the clip.</p>
              * 
              * <strong>example:</strong>
              * <p>2.5</p>
@@ -1140,7 +1140,7 @@ public class SearchMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of speech information.</p>
+             * <p>The list of ASR information.</p>
              */
             public Builder asrInfo(java.util.List<AsrInfo> asrInfo) {
                 this.asrInfo = asrInfo;
@@ -1287,7 +1287,7 @@ public class SearchMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The save type.</p>
+             * <p>The storage type.</p>
              * 
              * <strong>example:</strong>
              * <p>TEXT</p>
@@ -1535,7 +1535,7 @@ public class SearchMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time. The time follows the ISO 8601 standard and uses UTC (ending with Z).</p>
+             * <p>The creation time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</p>
              * 
              * <strong>example:</strong>
              * <p>2022-05-30T02:02:17Z</p>
@@ -1645,7 +1645,7 @@ public class SearchMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modification time. The time follows the ISO 8601 standard and uses UTC (ending with Z).</p>
+             * <p>The last modification time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</p>
              * 
              * <strong>example:</strong>
              * <p>2021-12-10T12:19Z</p>
@@ -1724,7 +1724,7 @@ public class SearchMediaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The basic file information, including the duration and size.</p>
+             * <p>The basic information of the file, including the duration and size.</p>
              */
             public Builder fileBasicInfo(FileBasicInfo fileBasicInfo) {
                 this.fileBasicInfo = fileBasicInfo;
@@ -1793,9 +1793,9 @@ public class SearchMediaResponseBody extends TeaModel {
             /**
              * <p>The index status. Valid values:</p>
              * <ul>
-             * <li>Running: running</li>
-             * <li>Fail: failed</li>
-             * <li>Success: successful</li>
+             * <li>Running: Running.</li>
+             * <li>Fail: Failed.</li>
+             * <li>Success: Successful.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1809,9 +1809,9 @@ public class SearchMediaResponseBody extends TeaModel {
             /**
              * <p>The index type. Valid values:</p>
              * <ul>
-             * <li>mm: large model</li>
-             * <li>face: face</li>
-             * <li>aiLabel: intelligent label</li>
+             * <li>mm: Large model.</li>
+             * <li>face: Face.</li>
+             * <li>aiLabel: Smart label.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2260,7 +2260,7 @@ public class SearchMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time of the media asset. The time follows the ISO 8601 standard and uses UTC (ending with Z).</p>
+             * <p>The creation time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</p>
              * 
              * <strong>example:</strong>
              * <p>2020-12-01T19:48Z</p>
@@ -2271,7 +2271,7 @@ public class SearchMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The deletion time of the media asset. The time follows the ISO 8601 standard and uses UTC (ending with Z).</p>
+             * <p>The deletion time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</p>
              * 
              * <strong>example:</strong>
              * <p>2020-12-01T19:48Z</p>
@@ -2337,7 +2337,7 @@ public class SearchMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The modification time of the media asset. The time follows the ISO 8601 standard and uses UTC (ending with Z).</p>
+             * <p>The modification time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</p>
              * 
              * <strong>example:</strong>
              * <p>2020-12-01T19:48Z</p>
@@ -2359,7 +2359,7 @@ public class SearchMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom ID. It must be 6 to 64 characters in length and can contain only lowercase letters, uppercase letters, digits, hyphens, and underscores. It must be unique per user.</p>
+             * <p>The custom ID. It must be 6 to 64 characters in length and can contain only lowercase letters, uppercase letters, digits, hyphens, and underscores. The ID must be unique per user.</p>
              * 
              * <strong>example:</strong>
              * <p>123-123</p>
@@ -2623,7 +2623,7 @@ public class SearchMediaResponseBody extends TeaModel {
              * <p>The custom filter parameters.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;intField1\&quot;:12,\&quot;strField1\&quot;:\&quot;abc\&quot;}</p>
+             * <p>{&quot;intField1&quot;:12,&quot;strField1&quot;:&quot;abc&quot;}</p>
              */
             public Builder customFields(String customFields) {
                 this.customFields = customFields;
@@ -2631,7 +2631,7 @@ public class SearchMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file information list.</p>
+             * <p>The file information.</p>
              */
             public Builder fileInfoList(java.util.List<FileInfoList> fileInfoList) {
                 this.fileInfoList = fileInfoList;

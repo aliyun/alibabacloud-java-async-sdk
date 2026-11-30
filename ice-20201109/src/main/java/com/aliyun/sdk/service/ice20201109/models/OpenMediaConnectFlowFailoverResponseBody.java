@@ -104,7 +104,7 @@ public class OpenMediaConnectFlowFailoverResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The call description.</p>
+         * <p>The description of the operation call.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -126,7 +126,7 @@ public class OpenMediaConnectFlowFailoverResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned error code. A value of 0 indicates the call is successful.</p>
+         * <p>The returned error code. A value of 0 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

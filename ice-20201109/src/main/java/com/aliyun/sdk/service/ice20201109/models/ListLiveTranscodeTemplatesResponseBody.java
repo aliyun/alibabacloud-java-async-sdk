@@ -240,7 +240,7 @@ public class ListLiveTranscodeTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The encoding profile.</p>
+             * <p>The codec profile.</p>
              * 
              * <strong>example:</strong>
              * <p>aac_low</p>
@@ -397,7 +397,7 @@ public class ListLiveTranscodeTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The encoding format.</p>
+             * <p>The video codec.</p>
              * 
              * <strong>example:</strong>
              * <p>264</p>
@@ -430,7 +430,7 @@ public class ListLiveTranscodeTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The video resolution height.</p>
+             * <p>The video height.</p>
              * 
              * <strong>example:</strong>
              * <p>1280</p>
@@ -441,7 +441,7 @@ public class ListLiveTranscodeTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The encoding profile.</p>
+             * <p>The codec profile.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -452,7 +452,7 @@ public class ListLiveTranscodeTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The video resolution width.</p>
+             * <p>The video width.</p>
              * 
              * <strong>example:</strong>
              * <p>720</p>
@@ -649,7 +649,7 @@ public class ListLiveTranscodeTemplatesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The template category.</p>
+             * <p>The category of the template.</p>
              * 
              * <strong>example:</strong>
              * <p>system</p>
@@ -660,7 +660,7 @@ public class ListLiveTranscodeTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time.</p>
+             * <p>The creation time. The time is displayed in ISO 8601 format in UTC (ending with Z).</p>
              * 
              * <strong>example:</strong>
              * <p>2022-07-20T03:26:36Z</p>
@@ -671,7 +671,7 @@ public class ListLiveTranscodeTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The template name.</p>
+             * <p>The name of the template.</p>
              * 
              * <strong>example:</strong>
              * <p>my_template</p>
@@ -690,7 +690,7 @@ public class ListLiveTranscodeTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The template ID.</p>
+             * <p>The ID of the template.</p>
              * 
              * <strong>example:</strong>
              * <p>9b1571b513cb44f7a1ba6ae561ff46f7</p>

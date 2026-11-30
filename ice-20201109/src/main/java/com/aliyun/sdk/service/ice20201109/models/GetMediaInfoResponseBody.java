@@ -155,13 +155,13 @@ public class GetMediaInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tagging recognition type. Valid values:</p>
+             * <p>The tag recognition type. Valid values:</p>
              * <ul>
              * <li>NLP: NLP processing result.</li>
-             * <li>TextLabel: Text tag.</li>
-             * <li>VideoLabel: Video tag.</li>
-             * <li>ASR: Raw speech recognition result.</li>
-             * <li>OCR: Raw text recognition result.</li>
+             * <li>TextLabel: text tag.</li>
+             * <li>VideoLabel: video tag.</li>
+             * <li>ASR: raw speech recognition result.</li>
+             * <li>OCR: raw text recognition result.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -280,7 +280,7 @@ public class GetMediaInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of tagging recognition results.</p>
+             * <p>The list of tag recognition results.</p>
              */
             public Builder results(java.util.List<Results> results) {
                 this.results = results;
@@ -290,9 +290,9 @@ public class GetMediaInfoResponseBody extends TeaModel {
             /**
              * <p>The AI analysis status. Valid values:</p>
              * <ul>
-             * <li>Analyzing: Analyzing.</li>
-             * <li>AnalyzeSuccess: Analysis succeeded.</li>
-             * <li>AnalyzeFailed: Analysis failed.</li>
+             * <li>Analyzing: The analysis is in progress.</li>
+             * <li>AnalyzeSuccess: The analysis succeeded.</li>
+             * <li>AnalyzeFailed: The analysis failed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -417,11 +417,11 @@ public class GetMediaInfoResponseBody extends TeaModel {
             /**
              * <p>The AI category. Valid values:</p>
              * <ul>
-             * <li>Life</li>
+             * <li>Daily life</li>
              * <li>Appearance</li>
              * <li>Cute pets</li>
              * <li>News</li>
-             * <li>Advertisements</li>
+             * <li>Advertisement</li>
              * <li>Environment and resources</li>
              * <li>Automobiles</li>
              * </ul>
@@ -446,7 +446,7 @@ public class GetMediaInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The raw AI analysis result.</p>
+             * <p>The raw result of AI analysis.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://sample-bucket.cn-shanghai.aliyuncs.com/result.json">https://sample-bucket.cn-shanghai.aliyuncs.com/result.json</a></p>
@@ -457,9 +457,9 @@ public class GetMediaInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The storage type. Specifies whether to save the data to the search library after intelligent analysis is completed. Valid values:</p>
+             * <p>The storage type. Specifies whether to store the data in the search library after intelligent analysis is complete. Valid values:</p>
              * <ul>
-             * <li>TEXT: Text library.</li>
+             * <li>TEXT: text library.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -481,15 +481,15 @@ public class GetMediaInfoResponseBody extends TeaModel {
             /**
              * <p>The AI analysis status. Valid values:</p>
              * <ul>
-             * <li>Analyzing: Analyzing.</li>
-             * <li>AnalyzeSuccess: Analysis succeeded.</li>
-             * <li>AnalyzeFailed: Analysis failed.</li>
-             * <li>Saving: Saving. </li>
-             * <li>SaveSuccess: Save succeeded.</li>
-             * <li>SaveFailed: Save failed. </li>
-             * <li>Deleting: Deleting.</li>
-             * <li>DeleteSuccess: Deletion succeeded.</li>
-             * <li>DeleteFailed: Deletion failed.</li>
+             * <li>Analyzing: The analysis is in progress.</li>
+             * <li>AnalyzeSuccess: The analysis succeeded.</li>
+             * <li>AnalyzeFailed: The analysis failed.</li>
+             * <li>Saving: The data is being stored. </li>
+             * <li>SaveSuccess: The data is stored.</li>
+             * <li>SaveFailed: The data failed to be stored. </li>
+             * <li>Deleting: The data is being deleted.</li>
+             * <li>DeleteSuccess: The data is deleted.</li>
+             * <li>DeleteFailed: The data failed to be deleted.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -944,7 +944,7 @@ public class GetMediaInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time, in seconds.</p>
+             * <p>The start time in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>0.000000</p>
@@ -1179,7 +1179,7 @@ public class GetMediaInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the file was created. The time is in UTC and follows the ISO 8601 standard, ending with Z.</p>
+             * <p>The creation time of the file. The time follows the ISO 8601 standard and is displayed in UTC, ending with Z.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-12-26T04:11:08Z</p>
@@ -1278,7 +1278,7 @@ public class GetMediaInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the file was modified. The time is in UTC and follows the ISO 8601 standard, ending with Z.</p>
+             * <p>The modification time of the file. The time follows the ISO 8601 standard and is displayed in UTC, ending with Z.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-12-26T04:11:10Z</p>
@@ -1562,7 +1562,7 @@ public class GetMediaInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time, in seconds.</p>
+             * <p>The start time in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -2160,7 +2160,7 @@ public class GetMediaInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time, in seconds.</p>
+             * <p>The start time in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>0.081706</p>
@@ -2695,7 +2695,7 @@ public class GetMediaInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the media asset was created. The time is in UTC and follows the ISO 8601 standard, ending with Z.</p>
+             * <p>The creation time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC, ending with Z.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-12-26T04:11:08Z</p>
@@ -2706,7 +2706,7 @@ public class GetMediaInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the media asset was deleted. The time is in UTC and follows the ISO 8601 standard, ending with Z.</p>
+             * <p>The deletion time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC, ending with Z.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-12-26T04:11:15Z</p>
@@ -2772,7 +2772,7 @@ public class GetMediaInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the media asset was modified. The time is in UTC and follows the ISO 8601 standard, ending with Z.</p>
+             * <p>The modification time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC, ending with Z.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-12-26T04:11:10Z</p>
@@ -2960,7 +2960,7 @@ public class GetMediaInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The raw data of the AI analysis.</p>
+             * <p>The raw data of AI analysis.</p>
              */
             public Builder aiRoughData(AiRoughData aiRoughData) {
                 this.aiRoughData = aiRoughData;
@@ -2968,7 +2968,7 @@ public class GetMediaInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of file information.</p>
+             * <p>The file information list.</p>
              */
             public Builder fileInfoList(java.util.List<FileInfoList> fileInfoList) {
                 this.fileInfoList = fileInfoList;

@@ -178,7 +178,7 @@ public class GetVideoListRequest extends Request {
         }
 
         /**
-         * <p>The end time of the creation time. The end time must be later than the start time. The time is in the yyyy-MM-ddTHH:mm:ssZ format and must be in UTC.</p>
+         * <p>The end time for the creation time filter. The end time must be later than the start time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).</p>
          * 
          * <strong>example:</strong>
          * <p>2017-01-11T12:59:00Z</p>
@@ -202,7 +202,7 @@ public class GetVideoListRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Default value: 10. Maximum value: 50.</p>
+         * <p>The number of entries to return on each page. Default value: 10. Maximum value: 50.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -214,10 +214,10 @@ public class GetVideoListRequest extends Request {
         }
 
         /**
-         * <p>The sort order of the query results. Valid values:</p>
+         * <p>The sorting method for query results. Valid values:</p>
          * <ul>
-         * <li>CreationTime:Desc: Sorts the results by creation time in descending order. This is the default value.</li>
-         * <li>CreationTime:Asc: Sorts the results by creation time in ascending order.</li>
+         * <li>CreationTime:Desc: Sorts query results by creation time in descending order. This is the default value.</li>
+         * <li>CreationTime:Asc: Sorts query results by creation time in ascending order.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -230,7 +230,7 @@ public class GetVideoListRequest extends Request {
         }
 
         /**
-         * <p>The start time of the creation time. The time is in the yyyy-MM-ddTHH:mm:ssZ format and must be in UTC.</p>
+         * <p>The start time for the creation time filter. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).</p>
          * 
          * <strong>example:</strong>
          * <p>2017-01-11T12:00:00Z</p>
@@ -242,7 +242,7 @@ public class GetVideoListRequest extends Request {
         }
 
         /**
-         * <p>The video status. Separate multiple statuses with commas (,).</p>
+         * <p>The video status. You can specify multiple statuses separated by commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>Uploading,Normal</p>

@@ -96,7 +96,7 @@ public class ListAllPublicMediaTagsRequest extends Request {
         }
 
         /**
-         * <p>The business type of the media asset.</p>
+         * <p>The media asset business type.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;sticker&quot;</p>

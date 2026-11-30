@@ -440,8 +440,8 @@ public class GetYikeStoryboardJobResponseBody extends TeaModel {
 
             /**
              * <p>The job title.</p>
-             * <p>\- Maximum length: 128 bytes.</p>
-             * <p>\- UTF-8 encoded.</p>
+             * <p>- Maximum length: 128 bytes.</p>
+             * <p>- UTF-8 encoded.</p>
              * 
              * <strong>example:</strong>
              * <p>test-title</p>
@@ -577,7 +577,7 @@ public class GetYikeStoryboardJobResponseBody extends TeaModel {
              * <p>The list of exception storyboard IDs.</p>
              * 
              * <strong>example:</strong>
-             * <p>[\&quot;st_2053348871\&quot;]</p>
+             * <p>[&quot;st_2053348871&quot;]</p>
              */
             public Builder exceptionStoryboardIds(String exceptionStoryboardIds) {
                 this.exceptionStoryboardIds = exceptionStoryboardIds;
@@ -588,7 +588,7 @@ public class GetYikeStoryboardJobResponseBody extends TeaModel {
              * <p>The list of failed shots.</p>
              * 
              * <strong>example:</strong>
-             * <p>[{\&quot;errorCode\&quot;:\&quot;NoMediaData\&quot;,\&quot;storyboardId\&quot;:\&quot;st_2118280473\&quot;,\&quot;shotId\&quot;:\&quot;54\&quot;}]</p>
+             * <p>[{&quot;errorCode&quot;:&quot;NoMediaData&quot;,&quot;storyboardId&quot;:&quot;st_2118280473&quot;,&quot;shotId&quot;:&quot;54&quot;}]</p>
              */
             public Builder failureShotList(String failureShotList) {
                 this.failureShotList = failureShotList;
@@ -610,7 +610,7 @@ public class GetYikeStoryboardJobResponseBody extends TeaModel {
              * <p>The detailed storyboard information for the storyboard generation task.</p>
              * 
              * <strong>example:</strong>
-             * <p>[{\&quot;storyboardId\&quot;:\&quot;st_1541525214\&quot;,\&quot;title\&quot;:\&quot;test_1\&quot;,\&quot;status\&quot;:\&quot;Produced\&quot;,\&quot;subStatus\&quot;:\&quot;ProduceSucc\&quot;},{\&quot;storyboardId\&quot;:\&quot;st_1633435355\&quot;,\&quot;title\&quot;:\&quot;test_2\&quot;,\&quot;status\&quot;:\&quot;Produced\&quot;,\&quot;subStatus\&quot;:\&quot;ProduceSucc\&quot;}]</p>
+             * <p>[{&quot;storyboardId&quot;:&quot;st_1541525214&quot;,&quot;title&quot;:&quot;test_1&quot;,&quot;status&quot;:&quot;Produced&quot;,&quot;subStatus&quot;:&quot;ProduceSucc&quot;},{&quot;storyboardId&quot;:&quot;st_1633435355&quot;,&quot;title&quot;:&quot;test_2&quot;,&quot;status&quot;:&quot;Produced&quot;,&quot;subStatus&quot;:&quot;ProduceSucc&quot;}]</p>
              */
             public Builder storyboardInfoList(String storyboardInfoList) {
                 this.storyboardInfoList = storyboardInfoList;
@@ -632,7 +632,7 @@ public class GetYikeStoryboardJobResponseBody extends TeaModel {
              * <p>The list of successful storyboards.</p>
              * 
              * <strong>example:</strong>
-             * <p>[\&quot;st_2118280473\&quot;]</p>
+             * <p>[&quot;st_2118280473&quot;]</p>
              */
             public Builder successStoryboardList(String successStoryboardList) {
                 this.successStoryboardList = successStoryboardList;

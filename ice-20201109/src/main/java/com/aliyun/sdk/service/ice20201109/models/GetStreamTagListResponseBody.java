@@ -130,7 +130,7 @@ public class GetStreamTagListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results.</p>
+         * <p>The pagination token.</p>
          * 
          * <strong>example:</strong>
          * <p><strong><strong>73f33c91-d59383e8280b</strong></strong></p>
@@ -141,7 +141,7 @@ public class GetStreamTagListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>Id of the request</p>
          * 
          * <strong>example:</strong>
          * <p><strong><strong><strong>11-DB8D-4A9A-875B-275798</strong></strong></strong></p>
@@ -152,7 +152,7 @@ public class GetStreamTagListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The tag information.</p>
+         * <p>The list of tagging records.</p>
          */
         public Builder streamTagList(java.util.List<StreamTagList> streamTagList) {
             this.streamTagList = streamTagList;
@@ -160,12 +160,10 @@ public class GetStreamTagListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <p>Indicates whether the call is successful. Valid values:</p>
          * <ul>
-         * <li><p>true</p>
-         * </li>
-         * <li><p>false</p>
-         * </li>
+         * <li>true: The call is successful.</li>
+         * <li>false: The call failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -177,7 +175,7 @@ public class GetStreamTagListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries that are returned.</p>
+         * <p>The total number of records.</p>
          * 
          * <strong>example:</strong>
          * <p>163</p>
@@ -259,7 +257,7 @@ public class GetStreamTagListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The end time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+             * <p>The end time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).</p>
              * 
              * <strong>example:</strong>
              * <p>2025-02-25T02:24:00Z</p>
@@ -270,7 +268,7 @@ public class GetStreamTagListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+             * <p>The start time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).</p>
              * 
              * <strong>example:</strong>
              * <p>2025-04-26T16:00:00Z</p>

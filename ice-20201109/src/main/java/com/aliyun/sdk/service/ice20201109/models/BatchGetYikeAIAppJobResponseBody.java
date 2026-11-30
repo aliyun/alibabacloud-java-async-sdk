@@ -588,7 +588,7 @@ public class BatchGetYikeAIAppJobResponseBody extends TeaModel {
              * <p>The input parameters for running the AI application, formatted as a string after you serialize the parameters in JSON.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;LoadImage.1.TargetImage\&quot;:\&quot;MediaId1\&quot;}</p>
+             * <p>{&quot;LoadImage.1.TargetImage&quot;:&quot;MediaId1&quot;}</p>
              */
             public Builder appInputConfig(String appInputConfig) {
                 this.appInputConfig = appInputConfig;

@@ -104,7 +104,7 @@ public class DeleteMediaConnectFlowInputResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The call description.</p>
+         * <p>The description of the API call.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -115,7 +115,7 @@ public class DeleteMediaConnectFlowInputResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>C0C02296-113C-5838-8FE9-8F3A32998DDC</p>
@@ -126,7 +126,7 @@ public class DeleteMediaConnectFlowInputResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned error code. A value of 0 indicates the call is successful.</p>
+         * <p>The returned error code. A value of 0 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

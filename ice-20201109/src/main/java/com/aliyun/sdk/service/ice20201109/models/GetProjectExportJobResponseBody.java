@@ -145,6 +145,9 @@ public class GetProjectExportJobResponseBody extends TeaModel {
 
             /**
              * <p>The URL of the subtitle file.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.srt?Expires=1750331685&">http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.srt?Expires=1750331685&amp;</a>....</p>
              */
             public Builder srtUrl(String srtUrl) {
                 this.srtUrl = srtUrl;
@@ -153,6 +156,9 @@ public class GetProjectExportJobResponseBody extends TeaModel {
 
             /**
              * <p>The language tag of the subtitle.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Title</p>
              */
             public Builder tag(String tag) {
                 this.tag = tag;
@@ -246,6 +252,9 @@ public class GetProjectExportJobResponseBody extends TeaModel {
 
             /**
              * <p>The URL of the exported audio file.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp3?Expires=1750331685&">http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp3?Expires=1750331685&amp;</a>....</p>
              */
             public Builder audioUrl(String audioUrl) {
                 this.audioUrl = audioUrl;
@@ -422,7 +431,7 @@ public class GetProjectExportJobResponseBody extends TeaModel {
             /**
              * <p>The error code of the project export task.</p>
              * <blockquote>
-             * <p>Notice: Pay attention to this field when the task fails.</p>
+             * <p>Notice: Check this field if the task fails.</notice></p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -444,7 +453,7 @@ public class GetProjectExportJobResponseBody extends TeaModel {
             /**
              * <p>The export type of the project. Valid values:</p>
              * <ul>
-             * <li><strong>BaseTimeline</strong>: Timeline.</li>
+             * <li><strong>BaseTimeline</strong>: timeline.</li>
              * <li><strong>AdobePremierePro</strong>: Adobe Premiere Pro project.</li>
              * </ul>
              * 
@@ -470,7 +479,7 @@ public class GetProjectExportJobResponseBody extends TeaModel {
             /**
              * <p>The error message of the project export task.</p>
              * <blockquote>
-             * <p>Notice: Pay attention to this field when the task fails.</p>
+             * <p>Notice: Check this field if the task fails.</notice></p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -495,10 +504,10 @@ public class GetProjectExportJobResponseBody extends TeaModel {
             /**
              * <p>The status of the project export task. Valid values:</p>
              * <ul>
-             * <li><strong>Init</strong>: Initial state.</li>
-             * <li><strong>Processing</strong>: Processing.</li>
-             * <li><strong>Success</strong>: Succeeded.</li>
-             * <li><strong>Failed</strong>: Failed.</li>
+             * <li><strong>Init</strong>: initial state.</li>
+             * <li><strong>Processing</strong>: processing.</li>
+             * <li><strong>Success</strong>: successful.</li>
+             * <li><strong>Failed</strong>: failed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -510,7 +519,7 @@ public class GetProjectExportJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom user settings in JSON format.</p>
+             * <p>The custom user data in JSON format.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;NotifyAddress&quot;:&quot;<a href="http://xx.xx.xxx%22,%22Key%22:%22Valuexxx%22%7D">http://xx.xx.xxx&quot;,&quot;Key&quot;:&quot;Valuexxx&quot;}</a></p>

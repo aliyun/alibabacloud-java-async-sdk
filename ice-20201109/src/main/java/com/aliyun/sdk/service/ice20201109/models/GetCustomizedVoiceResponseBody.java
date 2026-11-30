@@ -271,7 +271,7 @@ public class GetCustomizedVoiceResponseBody extends TeaModel {
              * <p>The voice description.</p>
              * 
              * <strong>example:</strong>
-             * <p>It\&quot;s a personalized vocal</p>
+             * <p>It&quot;s a personalized vocal</p>
              */
             public Builder voiceDesc(String voiceDesc) {
                 this.voiceDesc = voiceDesc;

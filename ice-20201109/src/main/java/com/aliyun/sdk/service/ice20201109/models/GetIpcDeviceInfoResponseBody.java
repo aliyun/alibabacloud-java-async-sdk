@@ -80,7 +80,7 @@ public class GetIpcDeviceInfoResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of device identity information.</p>
+         * <p>The list of device identification information.</p>
          */
         public Builder deviceInfos(java.util.List<DeviceInfos> deviceInfos) {
             this.deviceInfos = deviceInfos;
@@ -99,7 +99,7 @@ public class GetIpcDeviceInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of records.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>78</p>
