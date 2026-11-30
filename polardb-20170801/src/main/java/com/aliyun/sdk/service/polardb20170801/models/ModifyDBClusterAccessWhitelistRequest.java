@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class ModifyDBClusterAccessWhitelistRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ClientToken")
+    private String clientToken;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("DBClusterIPArrayAttribute")
     private String DBClusterIPArrayAttribute;
 
@@ -29,6 +33,10 @@ public class ModifyDBClusterAccessWhitelistRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("DBClusterId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String DBClusterId;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DryRun")
+    private Boolean dryRun;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ModifyMode")
@@ -72,9 +80,11 @@ public class ModifyDBClusterAccessWhitelistRequest extends Request {
 
     private ModifyDBClusterAccessWhitelistRequest(Builder builder) {
         super(builder);
+        this.clientToken = builder.clientToken;
         this.DBClusterIPArrayAttribute = builder.DBClusterIPArrayAttribute;
         this.DBClusterIPArrayName = builder.DBClusterIPArrayName;
         this.DBClusterId = builder.DBClusterId;
+        this.dryRun = builder.dryRun;
         this.modifyMode = builder.modifyMode;
         this.ownerAccount = builder.ownerAccount;
         this.ownerId = builder.ownerId;
@@ -101,6 +111,13 @@ public class ModifyDBClusterAccessWhitelistRequest extends Request {
     }
 
     /**
+     * @return clientToken
+     */
+    public String getClientToken() {
+        return this.clientToken;
+    }
+
+    /**
      * @return DBClusterIPArrayAttribute
      */
     public String getDBClusterIPArrayAttribute() {
@@ -119,6 +136,13 @@ public class ModifyDBClusterAccessWhitelistRequest extends Request {
      */
     public String getDBClusterId() {
         return this.DBClusterId;
+    }
+
+    /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     /**
@@ -192,9 +216,11 @@ public class ModifyDBClusterAccessWhitelistRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<ModifyDBClusterAccessWhitelistRequest, Builder> {
+        private String clientToken; 
         private String DBClusterIPArrayAttribute; 
         private String DBClusterIPArrayName; 
         private String DBClusterId; 
+        private Boolean dryRun; 
         private String modifyMode; 
         private String ownerAccount; 
         private Long ownerId; 
@@ -212,9 +238,11 @@ public class ModifyDBClusterAccessWhitelistRequest extends Request {
 
         private Builder(ModifyDBClusterAccessWhitelistRequest request) {
             super(request);
+            this.clientToken = request.clientToken;
             this.DBClusterIPArrayAttribute = request.DBClusterIPArrayAttribute;
             this.DBClusterIPArrayName = request.DBClusterIPArrayName;
             this.DBClusterId = request.DBClusterId;
+            this.dryRun = request.dryRun;
             this.modifyMode = request.modifyMode;
             this.ownerAccount = request.ownerAccount;
             this.ownerId = request.ownerId;
@@ -228,10 +256,22 @@ public class ModifyDBClusterAccessWhitelistRequest extends Request {
         } 
 
         /**
-         * <p>The attribute of the IP address whitelist group. If this parameter is set to <strong>hidden</strong>, the group is invisible in the console.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and is case-sensitive. It can be up to 64 characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123e4567-e89b-12d3-a456-426655440000</p>
+         */
+        public Builder clientToken(String clientToken) {
+            this.putQueryParameter("ClientToken", clientToken);
+            this.clientToken = clientToken;
+            return this;
+        }
+
+        /**
+         * <p>The attribute of the IP whitelist. If you set this parameter to <strong>hidden</strong>, the whitelist is not visible in the console.</p>
          * <blockquote>
          * <ul>
-         * <li>IP address whitelist groups that are already displayed in the console cannot be hidden.</li>
+         * <li>You cannot hide an IP whitelist that is already visible in the console.</li>
          * <li>This parameter is supported only when <strong>WhiteListType</strong> is set to <strong>IP</strong>.</li>
          * </ul>
          * </blockquote>
@@ -246,15 +286,15 @@ public class ModifyDBClusterAccessWhitelistRequest extends Request {
         }
 
         /**
-         * <p>The name of the IP address whitelist group. The name must be 2 to 120 characters in length and can contain lowercase letters and digits. It must start with a letter and end with a letter or a digit.</p>
+         * <p>The name of the IP whitelist. The name must be 2 to 120 characters in length and can contain lowercase letters and digits. It must start with a letter and end with a letter or a digit.</p>
          * <ul>
-         * <li>If the specified whitelist group name does not exist, the whitelist group is created.</li>
-         * <li>If the specified whitelist group name already exists, the whitelist group is modified.</li>
-         * <li>If this parameter is not specified, the default group is modified.</li>
+         * <li>If the specified whitelist name does not exist, the whitelist is created.</li>
+         * <li>If the specified whitelist name already exists, the whitelist is modified.</li>
+         * <li>If this parameter is not specified, the default whitelist is modified.</li>
          * </ul>
          * <blockquote>
          * <ul>
-         * <li>A cluster supports a maximum of 50 IP address whitelist groups.</li>
+         * <li>A cluster supports a maximum of 50 IP whitelists.</li>
          * <li>This parameter is supported only when <strong>WhiteListType</strong> is set to <strong>IP</strong>.</li>
          * </ul>
          * </blockquote>
@@ -282,11 +322,20 @@ public class ModifyDBClusterAccessWhitelistRequest extends Request {
         }
 
         /**
-         * <p>The modification mode of the IP address whitelist. Valid values:</p>
+         * <p>Specifies whether to perform only a dry run. true: performs only a dry run and does not make actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, the corresponding error code is returned. false: performs the actual operation. Default value: false.</p>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("DryRun", dryRun);
+            this.dryRun = dryRun;
+            return this;
+        }
+
+        /**
+         * <p>The modification mode of the IP whitelist. Valid values:</p>
          * <ul>
-         * <li><strong>Cover</strong>: Overwrites the original IP address whitelist. This is the default value.</li>
-         * <li><strong>Append</strong>: Appends IP addresses to the IP address whitelist.</li>
-         * <li><strong>Delete</strong>: Deletes IP addresses from the IP address whitelist.</li>
+         * <li><strong>Cover</strong>: overwrites the original IP whitelist. This is the default value.</li>
+         * <li><strong>Append</strong>: appends IP addresses to the IP whitelist.</li>
+         * <li><strong>Delete</strong>: deletes IP addresses from the IP whitelist.</li>
          * </ul>
          * <blockquote>
          * <p>This parameter is supported only when <strong>WhiteListType</strong> is set to <strong>IP</strong>.</p>
@@ -362,7 +411,7 @@ public class ModifyDBClusterAccessWhitelistRequest extends Request {
         }
 
         /**
-         * <p>The security group IDs. Separate multiple security group IDs with commas (,).</p>
+         * <p>The IDs of the security groups. Separate multiple security group IDs with commas (,).</p>
          * <blockquote>
          * <ul>
          * <li>A cluster supports a maximum of three security groups.</li>
@@ -380,10 +429,10 @@ public class ModifyDBClusterAccessWhitelistRequest extends Request {
         }
 
         /**
-         * <p>The IP addresses or CIDR blocks in the IP address whitelist group. A maximum of 1,000 IP addresses or CIDR blocks can be added across all IP address whitelist groups. Separate multiple IP addresses or CIDR blocks with commas (,). The following two formats are supported: </p>
+         * <p>The IP addresses or CIDR blocks in the IP whitelist. A maximum of 1,000 IP addresses or CIDR blocks can be added to all IP whitelists in total. Separate multiple IP addresses or CIDR blocks with commas (,). The following formats are supported: </p>
          * <ul>
          * <li>IP address format, such as 10.23.12.24.</li>
-         * <li>CIDR format, such as 10.23.12.24/24. In Classless Inter-Domain Routing (CIDR), 24 indicates the length of the prefix in the IP address. The prefix length ranges from 1 to 32.</li>
+         * <li>CIDR format, such as 10.23.12.24/24. 24 indicates the length of the prefix in the IP address. The prefix length ranges from 1 to 32.</li>
          * </ul>
          * <blockquote>
          * <p>This parameter is supported only when <strong>WhiteListType</strong> is set to <strong>IP</strong>.</p>
@@ -399,11 +448,11 @@ public class ModifyDBClusterAccessWhitelistRequest extends Request {
         }
 
         /**
-         * <p>The whitelist type. Valid values:</p>
+         * <p>The type of the whitelist. Valid values:</p>
          * <ul>
-         * <li><strong>IP</strong>: IP address whitelist group.</li>
-         * <li><strong>SecurityGroup</strong>: Security group.</li>
-         * <li><strong>ProjectIP</strong>: ProjectIP whitelist group.</li>
+         * <li><strong>IP</strong>: IP whitelist.</li>
+         * <li><strong>SecurityGroup</strong>: security group.</li>
+         * <li><strong>ProjectIP</strong>: ProjectIP whitelist.</li>
          * </ul>
          * <p>Default value: <strong>IP</strong>.</p>
          * 

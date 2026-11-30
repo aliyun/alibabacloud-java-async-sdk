@@ -28,6 +28,10 @@ public class GrantAccountPrivilegeRequest extends Request {
     private String accountPrivilege;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ClientToken")
+    private String clientToken;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("DBClusterId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String DBClusterId;
@@ -36,6 +40,10 @@ public class GrantAccountPrivilegeRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("DBName")
     @com.aliyun.core.annotation.Validation(required = true)
     private String DBName;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DryRun")
+    private Boolean dryRun;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("OwnerAccount")
@@ -57,8 +65,10 @@ public class GrantAccountPrivilegeRequest extends Request {
         super(builder);
         this.accountName = builder.accountName;
         this.accountPrivilege = builder.accountPrivilege;
+        this.clientToken = builder.clientToken;
         this.DBClusterId = builder.DBClusterId;
         this.DBName = builder.DBName;
+        this.dryRun = builder.dryRun;
         this.ownerAccount = builder.ownerAccount;
         this.ownerId = builder.ownerId;
         this.resourceOwnerAccount = builder.resourceOwnerAccount;
@@ -93,6 +103,13 @@ public class GrantAccountPrivilegeRequest extends Request {
     }
 
     /**
+     * @return clientToken
+     */
+    public String getClientToken() {
+        return this.clientToken;
+    }
+
+    /**
      * @return DBClusterId
      */
     public String getDBClusterId() {
@@ -104,6 +121,13 @@ public class GrantAccountPrivilegeRequest extends Request {
      */
     public String getDBName() {
         return this.DBName;
+    }
+
+    /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     /**
@@ -137,8 +161,10 @@ public class GrantAccountPrivilegeRequest extends Request {
     public static final class Builder extends Request.Builder<GrantAccountPrivilegeRequest, Builder> {
         private String accountName; 
         private String accountPrivilege; 
+        private String clientToken; 
         private String DBClusterId; 
         private String DBName; 
+        private Boolean dryRun; 
         private String ownerAccount; 
         private Long ownerId; 
         private String resourceOwnerAccount; 
@@ -152,8 +178,10 @@ public class GrantAccountPrivilegeRequest extends Request {
             super(request);
             this.accountName = request.accountName;
             this.accountPrivilege = request.accountPrivilege;
+            this.clientToken = request.clientToken;
             this.DBClusterId = request.DBClusterId;
             this.DBName = request.DBName;
+            this.dryRun = request.dryRun;
             this.ownerAccount = request.ownerAccount;
             this.ownerId = request.ownerId;
             this.resourceOwnerAccount = request.resourceOwnerAccount;
@@ -161,7 +189,7 @@ public class GrantAccountPrivilegeRequest extends Request {
         } 
 
         /**
-         * <p>The username of the account.</p>
+         * <p>The account name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -174,21 +202,16 @@ public class GrantAccountPrivilegeRequest extends Request {
         }
 
         /**
-         * <p>The permissions that are granted to the account. Valid values:</p>
+         * <p>The permissions of the account. Valid values: </p>
          * <ul>
-         * <li><p><strong>ReadWrite</strong>: read and write permissions</p>
-         * </li>
-         * <li><p><strong>ReadOnly</strong>: read-only permissions</p>
-         * </li>
-         * <li><p><strong>DMLOnly</strong>: The account is granted the permissions to execute only DML statements on the database.</p>
-         * </li>
-         * <li><p><strong>DDLOnly</strong>: The account is granted the permissions to execute only DDL statements on the database.</p>
-         * </li>
-         * <li><p><strong>ReadIndex</strong>: The account has the read and index permissions on the database.</p>
-         * </li>
+         * <li><strong>ReadWrite</strong>: read and write</li>
+         * <li><strong>ReadOnly</strong>: read-only</li>
+         * <li><strong>DMLOnly</strong>: DML only </li>
+         * <li><strong>DDLOnly</strong>: DDL only</li>
+         * <li><strong>ReadIndex</strong>: read-only and index</li>
          * </ul>
          * <blockquote>
-         * <p>The number of <strong>AccountPrivilege</strong> values must be the consistent with the number of <strong>DBName</strong> values. Each account permission must correspond to a database name in sequence. For example, you can set <strong>DBName</strong> to <code>testdb_1,testdb_2</code> and set <strong>AccountPrivilege</strong> to <code>ReadWrite,ReadOnly</code>. In this case, the specified standard account is granted the <strong>read and write</strong> permissions on the <strong>testdb_1</strong> database and the <strong>read</strong> permission on the <strong>testdb_2</strong> database.</p>
+         * <p>The number of values specified for <strong>AccountPrivilege</strong> must be the same as the number of values specified for <strong>DBName</strong>, and the values must be in the same order. For example, if <strong>DBName</strong> is set to <code>testdb_1,testdb_2</code> and <strong>AccountPrivilege</strong> is set to <code>ReadWrite,ReadOnly</code>, the target account is granted the <strong>read and write</strong> permissions on the <strong>testdb_1</strong> database and the <strong>read-only</strong> permissions on the <strong>testdb_2</strong> database.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -202,7 +225,19 @@ public class GrantAccountPrivilegeRequest extends Request {
         }
 
         /**
-         * <p>The ID of the cluster.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, and you must make sure that the token is unique across different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123e4567-e89b-12d3-a456-426655440000</p>
+         */
+        public Builder clientToken(String clientToken) {
+            this.putQueryParameter("ClientToken", clientToken);
+            this.clientToken = clientToken;
+            return this;
+        }
+
+        /**
+         * <p>The cluster ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -215,7 +250,7 @@ public class GrantAccountPrivilegeRequest extends Request {
         }
 
         /**
-         * <p>The names of the databases that the account can access. You can grant the access permissions on one or more databases to the specified standard account. If you need to specify multiple database names, separate the database names with commas (,).</p>
+         * <p>The name of the database to which you want to grant access. You can grant access to one or more databases at a time. Separate multiple database names with commas (,).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -224,6 +259,15 @@ public class GrantAccountPrivilegeRequest extends Request {
         public Builder DBName(String DBName) {
             this.putQueryParameter("DBName", DBName);
             this.DBName = DBName;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to perform a dry run. true: performs a dry run without making actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, an error code is returned. false (default): performs the operation.</p>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("DryRun", dryRun);
+            this.dryRun = dryRun;
             return this;
         }
 

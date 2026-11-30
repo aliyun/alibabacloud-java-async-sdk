@@ -141,7 +141,7 @@ public class UpdateKBSyncLinkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Returns the current configuration, which does not indicate that the synchronization is complete. This parameter may not be returned if it is not set.</p>
+         * <p>Returns the current configuration, which does not mean that the synchronization is completed. This parameter may not be returned if it is not set.</p>
          * 
          * <strong>example:</strong>
          * <p>SELECTED</p>
@@ -152,7 +152,7 @@ public class UpdateKBSyncLinkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Returns the current configuration, which does not indicate that the synchronization is complete. This parameter may not be returned if it is not set.</p>
+         * <p>Returns the current configuration, which does not mean that the synchronization is completed. This parameter may not be returned if it is not set.</p>
          */
         public Builder selectionRules(String selectionRules) {
             this.selectionRules = selectionRules;
@@ -160,7 +160,7 @@ public class UpdateKBSyncLinkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The scheduled time of the synchronization task.</p>
+         * <p>The schedule time of the synchronization task.</p>
          */
         public Builder syncSchedule(String syncSchedule) {
             this.syncSchedule = syncSchedule;

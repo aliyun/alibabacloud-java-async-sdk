@@ -34,6 +34,10 @@ public class ModifyBackupPolicyRequest extends Request {
     private String backupRetentionPolicyOnClusterDeletion;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ClientToken")
+    private String clientToken;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("DBClusterId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String DBClusterId;
@@ -71,6 +75,10 @@ public class ModifyBackupPolicyRequest extends Request {
     private String dataLevel2BackupRetentionPeriod;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DryRun")
+    private Boolean dryRun;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("OwnerAccount")
     private String ownerAccount;
 
@@ -100,6 +108,7 @@ public class ModifyBackupPolicyRequest extends Request {
         this.backupFrequency = builder.backupFrequency;
         this.backupPolicyLevel = builder.backupPolicyLevel;
         this.backupRetentionPolicyOnClusterDeletion = builder.backupRetentionPolicyOnClusterDeletion;
+        this.clientToken = builder.clientToken;
         this.DBClusterId = builder.DBClusterId;
         this.dataLevel1BackupFrequency = builder.dataLevel1BackupFrequency;
         this.dataLevel1BackupPeriod = builder.dataLevel1BackupPeriod;
@@ -109,6 +118,7 @@ public class ModifyBackupPolicyRequest extends Request {
         this.dataLevel2BackupAnotherRegionRetentionPeriod = builder.dataLevel2BackupAnotherRegionRetentionPeriod;
         this.dataLevel2BackupPeriod = builder.dataLevel2BackupPeriod;
         this.dataLevel2BackupRetentionPeriod = builder.dataLevel2BackupRetentionPeriod;
+        this.dryRun = builder.dryRun;
         this.ownerAccount = builder.ownerAccount;
         this.ownerId = builder.ownerId;
         this.preferredBackupPeriod = builder.preferredBackupPeriod;
@@ -156,6 +166,13 @@ public class ModifyBackupPolicyRequest extends Request {
      */
     public String getBackupRetentionPolicyOnClusterDeletion() {
         return this.backupRetentionPolicyOnClusterDeletion;
+    }
+
+    /**
+     * @return clientToken
+     */
+    public String getClientToken() {
+        return this.clientToken;
     }
 
     /**
@@ -222,6 +239,13 @@ public class ModifyBackupPolicyRequest extends Request {
     }
 
     /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
+    }
+
+    /**
      * @return ownerAccount
      */
     public String getOwnerAccount() {
@@ -268,6 +292,7 @@ public class ModifyBackupPolicyRequest extends Request {
         private String backupFrequency; 
         private String backupPolicyLevel; 
         private String backupRetentionPolicyOnClusterDeletion; 
+        private String clientToken; 
         private String DBClusterId; 
         private String dataLevel1BackupFrequency; 
         private String dataLevel1BackupPeriod; 
@@ -277,6 +302,7 @@ public class ModifyBackupPolicyRequest extends Request {
         private String dataLevel2BackupAnotherRegionRetentionPeriod; 
         private String dataLevel2BackupPeriod; 
         private String dataLevel2BackupRetentionPeriod; 
+        private Boolean dryRun; 
         private String ownerAccount; 
         private Long ownerId; 
         private String preferredBackupPeriod; 
@@ -294,6 +320,7 @@ public class ModifyBackupPolicyRequest extends Request {
             this.backupFrequency = request.backupFrequency;
             this.backupPolicyLevel = request.backupPolicyLevel;
             this.backupRetentionPolicyOnClusterDeletion = request.backupRetentionPolicyOnClusterDeletion;
+            this.clientToken = request.clientToken;
             this.DBClusterId = request.DBClusterId;
             this.dataLevel1BackupFrequency = request.dataLevel1BackupFrequency;
             this.dataLevel1BackupPeriod = request.dataLevel1BackupPeriod;
@@ -303,6 +330,7 @@ public class ModifyBackupPolicyRequest extends Request {
             this.dataLevel2BackupAnotherRegionRetentionPeriod = request.dataLevel2BackupAnotherRegionRetentionPeriod;
             this.dataLevel2BackupPeriod = request.dataLevel2BackupPeriod;
             this.dataLevel2BackupRetentionPeriod = request.dataLevel2BackupRetentionPeriod;
+            this.dryRun = request.dryRun;
             this.ownerAccount = request.ownerAccount;
             this.ownerId = request.ownerId;
             this.preferredBackupPeriod = request.preferredBackupPeriod;
@@ -316,7 +344,7 @@ public class ModifyBackupPolicyRequest extends Request {
          * <blockquote>
          * <ul>
          * <li>This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.</li>
-         * <li>This parameter is supported only for clusters whose BackupPolicyLevel is set to Advanced.</li>
+         * <li>This parameter is supported only by clusters whose BackupPolicyLevel is set to Advanced.</li>
          * </ul>
          * </blockquote>
          */
@@ -330,15 +358,15 @@ public class ModifyBackupPolicyRequest extends Request {
         /**
          * <p>The backup frequency. Valid values:</p>
          * <ul>
-         * <li><strong>Normal</strong> (default): Standard backup. Backups are performed once a day at a specified time.</li>
-         * <li><strong>2/24H</strong>: High-frequency backup. Backups are performed once every 2 hours.</li>
-         * <li><strong>3/24H</strong>: High-frequency backup. Backups are performed once every 3 hours.</li>
-         * <li><strong>4/24H</strong>: High-frequency backup. Backups are performed once every 4 hours.</li>
+         * <li><strong>Normal</strong> (default): Performs standard backup once a day at a specified time.</li>
+         * <li><strong>2/24H</strong>: Performs high-frequency backup once every 2 hours.</li>
+         * <li><strong>3/24H</strong>: Performs high-frequency backup once every 3 hours.</li>
+         * <li><strong>4/24H</strong>: Performs high-frequency backup once every 4 hours.</li>
          * </ul>
          * <blockquote>
          * <ul>
-         * <li>After high-frequency backup is enabled, all backups completed within 24 hours are retained. For backups older than 24 hours, the system retains only the first backup completed after 00:00 each day and deletes the rest.</li>
-         * <li>After high-frequency backup is enabled, the backup epoch <strong>PreferredBackupPeriod</strong> parameter is automatically set to all days of the week (Monday to Sunday).</li>
+         * <li>After high-frequency backup is enabled, all backups completed within 24 hours are retained. For backups completed more than 24 hours ago, the system retains only the first backup completed after 00:00 each day and deletes the rest.</li>
+         * <li>After high-frequency backup is enabled, the backup epoch <strong>PreferredBackupPeriod</strong> parameter is set to all days of the week (Monday to Sunday) by default.</li>
          * <li>This parameter is not supported if the region where your PolarDB for MySQL cluster resides supports the cross-region backup feature. For more information about the regions that support cross-region backup, see <a href="https://help.aliyun.com/document_detail/72672.html">Overview</a>.</li>
          * <li>After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.</li>
          * </ul>
@@ -356,11 +384,11 @@ public class ModifyBackupPolicyRequest extends Request {
         /**
          * <p>The level of the backup policy. Valid values:</p>
          * <ul>
-         * <li><strong>Normal</strong>: Standard backup.</li>
-         * <li><strong>Advanced</strong>: Advanced backup.<blockquote>
+         * <li><strong>Normal</strong>: Performs standard backup.</li>
+         * <li><strong>Advanced</strong>: Performs advanced backup.<blockquote>
          * <ul>
          * <li>This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.</li>
-         * <li>You can check the AdvancedPolicyOption parameter in the response of the <a href="https://help.aliyun.com/document_detail/2319231.html">DescribeBackupPolicy</a> operation to determine whether the cluster supports advanced backup. If the cluster supports advanced backup, you can apply for this feature by referring to the relevant documentation for advanced backup settings.</li>
+         * <li>You can check the AdvancedPolicyOption parameter in the response of the <a href="https://help.aliyun.com/document_detail/2319231.html">DescribeBackupPolicy</a> operation to determine whether the cluster supports advanced backup. If the cluster supports advanced backup, you can apply for this feature by referring to the advanced backup settings documentation.</li>
          * <li>After advanced backup is enabled, you <strong>cannot</strong> roll back to standard backup.</li>
          * </ul>
          * </blockquote>
@@ -381,9 +409,9 @@ public class ModifyBackupPolicyRequest extends Request {
          * <ul>
          * <li><p><strong>ALL</strong>: Long-term retention (LTR) of all backups.</p>
          * </li>
-         * <li><p><strong>LATEST</strong>: Long-term retention (LTR) of the last backup.</p>
+         * <li><p><strong>LATEST</strong>: Long-term retention (LTR) of the latest backup.</p>
          * </li>
-         * <li><p><strong>NONE</strong>: Does not retain any backups.</p>
+         * <li><p><strong>NONE</strong>: Does not retain backups.</p>
          * </li>
          * </ul>
          * <blockquote>
@@ -400,9 +428,21 @@ public class ModifyBackupPolicyRequest extends Request {
         }
 
         /**
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and is case-sensitive. It can be up to 64 characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123e4567-e89b-12d3-a456-426655440000</p>
+         */
+        public Builder clientToken(String clientToken) {
+            this.putQueryParameter("ClientToken", clientToken);
+            this.clientToken = clientToken;
+            return this;
+        }
+
+        /**
          * <p>The cluster ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/98094.html">DescribeDBClusters</a> operation to query the information about all clusters in the specified region, including the cluster IDs.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/98094.html">DescribeDBClusters</a> operation to query the information about all clusters in a specified region, including the cluster IDs.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -418,10 +458,10 @@ public class ModifyBackupPolicyRequest extends Request {
         /**
          * <p>The backup frequency. Valid values:</p>
          * <ul>
-         * <li><strong>Normal</strong> (default): Standard backup. Backups are performed once a day at a specified time.</li>
-         * <li><strong>2/24H</strong>: High-frequency backup. Backups are performed once every 2 hours.</li>
-         * <li><strong>3/24H</strong>: High-frequency backup. Backups are performed once every 3 hours.</li>
-         * <li><strong>4/24H</strong>: High-frequency backup. Backups are performed once every 4 hours.</li>
+         * <li><strong>Normal</strong> (default): Performs standard backup once a day at a specified time.</li>
+         * <li><strong>2/24H</strong>: Performs high-frequency backup once every 2 hours.</li>
+         * <li><strong>3/24H</strong>: Performs high-frequency backup once every 3 hours.</li>
+         * <li><strong>4/24H</strong>: Performs high-frequency backup once every 4 hours.</li>
          * </ul>
          * <blockquote>
          * <ul>
@@ -453,9 +493,9 @@ public class ModifyBackupPolicyRequest extends Request {
          * </ul>
          * <blockquote>
          * <ul>
-         * <li>You must specify at least two days. Separate multiple values with commas (,).</li>
+         * <li>You must select at least two days. Separate multiple values with commas (,).</li>
          * <li>This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.</li>
-         * <li>This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support cross-region backup. For more information about the regions that support cross-region backup, see <a href="https://help.aliyun.com/document_detail/72672.html">Overview</a>.</li>
+         * <li>This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support the cross-region backup feature. For more information about the regions that support cross-region backup, see <a href="https://help.aliyun.com/document_detail/72672.html">Overview</a>.</li>
          * <li>After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.</li>
          * </ul>
          * </blockquote>
@@ -505,7 +545,7 @@ public class ModifyBackupPolicyRequest extends Request {
         }
 
         /**
-         * <p>The destination region for cross-region level-2 backups. For more information about the regions that support cross-region backup, see <a href="https://help.aliyun.com/document_detail/72672.html">Overview</a>.</p>
+         * <p>The destination region for cross-region backup of level-2 backups. For more information about the regions that support cross-region backup, see <a href="https://help.aliyun.com/document_detail/72672.html">Overview</a>.</p>
          * <blockquote>
          * <ul>
          * <li>After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.</li>
@@ -522,13 +562,13 @@ public class ModifyBackupPolicyRequest extends Request {
         }
 
         /**
-         * <p>The retention epoch of cross-region backup for level-2 backups. Valid values:</p>
+         * <p>The retention epoch for cross-region backup of level-2 backups. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: shutdown the level-2 backup feature.</p>
+         * <li><p><strong>0</strong>: shutdown the cross-region backup feature for level-2 backups.</p>
          * </li>
-         * <li><p><strong>30 to 7300</strong>: The retention epoch of level-2 backups. Unit: days.</p>
+         * <li><p><strong>30 to 7300</strong>: Specifies the retention epoch for cross-region backup of level-2 backups, in days.</p>
          * </li>
-         * <li><p><strong>-1</strong>: Long-term retention (LTR) of level-2 backups.</p>
+         * <li><p><strong>-1</strong>: Long-term retention (LTR) of cross-region backups of level-2 backups.</p>
          * </li>
          * </ul>
          * <blockquote>
@@ -560,9 +600,9 @@ public class ModifyBackupPolicyRequest extends Request {
          * </ul>
          * <blockquote>
          * <ul>
-         * <li>You must specify at least two days. Separate multiple values with commas (,).</li>
+         * <li>You must select at least two days. Separate multiple values with commas (,).</li>
          * <li>This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.</li>
-         * <li>This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support cross-region backup. For more information about the regions that support cross-region backup, see <a href="https://help.aliyun.com/document_detail/72672.html">Overview</a>.</li>
+         * <li>This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support the cross-region backup feature. For more information about the regions that support cross-region backup, see <a href="https://help.aliyun.com/document_detail/72672.html">Overview</a>.</li>
          * <li>After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.</li>
          * </ul>
          * </blockquote>
@@ -581,7 +621,7 @@ public class ModifyBackupPolicyRequest extends Request {
          * <ul>
          * <li><p><strong>0</strong>: shutdown the level-2 backup feature.</p>
          * </li>
-         * <li><p><strong>30 to 7300</strong>: The retention epoch of level-2 backups. Unit: days.</p>
+         * <li><p><strong>30 to 7300</strong>: Specifies the retention epoch of level-2 backups, in days.</p>
          * </li>
          * <li><p><strong>-1</strong>: Long-term retention (LTR) of level-2 backups.</p>
          * </li>
@@ -599,6 +639,19 @@ public class ModifyBackupPolicyRequest extends Request {
         public Builder dataLevel2BackupRetentionPeriod(String dataLevel2BackupRetentionPeriod) {
             this.putQueryParameter("DataLevel2BackupRetentionPeriod", dataLevel2BackupRetentionPeriod);
             this.dataLevel2BackupRetentionPeriod = dataLevel2BackupRetentionPeriod;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to perform only a dry run. Valid values:</p>
+         * <ul>
+         * <li>true: Performs only a dry run without making actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, the corresponding error code is returned.</li>
+         * <li>false (default): Performs the actual operation.</li>
+         * </ul>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("DryRun", dryRun);
+            this.dryRun = dryRun;
             return this;
         }
 
@@ -633,7 +686,7 @@ public class ModifyBackupPolicyRequest extends Request {
          * </ul>
          * <blockquote>
          * <ul>
-         * <li>You must specify at least two days. Separate multiple values with commas (,).</li>
+         * <li>You must select at least two days. Separate multiple values with commas (,).</li>
          * <li>This parameter is not supported if the region where your PolarDB for MySQL cluster resides supports cross-region backup. For more information about the regions that support cross-region backup, see <a href="https://help.aliyun.com/document_detail/72672.html">Overview</a>.</li>
          * <li>After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.</li>
          * </ul>
@@ -935,9 +988,9 @@ public class ModifyBackupPolicyRequest extends Request {
             /**
              * <p>The operation type. Valid values:</p>
              * <ul>
-             * <li><strong>CREATE</strong>: Create.</li>
-             * <li><strong>UPDATE</strong>: Update.</li>
-             * <li><strong>DELETE</strong>: Delete.</li>
+             * <li><strong>CREATE</strong>: Creates a policy.</li>
+             * <li><strong>UPDATE</strong>: Updates a policy.</li>
+             * <li><strong>DELETE</strong>: Deletes a policy.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -951,7 +1004,7 @@ public class ModifyBackupPolicyRequest extends Request {
             /**
              * <p>Specifies whether the backup policy is automatically generated by the system.</p>
              * <blockquote>
-             * <p>This parameter is automatically generated. You do not need to specify it.</p>
+             * <p>The value of this parameter is automatically generated. You do not need to specify this parameter.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -965,7 +1018,7 @@ public class ModifyBackupPolicyRequest extends Request {
             /**
              * <p>The backup type. Valid values:</p>
              * <ul>
-             * <li><strong>F</strong>: Full backup.<blockquote>
+             * <li><strong>F</strong>: Performs a full backup.<blockquote>
              * <p>This parameter cannot be modified and is fixed to F.</p>
              * </blockquote>
              * </li>
@@ -993,9 +1046,9 @@ public class ModifyBackupPolicyRequest extends Request {
             /**
              * <p>The destination type of the backup policy. Valid values:</p>
              * <ul>
-             * <li><strong>level1</strong>: Level-1 backup.</li>
-             * <li><strong>level2</strong>: Level-2 backup.</li>
-             * <li><strong>level2Cross</strong>: Level-2 cross-region backup.</li>
+             * <li><strong>level1</strong>: The level-1 backup.</li>
+             * <li><strong>level2</strong>: The level-2 backup.</li>
+             * <li><strong>level2Cross</strong>: The cross-region backup of level-2 backups.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1009,7 +1062,7 @@ public class ModifyBackupPolicyRequest extends Request {
             /**
              * <p>The method to convert level-1 backups to level-2 backups. Valid values:</p>
              * <ul>
-             * <li><strong>copy</strong>: Copy.</li>
+             * <li><strong>copy</strong>: Copies the backups.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1023,10 +1076,10 @@ public class ModifyBackupPolicyRequest extends Request {
             /**
              * <p>The scheduling type. Valid values:</p>
              * <ul>
-             * <li><strong>dayOfWeek</strong>: Weekly scheduling.</li>
-             * <li><strong>dayOfMonth</strong>: Monthly scheduling.</li>
-             * <li><strong>dayOfYear</strong>: Yearly scheduling.</li>
-             * <li><strong>backupInterval</strong>: Fixed-interval scheduling.</li>
+             * <li><strong>dayOfWeek</strong>: Schedules backups by week.</li>
+             * <li><strong>dayOfMonth</strong>: Schedules backups by month.</li>
+             * <li><strong>dayOfYear</strong>: Schedules backups by year.</li>
+             * <li><strong>backupInterval</strong>: Schedules backups at fixed intervals.</li>
              * </ul>
              * <blockquote>
              * <p>This parameter is required only when FilterType is set to <strong>crontab</strong>.</p>
@@ -1043,8 +1096,8 @@ public class ModifyBackupPolicyRequest extends Request {
             /**
              * <p>The filter type of the advanced policy. Valid values:</p>
              * <ul>
-             * <li><strong>crontab</strong>: Periodic scheduling.</li>
-             * <li><strong>event</strong>: Event-based scheduling.</li>
+             * <li><strong>crontab</strong>: Schedules backups periodically.</li>
+             * <li><strong>event</strong>: Schedules backups based on events.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1067,7 +1120,7 @@ public class ModifyBackupPolicyRequest extends Request {
             }
 
             /**
-             * <p>The 24-hour data retention policy. Valid values:</p>
+             * <p>The 24-hour backup data retention policy. Valid values:</p>
              * <ul>
              * <li><strong>true</strong>: Retains only the first backup set of the day for backups older than 24 hours.</li>
              * <li><strong>false</strong>: Retains all backup sets.</li>
@@ -1082,9 +1135,9 @@ public class ModifyBackupPolicyRequest extends Request {
             }
 
             /**
-             * <p>The hourly data retention policy. Valid values:</p>
+             * <p>The hourly backup data retention policy. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: Retains only the earliest backup set within each hour for backups older than 1 hour.</li>
+             * <li><strong>true</strong>: Retains only the earliest backup set of each hour for backups older than 1 hour.</li>
              * <li><strong>false</strong>: Retains all backup sets.</li>
              * </ul>
              * <blockquote>
@@ -1100,7 +1153,7 @@ public class ModifyBackupPolicyRequest extends Request {
             }
 
             /**
-             * <p>The backup policy ID. You can call the <a href="https://help.aliyun.com/document_detail/2319231.html">DescribeBackupPolicy</a> operation to query the ID.</p>
+             * <p>The ID of the backup policy. You can call the <a href="https://help.aliyun.com/document_detail/2319231.html">DescribeBackupPolicy</a> operation to query the ID.</p>
              * 
              * <strong>example:</strong>
              * <p>71930ac2e9f15e41615e10627c******</p>
@@ -1126,7 +1179,7 @@ public class ModifyBackupPolicyRequest extends Request {
             }
 
             /**
-             * <p>The number of days to retain backups.</p>
+             * <p>The number of days for which backups are retained.</p>
              * 
              * <strong>example:</strong>
              * <p>7</p>
@@ -1150,10 +1203,10 @@ public class ModifyBackupPolicyRequest extends Request {
             /**
              * <p>The source type of the backup policy. Valid values:</p>
              * <ul>
-             * <li><strong>db</strong>: Database cluster.</li>
-             * <li><strong>level1</strong>: Level-1 backup.</li>
-             * <li><strong>level2</strong>: Level-2 backup.</li>
-             * <li><strong>level2Cross</strong>: Level-2 cross-region backup.</li>
+             * <li><strong>db</strong>: The database cluster.</li>
+             * <li><strong>level1</strong>: The level-1 backup.</li>
+             * <li><strong>level2</strong>: The level-2 backup.</li>
+             * <li><strong>level2Cross</strong>: The cross-region backup of level-2 backups.</li>
              * </ul>
              * 
              * <strong>example:</strong>

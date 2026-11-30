@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class ModifyDBClusterDescriptionRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ClientToken")
+    private String clientToken;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("DBClusterDescription")
     @com.aliyun.core.annotation.Validation(required = true)
     private String DBClusterDescription;
@@ -26,6 +30,10 @@ public class ModifyDBClusterDescriptionRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("DBClusterId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String DBClusterId;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DryRun")
+    private Boolean dryRun;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("OwnerAccount")
@@ -45,8 +53,10 @@ public class ModifyDBClusterDescriptionRequest extends Request {
 
     private ModifyDBClusterDescriptionRequest(Builder builder) {
         super(builder);
+        this.clientToken = builder.clientToken;
         this.DBClusterDescription = builder.DBClusterDescription;
         this.DBClusterId = builder.DBClusterId;
+        this.dryRun = builder.dryRun;
         this.ownerAccount = builder.ownerAccount;
         this.ownerId = builder.ownerId;
         this.resourceOwnerAccount = builder.resourceOwnerAccount;
@@ -67,6 +77,13 @@ public class ModifyDBClusterDescriptionRequest extends Request {
     }
 
     /**
+     * @return clientToken
+     */
+    public String getClientToken() {
+        return this.clientToken;
+    }
+
+    /**
      * @return DBClusterDescription
      */
     public String getDBClusterDescription() {
@@ -78,6 +95,13 @@ public class ModifyDBClusterDescriptionRequest extends Request {
      */
     public String getDBClusterId() {
         return this.DBClusterId;
+    }
+
+    /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     /**
@@ -109,8 +133,10 @@ public class ModifyDBClusterDescriptionRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<ModifyDBClusterDescriptionRequest, Builder> {
+        private String clientToken; 
         private String DBClusterDescription; 
         private String DBClusterId; 
+        private Boolean dryRun; 
         private String ownerAccount; 
         private Long ownerId; 
         private String resourceOwnerAccount; 
@@ -122,8 +148,10 @@ public class ModifyDBClusterDescriptionRequest extends Request {
 
         private Builder(ModifyDBClusterDescriptionRequest request) {
             super(request);
+            this.clientToken = request.clientToken;
             this.DBClusterDescription = request.DBClusterDescription;
             this.DBClusterId = request.DBClusterId;
+            this.dryRun = request.dryRun;
             this.ownerAccount = request.ownerAccount;
             this.ownerId = request.ownerId;
             this.resourceOwnerAccount = request.resourceOwnerAccount;
@@ -131,12 +159,22 @@ public class ModifyDBClusterDescriptionRequest extends Request {
         } 
 
         /**
-         * <p>The name of the cluster. The name must meet the following requirements:</p>
+         * <p>The client token that is used to ensure the idempotence of the request. The client generates the token to ensure that different requests use different values. The token can be up to 64 ASCII characters in length and is case-sensitive.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123e4567-e89b-12d3-a456-426655440000</p>
+         */
+        public Builder clientToken(String clientToken) {
+            this.putQueryParameter("ClientToken", clientToken);
+            this.clientToken = clientToken;
+            return this;
+        }
+
+        /**
+         * <p>The cluster name. The name must meet the following requirements:</p>
          * <ul>
-         * <li><p>It cannot start with <code>http://</code> or <code>https://</code>.</p>
-         * </li>
-         * <li><p>It must be 2 to 256 characters in length.</p>
-         * </li>
+         * <li>It cannot start with <code>http://</code> or <code>https://</code>.</li>
+         * <li>It must be 2 to 256 characters in length.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -159,6 +197,19 @@ public class ModifyDBClusterDescriptionRequest extends Request {
         public Builder DBClusterId(String DBClusterId) {
             this.putQueryParameter("DBClusterId", DBClusterId);
             this.DBClusterId = DBClusterId;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to perform only a dry run. Valid values:</p>
+         * <ul>
+         * <li>true: performs only a dry run without making actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, the corresponding error code is returned.</li>
+         * <li>false: performs the actual operation. Default value: false.</li>
+         * </ul>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("DryRun", dryRun);
+            this.dryRun = dryRun;
             return this;
         }
 

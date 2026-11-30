@@ -560,10 +560,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that the following requirements are met:</p>
+     * <p>The cluster must meet the following conditions. Otherwise, the creation fails:</p>
      * <ul>
      * <li>The cluster is in the Running state.</li>
-     * <li>The cluster is unlocked.</li>
+     * <li>The lock mode of the cluster is Normal.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateDatabase  CreateDatabaseRequest
@@ -1046,8 +1046,8 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <blockquote>
      * <ul>
-     * <li>The cluster must be in the Running state and unlocked. Otherwise, the specified database cannot be deleted.</li>
-     * <li>The delete operation is performed in an asynchronous manner. A long period of time may be required to delete a large database. A success response for this operation only indicates that the request to delete the database is sent. You must query the database to check whether the database is deleted.</li>
+     * <li>The cluster must be in the Running state and its lock mode must be Normal. Otherwise, the target database cannot be deleted.</li>
+     * <li>The database deletion operation is executed asynchronously. If the database is large, the deletion process may take a long time. A successful API response only indicates that the deletion request was successfully submitted. To verify whether the database has been successfully deleted, you must check whether the database still exists in the cluster.</li>
      * </ul>
      * </blockquote>
      * 
@@ -2251,7 +2251,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <h2>Prerequisites</h2>
-     * <p>This section describes the complete dependency chain for obtaining the KnowledgeBaseId: you must first create a knowledge base by calling CreateKnowledgeBase (which requires a KnowledgeSpaceId), and the KnowledgeSpaceId must be created by calling CreateKnowledgeSpace (which requires cross-product resources such as VpcId, VSwitchId, SecurityGroupId, and OSSBucket). Include links to the documentation of each dependent API.</p>
+     * <p>This Prerequisites section describes the complete dependency chain for obtaining the KnowledgeBaseId. You must first create a knowledge base by calling CreateKnowledgeBase (which requires a KnowledgeSpaceId). The KnowledgeSpaceId must be created by calling CreateKnowledgeSpace (which requires cross-product resources such as VpcId, VSwitchId, SecurityGroupId, and OSSBucket). Refer to the documentation for each dependent API.</p>
      * 
      * @param request the request parameters of DescribeKBSyncLinks  DescribeKBSyncLinksRequest
      * @return DescribeKBSyncLinksResponse
@@ -2718,6 +2718,21 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeSearchParametersResponse> describeSearchParameters(DescribeSearchParametersRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the settings, enabling status, or orders of the database. Clusters that do not contain Search nodes cannot invoke this operation to manage Search Serverless.</p>
+     * <ul>
+     * <li>Switchs=1: Enabled. ScaleMin and ScaleMax indicate the current saved lower and upper limits of elastic PCUs for Search. The current sensitivity and CPU scale-up and scale-down thresholds are also returned.</li>
+     * <li>Switchs=0: Disabled. ScaleMin returns 0. ScaleMax returns the maximum allowed elastic PCUs for the instance, which serves as a configuration reference when you enable the feature. A non-zero value does not indicate that the feature is enabled. Advanced configuration fields may not be returned.</li>
+     * <li>TraditionalScaleMaxThreshold: The maximum allowed additional elastic PCUs for the current instance. This value is returned regardless of whether the feature is enabled or disabled, and can be used for validation when you set or modify ScaleMax. The value is determined by global configurations, customer UID policies, and instance configurations. Instance configurations take precedence over UID policies, and UID policies take precedence over global configurations.
+     * The enabling status must be based solely on Switchs. ScaleMin, ScaleMax, and TraditionalScaleMaxThreshold do not represent the real-time PCUs in use, nor do they include defined specifications. The query results do not indicate the execution progress of background tasks.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of DescribeSearchServerlessConf  DescribeSearchServerlessConfRequest
+     * @return DescribeSearchServerlessConfResponse
+     */
+    CompletableFuture<DescribeSearchServerlessConfResponse> describeSearchServerlessConf(DescribeSearchServerlessConfRequest request);
+
+    /**
      * @param request the request parameters of DescribeSharedBackups  DescribeSharedBackupsRequest
      * @return DescribeSharedBackupsResponse
      */
@@ -2874,6 +2889,17 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configuration, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+     * The disable operation reclaims the additional elastic resources of Search nodes, while the defined specifications remain unchanged. Perform this operation during off-peak hours. A successful response does not indicate that the resources of all nodes have been immediately reclaimed.
+     * This operation disables only Search Serverless and does not disable DB Serverless. If the console provides an entry to disable both the database and Search, you must call the disable operations for the database and Search separately. You can query the enabling status of Search Serverless by using the Switchs parameter in DescribeSearchServerlessConf.</p>
+     * 
+     * @param request the request parameters of DisableSearchServerless  DisableSearchServerlessRequest
+     * @return DisableSearchServerlessResponse
+     */
+    CompletableFuture<DisableSearchServerlessResponse> disableSearchServerless(DisableSearchServerlessRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Operation description: The prerequisites section describes the resource type that DBClusterId must point to, the creation API used to obtain it, the ID format requirements, and the relationship and usage scenarios between RelativeDBClusterId and DBClusterId.</p>
      * 
      * @param request the request parameters of EnableAIDBClusterDatasetService  EnableAIDBClusterDatasetServiceRequest
@@ -2944,6 +2970,22 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return EnableSQLRateLimitingRulesResponse
      */
     CompletableFuture<EnableSQLRateLimitingRulesResponse> enableSQLRateLimitingRules(EnableSQLRateLimitingRulesRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+     * You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs beyond the defined specifications and do not include the defined specifications.</p>
+     * <ul>
+     * <li>If both ScaleMin and ScaleMax are set to 0, the operation returns a success response without enabling Search Serverless. If Search Serverless is already enabled, this call does not disable it.</li>
+     * <li>If the valid upper and lower limits are not both 0, the enabling operation is submitted. You can also specify the sensitivity, CPU scale-up threshold, and CPU scale-down threshold.</li>
+     * <li>To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable it, call DisableSearchServerless.
+     * A success response does not indicate that the node resources are immediately adjusted. You can call DescribeSearchServerlessConf to query the enabling status and configurations of Search Serverless.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of EnableSearchServerless  EnableSearchServerlessRequest
+     * @return EnableSearchServerlessResponse
+     */
+    CompletableFuture<EnableSearchServerlessResponse> enableSearchServerless(EnableSearchServerlessRequest request);
 
     /**
      * @param request the request parameters of EvaluateRegionResource  EvaluateRegionResourceRequest
@@ -3022,16 +3064,11 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <blockquote>
      * <ul>
-     * <li><p>An account can be authorized to access one or more databases.</p>
-     * </li>
-     * <li><p>If the specified account already has the access permissions on the specified databases, the operation returns a successful response.</p>
-     * </li>
-     * <li><p>Before you call this operation, make sure that the cluster is in the Running state. Otherwise, the operation fails.</p>
-     * </li>
-     * <li><p>This operation is supported only for PolarDB for MySQL clusters.</p>
-     * </li>
-     * <li><p>By default, a privileged account for a cluster has all the permissions on the databases in the cluster.</p>
-     * </li>
+     * <li>An account can be associated with one or more databases.</li>
+     * <li>If the target account already has access permissions to the specified database, the operation directly returns a success response.</li>
+     * <li>The cluster must be in the running state. Otherwise, the operation fails.</li>
+     * <li>Only PolarDB for MySQL is supported.</li>
+     * <li>A privileged account has permissions on all databases in the cluster by default and does not require authorization.</li>
      * </ul>
      * </blockquote>
      * 
@@ -3724,6 +3761,23 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ModifySearchParametersResponse
      */
     CompletableFuture<ModifySearchParametersResponse> modifySearchParameters(ModifySearchParametersRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search serverless is independent of DB serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search serverless for clusters that do not contain Search nodes.
+     * Before you call this operation, you can use the Switchs parameter returned by DescribeSearchServerlessConf to determine the enabling status. Do not determine the status based only on the ScaleMin and ScaleMax values returned by the query.</p>
+     * <ul>
+     * <li>Enabled: Only the specified fields are modified. Unspecified fields retain their original configurations. If you explicitly specify both ScaleMin=0 and ScaleMax=0, the feature is disabled.</li>
+     * <li>Disabled: If you explicitly specify both ScaleMin=0 and ScaleMax=0, a success response is returned and the feature remains disabled. If you specify valid upper and lower limits that are not both 0, the feature is enabled. In this case, you must specify both ScaleMin and ScaleMax.</li>
+     * <li>When the feature is enabled, the specified sensitivity and CPU scale-up and scale-down thresholds are applied. If these parameters are not specified, the default values of the Search enabling process are used.
+     * The upper and lower limits represent the additional elastic PCUs beyond the defined specifications. Specifying only one value as 0 does not indicate a shutdown. If the console requires synchronization of the advanced configurations for the database and Search, you must invoke the two sets of operations separately and pass the same values. This operation does not perform automatic synchronization for the database.
+     * A success response does not indicate that the node resources have been immediately adjusted. You can query the configurations again later.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of ModifySearchServerlessConf  ModifySearchServerlessConfRequest
+     * @return ModifySearchServerlessConfResponse
+     */
+    CompletableFuture<ModifySearchServerlessConfResponse> modifySearchServerlessConf(ModifySearchServerlessConfRequest request);
 
     /**
      * @param request the request parameters of ModifySecurityIps  ModifySecurityIpsRequest

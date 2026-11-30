@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DeleteDatabaseRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ClientToken")
+    private String clientToken;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("DBClusterId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String DBClusterId;
@@ -26,6 +30,10 @@ public class DeleteDatabaseRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("DBName")
     @com.aliyun.core.annotation.Validation(required = true)
     private String DBName;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DryRun")
+    private Boolean dryRun;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("OwnerAccount")
@@ -45,8 +53,10 @@ public class DeleteDatabaseRequest extends Request {
 
     private DeleteDatabaseRequest(Builder builder) {
         super(builder);
+        this.clientToken = builder.clientToken;
         this.DBClusterId = builder.DBClusterId;
         this.DBName = builder.DBName;
+        this.dryRun = builder.dryRun;
         this.ownerAccount = builder.ownerAccount;
         this.ownerId = builder.ownerId;
         this.resourceOwnerAccount = builder.resourceOwnerAccount;
@@ -67,6 +77,13 @@ public class DeleteDatabaseRequest extends Request {
     }
 
     /**
+     * @return clientToken
+     */
+    public String getClientToken() {
+        return this.clientToken;
+    }
+
+    /**
      * @return DBClusterId
      */
     public String getDBClusterId() {
@@ -78,6 +95,13 @@ public class DeleteDatabaseRequest extends Request {
      */
     public String getDBName() {
         return this.DBName;
+    }
+
+    /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     /**
@@ -109,8 +133,10 @@ public class DeleteDatabaseRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DeleteDatabaseRequest, Builder> {
+        private String clientToken; 
         private String DBClusterId; 
         private String DBName; 
+        private Boolean dryRun; 
         private String ownerAccount; 
         private Long ownerId; 
         private String resourceOwnerAccount; 
@@ -122,13 +148,27 @@ public class DeleteDatabaseRequest extends Request {
 
         private Builder(DeleteDatabaseRequest request) {
             super(request);
+            this.clientToken = request.clientToken;
             this.DBClusterId = request.DBClusterId;
             this.DBName = request.DBName;
+            this.dryRun = request.dryRun;
             this.ownerAccount = request.ownerAccount;
             this.ownerId = request.ownerId;
             this.resourceOwnerAccount = request.resourceOwnerAccount;
             this.resourceOwnerId = request.resourceOwnerId;
         } 
+
+        /**
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and is case-sensitive. It can be up to 64 characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123e4567-e89b-12d3-a456-426655440000</p>
+         */
+        public Builder clientToken(String clientToken) {
+            this.putQueryParameter("ClientToken", clientToken);
+            this.clientToken = clientToken;
+            return this;
+        }
 
         /**
          * <p>The cluster ID.</p>
@@ -153,6 +193,20 @@ public class DeleteDatabaseRequest extends Request {
         public Builder DBName(String DBName) {
             this.putQueryParameter("DBName", DBName);
             this.DBName = DBName;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to perform a dry run. Valid values:</p>
+         * <ul>
+         * <li>true: performs a dry run without making actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, the corresponding error code is returned.</li>
+         * <li>false: performs the operation.
+         * Default value: false.</li>
+         * </ul>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("DryRun", dryRun);
+            this.dryRun = dryRun;
             return this;
         }
 

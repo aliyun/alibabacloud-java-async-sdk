@@ -117,7 +117,7 @@ public class DescribeKBSyncLinksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the returned page.</p>
+         * <p>The current page number of the returned results.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -128,7 +128,7 @@ public class DescribeKBSyncLinksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of records per page in the returned results.</p>
+         * <p>The number of entries per page in the current returned results.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -194,6 +194,9 @@ public class DescribeKBSyncLinksResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("SourceDir")
         private String sourceDir;
 
+        @com.aliyun.core.annotation.NameInMap("SourceType")
+        private String sourceType;
+
         @com.aliyun.core.annotation.NameInMap("SyncIntervalMinutes")
         private Integer syncIntervalMinutes;
 
@@ -208,6 +211,7 @@ public class DescribeKBSyncLinksResponseBody extends TeaModel {
             this.linkId = builder.linkId;
             this.linkName = builder.linkName;
             this.sourceDir = builder.sourceDir;
+            this.sourceType = builder.sourceType;
             this.syncIntervalMinutes = builder.syncIntervalMinutes;
             this.syncStatus = builder.syncStatus;
         }
@@ -270,6 +274,13 @@ public class DescribeKBSyncLinksResponseBody extends TeaModel {
         }
 
         /**
+         * @return sourceType
+         */
+        public String getSourceType() {
+            return this.sourceType;
+        }
+
+        /**
          * @return syncIntervalMinutes
          */
         public Integer getSyncIntervalMinutes() {
@@ -291,6 +302,7 @@ public class DescribeKBSyncLinksResponseBody extends TeaModel {
             private String linkId; 
             private String linkName; 
             private String sourceDir; 
+            private String sourceType; 
             private Integer syncIntervalMinutes; 
             private String syncStatus; 
 
@@ -305,12 +317,13 @@ public class DescribeKBSyncLinksResponseBody extends TeaModel {
                 this.linkId = model.linkId;
                 this.linkName = model.linkName;
                 this.sourceDir = model.sourceDir;
+                this.sourceType = model.sourceType;
                 this.syncIntervalMinutes = model.syncIntervalMinutes;
                 this.syncStatus = model.syncStatus;
             } 
 
             /**
-             * <p>The client ID.</p>
+             * <p>The client identifier.</p>
              * 
              * <strong>example:</strong>
              * <p>cli_xxxxxxbe8</p>
@@ -321,7 +334,8 @@ public class DescribeKBSyncLinksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time. The time is in ISO 8601 format in the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).</p>
+             * <p>The creation time.</p>
+             * <p>The time follows the ISO 8601 standard in UTC (format: YYYY-MM-DDTHH:mm:ssZ).</p>
              * 
              * <strong>example:</strong>
              * <p>2026-08-11T09:55:19Z</p>
@@ -365,7 +379,7 @@ public class DescribeKBSyncLinksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the link.</p>
+             * <p>The name of the synchronization link.</p>
              * 
              * <strong>example:</strong>
              * <p>testName</p>
@@ -376,13 +390,24 @@ public class DescribeKBSyncLinksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The address of the source directory for synchronization.</p>
+             * <p>The address of the synchronization source directory.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://example.feishu.cn/wiki/space/xxxxxx">https://example.feishu.cn/wiki/space/xxxxxx</a></p>
              */
             public Builder sourceDir(String sourceDir) {
                 this.sourceDir = sourceDir;
+                return this;
+            }
+
+            /**
+             * <p>The data source type. Valid values: OSS, DINGTALK, FEISHU, SHAREPOINT, and DINGTALK_MINUTES. DINGTALK_MINUTES indicates an independent source for DingTalk AI Minutes.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DINGTALK_MINUTES</p>
+             */
+            public Builder sourceType(String sourceType) {
+                this.sourceType = sourceType;
                 return this;
             }
 
