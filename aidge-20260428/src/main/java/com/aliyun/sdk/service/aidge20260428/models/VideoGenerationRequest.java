@@ -100,7 +100,7 @@ public class VideoGenerationRequest extends Request {
         }
 
         /**
-         * <p>The intent parameters. Currently unavailable.</p>
+         * <p>The intent parameters. This parameter is currently unavailable.</p>
          */
         public Builder intent(Intent intent) {
             String intentShrink = shrink(intent, "Intent", "json");
@@ -193,7 +193,7 @@ public class VideoGenerationRequest extends Request {
             } 
 
             /**
-             * <p>The asset index, such as 0, 1, 2, or 3, which must be consistent with the index of the image URL.</p>
+             * <p>The asset index, such as 0, 1, 2, or 3. The index must be consistent with the number of the image URL.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -206,18 +206,13 @@ public class VideoGenerationRequest extends Request {
             /**
              * <p>The description of the image. Examples:   </p>
              * <ol>
-             * <li>Description for look_reference: front full-body try-on reference image of the person.   </li>
-             * <li>Description for scene_reference: specified apparel showcase scene.   </li>
-             * <li>Description for garment_reference:</li>
+             * <li>Description for look_reference: front full-body outfit reference image of the person.   </li>
+             * <li>Description for scene_reference: specified apparel display scene.   </li>
+             * <li>Description for garment_reference:<br>● Front of the top.<br>● Back of the bottom.<br>● Side of the shoes.</li>
              * </ol>
-             * <ul>
-             * <li>Front view of the top.   </li>
-             * <li>Back view of the bottom.   </li>
-             * <li>Side view of the shoes.</li>
-             * </ul>
              * 
              * <strong>example:</strong>
-             * <p>Front full-body try-on reference image of the person</p>
+             * <p>Front full-body outfit reference image of the person</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -225,12 +220,7 @@ public class VideoGenerationRequest extends Request {
             }
 
             /**
-             * <p>The asset slot. Select one of the following three values: look_reference, scene_reference, or garment_reference.<br>Description:   </p>
-             * <ul>
-             * <li>look_reference: corresponds to the full-body try-on effect image of the person (overall visual).   </li>
-             * <li>scene_reference: corresponds to the scene reference image (usually the cover main image).   </li>
-             * <li>garment_reference: corresponds to all product detail images (including front, back, and side views of clothes, shoes, skirts, and other partial close-ups).</li>
-             * </ul>
+             * <p>The asset usage. Select one of the following three values: look_reference, scene_reference, or garment_reference.<br>Description:<br>look_reference: corresponds to the full outfit effect image of the person wearing the clothes (overall visual).<br>scene_reference: corresponds to the scene reference image (usually the cover main image).<br>garment_reference: corresponds to all product detail images (including partial close-ups such as the front, back, and side of clothes, shoes, and skirts).</p>
              * 
              * <strong>example:</strong>
              * <p>look_reference</p>
@@ -264,6 +254,9 @@ public class VideoGenerationRequest extends Request {
         @com.aliyun.core.annotation.Validation(required = true)
         private java.util.List<String> images;
 
+        @com.aliyun.core.annotation.NameInMap("OrbitProfile")
+        private String orbitProfile;
+
         @com.aliyun.core.annotation.NameInMap("Title")
         @com.aliyun.core.annotation.Validation(required = true)
         private String title;
@@ -272,6 +265,7 @@ public class VideoGenerationRequest extends Request {
             this.assetBindings = builder.assetBindings;
             this.extra = builder.extra;
             this.images = builder.images;
+            this.orbitProfile = builder.orbitProfile;
             this.title = builder.title;
         }
 
@@ -305,6 +299,13 @@ public class VideoGenerationRequest extends Request {
         }
 
         /**
+         * @return orbitProfile
+         */
+        public String getOrbitProfile() {
+            return this.orbitProfile;
+        }
+
+        /**
          * @return title
          */
         public String getTitle() {
@@ -315,6 +316,7 @@ public class VideoGenerationRequest extends Request {
             private java.util.List<AssetBindings> assetBindings; 
             private java.util.Map<String, ?> extra; 
             private java.util.List<String> images; 
+            private String orbitProfile; 
             private String title; 
 
             private Builder() {
@@ -324,6 +326,7 @@ public class VideoGenerationRequest extends Request {
                 this.assetBindings = model.assetBindings;
                 this.extra = model.extra;
                 this.images = model.images;
+                this.orbitProfile = model.orbitProfile;
                 this.title = model.title;
             } 
 
@@ -347,7 +350,7 @@ public class VideoGenerationRequest extends Request {
             }
 
             /**
-             * <p>The list of product image URLs (1 to 8 images), which must be accessible over the Internet.</p>
+             * <p>The list of product image URLs (1 to 8 images). The URLs must be accessible over the Internet.</p>
              * <p>This parameter is required.</p>
              */
             public Builder images(java.util.List<String> images) {
@@ -356,7 +359,23 @@ public class VideoGenerationRequest extends Request {
             }
 
             /**
-             * <p>The product title. Only the first 60 characters are used.</p>
+             * <p>The 360-degree video camera movement mode. This parameter is optional and valid only when Intent.Goal is set to camera_motion. Valid values:</p>
+             * <ul>
+             * <li>model-spin: model self-rotation.</li>
+             * <li>camera-orbit: 360° camera orbit.
+             * If this parameter is not specified, two videos are generated simultaneously: one for model self-rotation and one for camera orbit, with each video lasting 5 seconds.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>model-spin</p>
+             */
+            public Builder orbitProfile(String orbitProfile) {
+                this.orbitProfile = orbitProfile;
+                return this;
+            }
+
+            /**
+             * <p>The product title. A maximum of the first 60 characters are captured.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -440,7 +459,7 @@ public class VideoGenerationRequest extends Request {
             } 
 
             /**
-             * <p>The placement channel.</p>
+             * <p>The delivery channel.</p>
              * 
              * <strong>example:</strong>
              * <ul>
@@ -455,9 +474,9 @@ public class VideoGenerationRequest extends Request {
             /**
              * <p>The business goal. Valid values:</p>
              * <ul>
-             * <li>camera_motion: camera movement mode. Generates the video based on a fixed 360° camera movement logic.</li>
-             * <li>scripted_video: scripted mode. Generates the video based on the provided script or prompt.</li>
-             * <li>auto_video: scriptless mode. Automatically plans the script and generates the video without a provided script.</li>
+             * <li>camera_motion: 360-degree display mode. Supports model self-rotation and camera orbit. You can use Input.OrbitProfile to select the generation method.</li>
+             * <li>scripted_video: scripted mode. You provide a script or prompt, and the system generates the video according to the script.</li>
+             * <li>auto_video: scriptless mode. You do not provide a script, and the system automatically plans the script and generates the video.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -565,7 +584,7 @@ public class VideoGenerationRequest extends Request {
             } 
 
             /**
-             * <p>The video duration, which varies based on Intent.goal: auto_video supports 5 to 15 seconds, scripted_video supports 5 to 30 seconds, and camera_motion generates a fixed 10-second video and returns two 5-second videos.</p>
+             * <p>The video duration in seconds, which varies based on Intent.Goal. auto_video supports 5 to 15 seconds, and scripted_video supports 5 to 30 seconds. In camera_motion mode, effects for other durations cannot be guaranteed. Therefore, the video duration is not adjusted based on user input. The default duration of 5 seconds per stream is used, and no error is reported for this. If a single stream is selected through Input.OrbitProfile, one 5-second video is generated. If this parameter is not specified, two 5-second videos are generated, totaling 10 seconds, and they are not spliced into a single video.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -589,7 +608,7 @@ public class VideoGenerationRequest extends Request {
             }
 
             /**
-             * <p>The aspect ratio, which varies based on Intent.goal: auto_video and scripted_video only support 9:16, and camera_motion only supports 3:4.</p>
+             * <p>The aspect ratio, which varies based on Intent.Goal. auto_video and scripted_video support only 9:16. camera_motion does not use this field to specify the aspect ratio. The output ratio follows the main image of the person, and no error is reported if the requested ratio differs from the recommended ratio. Upload a 3:4 main image of the person. Other ratios such as 9:16 cannot guarantee the effect and are not recommended.</p>
              * 
              * <strong>example:</strong>
              * <p>9:16</p>

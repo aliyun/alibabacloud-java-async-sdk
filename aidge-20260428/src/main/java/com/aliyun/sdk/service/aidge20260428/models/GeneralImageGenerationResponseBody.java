@@ -117,7 +117,7 @@ public class GeneralImageGenerationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The asynchronous task submission result.</p>
+         * <p>The submission result of the asynchronous task.</p>
          * 
          * <strong>example:</strong>
          * <p>[]</p>
@@ -139,7 +139,7 @@ public class GeneralImageGenerationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. It is used to identify a unique request.</p>
+         * <p>The request ID, which is used to identify a unique request call.</p>
          * 
          * <strong>example:</strong>
          * <p>E1AD60F1-BAC7-546B-9533-E7AD02B16E3F</p>
@@ -206,7 +206,7 @@ public class GeneralImageGenerationResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the asynchronous task used to query the result by calling QueryAsyncTaskResult.</p>
+             * <p>The ID of the asynchronous task, which is used to query the task result by calling QueryAsyncTaskResult.</p>
              * 
              * <strong>example:</strong>
              * <p>task_778fa8bd21804828a5d147050e30edac</p>
