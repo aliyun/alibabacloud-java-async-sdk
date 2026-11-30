@@ -277,7 +277,7 @@ public class DescribeCloudauthstSceneListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to deliver the files generated during verification to the customer\&quot;s OSS. Valid values:</p>
+             * <p>Specifies whether to deliver the files generated during verification to the customer&quot;s OSS. Valid values:</p>
              * <ul>
              * <li><strong>Y</strong>: Enabled.</li>
              * <li><strong>N</strong>: Disabled.</li>

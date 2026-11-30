@@ -152,11 +152,12 @@ public class VehicleMetaVerifyRequest extends Request {
         }
 
         /**
-         * <p>The ID card number. This parameter is required when VerifyMetaType is set to VEHICLE_3_META.</p>
+         * <p>The ID card number.</p>
+         * <p>This parameter is required when VerifyMetaType is set to VEHICLE_3_META.</p>
          * <blockquote>
          * <ul>
          * <li>When paramType is set to normal, enter the plaintext.</li>
-         * <li>When paramType is set to md5, enter the first 6 digits of the ID card number in plaintext + the MD5-encrypted birth date (32-character lowercase MD5) + the last 4 digits of the ID card number.</li>
+         * <li>When paramType is set to md5, enter the first 6 digits of the ID card number in plaintext + the MD5 hash of the date of birth (32-character lowercase MD5) + the last 4 digits of the ID card number.</li>
          * </ul>
          * </blockquote>
          * 
@@ -172,8 +173,8 @@ public class VehicleMetaVerifyRequest extends Request {
         /**
          * <p>The parameter type. Valid values:</p>
          * <ul>
-         * <li>normal: Not encrypted.</li>
-         * <li>md5: MD5 encrypted.</li>
+         * <li>normal: No encryption.</li>
+         * <li>md5: MD5 encryption.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -188,10 +189,10 @@ public class VehicleMetaVerifyRequest extends Request {
         /**
          * <p>The name.</p>
          * <blockquote>
-         * <p>This is the description.</p>
+         * <p>Description:</p>
          * <ul>
          * <li>When paramType is set to normal, enter the plaintext.</li>
-         * <li>When paramType is set to md5, enter the MD5-encrypted first character of the name (32-character lowercase MD5) + the rest of the name in plaintext.</li>
+         * <li>When paramType is set to md5, enter the MD5 hash of the first character of the name (32-character lowercase MD5) + the rest of the name in plaintext.</li>
          * </ul>
          * </blockquote>
          * 
@@ -209,12 +210,12 @@ public class VehicleMetaVerifyRequest extends Request {
          * <blockquote>
          * <ul>
          * <li>When paramType is set to normal, enter the plaintext.</li>
-         * <li>When paramType is set to md5, enter the license plate number excluding the last two characters in plaintext + the MD5-encrypted last two characters of the license plate (32-character lowercase MD5).</li>
+         * <li>When paramType is set to md5, enter the license plate number except the last two characters in plaintext + the MD5 hash of the last two characters of the license plate (32-character lowercase MD5).</li>
          * </ul>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>陕A9****</p>
+         * <p>CA9****</p>
          */
         public Builder vehicleNum(String vehicleNum) {
             this.putQueryParameter("VehicleNum", vehicleNum);

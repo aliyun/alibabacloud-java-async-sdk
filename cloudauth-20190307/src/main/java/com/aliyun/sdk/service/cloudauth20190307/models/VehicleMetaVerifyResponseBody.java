@@ -93,7 +93,7 @@ public class VehicleMetaVerifyResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The return code. <strong>200</strong> indicates that the request is successful.</p>
+         * <p>The return code. <strong>200</strong> indicates that the API operation was successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -104,7 +104,7 @@ public class VehicleMetaVerifyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The return message.</p>
+         * <p>The returned message.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>

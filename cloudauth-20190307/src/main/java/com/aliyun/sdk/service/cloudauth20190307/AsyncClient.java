@@ -27,15 +27,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Bank card consistency verification, including two-element verification (name and bank card number), three-element verification (name, ID card number, and bank card number), and four-element verification (name, ID card number, mobile phone number, and bank card number).</p>
+     * <p>Verifies bank card information, including consistency verification for two-element (name and bank card number), three-element (name, ID card number, and bank card number), and four-element (name, ID card number, mobile phone number, and bank card number) bank card information.</p>
      * <ul>
      * <li>Service endpoints:<ul>
-     * <li>China (Beijing) region: cloudauth.cn-beijing.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-beijing.aliyuncs.com (IPv6).</li>
-     * <li>China (Shanghai) region: cloudauth.cn-shanghai.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-shanghai.aliyuncs.com (IPv6).</li>
+     * <li>Beijing region: cloudauth.cn-beijing.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-beijing.aliyuncs.com (IPv6).</li>
+     * <li>Shanghai region: cloudauth.cn-shanghai.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-shanghai.aliyuncs.com (IPv6).</li>
      * </ul>
      * </li>
      * <li>Request methods: POST and GET.</li>
-     * <li>Transport protocol: HTTPS.</li>
+     * <li>Transmission protocol: HTTPS.</li>
      * </ul>
      * 
      * @param request the request parameters of BankMetaVerify  BankMetaVerifyRequest
@@ -342,8 +342,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Service endpoint: cloudauth.aliyuncs.com.</li>
-     * <li>Request method: HTTPS POST and GET.</li>
+     * <li>Endpoint: cloudauth.aliyuncs.com.</li>
+     * <li>Request methods: HTTPS POST and GET.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeFaceVerify  DescribeFaceVerifyRequest
@@ -353,7 +353,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Request method: Supports sending requests by using HTTPS POST and GET methods.</p>
+     * <p>Request method: Supports HTTPS POST and GET methods.</p>
      * 
      * @param request the request parameters of DescribeInfoCheckExportRecord  DescribeInfoCheckExportRecordRequest
      * @return DescribeInfoCheckExportRecordResponse
@@ -387,8 +387,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Service endpoint: cloudauth.aliyuncs.com.</li>
-     * <li>Request method: HTTPS POST and GET.</li>
+     * <li>Endpoint: cloudauth.aliyuncs.com.</li>
+     * <li>Request methods: HTTPS POST and GET.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeListFaceVerifyInfos  DescribeListFaceVerifyInfosRequest
@@ -399,8 +399,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Service address: cloudauth.aliyuncs.com.</li>
-     * <li>Request method: HTTPS POST and GET.</li>
+     * <li>Service endpoint: cloudauth.aliyuncs.com.</li>
+     * <li>Request methods: HTTPS POST and GET.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeMetaSearchPageList  DescribeMetaSearchPageListRequest
@@ -423,8 +423,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Request method: HTTPS POST and GET methods are supported.</li>
-     * <li>Service address: cloudauth.aliyuncs.com.</li>
+     * <li>Request method: Supports HTTPS POST and GET methods.</li>
+     * <li>Service endpoint: cloudauth.aliyuncs.com.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeMetaStatisticsPageList  DescribeMetaStatisticsPageListRequest
@@ -593,7 +593,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <ul>
      * <li>Service endpoint: cloudauth.aliyuncs.com.</li>
-     * <li>Request method: HTTPS POST and GET.</li>
+     * <li>Request methods: HTTPS POST and GET.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeVerifySearchPageList  DescribeVerifySearchPageListRequest
@@ -723,16 +723,16 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <ul>
      * <li>Endpoint: cloudauth.aliyuncs.com</li>
      * <li>Request method: HTTPS POST and GET.</li>
-     * <li>This API operation uses different parameters for different product solutions. For more information, see <a href="https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/product-overview/introduction/">official documentation</a>.</li>
+     * <li>This API operation uses different parameters for different product solutions. For more information, see the <a href="https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/product-overview/introduction/">official documentation</a>.</li>
      * </ul>
      * <h4>Image format requirements</h4>
      * <p>When you perform ID Verification, make sure that the uploaded image meets all the following conditions:</p>
      * <ul>
-     * <li>The photo is recent, the face is complete, clear, and unobstructed, the expression is natural, and the face is directly facing the camera.</li>
-     * <li>The photo is clear and properly exposed. The face is not too dark, too bright, or surrounded by halos. The angle does not have significant deviation.</li>
-     * <li>The resolution does not exceed 1920×1080 and is at least 640×480. We recommend that you scale the short side to 720 pixels and set the compression ratio to greater than 0.9.</li>
+     * <li>The photo is recent, with a complete, clear, and unobstructed face, a natural expression, and facing the camera directly.</li>
+     * <li>The photo is clear and properly exposed. The face is not too dark, too bright, or affected by halos. The angle does not deviate significantly.</li>
+     * <li>The resolution does not exceed 1920×1080 and is at least 640×480. We recommend that you scale the shorter side to 720 pixels and set the compression ratio to greater than 0.9.</li>
      * <li>Image size: less than 1 MB.</li>
-     * <li>Photos rotated by 90, 180, or 270 degrees are supported. If multiple faces are detected, the largest face is selected.</li>
+     * <li>Photos rotated by 90, 180, and 270 degrees are supported. If multiple faces are detected, the largest face is selected.</li>
      * </ul>
      * 
      * @param request the request parameters of InitFaceVerify  InitFaceVerifyRequest
@@ -776,8 +776,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Endpoint: cloudauth.aliyuncs.com (IPv4) or cloudauth-dualstack.aliyuncs.com (IPv6).</li>
-     * <li>HTTP method: POST and GET.</li>
+     * <li>Service endpoint: cloudauth.aliyuncs.com (IPv4) or cloudauth-dualstack.aliyuncs.com (IPv6).</li>
+     * <li>Request methods: POST and GET.</li>
      * <li>Transport protocol: HTTPS.</li>
      * </ul>
      * 
@@ -828,7 +828,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Verifies the authenticity and consistency of a mobile phone number and its registration time by using an authoritative data source.</p>
+     * <p>Verifies the authenticity and consistency of a mobile phone number and its registration date by using an authoritative data source.</p>
      * 
      * @param request the request parameters of MobileRecycledMetaVerify  MobileRecycledMetaVerifyRequest
      * @return MobileRecycledMetaVerifyResponse
@@ -1017,7 +1017,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the basic vehicle information based on the license plate number and vehicle type.</p>
+     * <p>Queries the basic information of a vehicle based on the license plate number and vehicle type.</p>
      * 
      * @param request the request parameters of Vehicle5ItemQuery  Vehicle5ItemQueryRequest
      * @return Vehicle5ItemQueryResponse
@@ -1053,7 +1053,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the detailed information of a vehicle by license plate number and vehicle type.</p>
+     * <p>Queries the detailed information of a vehicle based on the license plate number and vehicle type.</p>
      * 
      * @param request the request parameters of VehicleQuery  VehicleQueryRequest
      * @return VehicleQueryResponse

@@ -110,7 +110,7 @@ public class DescribeFaceVerifyRequest extends Request {
         }
 
         /**
-         * <p>The unique identifier of the ID Verification request.</p>
+         * <p>The unique identifier for ID Verification.</p>
          * 
          * <strong>example:</strong>
          * <p>91707dc296d469ad38e4c5efa6a0f24b</p>
@@ -134,7 +134,7 @@ public class DescribeFaceVerifyRequest extends Request {
         }
 
         /**
-         * <p>The verification scenario ID.</p>
+         * <p>The ID of the authentication scenario.</p>
          * 
          * <strong>example:</strong>
          * <p>1000000006</p>

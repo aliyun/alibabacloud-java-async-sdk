@@ -159,12 +159,24 @@ public class InitFaceVerifyRequest extends Request {
     private String readImg;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("RetryCount")
+    private String retryCount;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("RetryMode")
+    private String retryMode;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ReturnUrl")
     private String returnUrl;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SceneId")
     private Long sceneId;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("StrictAnswerMatch")
+    private String strictAnswerMatch;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SuitableType")
@@ -185,6 +197,10 @@ public class InitFaceVerifyRequest extends Request {
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("VideoEvidence")
     private String videoEvidence;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("VoluntaryCustomizedAnswers")
+    private String voluntaryCustomizedAnswers;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("VoluntaryCustomizedContent")
@@ -227,13 +243,17 @@ public class InitFaceVerifyRequest extends Request {
         this.productCode = builder.productCode;
         this.rarelyCharacters = builder.rarelyCharacters;
         this.readImg = builder.readImg;
+        this.retryCount = builder.retryCount;
+        this.retryMode = builder.retryMode;
         this.returnUrl = builder.returnUrl;
         this.sceneId = builder.sceneId;
+        this.strictAnswerMatch = builder.strictAnswerMatch;
         this.suitableType = builder.suitableType;
         this.uiCustomUrl = builder.uiCustomUrl;
         this.userId = builder.userId;
         this.validityDate = builder.validityDate;
         this.videoEvidence = builder.videoEvidence;
+        this.voluntaryCustomizedAnswers = builder.voluntaryCustomizedAnswers;
         this.voluntaryCustomizedContent = builder.voluntaryCustomizedContent;
     }
 
@@ -496,6 +516,20 @@ public class InitFaceVerifyRequest extends Request {
     }
 
     /**
+     * @return retryCount
+     */
+    public String getRetryCount() {
+        return this.retryCount;
+    }
+
+    /**
+     * @return retryMode
+     */
+    public String getRetryMode() {
+        return this.retryMode;
+    }
+
+    /**
      * @return returnUrl
      */
     public String getReturnUrl() {
@@ -507,6 +541,13 @@ public class InitFaceVerifyRequest extends Request {
      */
     public Long getSceneId() {
         return this.sceneId;
+    }
+
+    /**
+     * @return strictAnswerMatch
+     */
+    public String getStrictAnswerMatch() {
+        return this.strictAnswerMatch;
     }
 
     /**
@@ -542,6 +583,13 @@ public class InitFaceVerifyRequest extends Request {
      */
     public String getVideoEvidence() {
         return this.videoEvidence;
+    }
+
+    /**
+     * @return voluntaryCustomizedAnswers
+     */
+    public String getVoluntaryCustomizedAnswers() {
+        return this.voluntaryCustomizedAnswers;
     }
 
     /**
@@ -587,13 +635,17 @@ public class InitFaceVerifyRequest extends Request {
         private String productCode; 
         private String rarelyCharacters; 
         private String readImg; 
+        private String retryCount; 
+        private String retryMode; 
         private String returnUrl; 
         private Long sceneId; 
+        private String strictAnswerMatch; 
         private String suitableType; 
         private String uiCustomUrl; 
         private String userId; 
         private String validityDate; 
         private String videoEvidence; 
+        private String voluntaryCustomizedAnswers; 
         private String voluntaryCustomizedContent; 
 
         private Builder() {
@@ -637,13 +689,17 @@ public class InitFaceVerifyRequest extends Request {
             this.productCode = request.productCode;
             this.rarelyCharacters = request.rarelyCharacters;
             this.readImg = request.readImg;
+            this.retryCount = request.retryCount;
+            this.retryMode = request.retryMode;
             this.returnUrl = request.returnUrl;
             this.sceneId = request.sceneId;
+            this.strictAnswerMatch = request.strictAnswerMatch;
             this.suitableType = request.suitableType;
             this.uiCustomUrl = request.uiCustomUrl;
             this.userId = request.userId;
             this.validityDate = request.validityDate;
             this.videoEvidence = request.videoEvidence;
+            this.voluntaryCustomizedAnswers = request.voluntaryCustomizedAnswers;
             this.voluntaryCustomizedContent = request.voluntaryCustomizedContent;
         } 
 
@@ -659,14 +715,14 @@ public class InitFaceVerifyRequest extends Request {
         /**
          * <p>Specifies whether to enable strict face quality detection in the SDK. Valid values:</p>
          * <ul>
-         * <li><p><strong>Y</strong>: Enables strict face quality detection.</p>
+         * <li><p><strong>Y</strong>: Enabled.</p>
          * </li>
-         * <li><p><strong>N</strong>: Does not enable strict face quality detection. This is the default value.</p>
+         * <li><p><strong>N</strong> (default): Disabled.</p>
          * </li>
          * </ul>
          * <blockquote>
          * <ul>
-         * <li>If you enable this parameter, the SDK must integrate the <a href="https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/description-of-sdk-package-clipping">strict face quality detection module</a>. Affected by strict quality detection, the success rate of face scanning may decrease.</li>
+         * <li>If this parameter is enabled, the SDK must integrate the <a href="https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/description-of-sdk-package-clipping">strict face quality detection module</a>. Affected by strict quality detection, the success rate of face scanning may decrease.</li>
          * <li>Only Android SDK 2.3.24 and later are supported.</li>
          * </ul>
          * </blockquote>
@@ -694,7 +750,7 @@ public class InitFaceVerifyRequest extends Request {
 
         /**
          * <p>The date of birth on the ID document.</p>
-         * <p>This parameter is required when the <strong>CertType</strong> parameter is set to <strong>PASSPORT</strong> and the <strong>Mode</strong> parameter is set to <strong>3</strong>.</p>
+         * <p>This field is required when the <strong>CertType</strong> parameter is set to <strong>PASSPORT</strong> and the <strong>Mode</strong> parameter is set to <strong>3</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1993-10-10</p>
@@ -707,7 +763,7 @@ public class InitFaceVerifyRequest extends Request {
 
         /**
          * <p>The security token that you generate to prevent duplicate and tampered requests.</p>
-         * <p>If you specify this parameter, the <strong>CallbackToken</strong> field is displayed in the callback URL.</p>
+         * <p>If this parameter is specified, the <strong>CallbackToken</strong> field is displayed in the callback URL.</p>
          * 
          * <strong>example:</strong>
          * <p>NMjvQanQgplBSaEI0sL86WnQplB</p>
@@ -719,13 +775,13 @@ public class InitFaceVerifyRequest extends Request {
         }
 
         /**
-         * <p>The callback URL for authentication result notifications. The default callback request method is GET. The callback URL must start with <code>https</code>. After the authentication is completed, the platform invokes this URL and automatically appends the <code>certifyId</code> and <code>passed</code> fields. The value of the <code>passed</code> field is the subcode. Example: <code>https://www.aliyun.com?callbackToken=1000004826&amp;certifyId=shaxxxx&amp;passed=200</code>.</p>
+         * <p>The callback URL for authentication result notifications. By default, the callback request method is GET. The callback URL must start with <code>https</code>. After the authentication is completed, the platform calls this URL and automatically appends the <code>certifyId</code> and <code>passed</code> fields. The value of the <code>passed</code> field is the subcode. Example: <code>https://www.aliyun.com?callbackToken=1000004826&amp;certifyId=shaxxxx&amp;passed=200.</code></p>
          * <notice>
          * 
          * <ul>
-         * <li>The callback is triggered only when the authentication is completed, including both successful and failed authentications. If the authentication is abandoned, an abnormal break occurs, or the authentication is not performed, no notification is sent. We recommend that you invoke the query API operation to obtain the authentication details after you receive the callback notification if needed.</li>
-         * <li>The accessibility of the URL is verified before the API operation is invoked. If the URL does not support public network access, a 401 error is returned.</li>
-         * <li>The API operation must return HTTP status code 200 after the callback. Otherwise, a retry is triggered, and two callbacks are sent within 3 seconds.</li>
+         * <li>The callback is triggered only when the authentication is completed, regardless of whether it passes or fails. If the authentication is abandoned, breaks abnormally, or is not performed, no notification is sent. We recommend that you invoke the query operation to obtain the authentication details if needed after you receive the callback notification.</li>
+         * <li>The accessibility of this URL is verified before the API operation is invoked. If the URL does not support public network access, a 401 error is returned.</li>
+         * <li>The API operation must return HTTP status code 200 after the callback. Otherwise, a retry is triggered, and two callbacks are made within 3 seconds.</li>
          * </ul>
          * </notice>
          * 
@@ -741,13 +797,13 @@ public class InitFaceVerifyRequest extends Request {
         /**
          * <p>Specifies whether to enable the camera selection feature. Valid values:</p>
          * <ul>
-         * <li><p><strong>Y</strong>: Enables the feature.</p>
+         * <li><p><strong>Y</strong>: Enabled.</p>
          * </li>
-         * <li><p><strong>N</strong>: Does not enable the feature. This is the default value.</p>
+         * <li><p><strong>N</strong> (default): Disabled.</p>
          * </li>
          * </ul>
          * <blockquote>
-         * <p>This feature takes effect only in the PC integration mode. After this feature is enabled, users can select a camera for authentication.</p>
+         * <p>This feature takes effect only in the PC integration mode. After it is enabled, users can select a camera for authentication.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -784,8 +840,8 @@ public class InitFaceVerifyRequest extends Request {
         }
 
         /**
-         * <p>The type of the ID document.</p>
-         * <p>Only ID cards are supported. Set the value to IDENTITY_CARD.</p>
+         * <p>The type of the ID document.
+         * Currently, only ID cards are supported. Set the value to IDENTITY_CARD.</p>
          * 
          * <strong>example:</strong>
          * <p>IDENTITY_CARD</p>
@@ -797,10 +853,12 @@ public class InitFaceVerifyRequest extends Request {
         }
 
         /**
-         * <p><strong>[Deprecated]</strong></p>
-         * <p>The CertifyId of a previous successful ID Verification. The photo used in the previous authentication is used as the comparison photo.</p>
          * <blockquote>
-         * <p>You can specify only one of the following parameters to pass the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</p>
+         * <p>Warning: This parameter will be deprecated.</warning></p>
+         * </blockquote>
+         * <p>The CertifyId of a previously passed ID Verification session. The photo used in that session is used as the comparison photo.</p>
+         * <blockquote>
+         * <p>You can use only one of the following methods to pass the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -831,7 +889,7 @@ public class InitFaceVerifyRequest extends Request {
         }
 
         /**
-         * <p>The device type of the Web SDK. Valid values: <strong>WEB</strong> and <strong>H5</strong>.</p>
+         * <p>The device type for the Web SDK. Valid values: <strong>WEB</strong> and <strong>H5</strong>.</p>
          * <blockquote>
          * <p>Only Web SDK device types are supported.</p>
          * </blockquote>
@@ -846,7 +904,7 @@ public class InitFaceVerifyRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to allow face image cropping. By default, cropping is not allowed. Valid values:</p>
+         * <p>Specifies whether to allow face image cropping. By default, cropping is not allowed.</p>
          * <ul>
          * <li><p>T: Cropping is allowed.</p>
          * </li>
@@ -891,7 +949,7 @@ public class InitFaceVerifyRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable speech synthesis for H5 willingness authentication. Valid values: Y and N. Default value: Y.</p>
+         * <p>Specifies if speech synthesis is enabled for H5 willingness authentication. Valid values: Y and N. Default value: Y.</p>
          * 
          * <strong>example:</strong>
          * <p>Y</p>
@@ -903,8 +961,8 @@ public class InitFaceVerifyRequest extends Request {
         }
 
         /**
-         * <p>The encryption algorithm. Only the SM2 algorithm is supported.</p>
-         * <p>After encrypted transmission is enabled, you must pass the encrypted CertName and CertNo. For more information about encryption, see <a href="https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/description-of-parameter-encryption#task-2229332">Parameter encryption</a>.</p>
+         * <p>The encryption algorithm. Currently, only the SM2 algorithm is supported.</p>
+         * <p>After encrypted transmission is enabled, you must pass the encrypted CertName and CertNo. For more information about how to encrypt parameters, see <a href="https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/description-of-parameter-encryption#task-2229332">Parameter encryption description</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>SM2</p>
@@ -916,9 +974,9 @@ public class InitFaceVerifyRequest extends Request {
         }
 
         /**
-         * <p>The Base64-encoded image.</p>
+         * <p>The Base64-encoded string of the photo.</p>
          * <blockquote>
-         * <p>You can specify only one of the following parameters to pass the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</p>
+         * <p>You can use only one of the following methods to pass the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -931,9 +989,9 @@ public class InitFaceVerifyRequest extends Request {
         }
 
         /**
-         * <p>The URL of the image in OSS. Only authorized OSS image URLs are supported.</p>
+         * <p>The URL of the photo in OSS. Currently, only authorized OSS photo URLs are supported.</p>
          * <blockquote>
-         * <p>You can specify only one of the following parameters to pass the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</p>
+         * <p>You can use only one of the following methods to pass the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -946,10 +1004,10 @@ public class InitFaceVerifyRequest extends Request {
         }
 
         /**
-         * <p>The type of the Device Assistant tag. Set the value to <strong>DeviceRisk</strong>.</p>
+         * <p>The type of the Device Assistant tag. Valid value: <strong>DeviceRisk</strong>.</p>
          * <blockquote>
          * <ul>
-         * <li>Outputting Device Assistant tags incurs additional fees. For more information, see <a href="https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/face-guard">Value-added services</a>.</li>
+         * <li>Outputting Device Assistant tags incurs additional fees. For more information, see <a href="https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/face-guard">Paid value-added services</a>.</li>
          * <li>If you do not need to output Device Assistant tags, you can leave this parameter empty or do not pass it.</li>
          * </ul>
          * </blockquote>
@@ -966,8 +1024,8 @@ public class InitFaceVerifyRequest extends Request {
         /**
          * <p>Specifies whether to display the I Have Completed Authentication button on the H5 downgrade page after authentication is completed. Valid values:</p>
          * <ul>
-         * <li><strong>Y</strong>: Displays the button.</li>
-         * <li><strong>N</strong> (default): Hides the button.</li>
+         * <li><strong>Y</strong>: Enabled.</li>
+         * <li><strong>N</strong> (default): Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1016,7 +1074,7 @@ public class InitFaceVerifyRequest extends Request {
         }
 
         /**
-         * <p>The method to obtain the passport NFC verification elements. Valid values:</p>
+         * <p>The method to obtain the NFC verification elements of a passport. Valid values:</p>
          * <ul>
          * <li><p><strong>1</strong>: User input. The end user manually enters the ID document element information by using the UI provided by the Alibaba Cloud SDK.</p>
          * </li>
@@ -1041,18 +1099,18 @@ public class InitFaceVerifyRequest extends Request {
          * <blockquote>
          * <p>Only the following liveness detection types are supported. Custom actions or combinations are not supported.</p>
          * </blockquote>
-         * <p>Description
+         * <p>Note
          * Only the following liveness detection types are supported. Custom actions or combinations are not supported.</p>
          * <ul>
          * <li><p><strong>LIVENESS</strong> (default): Blinking.</p>
          * </li>
-         * <li><p><strong>PHOTINUS_LIVENESS</strong>: Blinking and colorful light reflection.</p>
+         * <li><p><strong>PHOTINUS_LIVENESS</strong>: Blinking and colorful light.</p>
          * </li>
-         * <li><p><strong>MULTI_ACTION</strong>: Blinking and head turning (the order is random).</p>
+         * <li><p><strong>MULTI_ACTION</strong>: Blinking and head turning (the order of blinking and head turning is random).</p>
          * </li>
-         * <li><p><strong>MOVE_ACTION</strong> (recommended): Moving closer or farther and blinking.</p>
+         * <li><p><strong>MOVE_ACTION</strong> (recommended): Moving closer and farther, and blinking.</p>
          * </li>
-         * <li><p><strong>MOVE_PHOTINUS</strong>: Moving closer or farther and colorful light reflection.</p>
+         * <li><p><strong>MOVE_PHOTINUS</strong>: Moving closer and farther, and colorful light.</p>
          * </li>
          * </ul>
          * <blockquote>
@@ -1077,11 +1135,11 @@ public class InitFaceVerifyRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to intercept the request when multiple faces are detected on the terminal. Valid values:</p>
+         * <p>Specifies whether to block the request when multiple faces are detected on the terminal. Valid values:</p>
          * <ul>
-         * <li><p><strong>Y</strong>: Intercepts the request. The client prompts the user to scan the face again.</p>
+         * <li><p><strong>Y</strong>: Blocked. The client prompts the user to scan the face again.</p>
          * </li>
-         * <li><p><strong>N</strong> (default): Does not intercept the request. The largest face in the face scanning screen is sent to the server for security detection.</p>
+         * <li><p><strong>N</strong> (default): Not blocked. The largest face in the scanning screen is sent to the server for security detection.</p>
          * </li>
          * </ul>
          * 
@@ -1097,7 +1155,7 @@ public class InitFaceVerifyRequest extends Request {
         /**
          * <p>The name of the authorized OSS bucket.</p>
          * <blockquote>
-         * <p>You can specify only one of the following parameters to pass the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</p>
+         * <p>You can use only one of the following methods to pass the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1112,7 +1170,7 @@ public class InitFaceVerifyRequest extends Request {
         /**
          * <p>The name of the object in the authorized OSS bucket.</p>
          * <blockquote>
-         * <p>You can specify only one of the following parameters to pass the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</p>
+         * <p>You can use only one of the following methods to pass the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1126,7 +1184,7 @@ public class InitFaceVerifyRequest extends Request {
 
         /**
          * <p>The unique identifier of the merchant request.</p>
-         * <p>The value is a 32-character alphanumeric string. The first few characters are a custom abbreviation of the merchant, the middle part can be a period of time, and the last part can be a random or incremental sequence.</p>
+         * <p>The value is a 32-character alphanumeric string. The first few characters are a custom abbreviation of the merchant, the middle part can be a time period, and the last part can be a random or incremental sequence.</p>
          * 
          * <strong>example:</strong>
          * <p>e0c34a77f5ac40a5aa5e6ed20c353888</p>
@@ -1138,20 +1196,20 @@ public class InitFaceVerifyRequest extends Request {
         }
 
         /**
-         * <p>The downgrade configuration when WebRTC or WebAssembly is incompatible during mobile H5 authentication. Valid values:</p>
+         * <p>The downgrade configuration when WebRTC or WebAssembly is incompatible during mobile H5 authentication.</p>
          * <ul>
          * <li><p><strong>keep</strong>: Downgrade is not supported. The result is directly returned.</p>
          * </li>
-         * <li><p><strong>url</strong> (default): Downgrade is supported. The authentication URL is returned. The user opens or switches to a browser by using this URL for authentication.</p>
+         * <li><p><strong>url</strong> (default): Downgrade is supported. The authentication URL is returned. The user can use this URL to open or switch browsers for authentication.</p>
          * </li>
          * <li><p><strong>video</strong>: Downgrade is supported. The system camera is used to record a 3- to 5-second blinking video for authentication.</p>
          * </li>
          * </ul>
          * <blockquote>
-         * <p>When the downgrade mode is set to video, the following features become invalid and product security is reduced. We recommend that you configure this mode only for security scenarios.</p>
+         * <p>When the downgrade mode is set to video, the following features become invalid and product security is reduced. We recommend that you configure this mode only for secure scenarios.</p>
          * <ul>
          * <li>The liveness detection type setting does not take effect.</li>
-         * <li>The VideoEvidence feature is not supported.</li>
+         * <li>The video evidence feature (VideoEvidence) is not supported.</li>
          * </ul>
          * </blockquote>
          * 
@@ -1184,9 +1242,9 @@ public class InitFaceVerifyRequest extends Request {
         /**
          * <p>Specifies whether to enable the rare character mode. Valid values:</p>
          * <ul>
-         * <li><p><strong>Y</strong>: Enables the mode. Before authentication, an information input box appears. The user must enter the name with rare characters and the ID card number, and agree to the agreement before the authentication process starts.</p>
+         * <li><p><strong>Y</strong>: Enabled. Before authentication, an information input box appears. The user must enter the name with rare characters and the ID card number, and agree to the agreement before starting the authentication process.</p>
          * </li>
-         * <li><p><strong>N</strong>: Does not enable the mode. This is the default value.</p>
+         * <li><p><strong>N</strong> (default): Disabled.</p>
          * </li>
          * </ul>
          * 
@@ -1200,15 +1258,15 @@ public class InitFaceVerifyRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to read the ID document photo. Valid values:</p>
+         * <p>Specifies whether to read the photo on the ID document. Valid values:</p>
          * <ul>
-         * <li><p><strong>Y</strong>: Reads the photo.</p>
+         * <li><p><strong>Y</strong>: Read.</p>
          * </li>
-         * <li><p><strong>N</strong>: Does not read the photo.</p>
+         * <li><p><strong>N</strong>: Do not read.</p>
          * </li>
          * </ul>
          * <blockquote>
-         * <p>If you need to use the face photo from the ID document in subsequent authentication steps, we recommend that you set this parameter to Y.</p>
+         * <p>If the face photo on the ID document is required in subsequent authentication steps, we recommend that you set this parameter to Y.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1221,7 +1279,31 @@ public class InitFaceVerifyRequest extends Request {
         }
 
         /**
-         * <p>The redirect URL for the merchant business page.</p>
+         * <p>The number of retries for willingness authentication.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
+         */
+        public Builder retryCount(String retryCount) {
+            this.putQueryParameter("RetryCount", retryCount);
+            this.retryCount = retryCount;
+            return this;
+        }
+
+        /**
+         * <p>The H5 retry mode for willingness authentication.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>RETRY_CURRENT</p>
+         */
+        public Builder retryMode(String retryMode) {
+            this.putQueryParameter("RetryMode", retryMode);
+            this.retryMode = retryMode;
+            return this;
+        }
+
+        /**
+         * <p>The destination URL to which the user is redirected after the authentication process on the merchant&quot;s business page.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://www.aliyun.com">www.aliyun.com</a></p>
@@ -1245,16 +1327,28 @@ public class InitFaceVerifyRequest extends Request {
         }
 
         /**
-         * <p>The age-friendly configuration parameter. This parameter takes effect for each authentication request. You can select different parameters for each authentication request based on the business property, customer distribution, and operation attribute of your app. The following options are available. Default value: 0.</p>
+         * <p>Specifies whether to enable the strict answer matching mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Y</p>
+         */
+        public Builder strictAnswerMatch(String strictAnswerMatch) {
+            this.putQueryParameter("StrictAnswerMatch", strictAnswerMatch);
+            this.strictAnswerMatch = strictAnswerMatch;
+            return this;
+        }
+
+        /**
+         * <p>The age-friendly configuration parameter. This parameter takes effect for each authentication request. You can select different parameters for each authentication request based on the business property, customer distribution, and operation attributes of your app, including the following options. Default value: 0.</p>
          * <ul>
-         * <li><p><strong>0</strong>: Disables the age-friendly pattern for the current authentication request.</p>
+         * <li><p><strong>0</strong>: Disabled. The age-friendly pattern is not enabled for the current authentication request.</p>
          * </li>
-         * <li><p><strong>1</strong>: Enables the age-friendly pattern for the current authentication request.</p>
+         * <li><p><strong>1</strong>: Enabled. The age-friendly pattern is enabled for the current authentication request.</p>
          * </li>
-         * <li><p><strong>2</strong>: Allows the user to select the pattern.</p>
+         * <li><p><strong>2</strong>: User selection.</p>
          * </li>
          * </ul>
-         * <p>The end user can select the authentication pattern. The product guide page provides two authentication entries: Start Authentication and Senior Authentication Pattern. When the user selects Senior Authentication Pattern, the system enters the age-friendly pattern.</p>
+         * <p>End users can select the authentication pattern. The product guide page provides two authentication entries: Start Authentication and Senior pattern. When a user selects Senior pattern, the system enters the age-friendly pattern.</p>
          * <blockquote>
          * <ul>
          * <li>The age-friendly parameter takes effect only when the liveness detection type <strong>Model</strong> is set to <strong>LIVENESS</strong> or <strong>MULTI_ACTION</strong>.</li>
@@ -1284,7 +1378,7 @@ public class InitFaceVerifyRequest extends Request {
         }
 
         /**
-         * <p>The custom user ID in the customer business. Make sure that the ID is unique.</p>
+         * <p>The custom user ID in the customer&quot;s business system. Make sure that the ID is unique.</p>
          * 
          * <strong>example:</strong>
          * <p>123456789</p>
@@ -1297,7 +1391,7 @@ public class InitFaceVerifyRequest extends Request {
 
         /**
          * <p>The expiration date of the ID document.</p>
-         * <p>This parameter is required when the <strong>CertType</strong> parameter is set to <strong>PASSPORT</strong> and the <strong>Mode</strong> parameter is set to <strong>3</strong>.</p>
+         * <p>This field is required when the <strong>CertType</strong> parameter is set to <strong>PASSPORT</strong> and the <strong>Mode</strong> parameter is set to <strong>3</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>2039-06-10</p>
@@ -1311,13 +1405,13 @@ public class InitFaceVerifyRequest extends Request {
         /**
          * <p>Specifies whether to enable video evidence. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: Enables video evidence.</p>
+         * <li><p><strong>true</strong>: Enabled.</p>
          * </li>
-         * <li><p><strong>false</strong>: Does not enable video evidence. This is the default value.</p>
+         * <li><p><strong>false</strong> (default): Disabled.</p>
          * </li>
          * </ul>
          * <blockquote>
-         * <p>Because video files are large, the system discards video files to prioritize the transmission of necessary authentication images when the network is unstable. We recommend that you set your business to weakly depend on videos.</p>
+         * <p>Because video files are large, the system drops video files to prioritize the transmission of necessary authentication images when the network is unstable. We recommend that you set video evidence as a weak dependency in your business.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1330,11 +1424,23 @@ public class InitFaceVerifyRequest extends Request {
         }
 
         /**
+         * <p>The custom answers for the Q&amp;A mode in willingness authentication.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;I agree&quot;]</p>
+         */
+        public Builder voluntaryCustomizedAnswers(String voluntaryCustomizedAnswers) {
+            this.putQueryParameter("VoluntaryCustomizedAnswers", voluntaryCustomizedAnswers);
+            this.voluntaryCustomizedAnswers = voluntaryCustomizedAnswers;
+            return this;
+        }
+
+        /**
          * <p>The custom willingness content. This parameter is required when personalized settings are enabled. The value is a JSON string of a string list.</p>
          * <ul>
-         * <li><p>In the read-along scenario: The content cannot exceed 60 Chinese characters (excluding punctuation marks), and the list contains only one element.</p>
+         * <li><p>Read-after-me scenario: The content cannot exceed 60 Chinese characters (excluding punctuation marks), and the list contains only one element.</p>
          * </li>
-         * <li><p>In the Q&amp;A scenario: You can configure up to three questions. Each question cannot exceed 30 Chinese characters, and each question is an element in the list.</p>
+         * <li><p>Q&amp;A scenario: You can configure up to three questions. Each question cannot exceed 30 Chinese characters, and each question is an element in the list.</p>
          * </li>
          * </ul>
          * 

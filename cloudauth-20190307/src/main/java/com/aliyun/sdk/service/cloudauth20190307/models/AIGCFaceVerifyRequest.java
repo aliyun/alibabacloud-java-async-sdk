@@ -226,7 +226,7 @@ public class AIGCFaceVerifyRequest extends Request {
         }
 
         /**
-         * <p>The custom unique business identifier on the customer\&quot;s server, which is used for subsequent troubleshooting. The value can be up to 32 characters in length and can contain letters and digits. Make sure that the value is unique.</p>
+         * <p>The custom unique business identifier on the customer&quot;s server, which is used for subsequent troubleshooting. The value can be up to 32 characters in length and can contain letters and digits. Make sure that the value is unique.</p>
          * 
          * <strong>example:</strong>
          * <p>e0c34a77f5ac40a5aa5e6ed20c353888</p>

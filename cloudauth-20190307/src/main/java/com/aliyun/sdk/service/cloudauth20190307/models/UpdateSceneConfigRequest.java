@@ -94,7 +94,7 @@ public class UpdateSceneConfigRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;faceCompareMode\&quot;:\&quot;AUTHORITY\&quot;,\&quot;certConfigs\&quot;:[{\&quot;index\&quot;:0,\&quot;model\&quot;:\&quot;ENROLL\&quot;}],\&quot;screenEvidence\&quot;:false}</p>
+         * <p>{&quot;faceCompareMode&quot;:&quot;AUTHORITY&quot;,&quot;certConfigs&quot;:[{&quot;index&quot;:0,&quot;model&quot;:&quot;ENROLL&quot;}],&quot;screenEvidence&quot;:false}</p>
          */
         public Builder config(String config) {
             this.putBodyParameter("config", config);

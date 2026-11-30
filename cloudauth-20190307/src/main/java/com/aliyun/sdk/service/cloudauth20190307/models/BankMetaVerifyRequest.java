@@ -182,8 +182,8 @@ public class BankMetaVerifyRequest extends Request {
         /**
          * <p>The bank card number.</p>
          * <ul>
-         * <li>If ParamType is set to normal, enter the bank card number in plaintext.</li>
-         * <li>If ParamType is set to md5, enter all digits of the card number except the last 6 in plaintext, followed by the MD5 hash (32-character lowercase) of the last 6 digits.</li>
+         * <li>If paramType is set to normal, enter the bank card number in plaintext.</li>
+         * <li>If paramType is set to md5, enter all digits of the card number except the last 6 digits in plaintext, followed by the MD5 hash (32-bit lowercase) of the last 6 digits.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -198,9 +198,9 @@ public class BankMetaVerifyRequest extends Request {
         /**
          * <p>The ID card number.</p>
          * <ul>
-         * <li>This parameter is required when ProductType is set to BANK_CARD_3_META.</li>
-         * <li>If ParamType is set to normal, enter the ID card number in plaintext.</li>
-         * <li>If ParamType is set to md5, enter the first 6 digits of the ID card number in plaintext, followed by the date of birth encrypted with MD5 (32-character lowercase MD5 hash), followed by the last 4 digits of the ID card number.</li>
+         * <li>This parameter is required if ProductType is set to BANK_CARD_3_META.</li>
+         * <li>If paramType is set to normal, enter the ID card number in plaintext.</li>
+         * <li>If paramType is set to md5, enter the first 6 digits of the ID card number in plaintext, followed by the MD5 hash (32-bit lowercase) of the birth date, and then the last 4 digits of the ID card number in plaintext.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -227,9 +227,9 @@ public class BankMetaVerifyRequest extends Request {
         /**
          * <p>The mobile phone number.</p>
          * <ul>
-         * <li>This parameter is required when ProductType is set to BANK_CARD_4_META.</li>
-         * <li>If ParamType is set to normal, enter the mobile phone number in plaintext.</li>
-         * <li>If ParamType is set to md5, enter the MD5 hash (32-character lowercase) of the mobile phone number.</li>
+         * <li>This parameter is required if ProductType is set to BANK_CARD_4_META.</li>
+         * <li>If paramType is set to normal, enter the mobile phone number in plaintext.</li>
+         * <li>If paramType is set to md5, enter the MD5 hash (32-bit lowercase) of the mobile phone number.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -242,9 +242,9 @@ public class BankMetaVerifyRequest extends Request {
         }
 
         /**
-         * <p>The parameter type.</p>
+         * <p>The parameter type. Valid values:</p>
          * <ul>
-         * <li>normal: no encryption.</li>
+         * <li>normal: No encryption.</li>
          * <li>md5: MD5 encryption.</li>
          * </ul>
          * 
@@ -258,11 +258,11 @@ public class BankMetaVerifyRequest extends Request {
         }
 
         /**
-         * <p>The product type.</p>
+         * <p>The product type. Valid values:</p>
          * <ul>
-         * <li>BANK_CARD_2_META: verifies the bank card number and name.</li>
-         * <li>BANK_CARD_3_META: verifies the bank card number, name, and ID card number.</li>
-         * <li>BANK_CARD_4_META: verifies the bank card number, name, ID card number, and mobile phone number.</li>
+         * <li>BANK_CARD_2_META: Verifies the bank card number and name.</li>
+         * <li>BANK_CARD_3_META: Verifies the bank card number, name, and ID card number.</li>
+         * <li>BANK_CARD_4_META: Verifies the bank card number, name, ID card number, and mobile phone number.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -277,12 +277,12 @@ public class BankMetaVerifyRequest extends Request {
         /**
          * <p>The name.</p>
          * <ul>
-         * <li>If ParamType is set to normal, enter the name in plaintext.</li>
-         * <li>If ParamType is set to md5, enter the first character of the name encrypted with MD5 (32-character lowercase MD5 hash) followed by the remaining characters of the name in plaintext.</li>
+         * <li>If paramType is set to normal, enter the name in plaintext.</li>
+         * <li>If paramType is set to md5, enter the MD5 hash (32-bit lowercase) of the first character of the name followed by the rest of the name in plaintext.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>张*</p>
+         * <p>Zhang*</p>
          */
         public Builder userName(String userName) {
             this.putQueryParameter("UserName", userName);
@@ -291,7 +291,7 @@ public class BankMetaVerifyRequest extends Request {
         }
 
         /**
-         * <p>VERIFY_BANK_CARD: the bank card verification mode. Verifies whether the bank card number matches the user\&quot;s real name, ID card number, and mobile phone number.</p>
+         * <p>The verification mode. Set the value to VERIFY_BANK_CARD, which indicates the bank card authentication mode. This mode checks whether the provided bank card number matches the real name, ID card number, and mobile phone number of the user.</p>
          * 
          * <strong>example:</strong>
          * <p>VERIFY_BANK_CARD</p>
