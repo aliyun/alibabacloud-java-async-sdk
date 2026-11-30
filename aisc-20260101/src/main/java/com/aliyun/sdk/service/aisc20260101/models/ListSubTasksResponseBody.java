@@ -191,7 +191,7 @@ public class ListSubTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.</p>
+             * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.</p>
              * 
              * <strong>example:</strong>
              * <p>dispatched</p>
@@ -224,7 +224,7 @@ public class ListSubTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the policy corresponding to the check item. This field is used only by health check items.</p>
+             * <p>The policy ID corresponding to the check item. This field is used only by the health check item.</p>
              * 
              * <strong>example:</strong>
              * <p>1001</p>
@@ -320,7 +320,7 @@ public class ListSubTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.</p>
+             * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.</p>
              * 
              * <strong>example:</strong>
              * <p>strategyId=1001</p>
@@ -353,7 +353,7 @@ public class ListSubTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the policy corresponding to the check item. This field is used only by health check items.</p>
+             * <p>The policy ID corresponding to the check item. This field is used only by the health check item.</p>
              * 
              * <strong>example:</strong>
              * <p>1001</p>
@@ -449,7 +449,7 @@ public class ListSubTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.</p>
+             * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.</p>
              * 
              * <strong>example:</strong>
              * <p>mcp check task created, detector not implemented yet</p>
@@ -482,7 +482,7 @@ public class ListSubTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the policy corresponding to the check item. This field is used only by health check items.</p>
+             * <p>The policy ID corresponding to the check item. This field is used only by the health check item.</p>
              * 
              * <strong>example:</strong>
              * <p>1001</p>
@@ -578,7 +578,7 @@ public class ListSubTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.</p>
+             * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.</p>
              * 
              * <strong>example:</strong>
              * <p>memory check task created, detector not implemented yet</p>
@@ -611,7 +611,7 @@ public class ListSubTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the policy corresponding to the check item. This field is used only by health check items.</p>
+             * <p>The policy ID corresponding to the check item. This field is used only by the health check item.</p>
              * 
              * <strong>example:</strong>
              * <p>1001</p>
@@ -707,7 +707,7 @@ public class ListSubTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.</p>
+             * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.</p>
              * 
              * <strong>example:</strong>
              * <p>session check task created, detector not implemented yet</p>
@@ -740,7 +740,7 @@ public class ListSubTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the policy corresponding to the check item. This field is used only by health check items.</p>
+             * <p>The policy ID corresponding to the check item. This field is used only by the health check item.</p>
              * 
              * <strong>example:</strong>
              * <p>1001</p>
@@ -836,7 +836,7 @@ public class ListSubTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.</p>
+             * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.</p>
              * 
              * <strong>example:</strong>
              * <p>dispatched</p>
@@ -869,7 +869,7 @@ public class ListSubTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the policy corresponding to the check item. This field is used only by health check items.</p>
+             * <p>The policy ID corresponding to the check item. This field is used only by the health check item.</p>
              * 
              * <strong>example:</strong>
              * <p>1001</p>
@@ -965,7 +965,7 @@ public class ListSubTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.</p>
+             * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.</p>
              * 
              * <strong>example:</strong>
              * <p>submitted</p>
@@ -998,7 +998,7 @@ public class ListSubTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the policy corresponding to the check item. This field is used only by health check items.</p>
+             * <p>The policy ID corresponding to the check item. This field is used only by the health check item.</p>
              * 
              * <strong>example:</strong>
              * <p>1001</p>
@@ -1149,7 +1149,7 @@ public class ListSubTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The result of the MCP check item. If the detector is not connected, the result defaults to success.</p>
+             * <p>The result of the MCP detection check item. If the detector is not integrated, the result defaults to success.</p>
              */
             public Builder mcpCheck(McpCheck mcpCheck) {
                 this.mcpCheck = mcpCheck;
@@ -2162,7 +2162,7 @@ public class ListSubTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the check result. Valid values:</p>
+             * <p>The result type of the check. Valid values:</p>
              * <ul>
              * <li><strong>0</strong>: No risk.</li>
              * <li><strong>1</strong>: Risk detected.</li>
@@ -2190,11 +2190,27 @@ public class ListSubTasksResponseBody extends TeaModel {
      * <p>ListSubTasksResponseBody</p>
      */
     public static class SkillCheckResult extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("EnReportUrl")
+        private String enReportUrl;
+
+        @com.aliyun.core.annotation.NameInMap("EnRiskName")
+        private String enRiskName;
+
         @com.aliyun.core.annotation.NameInMap("RiskInfo")
         private java.util.List<RiskInfo> riskInfo;
 
+        @com.aliyun.core.annotation.NameInMap("Score")
+        private Integer score;
+
+        @com.aliyun.core.annotation.NameInMap("ZhReportUrl")
+        private String zhReportUrl;
+
         private SkillCheckResult(Builder builder) {
+            this.enReportUrl = builder.enReportUrl;
+            this.enRiskName = builder.enRiskName;
             this.riskInfo = builder.riskInfo;
+            this.score = builder.score;
+            this.zhReportUrl = builder.zhReportUrl;
         }
 
         public static Builder builder() {
@@ -2206,27 +2222,107 @@ public class ListSubTasksResponseBody extends TeaModel {
         }
 
         /**
+         * @return enReportUrl
+         */
+        public String getEnReportUrl() {
+            return this.enReportUrl;
+        }
+
+        /**
+         * @return enRiskName
+         */
+        public String getEnRiskName() {
+            return this.enRiskName;
+        }
+
+        /**
          * @return riskInfo
          */
         public java.util.List<RiskInfo> getRiskInfo() {
             return this.riskInfo;
         }
 
+        /**
+         * @return score
+         */
+        public Integer getScore() {
+            return this.score;
+        }
+
+        /**
+         * @return zhReportUrl
+         */
+        public String getZhReportUrl() {
+            return this.zhReportUrl;
+        }
+
         public static final class Builder {
+            private String enReportUrl; 
+            private String enRiskName; 
             private java.util.List<RiskInfo> riskInfo; 
+            private Integer score; 
+            private String zhReportUrl; 
 
             private Builder() {
             } 
 
             private Builder(SkillCheckResult model) {
+                this.enReportUrl = model.enReportUrl;
+                this.enRiskName = model.enRiskName;
                 this.riskInfo = model.riskInfo;
+                this.score = model.score;
+                this.zhReportUrl = model.zhReportUrl;
             } 
+
+            /**
+             * <p>The temporary download URL for the English report of the Skill package.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://skill-">https://skill-</a>****</p>
+             */
+            public Builder enReportUrl(String enReportUrl) {
+                this.enReportUrl = enReportUrl;
+                return this;
+            }
+
+            /**
+             * <p>The English risk name of the Skill package.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Medium-Risk Skill</p>
+             */
+            public Builder enRiskName(String enRiskName) {
+                this.enRiskName = enRiskName;
+                return this;
+            }
 
             /**
              * <p>The file check risk information.</p>
              */
             public Builder riskInfo(java.util.List<RiskInfo> riskInfo) {
                 this.riskInfo = riskInfo;
+                return this;
+            }
+
+            /**
+             * <p>The check score of the Skill package.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>95</p>
+             */
+            public Builder score(Integer score) {
+                this.score = score;
+                return this;
+            }
+
+            /**
+             * <p>The temporary download URL for the Chinese report of the Skill package.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://skill-">https://skill-</a>****</p>
+             */
+            public Builder zhReportUrl(String zhReportUrl) {
+                this.zhReportUrl = zhReportUrl;
                 return this;
             }
 
@@ -2290,7 +2386,7 @@ public class ListSubTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The check results of the comprehensive health check task, which provides the status and description for each check item.</p>
+             * <p>The check result of the full check task, which provides the status and description for each check item.</p>
              */
             public Builder fullCheckResult(FullCheckResult fullCheckResult) {
                 this.fullCheckResult = fullCheckResult;
@@ -2443,7 +2539,7 @@ public class ListSubTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The display name of the agent. It is parsed from the application information based on the target of the subtask. This field is empty if the application record is missing.</p>
+             * <p>The display name of the agent. It is parsed from the application information based on the subtask target. This field is empty if the application record is missing.</p>
              * 
              * <strong>example:</strong>
              * <p>agent-01</p>
@@ -2465,7 +2561,7 @@ public class ListSubTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The millisecond-level timestamp when the subtask finishes execution. This field is empty if the subtask has not finished.</p>
+             * <p>The timestamp in milliseconds when the subtask finishes. This field is empty if the subtask has not finished.</p>
              * 
              * <strong>example:</strong>
              * <p>1764036120000</p>
@@ -2476,7 +2572,7 @@ public class ListSubTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The millisecond-level timestamp when the subtask starts execution. This field is empty if the subtask has not started.</p>
+             * <p>The timestamp in milliseconds when the subtask starts. This field is empty if the subtask has not started.</p>
              * 
              * <strong>example:</strong>
              * <p>1764036000000</p>
@@ -2613,7 +2709,7 @@ public class ListSubTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of entries returned on the current page.</p>
+             * <p>The number of entries displayed on the current page.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
