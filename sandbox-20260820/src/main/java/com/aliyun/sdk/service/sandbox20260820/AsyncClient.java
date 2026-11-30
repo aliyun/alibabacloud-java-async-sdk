@@ -32,6 +32,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateCustomDomainResponse> createCustomDomain(CreateCustomDomainRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Creates a snapshot for a sandbox in a snapshot-ready state under a specified team. This operation is supported only by the micro-sandbox runtime. The name parameter is optional. If omitted, an unnamed snapshot is created. The combination of the short name and tag must be unique within the same team. A 409 error is returned if a conflict occurs. The request is not rejected in advance due to the OTS projection state. The backend determines whether a snapshot can be created. The snapshot details are returned upon success.</p>
+     * 
+     * @param request the request parameters of CreateSnapshot  CreateSnapshotRequest
+     * @return CreateSnapshotResponse
+     */
+    CompletableFuture<CreateSnapshotResponse> createSnapshot(CreateSnapshotRequest request);
+
+    /**
      * @param request the request parameters of CreateTeam  CreateTeamRequest
      * @return CreateTeamResponse
      */
@@ -81,6 +90,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DeleteQuotaResponse
      */
     CompletableFuture<DeleteQuotaResponse> deleteQuota(DeleteQuotaRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes a snapshot in a specified team. The teamID parameter is required. If the snapshot is still in use by a sandbox restored from it, a 409 error is returned. If the snapshot does not exist or has been deleted, a 404 error is returned. Expired snapshots that still exist can be deleted. The source sandbox or source template is not deleted.</p>
+     * 
+     * @param request the request parameters of DeleteSnapshot  DeleteSnapshotRequest
+     * @return DeleteSnapshotResponse
+     */
+    CompletableFuture<DeleteSnapshotResponse> deleteSnapshot(DeleteSnapshotRequest request);
 
     /**
      * @param request the request parameters of DeleteTeam  DeleteTeamRequest
@@ -161,6 +179,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetResourceUsageResponse> getResourceUsage(GetResourceUsageRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Queries the details of a snapshot in a specified team by snapshot ID. The team ID is required. The snapshot must belong to the specified team, and must not be soft-deleted or expired. Otherwise, a 404 error is returned.</p>
+     * 
+     * @param request the request parameters of GetSnapshot  GetSnapshotRequest
+     * @return GetSnapshotResponse
+     */
+    CompletableFuture<GetSnapshotResponse> getSnapshot(GetSnapshotRequest request);
+
+    /**
      * @param request the request parameters of GetTeam  GetTeamRequest
      * @return GetTeamResponse
      */
@@ -195,6 +222,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListQuotaResponse
      */
     CompletableFuture<ListQuotaResponse> listQuota(ListQuotaRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Lists snapshots that are visible to the current account, not soft-deleted, and not expired. You can filter the snapshots by teamID, source sandbox sandboxID, name, resource group resourceGroupID, and resource tags. The default value of maxResults is 20, and the maximum value is 100. nextToken is a keyset cursor. resourceGroupID cannot be used without teamID. totalCount may be omitted when filtering by name.</p>
+     * 
+     * @param request the request parameters of ListSnapshots  ListSnapshotsRequest
+     * @return ListSnapshotsResponse
+     */
+    CompletableFuture<ListSnapshotsResponse> listSnapshots(ListSnapshotsRequest request);
 
     /**
      * @param request the request parameters of ListTeams  ListTeamsRequest
