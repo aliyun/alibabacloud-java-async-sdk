@@ -67,7 +67,10 @@ public class RefreshLoginTokenResponseBody extends TeaModel {
         } 
 
         /**
-         * LoginToken.
+         * <p>The logon credential.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>v12369636c721ba6b3ddb1683341016775c3f63e4d0e78f120f9a0544ed826b7af7daf747c402f0d0730b52f451b70****</p>
          */
         public Builder loginToken(String loginToken) {
             this.loginToken = loginToken;
@@ -75,7 +78,10 @@ public class RefreshLoginTokenResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>419F31B9-1FDF-5644-ABA3-D00026FA****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

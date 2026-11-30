@@ -172,7 +172,10 @@ public class FindIdpListByLoginIdentifierRequest extends Request {
         } 
 
         /**
-         * AvailableFeatures.
+         * <p>The features supported by the client.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;Business&quot;:&quot;1&quot;}</p>
          */
         public Builder availableFeatures(java.util.Map<String, String> availableFeatures) {
             String availableFeaturesShrink = shrink(availableFeatures, "AvailableFeatures", "json");
@@ -182,7 +185,10 @@ public class FindIdpListByLoginIdentifierRequest extends Request {
         }
 
         /**
-         * ClientChannel.
+         * <p>The custom client identifier used to distinguish different applications.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>pc</p>
          */
         public Builder clientChannel(String clientChannel) {
             this.putBodyParameter("ClientChannel", clientChannel);
@@ -191,7 +197,10 @@ public class FindIdpListByLoginIdentifierRequest extends Request {
         }
 
         /**
-         * ClientId.
+         * <p>The custom unique ID of the client.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>370b56f8-2812-4b6c-bfa6-2560791c****</p>
          */
         public Builder clientId(String clientId) {
             this.putBodyParameter("ClientId", clientId);
@@ -200,7 +209,10 @@ public class FindIdpListByLoginIdentifierRequest extends Request {
         }
 
         /**
-         * ClientIp.
+         * <p>The IP address of the client.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>22.21.XX.XX</p>
          */
         public Builder clientIp(String clientIp) {
             this.putQueryParameter("ClientIp", clientIp);
@@ -209,7 +221,10 @@ public class FindIdpListByLoginIdentifierRequest extends Request {
         }
 
         /**
-         * ClientOS.
+         * <p>The operating system of the client.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>windows_&quot;Windows 10 Enterprise&quot; 10.0 (Build 14393)</p>
          */
         public Builder clientOS(String clientOS) {
             this.putBodyParameter("ClientOS", clientOS);
@@ -218,7 +233,10 @@ public class FindIdpListByLoginIdentifierRequest extends Request {
         }
 
         /**
-         * ClientVersion.
+         * <p>The client version of the application.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2.0.1-D-20211008.101607</p>
          */
         public Builder clientVersion(String clientVersion) {
             this.putBodyParameter("ClientVersion", clientVersion);
@@ -227,6 +245,7 @@ public class FindIdpListByLoginIdentifierRequest extends Request {
         }
 
         /**
+         * <p>The enterprise identifier.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -239,7 +258,7 @@ public class FindIdpListByLoginIdentifierRequest extends Request {
         }
 
         /**
-         * SupportTypes.
+         * <p>The supported logon types.</p>
          */
         public Builder supportTypes(java.util.List<String> supportTypes) {
             this.putBodyParameter("SupportTypes", supportTypes);
@@ -248,7 +267,10 @@ public class FindIdpListByLoginIdentifierRequest extends Request {
         }
 
         /**
-         * Uuid.
+         * <p>The unique identifier of the client. If you use the Wuying client, you can view this parameter in the About dialog box on the client logon page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2943802884B27030B6759F9132B2****</p>
          */
         public Builder uuid(String uuid) {
             this.putBodyParameter("Uuid", uuid);

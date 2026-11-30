@@ -44,6 +44,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetStsTokenResponse> getStsToken(GetStsTokenRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>A logon credential (LoginToken) is valid for 8 hours. If the end user does not log off from the client within 8 hours, the client must refresh the logon credential.</p>
+     * 
      * @param request the request parameters of RefreshLoginToken  RefreshLoginTokenRequest
      * @return RefreshLoginTokenResponse
      */

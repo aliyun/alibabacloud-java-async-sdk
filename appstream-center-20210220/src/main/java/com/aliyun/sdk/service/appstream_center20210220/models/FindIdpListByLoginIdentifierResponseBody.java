@@ -119,7 +119,7 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
         } 
 
         /**
-         * IdpInfos.
+         * <p>The identity provider information.</p>
          */
         public Builder idpInfos(java.util.List<IdpInfos> idpInfos) {
             this.idpInfos = idpInfos;
@@ -127,7 +127,7 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
         }
 
         /**
-         * OfficeSiteInfo.
+         * <p>The queried office network information.</p>
          */
         public Builder officeSiteInfo(OfficeSiteInfo officeSiteInfo) {
             this.officeSiteInfo = officeSiteInfo;
@@ -135,7 +135,7 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
         }
 
         /**
-         * PopRegionConfig.
+         * <p>The central service request URL, used for service high availability scenarios.</p>
          */
         public Builder popRegionConfig(java.util.Map<String, String> popRegionConfig) {
             this.popRegionConfig = popRegionConfig;
@@ -143,7 +143,10 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
         }
 
         /**
-         * ProfileRegion.
+         * <p>The site to which the account belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn_hangzhou</p>
          */
         public Builder profileRegion(String profileRegion) {
             this.profileRegion = profileRegion;
@@ -151,7 +154,10 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AD2D0761-1FE5-549D-B169-D3F8D19C****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +165,7 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
         }
 
         /**
-         * TenantAliasInfo.
+         * <p>The enterprise identifier information.</p>
          */
         public Builder tenantAliasInfo(TenantAliasInfo tenantAliasInfo) {
             this.tenantAliasInfo = tenantAliasInfo;
@@ -316,7 +322,10 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
             } 
 
             /**
-             * AccountType.
+             * <p>The account type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>simple</p>
              */
             public Builder accountType(String accountType) {
                 this.accountType = accountType;
@@ -324,7 +333,10 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
             }
 
             /**
-             * Cookies.
+             * <p>The cookies that the client needs to write to the application to implement in-app single sign-on by using cookies.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>null</p>
              */
             public Builder cookies(String cookies) {
                 this.cookies = cookies;
@@ -332,7 +344,10 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
             }
 
             /**
-             * IdpId.
+             * <p>The configuration ID of the identity provider to which the user belongs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>idp-hlyexfvwert9m8****</p>
              */
             public Builder idpId(String idpId) {
                 this.idpId = idpId;
@@ -340,7 +355,10 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
             }
 
             /**
-             * IdpName.
+             * <p>The name of the user identity provider.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DingTalk</p>
              */
             public Builder idpName(String idpName) {
                 this.idpName = idpName;
@@ -348,7 +366,10 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
             }
 
             /**
-             * IdpNameEN.
+             * <p>The English name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>wy-simple</p>
              */
             public Builder idpNameEN(String idpNameEN) {
                 this.idpNameEN = idpNameEN;
@@ -356,7 +377,10 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
             }
 
             /**
-             * IdpProvider.
+             * <p>The resource provider to which the application belongs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DingTalk</p>
              */
             public Builder idpProvider(String idpProvider) {
                 this.idpProvider = idpProvider;
@@ -364,7 +388,10 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
             }
 
             /**
-             * JumpSwitch.
+             * <p>Specifies whether to redirect to the browser for logon.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder jumpSwitch(String jumpSwitch) {
                 this.jumpSwitch = jumpSwitch;
@@ -372,7 +399,10 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
             }
 
             /**
-             * SsoProtocol.
+             * <p>The SSO protocol type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SAML</p>
              */
             public Builder ssoProtocol(String ssoProtocol) {
                 this.ssoProtocol = ssoProtocol;
@@ -380,7 +410,7 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
             }
 
             /**
-             * SsoServiceUrl.
+             * <p>The SSO service URL.</p>
              */
             public Builder ssoServiceUrl(String ssoServiceUrl) {
                 this.ssoServiceUrl = ssoServiceUrl;
@@ -512,7 +542,10 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
             } 
 
             /**
-             * AccessType.
+             * <p>The allowed network connectivity for the client.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>INTERNET</p>
              */
             public Builder accessType(String accessType) {
                 this.accessType = accessType;
@@ -520,7 +553,10 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
             }
 
             /**
-             * OfficeSiteId.
+             * <p>The office network ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-shanghai+dir-448204****</p>
              */
             public Builder officeSiteId(String officeSiteId) {
                 this.officeSiteId = officeSiteId;
@@ -528,7 +564,10 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
             }
 
             /**
-             * PreferVpcAccess.
+             * <p>Specifies whether to prefer VPC access.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder preferVpcAccess(Boolean preferVpcAccess) {
                 this.preferVpcAccess = preferVpcAccess;
@@ -536,7 +575,10 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
             }
 
             /**
-             * ProviderId.
+             * <p>The BID of the account to which the office network belongs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>26842</p>
              */
             public Builder providerId(String providerId) {
                 this.providerId = providerId;
@@ -544,7 +586,10 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
             }
 
             /**
-             * RegionId.
+             * <p>The region ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou</p>
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
@@ -552,7 +597,7 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
             }
 
             /**
-             * SsoServiceUrl.
+             * <p>The SSO service URL.</p>
              */
             public Builder ssoServiceUrl(String ssoServiceUrl) {
                 this.ssoServiceUrl = ssoServiceUrl;
@@ -560,7 +605,10 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
             }
 
             /**
-             * VpcAccessAddress.
+             * <p>The VPC access address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>db.example.com</p>
              */
             public Builder vpcAccessAddress(String vpcAccessAddress) {
                 this.vpcAccessAddress = vpcAccessAddress;
@@ -666,7 +714,10 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
             } 
 
             /**
-             * AccessType.
+             * <p>The allowed network connectivity for the client.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>INTERNET</p>
              */
             public Builder accessType(String accessType) {
                 this.accessType = accessType;
@@ -674,7 +725,10 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
             }
 
             /**
-             * IsLoginByCipherParam.
+             * <p>Specifies whether to use ciphertext parameters for logon.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder isLoginByCipherParam(String isLoginByCipherParam) {
                 this.isLoginByCipherParam = isLoginByCipherParam;
@@ -682,7 +736,10 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
             }
 
             /**
-             * PreferVpcAccess.
+             * <p>Specifies whether to prefer VPC access.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder preferVpcAccess(Boolean preferVpcAccess) {
                 this.preferVpcAccess = preferVpcAccess;
@@ -690,7 +747,10 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
             }
 
             /**
-             * TenantAlias.
+             * <p>The enterprise identifier.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Or09****</p>
              */
             public Builder tenantAlias(String tenantAlias) {
                 this.tenantAlias = tenantAlias;
@@ -698,7 +758,10 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
             }
 
             /**
-             * VpcAccessAddress.
+             * <p>The VPC access address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>client.example.com</p>
              */
             public Builder vpcAccessAddress(String vpcAccessAddress) {
                 this.vpcAccessAddress = vpcAccessAddress;

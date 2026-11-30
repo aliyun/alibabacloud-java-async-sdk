@@ -67,7 +67,10 @@ public class GetStsTokenResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CCF92035-6231-5ABB-930E-1E003C32****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -75,7 +78,7 @@ public class GetStsTokenResponseBody extends TeaModel {
         }
 
         /**
-         * StsTokenModel.
+         * <p>The details of the temporary identity credential.</p>
          */
         public Builder stsTokenModel(StsTokenModel stsTokenModel) {
             this.stsTokenModel = stsTokenModel;
@@ -193,7 +196,10 @@ public class GetStsTokenResponseBody extends TeaModel {
             } 
 
             /**
-             * EndUserId.
+             * <p>The end user ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>alice</p>
              */
             public Builder endUserId(String endUserId) {
                 this.endUserId = endUserId;
@@ -201,7 +207,10 @@ public class GetStsTokenResponseBody extends TeaModel {
             }
 
             /**
-             * LoginToken.
+             * <p>The logon token.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>v185fdd7f6d39fa7861981639366085772e150a390a5bb7b43c4e62440d94fc392b945770e1596cebe90085ce0af4d****</p>
              */
             public Builder loginToken(String loginToken) {
                 this.loginToken = loginToken;
@@ -209,7 +218,10 @@ public class GetStsTokenResponseBody extends TeaModel {
             }
 
             /**
-             * ProfileRegion.
+             * <p>The region where the user profile is stored.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn_hangzhou</p>
              */
             public Builder profileRegion(String profileRegion) {
                 this.profileRegion = profileRegion;
@@ -217,7 +229,10 @@ public class GetStsTokenResponseBody extends TeaModel {
             }
 
             /**
-             * SessionId.
+             * <p>The logon session ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>be4be09e-cd00-4b4c-add7-11b4d8****</p>
              */
             public Builder sessionId(String sessionId) {
                 this.sessionId = sessionId;
@@ -225,7 +240,10 @@ public class GetStsTokenResponseBody extends TeaModel {
             }
 
             /**
-             * StsToken.
+             * <p>The temporary identity credential.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sts****</p>
              */
             public Builder stsToken(String stsToken) {
                 this.stsToken = stsToken;
@@ -233,7 +251,10 @@ public class GetStsTokenResponseBody extends TeaModel {
             }
 
             /**
-             * TenantId.
+             * <p>The tenant ID (Alibaba Cloud account UID).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>105552640689****</p>
              */
             public Builder tenantId(Long tenantId) {
                 this.tenantId = tenantId;
