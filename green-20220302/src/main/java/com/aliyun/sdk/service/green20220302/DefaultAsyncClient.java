@@ -407,6 +407,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of MultiModalAsyncCancel  MultiModalAsyncCancelRequest
+     * @return MultiModalAsyncCancelResponse
+     */
+    @Override
+    public CompletableFuture<MultiModalAsyncCancelResponse> multiModalAsyncCancel(MultiModalAsyncCancelRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("MultiModalAsyncCancel").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(MultiModalAsyncCancelResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<MultiModalAsyncCancelResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of MultiModalGuard  MultiModalGuardRequest
      * @return MultiModalGuardResponse
      */

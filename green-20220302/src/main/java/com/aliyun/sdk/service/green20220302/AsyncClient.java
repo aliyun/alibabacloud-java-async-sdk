@@ -162,6 +162,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     ResponseIterable<MultiModalAgentSSEResponseBody> multiModalAgentSSEWithResponseIterable(MultiModalAgentSSERequest request);
 
     /**
+     * @param request the request parameters of MultiModalAsyncCancel  MultiModalAsyncCancelRequest
+     * @return MultiModalAsyncCancelResponse
+     */
+    CompletableFuture<MultiModalAsyncCancelResponse> multiModalAsyncCancel(MultiModalAsyncCancelRequest request);
+
+    /**
      * @param request the request parameters of MultiModalGuard  MultiModalGuardRequest
      * @return MultiModalGuardResponse
      */
