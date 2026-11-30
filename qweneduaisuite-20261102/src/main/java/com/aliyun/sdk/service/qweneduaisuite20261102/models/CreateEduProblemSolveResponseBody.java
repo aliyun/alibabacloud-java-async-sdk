@@ -145,10 +145,10 @@ public class CreateEduProblemSolveResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The API data identifier.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
-         * <p>change_batch</p>
+         * <p>QUESTION_UNAVAILABLE</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -156,7 +156,7 @@ public class CreateEduProblemSolveResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the response is the final full snapshot. This value is fixed to true in the complete event.</p>
+         * <p>Specifies whether the response is the final full snapshot. This value is always true in the complete event.</p>
          */
         public Builder finished(Boolean finished) {
             this.finished = finished;
@@ -164,7 +164,7 @@ public class CreateEduProblemSolveResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The current list of complete question results.</p>
+         * <p>The current list of complete problem results.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -172,10 +172,10 @@ public class CreateEduProblemSolveResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The actual message returned by the request.</p>
+         * <p>The error description. This field is used only for display and troubleshooting purposes.</p>
          * 
          * <strong>example:</strong>
-         * <p>ok</p>
+         * <p>The image content is not a question or cannot be recognized</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -194,10 +194,10 @@ public class CreateEduProblemSolveResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of the question resolution result. Valid values:</p>
+         * <p>The type of the problem-solving result. Valid values:</p>
          * <ul>
-         * <li>single: A single question.</li>
-         * <li>multiple: Multiple questions.</li>
+         * <li>single: Single problem.</li>
+         * <li>multiple: Multiple problems.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -296,12 +296,12 @@ public class CreateEduProblemSolveResponseBody extends TeaModel {
             /**
              * <p>The thinking status. Valid values:</p>
              * <ul>
-             * <li>processing: The thinking process is in progress.</li>
-             * <li>complete: The thinking process is complete.</li>
+             * <li>processing: Processing.</li>
+             * <li>complete: Complete.</li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>200</p>
+             * <p>processing</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -407,10 +407,10 @@ public class CreateEduProblemSolveResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The complete question resolution content in Markdown format, including the deduction process and the final result.</p>
+             * <p>The complete problem-solving content in Markdown format, including the deduction process and the final result.</p>
              * 
              * <strong>example:</strong>
-             * <p>{}</p>
+             * <p>Complete problem-solving process in Markdown format, including deduction steps and the final result</p>
              */
             public Builder content(String content) {
                 this.content = content;
@@ -418,7 +418,7 @@ public class CreateEduProblemSolveResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URL of the unique image for the current question. The URL may be time-sensitive. If the question is not associated with an image resource and no request URL is available for fallback, an empty string is returned.</p>
+             * <p>The URL of the unique image for the current question. This URL may be time-sensitive. If the question is not associated with an image resource and no request URL is available for fallback, this value is an empty string.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://xxx.jpg">https://xxx.jpg</a></p>
@@ -429,7 +429,7 @@ public class CreateEduProblemSolveResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The question identifier. The value is the question title, such as Question 1. The server does not return a separate title field. If the downstream service does not provide a question title, which is always the case in single-question scenarios, titles such as Question 1 and Question 2 are generated in the order of the questions.</p>
+             * <p>The question identifier. The value is the question title, such as Question 1. The server does not return a separate title field. If the downstream service does not provide a question title, which is always the case for single-question scenarios, titles such as Question 1 and Question 2 are generated in sequence.</p>
              * 
              * <strong>example:</strong>
              * <p>50a10e43a33e36179e355556d319ebd5</p>
@@ -442,12 +442,12 @@ public class CreateEduProblemSolveResponseBody extends TeaModel {
             /**
              * <p>The current question status. Valid values:</p>
              * <ul>
-             * <li>processing: The question is being processed.</li>
-             * <li>complete: The question processing is complete.</li>
+             * <li>processing: Processing.</li>
+             * <li>complete: Complete.</li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>200</p>
+             * <p>complete</p>
              */
             public Builder status(String status) {
                 this.status = status;

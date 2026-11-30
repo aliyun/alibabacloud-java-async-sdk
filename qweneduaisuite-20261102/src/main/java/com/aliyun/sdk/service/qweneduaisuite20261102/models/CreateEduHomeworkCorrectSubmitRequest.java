@@ -101,7 +101,7 @@ public class CreateEduHomeworkCorrectSubmitRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to correct the image distortion.</p>
+         * <p>Specifies whether to correct the image distortion. Default value: true. If you set this parameter to false, the image is not corrected, and the result coordinates are still based on dewarpUrl.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -113,7 +113,7 @@ public class CreateEduHomeworkCorrectSubmitRequest extends Request {
         }
 
         /**
-         * <p>The Base64-encoded image.</p>
+         * <p>The Base64-encoded image data, without the data: prefix and MIME declaration.</p>
          * 
          * <strong>example:</strong>
          * <p>/9j/4AAQSkZJRgABAQAASABIAAD/4QCMRXhpZgAATU0AK...</p>
@@ -125,7 +125,7 @@ public class CreateEduHomeworkCorrectSubmitRequest extends Request {
         }
 
         /**
-         * <p>The URL of the image.</p>
+         * <p>The image URL.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://xxx/xxx.jpg">https://xxx/xxx.jpg</a></p>
@@ -137,7 +137,7 @@ public class CreateEduHomeworkCorrectSubmitRequest extends Request {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The request ID provided by the caller. A UUID is recommended.</p>
          * 
          * <strong>example:</strong>
          * <p>019F593F-D6EE-5F44-819A-6CDA127D1637</p>
