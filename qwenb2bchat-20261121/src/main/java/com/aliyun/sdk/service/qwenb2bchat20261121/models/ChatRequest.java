@@ -54,6 +54,20 @@ public class ChatRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String xRequestId;
 
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("communication")
+    @com.aliyun.core.annotation.Validation(required = true)
+    private Communication communication;
+
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("data")
+    @com.aliyun.core.annotation.Validation(required = true)
+    private Data data;
+
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("params")
+    private Params params;
+
     private ChatRequest(Builder builder) {
         super(builder);
         this.accept = builder.accept;
@@ -64,6 +78,9 @@ public class ChatRequest extends Request {
         this.xGWSignature = builder.xGWSignature;
         this.xGWTimestamp = builder.xGWTimestamp;
         this.xRequestId = builder.xRequestId;
+        this.communication = builder.communication;
+        this.data = builder.data;
+        this.params = builder.params;
     }
 
     public static Builder builder() {
@@ -135,6 +152,27 @@ public class ChatRequest extends Request {
         return this.xRequestId;
     }
 
+    /**
+     * @return communication
+     */
+    public Communication getCommunication() {
+        return this.communication;
+    }
+
+    /**
+     * @return data
+     */
+    public Data getData() {
+        return this.data;
+    }
+
+    /**
+     * @return params
+     */
+    public Params getParams() {
+        return this.params;
+    }
+
     public static final class Builder extends Request.Builder<ChatRequest, Builder> {
         private String accept; 
         private String xDashScopeSSE; 
@@ -144,6 +182,9 @@ public class ChatRequest extends Request {
         private String xGWSignature; 
         private String xGWTimestamp; 
         private String xRequestId; 
+        private Communication communication; 
+        private Data data; 
+        private Params params; 
 
         private Builder() {
             super();
@@ -159,10 +200,13 @@ public class ChatRequest extends Request {
             this.xGWSignature = request.xGWSignature;
             this.xGWTimestamp = request.xGWTimestamp;
             this.xRequestId = request.xRequestId;
+            this.communication = request.communication;
+            this.data = request.data;
+            this.params = request.params;
         } 
 
         /**
-         * <p>可选。完整 JSON 可传 application/json，SSE 可传 text/event-stream。客户端必须在正文中以布尔值 params.responseStreaming 指定响应格式。</p>
+         * <p>The response media types accepted by the client.</p>
          * 
          * <strong>example:</strong>
          * <p>application/json</p>
@@ -174,7 +218,7 @@ public class ChatRequest extends Request {
         }
 
         /**
-         * <p>可选。enable 表示 SSE。每次请求须在正文中显式填写布尔参数 params.responseStreaming。本头不替代 X-GW-Protocol 或 X-GW 签名。</p>
+         * <p>The compatible SSE selection header.</p>
          * 
          * <strong>example:</strong>
          * <p>enable</p>
@@ -186,7 +230,7 @@ public class ChatRequest extends Request {
         }
 
         /**
-         * <p>必填，服务方发放的业务网关 AK，用于识别租户和业务凭据，不是用于 POP 鉴权的阿里云 AK。每次只传一个非空值；业务 SK 只在客户端用于计算签名，不随请求发送。</p>
+         * <p>The AccessKey ID of the business gateway.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -199,7 +243,7 @@ public class ChatRequest extends Request {
         }
 
         /**
-         * <p>必填，每次尝试唯一且非空的随机串，例如 UUID；不可重放旧签名。重试重新生成 nonce、时间戳及签名。</p>
+         * <p>The random string used for each call.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -212,7 +256,7 @@ public class ChatRequest extends Request {
         }
 
         /**
-         * <p>本文小驼峰请求与响应必须显式传 aliyun-roa，且只传一次。省略选择旧协议，不能直接照搬小驼峰正文。此头不参与业务 HMAC，不代替 POP 鉴权或 X-GW-* 业务签名。</p>
+         * <p>Specifies the back-to-origin protocol for lower camel case. Set it to aliyun-roa. If omitted, the legacy protocol is used. This header does not participate in HMAC signing.</p>
          * 
          * <strong>example:</strong>
          * <p>aliyun-roa</p>
@@ -224,7 +268,7 @@ public class ChatRequest extends Request {
         }
 
         /**
-         * <p>必填，使用业务网关 SK 计算的 64 位小写十六进制 HMAC-SHA256。六段按 LF 连接且无末尾换行：METHOD、PATH、CANONICAL_QUERY、BODY_SHA256_HEX、TIMESTAMP、NONCE。原始 query 按 &amp; 分项去空、字典序排序，不 decode/re-encode；正文按实际发送的 UTF-8 字节摘要。具体双签名示例见接口说明。</p>
+         * <p>The HMAC-SHA256 lowercase hexadecimal signature calculated based on the actual request bytes.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -237,7 +281,7 @@ public class ChatRequest extends Request {
         }
 
         /**
-         * <p>必填，当前 Unix 毫秒时间戳的数字字符串；有效时间窗按凭据配置。签名规范串与本头使用完全相同的字符串。每次重试重新生成时间戳、nonce 和签名。</p>
+         * <p>The current Unix timestamp in milliseconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -250,7 +294,7 @@ public class ChatRequest extends Request {
         }
 
         /**
-         * <p>必填，恰好一个，须与 communication.requestId 完全一致。格式 [A-Za-z0-9._:-]{1,128}，不得用保留前缀 gw-ingress-。例如 chat-20261118-001；这是业务关联号，不保证重复请求只执行一次。</p>
+         * <p>The business request ID, which must be exactly the same as communication.requestId.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -262,6 +306,35 @@ public class ChatRequest extends Request {
             return this;
         }
 
+        /**
+         * <p>The required object that carries the business request ID, customer session, and history ownership. The business application or user identity is provided according to credential binding or delegation rules. It is not a container for POP system UIDs.</p>
+         * <p>This parameter is required.</p>
+         */
+        public Builder communication(Communication communication) {
+            this.putBodyParameter("communication", communication);
+            this.communication = communication;
+            return this;
+        }
+
+        /**
+         * <p>The required object that only accepts messages. No default value.</p>
+         * <p>This parameter is required.</p>
+         */
+        public Builder data(Data data) {
+            this.putBodyParameter("data", data);
+            this.data = data;
+            return this;
+        }
+
+        /**
+         * <p>The optional business parameter object, which cannot be null. responseStreaming selects the response format, and historyOwner is filled in communication. Agent extensions forward JSON values and are used only when explicitly agreed upon by the selected agent. The extension types, allowed values, default values, and combination constraints are subject to the integration conventions of the selected agent.</p>
+         */
+        public Builder params(Params params) {
+            this.putBodyParameter("params", params);
+            this.params = params;
+            return this;
+        }
+
         @Override
         public ChatRequest build() {
             return new ChatRequest(this);
@@ -269,4 +342,698 @@ public class ChatRequest extends Request {
 
     } 
 
+    /**
+     * 
+     * {@link ChatRequest} extends {@link TeaModel}
+     *
+     * <p>ChatRequest</p>
+     */
+    public static class UserInfo extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("deviceId")
+        @com.aliyun.core.annotation.Validation(maxLength = 256)
+        private String deviceId;
+
+        @com.aliyun.core.annotation.NameInMap("userId")
+        private String userId;
+
+        @com.aliyun.core.annotation.NameInMap("userIp")
+        private String userIp;
+
+        @com.aliyun.core.annotation.NameInMap("userName")
+        private String userName;
+
+        private UserInfo(Builder builder) {
+            this.deviceId = builder.deviceId;
+            this.userId = builder.userId;
+            this.userIp = builder.userIp;
+            this.userName = builder.userName;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static UserInfo create() {
+            return builder().build();
+        }
+
+        /**
+         * @return deviceId
+         */
+        public String getDeviceId() {
+            return this.deviceId;
+        }
+
+        /**
+         * @return userId
+         */
+        public String getUserId() {
+            return this.userId;
+        }
+
+        /**
+         * @return userIp
+         */
+        public String getUserIp() {
+            return this.userIp;
+        }
+
+        /**
+         * @return userName
+         */
+        public String getUserName() {
+            return this.userName;
+        }
+
+        public static final class Builder {
+            private String deviceId; 
+            private String userId; 
+            private String userIp; 
+            private String userName; 
+
+            private Builder() {
+            } 
+
+            private Builder(UserInfo model) {
+                this.deviceId = model.deviceId;
+                this.userId = model.userId;
+                this.userIp = model.userIp;
+                this.userName = model.userName;
+            } 
+
+            /**
+             * <p>The optional string, up to 256 UTF-16 code units. Null is not accepted. Passing an empty string for plain text requests can pass gateway verification. If the current turn or history messages contain media, it must be a non-blank string without control characters when provided. Omit it when not in use. Example: device-001.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>device-001</p>
+             */
+            public Builder deviceId(String deviceId) {
+                this.deviceId = deviceId;
+                return this;
+            }
+
+            /**
+             * <p>This field can always be omitted. If omitted, the user remains anonymous and user memory is not enabled. It does not automatically become required when user mapping is configured. If explicitly provided, it is verified according to the user binding or delegation rules of the business credentials. It is not an Alibaba Cloud UID. It must be non-empty, up to 256 characters long, and contain no leading or trailing whitespace or control characters. Example: user-001.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>user-001</p>
+             */
+            public Builder userId(String userId) {
+                this.userId = userId;
+                return this;
+            }
+
+            /**
+             * <p>The optional string. If omitted, no value is added. It is the business user IP declared by the customer and is not used to replace the trusted source IP identified by the gateway. Empty strings are allowed, but null is not accepted. Example: 192.0.2.10.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>192.0.2.10</p>
+             */
+            public Builder userIp(String userIp) {
+                this.userIp = userIp;
+                return this;
+            }
+
+            /**
+             * <p>The optional string. If omitted, no value is added. Empty strings are allowed, but null is not accepted. Example: Sample User.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Sample User</p>
+             */
+            public Builder userName(String userName) {
+                this.userName = userName;
+                return this;
+            }
+
+            public UserInfo build() {
+                return new UserInfo(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ChatRequest} extends {@link TeaModel}
+     *
+     * <p>ChatRequest</p>
+     */
+    public static class Communication extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("appId")
+        private String appId;
+
+        @com.aliyun.core.annotation.NameInMap("appScene")
+        private String appScene;
+
+        @com.aliyun.core.annotation.NameInMap("historyOwner")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String historyOwner;
+
+        @com.aliyun.core.annotation.NameInMap("requestId")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String requestId;
+
+        @com.aliyun.core.annotation.NameInMap("sessionId")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String sessionId;
+
+        @com.aliyun.core.annotation.NameInMap("userInfo")
+        private UserInfo userInfo;
+
+        private Communication(Builder builder) {
+            this.appId = builder.appId;
+            this.appScene = builder.appScene;
+            this.historyOwner = builder.historyOwner;
+            this.requestId = builder.requestId;
+            this.sessionId = builder.sessionId;
+            this.userInfo = builder.userInfo;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Communication create() {
+            return builder().build();
+        }
+
+        /**
+         * @return appId
+         */
+        public String getAppId() {
+            return this.appId;
+        }
+
+        /**
+         * @return appScene
+         */
+        public String getAppScene() {
+            return this.appScene;
+        }
+
+        /**
+         * @return historyOwner
+         */
+        public String getHistoryOwner() {
+            return this.historyOwner;
+        }
+
+        /**
+         * @return requestId
+         */
+        public String getRequestId() {
+            return this.requestId;
+        }
+
+        /**
+         * @return sessionId
+         */
+        public String getSessionId() {
+            return this.sessionId;
+        }
+
+        /**
+         * @return userInfo
+         */
+        public UserInfo getUserInfo() {
+            return this.userInfo;
+        }
+
+        public static final class Builder {
+            private String appId; 
+            private String appScene; 
+            private String historyOwner; 
+            private String requestId; 
+            private String sessionId; 
+            private UserInfo userInfo; 
+
+            private Builder() {
+            } 
+
+            private Builder(Communication model) {
+                this.appId = model.appId;
+                this.appScene = model.appScene;
+                this.historyOwner = model.historyOwner;
+                this.requestId = model.requestId;
+                this.sessionId = model.sessionId;
+                this.userInfo = model.userInfo;
+            } 
+
+            /**
+             * <p>The conditionally required field, which depends on the application authorization of the business credentials. It can be omitted for fixed applications. If provided, it must match the bound value. In delegation scenarios, provide it according to the authorization. The identity value must be non-empty, up to 256 characters long, and contain no leading or trailing whitespace or control characters. Example: example-app.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example-app</p>
+             */
+            public Builder appId(String appId) {
+                this.appId = appId;
+                return this;
+            }
+
+            /**
+             * <p>The optional string. If omitted, no value is added, and it is passed as is. Empty strings are allowed, but null or non-string values are not accepted. Example: customer-service. It is not used as a trusted authentication identity.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>customer-service</p>
+             */
+            public Builder appScene(String appScene) {
+                this.appScene = appScene;
+                return this;
+            }
+
+            /**
+             * <p>The required field for each turn, which must be GATEWAY or CLIENT. It is case-sensitive and has no default value. For GATEWAY, pass only the <code>user</code> message for the current turn. For CLIENT, pass the paired <code>user</code> and <code>assistant</code> history and the <code>user</code> message for the current turn. It cannot be switched after the first determination; otherwise, a 409 error is returned. It can only be placed in communication.historyOwner, not at the top level or in params.</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>GATEWAY</p>
+             */
+            public Builder historyOwner(String historyOwner) {
+                this.historyOwner = historyOwner;
+                return this;
+            }
+
+            /**
+             * <p>The required field, which must be exactly the same as X-Request-Id. It must match the pattern [A-Za-z0-9._:-]{1,128} and must not use the gw-ingress- prefix. Example: chat-20261118-001. It is used for correlation and is not an execution deduplication token.</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>chat-20261118-001</p>
+             */
+            public Builder requestId(String requestId) {
+                this.requestId = requestId;
+                return this;
+            }
+
+            /**
+             * <p>The required field. The session ID created by the customer, which must match the pattern [A-Za-z0-9._:-]{1,512}. Example: conversation-001. Reuse it to continue the conversation in the same session, and keep the same identity and historyOwner. No default value. It is different from the business user ID, order number, or service instance ID.</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>conversation-001</p>
+             */
+            public Builder sessionId(String sessionId) {
+                this.sessionId = sessionId;
+                return this;
+            }
+
+            /**
+             * <p>The optional object. If omitted, the user identity remains anonymous. It does not become required simply because user mapping is configured. Explicit user values are verified according to credential binding or delegation rules. Other fields are optional context.</p>
+             */
+            public Builder userInfo(UserInfo userInfo) {
+                this.userInfo = userInfo;
+                return this;
+            }
+
+            public Communication build() {
+                return new Communication(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ChatRequest} extends {@link TeaModel}
+     *
+     * <p>ChatRequest</p>
+     */
+    public static class Messages extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("content")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private Object content;
+
+        @com.aliyun.core.annotation.NameInMap("role")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String role;
+
+        private Messages(Builder builder) {
+            this.content = builder.content;
+            this.role = builder.role;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Messages create() {
+            return builder().build();
+        }
+
+        /**
+         * @return content
+         */
+        public Object getContent() {
+            return this.content;
+        }
+
+        /**
+         * @return role
+         */
+        public String getRole() {
+            return this.role;
+        }
+
+        public static final class Builder {
+            private Object content; 
+            private String role; 
+
+            private Builder() {
+            } 
+
+            private Builder(Messages model) {
+                this.content = model.content;
+                this.role = model.role;
+            } 
+
+            /**
+             * <p>The required field. For text, you can directly pass a string or use a content block with type=text and fill in the text field. When image input is enabled, use a content block with type=image_url and fill in the imageUrl field. Image references can be non-empty strings or objects containing only url. The value must be an HTTPS image URL accessible to the service or a complete Base64 data URL. The compatible type=image and the identically named image field are supported. For each block, fill in only the type and the corresponding content field. The <code>assistant</code> history only accepts text. If you have confirmed that the agent in use has the file input capability enabled, provide the file URL according to the integration conventions of the agent. For image examples, see Appendix A.</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Hello, please introduce today&quot;s technology news</p>
+             */
+            public Builder content(Object content) {
+                this.content = content;
+                return this;
+            }
+
+            /**
+             * <p>The required field, which can only be user or assistant. It is case-sensitive. Both hosting modes end with the <code>user</code> message for the current turn. system, tool, unknown roles, or two consecutive <code>user</code> messages are not accepted. The <code>assistant</code> history can only contain text.</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>user</p>
+             */
+            public Builder role(String role) {
+                this.role = role;
+                return this;
+            }
+
+            public Messages build() {
+                return new Messages(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ChatRequest} extends {@link TeaModel}
+     *
+     * <p>ChatRequest</p>
+     */
+    public static class Data extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("messages")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private java.util.List<Messages> messages;
+
+        private Data(Builder builder) {
+            this.messages = builder.messages;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Data create() {
+            return builder().build();
+        }
+
+        /**
+         * @return messages
+         */
+        public java.util.List<Messages> getMessages() {
+            return this.messages;
+        }
+
+        public static final class Builder {
+            private java.util.List<Messages> messages; 
+
+            private Builder() {
+            } 
+
+            private Builder(Data model) {
+                this.messages = model.messages;
+            } 
+
+            /**
+             * <p>The required non-empty array. For GATEWAY, there is exactly one <code>user</code> message for the current turn per round. For CLIENT, there are zero to multiple complete pairs of <code>user</code> and <code>assistant</code> history, followed by the <code>user</code> message for the current turn. The number of history entries is limited by the tenant policy. Each message can only have role and content.</p>
+             * <p>This parameter is required.</p>
+             */
+            public Builder messages(java.util.List<Messages> messages) {
+                this.messages = messages;
+                return this;
+            }
+
+            public Data build() {
+                return new Data(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ChatRequest} extends {@link TeaModel}
+     *
+     * <p>ChatRequest</p>
+     */
+    public static class Params extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("debug")
+        private Object debug;
+
+        @com.aliyun.core.annotation.NameInMap("deepthink")
+        private String deepthink;
+
+        @com.aliyun.core.annotation.NameInMap("directAgent")
+        private String directAgent;
+
+        @com.aliyun.core.annotation.NameInMap("enableTextImageMixed")
+        private Boolean enableTextImageMixed;
+
+        @com.aliyun.core.annotation.NameInMap("maxTokens")
+        private Integer maxTokens;
+
+        @com.aliyun.core.annotation.NameInMap("outputAudio")
+        private Boolean outputAudio;
+
+        @com.aliyun.core.annotation.NameInMap("responseStreaming")
+        private Boolean responseStreaming;
+
+        @com.aliyun.core.annotation.NameInMap("temperature")
+        private Float temperature;
+
+        @com.aliyun.core.annotation.NameInMap("topP")
+        private Float topP;
+
+        private Params(Builder builder) {
+            this.debug = builder.debug;
+            this.deepthink = builder.deepthink;
+            this.directAgent = builder.directAgent;
+            this.enableTextImageMixed = builder.enableTextImageMixed;
+            this.maxTokens = builder.maxTokens;
+            this.outputAudio = builder.outputAudio;
+            this.responseStreaming = builder.responseStreaming;
+            this.temperature = builder.temperature;
+            this.topP = builder.topP;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Params create() {
+            return builder().build();
+        }
+
+        /**
+         * @return debug
+         */
+        public Object getDebug() {
+            return this.debug;
+        }
+
+        /**
+         * @return deepthink
+         */
+        public String getDeepthink() {
+            return this.deepthink;
+        }
+
+        /**
+         * @return directAgent
+         */
+        public String getDirectAgent() {
+            return this.directAgent;
+        }
+
+        /**
+         * @return enableTextImageMixed
+         */
+        public Boolean getEnableTextImageMixed() {
+            return this.enableTextImageMixed;
+        }
+
+        /**
+         * @return maxTokens
+         */
+        public Integer getMaxTokens() {
+            return this.maxTokens;
+        }
+
+        /**
+         * @return outputAudio
+         */
+        public Boolean getOutputAudio() {
+            return this.outputAudio;
+        }
+
+        /**
+         * @return responseStreaming
+         */
+        public Boolean getResponseStreaming() {
+            return this.responseStreaming;
+        }
+
+        /**
+         * @return temperature
+         */
+        public Float getTemperature() {
+            return this.temperature;
+        }
+
+        /**
+         * @return topP
+         */
+        public Float getTopP() {
+            return this.topP;
+        }
+
+        public static final class Builder {
+            private Object debug; 
+            private String deepthink; 
+            private String directAgent; 
+            private Boolean enableTextImageMixed; 
+            private Integer maxTokens; 
+            private Boolean outputAudio; 
+            private Boolean responseStreaming; 
+            private Float temperature; 
+            private Float topP; 
+
+            private Builder() {
+            } 
+
+            private Builder(Params model) {
+                this.debug = model.debug;
+                this.deepthink = model.deepthink;
+                this.directAgent = model.directAgent;
+                this.enableTextImageMixed = model.enableTextImageMixed;
+                this.maxTokens = model.maxTokens;
+                this.outputAudio = model.outputAudio;
+                this.responseStreaming = model.responseStreaming;
+                this.temperature = model.temperature;
+                this.topP = model.topP;
+            } 
+
+            /**
+             * <p>The optional field. Use the exact string debug_level=DEBUG1 to request joint debugging diagnostics. When public diagnostic results are generated, they can be read in data.debug. Fields are allowed to be missing.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>debug_level=DEBUG1</p>
+             */
+            public Builder debug(Object debug) {
+                this.debug = debug;
+                return this;
+            }
+
+            /**
+             * <p>The optional string. The exact string true requests deep thinking. The string false or omission uses normal routing. The JSON Boolean value true does not enable deep thinking in the hub. Deep thinking also requires the corresponding capability to be enabled.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder deepthink(String deepthink) {
+                this.deepthink = deepthink;
+                return this;
+            }
+
+            /**
+             * <p>The optional string that selects the agent to use for the current turn. It must be an exact match for the authorization scope. It cannot be null, blank, or contain leading or trailing whitespace characters. If there is no authorization, a 403 DIRECT_AGENT_FORBIDDEN error is returned. Use med_qa for medical Q&amp;A with authorization and study_qa for learning Q&amp;A. If omitted, the default service processing method is used.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>med_qa</p>
+             */
+            public Builder directAgent(String directAgent) {
+                this.directAgent = directAgent;
+                return this;
+            }
+
+            /**
+             * <p>The optional Boolean value that controls text-and-image mixed output when enabled by the selected agent. The gateway retains and passes it down. The default behavior and supported card types are subject to the agent contract. Do not assume a unified default. Public messages and cards are still parsed according to mimeType and metaData.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder enableTextImageMixed(Boolean enableTextImageMixed) {
+                this.enableTextImageMixed = enableTextImageMixed;
+                return this;
+            }
+
+            /**
+             * <p>The optional field. The support status, range, default value, and combination constraints are determined by the selected agent. The gateway does not fabricate a unified default.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1024</p>
+             */
+            public Builder maxTokens(Integer maxTokens) {
+                this.maxTokens = maxTokens;
+                return this;
+            }
+
+            /**
+             * <p>The optional JSON Boolean value. true requests the gateway to read the business response aloud. The HTTP audio resource must be enabled, and the response must contain readable text. false or omission does not request additional speech. The JSON response may contain audioFrames, and SSE may have separate audio events.</p>
+             */
+            public Builder outputAudio(Boolean outputAudio) {
+                this.outputAudio = outputAudio;
+                return this;
+            }
+
+            /**
+             * <p>The optional JSON Boolean value. false returns a complete JSON response at once, and true returns SSE. If omitted, SSE is used if the actual back-to-origin Accept header includes text/event-stream or X-DashScope-SSE is enable. Otherwise, JSON is used. Strings, numbers, and null are all invalid. Explicitly passing a value is recommended.</p>
+             */
+            public Builder responseStreaming(Boolean responseStreaming) {
+                this.responseStreaming = responseStreaming;
+                return this;
+            }
+
+            /**
+             * <p>The optional field. The support status, range, default value, and combination constraints are determined by the selected agent. The gateway does not fabricate a unified default.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0.7</p>
+             */
+            public Builder temperature(Float temperature) {
+                this.temperature = temperature;
+                return this;
+            }
+
+            /**
+             * <p>The optional field. The support status, range, default value, and combination constraints are determined by the selected agent. The gateway does not fabricate a unified default.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0.8</p>
+             */
+            public Builder topP(Float topP) {
+                this.topP = topP;
+                return this;
+            }
+
+            public Params build() {
+                return new Params(this);
+            } 
+
+        } 
+
+    }
 }

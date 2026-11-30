@@ -25,8 +25,6 @@ public interface AsyncClient extends SdkAutoCloseable {
      */
     CompletableFuture<ChatResponse> chat(ChatRequest request);
 
-    CompletableFuture<ChatResponse> chatWithRequestBody(ChatRequest request, RequestBody requestBody);
-
     ResponseIterable<ChatResponseBody> chatWithResponseIterable(ChatRequest request);
 
     /**
