@@ -209,6 +209,9 @@ public class QueryAllActivityInfoResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("CompanyName")
         private String companyName;
 
+        @com.aliyun.core.annotation.NameInMap("CustomerLabels")
+        private java.util.List<String> customerLabels;
+
         @com.aliyun.core.annotation.NameInMap("CustomerName")
         private String customerName;
 
@@ -234,6 +237,7 @@ public class QueryAllActivityInfoResponseBody extends TeaModel {
             this.activityId = builder.activityId;
             this.channelName = builder.channelName;
             this.companyName = builder.companyName;
+            this.customerLabels = builder.customerLabels;
             this.customerName = builder.customerName;
             this.email = builder.email;
             this.id = builder.id;
@@ -270,6 +274,13 @@ public class QueryAllActivityInfoResponseBody extends TeaModel {
          */
         public String getCompanyName() {
             return this.companyName;
+        }
+
+        /**
+         * @return customerLabels
+         */
+        public java.util.List<String> getCustomerLabels() {
+            return this.customerLabels;
         }
 
         /**
@@ -325,6 +336,7 @@ public class QueryAllActivityInfoResponseBody extends TeaModel {
             private Long activityId; 
             private String channelName; 
             private String companyName; 
+            private java.util.List<String> customerLabels; 
             private String customerName; 
             private String email; 
             private Long id; 
@@ -340,6 +352,7 @@ public class QueryAllActivityInfoResponseBody extends TeaModel {
                 this.activityId = model.activityId;
                 this.channelName = model.channelName;
                 this.companyName = model.companyName;
+                this.customerLabels = model.customerLabels;
                 this.customerName = model.customerName;
                 this.email = model.email;
                 this.id = model.id;
@@ -370,6 +383,17 @@ public class QueryAllActivityInfoResponseBody extends TeaModel {
              */
             public Builder companyName(String companyName) {
                 this.companyName = companyName;
+                return this;
+            }
+
+            /**
+             * <p>返回当前报名实际关联的有效标签。无标签时为空数组。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;VIP&quot;, &quot;思辨场&quot;]</p>
+             */
+            public Builder customerLabels(java.util.List<String> customerLabels) {
+                this.customerLabels = customerLabels;
                 return this;
             }
 
