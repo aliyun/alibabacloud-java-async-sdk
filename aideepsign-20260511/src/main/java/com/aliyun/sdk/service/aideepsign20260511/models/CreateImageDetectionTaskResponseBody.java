@@ -119,7 +119,7 @@ public class CreateImageDetectionTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business error code. <code>OK</code> is returned if the request was successful.</p>
+         * <p>The business error code. If the request is successful, OK is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -130,7 +130,7 @@ public class CreateImageDetectionTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code. <code>200</code> is returned if the request was successful.</p>
+         * <p>The HTTP status code. If the request is successful, 200 is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -141,7 +141,7 @@ public class CreateImageDetectionTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The additional information. <code>success</code> is returned if the request was successful.</p>
+         * <p>The additional information. If the request is successful, success is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -163,7 +163,7 @@ public class CreateImageDetectionTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -171,7 +171,7 @@ public class CreateImageDetectionTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The task ID, which is used to call <code>GetImageDetectionTaskResult</code> to query results.</p>
+         * <p>The task ID, which is used to call GetImageDetectionTaskResult to query the results.</p>
          * 
          * <strong>example:</strong>
          * <p>f47ac10b-58cc-4372-a567-0e02b2c3d479</p>

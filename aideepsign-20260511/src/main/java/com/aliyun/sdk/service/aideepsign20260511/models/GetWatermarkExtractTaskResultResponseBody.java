@@ -18,6 +18,7 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class GetWatermarkExtractTaskResultResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("AvgAcc")
+    @Deprecated
     private Double avgAcc;
 
     @com.aliyun.core.annotation.NameInMap("Code")
@@ -171,7 +172,7 @@ public class GetWatermarkExtractTaskResultResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The average extraction confidence, ranging from 0 to 1. This parameter is returned only when Status is succeeded.</p>
+         * <p>The average extraction confidence level. Valid values: 0 to 1. This parameter is returned only when Status is succeeded.</p>
          * 
          * <strong>example:</strong>
          * <p>0.99</p>
@@ -204,7 +205,7 @@ public class GetWatermarkExtractTaskResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code. 200 is returned if the request is successful.</p>
+         * <p>The HTTP status code. A value of 200 is returned if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -215,7 +216,7 @@ public class GetWatermarkExtractTaskResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The failure reason when the task fails. This parameter is returned only when Status is failed.</p>
+         * <p>The cause of the task failure. This parameter is returned only when Status is failed.</p>
          * 
          * <strong>example:</strong>
          * <p>The request has failed due to a temporary failure of the server.</p>
@@ -239,9 +240,9 @@ public class GetWatermarkExtractTaskResultResponseBody extends TeaModel {
         /**
          * <p>The task status. Valid values:</p>
          * <ul>
-         * <li>running: In progress.</li>
-         * <li>succeeded: Completed.</li>
-         * <li>failed: Failed.</li>
+         * <li>running: The task is running.</li>
+         * <li>succeeded: The task is completed.</li>
+         * <li>failed: The task failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -264,7 +265,7 @@ public class GetWatermarkExtractTaskResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The dark watermark extraction task ID.</p>
+         * <p>The ID of the invisible watermark extraction task.</p>
          * 
          * <strong>example:</strong>
          * <p>f47ac10b-58cc-4372-a567-0e02b2c3d479</p>
@@ -275,7 +276,7 @@ public class GetWatermarkExtractTaskResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The extracted watermark content. This parameter is returned only when <code>Status</code> is <code>succeeded</code> and <code>Detected=true</code>.</p>
+         * <p>The extracted watermark content. This parameter is returned only when Status is succeeded and Detected is true.</p>
          * 
          * <strong>example:</strong>
          * <p>wm-e2e-85970647</p>

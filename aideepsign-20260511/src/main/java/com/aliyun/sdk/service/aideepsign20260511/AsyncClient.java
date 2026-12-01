@@ -35,15 +35,11 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Request description</h2>
-     * <ul>
-     * <li><strong>BucketRegionId</strong> and <strong>BucketName</strong> must match the actual OSS bucket information.</li>
-     * <li><strong>SourcePrefix</strong> must be located in <code>ai-deepsign/</code> or its subdirectories, and cannot overlap with the reserved output prefix <code>ai-deepsign-signed/</code>.</li>
-     * <li>Supports processing JPEG/JPG, PNG, MP4, and audio files in FLAC, M4A, MP3, and WAV formats.</li>
-     * <li>A single task includes up to 20,000 non-directory objects by default, and each file size cannot exceed 800 MiB.</li>
-     * <li>Make sure that the service-linked role <code>AliyunServiceRoleForAIDeepSign</code> has been granted access permissions to the specified bucket and related paths.</li>
-     * <li>The optional parameters <code>SourceType</code> and <code>SoftwareAgent</code> are used to declare the content source and software name. <code>CustomAssertions</code> is used to add custom assertions.</li>
-     * </ul>
+     * <p>Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under <code>SourcePrefix</code> and supports JPEG/JPG, PNG, and MP4, as well as FLAC, M4A, MP3, and WAV audio files. By default, a single task includes up to 20,000 non-directory objects, and the size of a single file cannot exceed 800 MiB.
+     * Before you call this operation, make sure that the <code>AliyunServiceRoleForAIDeepSign</code> service-linked role has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. <code>SourceType</code>, <code>SoftwareAgent</code>, and <code>CustomAssertions</code> are optional parameters. The values specified during creation are applied to each file in the batch.
+     * A successful creation only indicates that the task has been accepted. Save the returned <code>TaskId</code> and call <code>GetC2paSignResult</code> to query the status and statistics. You can use <code>PauseC2paBucketSignTask</code>, <code>ResumeC2paBucketSignTask</code>, and <code>CancelC2paBucketSignTask</code> to control the task.
+     * The signature files are written to <code>ai-deepsign-signed/&lt;TaskId&gt;/&lt;folder of the object relative to SourcePrefix&gt;/&lt;original file name&gt;_signed.&lt;extension&gt;</code> in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as <code>ai-deepsign-signed/&lt;TaskId&gt;/c2pa_report.json</code>.
+     * This operation is metered based on the number of successfully signed files. The same account can create multiple tasks for the same bucket and prefix, and each task uses an independent output directory. Duplicate creations may result in duplicate signing and metering.</p>
      * 
      * @param request the request parameters of CreateC2paBucketSignTask  CreateC2paBucketSignTaskRequest
      * @return CreateC2paBucketSignTaskResponse
@@ -52,15 +48,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Request description</h2>
-     * <ul>
-     * <li>This operation adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file.</li>
-     * <li>The operation receives the HTTP or HTTPS URL of the file, asynchronously retrieves the file and signs the content credentials, and returns a TaskId for subsequent queries.</li>
-     * <li>The FileUrl must be an accessible absolute URL and cannot contain a userinfo component.</li>
-     * <li>You can provide additional content source, software information, and custom assertions by using the SourceType, SoftwareAgent, and CustomAssertions parameters.</li>
-     * <li>The size of a single file cannot exceed 800 MiB, and only specific file formats are supported.</li>
-     * <li>Do not repeatedly create tasks before confirming the task results to avoid duplicate signing and metering.</li>
-     * </ul>
+     * <p>Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
+     * Supports declaring the content source, software name, and custom business data through the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signature file.
+     * A successful creation only indicates that the request has been accepted. Save the returned TaskId and call GetC2paSignResult to query the final status and signing result.
+     * This operation is independent of the synchronous SignUserImage operation. It only supports creating tasks through file URLs and does not accept file content, buckets, object keys, caller-specified TaskIds, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</p>
      * 
      * @param request the request parameters of CreateC2paSignTask  CreateC2paSignTaskRequest
      * @return CreateC2paSignTaskResponse
@@ -71,11 +62,11 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation commits an image to the server for defect detection, including but not limited to blurriness, distortion, glare, and other anomalies in the image subject.</li>
-     * <li><strong>ImageUrl is required</strong> and must be a publicly accessible HTTP/HTTPS URL. Currently, only image URLs accessible from the Chinese mainland public network are supported. Upload the image to an Alibaba Cloud OSS bucket in a Chinese mainland region first, and then use the presigned URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></li>
-     * <li>After successful commit, a node ID is returned immediately. Regardless of whether the node has been completed or is still being processed, call the GetImageDefectDetectionTaskResult operation to perform polling for the final detection result.</li>
-     * <li>If a parameter fault or other issue occurs during the commit procedure, the corresponding error message is returned directly without creating a node record.</li>
-     * <li>The image file size cannot exceed 10 MB. Detection is failed for images that exceed this limit.</li>
+     * <li>This operation submits an image to the server for defect detection, including but not limited to abnormal issues such as a blurred main subject, distortion, and reflection.</li>
+     * <li><strong>ImageUrl is required</strong> and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. We recommend that you upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the presigned URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a>.</li>
+     * <li>After the task is successfully submitted, a task ID is immediately returned. Regardless of whether the task is completed immediately or still in progress, you must call the GetImageDefectDetectionTaskResult operation and use polling to obtain the final detection result.</li>
+     * <li>If a parameter error or other issue occurs during the submission process, the corresponding error message is directly returned without creating a task record.</li>
+     * <li>The image size must not exceed 10 MB. Detection fails for images that exceed this limit.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateImageDefectDetectionTask  CreateImageDefectDetectionTaskRequest
@@ -87,14 +78,10 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li><strong>ImageUrl</strong> is required and must be a publicly accessible HTTP/HTTPS URL.</li>
-     * <li>External images are not currently supported. Only image URLs accessible from the Chinese mainland public network are supported. Upload images to an Alibaba Cloud OSS bucket in a Chinese mainland region first, and then use the presigned URL as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a>.</li>
-     * <li>The <strong>DetectType</strong> parameter is deprecated. This parameter is still accepted (<code>tamper</code>/<code>aigc</code>) but does not affect the actual detection pattern. Regardless of the value passed, tampering detection is executed and <code>DetectMode=tamper</code> is returned. New callers should not pass this parameter.</li>
-     * <li>The <strong>UseTamperSmallModel</strong> parameter specifies whether to use the small model. If set to <code>true</code>, the small model is used and no large model report is generated. If set to <code>false</code> or not passed, the large model is used by default and a comprehensive large model analysis report is returned.</li>
-     * </ul>
-     * <h2>Settings</h2>
-     * <ul>
-     * <li>When <strong>UseTamperSmallModel</strong> is not specified, the large model is used by default.</li>
+     * <li><strong>ImageUrl</strong> is required and must be a publicly accessible HTTP or HTTPS URL.</li>
+     * <li>Images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. Upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland and use the pre-signed URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a></li>
+     * <li>The <strong>DetectType</strong> parameter is deprecated. This parameter is still accepted (<code>tamper</code> or <code>aigc</code>) but does not affect the actual detection pattern. Tampering detection is executed regardless of the value, and <code>DetectMode=tamper</code> is returned. New invokers should not pass this parameter.</li>
+     * <li>The <strong>UseTamperSmallModel</strong> parameter specifies whether to use a small model. If Settings is <code>true</code>, the small model is used and no large model report is generated. If Settings is <code>false</code> or left empty, the large model is used by default, and a comprehensive analysis report from the large model is returned.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateImageDetectionTask  CreateImageDetectionTaskRequest
@@ -104,11 +91,11 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Request description</h2>
+     * <h2>Request instructions</h2>
      * <ul>
-     * <li><strong>ImageUrl</strong> is required and must be a publicly accessible HTTP/HTTPS URL (the server needs to download the image).</li>
-     * <li>External images are not supported. Only image URLs accessible from the Chinese mainland public network are supported. Upload the image to an Alibaba Cloud OSS bucket in a Chinese mainland region first, and then use the presigned URL of the image as the input parameter of this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How do I obtain the URL of one or more files?</a></li>
-     * <li>The image file size cannot exceed 10 MB. Detection of images that exceed this limit will be failed.</li>
+     * <li><strong>ImageUrl</strong> is required and must be a publicly accessible HTTP or HTTPS URL. The server must be able to download the image from this URL.</li>
+     * <li>Currently, images from outside the Chinese mainland are not supported. Only images accessible from the public network within the Chinese mainland are supported. We recommend that you first upload the image to an Alibaba Cloud OSS bucket in a region within the Chinese mainland, and then use the pre-signed URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a></li>
+     * <li>The image size cannot exceed 10 MB. Detection will be failed for images that exceed this limit.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateImageIncomeTaxDetectionTask  CreateImageIncomeTaxDetectionTaskRequest
@@ -118,13 +105,13 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>This operation creates an AI image generation task. The system generates images based on the positive prompt provided by the user.</li>
-     * <li>You can configure parameters such as negative prompt, model, and image size to optimize the generation results.</li>
-     * <li>By default, generated images are automatically embedded with a C2PA digital signature. You can optionally add a watermark in the lower-right corner.</li>
-     * <li>Set the ClientToken parameter to ensure the idempotence of the request and guarantee uniqueness across different requests.</li>
-     * <li>After the task is created, call the GetImageTaskResult operation with the TaskId to query the generation results.</li>
+     * <li>This operation creates an AI image generation task. The system generates the corresponding image based on the positive prompt provided by the user.</li>
+     * <li>You can configure parameters such as the negative prompt, model, and image size to optimize the generation results.</li>
+     * <li>By default, the generated image is automatically embedded with a C2PA digital signature. You can choose whether to add a watermark in the lower-right corner.</li>
+     * <li>You can set the <code>ClientToken</code> parameter to ensure the idempotence of the request and guarantee uniqueness across different requests.</li>
+     * <li>After the task is created, use the <code>TaskId</code> to call the <code>GetImageTaskResult</code> operation to query the generation result.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateImageTask  CreateImageTaskRequest
@@ -163,13 +150,40 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li><strong>FileUrl</strong> must be a publicly accessible HTTP/HTTPS URL. External files are not supported. Only file URLs accessible over the Chinese mainland public network are supported. Upload the file to an Alibaba Cloud Object Storage Service (OSS) bucket in a Chinese mainland region first, and then use the presigned URL of the file as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How do I obtain the URL of one or more objects?</a></li>
-     * <li><strong>FileType</strong> must match the actual file type. The same value must be specified during both embedding and fetch.</li>
-     * <li>Supported file specifications: Video files must be no longer than 10 minutes and no larger than 100 MB. Image files must be no larger than 100 MB.</li>
+     * <li><strong>Site and file accessibility</strong>: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\&quot;s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <strong>Upload the file to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</strong> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></li>
+     * <li><strong>FileType</strong> must match the actual file type. The file type specified for extraction must also match the one specified for embedding.</li>
+     * <li>The maximum supported file size is <strong>150 MB</strong>.</li>
+     * <li>Image resolution limits: short side ≥ 128 px, long side ≤ 6000 px.</li>
+     * <li>Video duration limit: ≤ 180s.</li>
      * <li>The task completion time is approximately equal to the file duration. For example, embedding a 10-second video takes about 10 seconds.</li>
-     * <li>If the submission fails, no task record is created and a synchronous error is returned.</li>
+     * <li>If the submission fails, no task record is created, and a synchronous error is returned directly.
+     * Supported file formats (input/output)<table>
+     * <thead>
+     * <tr>
+     * <th>Category</th>
+     * <th>Input</th>
+     * <th>Output</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td>image</td>
+     * <td>JPEG, JPG, PNG, BMP, WEBP</td>
+     * <td>Same as the input format</td>
+     * </tr>
+     * <tr>
+     * <td>video</td>
+     * <td>MP4, MOV, MKV, AVI, TS</td>
+     * <td>Unified MP4 container (H.264, yuv420p), with the same resolution and frame rate as the input</td>
+     * </tr>
+     * <tr>
+     * <td>audio</td>
+     * <td>WAV, MP3, M4A, AAC, FLAC, OGG, WMA, OPUS, AMR</td>
+     * <td>Always WAV (PCM 16-bit), with the same sample rate and number of channels as the input</td>
+     * </tr>
+     * </tbody></table>
+     * </li>
      * </ul>
      * 
      * @param request the request parameters of CreateWatermarkEmbedTask  CreateWatermarkEmbedTaskRequest
@@ -181,10 +195,36 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li><strong>FileUrl</strong> must be a publicly accessible HTTP/HTTPS URL. External files are not supported. Only file URLs accessible from the Chinese mainland public network are supported. Upload the file to an Alibaba Cloud OSS bucket in a region within the Chinese mainland first, and then use the presigned URL of the file as the input parameter of this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How do I obtain the URL of one or more objects?</a></li>
-     * <li><strong>FileType must be the same as the one used during embedding</strong>: Make sure that the file type (image or video) for extraction is the same as the file type used when the watermark was embedded.</li>
-     * <li><strong>File specification limits</strong>: Video files must be no longer than 10 minutes and no larger than 100 MB. Image files must also be no larger than 100 MB.</li>
-     * <li><strong>Processing time</strong>: Approximately equal to the actual playback duration of the file. For example, a 10-second video takes approximately 10 seconds to complete the watermark fetch procedure.</li>
+     * <li><strong>Site and file accessibility</strong>: This service is available at two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that processes the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\&quot;s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <strong>Upload the file to an Alibaba Cloud OSS bucket in the same region as the site you invoke (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</strong> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a>.</li>
+     * <li><strong>FileType must match the embedding type</strong>: Ensure that the file type (image, video, or audio) for extraction is the same as the file type used when the watermark was embedded.</li>
+     * <li><strong>Region isolation</strong>: Watermarks embedded in a specific region can only be extracted in the same region. Cross-region extraction results in GetWatermarkExtractTaskResult returning <code>Detected=false</code> (with a prompt in <code>Message</code>), and no irrelevant content from the local region is returned.</li>
+     * <li><strong>File size limit</strong>: The maximum file size is <strong>150 MB</strong>.</li>
+     * <li><strong>Processing duration</strong>: Approximately the same as the actual playback duration of the file. For example, a 10-second video is expected to take about 10 seconds to complete the watermark extraction process.
+     * Supported file formats (input)<table>
+     * <thead>
+     * <tr>
+     * <th>Tier</th>
+     * <th>Input</th>
+     * <th>Output</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td>image</td>
+     * <td>JPEG, JPG, PNG, BMP, and WEBP (same tier as the embedding side)</td>
+     * <td>No media artifacts. Returns Detected and watermark content.</td>
+     * </tr>
+     * <tr>
+     * <td>video</td>
+     * <td>FFmpeg-decodable containers such as MP4, MOV, MKV, AVI, and TS</td>
+     * <td>Same as above</td>
+     * </tr>
+     * <tr>
+     * <td>audio</td>
+     * <td>WAV, MP3, M4A, AAC, FLAC, OGG, WMA, Opus, and AMR, identified by content</td>
+     * <td>Same as above</td>
+     * </tr>
+     * </tbody></table>
+     * </li>
      * </ul>
      * 
      * @param request the request parameters of CreateWatermarkExtractTask  CreateWatermarkExtractTaskRequest
@@ -194,17 +234,24 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Request description</h2>
-     * <ul>
-     * <li>This operation detects whether a specified image is AI-generated content (AIGC). You can specify the image to detect by using an image URL or an OSS ObjectKey.</li>
-     * <li>You must provide at least one of ImageUrl and ObjectKey. If both are provided, ObjectKey takes precedence.</li>
-     * <li>When using the ObjectKey method, the system verifies whether the ObjectKey belongs to the current caller. Cross-tenant access is not allowed.</li>
-     * <li>This is a synchronous operation suitable for real-time detection of a single image. If you need asynchronous detection or credential detection at the same time, use the CreateImageDetectionTask operation.</li>
-     * </ul>
+     * <p>Completes invisible watermark embedding and official C2PA signing in a single call. The service first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</p>
+     * 
+     * @param request the request parameters of CreateWatermarkSignTask  CreateWatermarkSignTaskRequest
+     * @return CreateWatermarkSignTaskResponse
+     */
+    CompletableFuture<CreateWatermarkSignTaskResponse> createWatermarkSignTask(CreateWatermarkSignTaskRequest request);
+
+    /**
+     * @deprecated OpenAPI DetectAigcImage is deprecated, please use AIDeepSign::2026-05-11::CreateImageDetectionTask instead.  * @description ## Request description
+     * - This operation detects whether a specified image is AI-generated content (AIGC). You can specify the image to be detected by using an image URL or an OSS ObjectKey.
+     * - You must specify at least one of ImageUrl and ObjectKey. If both are specified, ObjectKey takes precedence.
+     * - When ObjectKey is used, the system verifies whether the ObjectKey belongs to the current caller. Cross-tenant access is not allowed.
+     * - This operation is synchronous and suitable for real-time detection of a single image. If you need asynchronous detection or simultaneous credential detection, use the CreateImageDetectionTask operation.
      * 
      * @param request the request parameters of DetectAigcImage  DetectAigcImageRequest
      * @return DetectAigcImageResponse
      */
+    @Deprecated
     CompletableFuture<DetectAigcImageResponse> detectAigcImage(DetectAigcImageRequest request);
 
     /**
@@ -224,10 +271,10 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation queries the status and final results of nodes created by using CreateC2paSignTask or CreateC2paBucketSignTask.</li>
-     * <li>It supports signing node queries for images, videos, and various audio formats (FLAC, M4A, MP3, and WAV).</li>
-     * <li>For BUCKET nodes, intermediate statistics information is not provided when the node is in the PROCESSING, PAUSING, PAUSED, or CANCELING state. Complete statistics information and the report location are returned only after the node enters the SUCCEEDED or CANCELED state.</li>
-     * <li>A valid TaskId must be provided for the query. This ID must be the value returned when the node was created. It supports the standard UUID format and is compatible with legacy decimal node IDs.</li>
+     * <li>This operation queries the status and final results of tasks created by invoking CreateC2paSignTask or CreateC2paBucketSignTask.</li>
+     * <li>You can query signing tasks for images, videos, and various audio formats such as FLAC, M4A, MP3, and WAV.</li>
+     * <li>For BUCKET tasks, intermediate statistics information is not provided when the task is in the PROCESSING, PAUSING, PAUSED, or CANCELING state. Complete statistics information and the report location are returned only after the task enters the SUCCEEDED or CANCELED state.</li>
+     * <li>You must provide a valid TaskId when querying. The ID must be the value returned when the task was created. Standard UUID formats are supported and compatible with legacy decimal task IDs.</li>
      * </ul>
      * 
      * @param request the request parameters of GetC2paSignResult  GetC2paSignResultRequest
@@ -238,12 +285,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This operation queries the execution status and result of an image defect detection task created by <code>CreateImageDefectDetectionTask</code>. Follow these polling conventions:</p>
+     * <p>This operation queries the execution status and results of an image defect detection task created by calling <code>CreateImageDefectDetectionTask</code>. Make sure to follow these polling conventions:</p>
      * <ul>
-     * <li><strong>Set the polling interval to at least 5 seconds</strong>: When the task is in the <code>running</code> state, each call to this operation triggers a real downstream query. Excessively frequent polling only increases system load and does not speed up result retrieval.</li>
-     * <li><strong>Total timeout is 30 minutes</strong>: If no result is received within 30 minutes after the task is created, the server marks the task as <code>failed</code> with the message <code>poll timeout: no result within 30m0s</code>. After that, the task no longer initiates new downstream query requests.</li>
-     * <li>After the task reaches the <code>succeeded</code> or <code>failed</code> desired state, subsequent calls to this operation directly return the stored result without triggering additional downstream processing.
-     * Note: The content in the <code>Result</code> field may be HTML-escaped JSON data. Unescape it before parsing.</li>
+     * <li><strong>Recommended polling interval of no less than 5 seconds</strong>: When a task is in the <code>running</code> state, each call to this operation triggers an actual downstream query. Polling too frequently only increases the system load and does not speed up the return of results.</li>
+     * <li><strong>Total timeout of 30 minutes</strong>: If no result is received within 30 minutes after the task is created, the server marks the task as <code>failed</code> and attaches the message <code>poll timeout: no result within 30m0s</code>. After that, the task no longer initiates new query requests to the downstream service.</li>
+     * <li>After a task reaches the <code>succeeded</code> or <code>failed</code> desired state, subsequent calls to this operation directly return the stored results without triggering additional downstream processing.
+     * Note that the content in the <code>Result</code> field may be HTML-escaped JSON data. You must unescape the data before parsing it.</li>
      * </ul>
      * 
      * @param request the request parameters of GetImageDefectDetectionTaskResult  GetImageDefectDetectionTaskResultRequest
@@ -253,12 +300,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Description</h2>
-     * <p>Call this operation to query the execution status and result of a specified image detection task, including AIGC detection labels and tamper detection results. Poll at intervals of 2 to 5 seconds until the task status changes to succeeded or failed.</p>
+     * <h2>Request description</h2>
+     * <p>Call this operation to query the execution status and results of a specified image detection task, including AIGC detection labels and tampering detection results. Poll the task at an interval of 2 to 5 seconds until the task status changes to succeeded or failed.</p>
      * <h2>Precautions</h2>
      * <ul>
-     * <li>Ensure that you use a valid TaskId for the query.</li>
-     * <li>If the task is not complete, increase the polling interval to avoid wasting resources due to frequent requests.</li>
+     * <li>Make sure that you use a valid TaskId for the query.</li>
+     * <li>If the task is not completed, appropriately increase the polling interval to avoid resource waste caused by frequent requests.</li>
      * </ul>
      * 
      * @param request the request parameters of GetImageDetectionTaskResult  GetImageDetectionTaskResultRequest
@@ -301,11 +348,11 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>Call this operation to query the execution status and result of a sensitive information scan task created by <code>CreateSensitiveScanTask</code>.</li>
-     * <li>Poll at intervals of 3 to 5 seconds until the task status changes to <code>completed</code> or <code>terminated</code>.</li>
-     * <li>The <code>ClientToken</code> parameter ensures the idempotence of the request. It is generated by the client, must be unique across different requests, supports ASCII characters, and cannot exceed 64 characters in length.</li>
+     * <li>Call this operation to query the execution status and results of a sensitive information scan task created by calling <code>CreateSensitiveScanTask</code>.</li>
+     * <li>Poll the task at an interval of 3 to 5 seconds until the task status changes to <code>completed</code> or <code>terminated</code>.</li>
+     * <li>The <code>ClientToken</code> parameter is used to ensure the idempotence of the request. It is generated by the client and must be unique across different requests. It supports ASCII characters and can be up to 64 characters in length.</li>
      * </ul>
      * 
      * @param request the request parameters of GetSensitiveScanResult  GetSensitiveScanResultRequest
@@ -328,13 +375,13 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>This operation queries the execution status and result of an invisible watermark embedding task created by <code>CreateWatermarkEmbedTask</code>.</li>
-     * <li>Tasks are processed asynchronously on the server side. Call this operation to retrieve the latest status.</li>
-     * <li><strong>Polling recommendations</strong>: Ensure that the polling interval is at least 5 seconds. For video tasks, the expected completion time is approximately equal to the media duration (about 1x speed). Image tasks are completed within 5 minutes.</li>
-     * <li><strong>Timeout mechanism</strong>: The total timeout window for video tasks is 10 minutes, and for image tasks is 5 minutes. Tasks that are not completed within this period are marked as failed, and the corresponding error message is returned.</li>
-     * <li>When the task status is <code>succeeded</code> or <code>failed</code>, the task has reached a desired state, and the result no longer changes.</li>
+     * <li>This operation queries the execution status and results of an invisible watermark embedding task created by calling <code>CreateWatermarkEmbedTask</code>.</li>
+     * <li>The task is processed asynchronously by the server. You can call this operation to obtain the latest status in real time.</li>
+     * <li><strong>Polling recommendation</strong>: Make sure that the polling interval is not less than 5 seconds. For video tasks, the expected completion time is approximately the duration of the media (about 1x speed). For image tasks, the expected completion time is within 5 minutes.</li>
+     * <li><strong>Timeout mechanism</strong>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. Tasks that are not completed within the timeout window are marked as failed, and corresponding error messages are returned.</li>
+     * <li>When the task status is <code>succeeded</code> or <code>failed</code>, the task reaches the desired state, and the result does not change afterwards.</li>
      * </ul>
      * 
      * @param request the request parameters of GetWatermarkEmbedTaskResult  GetWatermarkEmbedTaskResultRequest
@@ -344,17 +391,26 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request notes</h2>
      * <ul>
-     * <li><strong>Polling recommendation</strong>: Set the polling interval to at least 5 seconds. The task completion time is approximately equal to the duration of the carrier media (approximately 1x speed).</li>
-     * <li><strong>Timeout handling</strong>: The total timeout window for video tasks is 10 minutes, and for image tasks is 5 minutes. If a task is not completed within this time, the task status changes to <code>failed</code>.</li>
-     * <li><strong>Desired state confirmation</strong>: <code>succeeded</code> or <code>failed</code> is the final status. The result does not change after the task reaches either status.</li>
+     * <li><strong>Polling recommendation</strong>: Set the polling interval to at least 5 seconds. The task completion time is approximately equal to the media duration (about 1x speed).</li>
+     * <li><strong>Timeout handling</strong>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If the task is not completed within this period, the task status changes to failed.</li>
+     * <li><strong>Final state confirmation</strong>: succeeded and failed are final states. The results do not change after a task reaches a final state.</li>
      * </ul>
      * 
      * @param request the request parameters of GetWatermarkExtractTaskResult  GetWatermarkExtractTaskResultRequest
      * @return GetWatermarkExtractTaskResultResponse
      */
     CompletableFuture<GetWatermarkExtractTaskResultResponse> getWatermarkExtractTaskResult(GetWatermarkExtractTaskResultRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the status and result of a merged task submitted by the CreateWatermarkSignTask operation. Returns the current processing stage, such as watermark embedding or C2PA signing, and the URL of the final output.</p>
+     * 
+     * @param request the request parameters of GetWatermarkSignTaskResult  GetWatermarkSignTaskResultRequest
+     * @return GetWatermarkSignTaskResultResponse
+     */
+    CompletableFuture<GetWatermarkSignTaskResultResponse> getWatermarkSignTaskResult(GetWatermarkSignTaskResultRequest request);
 
     /**
      * <b>description</b> :

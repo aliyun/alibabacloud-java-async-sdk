@@ -32,6 +32,7 @@ public class CreateWatermarkExtractTaskRequest extends Request {
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Reserved")
+    @Deprecated
     private String reserved;
 
     private CreateWatermarkExtractTaskRequest(Builder builder) {
@@ -102,7 +103,7 @@ public class CreateWatermarkExtractTaskRequest extends Request {
         } 
 
         /**
-         * <p>A reserved idempotency field. Idempotency is not supported. Passing in a value does not cause an error, but it does not produce an idempotency effect.</p>
+         * <p>The reserved idempotency field. This field is not supported. Passing this field does not cause an error, but it does not produce an idempotency effect.</p>
          * 
          * <strong>example:</strong>
          * <p>5A2CFF0E-5718-45B5-9D4D-70B3FF3898</p>
@@ -114,7 +115,7 @@ public class CreateWatermarkExtractTaskRequest extends Request {
         }
 
         /**
-         * <p>The file type. Valid values: <code>image</code> and <code>video</code>. The value must be the same as the <code>FileType</code> used when the watermark was embedded.</p>
+         * <p>The file type. Valid values: <code>image</code>, <code>video</code>, and <code>audio</code>. The value must be the same as the <code>FileType</code> used when the watermark was embedded.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -127,7 +128,7 @@ public class CreateWatermarkExtractTaskRequest extends Request {
         }
 
         /**
-         * <p>The URL of the file from which the watermark is to be extracted. Images and videos are supported. Only the <code>http/https</code> protocol is supported. Videos must be no longer than 10 minutes and no larger than 100 MB.</p>
+         * <p>The URL of the file from which the watermark is to be extracted. Images, videos, and audio files are supported. Only HTTP and HTTPS protocols are supported. The maximum file size is 150 MB. <strong>The URL must be publicly accessible. Provide a presigned URL of an Alibaba Cloud OSS object in the same region as the site you are calling (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1).</strong></p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/demo.mp4">https://example.com/demo.mp4</a></p>
@@ -139,7 +140,7 @@ public class CreateWatermarkExtractTaskRequest extends Request {
         }
 
         /**
-         * <p>A reserved field. No valid values are available. Do not pass in this parameter.</p>
+         * <p>The reserved field. No valid values are available. Do not pass this field when you call the operation.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>

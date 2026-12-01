@@ -74,7 +74,7 @@ public class GetWatermarkExtractTaskResultRequest extends Request {
         } 
 
         /**
-         * <p>A reserved idempotence field. This field is not supported. Passing in a value does not cause an error, but it does not produce an idempotence effect.</p>
+         * <p>The reserved idempotency field. This field is not supported. Passing this field does not cause an error, but it does not provide idempotency.</p>
          * 
          * <strong>example:</strong>
          * <p>5A2CFF0E-5718-45B5-9D4D-70B3FF3898</p>
@@ -86,7 +86,7 @@ public class GetWatermarkExtractTaskResultRequest extends Request {
         }
 
         /**
-         * <p>The dark watermark task ID returned by the CreateWatermarkExtractTask operation.</p>
+         * <p>The ID of the invisible watermark task. This ID is returned by the CreateWatermarkExtractTask operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

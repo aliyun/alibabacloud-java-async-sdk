@@ -35,6 +35,9 @@ public class GetC2paSignResultResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("Message")
     private String message;
 
+    @com.aliyun.core.annotation.NameInMap("ObjectKey")
+    private String objectKey;
+
     @com.aliyun.core.annotation.NameInMap("ReportFileUrl")
     private String reportFileUrl;
 
@@ -72,6 +75,7 @@ public class GetC2paSignResultResponseBody extends TeaModel {
         this.failedCount = builder.failedCount;
         this.httpStatusCode = builder.httpStatusCode;
         this.message = builder.message;
+        this.objectKey = builder.objectKey;
         this.reportFileUrl = builder.reportFileUrl;
         this.reportObjectKey = builder.reportObjectKey;
         this.requestId = builder.requestId;
@@ -136,6 +140,13 @@ public class GetC2paSignResultResponseBody extends TeaModel {
      */
     public String getMessage() {
         return this.message;
+    }
+
+    /**
+     * @return objectKey
+     */
+    public String getObjectKey() {
+        return this.objectKey;
     }
 
     /**
@@ -215,6 +226,7 @@ public class GetC2paSignResultResponseBody extends TeaModel {
         private Long failedCount; 
         private Integer httpStatusCode; 
         private String message; 
+        private String objectKey; 
         private String reportFileUrl; 
         private String reportObjectKey; 
         private String requestId; 
@@ -236,6 +248,7 @@ public class GetC2paSignResultResponseBody extends TeaModel {
             this.failedCount = model.failedCount;
             this.httpStatusCode = model.httpStatusCode;
             this.message = model.message;
+            this.objectKey = model.objectKey;
             this.reportFileUrl = model.reportFileUrl;
             this.reportObjectKey = model.reportObjectKey;
             this.requestId = model.requestId;
@@ -249,7 +262,7 @@ public class GetC2paSignResultResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business error code for the API call. OK is returned when the call succeeds.</p>
+         * <p>The business error code for this API call. OK is returned when the call is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -260,7 +273,7 @@ public class GetC2paSignResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code for task failure. This parameter is returned only when Status is FAILED.</p>
+         * <p>The error code for a failed task. This parameter is returned only when Status is FAILED.</p>
          * 
          * <strong>example:</strong>
          * <p>C2PA_FORMAT_UNSUPPORTED</p>
@@ -271,7 +284,7 @@ public class GetC2paSignResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message for task failure. This parameter is returned only when Status is FAILED.</p>
+         * <p>The error message for a failed task. This parameter is returned only when Status is FAILED.</p>
          * 
          * <strong>example:</strong>
          * <p>only valid JPEG and PNG source files are supported</p>
@@ -293,7 +306,7 @@ public class GetC2paSignResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code. 200 is returned when the API call succeeds.</p>
+         * <p>The HTTP status code. 200 is returned when the API call is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -304,7 +317,7 @@ public class GetC2paSignResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The additional information. success is returned when the API call succeeds.</p>
+         * <p>The additional information. success is returned when the API call is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -315,7 +328,18 @@ public class GetC2paSignResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The temporary download URL returned when a Bucket task enters the CANCELED state and the JSON report is successfully generated. The report covers only the objects discovered before termination.</p>
+         * <p>The destination object key returned when the signing results are written to the user Bucket. This parameter is returned only when a single-file task succeeds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ai-deepsign-signed/example_signed.png</p>
+         */
+        public Builder objectKey(String objectKey) {
+            this.objectKey = objectKey;
+            return this;
+        }
+
+        /**
+         * <p>The temporary download URL returned when a Bucket task enters the CANCELED state and the JSON report is generated successfully. The report covers only the objects discovered before termination.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example-bucket.oss-cn-hangzhou.aliyuncs.com/c2pa_report.json?Expires=1788000000&Signature=">https://example-bucket.oss-cn-hangzhou.aliyuncs.com/c2pa_report.json?Expires=1788000000&amp;Signature=</a>***</p>
@@ -337,7 +361,7 @@ public class GetC2paSignResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID of the OpenAPI call.</p>
+         * <p>The request ID of this OpenAPI invocation.</p>
          * 
          * <strong>example:</strong>
          * <p>A1B2C3D4-E5F6-7890-ABCD-EF1234567890</p>
@@ -348,7 +372,7 @@ public class GetC2paSignResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The temporary download URL of the signature file. This parameter is returned only when Status is SUCCEEDED.</p>
+         * <p>The temporary download URL of the signed file. This parameter is returned only when Status is SUCCEEDED.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.oss-cn-hangzhou.aliyuncs.com/">https://example.oss-cn-hangzhou.aliyuncs.com/</a>...</p>
@@ -359,7 +383,7 @@ public class GetC2paSignResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The task status. Valid values: PROCESSING, SUCCEEDED, and FAILED.</p>
+         * <p>The status of the task. Valid values: PROCESSING, SUCCEEDED, and FAILED.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCEEDED</p>
@@ -392,7 +416,7 @@ public class GetC2paSignResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The C2PA signing task ID.</p>
+         * <p>The ID of the C2PA signing task.</p>
          * 
          * <strong>example:</strong>
          * <p>7093c29e-f472-4e1e-91c6-a43df7c7382e</p>
@@ -403,7 +427,7 @@ public class GetC2paSignResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The task type. Valid values: FILE and BUCKET.</p>
+         * <p>The type of the task. Valid values: FILE and BUCKET.</p>
          * 
          * <strong>example:</strong>
          * <p>BUCKET</p>

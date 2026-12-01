@@ -59,7 +59,7 @@ public class DetectAigcImageRequest extends Request {
         } 
 
         /**
-         * <p>The URL of the image to detect. Only HTTP/HTTPS protocols are supported. You must provide at least one of <code>ImageUrl</code> and <code>ObjectKey</code>.</p>
+         * <p>The URL of the image to be detected. Only the HTTP and HTTPS protocols are supported. Specify at least one of ImageUrl and ObjectKey.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/photo.jpg">https://example.com/photo.jpg</a></p>

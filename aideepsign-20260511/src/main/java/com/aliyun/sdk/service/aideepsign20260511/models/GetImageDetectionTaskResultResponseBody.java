@@ -171,7 +171,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business error code. The value &quot;OK&quot; is returned when the request succeeds.</p>
+         * <p><strong>Business error code</strong>. If the request is successful, OK is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -182,12 +182,12 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The detection mode that was actually executed. Valid values:</p>
+         * <p>The actual detection mode executed. Valid values:</p>
          * <ul>
-         * <li>aigc: AIGC only.</li>
-         * <li>tamper: tamper detection.</li>
+         * <li>aigc: AIGC detection only.</li>
+         * <li>tamper: Tampering detection.
+         * This parameter is returned only when Status is succeeded.</li>
          * </ul>
-         * <p>This field is returned only when Status is succeeded.</p>
          * 
          * <strong>example:</strong>
          * <p>tamper</p>
@@ -198,7 +198,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code. The value 200 is returned when the request succeeds.</p>
+         * <p><strong>HTTP status code</strong>. If the request is successful, 200 is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -209,7 +209,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of detection result labels. This field is returned only when Status is succeeded and AIGC detection is included. The label values and confidence ranges vary depending on DetectMode. In aigc mode, AIGC generation identification labels are returned (see the table below). In tamper mode, aigc/aips labels are returned (confidence range: 0 to 1).</p>
+         * <p>The list of detection result labels. This parameter is returned only when Status is succeeded and AIGC detection is included. The label values and confidence ranges vary based on DetectMode. In aigc mode, AIGC generation identification labels are returned. In tamper mode, aigc or aips labels are returned with a confidence range of 0 to 1.</p>
          */
         public Builder labels(java.util.List<Labels> labels) {
             this.labels = labels;
@@ -217,7 +217,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The additional information. The value &quot;success&quot; is returned when the request succeeds. The error message is returned when the task fails. This field is returned only when Status is failed.</p>
+         * <p><strong>Additional information</strong>. If the request is successful, success is returned. If the task fails, the error message is returned. This parameter is returned only when Status is failed.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -241,10 +241,10 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
         /**
          * <p>The task status. Valid values:</p>
          * <ul>
-         * <li>pending: waiting.</li>
-         * <li>running: in progress.</li>
-         * <li>succeeded: completed.</li>
-         * <li>failed: failed.</li>
+         * <li>pending: The task is waiting.</li>
+         * <li>running: The task is running.</li>
+         * <li>succeeded: The task is completed.</li>
+         * <li>failed: The task failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -256,7 +256,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -264,7 +264,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The tamper detection result.</p>
+         * <p><strong>Tampering detection results</strong>.</p>
          */
         public Builder tamper(Tamper tamper) {
             this.tamper = tamper;
@@ -341,7 +341,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The confidence level. Value range: 0 to 1.</p>
+             * <p>The confidence level. Valid values: 0 to 1.</p>
              * 
              * <strong>example:</strong>
              * <p>0.9562</p>
@@ -352,7 +352,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The detection label. When DetectMode is aigc, valid values are: risk_aigc (the image is suspected to be AIGC-generated), risk_fake (the image is suspected to be a composite image), risk_edit (the image is suspected to be AI-edited). When DetectMode is tamper, valid values are: aigc (AIGC detection score), aips (AI post-processing detection score).</p>
+             * <p>The detection label. When DetectMode is aigc, valid values are risk_aigc (the image is suspected to be generated by AIGC), risk_fake (the image is suspected to be a synthetic image), and risk_edit (the image is suspected to be edited by AI). When DetectMode is tamper, valid values are aigc (the AIGC detection score) and aips (the AI post-processing detection score).</p>
              * 
              * <strong>example:</strong>
              * <p>risk_aigc</p>
@@ -435,7 +435,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The AIGC detection result description.</p>
+             * <p>The description of the AIGC detection result.</p>
              * 
              * <strong>example:</strong>
              * <p>Suspected AI-generated image</p>
@@ -446,10 +446,10 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The AIGC dimension risk label.</p>
+             * <p><strong>AIGC dimension risk label</strong>.</p>
              * 
              * <strong>example:</strong>
-             * <p>高风险</p>
+             * <p>High risk</p>
              */
             public Builder risk(String risk) {
                 this.risk = risk;
@@ -457,7 +457,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The AIGC detection score. Value range: 0 to 1. A higher value indicates a greater likelihood of AI generation.</p>
+             * <p>The AIGC detection score. Valid values: 0 to 1. A higher value indicates a higher probability that the image is generated by AI.</p>
              * 
              * <strong>example:</strong>
              * <p>0.47</p>
@@ -540,10 +540,10 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The AI post-processing detection result description.</p>
+             * <p>The description of the AI post-processing detection result.</p>
              * 
              * <strong>example:</strong>
-             * <p>No AI post-processing traces detected</p>
+             * <p>No AI post-processing traces found</p>
              */
             public Builder desc(String desc) {
                 this.desc = desc;
@@ -554,7 +554,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
              * <p>The local PS/AI editing dimension risk label.</p>
              * 
              * <strong>example:</strong>
-             * <p>高风险</p>
+             * <p>High risk</p>
              */
             public Builder risk(String risk) {
                 this.risk = risk;
@@ -562,7 +562,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The AI post-processing detection score. Value range: 0 to 1. A higher value indicates a greater likelihood of AI post-processing.</p>
+             * <p>The AI post-processing detection score. Valid values: 0 to 1. A higher value indicates a higher probability of AI post-processing.</p>
              * 
              * <strong>example:</strong>
              * <p>0.12</p>
@@ -632,7 +632,10 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The bounding box coordinates of the tampered region, in the format <code>[x1, y1, x2, y2]</code>.</p>
+             * <p>The bounding box coordinates of the tampered region, in the format of [x1, y1, x2, y2].</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[120.0, 80.0, 350.0, 260.0]</p>
              */
             public Builder bbox(java.util.List<Float> bbox) {
                 this.bbox = bbox;
@@ -640,7 +643,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tamper confidence of the region. Value range: 0 to 1.</p>
+             * <p>The tampering confidence of the region. Valid values: 0 to 1.</p>
              * 
              * <strong>example:</strong>
              * <p>0.67</p>
@@ -710,10 +713,10 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The PS tamper localization result description.</p>
+             * <p>The description of the PS tampering localization result.</p>
              * 
              * <strong>example:</strong>
-             * <p>1 suspected PS-modified region detected</p>
+             * <p>1 suspected PS-modified region found</p>
              */
             public Builder desc(String desc) {
                 this.desc = desc;
@@ -801,7 +804,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The recapture/copy detection result description.</p>
+             * <p>The description of the recapture/copy detection result.</p>
              * 
              * <strong>example:</strong>
              * <p>Recapture detection score</p>
@@ -815,7 +818,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
              * <p>The recapture/copy dimension risk label.</p>
              * 
              * <strong>example:</strong>
-             * <p>高风险</p>
+             * <p>High risk</p>
              */
             public Builder risk(String risk) {
                 this.risk = risk;
@@ -823,7 +826,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The recapture/copy detection score. Value range: 0 to 1. A higher value indicates a greater likelihood of recapture or copying.</p>
+             * <p><strong>Recapture/copy detection score</strong>. Valid values: 0 to 1. A higher value indicates a higher probability of recapture or copying.</p>
              * 
              * <strong>example:</strong>
              * <p>0.9998</p>
@@ -932,7 +935,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The AIGC detection result.</p>
+             * <p><strong>AIGC detection</strong>.</p>
              */
             public Builder aigc(Aigc aigc) {
                 this.aigc = aigc;
@@ -959,7 +962,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The PS tamper localization result.</p>
+             * <p>The PS tampering localization results.</p>
              */
             public Builder psLoc(PsLoc psLoc) {
                 this.psLoc = psLoc;
@@ -967,7 +970,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The recapture/copy detection result.</p>
+             * <p><strong>Recapture/copy detection</strong>.</p>
              */
             public Builder recap(Recap recap) {
                 this.recap = recap;
@@ -1099,10 +1102,10 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The AI visible watermark. This field is returned only in large model mode. It is empty in small model mode.</p>
+             * <p>The AI visible watermark. This parameter is generated only in large model mode and is empty in small model mode.</p>
              * 
              * <strong>example:</strong>
-             * <p>是</p>
+             * <p>Yes</p>
              */
             public Builder aiWatermark(String aiWatermark) {
                 this.aiWatermark = aiWatermark;
@@ -1110,7 +1113,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The basic algorithm detection results, including multi-dimensional detection scores and risk labels.</p>
+             * <p><strong>Basic algorithm detection results</strong>, which include multi-dimensional detection scores and risk labels.</p>
              */
             public Builder baseResults(BaseResults baseResults) {
                 this.baseResults = baseResults;
@@ -1121,7 +1124,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
              * <p>The final conclusion.</p>
              * 
              * <strong>example:</strong>
-             * <p>Metadata data analytics result verified as high risk</p>
+             * <p>The metadata data analytics result is verified as high risk.</p>
              */
             public Builder finalConclusion(String finalConclusion) {
                 this.finalConclusion = finalConclusion;
@@ -1129,10 +1132,10 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The comprehensive analysis result from the large language model.</p>
+             * <p>The comprehensive analysis results of the large model.</p>
              * 
              * <strong>example:</strong>
-             * <p>The image has been detected with traces of AI generation. The AIGC detection score is 0.95. We recommend further verifying the image source</p>
+             * <p>The image is detected to have AI generation traces, with an AIGC detection score of 0.95. Further verification of the image source is recommended</p>
              */
             public Builder llmResult(String llmResult) {
                 this.llmResult = llmResult;
@@ -1140,10 +1143,10 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The metadata AI flag. This field is always returned.</p>
+             * <p>The metadata AI flag. This parameter is always returned.</p>
              * 
              * <strong>example:</strong>
-             * <p>高风险</p>
+             * <p>High risk</p>
              */
             public Builder metadataAiFlag(String metadataAiFlag) {
                 this.metadataAiFlag = metadataAiFlag;
@@ -1151,10 +1154,10 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source of the metadata AI flag. This field is returned only in large model mode. It is empty in small model mode.</p>
+             * <p>The source of the metadata AI flag. This parameter is generated only in large model mode and is empty in small model mode.</p>
              * 
              * <strong>example:</strong>
-             * <p>通义</p>
+             * <p>Tongyi</p>
              */
             public Builder metadataAiSource(String metadataAiSource) {
                 this.metadataAiSource = metadataAiSource;
@@ -1162,10 +1165,10 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The determination result. This field is always returned.</p>
+             * <p><strong>Determination result</strong>. This parameter is always returned.</p>
              * 
              * <strong>example:</strong>
-             * <p>高风险</p>
+             * <p>High risk</p>
              */
             public Builder riskLevel(String riskLevel) {
                 this.riskLevel = riskLevel;

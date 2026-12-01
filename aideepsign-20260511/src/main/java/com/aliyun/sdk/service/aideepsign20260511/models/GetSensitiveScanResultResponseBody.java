@@ -132,7 +132,7 @@ public class GetSensitiveScanResultResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business error code. The value &quot;OK&quot; is returned when the request succeeds.</p>
+         * <p>The business error code. If the request is successful, &quot;OK&quot; is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -143,7 +143,7 @@ public class GetSensitiveScanResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code. The value 200 is returned when the request succeeds.</p>
+         * <p>The HTTP status code. If the request is successful, 200 is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -154,7 +154,7 @@ public class GetSensitiveScanResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The additional information. The value &quot;success&quot; is returned when the request succeeds.</p>
+         * <p>The additional information. If the request is successful, &quot;success&quot; is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -176,7 +176,7 @@ public class GetSensitiveScanResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The scan result. This parameter is returned only when the status is completed.</p>
+         * <p>The scan results. This parameter is returned only when the task status is <code>completed</code>.</p>
          */
         public Builder result(Result result) {
             this.result = result;
@@ -184,12 +184,7 @@ public class GetSensitiveScanResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The task status. Valid values:</p>
-         * <ul>
-         * <li>running: The task is running.</li>
-         * <li>completed: The task is completed.</li>
-         * <li>terminated: The task is terminated or failed.</li>
-         * </ul>
+         * <p>The task status. Valid values: <code>running</code> (running), <code>completed</code> (completed), and <code>terminated</code> (terminated or failed).</p>
          * 
          * <strong>example:</strong>
          * <p>completed</p>
@@ -200,7 +195,7 @@ public class GetSensitiveScanResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -295,7 +290,7 @@ public class GetSensitiveScanResultResponseBody extends TeaModel {
              * <p>The category name of the rule.</p>
              * 
              * <strong>example:</strong>
-             * <p>个人信息</p>
+             * <p>Personal information</p>
              */
             public Builder categoryName(String categoryName) {
                 this.categoryName = categoryName;
@@ -328,7 +323,7 @@ public class GetSensitiveScanResultResponseBody extends TeaModel {
              * <p>The rule name.</p>
              * 
              * <strong>example:</strong>
-             * <p>身份证号</p>
+             * <p>ID card number</p>
              */
             public Builder ruleName(String ruleName) {
                 this.ruleName = ruleName;
@@ -434,7 +429,7 @@ public class GetSensitiveScanResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the bucket to which the object belongs.</p>
+             * <p><strong>The name of the bucket to which the object belongs.</strong></p>
              * 
              * <strong>example:</strong>
              * <p>aideepsign-bucket</p>
@@ -445,10 +440,10 @@ public class GetSensitiveScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sensitive data category name.</p>
+             * <p><strong>The sensitive data category name.</strong></p>
              * 
              * <strong>example:</strong>
-             * <p>个人信息</p>
+             * <p>Personal information</p>
              */
             public Builder categoryName(String categoryName) {
                 this.categoryName = categoryName;
@@ -456,7 +451,7 @@ public class GetSensitiveScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the scanned object.</p>
+             * <p><strong>The name of the scanned object.</strong></p>
              * 
              * <strong>example:</strong>
              * <p>abc12345.jpg</p>
@@ -467,7 +462,7 @@ public class GetSensitiveScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The overall risk level name.</p>
+             * <p><strong>The overall risk level name.</strong></p>
              * 
              * <strong>example:</strong>
              * <p>S2</p>
@@ -478,7 +473,7 @@ public class GetSensitiveScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of sensitive data rules that are hit.</p>
+             * <p>The list of matched sensitive data rules.</p>
              */
             public Builder ruleList(java.util.List<RuleList> ruleList) {
                 this.ruleList = ruleList;
@@ -532,7 +527,7 @@ public class GetSensitiveScanResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the scanned object.</p>
+             * <p>The scan object name.</p>
              */
             public Builder ossObjectDetail(OssObjectDetail ossObjectDetail) {
                 this.ossObjectDetail = ossObjectDetail;

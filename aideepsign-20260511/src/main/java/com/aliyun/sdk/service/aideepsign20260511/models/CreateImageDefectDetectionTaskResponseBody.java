@@ -119,7 +119,7 @@ public class CreateImageDefectDetectionTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business error code. The value <code>OK</code> is returned if the request was successful.</p>
+         * <p>The business error code. The value <code>OK</code> is returned if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -130,7 +130,7 @@ public class CreateImageDefectDetectionTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code. The value <code>200</code> is returned if the request was successful.</p>
+         * <p>The HTTP status code. The value <code>200</code> is returned if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -141,7 +141,7 @@ public class CreateImageDefectDetectionTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The additional information. The value <code>success</code> is returned if the request was successful.</p>
+         * <p>The additional information. The value <code>success</code> is returned if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -163,9 +163,9 @@ public class CreateImageDefectDetectionTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful. Valid values:</p>
+         * <p>Indicates whether the call is successful. Valid values:</p>
          * <ul>
-         * <li>true: The call was successful.</li>
+         * <li>true: The call is successful.</li>
          * <li>false: The call failed.</li>
          * </ul>
          * 
@@ -178,7 +178,7 @@ public class CreateImageDefectDetectionTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The defect detection task ID, used for subsequent queries through the GetImageDefectDetectionTaskResult operation.</p>
+         * <p>The ID of the defect detection task. You can use this ID to call the GetImageDefectDetectionTaskResult operation to query the task result.</p>
          * 
          * <strong>example:</strong>
          * <p>f47ac10b-58cc-4372-a567-0e02b2c3d479</p>
