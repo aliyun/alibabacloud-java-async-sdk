@@ -85,7 +85,7 @@ public class GetRayJobRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Ray Job.</p>
+         * <p>The ID of the Ray job.</p>
          * 
          * <strong>example:</strong>
          * <p>rj-xxxxxxxxxx</p>

@@ -169,7 +169,7 @@ public class EditWorkspaceQueueRequest extends Request {
         }
 
         /**
-         * <p>The queue environment type.</p>
+         * <p>The environment type of the queue.</p>
          */
         public Builder environments(java.util.List<String> environments) {
             this.putBodyParameter("environments", environments);
@@ -188,6 +188,9 @@ public class EditWorkspaceQueueRequest extends Request {
 
         /**
          * <p>The ID of the subscription GPU quota instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>i-bp1gpuexample****</p>
          */
         public Builder instanceId(String instanceId) {
             this.putBodyParameter("instanceId", instanceId);
@@ -327,7 +330,7 @@ public class EditWorkspaceQueueRequest extends Request {
             } 
 
             /**
-             * <p>The resource limit for the workspace queue.</p>
+             * <p>The maximum resource limit for the workspace queue.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -350,6 +353,9 @@ public class EditWorkspaceQueueRequest extends Request {
 
             /**
              * <p>The number of GPU machines.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder gpuMachineNum(Integer gpuMachineNum) {
                 this.gpuMachineNum = gpuMachineNum;

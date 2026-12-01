@@ -74,7 +74,7 @@ public class RemoveMemberRequest extends Request {
         } 
 
         /**
-         * <p>The user ARN.</p>
+         * <p>The ARN of the user.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

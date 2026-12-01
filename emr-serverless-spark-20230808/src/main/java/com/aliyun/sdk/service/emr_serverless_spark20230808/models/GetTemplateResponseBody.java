@@ -130,7 +130,7 @@ public class GetTemplateResponseBody extends TeaModel {
          * <ul>
          * <li><p>If success is false, a business error code is returned.</p>
          * </li>
-         * <li><p>If success is true, an empty value is returned.</p>
+         * <li><p>If success is true, null is returned.</p>
          * </li>
          * </ul>
          * 
@@ -144,9 +144,9 @@ public class GetTemplateResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li><p>Returns an error message if success is false.</p>
+         * <li><p>If success is false, a business error message is returned.</p>
          * </li>
-         * <li><p>Returns an empty value if success is true.</p>
+         * <li><p>If success is true, null is returned.</p>
          * </li>
          * </ul>
          * 
@@ -159,7 +159,7 @@ public class GetTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code.</p>
+         * <p>Id of the request</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -181,7 +181,7 @@ public class GetTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>

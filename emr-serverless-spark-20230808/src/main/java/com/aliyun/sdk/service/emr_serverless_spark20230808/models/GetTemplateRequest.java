@@ -125,7 +125,10 @@ public class GetTemplateRequest extends Request {
         }
 
         /**
-         * templateBizId.
+         * <p>The business ID of the Spark task template.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TPL-xxxxxxx</p>
          */
         public Builder templateBizId(String templateBizId) {
             this.putQueryParameter("templateBizId", templateBizId);
@@ -134,7 +137,7 @@ public class GetTemplateRequest extends Request {
         }
 
         /**
-         * <p>The template type.</p>
+         * <p>The templatetype.</p>
          * 
          * <strong>example:</strong>
          * <p>TASK</p>

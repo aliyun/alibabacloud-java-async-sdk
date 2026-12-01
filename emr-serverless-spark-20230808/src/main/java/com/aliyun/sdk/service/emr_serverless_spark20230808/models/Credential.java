@@ -141,6 +141,9 @@ public class Credential extends TeaModel {
         /**
          * <p>sts ak</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>STS.NTdbdgE5****</p>
          */
         public Builder accessId(String accessId) {
             this.accessId = accessId;
@@ -150,6 +153,9 @@ public class Credential extends TeaModel {
         /**
          * <p>The OSS path.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>uploads/spark/</p>
          */
         public Builder dir(String dir) {
             this.dir = dir;
@@ -159,6 +165,9 @@ public class Credential extends TeaModel {
         /**
          * <p>The timeout period.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1893456000000</p>
          */
         public Builder expire(String expire) {
             this.expire = expire;
@@ -168,6 +177,9 @@ public class Credential extends TeaModel {
         /**
          * <p>The OSS domain name.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example-bucket.oss-cn-hangzhou.aliyuncs.com</p>
          */
         public Builder host(String host) {
             this.host = host;
@@ -177,6 +189,9 @@ public class Credential extends TeaModel {
         /**
          * <p>The OSS access policy.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>eyJleHBpcmF0aW9uIjoiMjAzMC0wMS0wMVQwMDowMDowMFoiLCJjb25kaXRpb25zIjpbWyJzdGFydHMtd2l0aCIsIiRrZXkiLCJ1cGxvYWRzL3NwYXJrLyJdXX0=</p>
          */
         public Builder policy(String policy) {
             this.policy = policy;
@@ -186,6 +201,9 @@ public class Credential extends TeaModel {
         /**
          * <p>sts token</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CAIS7AF1q6Ft5B2y****</p>
          */
         public Builder securityToken(String securityToken) {
             this.securityToken = securityToken;
@@ -195,6 +213,9 @@ public class Credential extends TeaModel {
         /**
          * <p>The OSS access signature.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>d6Hf7Gq4WnE2****</p>
          */
         public Builder signature(String signature) {
             this.signature = signature;
