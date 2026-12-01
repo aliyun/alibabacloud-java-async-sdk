@@ -1060,7 +1060,7 @@ public class DescribePolicyGovernanceInClusterResponseBody extends TeaModel {
              * <p>The detailed information about the policy action.</p>
              * 
              * <strong>example:</strong>
-             * <p>Admission webhook \&quot;validation.gatekeeper.sh\&quot; denied request, Resource Namespace: , Constraint: namespace-delete-protection-jpjwv, Message: not allow to delete protection namespace test.</p>
+             * <p>Admission webhook &quot;validation.gatekeeper.sh&quot; denied request, Resource Namespace: , Constraint: namespace-delete-protection-jpjwv, Message: not allow to delete protection namespace test.</p>
              */
             public Builder eventMsg(String eventMsg) {
                 this.eventMsg = eventMsg;

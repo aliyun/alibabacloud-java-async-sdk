@@ -176,7 +176,7 @@ public class InstallClusterAddonsRequest extends Request {
              * <p>The custom parameters of the component, encoded as a JSON string.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;IngressDashboardEnabled\&quot;:\&quot;true\&quot;,\&quot;sls_project_name\&quot;:\&quot;your_sls_project_name\&quot;}</p>
+             * <p>{&quot;IngressDashboardEnabled&quot;:&quot;true&quot;,&quot;sls_project_name&quot;:&quot;your_sls_project_name&quot;}</p>
              */
             public Builder config(String config) {
                 this.config = config;

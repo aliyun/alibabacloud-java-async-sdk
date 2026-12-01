@@ -157,7 +157,7 @@ public class ListNodePoolComponentsRequest extends Request {
         } 
 
         /**
-         * <p>The cluster ID.</p>
+         * <p>The cluster ID. This parameter is a path parameter (URL path /clusters/{cluster_id}/nodepool_components) and is required. A valid URI of the request cannot be generated if this parameter is omitted.</p>
          * 
          * <strong>example:</strong>
          * <p>c846d7d529e34****</p>
@@ -169,7 +169,7 @@ public class ListNodePoolComponentsRequest extends Request {
         }
 
         /**
-         * <p>The image ID of the node pool. If nodepool_id is not specified, this parameter is required and mutually exclusive with image_type.</p>
+         * <p>The image ID of the node pool. Either this parameter or image_type is required if nodepool_id is not specified.</p>
          * 
          * <strong>example:</strong>
          * <p>aliyun_3_x64_20G_container_optimized_alibase_20250629.vhd</p>
@@ -181,7 +181,7 @@ public class ListNodePoolComponentsRequest extends Request {
         }
 
         /**
-         * <p>The image type of the node pool. If nodepool_id is not specified, this parameter is required and mutually exclusive with image_id.</p>
+         * <p>The image type of the node pool. Either this parameter or image_id is required if nodepool_id is not specified.</p>
          * 
          * <strong>example:</strong>
          * <p>AliyunLinux3</p>
@@ -206,7 +206,7 @@ public class ListNodePoolComponentsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of results to return. Default value: 200.</p>
+         * <p>The maximum number of results per page. Default value: 200.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -218,7 +218,7 @@ public class ListNodePoolComponentsRequest extends Request {
         }
 
         /**
-         * <p>The next token for pagination.</p>
+         * <p>The pagination token.</p>
          * 
          * <strong>example:</strong>
          * <p>5c0a1c0f91c14c6****</p>
@@ -230,7 +230,7 @@ public class ListNodePoolComponentsRequest extends Request {
         }
 
         /**
-         * <p>The node pool ID. If you specify a node pool ID, the system queries the list of components available for the node pool and ignores other parameters.</p>
+         * <p>The node pool ID. If you specify a node pool ID, the system queries the available components for the node pool and ignores other parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>np1855b102ac434f5990d87b77a****</p>
