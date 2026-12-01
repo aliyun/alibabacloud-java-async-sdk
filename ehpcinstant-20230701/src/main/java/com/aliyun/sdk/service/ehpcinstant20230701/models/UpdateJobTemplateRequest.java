@@ -102,7 +102,7 @@ public class UpdateJobTemplateRequest extends Request {
         } 
 
         /**
-         * <p>The template configuration.</p>
+         * <p>The configuration of the template.</p>
          */
         public Builder jobTemplateConfig(JobTemplateConfig jobTemplateConfig) {
             String jobTemplateConfigShrink = shrink(jobTemplateConfig, "JobTemplateConfig", "json");
@@ -112,7 +112,7 @@ public class UpdateJobTemplateRequest extends Request {
         }
 
         /**
-         * <p>The template description.</p>
+         * <p>The description of the template.</p>
          * 
          * <strong>example:</strong>
          * <p>Demo</p>
@@ -124,7 +124,7 @@ public class UpdateJobTemplateRequest extends Request {
         }
 
         /**
-         * <p>The job template ID.</p>
+         * <p>The ID of the job template.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -137,7 +137,7 @@ public class UpdateJobTemplateRequest extends Request {
         }
 
         /**
-         * <p>The template name.</p>
+         * <p>The name of the template.</p>
          * 
          * <strong>example:</strong>
          * <p>my-template</p>
@@ -165,11 +165,15 @@ public class UpdateJobTemplateRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("EnableExternalIpAddress")
         private Boolean enableExternalIpAddress;
 
+        @com.aliyun.core.annotation.NameInMap("VpcConnectionId")
+        private String vpcConnectionId;
+
         @com.aliyun.core.annotation.NameInMap("Vswitch")
         private java.util.List<String> vswitch;
 
         private Network(Builder builder) {
             this.enableExternalIpAddress = builder.enableExternalIpAddress;
+            this.vpcConnectionId = builder.vpcConnectionId;
             this.vswitch = builder.vswitch;
         }
 
@@ -189,6 +193,13 @@ public class UpdateJobTemplateRequest extends Request {
         }
 
         /**
+         * @return vpcConnectionId
+         */
+        public String getVpcConnectionId() {
+            return this.vpcConnectionId;
+        }
+
+        /**
          * @return vswitch
          */
         public java.util.List<String> getVswitch() {
@@ -197,6 +208,7 @@ public class UpdateJobTemplateRequest extends Request {
 
         public static final class Builder {
             private Boolean enableExternalIpAddress; 
+            private String vpcConnectionId; 
             private java.util.List<String> vswitch; 
 
             private Builder() {
@@ -204,6 +216,7 @@ public class UpdateJobTemplateRequest extends Request {
 
             private Builder(Network model) {
                 this.enableExternalIpAddress = model.enableExternalIpAddress;
+                this.vpcConnectionId = model.vpcConnectionId;
                 this.vswitch = model.vswitch;
             } 
 
@@ -215,6 +228,17 @@ public class UpdateJobTemplateRequest extends Request {
              */
             public Builder enableExternalIpAddress(Boolean enableExternalIpAddress) {
                 this.enableExternalIpAddress = enableExternalIpAddress;
+                return this;
+            }
+
+            /**
+             * <p>The network connectivity ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vc-xxx</p>
+             */
+            public Builder vpcConnectionId(String vpcConnectionId) {
+                this.vpcConnectionId = vpcConnectionId;
                 return this;
             }
 
@@ -290,7 +314,7 @@ public class UpdateJobTemplateRequest extends Request {
             } 
 
             /**
-             * <p>The job tag key.</p>
+             * <p>The key of the tag.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -302,7 +326,7 @@ public class UpdateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The job tag value.</p>
+             * <p>The value of the tag.</p>
              * 
              * <strong>example:</strong>
              * <p>TestValue</p>
@@ -435,7 +459,7 @@ public class UpdateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The computing power level. This parameter is valid only when the resource type is economy. Valid values: General: general-purpose. Performance: performance-enhanced.</p>
+             * <p>The computing power level. This parameter takes effect only when the resource type is economy. Valid values: General: general-purpose. Performance: compute-optimized.</p>
              * 
              * <strong>example:</strong>
              * <p>General</p>
@@ -454,7 +478,7 @@ public class UpdateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The job resource pool.</p>
+             * <p>The resource pool of the job.</p>
              * 
              * <strong>example:</strong>
              * <p>my-pool</p>
@@ -465,7 +489,7 @@ public class UpdateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The job priority. A larger value indicates a higher scheduling priority for the job.</p>
+             * <p>The priority of the job. A larger value indicates a higher scheduling priority.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -476,7 +500,7 @@ public class UpdateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The job tags.</p>
+             * <p>The tags of the job.</p>
              */
             public Builder tags(java.util.List<Tags> tags) {
                 this.tags = tags;
@@ -485,6 +509,60 @@ public class UpdateJobTemplateRequest extends Request {
 
             public DeploymentPolicy build() {
                 return new DeploymentPolicy(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link UpdateJobTemplateRequest} extends {@link TeaModel}
+     *
+     * <p>UpdateJobTemplateRequest</p>
+     */
+    public static class FireWallPolicy extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("FirewallPolicyIds")
+        private java.util.List<String> firewallPolicyIds;
+
+        private FireWallPolicy(Builder builder) {
+            this.firewallPolicyIds = builder.firewallPolicyIds;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static FireWallPolicy create() {
+            return builder().build();
+        }
+
+        /**
+         * @return firewallPolicyIds
+         */
+        public java.util.List<String> getFirewallPolicyIds() {
+            return this.firewallPolicyIds;
+        }
+
+        public static final class Builder {
+            private java.util.List<String> firewallPolicyIds; 
+
+            private Builder() {
+            } 
+
+            private Builder(FireWallPolicy model) {
+                this.firewallPolicyIds = model.firewallPolicyIds;
+            } 
+
+            /**
+             * <p>The firewall policy array.</p>
+             */
+            public Builder firewallPolicyIds(java.util.List<String> firewallPolicyIds) {
+                this.firewallPolicyIds = firewallPolicyIds;
+                return this;
+            }
+
+            public FireWallPolicy build() {
+                return new FireWallPolicy(this);
             } 
 
         } 
@@ -530,7 +608,7 @@ public class UpdateJobTemplateRequest extends Request {
             } 
 
             /**
-             * <p>The security group IDs.</p>
+             * <p>The IDs of the security groups.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-xxxx</p>
@@ -554,10 +632,14 @@ public class UpdateJobTemplateRequest extends Request {
      * <p>UpdateJobTemplateRequest</p>
      */
     public static class SecurityPolicy extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("FireWallPolicy")
+        private FireWallPolicy fireWallPolicy;
+
         @com.aliyun.core.annotation.NameInMap("SecurityGroup")
         private SecurityGroup securityGroup;
 
         private SecurityPolicy(Builder builder) {
+            this.fireWallPolicy = builder.fireWallPolicy;
             this.securityGroup = builder.securityGroup;
         }
 
@@ -570,6 +652,13 @@ public class UpdateJobTemplateRequest extends Request {
         }
 
         /**
+         * @return fireWallPolicy
+         */
+        public FireWallPolicy getFireWallPolicy() {
+            return this.fireWallPolicy;
+        }
+
+        /**
          * @return securityGroup
          */
         public SecurityGroup getSecurityGroup() {
@@ -577,14 +666,24 @@ public class UpdateJobTemplateRequest extends Request {
         }
 
         public static final class Builder {
+            private FireWallPolicy fireWallPolicy; 
             private SecurityGroup securityGroup; 
 
             private Builder() {
             } 
 
             private Builder(SecurityPolicy model) {
+                this.fireWallPolicy = model.fireWallPolicy;
                 this.securityGroup = model.securityGroup;
             } 
+
+            /**
+             * <p>The firewall policy.</p>
+             */
+            public Builder fireWallPolicy(FireWallPolicy fireWallPolicy) {
+                this.fireWallPolicy = fireWallPolicy;
+                return this;
+            }
 
             /**
              * <p>The security group.</p>
@@ -667,7 +766,7 @@ public class UpdateJobTemplateRequest extends Request {
             } 
 
             /**
-             * <p>The end value of the array job index. Valid values: 0 to 4999. The value must be greater than or equal to the value of IndexStart.</p>
+             * <p>The end index of the array job. Valid values: 0 to 4999. The value must be greater than or equal to IndexStart.</p>
              * 
              * <strong>example:</strong>
              * <p>9</p>
@@ -678,7 +777,7 @@ public class UpdateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The start value of the array job index. Valid values: 0 to 4999.</p>
+             * <p>The start index of the array job. Valid values: 0 to 4999.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -689,7 +788,7 @@ public class UpdateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The step size of the array job index.</p>
+             * <p>The index step of the array job.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -759,7 +858,7 @@ public class UpdateJobTemplateRequest extends Request {
             } 
 
             /**
-             * <p>The array job details.</p>
+             * <p>The details of the array job.</p>
              */
             public Builder arraySpec(ArraySpec arraySpec) {
                 this.arraySpec = arraySpec;
@@ -767,7 +866,7 @@ public class UpdateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The maximum number of nodes for job execution.</p>
+             * <p>The maximum number of nodes on which the job can run.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -848,7 +947,7 @@ public class UpdateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The type of the cloud disk.</p>
+             * <p>The cloud disk type.</p>
              * 
              * <strong>example:</strong>
              * <p>System</p>
@@ -970,7 +1069,7 @@ public class UpdateJobTemplateRequest extends Request {
             } 
 
             /**
-             * <p>The number of CPUs in the runtime environment.</p>
+             * <p>The number of CPU cores in the runtime environment.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -1107,7 +1206,7 @@ public class UpdateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The task exit code. This parameter is used together with Action to form the job retry rule. Valid values: 0 to 255.</p>
+             * <p>The exit code of the task. This code is used with Action to define the retry rules for the job. Valid values: 0 to 255.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1438,7 +1537,7 @@ public class UpdateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The arguments for the container startup command.</p>
+             * <p>The arguments for the container startup commands.</p>
              * 
              * <strong>example:</strong>
              * <p>60s</p>
@@ -1490,7 +1589,7 @@ public class UpdateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The list of mount parameters for the self-managed image repository. The parameters are in key-value pair format and passed in JSON.</p>
+             * <p>The list of mount parameters for the self-managed image registry. The parameters are in key-value pair format and passed in JSON.</p>
              * 
              * <strong>example:</strong>
              * <p>{}</p>
@@ -1654,7 +1753,7 @@ public class UpdateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The preprocessing script. The script must be Base64-encoded.</p>
+             * <p>The prolog script. The script must be Base64-encoded.</p>
              * 
              * <strong>example:</strong>
              * <p>ZWNobyBoZWxsbyBlY3Mh</p>
@@ -1836,7 +1935,7 @@ public class UpdateJobTemplateRequest extends Request {
             } 
 
             /**
-             * <p>The list of mount options for the data volume. The options are passed as key-value pairs in JSON format.</p>
+             * <p>The list of mount parameters for the data volume. The parameters are in key-value pair format and passed in JSON.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;server&quot;:&quot;xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com&quot;,&quot;vers&quot;:&quot;3&quot;,&quot;path&quot;:&quot;/data&quot;,&quot;options&quot;:&quot;nolock,tcp,noresvport&quot;}</p>
@@ -1847,7 +1946,7 @@ public class UpdateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The directory where the data volume is mounted for the task.</p>
+             * <p>The directory where the data volume is mounted to the task.</p>
              * 
              * <strong>example:</strong>
              * <p>/mnt</p>
@@ -1989,7 +2088,7 @@ public class UpdateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The list of data volumes mounted to the task. You can mount up to 10 data volumes.</p>
+             * <p>The list of data volumes mounted to the task. A maximum of 10 data volumes are supported.</p>
              */
             public Builder volumeMount(java.util.List<VolumeMount> volumeMount) {
                 this.volumeMount = volumeMount;
@@ -2109,7 +2208,12 @@ public class UpdateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether the job is long-running. Valid values: true: Background service job. false: Batch job. Default value: false.</p>
+             * <p>Specifies whether the job is a long-running job. Valid values:</p>
+             * <ul>
+             * <li>true: The job is a background service job.</li>
+             * <li>false: The job is a batch job.
+             * Default value: false.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -2239,7 +2343,7 @@ public class UpdateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The job description.</p>
+             * <p>The description of the job.</p>
              * 
              * <strong>example:</strong>
              * <p>Demo</p>
@@ -2250,7 +2354,7 @@ public class UpdateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The job name.</p>
+             * <p>The name of the job.</p>
              * 
              * <strong>example:</strong>
              * <p>test-job</p>
@@ -2261,7 +2365,7 @@ public class UpdateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The job scheduler type.</p>
+             * <p>The type of the job scheduler.</p>
              * 
              * <strong>example:</strong>
              * <p>HPC</p>
@@ -2280,7 +2384,7 @@ public class UpdateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The task list. A maximum of five tasks are supported.</p>
+             * <p>The list of tasks. A maximum of 5 tasks are supported.</p>
              */
             public Builder tasks(java.util.List<Tasks> tasks) {
                 this.tasks = tasks;

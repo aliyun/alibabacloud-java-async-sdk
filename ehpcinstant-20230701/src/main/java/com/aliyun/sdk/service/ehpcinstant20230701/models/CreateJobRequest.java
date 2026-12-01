@@ -179,7 +179,7 @@ public class CreateJobRequest extends Request {
         }
 
         /**
-         * <p>The job description.</p>
+         * <p>The description of the job.</p>
          * 
          * <strong>example:</strong>
          * <p>Demo</p>
@@ -191,7 +191,7 @@ public class CreateJobRequest extends Request {
         }
 
         /**
-         * <p>The job name. The name must be 2 to 64 characters in length and can contain Chinese characters, English letters, and digits. It can also contain hyphens (-) and underscores (_).</p>
+         * <p>The name of the job. The name must be 2 to 64 characters in length and can contain letters, Chinese characters, and digits. It can also contain hyphens (-) and underscores (_).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -322,7 +322,7 @@ public class CreateJobRequest extends Request {
              * <ul>
              * <li>AfterSucceeded: All child jobs of the dependent job or array job run successfully (the exit code is 0).</li>
              * <li>AfterFailed: Any child job of the dependent job or array job fails (the exit code is not 0).</li>
-             * <li>AfterAny: The dependent job finishes running, regardless of success or failure.</li>
+             * <li>AfterAny: The dependent job finishes running (succeeds or fails).</li>
              * <li>AfterCorresponding: The corresponding child job of the dependent array job runs successfully (the exit code is 0).</li>
              * </ul>
              * <p>Default value: AfterSucceeded.</p>
@@ -409,12 +409,16 @@ public class CreateJobRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("EnableExternalIpAddress")
         private Boolean enableExternalIpAddress;
 
+        @com.aliyun.core.annotation.NameInMap("VpcConnectionId")
+        private String vpcConnectionId;
+
         @com.aliyun.core.annotation.NameInMap("Vswitch")
         private java.util.List<String> vswitch;
 
         private Network(Builder builder) {
             this.enableENIMapping = builder.enableENIMapping;
             this.enableExternalIpAddress = builder.enableExternalIpAddress;
+            this.vpcConnectionId = builder.vpcConnectionId;
             this.vswitch = builder.vswitch;
         }
 
@@ -441,6 +445,13 @@ public class CreateJobRequest extends Request {
         }
 
         /**
+         * @return vpcConnectionId
+         */
+        public String getVpcConnectionId() {
+            return this.vpcConnectionId;
+        }
+
+        /**
          * @return vswitch
          */
         public java.util.List<String> getVswitch() {
@@ -450,6 +461,7 @@ public class CreateJobRequest extends Request {
         public static final class Builder {
             private Boolean enableENIMapping; 
             private Boolean enableExternalIpAddress; 
+            private String vpcConnectionId; 
             private java.util.List<String> vswitch; 
 
             private Builder() {
@@ -458,11 +470,12 @@ public class CreateJobRequest extends Request {
             private Builder(Network model) {
                 this.enableENIMapping = model.enableENIMapping;
                 this.enableExternalIpAddress = model.enableExternalIpAddress;
+                this.vpcConnectionId = model.vpcConnectionId;
                 this.vswitch = model.vswitch;
             } 
 
             /**
-             * <p>Specifies whether resource scheduling is restricted to the specified vSwitch. Default value: false.</p>
+             * <p>Specifies whether resource scheduling is restricted to the specified vSwitches. Default value: false.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -473,10 +486,10 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to create a public IP address for the job. Valid values:</p>
+             * <p>Specifies whether to assign a public IP address to the job. Valid values:</p>
              * <ul>
-             * <li>true: A public IP address is created.</li>
-             * <li>false: No public IP address is created.</li>
+             * <li>true: Assigns a public IP address.</li>
+             * <li>false: Does not assign a public IP address.</li>
              * </ul>
              * <p>Default value: false.</p>
              * 
@@ -485,6 +498,17 @@ public class CreateJobRequest extends Request {
              */
             public Builder enableExternalIpAddress(Boolean enableExternalIpAddress) {
                 this.enableExternalIpAddress = enableExternalIpAddress;
+                return this;
+            }
+
+            /**
+             * <p>The VPC connection ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vc-xxx</p>
+             */
+            public Builder vpcConnectionId(String vpcConnectionId) {
+                this.vpcConnectionId = vpcConnectionId;
                 return this;
             }
 
@@ -557,7 +581,7 @@ public class CreateJobRequest extends Request {
             } 
 
             /**
-             * <p>The tag key. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.</p>
+             * <p>The tag key of the job. If you specify this parameter, it cannot be an empty string. It can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -569,7 +593,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The tag value. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length and cannot contain http:// or https://.</p>
+             * <p>The tag value of the job. If you specify this parameter, it can be an empty string. It can be up to 128 characters in length and cannot contain http:// or https://.</p>
              * 
              * <strong>example:</strong>
              * <p>TestValue</p>
@@ -693,9 +717,9 @@ public class CreateJobRequest extends Request {
             /**
              * <p>The resource type. Valid values:</p>
              * <ul>
-             * <li>Standard: standard.</li>
-             * <li>Dedicated: dedicated. You must be added to the whitelist to use this type.</li>
-             * <li>Economic: economic. You must be added to the whitelist to use this type.</li>
+             * <li>Standard: Standard.</li>
+             * <li>Dedicated: Dedicated. You must be added to the whitelist to use this type.</li>
+             * <li>Economic: Economic. You must be added to the whitelist to use this type.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -709,8 +733,8 @@ public class CreateJobRequest extends Request {
             /**
              * <p>The computing power level. This parameter is valid only when the resource type is economy. Valid values:</p>
              * <ul>
-             * <li>General: general-purpose.</li>
-             * <li>Performance: compute-optimized.</li>
+             * <li>General: General-purpose.</li>
+             * <li>Performance: Performance.</li>
              * </ul>
              * <p>Default value: General.</p>
              * 
@@ -762,6 +786,60 @@ public class CreateJobRequest extends Request {
 
             public DeploymentPolicy build() {
                 return new DeploymentPolicy(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateJobRequest} extends {@link TeaModel}
+     *
+     * <p>CreateJobRequest</p>
+     */
+    public static class FireWallPolicy extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("FirewallPolicyIds")
+        private java.util.List<String> firewallPolicyIds;
+
+        private FireWallPolicy(Builder builder) {
+            this.firewallPolicyIds = builder.firewallPolicyIds;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static FireWallPolicy create() {
+            return builder().build();
+        }
+
+        /**
+         * @return firewallPolicyIds
+         */
+        public java.util.List<String> getFirewallPolicyIds() {
+            return this.firewallPolicyIds;
+        }
+
+        public static final class Builder {
+            private java.util.List<String> firewallPolicyIds; 
+
+            private Builder() {
+            } 
+
+            private Builder(FireWallPolicy model) {
+                this.firewallPolicyIds = model.firewallPolicyIds;
+            } 
+
+            /**
+             * <p>The firewall policy array.</p>
+             */
+            public Builder firewallPolicyIds(java.util.List<String> firewallPolicyIds) {
+                this.firewallPolicyIds = firewallPolicyIds;
+                return this;
+            }
+
+            public FireWallPolicy build() {
+                return new FireWallPolicy(this);
             } 
 
         } 
@@ -828,10 +906,14 @@ public class CreateJobRequest extends Request {
      * <p>CreateJobRequest</p>
      */
     public static class SecurityPolicy extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("FireWallPolicy")
+        private FireWallPolicy fireWallPolicy;
+
         @com.aliyun.core.annotation.NameInMap("SecurityGroup")
         private SecurityGroup securityGroup;
 
         private SecurityPolicy(Builder builder) {
+            this.fireWallPolicy = builder.fireWallPolicy;
             this.securityGroup = builder.securityGroup;
         }
 
@@ -844,6 +926,13 @@ public class CreateJobRequest extends Request {
         }
 
         /**
+         * @return fireWallPolicy
+         */
+        public FireWallPolicy getFireWallPolicy() {
+            return this.fireWallPolicy;
+        }
+
+        /**
          * @return securityGroup
          */
         public SecurityGroup getSecurityGroup() {
@@ -851,14 +940,24 @@ public class CreateJobRequest extends Request {
         }
 
         public static final class Builder {
+            private FireWallPolicy fireWallPolicy; 
             private SecurityGroup securityGroup; 
 
             private Builder() {
             } 
 
             private Builder(SecurityPolicy model) {
+                this.fireWallPolicy = model.fireWallPolicy;
                 this.securityGroup = model.securityGroup;
             } 
+
+            /**
+             * <p>The firewall policy.</p>
+             */
+            public Builder fireWallPolicy(FireWallPolicy fireWallPolicy) {
+                this.fireWallPolicy = fireWallPolicy;
+                return this;
+            }
 
             /**
              * <p>The security group.</p>
@@ -1036,17 +1135,17 @@ public class CreateJobRequest extends Request {
             } 
 
             /**
-             * <p>The array job details. The index values of sub-jobs are passed to the runtime environment through environment variables and can be referenced by user business programs. The environment variables include:</p>
+             * <p>The details of the array job. The index values of sub-jobs are passed to the runtime environment through environment variables and can be referenced by user business programs. The environment variables include:</p>
              * <ul>
-             * <li>EHPC_JOB_NAME: the job name, which corresponds to the JobName parameter.</li>
-             * <li>EHPC_JOB_ID: the job ID.</li>
-             * <li>EHPC_TASK_NAME: the task name, which corresponds to the TaskName parameter.</li>
-             * <li>EHPC_EXECUTOR_ID: the executor ID.</li>
-             * <li>EHPC_ARRAY_TASK_ID: the index value of the sub-job.</li>
-             * <li>EHPC_ARRAY_TASK_COUNT: the total number of sub-jobs.</li>
-             * <li>EHPC_ARRAY_TASK_MAX: the maximum index value of the sub-job, which corresponds to the IndexStart parameter.</li>
-             * <li>EHPC_ARRAY_TASK_MIN: the minimum index value of the sub-job, which corresponds to the IndexEnd parameter.</li>
-             * <li>EHPC_ARRAY_TASK_STEP: the index step of the sub-job, which corresponds to the IndexStep parameter.</li>
+             * <li>EHPC_JOB_NAME: The name of the job, corresponding to the JobName parameter.</li>
+             * <li>EHPC_JOB_ID: The ID of the job.</li>
+             * <li>EHPC_TASK_NAME: The name of the task, corresponding to the TaskName parameter.</li>
+             * <li>EHPC_EXECUTOR_ID: The ID of the execution unit.</li>
+             * <li>EHPC_ARRAY_TASK_ID: The index value of the sub-job.</li>
+             * <li>EHPC_ARRAY_TASK_COUNT: The total number of sub-jobs.</li>
+             * <li>EHPC_ARRAY_TASK_MAX: The maximum index value of the sub-job, corresponding to the IndexStart parameter.</li>
+             * <li>EHPC_ARRAY_TASK_MIN: The minimum index value of the sub-job, corresponding to the IndexEnd parameter.</li>
+             * <li>EHPC_ARRAY_TASK_STEP: The index step of the sub-job, corresponding to the IndexStep parameter.</li>
              * </ul>
              */
             public Builder arraySpec(ArraySpec arraySpec) {
@@ -1057,7 +1156,7 @@ public class CreateJobRequest extends Request {
             /**
              * <p>The maximum number of nodes for the job execution.</p>
              * <blockquote>
-             * <p>The value must follow the formula: <code>MaxCount = (IndexEnd - IndexStart) / IndexStep + 1</code>.</p>
+             * <p>The value must follow the formula: MaxCount = (IndexEnd - IndexStart) / IndexStep + 1.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1139,7 +1238,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The cloud disk type. Only System is supported, which indicates a system cloud disk.</p>
+             * <p>The type of the cloud disk. Only System is supported, which indicates a system cloud disk.</p>
              * 
              * <strong>example:</strong>
              * <p>System</p>
@@ -1293,9 +1392,9 @@ public class CreateJobRequest extends Request {
             /**
              * <p>The hostname prefix of the runtime environment. Limits:</p>
              * <ul>
-             * <li>The prefix cannot start or end with a period (.) or a hyphen (-), and cannot contain consecutive periods (.) or hyphens (-).</li>
-             * <li>Windows environment: The prefix can be up to 10 characters in length and cannot contain periods (.). It cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).</li>
-             * <li>Linux environment: The prefix can be up to 32 characters in length and can contain multiple periods (.). The string between two periods is a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).</li>
+             * <li>Periods (.) and hyphens (-) cannot be used as the first or last character, and cannot be used consecutively.</li>
+             * <li>Windows environment: The length cannot exceed 10 characters. Periods (.) are not supported, and the prefix cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).</li>
+             * <li>Linux environment: The length cannot exceed 32 characters. Multiple periods (.) are supported. The string is divided into segments by periods, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1405,7 +1504,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The task exit code, which is used together with Action to form the job retry rule. Valid values: 0 to 255.</p>
+             * <p>The exit code of the task. It is used together with Action to form the job retry rule. Valid values: 0 to 255.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1746,7 +1845,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The list of container startup commands. A maximum of 20 commands are supported, and each command can be up to 256 characters in length.    </p>
+             * <p>The list of startup commands for the container. A maximum of 20 commands are supported, and each command can be up to 256 characters in length.    </p>
              * <blockquote>
              * <ol>
              * <li>If a startup command contains spaces (for example, <code>sleep 60s</code>), pass the parameter in JSON format as <code>[&quot;sleep&quot;, &quot;60s&quot;]</code>.</li>
@@ -1791,7 +1890,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The list of mount parameters for the self-managed image registry. The parameters are passed in JSON format as key-value pairs.</p>
+             * <p>The list of mount parameters for the self-managed image registry. The parameters are in key-value pair format and passed in JSON.</p>
              * <ul>
              * <li>Sample format: {&quot;ImageRegistryType&quot;:&quot;https&quot;,&quot;ImageRegistryServer&quot;:&quot;xxx&quot;,&quot;ImageRegistryUserName&quot;:&quot;xxx&quot;,&quot;ImageRegistryPassword&quot;:&quot;xxx&quot;}</li>
              * </ul>
@@ -2020,7 +2119,7 @@ public class CreateJobRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the virtual machine application.</p>
+             * <p>The ID of the VM application.</p>
              * 
              * <strong>example:</strong>
              * <p>ci-vm-9jc58Pm5Leky</p>
@@ -2031,7 +2130,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The environment variables of the virtual machine.</p>
+             * <p>The environment variables of the VM.</p>
              */
             public Builder environmentVars(java.util.List<VmEnvironmentVars> environmentVars) {
                 this.environmentVars = environmentVars;
@@ -2039,7 +2138,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The image ID.</p>
+             * <p>The ID of the image.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2051,9 +2150,9 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The logon password for the virtual machine environment. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include:</p>
-             * <p>()`~!@#$%^&amp;*-_+=|{}[]:;\&quot;&lt;&gt;,.?/
-             * The password for a Windows environment cannot start with a forward slash (/).</p>
+             * <p>The logon password for the VM environment. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include:</p>
+             * <p>`~!@#$%^&amp;*-_+=|{}[]:;&quot;&lt;&gt;,.?/
+             * In a Windows environment, the password cannot start with a forward slash (/).</p>
              * <blockquote>
              * <p>If you specify the Password parameter, use HTTPS to send the request to prevent password leaks.</p>
              * </blockquote>
@@ -2156,7 +2255,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The virtual machine environment.</p>
+             * <p>The virtual machine (VM) environment.</p>
              */
             public Builder vm(Vm vm) {
                 this.vm = vm;
@@ -2249,16 +2348,16 @@ public class CreateJobRequest extends Request {
             } 
 
             /**
-             * <p>The list of mount parameters for the data volume. The parameters are passed in JSON format as key-value pairs.</p>
+             * <p>The list of mount parameters for the data volume. The parameters are in key-value pair format and passed in JSON.</p>
              * <ul>
              * <li><p>Sample format for mounting a NAS file system: {&quot;server&quot;:&quot;xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com&quot;,&quot;vers&quot;:&quot;3&quot;,&quot;path&quot;:&quot;/data&quot;,&quot;options&quot;:&quot;nolock,tcp,noresvport&quot;}</p>
              * <blockquote>
-             * <p>server indicates the mount target address of the NAS file system. path indicates the subdirectory under the NAS path, which must start with a forward slash (/) and already exist. vers indicates the NFS protocol version used to mount the NAS file system. We recommend that you use v3. options indicates the custom parameters for mounting the NAS file system, in the format of &quot;xxx,xxx,xxx&quot;.</p>
+             * <p>server indicates the mount target address of the NAS file system. path indicates the subdirectory under the NAS path, which must start with a forward slash (/) and already exist. vers indicates the NFS protocol version used to mount the NAS file system. v3 is recommended. options indicates the custom parameters used when mounting the NAS file system, in the format of &quot;xxx,xxx,xxx&quot;.</p>
              * </blockquote>
              * </li>
              * <li><p>Sample format for mounting an OSS bucket: {&quot;bucket&quot;:&quot;xxxxx&quot;, &quot;url&quot;:&quot;oss-cn-heyuan-internal.aliyuncs.com&quot;,&quot;path&quot;:&quot;/data&quot;,&quot;akId&quot;:&quot;xxxxx&quot;,&quot;akSecret&quot;:&quot;xxxxx&quot;}</p>
              * <blockquote>
-             * <p>bucket indicates the name of the OSS bucket. url indicates the endpoint of the OSS bucket. You can log on to the OSS console and obtain the endpoint on the Overview page of the bucket. path indicates the directory structure relative to the root directory of the bucket when the volume is mounted. The default value is /, and the directory must already exist. akId indicates the AccessKey ID used for direct authorization. akSecret indicates the AccessKey secret used for direct authorization.</p>
+             * <p>bucket indicates the name of the OSS bucket. url indicates the endpoint of the OSS bucket. You can log on to the OSS console and obtain the endpoint on the Overview page of the bucket. path indicates the directory structure relative to the root directory of the bucket when mounting. The default value is /, and the directory must already exist. akId indicates the AccessKey ID used for direct authorization. akSecret indicates the AccessKey secret used for direct authorization.</p>
              * </blockquote>
              * </li>
              * </ul>
@@ -2272,9 +2371,9 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The directory to which the data volume is mounted.</p>
+             * <p>The directory where the data volume is mounted to the task.</p>
              * <blockquote>
-             * <p>The content in the mount directory is directly overwritten by the content of the volume. Proceed with caution.</p>
+             * <p>The content in the mount directory is directly overwritten by the content of the volume. Use this parameter with caution.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2299,8 +2398,8 @@ public class CreateJobRequest extends Request {
             /**
              * <p>The type of the data volume. Valid values:</p>
              * <ul>
-             * <li>alicloud/nas: mounts a NAS file system.</li>
-             * <li>alicloud/oss: mounts an OSS bucket.</li>
+             * <li>alicloud/nas: Mounts a NAS file system.</li>
+             * <li>alicloud/oss: Mounts an OSS bucket.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2406,7 +2505,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The task retry policy.</p>
+             * <p>The retry policy of the task.</p>
              */
             public Builder retryPolicy(RetryPolicy retryPolicy) {
                 this.retryPolicy = retryPolicy;
@@ -2414,7 +2513,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The task execution configuration.</p>
+             * <p>The execution configuration of the task.</p>
              * <p>This parameter is required.</p>
              */
             public Builder taskExecutor(java.util.List<TaskExecutor> taskExecutor) {
@@ -2516,7 +2615,7 @@ public class CreateJobRequest extends Request {
             } 
 
             /**
-             * <p>The task execution policy.</p>
+             * <p>The execution policy of the task.</p>
              */
             public Builder executorPolicy(ExecutorPolicy executorPolicy) {
                 this.executorPolicy = executorPolicy;
@@ -2524,7 +2623,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The task name. The name must be 2 to 32 characters in length and can contain Chinese characters, English letters, and digits. It can also contain hyphens (-) and underscores (_).</p>
+             * <p>The name of the task. The name must be 2 to 32 characters in length and can contain letters, Chinese characters, and digits. It can also contain hyphens (-) and underscores (_).</p>
              * 
              * <strong>example:</strong>
              * <p>task0</p>
@@ -2535,7 +2634,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The task specification details.</p>
+             * <p>The details of the task specifications.</p>
              */
             public Builder taskSpec(TaskSpec taskSpec) {
                 this.taskSpec = taskSpec;

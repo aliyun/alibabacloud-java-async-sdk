@@ -102,7 +102,7 @@ public class CreateJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of tasks.</p>
+         * <p>The task list.</p>
          */
         public Builder tasks(java.util.List<Tasks> tasks) {
             this.tasks = tasks;

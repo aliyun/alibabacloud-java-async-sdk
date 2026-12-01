@@ -160,9 +160,9 @@ public class GetJobResponseBody extends TeaModel {
              * <li>AfterSucceeded: All subtasks of the dependent job or array job run successfully (the exit code is 0).</li>
              * <li>AfterFailed: Any subtask of the dependent job or array job fails (the exit code is not 0).</li>
              * <li>AfterAny: The dependent job finishes running, regardless of success or failure.</li>
-             * <li>AfterCorresponding: The corresponding subtask of the dependent array job runs successfully (the exit code is 0).</li>
+             * <li>AfterCorresponding: The corresponding subtask of the dependent array job runs successfully (the exit code is 0).
+             * Default value: AfterSucceeded.</li>
              * </ul>
-             * <p>Default value: AfterSucceeded.</p>
              * 
              * <strong>example:</strong>
              * <p>AfterSucceeded</p>
@@ -246,12 +246,16 @@ public class GetJobResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("EnableExternalIpAddress")
         private Boolean enableExternalIpAddress;
 
+        @com.aliyun.core.annotation.NameInMap("VpcConnectionId")
+        private String vpcConnectionId;
+
         @com.aliyun.core.annotation.NameInMap("Vswitch")
         private java.util.List<String> vswitch;
 
         private Network(Builder builder) {
             this.enableENIMapping = builder.enableENIMapping;
             this.enableExternalIpAddress = builder.enableExternalIpAddress;
+            this.vpcConnectionId = builder.vpcConnectionId;
             this.vswitch = builder.vswitch;
         }
 
@@ -278,6 +282,13 @@ public class GetJobResponseBody extends TeaModel {
         }
 
         /**
+         * @return vpcConnectionId
+         */
+        public String getVpcConnectionId() {
+            return this.vpcConnectionId;
+        }
+
+        /**
          * @return vswitch
          */
         public java.util.List<String> getVswitch() {
@@ -287,6 +298,7 @@ public class GetJobResponseBody extends TeaModel {
         public static final class Builder {
             private Boolean enableENIMapping; 
             private Boolean enableExternalIpAddress; 
+            private String vpcConnectionId; 
             private java.util.List<String> vswitch; 
 
             private Builder() {
@@ -295,13 +307,14 @@ public class GetJobResponseBody extends TeaModel {
             private Builder(Network model) {
                 this.enableENIMapping = model.enableENIMapping;
                 this.enableExternalIpAddress = model.enableExternalIpAddress;
+                this.vpcConnectionId = model.vpcConnectionId;
                 this.vswitch = model.vswitch;
             } 
 
             /**
-             * <p>Specifies whether the resource is created in the zone corresponding to the specified vSwitch parameter. Valid values:</p>
+             * <p>Specifies whether to create the resource in the zone corresponding to the passed vSwitch parameter. Valid values:</p>
              * <ul>
-             * <li><p>true: The resource is created in the zone corresponding to the specified vSwitch parameter.</p>
+             * <li><p>true: The resource is created in the zone corresponding to the passed vSwitch parameter.</p>
              * </li>
              * <li><p>false: The resource is created in any zone with available resources.</p>
              * </li>
@@ -323,6 +336,17 @@ public class GetJobResponseBody extends TeaModel {
              */
             public Builder enableExternalIpAddress(Boolean enableExternalIpAddress) {
                 this.enableExternalIpAddress = enableExternalIpAddress;
+                return this;
+            }
+
+            /**
+             * <p>The VPC connection ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vc-xxx</p>
+             */
+            public Builder vpcConnectionId(String vpcConnectionId) {
+                this.vpcConnectionId = vpcConnectionId;
                 return this;
             }
 
@@ -527,7 +551,7 @@ public class GetJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The resource type. Currently, only Dedicated is supported. You must be added to the whitelist to use this feature.</p>
+             * <p>The resource type. Currently, only Dedicated is supported. To use this value, you must apply to be added to the whitelist.</p>
              * 
              * <strong>example:</strong>
              * <p>Dedicated</p>
@@ -540,8 +564,8 @@ public class GetJobResponseBody extends TeaModel {
             /**
              * <p>The computing power level. Valid values:</p>
              * <ul>
-             * <li>General: General-purpose.</li>
-             * <li>Performance: Performance-optimized.</li>
+             * <li>General: general-purpose.</li>
+             * <li>Performance: high-performance.</li>
              * </ul>
              * <p>Default value: General.</p>
              * 
@@ -593,6 +617,60 @@ public class GetJobResponseBody extends TeaModel {
 
             public DeploymentPolicy build() {
                 return new DeploymentPolicy(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetJobResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetJobResponseBody</p>
+     */
+    public static class FireWallPolicy extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("FirewallPolicyIds")
+        private java.util.List<String> firewallPolicyIds;
+
+        private FireWallPolicy(Builder builder) {
+            this.firewallPolicyIds = builder.firewallPolicyIds;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static FireWallPolicy create() {
+            return builder().build();
+        }
+
+        /**
+         * @return firewallPolicyIds
+         */
+        public java.util.List<String> getFirewallPolicyIds() {
+            return this.firewallPolicyIds;
+        }
+
+        public static final class Builder {
+            private java.util.List<String> firewallPolicyIds; 
+
+            private Builder() {
+            } 
+
+            private Builder(FireWallPolicy model) {
+                this.firewallPolicyIds = model.firewallPolicyIds;
+            } 
+
+            /**
+             * <p>The firewall policy array.</p>
+             */
+            public Builder firewallPolicyIds(java.util.List<String> firewallPolicyIds) {
+                this.firewallPolicyIds = firewallPolicyIds;
+                return this;
+            }
+
+            public FireWallPolicy build() {
+                return new FireWallPolicy(this);
             } 
 
         } 
@@ -659,10 +737,14 @@ public class GetJobResponseBody extends TeaModel {
      * <p>GetJobResponseBody</p>
      */
     public static class SecurityPolicy extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("FireWallPolicy")
+        private FireWallPolicy fireWallPolicy;
+
         @com.aliyun.core.annotation.NameInMap("SecurityGroup")
         private SecurityGroup securityGroup;
 
         private SecurityPolicy(Builder builder) {
+            this.fireWallPolicy = builder.fireWallPolicy;
             this.securityGroup = builder.securityGroup;
         }
 
@@ -675,6 +757,13 @@ public class GetJobResponseBody extends TeaModel {
         }
 
         /**
+         * @return fireWallPolicy
+         */
+        public FireWallPolicy getFireWallPolicy() {
+            return this.fireWallPolicy;
+        }
+
+        /**
          * @return securityGroup
          */
         public SecurityGroup getSecurityGroup() {
@@ -682,14 +771,24 @@ public class GetJobResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private FireWallPolicy fireWallPolicy; 
             private SecurityGroup securityGroup; 
 
             private Builder() {
             } 
 
             private Builder(SecurityPolicy model) {
+                this.fireWallPolicy = model.fireWallPolicy;
                 this.securityGroup = model.securityGroup;
             } 
+
+            /**
+             * <p>The firewall policy.</p>
+             */
+            public Builder fireWallPolicy(FireWallPolicy fireWallPolicy) {
+                this.fireWallPolicy = fireWallPolicy;
+                return this;
+            }
 
             /**
              * <p>The security group.</p>
@@ -772,7 +871,7 @@ public class GetJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The end value of the array job index. Valid values: 0 to 4999. The value must be greater than or equal to the value of IndexStart.</p>
+             * <p>The end value of the array job index. Valid values: 0 to 4999. The value must be greater than or equal to IndexStart.</p>
              * 
              * <strong>example:</strong>
              * <p>9</p>
@@ -796,7 +895,7 @@ public class GetJobResponseBody extends TeaModel {
             /**
              * <p>The step size of the array job index.</p>
              * <blockquote>
-             * <p>If the array job attributes are IndexStart=1, IndexEnd=5, and IndexStep=2, the array job contains three subtasks with indexes 1, 3, and 5.</p>
+             * <p>For example, if IndexStart is 1, IndexEnd is 5, and IndexStep is 2, the array job contains three subtasks with indexes 1, 3, and 5.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1008,7 +1107,7 @@ public class GetJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job was created. The example uses the YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The time when the job was created. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-02-04 13:54:10</p>
@@ -1019,7 +1118,7 @@ public class GetJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job ended. The example uses the YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The time when the job ended. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-02-04 13:54:10</p>
@@ -1030,7 +1129,7 @@ public class GetJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job started. The example uses the YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The time when the job started. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-02-04 13:54:10</p>
@@ -1122,7 +1221,7 @@ public class GetJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The cloud disk size.</p>
+             * <p>The size of the cloud disk.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1135,8 +1234,8 @@ public class GetJobResponseBody extends TeaModel {
             /**
              * <p>The cloud disk type. Valid values:</p>
              * <ul>
-             * <li>System: System cloud disk.</li>
-             * <li>Data: Data cloud disk.</li>
+             * <li>System: system cloud disk.</li>
+             * <li>Data: data cloud disk.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1278,7 +1377,7 @@ public class GetJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable hyper-threading for the runtime environment. Default value: true.</p>
+             * <p>Specifies whether to enable hyper-threading in the runtime environment. Default value: true.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1289,11 +1388,11 @@ public class GetJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The hostname prefix of the runtime environment. The limits are as follows:</p>
+             * <p>The hostname prefix of the runtime environment. The following limits apply:</p>
              * <ul>
-             * <li>A period (.) and a hyphen (-) cannot be used as the first or last character, and cannot be used consecutively.</li>
-             * <li>Windows environment: The length cannot exceed 10 characters. Periods (.) are not supported, and the name cannot contain only digits. Uppercase and lowercase letters, digits, and hyphens (-) are allowed.</li>
-             * <li>Linux environment: The length cannot exceed 32 characters. Multiple periods (.) are supported. The string between periods is considered a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).</li>
+             * <li>Periods (.) and hyphens (-) cannot be used as the first or last character, and cannot be used consecutively.</li>
+             * <li>Windows environment: The length cannot exceed 10 characters. Periods (.) are not supported, and the name cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).</li>
+             * <li>Linux environment: The length cannot exceed 32 characters. Multiple periods (.) are supported. The string between two periods is a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1305,7 +1404,7 @@ public class GetJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance types of the runtime environment. A maximum of 5 instance types are supported.</p>
+             * <p>The instance types of the runtime environment. A maximum of five instance types are supported.</p>
              */
             public Builder instanceTypes(java.util.List<String> instanceTypes) {
                 this.instanceTypes = instanceTypes;
@@ -1383,7 +1482,7 @@ public class GetJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The next action for the task. Valid values:</p>
+             * <p>The next action of the task. Valid values:</p>
              * <ul>
              * <li><p>Retry: The job starts a new retry when a specific exit code is matched.</p>
              * </li>
@@ -1572,7 +1671,7 @@ public class GetJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pre-processing script. Base64 encoding is required.</p>
+             * <p>The pre-processing script. The script must be Base64-encoded.</p>
              * 
              * <strong>example:</strong>
              * <p>ZWNobyAiMTIzNCIgPiBgZGF0ZSArJXNg</p>
@@ -1583,7 +1682,7 @@ public class GetJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The script used to run the job. Base64 encoding is required.</p>
+             * <p>The job execution script. The script must be Base64-encoded.</p>
              * 
              * <strong>example:</strong>
              * <p>ZWNobyAiMTIzNCIgPiBgZGF0ZSArJXNg</p>
@@ -1640,7 +1739,7 @@ public class GetJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ECS instance used.</p>
+             * <p>The ECS instance.</p>
              */
             public Builder vm(Vm vm) {
                 this.vm = vm;
@@ -1720,16 +1819,16 @@ public class GetJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of mount parameters for the data volume. The parameters are key-value pairs in JSON format.</p>
+             * <p>The list of mount parameters for the data volume. The parameters are in key-value pair format and passed in JSON.</p>
              * <ul>
-             * <li><p>Format for mounting a NAS file system: {&quot;server&quot;:&quot;xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com&quot;,&quot;vers&quot;:&quot;3&quot;,&quot;path&quot;:&quot;/data&quot;,&quot;options&quot;:&quot;nolock,tcp,noresvport&quot;}</p>
+             * <li><p>Sample format for mounting a NAS file system: {&quot;server&quot;:&quot;xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com&quot;,&quot;vers&quot;:&quot;3&quot;,&quot;path&quot;:&quot;/data&quot;,&quot;options&quot;:&quot;nolock,tcp,noresvport&quot;}</p>
              * <blockquote>
-             * <p>server specifies the mount target address of the NAS file system. path specifies the subdirectory under the NAS path, which must start with / and must already exist. vers specifies the NFS protocol version used to mount the NAS file system. Use v3. options specifies the custom parameters used when mounting the NAS file system, in the format of &quot;xxx,xxx,xxx&quot;.</p>
+             * <p>server indicates the mount target address of the NAS file system. path indicates the subdirectory under the NAS path, which must start with a forward slash (/) and already exist. vers indicates the NFS protocol version used to mount the NAS file system. We recommend that you use v3. options indicates the custom parameters used when mounting the NAS file system, in the format of &quot;xxx,xxx,xxx&quot;.</p>
              * </blockquote>
              * </li>
-             * <li><p>Format for mounting an OSS bucket: {&quot;bucket&quot;:&quot;xxxxx&quot;, &quot;url&quot;:&quot;oss-cn-heyuan-internal.aliyuncs.com&quot;,&quot;path&quot;:&quot;/data&quot;,&quot;akId&quot;:&quot;xxxxx&quot;,&quot;akSecret&quot;:&quot;xxxxx&quot;}</p>
+             * <li><p>Sample format for mounting an OSS bucket: {&quot;bucket&quot;:&quot;xxxxx&quot;, &quot;url&quot;:&quot;oss-cn-heyuan-internal.aliyuncs.com&quot;,&quot;path&quot;:&quot;/data&quot;,&quot;akId&quot;:&quot;xxxxx&quot;,&quot;akSecret&quot;:&quot;xxxxx&quot;}</p>
              * <blockquote>
-             * <p>bucket specifies the name of the OSS bucket. url specifies the endpoint of the OSS bucket. You can log on to the OSS console and obtain the endpoint on the Overview page of the bucket. path specifies the directory structure relative to the root directory of the bucket when mounting. The default value is /, and the directory must already exist. akId specifies the AccessKey ID used for direct authorization with an AccessKey pair. akSecret specifies the AccessKey secret used for direct authorization with an AccessKey pair.</p>
+             * <p>bucket indicates the name of the OSS bucket. url indicates the endpoint of the OSS bucket. You can log on to the OSS console and obtain the endpoint on the Overview page of the bucket. path indicates the directory structure relative to the root directory of the bucket when mounting. The default value is /, and the directory must already exist. akId indicates the AccessKey ID used for direct authorization. akSecret indicates the AccessKey secret used for direct authorization.</p>
              * </blockquote>
              * </li>
              * </ul>
@@ -1743,9 +1842,9 @@ public class GetJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The directory where the data volume is mounted to the task.</p>
+             * <p>The directory where the data volume is mounted.</p>
              * <blockquote>
-             * <p>The content in the mount directory will be directly overwritten by the content of the volume. Use this parameter with caution.</p>
+             * <p>The content in the mount directory is directly overwritten by the content of the volume. Use this parameter with caution.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1759,8 +1858,8 @@ public class GetJobResponseBody extends TeaModel {
             /**
              * <p>The supported data volume types. Valid values:</p>
              * <ul>
-             * <li>alicloud/nas: Mount a NAS file system.</li>
-             * <li>alicloud/oss: Mount an OSS bucket.</li>
+             * <li>alicloud/nas: mounts a NAS file system.</li>
+             * <li>alicloud/oss: mounts an OSS bucket.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2235,10 +2334,10 @@ public class GetJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The additional application information.</p>
+             * <p>The additional information about the application.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;xxx\&quot;: \&quot;xxxxx\&quot;}</p>
+             * <p>{&quot;xxx&quot;: &quot;xxxxx&quot;}</p>
              */
             public Builder appExtraInfo(String appExtraInfo) {
                 this.appExtraInfo = appExtraInfo;
@@ -2246,7 +2345,7 @@ public class GetJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job was submitted. The example uses the YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The time when the job was submitted. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-03-05 20:00:46</p>
@@ -2273,7 +2372,7 @@ public class GetJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job ended. The example uses the YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The time when the job ended. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-03-05 20:01:48</p>
@@ -2333,7 +2432,7 @@ public class GetJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job started. The example uses the YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The time when the job started. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-03-05 20:00:48</p>
@@ -2348,14 +2447,14 @@ public class GetJobResponseBody extends TeaModel {
              * <ul>
              * <li>Pending: The job is queued.</li>
              * <li>Initing: The job is being initialized.</li>
-             * <li>Succeed: The job ran successfully.</li>
-             * <li>Failed: The job failed to run.</li>
+             * <li>Succeed: The job completed successfully.</li>
+             * <li>Failed: The job failed.</li>
              * <li>Running: The job is running.</li>
              * <li>Exception: A scheduling exception occurred.</li>
              * <li>Retrying: The job is being retried.</li>
              * <li>Expired: The job timed out.</li>
              * <li>Deleted: The job is deleted.</li>
-             * <li>Suspended: The job is hibernated.</li>
+             * <li>Suspended: The job is suspended.</li>
              * <li>Restarting: The job is being restarted.</li>
              * </ul>
              * 
@@ -2368,7 +2467,7 @@ public class GetJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task list. Currently, only one task is supported.</p>
+             * <p>The list of tasks. Currently, only one task is supported.</p>
              */
             public Builder tasks(java.util.List<Tasks> tasks) {
                 this.tasks = tasks;

@@ -139,11 +139,15 @@ public class CreateJobTemplateRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("EnableExternalIpAddress")
         private Boolean enableExternalIpAddress;
 
+        @com.aliyun.core.annotation.NameInMap("VpcConnectionId")
+        private String vpcConnectionId;
+
         @com.aliyun.core.annotation.NameInMap("Vswitch")
         private java.util.List<String> vswitch;
 
         private Network(Builder builder) {
             this.enableExternalIpAddress = builder.enableExternalIpAddress;
+            this.vpcConnectionId = builder.vpcConnectionId;
             this.vswitch = builder.vswitch;
         }
 
@@ -163,6 +167,13 @@ public class CreateJobTemplateRequest extends Request {
         }
 
         /**
+         * @return vpcConnectionId
+         */
+        public String getVpcConnectionId() {
+            return this.vpcConnectionId;
+        }
+
+        /**
          * @return vswitch
          */
         public java.util.List<String> getVswitch() {
@@ -171,6 +182,7 @@ public class CreateJobTemplateRequest extends Request {
 
         public static final class Builder {
             private Boolean enableExternalIpAddress; 
+            private String vpcConnectionId; 
             private java.util.List<String> vswitch; 
 
             private Builder() {
@@ -178,6 +190,7 @@ public class CreateJobTemplateRequest extends Request {
 
             private Builder(Network model) {
                 this.enableExternalIpAddress = model.enableExternalIpAddress;
+                this.vpcConnectionId = model.vpcConnectionId;
                 this.vswitch = model.vswitch;
             } 
 
@@ -193,7 +206,18 @@ public class CreateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The vSwitches.</p>
+             * <p>The ID of the VPC connection.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vc-xxx</p>
+             */
+            public Builder vpcConnectionId(String vpcConnectionId) {
+                this.vpcConnectionId = vpcConnectionId;
+                return this;
+            }
+
+            /**
+             * <p>The array of vSwitches.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-xxxx</p>
@@ -412,7 +436,7 @@ public class CreateJobTemplateRequest extends Request {
              * <p>The computing power level. This parameter is valid only when the resource type is economy. Valid values:</p>
              * <ul>
              * <li>General: general-purpose.</li>
-             * <li>Performance: performance-enhanced.</li>
+             * <li>Performance: compute-optimized.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -474,6 +498,60 @@ public class CreateJobTemplateRequest extends Request {
      *
      * <p>CreateJobTemplateRequest</p>
      */
+    public static class FireWallPolicy extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("FirewallPolicyIds")
+        private java.util.List<String> firewallPolicyIds;
+
+        private FireWallPolicy(Builder builder) {
+            this.firewallPolicyIds = builder.firewallPolicyIds;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static FireWallPolicy create() {
+            return builder().build();
+        }
+
+        /**
+         * @return firewallPolicyIds
+         */
+        public java.util.List<String> getFirewallPolicyIds() {
+            return this.firewallPolicyIds;
+        }
+
+        public static final class Builder {
+            private java.util.List<String> firewallPolicyIds; 
+
+            private Builder() {
+            } 
+
+            private Builder(FireWallPolicy model) {
+                this.firewallPolicyIds = model.firewallPolicyIds;
+            } 
+
+            /**
+             * <p>The firewall policy array.</p>
+             */
+            public Builder firewallPolicyIds(java.util.List<String> firewallPolicyIds) {
+                this.firewallPolicyIds = firewallPolicyIds;
+                return this;
+            }
+
+            public FireWallPolicy build() {
+                return new FireWallPolicy(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateJobTemplateRequest} extends {@link TeaModel}
+     *
+     * <p>CreateJobTemplateRequest</p>
+     */
     public static class SecurityGroup extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("SecurityGroupIds")
         private java.util.List<String> securityGroupIds;
@@ -508,7 +586,7 @@ public class CreateJobTemplateRequest extends Request {
             } 
 
             /**
-             * <p>The security group IDs.</p>
+             * <p>The array of security group IDs.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-xxxx</p>
@@ -532,10 +610,14 @@ public class CreateJobTemplateRequest extends Request {
      * <p>CreateJobTemplateRequest</p>
      */
     public static class SecurityPolicy extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("FireWallPolicy")
+        private FireWallPolicy fireWallPolicy;
+
         @com.aliyun.core.annotation.NameInMap("SecurityGroup")
         private SecurityGroup securityGroup;
 
         private SecurityPolicy(Builder builder) {
+            this.fireWallPolicy = builder.fireWallPolicy;
             this.securityGroup = builder.securityGroup;
         }
 
@@ -548,6 +630,13 @@ public class CreateJobTemplateRequest extends Request {
         }
 
         /**
+         * @return fireWallPolicy
+         */
+        public FireWallPolicy getFireWallPolicy() {
+            return this.fireWallPolicy;
+        }
+
+        /**
          * @return securityGroup
          */
         public SecurityGroup getSecurityGroup() {
@@ -555,14 +644,24 @@ public class CreateJobTemplateRequest extends Request {
         }
 
         public static final class Builder {
+            private FireWallPolicy fireWallPolicy; 
             private SecurityGroup securityGroup; 
 
             private Builder() {
             } 
 
             private Builder(SecurityPolicy model) {
+                this.fireWallPolicy = model.fireWallPolicy;
                 this.securityGroup = model.securityGroup;
             } 
+
+            /**
+             * <p>The firewall policy.</p>
+             */
+            public Builder fireWallPolicy(FireWallPolicy fireWallPolicy) {
+                this.fireWallPolicy = fireWallPolicy;
+                return this;
+            }
 
             /**
              * <p>The security group.</p>
@@ -737,7 +836,7 @@ public class CreateJobTemplateRequest extends Request {
             } 
 
             /**
-             * <p>The details of the array job.</p>
+             * <p>The array job details.</p>
              */
             public Builder arraySpec(ArraySpec arraySpec) {
                 this.arraySpec = arraySpec;
@@ -745,7 +844,7 @@ public class CreateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The maximum number of nodes on which the job can run.</p>
+             * <p>The maximum number of nodes for job execution.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -948,7 +1047,7 @@ public class CreateJobTemplateRequest extends Request {
             } 
 
             /**
-             * <p>The number of CPU cores in the runtime environment.</p>
+             * <p>The number of CPUs in the runtime environment.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -959,7 +1058,7 @@ public class CreateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The array of cloud disks.</p>
+             * <p>The cloud disk array.</p>
              */
             public Builder disks(java.util.List<Disks> disks) {
                 this.disks = disks;
@@ -989,7 +1088,7 @@ public class CreateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The instance types of the runtime environment.</p>
+             * <p>The instance type of the runtime environment.</p>
              * 
              * <strong>example:</strong>
              * <p>ecs.c7a.8xlarge</p>
@@ -1070,7 +1169,7 @@ public class CreateJobTemplateRequest extends Request {
             } 
 
             /**
-             * <p>The next action of the task. Valid values:</p>
+             * <p>The next action for the task. Valid values:</p>
              * <ul>
              * <li>Retry: Retries the task.</li>
              * <li>Exit: Exits the task.</li>
@@ -1085,7 +1184,7 @@ public class CreateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The exit code of the task. This code is used together with the Action parameter to form the retry rules for the job. Valid values: 0 to 255.</p>
+             * <p>The exit code of the task. This parameter is used together with Action to form the retry rules for the job. Valid values: 0 to 255.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1416,7 +1515,7 @@ public class CreateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The arguments for the container startup commands.</p>
+             * <p>The arguments for the container startup command.</p>
              * 
              * <strong>example:</strong>
              * <p>60s</p>
@@ -1427,7 +1526,7 @@ public class CreateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The list of startup commands for the container.</p>
+             * <p>The list of container startup commands.</p>
              * 
              * <strong>example:</strong>
              * <p>sleep</p>
@@ -1468,7 +1567,7 @@ public class CreateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The list of mount parameters for the custom image registry. The parameters are in key-value pair format and passed in JSON.</p>
+             * <p>The list of mount parameters for the self-managed image repository. The parameters are in key-value pair format and passed in JSON.</p>
              * 
              * <strong>example:</strong>
              * <p>{}</p>
@@ -1713,7 +1812,7 @@ public class CreateJobTemplateRequest extends Request {
             } 
 
             /**
-             * <p>The container environment configuration.</p>
+             * <p>The container environment.</p>
              */
             public Builder container(Container container) {
                 this.container = container;
@@ -1721,7 +1820,7 @@ public class CreateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The virtual machine environment configuration.</p>
+             * <p>The virtual machine environment.</p>
              */
             public Builder vm(Vm vm) {
                 this.vm = vm;
@@ -1847,7 +1946,7 @@ public class CreateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The type of the data volume.</p>
+             * <p>The supported data volume type.</p>
              * 
              * <strong>example:</strong>
              * <p>alicloud/nas</p>
@@ -1951,7 +2050,7 @@ public class CreateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The retry policy of the task.</p>
+             * <p>The retry policy for the task.</p>
              */
             public Builder retryPolicy(RetryPolicy retryPolicy) {
                 this.retryPolicy = retryPolicy;
@@ -1959,7 +2058,7 @@ public class CreateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The execution configuration of the task.</p>
+             * <p>The task execution configuration.</p>
              */
             public Builder taskExecutor(java.util.List<TaskExecutor> taskExecutor) {
                 this.taskExecutor = taskExecutor;
@@ -2079,7 +2178,7 @@ public class CreateJobTemplateRequest extends Request {
             }
 
             /**
-             * <p>The specification details of the task.</p>
+             * <p>The task specification details.</p>
              */
             public Builder taskSpec(TaskSpec taskSpec) {
                 this.taskSpec = taskSpec;

@@ -175,7 +175,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The job template ID.</p>
+         * <p>The ID of the job template.</p>
          * 
          * <strong>example:</strong>
          * <p>jt-xxxx</p>
@@ -245,11 +245,15 @@ public class GetJobTemplateResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("EnableExternalIpAddress")
         private Boolean enableExternalIpAddress;
 
+        @com.aliyun.core.annotation.NameInMap("VpcConnectionId")
+        private String vpcConnectionId;
+
         @com.aliyun.core.annotation.NameInMap("Vswitch")
         private java.util.List<String> vswitch;
 
         private Network(Builder builder) {
             this.enableExternalIpAddress = builder.enableExternalIpAddress;
+            this.vpcConnectionId = builder.vpcConnectionId;
             this.vswitch = builder.vswitch;
         }
 
@@ -269,6 +273,13 @@ public class GetJobTemplateResponseBody extends TeaModel {
         }
 
         /**
+         * @return vpcConnectionId
+         */
+        public String getVpcConnectionId() {
+            return this.vpcConnectionId;
+        }
+
+        /**
          * @return vswitch
          */
         public java.util.List<String> getVswitch() {
@@ -277,6 +288,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
 
         public static final class Builder {
             private Boolean enableExternalIpAddress; 
+            private String vpcConnectionId; 
             private java.util.List<String> vswitch; 
 
             private Builder() {
@@ -284,17 +296,29 @@ public class GetJobTemplateResponseBody extends TeaModel {
 
             private Builder(Network model) {
                 this.enableExternalIpAddress = model.enableExternalIpAddress;
+                this.vpcConnectionId = model.vpcConnectionId;
                 this.vswitch = model.vswitch;
             } 
 
             /**
-             * <p>Specifies whether to create a public IP address for the job. Default value: false.</p>
+             * <p>Specifies whether to assign a public IP address to the job. Default value: false.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
              */
             public Builder enableExternalIpAddress(Boolean enableExternalIpAddress) {
                 this.enableExternalIpAddress = enableExternalIpAddress;
+                return this;
+            }
+
+            /**
+             * <p>The network connectivity ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vc-xxx</p>
+             */
+            public Builder vpcConnectionId(String vpcConnectionId) {
+                this.vpcConnectionId = vpcConnectionId;
                 return this;
             }
 
@@ -513,11 +537,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The computing power level. This parameter is valid only when the resource type is economy. Valid values:</p>
-             * <ul>
-             * <li>General: general-purpose.</li>
-             * <li>Performance: compute-optimized.</li>
-             * </ul>
+             * <p>The computing power level. This parameter is valid only when the resource type is economy. Valid values: General: general-purpose. Performance: high-performance.</p>
              * 
              * <strong>example:</strong>
              * <p>General</p>
@@ -567,6 +587,60 @@ public class GetJobTemplateResponseBody extends TeaModel {
 
             public DeploymentPolicy build() {
                 return new DeploymentPolicy(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetJobTemplateResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetJobTemplateResponseBody</p>
+     */
+    public static class FireWallPolicy extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("FirewallPolicyIds")
+        private java.util.List<String> firewallPolicyIds;
+
+        private FireWallPolicy(Builder builder) {
+            this.firewallPolicyIds = builder.firewallPolicyIds;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static FireWallPolicy create() {
+            return builder().build();
+        }
+
+        /**
+         * @return firewallPolicyIds
+         */
+        public java.util.List<String> getFirewallPolicyIds() {
+            return this.firewallPolicyIds;
+        }
+
+        public static final class Builder {
+            private java.util.List<String> firewallPolicyIds; 
+
+            private Builder() {
+            } 
+
+            private Builder(FireWallPolicy model) {
+                this.firewallPolicyIds = model.firewallPolicyIds;
+            } 
+
+            /**
+             * <p>The firewall policy IDs.</p>
+             */
+            public Builder firewallPolicyIds(java.util.List<String> firewallPolicyIds) {
+                this.firewallPolicyIds = firewallPolicyIds;
+                return this;
+            }
+
+            public FireWallPolicy build() {
+                return new FireWallPolicy(this);
             } 
 
         } 
@@ -636,10 +710,14 @@ public class GetJobTemplateResponseBody extends TeaModel {
      * <p>GetJobTemplateResponseBody</p>
      */
     public static class SecurityPolicy extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("FireWallPolicy")
+        private FireWallPolicy fireWallPolicy;
+
         @com.aliyun.core.annotation.NameInMap("SecurityGroup")
         private SecurityGroup securityGroup;
 
         private SecurityPolicy(Builder builder) {
+            this.fireWallPolicy = builder.fireWallPolicy;
             this.securityGroup = builder.securityGroup;
         }
 
@@ -652,6 +730,13 @@ public class GetJobTemplateResponseBody extends TeaModel {
         }
 
         /**
+         * @return fireWallPolicy
+         */
+        public FireWallPolicy getFireWallPolicy() {
+            return this.fireWallPolicy;
+        }
+
+        /**
          * @return securityGroup
          */
         public SecurityGroup getSecurityGroup() {
@@ -659,14 +744,24 @@ public class GetJobTemplateResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private FireWallPolicy fireWallPolicy; 
             private SecurityGroup securityGroup; 
 
             private Builder() {
             } 
 
             private Builder(SecurityPolicy model) {
+                this.fireWallPolicy = model.fireWallPolicy;
                 this.securityGroup = model.securityGroup;
             } 
+
+            /**
+             * <p>The firewall policy.</p>
+             */
+            public Builder fireWallPolicy(FireWallPolicy fireWallPolicy) {
+                this.fireWallPolicy = fireWallPolicy;
+                return this;
+            }
 
             /**
              * <p>The security group.</p>
@@ -1071,7 +1166,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether hyper-threading is enabled in the runtime environment.</p>
+             * <p>Specifies whether hyper-threading is enabled in the runtime environment.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1174,7 +1269,11 @@ public class GetJobTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The next action of the task. Valid values: Retry: retries the task. Exit: exits the task.</p>
+             * <p>The next action for the task. Valid values:</p>
+             * <ul>
+             * <li>Retry: Retries the task.</li>
+             * <li>Exit: Exits the task.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>Retry</p>
@@ -1185,7 +1284,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The exit code of the task. It is used together with the Action parameter to form the job retry rule. Valid values: 0 to 255.</p>
+             * <p>The exit code of the task. This code is used together with the Action parameter to form a job retry rule. Valid values: 0 to 255.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1344,7 +1443,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the environment variable.</p>
+             * <p>The environment variable value.</p>
              * 
              * <strong>example:</strong>
              * <p>/usr/local/bin</p>
@@ -1505,7 +1604,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The application ID of the container.</p>
+             * <p>The container application ID.</p>
              * 
              * <strong>example:</strong>
              * <p>ci-vm-32k6LXAi3cOG</p>
@@ -1527,7 +1626,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The startup commands of the container.</p>
+             * <p>The container startup commands.</p>
              * 
              * <strong>example:</strong>
              * <p>sleep</p>
@@ -1568,7 +1667,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mount parameters for the self-managed image registry. The parameters are in key-value pairs and passed in JSON format.</p>
+             * <p>The list of mount parameters for the self-managed image registry. The parameters are in key-value pair format and passed in JSON.</p>
              * 
              * <strong>example:</strong>
              * <p>{}</p>
@@ -1699,7 +1798,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The VM application ID.</p>
+             * <p>The virtual machine application ID.</p>
              * 
              * <strong>example:</strong>
              * <p>ci-vm-9jc58Pm5Leky</p>
@@ -1721,7 +1820,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The logon password for the VM environment.</p>
+             * <p>The logon password for the virtual machine environment.</p>
              * 
              * <strong>example:</strong>
              * <p>EHPC@1234</p>
@@ -1732,7 +1831,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The prolog script. It must be Base64-encoded.</p>
+             * <p>The prolog script. The script must be Base64-encoded.</p>
              * 
              * <strong>example:</strong>
              * <p>ZWNobyBoZWxsbyBlY3Mh</p>
@@ -1743,7 +1842,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The job script. It must be Base64-encoded.</p>
+             * <p>The job execution script. The script must be Base64-encoded.</p>
              * 
              * <strong>example:</strong>
              * <p>ZWNobyBoZWxsbyBlY3Mh</p>
@@ -1914,7 +2013,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of mount options for the data volume. The options are passed in JSON format as key-value pairs.</p>
+             * <p>The list of mount parameters for the data volume. The parameters are in key-value pair format and passed in JSON.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;server&quot;:&quot;xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com&quot;,&quot;vers&quot;:&quot;3&quot;,&quot;path&quot;:&quot;/data&quot;,&quot;options&quot;:&quot;nolock,tcp,noresvport&quot;}</p>
@@ -1925,7 +2024,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mount path of the data volume for the task.</p>
+             * <p>The directory where the data volume is mounted to the task.</p>
              * 
              * <strong>example:</strong>
              * <p>/mnt</p>
@@ -1936,7 +2035,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the data volume is read-only.</p>
+             * <p>Specifies whether the data volume is read-only.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1947,7 +2046,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the data volume.</p>
+             * <p>The supported data volume type.</p>
              * 
              * <strong>example:</strong>
              * <p>alicloud/nas</p>
@@ -2160,7 +2259,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The execution policy of the task.</p>
+             * <p>The execution policy for the task.</p>
              */
             public Builder executorPolicy(ExecutorPolicy executorPolicy) {
                 this.executorPolicy = executorPolicy;
@@ -2187,7 +2286,12 @@ public class GetJobTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the job is a long-running job. Valid values: true: The job is a background service job. false: The job is a batch job. Default value: false.</p>
+             * <p>Specifies whether the job is a long-running job. Valid values:</p>
+             * <ul>
+             * <li>true: The job is a background service job.</li>
+             * <li>false: The job is a batch job.
+             * Default value: false.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>false</p>
