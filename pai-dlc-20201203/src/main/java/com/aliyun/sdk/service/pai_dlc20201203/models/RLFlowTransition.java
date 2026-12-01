@@ -158,7 +158,7 @@ public class RLFlowTransition extends TeaModel {
         } 
 
         /**
-         * <p>The average duration in seconds.</p>
+         * <p>The average execution duration in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1.9</p>
@@ -180,7 +180,7 @@ public class RLFlowTransition extends TeaModel {
         }
 
         /**
-         * <p>The phase identifier. Valid values: dispatch_wait, start_wait, env_prepare, generation, agent_finish, reward, buffer_wait, logprob, ref_logprob, advantage, update, and e2e.</p>
+         * <p>The stage identifier: dispatch_wait / start_wait / env_prepare / generation / agent_finish / reward / buffer_wait / logprob / ref_logprob / advantage / update / e2e.</p>
          * 
          * <strong>example:</strong>
          * <p>traj</p>
@@ -191,10 +191,10 @@ public class RLFlowTransition extends TeaModel {
         }
 
         /**
-         * <p>The Chinese name of the phase.</p>
+         * <p>The Chinese name of the stage.</p>
          * 
          * <strong>example:</strong>
-         * <p>生成轨迹</p>
+         * <p>Trajectory generation</p>
          */
         public Builder label(String label) {
             this.label = label;
@@ -202,7 +202,7 @@ public class RLFlowTransition extends TeaModel {
         }
 
         /**
-         * <p>The maximum duration in seconds.</p>
+         * <p>The maximum execution duration in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>9.2</p>
@@ -213,7 +213,7 @@ public class RLFlowTransition extends TeaModel {
         }
 
         /**
-         * <p>The P50 duration in seconds.</p>
+         * <p>The P50 execution duration in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>0.8</p>
@@ -224,7 +224,7 @@ public class RLFlowTransition extends TeaModel {
         }
 
         /**
-         * <p>The P90 duration in seconds.</p>
+         * <p>The P90 execution duration in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>5.9</p>
@@ -235,7 +235,7 @@ public class RLFlowTransition extends TeaModel {
         }
 
         /**
-         * <p>The P99 duration in seconds.</p>
+         * <p>The P99 execution duration in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>8.6</p>
@@ -246,7 +246,7 @@ public class RLFlowTransition extends TeaModel {
         }
 
         /**
-         * <p>The slowest 5 trajectories.</p>
+         * <p>The top 5 slowest trajectories.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;PromptUid&quot;:&quot;321fa56f-e1e5-4eb3-8047-db7a230c9a75&quot;,&quot;SampleIndex&quot;:&quot;2&quot;,&quot;Sec&quot;:9.2}]</p>

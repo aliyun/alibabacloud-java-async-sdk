@@ -236,7 +236,7 @@ public class RecipeTrainDetailView extends TeaModel {
         } 
 
         /**
-         * <p>The training start command.</p>
+         * <p>The training startup command.</p>
          * 
          * <strong>example:</strong>
          * <p>python -m verl.trainer.main_ppo</p>
@@ -247,7 +247,7 @@ public class RecipeTrainDetailView extends TeaModel {
         }
 
         /**
-         * <p>The ID of the training detail row, which is always the specifically resolved row.</p>
+         * <p>The ID of the training child table row, which is always the specifically parsed row.</p>
          * 
          * <strong>example:</strong>
          * <p>2001</p>
@@ -258,7 +258,7 @@ public class RecipeTrainDetailView extends TeaModel {
         }
 
         /**
-         * <p>The template environment variables of the training detail table, in map&lt;string,string&gt; format. Values are fully echoed without desensitization, so credentials must not be stored in the template. An empty value indicates that the template does not set environment variables. When creating a job, it is merged with the requested Envs by key, and the requested values take precedence for identical keys.</p>
+         * <p>The template environment variables of the training child table, in map&lt;string,string&gt; format. The values are fully echoed without masking, so credentials must not be stored in the template. An empty value indicates that the template does not set environment variables. When a job is created, these variables are merged with the requested Envs by key, and the requested values take precedence for identical keys.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;PYTHONPATH&quot;:&quot;/workspace/verl&quot;}</p>
@@ -280,7 +280,7 @@ public class RecipeTrainDetailView extends TeaModel {
         }
 
         /**
-         * <p>The inference-side rollout image with a fixed digest. It is consumed by created jobs only when TrainerMode is set to SeparateAsync. An empty value indicates that the template does not provide an inference-side image.</p>
+         * <p>The inference-side rollout image with a fixed digest. This image is consumed by created jobs only when TrainerMode is set to SeparateAsync. An empty value indicates that the template does not provide an inference-side image.</p>
          * 
          * <strong>example:</strong>
          * <p>registry.example.com/rls/sglang@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</p>
@@ -291,7 +291,7 @@ public class RecipeTrainDetailView extends TeaModel {
         }
 
         /**
-         * <p>The default parameter layer of the inference-side framework, which echoes the original JSON object. It participates in merging and overrides TrainingParamsJson only when TrainerMode is set to SeparateAsync. In other modes, it is echoed but does not take effect.</p>
+         * <p>The default parameter layer of the inference-side framework, which echoes the original JSON object. This layer participates in merging and overrides TrainingParamsJson only when TrainerMode is set to SeparateAsync. In other modes, it is echoed but does not take effect.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;actor_rollout_ref.rollout.name&quot;:&quot;sglang&quot;,&quot;trainer.disaggregated.enable&quot;:true}</p>
@@ -302,7 +302,7 @@ public class RecipeTrainDetailView extends TeaModel {
         }
 
         /**
-         * <p>The resolved inference-side resource pool of the inference type. It is consumed by created jobs only when TrainerMode is set to SeparateAsync. An empty value indicates that the template does not provide inference-side resources.</p>
+         * <p>The parsed inference-side resource pool of the inference type. This pool is consumed by created jobs only when TrainerMode is set to SeparateAsync. An empty value indicates that the template does not provide inference-side resources.</p>
          */
         public Builder inferenceResource(RecipeResourceView inferenceResource) {
             this.inferenceResource = inferenceResource;
@@ -310,7 +310,7 @@ public class RecipeTrainDetailView extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the detail table is explicitly published by the platform as a shared default training detail table. The resolution first checks the default of the current workspace, and then falls back to the public default published by official presets. A value of false indicates a private detail. Details in other empty workspaces are not automatically used as public defaults. Inheritance still requires RAM permissions for the current operating workspace.</p>
+         * <p>Specifies whether the training child table is explicitly published by the platform as a shared default. The parsing process first checks the default of the current workspace, and then falls back to the public default published by official presets. A value of false indicates a private detail. Details in other empty workspaces are not automatically used as public defaults. Inheritance still requires RAM permissions for the current workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -321,7 +321,7 @@ public class RecipeTrainDetailView extends TeaModel {
         }
 
         /**
-         * <p>The name of the model to which the detail table belongs.</p>
+         * <p>The name of the model to which the child table belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen</p>
@@ -332,7 +332,7 @@ public class RecipeTrainDetailView extends TeaModel {
         }
 
         /**
-         * <p>The configuration renderer. Valid values: hydra.</p>
+         * <p>The configuration renderer. Valid value: hydra.</p>
          * 
          * <strong>example:</strong>
          * <p>hydra</p>
@@ -343,7 +343,7 @@ public class RecipeTrainDetailView extends TeaModel {
         }
 
         /**
-         * <p>The estimated runtime in minutes. A value of 0 indicates that the template does not specify a duration, and the job does not have a runtime limit.</p>
+         * <p>The estimated runtime in minutes. A value of 0 indicates that the template does not specify a runtime, and no upper limit is set for the job runtime.</p>
          * 
          * <strong>example:</strong>
          * <p>120</p>
@@ -365,7 +365,7 @@ public class RecipeTrainDetailView extends TeaModel {
         }
 
         /**
-         * <p>The resolved training-side resource pool.</p>
+         * <p>The parsed training-side resource pool.</p>
          */
         public Builder trainResource(RecipeResourceView trainResource) {
             this.trainResource = trainResource;

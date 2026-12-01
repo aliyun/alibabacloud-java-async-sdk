@@ -87,7 +87,7 @@ public class GetJobRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to return the job details. Default value: true.</p>
+         * <p>Specifies whether to return the detailed information of the job. Default value: true.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

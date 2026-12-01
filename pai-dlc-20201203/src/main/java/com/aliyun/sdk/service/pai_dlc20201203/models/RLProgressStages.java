@@ -104,7 +104,7 @@ public class RLProgressStages extends TeaModel {
         }
 
         /**
-         * <p>The disagg, colocate, or empty string.</p>
+         * <p>The disagg, colocate, or empty string mode.</p>
          * 
          * <strong>example:</strong>
          * <p>colocate</p>
@@ -126,7 +126,7 @@ public class RLProgressStages extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the stage pipeline for this step is completed.</p>
+         * <p>Indicates whether the stage pipeline for the current step is completed.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

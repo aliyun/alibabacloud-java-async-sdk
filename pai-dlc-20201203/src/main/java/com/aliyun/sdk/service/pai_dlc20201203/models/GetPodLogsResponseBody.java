@@ -132,7 +132,7 @@ public class GetPodLogsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The container information that may be associated with the node.</p>
+         * <p>The information about the containers that may be associated with the node.</p>
          */
         public Builder containerInfo(ContainerInfo containerInfo) {
             this.containerInfo = containerInfo;
@@ -140,7 +140,7 @@ public class GetPodLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The containers used to filter logs. Separate multiple container names with commas (,).</p>
+         * <p>The containers whose logs are filtered. Separate multiple container names with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>pytorch,aimaster-worker</p>
@@ -162,7 +162,7 @@ public class GetPodLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The log list.</p>
+         * <p>The list of logs.</p>
          */
         public Builder logs(java.util.List<String> logs) {
             this.logs = logs;
@@ -192,7 +192,7 @@ public class GetPodLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID of this call, used for diagnostics and troubleshooting.</p>
+         * <p>The ID of the request. You can use this ID for troubleshooting and diagnostics.</p>
          * 
          * <strong>example:</strong>
          * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>

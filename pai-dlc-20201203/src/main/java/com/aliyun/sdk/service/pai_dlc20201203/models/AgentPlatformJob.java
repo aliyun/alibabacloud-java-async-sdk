@@ -197,7 +197,7 @@ public class AgentPlatformJob extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the AP task.</p>
+         * <p>The AP task ID.</p>
          * 
          * <strong>example:</strong>
          * <p>agent-job-example</p>
@@ -208,7 +208,7 @@ public class AgentPlatformJob extends TeaModel {
         }
 
         /**
-         * <p>The attempt number of the current task.</p>
+         * <p>The current task attempt number.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -230,7 +230,7 @@ public class AgentPlatformJob extends TeaModel {
         }
 
         /**
-         * <p>The execution duration of the current attempt in milliseconds. This value is returned only when the task is in a terminal state and both the completion time and execution duration are valid. Otherwise, null is returned.</p>
+         * <p>The execution duration of the current attempt in milliseconds. This value is returned only when the task is in a terminal state and both the completion time and duration are valid. Otherwise, the value is null.</p>
          * 
          * <strong>example:</strong>
          * <p>1250</p>
@@ -241,7 +241,7 @@ public class AgentPlatformJob extends TeaModel {
         }
 
         /**
-         * <p>The completion time in UTC RFC3339 format. Returns null if the task is not in a terminal state or the completion time is invalid.</p>
+         * <p>The completion time in UTC RFC3339 format. Null if the task is not in a terminal state or the completion time is invalid.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-30T06:00:01.250Z</p>
@@ -252,7 +252,7 @@ public class AgentPlatformJob extends TeaModel {
         }
 
         /**
-         * <p>The ID of the AP task instance.</p>
+         * <p>The AP task instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>sample-001</p>
@@ -274,7 +274,7 @@ public class AgentPlatformJob extends TeaModel {
         }
 
         /**
-         * <p>The sandbox ID of the current attempt. Returns null if no matching information is found.</p>
+         * <p>The sandbox ID of the current attempt. Null if no matching information is available.</p>
          * 
          * <strong>example:</strong>
          * <p>sandbox-example</p>
@@ -285,7 +285,7 @@ public class AgentPlatformJob extends TeaModel {
         }
 
         /**
-         * <p>The sandbox resource summary of the current attempt. Returns null if no matching information is found.</p>
+         * <p>The sandbox resource summary of the current attempt. Null if no matching information is available.</p>
          */
         public Builder sandboxInfo(AgentSandboxInfo sandboxInfo) {
             this.sandboxInfo = sandboxInfo;
@@ -293,7 +293,7 @@ public class AgentPlatformJob extends TeaModel {
         }
 
         /**
-         * <p>The status of the AP task.</p>
+         * <p>The AP task status.</p>
          * 
          * <strong>example:</strong>
          * <p>Succeeded</p>
@@ -304,7 +304,7 @@ public class AgentPlatformJob extends TeaModel {
         }
 
         /**
-         * <p>The AP task tags, returned in the original content and order. Returns [] if the value is missing, null, or an empty array.</p>
+         * <p>The AP task labels, returned in their original content and order. If missing, null, or an empty array, an empty array [] is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;scenario:swe&quot;]</p>
@@ -315,7 +315,7 @@ public class AgentPlatformJob extends TeaModel {
         }
 
         /**
-         * <p>The name of the AP template.</p>
+         * <p>The AP template name.</p>
          * 
          * <strong>example:</strong>
          * <p>swe-bench</p>

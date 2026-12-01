@@ -74,7 +74,7 @@ public class ListJobSanityCheckResultsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the job. You can call the <a href="https://help.aliyun.com/document_detail/459676.html">ListJobs</a> operation to obtain the ID.</p>
+         * <p>The job ID. For more information, see <a href="https://help.aliyun.com/document_detail/459676.html">ListJobs</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -89,8 +89,8 @@ public class ListJobSanityCheckResultsRequest extends Request {
         /**
          * <p>The sort order. Valid values:</p>
          * <ul>
-         * <li>desc: Descending order.</li>
-         * <li>asc: Ascending order.</li>
+         * <li>desc: descending order</li>
+         * <li>asc: ascending order</li>
          * </ul>
          * 
          * <strong>example:</strong>

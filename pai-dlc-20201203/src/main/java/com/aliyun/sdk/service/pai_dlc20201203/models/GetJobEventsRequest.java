@@ -103,7 +103,7 @@ public class GetJobEventsRequest extends Request {
         } 
 
         /**
-         * <p>The job ID. To obtain the job ID, refer to <a href="https://help.aliyun.com/document_detail/459676.html">ListJobs</a>.</p>
+         * <p>The job ID. For more information about how to obtain a job ID, see <a href="https://help.aliyun.com/document_detail/459676.html">ListJobs</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class GetJobEventsRequest extends Request {
         }
 
         /**
-         * <p>The end time (UTC) of the event query interval. Default value: current time.</p>
+         * <p>The end time of the time range to query events in UTC. Default value: the current time.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-11-08T18:00:00Z</p>
@@ -140,7 +140,7 @@ public class GetJobEventsRequest extends Request {
         }
 
         /**
-         * <p>The start time (UTC) of the event query interval. Default value: 7 days ago.</p>
+         * <p>The start time of the time range to query events in UTC. Default value: 7 days ago.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-11-08T16:00:00Z</p>

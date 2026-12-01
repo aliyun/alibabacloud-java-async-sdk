@@ -91,7 +91,7 @@ public class ListTensorboardsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list and details of TensorBoard instances.</p>
+         * <p>The Tensorboard list and details.</p>
          */
         public Builder tensorboards(java.util.List<Tensorboard> tensorboards) {
             this.tensorboards = tensorboards;
@@ -99,7 +99,7 @@ public class ListTensorboardsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of data sources that meet the filter conditions.</p>
+         * <p>The total number of data sources that meet the conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

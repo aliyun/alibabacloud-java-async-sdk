@@ -98,7 +98,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this API operation, make sure that you fully understand the billing method and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
      * 
      * @param request the request parameters of GetDashboard  GetDashboardRequest
      * @return GetDashboardResponse
@@ -122,6 +122,24 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetJobMetricsResponse
      */
     CompletableFuture<GetJobMetricsResponse> getJobMetrics(GetJobMetricsRequest request);
+
+    /**
+     * @param request the request parameters of GetJobPagedEvents  GetJobPagedEventsRequest
+     * @return GetJobPagedEventsResponse
+     */
+    CompletableFuture<GetJobPagedEventsResponse> getJobPagedEvents(GetJobPagedEventsRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
+     * <blockquote>
+     * <p>Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</p>
+     * </blockquote>
+     * 
+     * @param request the request parameters of GetJobPagedLogs  GetJobPagedLogsRequest
+     * @return GetJobPagedLogsResponse
+     */
+    CompletableFuture<GetJobPagedLogsResponse> getJobPagedLogs(GetJobPagedLogsRequest request);
 
     /**
      * @param request the request parameters of GetJobSanityCheckResult  GetJobSanityCheckResultRequest
@@ -153,6 +171,18 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetMetricsResponse> getMetrics(GetMetricsRequest request);
 
     /**
+     * @param request the request parameters of GetPodContextEvents  GetPodContextEventsRequest
+     * @return GetPodContextEventsResponse
+     */
+    CompletableFuture<GetPodContextEventsResponse> getPodContextEvents(GetPodContextEventsRequest request);
+
+    /**
+     * @param request the request parameters of GetPodContextLogs  GetPodContextLogsRequest
+     * @return GetPodContextLogsResponse
+     */
+    CompletableFuture<GetPodContextLogsResponse> getPodContextLogs(GetPodContextLogsRequest request);
+
+    /**
      * @param request the request parameters of GetPodEvents  GetPodEventsRequest
      * @return GetPodEventsResponse
      */
@@ -163,6 +193,18 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetPodLogsResponse
      */
     CompletableFuture<GetPodLogsResponse> getPodLogs(GetPodLogsRequest request);
+
+    /**
+     * @param request the request parameters of GetPodPagedEvents  GetPodPagedEventsRequest
+     * @return GetPodPagedEventsResponse
+     */
+    CompletableFuture<GetPodPagedEventsResponse> getPodPagedEvents(GetPodPagedEventsRequest request);
+
+    /**
+     * @param request the request parameters of GetPodPagedLogs  GetPodPagedLogsRequest
+     * @return GetPodPagedLogsResponse
+     */
+    CompletableFuture<GetPodPagedLogsResponse> getPodPagedLogs(GetPodPagedLogsRequest request);
 
     /**
      * <b>description</b> :
@@ -378,7 +420,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before attaching tags, Alibaba Cloud checks the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</p>
+     * <p>Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</p>
      * 
      * @param request the request parameters of TagResources  TagResourcesRequest
      * @return TagResourcesResponse

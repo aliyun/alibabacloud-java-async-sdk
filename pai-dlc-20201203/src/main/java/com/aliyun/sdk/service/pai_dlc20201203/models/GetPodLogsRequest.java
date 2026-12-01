@@ -159,7 +159,7 @@ public class GetPodLogsRequest extends Request {
         } 
 
         /**
-         * <p>The job ID. To obtain the job ID, see <a href="https://help.aliyun.com/document_detail/459676.html">ListJobs</a>.</p>
+         * <p>The job ID. For more information about how to obtain a job ID, see <a href="https://help.aliyun.com/document_detail/459676.html">ListJobs</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -172,7 +172,7 @@ public class GetPodLogsRequest extends Request {
         }
 
         /**
-         * <p>The node ID. To obtain the node ID, see <a href="https://help.aliyun.com/document_detail/459677.html">GetJob</a>.</p>
+         * <p>The node ID. For more information about how to obtain a node ID, see <a href="https://help.aliyun.com/document_detail/459677.html">GetJob</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -185,7 +185,7 @@ public class GetPodLogsRequest extends Request {
         }
 
         /**
-         * <p>Filters logs by specified containers. Separate multiple container names with commas (,).</p>
+         * <p>Filters the logs of specified containers. Separate multiple container names with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>pytorch,aimaster-worker</p>
@@ -199,8 +199,9 @@ public class GetPodLogsRequest extends Request {
         /**
          * <p>Specifies whether to download the log file. Valid values:</p>
          * <ul>
-         * <li>false (default): The log file is not downloaded.</li>
-         * <li>true: The log file is downloaded.</li>
+         * <li>false: does not download the log file.</li>
+         * <li>true: downloads the log file.
+         * Default value: false.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -213,7 +214,7 @@ public class GetPodLogsRequest extends Request {
         }
 
         /**
-         * <p>The end time of the query. Default value: current time.</p>
+         * <p>The end time of the query. Default value: the current time.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-11-08T17:00:00Z</p>
@@ -237,7 +238,7 @@ public class GetPodLogsRequest extends Request {
         }
 
         /**
-         * <p>The node UID. To obtain the node UID, see <a href="https://help.aliyun.com/document_detail/459677.html">GetJob</a>.</p>
+         * <p>The node UID. For more information about how to obtain a node UID, see <a href="https://help.aliyun.com/document_detail/459677.html">GetJob</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>fe846462-af2c-4521-bd6f-96787a57****</p>

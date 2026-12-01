@@ -117,7 +117,7 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The resource IDs. Up to 50 items are supported.</p>
+         * <p>The resource IDs. You can specify up to 50 resource IDs.</p>
          * <p>This parameter is required.</p>
          */
         public Builder resourceId(java.util.List<String> resourceId) {
@@ -143,7 +143,7 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The tags to add. Up to 20 items are supported.</p>
+         * <p>The tags to be added. You can specify up to 20 tags.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putBodyParameter("Tag", tag);
@@ -211,7 +211,7 @@ public class TagResourcesRequest extends Request {
             } 
 
             /**
-             * <p>The tag key of the resource. It can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
+             * <p>The tag key of the resource. The key can be up to 128 characters in length, cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
              * 
              * <strong>example:</strong>
              * <p>key</p>
