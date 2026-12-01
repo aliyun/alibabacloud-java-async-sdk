@@ -517,7 +517,7 @@ public class ListNodesRequest extends Request {
         }
 
         /**
-         * <p>The performance level (PL) of the cloud disk.</p>
+         * <p>The performance level of the cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>PL2</p>
@@ -706,7 +706,7 @@ public class ListNodesRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page 1.</p>
+         * <p>The page number. Pages start from 1.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -718,7 +718,7 @@ public class ListNodesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page in a paged query. This parameter is used for paging.</p>
+         * <p>The number of entries to return per page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -730,7 +730,7 @@ public class ListNodesRequest extends Request {
         }
 
         /**
-         * <p>The billing method of the node order.</p>
+         * <p>The billing method of the node orders.</p>
          * 
          * <strong>example:</strong>
          * <p>PREPAY</p>
@@ -778,13 +778,7 @@ public class ListNodesRequest extends Request {
         }
 
         /**
-         * <p>The list of resource group IDs. Separate multiple IDs with commas. You must specify either this parameter or QuotaId.
-         * Constraints:</p>
-         * <ol>
-         * <li>The user ID of the specified resource group must match the user ID of the request.</li>
-         * <li>The resource groups in the list must be of the same type.</li>
-         * <li>The VPCs associated with the resource groups in the list must be the same.</li>
-         * </ol>
+         * <p>The list of resource group IDs. Separate multiple IDs with commas. You must specify either this parameter or the QuotaId parameter. Constraints: 1. The user ID of the specified resource group must be the same as the user ID of the request. 2. The specified resource groups must be of the same type. 3. The VPCs associated with the specified resource groups must be the same.</p>
          * 
          * <strong>example:</strong>
          * <p>rg69rj0leslwdnbe</p>
@@ -808,7 +802,7 @@ public class ListNodesRequest extends Request {
         }
 
         /**
-         * <p>The field based on which the results are sorted.</p>
+         * <p>The field by which to sort the results.</p>
          * 
          * <strong>example:</strong>
          * <p>GmtCreateTime</p>

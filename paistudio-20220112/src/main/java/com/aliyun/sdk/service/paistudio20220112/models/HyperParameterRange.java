@@ -222,7 +222,7 @@ public class HyperParameterRange extends TeaModel {
          * <p>Regular expression.</p>
          * 
          * <strong>example:</strong>
-         * <p>^\+?[1-9][0-9]*$</p>
+         * <p>^+?[1-9][0-9]*$</p>
          */
         public Builder pattern(String pattern) {
             this.pattern = pattern;

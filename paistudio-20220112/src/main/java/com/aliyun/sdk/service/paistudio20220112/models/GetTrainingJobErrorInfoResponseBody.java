@@ -67,7 +67,7 @@ public class GetTrainingJobErrorInfoResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The fault error message.</p>
+         * <p>The error message.</p>
          */
         public Builder errorInfo(ErrorInfo errorInfo) {
             this.errorInfo = errorInfo;
@@ -179,7 +179,7 @@ public class GetTrainingJobErrorInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The fault error message.</p>
+             * <p>The error message.</p>
              * 
              * <strong>example:</strong>
              * <p>success</p>

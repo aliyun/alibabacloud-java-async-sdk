@@ -80,7 +80,7 @@ public class ListTrainingJobInstanceEventsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>List of events.</p>
+         * <p>The list of events.</p>
          */
         public Builder events(java.util.List<String> events) {
             this.events = events;
@@ -88,7 +88,7 @@ public class ListTrainingJobInstanceEventsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -99,7 +99,7 @@ public class ListTrainingJobInstanceEventsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Total number of events.</p>
+         * <p>The total number of events.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

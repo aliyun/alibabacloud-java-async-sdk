@@ -67,10 +67,10 @@ public class Metric extends TeaModel {
         } 
 
         /**
-         * <p>The UNIX timestamp.</p>
+         * <p>The timestamp.</p>
          * 
          * <strong>example:</strong>
-         * <p>rg17tmvwiokh****</p>
+         * <p>1675220407000</p>
          */
         public Builder time(Long time) {
             this.time = time;

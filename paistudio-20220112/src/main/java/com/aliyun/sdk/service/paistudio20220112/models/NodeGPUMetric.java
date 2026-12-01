@@ -29,14 +29,26 @@ public class NodeGPUMetric extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("GPUType")
     private String GPUType;
 
+    @com.aliyun.core.annotation.NameInMap("HyperNodeName")
+    private String hyperNodeName;
+
+    @com.aliyun.core.annotation.NameInMap("HyperNodeType")
+    private String hyperNodeType;
+
     @com.aliyun.core.annotation.NameInMap("MemoryUtil")
     private Float memoryUtil;
 
     @com.aliyun.core.annotation.NameInMap("NodeId")
     private String nodeId;
 
+    @com.aliyun.core.annotation.NameInMap("NodeName")
+    private String nodeName;
+
     @com.aliyun.core.annotation.NameInMap("NodeType")
     private String nodeType;
+
+    @com.aliyun.core.annotation.NameInMap("PodNum")
+    private Integer podNum;
 
     @com.aliyun.core.annotation.NameInMap("TotalMemory")
     private Float totalMemory;
@@ -49,9 +61,13 @@ public class NodeGPUMetric extends TeaModel {
         this.GPUCount = builder.GPUCount;
         this.GPUMetrics = builder.GPUMetrics;
         this.GPUType = builder.GPUType;
+        this.hyperNodeName = builder.hyperNodeName;
+        this.hyperNodeType = builder.hyperNodeType;
         this.memoryUtil = builder.memoryUtil;
         this.nodeId = builder.nodeId;
+        this.nodeName = builder.nodeName;
         this.nodeType = builder.nodeType;
+        this.podNum = builder.podNum;
         this.totalMemory = builder.totalMemory;
         this.usedMemory = builder.usedMemory;
     }
@@ -97,6 +113,20 @@ public class NodeGPUMetric extends TeaModel {
     }
 
     /**
+     * @return hyperNodeName
+     */
+    public String getHyperNodeName() {
+        return this.hyperNodeName;
+    }
+
+    /**
+     * @return hyperNodeType
+     */
+    public String getHyperNodeType() {
+        return this.hyperNodeType;
+    }
+
+    /**
      * @return memoryUtil
      */
     public Float getMemoryUtil() {
@@ -111,10 +141,24 @@ public class NodeGPUMetric extends TeaModel {
     }
 
     /**
+     * @return nodeName
+     */
+    public String getNodeName() {
+        return this.nodeName;
+    }
+
+    /**
      * @return nodeType
      */
     public String getNodeType() {
         return this.nodeType;
+    }
+
+    /**
+     * @return podNum
+     */
+    public Integer getPodNum() {
+        return this.podNum;
     }
 
     /**
@@ -136,9 +180,13 @@ public class NodeGPUMetric extends TeaModel {
         private Integer GPUCount; 
         private java.util.List<GPUMetric> GPUMetrics; 
         private String GPUType; 
+        private String hyperNodeName; 
+        private String hyperNodeType; 
         private Float memoryUtil; 
         private String nodeId; 
+        private String nodeName; 
         private String nodeType; 
+        private Integer podNum; 
         private Float totalMemory; 
         private Float usedMemory; 
 
@@ -150,9 +198,13 @@ public class NodeGPUMetric extends TeaModel {
             this.GPUCount = model.GPUCount;
             this.GPUMetrics = model.GPUMetrics;
             this.GPUType = model.GPUType;
+            this.hyperNodeName = model.hyperNodeName;
+            this.hyperNodeType = model.hyperNodeType;
             this.memoryUtil = model.memoryUtil;
             this.nodeId = model.nodeId;
+            this.nodeName = model.nodeName;
             this.nodeType = model.nodeType;
+            this.podNum = model.podNum;
             this.totalMemory = model.totalMemory;
             this.usedMemory = model.usedMemory;
         } 
@@ -169,7 +221,7 @@ public class NodeGPUMetric extends TeaModel {
         }
 
         /**
-         * <p>The GPU count.</p>
+         * <p>The number of GPUs.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -199,6 +251,28 @@ public class NodeGPUMetric extends TeaModel {
         }
 
         /**
+         * <p>The hypernode name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>lingjrev4snwupny-mggap81z7lkpz11q-hyper</p>
+         */
+        public Builder hyperNodeName(String hyperNodeName) {
+            this.hyperNodeName = hyperNodeName;
+            return this;
+        }
+
+        /**
+         * <p>The hypernode specifications.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ml.abc.def</p>
+         */
+        public Builder hyperNodeType(String hyperNodeType) {
+            this.hyperNodeType = hyperNodeType;
+            return this;
+        }
+
+        /**
          * <p>The memory utilization.</p>
          * 
          * <strong>example:</strong>
@@ -221,6 +295,17 @@ public class NodeGPUMetric extends TeaModel {
         }
 
         /**
+         * <p>The node name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>lingjrev4snwupny-mggap81z7lkpz11q-33</p>
+         */
+        public Builder nodeName(String nodeName) {
+            this.nodeName = nodeName;
+            return this;
+        }
+
+        /**
          * <p>The node type.</p>
          * 
          * <strong>example:</strong>
@@ -228,6 +313,17 @@ public class NodeGPUMetric extends TeaModel {
          */
         public Builder nodeType(String nodeType) {
             this.nodeType = nodeType;
+            return this;
+        }
+
+        /**
+         * <p>The number of pods on the node.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        public Builder podNum(Integer podNum) {
+            this.podNum = podNum;
             return this;
         }
 

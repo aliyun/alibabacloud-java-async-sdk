@@ -375,6 +375,9 @@ public class GetMachineGroupResponseBody extends TeaModel {
 
         /**
          * <p>The order ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890</p>
          */
         public Builder orderID(String orderID) {
             this.orderID = orderID;
@@ -394,6 +397,9 @@ public class GetMachineGroupResponseBody extends TeaModel {
 
         /**
          * <p>The PAI resource ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>pai-resource-example</p>
          */
         public Builder PAIResourceID(String PAIResourceID) {
             this.PAIResourceID = PAIResourceID;
@@ -401,7 +407,7 @@ public class GetMachineGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The billing type.</p>
+         * <p>The billing method.</p>
          * 
          * <strong>example:</strong>
          * <p>PrePay</p>
@@ -412,7 +418,7 @@ public class GetMachineGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pricing cycle.</p>
+         * <p>The billing cycle.</p>
          * 
          * <strong>example:</strong>
          * <p>Monthly</p>

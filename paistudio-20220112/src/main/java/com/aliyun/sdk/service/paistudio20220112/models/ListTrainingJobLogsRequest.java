@@ -145,7 +145,7 @@ public class ListTrainingJobLogsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the training task.</p>
+         * <p>The ID of the training job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -158,7 +158,7 @@ public class ListTrainingJobLogsRequest extends Request {
         }
 
         /**
-         * <p>The end UTC time in ISO 8601 format. If empty, the current time is used.</p>
+         * <p>The end time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the current time is used.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>
@@ -195,7 +195,7 @@ public class ListTrainingJobLogsRequest extends Request {
         }
 
         /**
-         * <p>The page size.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -207,7 +207,7 @@ public class ListTrainingJobLogsRequest extends Request {
         }
 
         /**
-         * <p>The start UTC time in ISO 8601 format. If empty, the task start time is used.</p>
+         * <p>The start time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the start time of the job is used.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>
@@ -220,7 +220,7 @@ public class ListTrainingJobLogsRequest extends Request {
         }
 
         /**
-         * <p>The instance ID of the training task. This parameter is deprecated. Use InstanceId instead.</p>
+         * <p>The instance ID of the training node. <strong>[Deprecated]</strong> Use InstanceId instead.</p>
          * 
          * <strong>example:</strong>
          * <p>train129f212o89d-master-0</p>

@@ -131,7 +131,7 @@ public class ListTrainingJobInstanceEventsRequest extends Request {
         } 
 
         /**
-         * <p>ID of the training job.</p>
+         * <p>The ID of the training job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,7 +144,7 @@ public class ListTrainingJobInstanceEventsRequest extends Request {
         }
 
         /**
-         * <p>ID of the instance.</p>
+         * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>train76rcaupa2cz-master-0</p>
@@ -156,7 +156,7 @@ public class ListTrainingJobInstanceEventsRequest extends Request {
         }
 
         /**
-         * <p>End time in UTC, in ISO 8601 format. If empty, defaults to the current time.</p>
+         * <p>The end time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the current time is used.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>
@@ -169,7 +169,7 @@ public class ListTrainingJobInstanceEventsRequest extends Request {
         }
 
         /**
-         * <p>Page number.</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -181,7 +181,7 @@ public class ListTrainingJobInstanceEventsRequest extends Request {
         }
 
         /**
-         * <p>Number of items per page.</p>
+         * <p>The page size.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -193,7 +193,7 @@ public class ListTrainingJobInstanceEventsRequest extends Request {
         }
 
         /**
-         * <p>Start time in UTC, in ISO 8601 format. If empty, defaults to the training job start time.</p>
+         * <p>The start time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the start time of the job is used.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>

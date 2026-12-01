@@ -328,7 +328,7 @@ public class QuotaConfig extends TeaModel {
         }
 
         /**
-         * <p>The default driver version of the resource quota.</p>
+         * <p>The default driver version for the resource quota.</p>
          * 
          * <strong>example:</strong>
          * <p>470.199.02</p>
@@ -347,7 +347,7 @@ public class QuotaConfig extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether sub-quota resources can be preempted.</p>
+         * <p>Specifies whether subquota resources can be preempted.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -358,7 +358,7 @@ public class QuotaConfig extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether guaranteed resource preemption for the current quota is enabled.</p>
+         * <p>Specifies whether guaranteed resource preemption within the quota is enabled.</p>
          */
         public Builder enableSelfQuotaPreemption(Boolean enableSelfQuotaPreemption) {
             this.enableSelfQuotaPreemption = enableSelfQuotaPreemption;
@@ -366,7 +366,7 @@ public class QuotaConfig extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether sub-quota resources can be preempted.</p>
+         * <p>Specifies whether subquota resources can be preempted.</p>
          */
         public Builder enableSubQuotaPreemption(Boolean enableSubQuotaPreemption) {
             this.enableSubQuotaPreemption = enableSubQuotaPreemption;
@@ -414,7 +414,7 @@ public class QuotaConfig extends TeaModel {
         }
 
         /**
-         * <p>The self-quota preemption configuration.</p>
+         * <p>The preemption configuration for the current quota.</p>
          */
         public Builder selfQuotaPreemptionConfig(SelfQuotaPreemptionConfig selfQuotaPreemptionConfig) {
             this.selfQuotaPreemptionConfig = selfQuotaPreemptionConfig;
@@ -422,7 +422,7 @@ public class QuotaConfig extends TeaModel {
         }
 
         /**
-         * <p>The sub-quota task preemption configuration.</p>
+         * <p>The subquota workload preemption configuration.</p>
          */
         public Builder subQuotaPreemptionConfig(SubQuotaPreemptionConfig subQuotaPreemptionConfig) {
             this.subQuotaPreemptionConfig = subQuotaPreemptionConfig;
@@ -449,7 +449,7 @@ public class QuotaConfig extends TeaModel {
         }
 
         /**
-         * <p>The scenarios of the resource quota.</p>
+         * <p>The scenarios for the resource quota.</p>
          */
         public Builder useCase(String useCase) {
             this.useCase = useCase;

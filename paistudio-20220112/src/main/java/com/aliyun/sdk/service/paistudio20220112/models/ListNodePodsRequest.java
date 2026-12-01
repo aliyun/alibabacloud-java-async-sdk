@@ -116,7 +116,7 @@ public class ListNodePodsRequest extends Request {
         }
 
         /**
-         * <p>The GPU index number.</p>
+         * <p>The GPU indexes.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -128,7 +128,7 @@ public class ListNodePodsRequest extends Request {
         }
 
         /**
-         * <p>The resource type used by the pod.</p>
+         * <p>The type of resources used by the pod.</p>
          * 
          * <strong>example:</strong>
          * <p>ForceQuotaOversold</p>

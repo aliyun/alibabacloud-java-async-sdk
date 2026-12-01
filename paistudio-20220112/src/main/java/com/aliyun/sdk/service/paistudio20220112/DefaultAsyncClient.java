@@ -648,11 +648,11 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>This feature is currently available only on the Lingjun AI Computing Service platform and is accessible to customers through a whitelist.</li>
-     * <li>NodeName and ResourceGroupId are required parameters that represent the node name and the ID of the resource group to which the node belongs.</li>
-     * <li>Optional parameters include OversoldTypes and GPUIndexes, which are used to further filter or specify conditions.</li>
+     * <li>This feature is currently available only on the Lingjun platform and is open to customers through a whitelist.</li>
+     * <li><code>NodeName</code> and <code>ResourceGroupId</code> are required parameters, which specify the node name and the ID of the resource group to which the node belongs, respectively.</li>
+     * <li>Optional parameters include <code>OversoldTypes</code> and <code>GPUIndexes</code>, which are used to further filter or specify conditions.</li>
      * </ul>
      * 
      * @param request the request parameters of ListNodePods  ListNodePodsRequest
@@ -674,12 +674,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h2>Description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>Lists the node types that match the specified filter criteria.</li>
-     * <li>You must specify either the <code>ResourceGroupIds</code> or <code>QuotaId</code> parameter. The specified resource group IDs or quota ID must belong to the requesting user.</li>
-     * <li>You can filter the results by using parameters such as accelerator type and GPU type.</li>
-     * <li>The response includes details and statistics for each node type, indicating the availability of your resources.</li>
+     * <li>This API retrieves a list of resource node specifications that meet specific conditional filters.</li>
+     * <li>You must specify either the <code>ResourceGroupIds</code> or <code>QuotaId</code> parameter. Make sure that the passed resource group ID or quota ID matches the requesting user.</li>
+     * <li>You can filter the results by using various parameters, such as the accelerator type and GPU type, to meet the requirements of different scenarios.</li>
+     * <li>The response includes the details and statistics information of resource node specifications to help you better understand the currently active resources.</li>
      * </ul>
      * 
      * @param request the request parameters of ListNodeTypes  ListNodeTypesRequest
@@ -701,7 +701,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call ListNodes to retrieve resource nodes that meet specified filter conditions.</p>
+     * <p>You can use ListNodes to retrieve resource nodes that meet specified filter conditions.</p>
      * 
      * @param request the request parameters of ListNodes  ListNodesRequest
      * @return ListNodesResponse
@@ -722,7 +722,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the resource usage of users for the specified QuotaId.</p>
+     * <p>Retrieves the resource usage of users for a specified quota ID.</p>
      * 
      * @param request the request parameters of ListQuotaActiveUserUsages  ListQuotaActiveUserUsagesRequest
      * @return ListQuotaActiveUserUsagesResponse

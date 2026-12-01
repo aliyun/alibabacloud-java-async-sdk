@@ -125,7 +125,10 @@ public class QuotaCluster extends TeaModel {
         }
 
         /**
-         * <p>The service access endpoints.</p>
+         * <p>The service endpoints.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;key&quot;:&quot;dlc16u8sndvcmu74-dashboard.cn-wulanchabu.aliyuncs.com&quot;}</p>
          */
         public Builder endpoints(java.util.Map<String, String> endpoints) {
             this.endpoints = endpoints;

@@ -81,6 +81,9 @@ public class ResourceLimitDetails extends TeaModel {
 
         /**
          * <p>The GC level.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>GC3</p>
          */
         public Builder GCLevel(String GCLevel) {
             this.GCLevel = GCLevel;
@@ -96,7 +99,7 @@ public class ResourceLimitDetails extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to ignore the resource check.</p>
+         * <p>Specifies whether to ignore resource checks.</p>
          */
         public Builder shouldIgnoreResourceCheck(Boolean shouldIgnoreResourceCheck) {
             this.shouldIgnoreResourceCheck = shouldIgnoreResourceCheck;

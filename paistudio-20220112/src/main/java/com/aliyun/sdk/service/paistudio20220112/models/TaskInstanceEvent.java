@@ -142,6 +142,9 @@ public class TaskInstanceEvent extends TeaModel {
 
         /**
          * <p>The message content.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Task completed successfully.</p>
          */
         public Builder message(String message) {
             this.message = message;

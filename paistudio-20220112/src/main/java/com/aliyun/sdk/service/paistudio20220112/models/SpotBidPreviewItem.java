@@ -278,6 +278,9 @@ public class SpotBidPreviewItem extends TeaModel {
 
         /**
          * <p>The phase.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Pending</p>
          */
         public Builder phase(String phase) {
             this.phase = phase;

@@ -60,7 +60,7 @@ public class ListTrainingJobOutputModelsRequest extends Request {
         } 
 
         /**
-         * <p>Training job ID.</p>
+         * <p>The ID of the training job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

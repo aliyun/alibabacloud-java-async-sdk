@@ -109,7 +109,7 @@ public class MetricDefinition extends TeaModel {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>.<em>train:loss=([-+]?[0-9]</em>\\.?[0-9]+(?:[eE][-+]?[0-9]+)?).*</p>
+         * <p>.<em>train:loss=([-+]?[0-9]</em>\.?[0-9]+(?:[eE][-+]?[0-9]+)?).*</p>
          */
         public Builder regex(String regex) {
             this.regex = regex;

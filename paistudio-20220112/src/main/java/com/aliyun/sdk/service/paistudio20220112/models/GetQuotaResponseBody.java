@@ -423,7 +423,7 @@ public class GetQuotaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the quota was created, in ISO 8601 format and UTC time zone.</p>
+         * <p>The time when the quota was created, in ISO 8601 format and UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-06-22T00:00:00Z</p>
@@ -434,7 +434,7 @@ public class GetQuotaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the quota was last modified, in ISO 8601 format and UTC time zone.</p>
+         * <p>The time when the quota was last modified, in ISO 8601 format and UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-06-22T00:00:00Z</p>
@@ -502,7 +502,7 @@ public class GetQuotaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The specifications and status of the cluster composed of resources in the quota.</p>
+         * <p>The specifications and status of the cluster composed of resources within the quota.</p>
          */
         public Builder quotaCluster(QuotaCluster quotaCluster) {
             this.quotaCluster = quotaCluster;
@@ -589,7 +589,7 @@ public class GetQuotaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The resource group information corresponding to the resource quota.</p>
+         * <p>The resource groups associated with the resource quota.</p>
          */
         public Builder resourceGroupIds(java.util.List<String> resourceGroupIds) {
             this.resourceGroupIds = resourceGroupIds;
@@ -619,7 +619,7 @@ public class GetQuotaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of sub-quotas of the quota.</p>
+         * <p>The list of sub-quotas under the quota.</p>
          */
         public Builder subQuotas(java.util.List<QuotaIdName> subQuotas) {
             this.subQuotas = subQuotas;
@@ -627,7 +627,7 @@ public class GetQuotaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The version information. This parameter takes effect when the resource type is ECS.</p>
+         * <p>The version information. This takes effect when the resource type is ECS.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0</p>

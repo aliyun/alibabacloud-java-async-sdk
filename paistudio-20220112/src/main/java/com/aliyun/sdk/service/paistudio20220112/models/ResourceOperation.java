@@ -223,7 +223,7 @@ public class ResourceOperation extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the creator of the resource change.</p>
+         * <p>The resource change initiator ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1884692****</p>
@@ -234,7 +234,7 @@ public class ResourceOperation extends TeaModel {
         }
 
         /**
-         * <p>The time when the resource change was created.</p>
+         * <p>The resource change creation time.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-06-22T00:00:00Z</p>
@@ -245,7 +245,7 @@ public class ResourceOperation extends TeaModel {
         }
 
         /**
-         * <p>The time when the resource change ended.</p>
+         * <p>The resource change end time.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-06-22T00:02:00Z</p>
@@ -256,7 +256,7 @@ public class ResourceOperation extends TeaModel {
         }
 
         /**
-         * <p>The time when the resource change was updated.</p>
+         * <p>The resource change update time.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-07-10T11:49:47Z</p>
@@ -267,7 +267,7 @@ public class ResourceOperation extends TeaModel {
         }
 
         /**
-         * <p>The time when the resource change started.</p>
+         * <p>The resource change start time.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-06-22T00:01:00Z</p>
@@ -278,7 +278,7 @@ public class ResourceOperation extends TeaModel {
         }
 
         /**
-         * <p>The object ID of the resource change.</p>
+         * <p>The resource change object ID.</p>
          * 
          * <strong>example:</strong>
          * <p>quotaxxx</p>
@@ -289,7 +289,7 @@ public class ResourceOperation extends TeaModel {
         }
 
         /**
-         * <p>The object type of the resource change.</p>
+         * <p>The resource change object type.</p>
          * 
          * <strong>example:</strong>
          * <p>Quota</p>
@@ -300,7 +300,7 @@ public class ResourceOperation extends TeaModel {
         }
 
         /**
-         * <p>The description of the resource change.</p>
+         * <p>The resource change description.</p>
          * 
          * <strong>example:</strong>
          * <p>A user requests to change the Desired Capacity from 4 to 5.</p>
@@ -322,7 +322,7 @@ public class ResourceOperation extends TeaModel {
         }
 
         /**
-         * <p>The details of the resource change.</p>
+         * <p>The resource change details.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;ScaleQuota&quot;:{&quot;Min&quot;:{&quot;NodeSpecs&quot;:[{&quot;Type&quot;:&quot;ecs.gn6i-c8g1.2xlarge&quot;,&quot;Count&quot;:20,&quot;IncludeNodes&quot;:[&quot;A&quot;,&quot;B&quot;,&quot;C&quot;],&quot;ExcludeNodes&quot;:[&quot;D&quot;]}]}}}</p>
@@ -333,7 +333,7 @@ public class ResourceOperation extends TeaModel {
         }
 
         /**
-         * <p>The type of the resource change.</p>
+         * <p>The resource change type.</p>
          * 
          * <strong>example:</strong>
          * <p>ScaleQuota</p>
@@ -345,6 +345,9 @@ public class ResourceOperation extends TeaModel {
 
         /**
          * <p>The error code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ResourceCreating</p>
          */
         public Builder reasonCode(String reasonCode) {
             this.reasonCode = reasonCode;
@@ -355,7 +358,7 @@ public class ResourceOperation extends TeaModel {
          * <p>The error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>&quot;&quot;</p>
+         * <p>Creating Quota Cluster</p>
          */
         public Builder reasonMessage(String reasonMessage) {
             this.reasonMessage = reasonMessage;
@@ -363,7 +366,7 @@ public class ResourceOperation extends TeaModel {
         }
 
         /**
-         * <p>The status of the resource change.</p>
+         * <p>The resource change status.</p>
          * 
          * <strong>example:</strong>
          * <p>Executing</p>

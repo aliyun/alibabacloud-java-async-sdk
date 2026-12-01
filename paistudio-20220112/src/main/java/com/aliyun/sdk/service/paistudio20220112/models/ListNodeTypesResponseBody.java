@@ -17,6 +17,9 @@ import com.aliyun.sdk.gateway.pop.models.*;
  * <p>ListNodeTypesResponseBody</p>
  */
 public class ListNodeTypesResponseBody extends TeaModel {
+    @com.aliyun.core.annotation.NameInMap("HyperNodeTypes")
+    private java.util.List<NodeType> hyperNodeTypes;
+
     @com.aliyun.core.annotation.NameInMap("NodeTypes")
     private java.util.List<NodeType> nodeTypes;
 
@@ -27,6 +30,7 @@ public class ListNodeTypesResponseBody extends TeaModel {
     private java.util.List<NodeTypeStatistic> statistics;
 
     private ListNodeTypesResponseBody(Builder builder) {
+        this.hyperNodeTypes = builder.hyperNodeTypes;
         this.nodeTypes = builder.nodeTypes;
         this.requestId = builder.requestId;
         this.statistics = builder.statistics;
@@ -42,6 +46,13 @@ public class ListNodeTypesResponseBody extends TeaModel {
 
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return hyperNodeTypes
+     */
+    public java.util.List<NodeType> getHyperNodeTypes() {
+        return this.hyperNodeTypes;
     }
 
     /**
@@ -66,6 +77,7 @@ public class ListNodeTypesResponseBody extends TeaModel {
     }
 
     public static final class Builder {
+        private java.util.List<NodeType> hyperNodeTypes; 
         private java.util.List<NodeType> nodeTypes; 
         private String requestId; 
         private java.util.List<NodeTypeStatistic> statistics; 
@@ -74,13 +86,22 @@ public class ListNodeTypesResponseBody extends TeaModel {
         } 
 
         private Builder(ListNodeTypesResponseBody model) {
+            this.hyperNodeTypes = model.hyperNodeTypes;
             this.nodeTypes = model.nodeTypes;
             this.requestId = model.requestId;
             this.statistics = model.statistics;
         } 
 
         /**
-         * <p>A collection of node types.</p>
+         * <p>The collection of resource hypernode specifications.</p>
+         */
+        public Builder hyperNodeTypes(java.util.List<NodeType> hyperNodeTypes) {
+            this.hyperNodeTypes = hyperNodeTypes;
+            return this;
+        }
+
+        /**
+         * <p>The collection of resource node specifications.</p>
          */
         public Builder nodeTypes(java.util.List<NodeType> nodeTypes) {
             this.nodeTypes = nodeTypes;
@@ -99,7 +120,7 @@ public class ListNodeTypesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Statistics for the node types that match the filter criteria.</p>
+         * <p>The node statistics information for the specification under the specified filter conditions.</p>
          */
         public Builder statistics(java.util.List<NodeTypeStatistic> statistics) {
             this.statistics = statistics;

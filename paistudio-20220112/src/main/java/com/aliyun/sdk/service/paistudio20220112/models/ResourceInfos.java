@@ -194,6 +194,9 @@ public class ResourceInfos extends TeaModel {
 
         /**
          * <p>The GPU card type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>V100</p>
          */
         public Builder gpuCardType(String gpuCardType) {
             this.gpuCardType = gpuCardType;
@@ -228,7 +231,7 @@ public class ResourceInfos extends TeaModel {
         }
 
         /**
-         * <p>The region ID.</p>
+         * <p>The region.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>

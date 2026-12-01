@@ -67,7 +67,7 @@ public class ListNodePodsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The node pod information.</p>
+         * <p><strong>Node pod information</strong></p>
          */
         public Builder nodePodInfos(java.util.List<NodePodInfo> nodePodInfos) {
             this.nodePodInfos = nodePodInfos;

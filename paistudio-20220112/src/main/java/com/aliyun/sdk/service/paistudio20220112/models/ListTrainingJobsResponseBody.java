@@ -1031,7 +1031,7 @@ public class ListTrainingJobsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The maximum training duration, in seconds. A value of 0 indicates that the maximum running time is not limited.</p>
+             * <p>The maximum training duration, in seconds. A value of 0 indicates that the maximum duration is not limited.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -1766,7 +1766,7 @@ public class ListTrainingJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The algorithm provider.</p>
+             * <p>The provider of the algorithm.</p>
              * 
              * <strong>example:</strong>
              * <p>pai</p>
@@ -1824,6 +1824,9 @@ public class ListTrainingJobsResponseBody extends TeaModel {
 
             /**
              * <p>The list of environment variables.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;key&quot;:&quot;debug=true&quot;}</p>
              */
             public Builder environments(java.util.Map<String, String> environments) {
                 this.environments = environments;

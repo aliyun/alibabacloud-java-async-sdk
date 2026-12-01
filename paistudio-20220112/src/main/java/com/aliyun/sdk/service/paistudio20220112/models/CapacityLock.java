@@ -426,6 +426,9 @@ public class CapacityLock extends TeaModel {
 
         /**
          * <p>The ID of the private pool.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>pp-c6-6</p>
          */
         public Builder privatePoolId(String privatePoolId) {
             this.privatePoolId = privatePoolId;

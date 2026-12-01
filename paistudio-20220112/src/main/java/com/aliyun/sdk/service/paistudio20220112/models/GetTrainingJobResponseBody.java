@@ -548,7 +548,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The training algorithm ID.</p>
+         * <p>The ID of the training algorithm.</p>
          * 
          * <strong>example:</strong>
          * <p>algo-xsldfvu1334</p>
@@ -559,7 +559,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The algorithm name.</p>
+         * <p>The name of the algorithm.</p>
          * 
          * <strong>example:</strong>
          * <p>llm_training</p>
@@ -570,7 +570,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The algorithm provider.</p>
+         * <p>The provider of the algorithm.</p>
          * 
          * <strong>example:</strong>
          * <p>pai</p>
@@ -589,7 +589,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The algorithm version.</p>
+         * <p>The version of the algorithm.</p>
          * 
          * <strong>example:</strong>
          * <p>v0.0.1</p>
@@ -608,7 +608,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The compute resource configuration.</p>
+         * <p>The configuration of the compute resources.</p>
          */
         public Builder computeResource(ComputeResource computeResource) {
             this.computeResource = computeResource;
@@ -624,7 +624,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The running duration of the training job. Unit: seconds.</p>
+         * <p>The running duration of the training task. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>7200</p>
@@ -635,7 +635,10 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The environment variables of the training job.</p>
+         * <p>The environment variables of the training task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;key&quot;:&quot;debug=true&quot;}</p>
          */
         public Builder environments(java.util.Map<String, String> environments) {
             this.environments = environments;
@@ -643,7 +646,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The experiment configuration associated with the training job.</p>
+         * <p>The experiment configuration associated with the training task.</p>
          */
         public Builder experimentConfig(ExperimentConfig experimentConfig) {
             this.experimentConfig = experimentConfig;
@@ -651,7 +654,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the training job was created, in ISO 8601 format and the UTC time zone.</p>
+         * <p>The time when the training job was created, in ISO 8601 format and UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-07-10T11:49:47Z</p>
@@ -662,7 +665,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the training job status was updated, in ISO 8601 format and the UTC time zone.</p>
+         * <p>The time when the status of the training job was updated, in ISO 8601 format and UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-07-10T11:49:47Z</p>
@@ -673,7 +676,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The training hyperparameter settings.</p>
+         * <p>The parameter settings for training hyperparameters.</p>
          */
         public Builder hyperParameters(java.util.List<HyperParameters> hyperParameters) {
             this.hyperParameters = hyperParameters;
@@ -681,7 +684,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The training input data configuration.</p>
+         * <p>The configuration of the training input data.</p>
          */
         public Builder inputChannels(java.util.List<InputChannels> inputChannels) {
             this.inputChannels = inputChannels;
@@ -708,7 +711,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The labels of the training job.</p>
+         * <p>The list of labels for the training job.</p>
          */
         public Builder labels(java.util.List<Labels> labels) {
             this.labels = labels;
@@ -716,7 +719,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of metrics for the training job.</p>
+         * <p>The list of latest metrics for the training job.</p>
          */
         public Builder latestMetrics(java.util.List<LatestMetrics> latestMetrics) {
             this.latestMetrics = latestMetrics;
@@ -724,7 +727,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The latest progress value of the training job.</p>
+         * <p>The latest progress value of the training task.</p>
          */
         public Builder latestProgress(LatestProgress latestProgress) {
             this.latestProgress = latestProgress;
@@ -732,7 +735,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The training output data configuration.</p>
+         * <p>The configuration of the training output data.</p>
          */
         public Builder outputChannels(java.util.List<OutputChannels> outputChannels) {
             this.outputChannels = outputChannels;
@@ -740,7 +743,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The model generated by the training job.</p>
+         * <p>The model generated by the training task.</p>
          */
         public Builder outputModel(OutputModel outputModel) {
             this.outputModel = outputModel;
@@ -748,7 +751,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The job priority.</p>
+         * <p>The priority of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -759,7 +762,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The Python package configuration for the training job.</p>
+         * <p>The Python package configuration for the training task.</p>
          */
         public Builder pythonRequirements(java.util.List<String> pythonRequirements) {
             this.pythonRequirements = pythonRequirements;
@@ -789,7 +792,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -800,7 +803,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ARN of the role used for delegated authorization.</p>
+         * <p>The ARN of the role used for authorization.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::{accountID}:role/{roleName}</p>
@@ -819,7 +822,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The additional parameter settings for the training job.</p>
+         * <p>The additional parameter settings for the training task.</p>
          */
         public Builder settings(JobSettings settings) {
             this.settings = settings;
@@ -827,7 +830,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The job status.</p>
+         * <p>The status of the training job.</p>
          * 
          * <strong>example:</strong>
          * <p>Running</p>
@@ -890,7 +893,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The user ID.</p>
+         * <p>The ID of the user.</p>
          * 
          * <strong>example:</strong>
          * <p>123456789</p>
@@ -909,7 +912,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The workspace ID.</p>
+         * <p>The ID of the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>86995</p>
@@ -1017,7 +1020,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of CPU cores for the instance.</p>
+             * <p>The number of CPU cores of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>8</p>
@@ -1028,7 +1031,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of GPUs for the instance.</p>
+             * <p>The number of GPUs of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1050,7 +1053,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The memory size of the instance in GiB.</p>
+             * <p>The memory size of the instance, in GiB.</p>
              * 
              * <strong>example:</strong>
              * <p>32</p>
@@ -1061,7 +1064,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The shared memory size of the instance in GiB.</p>
+             * <p>The shared memory size of the instance, in GiB.</p>
              * 
              * <strong>example:</strong>
              * <p>32</p>
@@ -1131,7 +1134,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The maximum hourly price discount for the instance. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.</p>
+             * <p>The maximum hourly price discount of the instance. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.</p>
              * 
              * <strong>example:</strong>
              * <p>0.9</p>
@@ -1142,10 +1145,10 @@ public class GetTrainingJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The preemption policy for the instance. Valid values:</p>
+             * <p>The preemption policy of the instance. Valid values:</p>
              * <ul>
-             * <li>SpotWithPriceLimit: Sets a maximum price for the spot instance.</li>
-             * <li>SpotAsPriceGo: The system automatically bids and follows the current market price.</li>
+             * <li>SpotWithPriceLimit: spot instances with a maximum price.</li>
+             * <li>SpotAsPriceGo: spot instances whose price automatically follows the current market price.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1316,7 +1319,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of instances used by the resource quota.</p>
+             * <p>The number of instances used in the resource quota.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1335,7 +1338,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource quota ID.</p>
+             * <p>The ID of the resource quota.</p>
              * 
              * <strong>example:</strong>
              * <p>quotam670lixikcl</p>
@@ -1357,7 +1360,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The spot instance configuration.</p>
+             * <p>The configuration of the spot instance.</p>
              */
             public Builder spotSpec(SpotSpec spotSpec) {
                 this.spotSpec = spotSpec;
@@ -1435,7 +1438,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the experiment associated with the training job.</p>
+             * <p>The ID of the experiment associated with the training task.</p>
              * 
              * <strong>example:</strong>
              * <p>exp-ds9aefia90v</p>
@@ -1446,7 +1449,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the experiment associated with the training job.</p>
+             * <p>The name of the experiment associated with the training task.</p>
              * 
              * <strong>example:</strong>
              * <p>large_language_model_train</p>
@@ -1516,7 +1519,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The parameter name.</p>
+             * <p>The name of the parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>learning_rate</p>
@@ -1527,7 +1530,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The parameter value.</p>
+             * <p>The value of the parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>0.0001</p>
@@ -1649,7 +1652,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The dataset ID.</p>
+             * <p>The ID of the dataset.</p>
              * 
              * <strong>example:</strong>
              * <p>d-475megosidivjfgfq6</p>
@@ -1682,7 +1685,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file system parameters for the input data.</p>
+             * <p>The file system parameters of the input data.</p>
              * 
              * <strong>example:</strong>
              * <p>ossAppendable=true</p>
@@ -1704,7 +1707,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The dataset version.</p>
+             * <p>The version of the dataset.</p>
              * 
              * <strong>example:</strong>
              * <p>v1</p>
@@ -1787,7 +1790,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The instance name.</p>
+             * <p>The name of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>train1oug3yehan4-master-0</p>
@@ -1798,7 +1801,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance role.</p>
+             * <p>The role of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>master</p>
@@ -1879,7 +1882,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The label key.</p>
+             * <p>The key of the label.</p>
              * 
              * <strong>example:</strong>
              * <p>CreatedBy</p>
@@ -1890,7 +1893,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The label value.</p>
+             * <p>The value of the label.</p>
              * 
              * <strong>example:</strong>
              * <p>QuickStart</p>
@@ -1973,7 +1976,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The metric name.</p>
+             * <p>The name of the metric.</p>
              * 
              * <strong>example:</strong>
              * <p>loss</p>
@@ -1984,7 +1987,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the metric was collected, in ISO 8601 format and the UTC time zone.</p>
+             * <p>The time when the metric was collected, in ISO 8601 format and UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-07-10T11:49:47Z</p>
@@ -1995,7 +1998,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The metric value.</p>
+             * <p>The value of the metric.</p>
              * 
              * <strong>example:</strong>
              * <p>0.11</p>
@@ -2065,7 +2068,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The timestamp of the progress in ISO 8601 format. The time zone is UTC.</p>
+             * <p>The progress timestamp in ISO 8601 format. The time zone is UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-07-04T13:20:18Z</p>
@@ -2146,7 +2149,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The timestamp of the progress in ISO 8601 format. The time zone is UTC.</p>
+             * <p>The progress timestamp in ISO 8601 format. The time zone is UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-07-04T13:20:18Z</p>
@@ -2157,7 +2160,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remaining time in seconds.</p>
+             * <p>The remaining time, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>3600</p>
@@ -2227,7 +2230,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The overall progress of the training job execution.</p>
+             * <p>The overall progress of the training task execution.</p>
              */
             public Builder overallProgress(OverallProgress overallProgress) {
                 this.overallProgress = overallProgress;
@@ -2235,7 +2238,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The estimated remaining time for the training job execution in seconds.</p>
+             * <p>The estimated remaining time for the training task execution, in seconds.</p>
              */
             public Builder remainingTime(RemainingTime remainingTime) {
                 this.remainingTime = remainingTime;
@@ -2341,7 +2344,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The dataset ID.</p>
+             * <p>The ID of the dataset.</p>
              * 
              * <strong>example:</strong>
              * <p>d-8o0hh35po15ejcdq2p</p>
@@ -2385,7 +2388,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The dataset version.</p>
+             * <p>The version of the dataset.</p>
              * 
              * <strong>example:</strong>
              * <p>v1</p>
@@ -2536,7 +2539,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The maximum running duration in minutes.</p>
+             * <p>The maximum running time, in minutes.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -2547,7 +2550,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum training duration in seconds. A value of 0 indicates that the maximum duration is not limited.</p>
+             * <p>The maximum running time of the training job, in seconds. A value of 0 indicates that the maximum running time is not limited.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -2656,7 +2659,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The end time of the status, in ISO 8601 format and the UTC time zone.</p>
+             * <p>The end time of the status, in ISO 8601 format and UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-07-10T11:49:47Z</p>
@@ -2689,7 +2692,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the status, in ISO 8601 format and the UTC time zone.</p>
+             * <p>The start time of the status, in ISO 8601 format and UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-07-10T11:49:47Z</p>
@@ -2700,7 +2703,7 @@ public class GetTrainingJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The training job status.</p>
+             * <p>The status of the training job.</p>
              * 
              * <strong>example:</strong>
              * <p>Creating</p>

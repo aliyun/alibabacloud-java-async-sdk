@@ -23,6 +23,9 @@ public class GPUMetric extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("Model")
     private String model;
 
+    @com.aliyun.core.annotation.NameInMap("PodNum")
+    private Integer podNum;
+
     @com.aliyun.core.annotation.NameInMap("Status")
     private Long status;
 
@@ -32,6 +35,7 @@ public class GPUMetric extends TeaModel {
     private GPUMetric(Builder builder) {
         this.index = builder.index;
         this.model = builder.model;
+        this.podNum = builder.podNum;
         this.status = builder.status;
         this.usageRate = builder.usageRate;
     }
@@ -63,6 +67,13 @@ public class GPUMetric extends TeaModel {
     }
 
     /**
+     * @return podNum
+     */
+    public Integer getPodNum() {
+        return this.podNum;
+    }
+
+    /**
      * @return status
      */
     public Long getStatus() {
@@ -79,6 +90,7 @@ public class GPUMetric extends TeaModel {
     public static final class Builder {
         private Long index; 
         private String model; 
+        private Integer podNum; 
         private Long status; 
         private Float usageRate; 
 
@@ -88,6 +100,7 @@ public class GPUMetric extends TeaModel {
         private Builder(GPUMetric model) {
             this.index = model.index;
             this.model = model.model;
+            this.podNum = model.podNum;
             this.status = model.status;
             this.usageRate = model.usageRate;
         } 
@@ -115,10 +128,25 @@ public class GPUMetric extends TeaModel {
         }
 
         /**
-         * <p>The card status.</p>
+         * <p>The number of pods on the node.</p>
          * 
          * <strong>example:</strong>
-         * <p>0：异常；1：正常</p>
+         * <p>1</p>
+         */
+        public Builder podNum(Integer podNum) {
+            this.podNum = podNum;
+            return this;
+        }
+
+        /**
+         * <p>The GPU status. Valid values:</p>
+         * <ul>
+         * <li>0: Abnormal.</li>
+         * <li>1: Normal.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder status(Long status) {
             this.status = status;

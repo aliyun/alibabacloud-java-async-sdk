@@ -74,7 +74,7 @@ public class GetTrainingJobLatestMetricsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the training task.</p>
+         * <p>The ID of the training job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,7 +87,7 @@ public class GetTrainingJobLatestMetricsRequest extends Request {
         }
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The names of the metrics.</p>
          * 
          * <strong>example:</strong>
          * <p>loss</p>

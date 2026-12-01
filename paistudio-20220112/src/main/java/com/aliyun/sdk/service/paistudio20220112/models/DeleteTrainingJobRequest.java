@@ -59,7 +59,7 @@ public class DeleteTrainingJobRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the training task.</p>
+         * <p>The ID of the training job.</p>
          * 
          * <strong>example:</strong>
          * <p>train76rcaupa2cz</p>
