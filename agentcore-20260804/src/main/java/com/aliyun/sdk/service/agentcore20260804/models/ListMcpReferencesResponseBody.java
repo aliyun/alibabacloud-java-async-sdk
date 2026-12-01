@@ -158,7 +158,7 @@ public class ListMcpReferencesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>业务状态码。</p>
+         * <p>The business status code.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -169,7 +169,7 @@ public class ListMcpReferencesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>HTTP 状态码。</p>
+         * <p>The HTTP status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -180,7 +180,7 @@ public class ListMcpReferencesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>引用列表。</p>
+         * <p>The list of references.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -188,7 +188,7 @@ public class ListMcpReferencesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>单页数量。</p>
+         * <p>The maximum number of results per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -199,7 +199,7 @@ public class ListMcpReferencesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>响应消息。</p>
+         * <p>The response message.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -210,7 +210,7 @@ public class ListMcpReferencesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>下一页令牌。</p>
+         * <p>The token for the next page.</p>
          * 
          * <strong>example:</strong>
          * <p>next-token-123</p>
@@ -221,7 +221,7 @@ public class ListMcpReferencesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>请求 ID</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>request-123456</p>
@@ -232,7 +232,7 @@ public class ListMcpReferencesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>请求是否成功。</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -243,7 +243,7 @@ public class ListMcpReferencesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>引用总数。</p>
+         * <p>The total number of references.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -338,7 +338,7 @@ public class ListMcpReferencesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>引用对象名称。</p>
+             * <p>The name of the referenced object.</p>
              * 
              * <strong>example:</strong>
              * <p>my-virtual-mcp</p>
@@ -349,7 +349,7 @@ public class ListMcpReferencesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>引用对象 ID。</p>
+             * <p>The ID of the referenced object.</p>
              * 
              * <strong>example:</strong>
              * <p>mcp-server-virtual-1</p>
@@ -360,7 +360,7 @@ public class ListMcpReferencesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>引用状态：ACTIVE、PENDING、REMOVING 或 UNKNOWN。</p>
+             * <p>The reference status. Valid values: ACTIVE, PENDING, REMOVING, or UNKNOWN.</p>
              * 
              * <strong>example:</strong>
              * <p>ACTIVE</p>
@@ -371,7 +371,7 @@ public class ListMcpReferencesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>引用对象类型：VIRTUAL_MCP 或 AGENT。</p>
+             * <p>The object type. Valid values: VIRTUAL_MCP or AGENT.</p>
              * 
              * <strong>example:</strong>
              * <p>VIRTUAL_MCP</p>

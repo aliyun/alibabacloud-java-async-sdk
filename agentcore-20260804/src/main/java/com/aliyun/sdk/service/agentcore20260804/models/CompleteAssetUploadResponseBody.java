@@ -130,7 +130,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The asset management properties, actual file size, source, metadata, chunking configuration, and processing status after the upload is confirmed. Acceptance does not mean that new results are published. Poll the status of GetAsset until it reaches COMPLETED or FAILED. For the cause of failure, see lastError.</p>
+         * <p>The asset management properties, actual file size, source, metadata, chunking configuration, and processing status after the upload is confirmed. Acceptance does not mean that the new result is published. Poll the status of GetAsset until it reaches COMPLETED or FAILED. For the cause of failure, see lastError.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -160,7 +160,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request trace ID.</p>
+         * <p>The request tracking ID.</p>
          * 
          * <strong>example:</strong>
          * <p>01A00000-0000-0000-0000-000000000001</p>
@@ -373,7 +373,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>This parameter is required when the strategy is BY_HEADING, and the value ranges from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. This parameter is ignored for other strategies and is validated by the backend based on the strategy.</p>
+             * <p>Required when the strategy is BY_HEADING. The value ranges from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. This parameter is ignored for other strategies and is validated by the backend based on the strategy.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -384,7 +384,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value ranges from 1 to 6,000 characters. This follows the character length metric of EB and is not the number of tokens. If omitted, the server-side default value is used.</p>
+             * <p>The value ranges from 1 to 6000 characters. This follows the character length metric of EB and is not the number of tokens. If omitted, the server-side default value is used.</p>
              * 
              * <strong>example:</strong>
              * <p>512</p>
@@ -395,7 +395,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The length after overlapping must not exceed the maximum chunk length. This parameter is ignored for other strategies and is validated by the backend based on the strategy.</p>
+             * <p>Effective only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the effective maxChunkSize. The total length after overlapping must not exceed the maximum chunk size. This parameter is ignored for other strategies and is validated by the backend based on the strategy.</p>
              * 
              * <strong>example:</strong>
              * <p>40</p>
@@ -414,7 +414,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. This parameter is ignored for other strategies.</p>
+             * <p>Required and non-empty when the strategy is BY_SEPARATOR. The separator is matched as a whole literal string without using regular expressions. This parameter is ignored for other strategies.</p>
              * 
              * <strong>example:</strong>
              * <p>\n\n</p>
@@ -496,7 +496,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The stable product error code. It does not return internal task identifiers, stack traces, or storage addresses.</p>
+             * <p>The stable product error code. This value does not return internal task identifiers, stack traces, or storage addresses.</p>
              * 
              * <strong>example:</strong>
              * <p>ProcessingFailed</p>
@@ -579,7 +579,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The field name declared in metadataSchema. It must not be duplicated in the same request. Fixed value and system variable fields are generated by the server and cannot be overwritten by customers.</p>
+             * <p>The field name declared in metadataSchema. This name must be unique within the same request. Fixed value and system variable fields are generated by the server and cannot be overwritten by the client.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -591,7 +591,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The string parsed based on the schema type. If omitted or set to null during upload, no value is assigned and the value is populated by the schema. In the UpdateAsset operation, omitting the field, setting it to null, or passing an empty string deletes the key. Unsubmitted keys remain unchanged. For the DATETIME type, accepted formats include ISO 8601 with time zone, yyyy-MM-dd HH:mm:ss, and yyyy-MM-dd.</p>
+             * <p>A string parsed according to the schema type. During upload, omitting this field or specifying a null value indicates that the field is unassigned and will be populated by the schema. In the UpdateAsset operation, omitting this field, specifying a null value, or providing an empty string deletes the key, while unsubmitted keys remain unchanged. For the DATETIME type, the accepted formats are ISO 8601 with time zone, yyyy-MM-dd HH:mm:ss, and yyyy-MM-dd.</p>
              * 
              * <strong>example:</strong>
              * <p>engineering</p>
@@ -882,7 +882,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The stable ID of the asset. You can specify this ID when creating an asset. If assetId is not specified but clientToken is provided, the platform stably derives the ID based on the resource scope and clientToken. If neither is provided, a new asset is created for each request. Setting overwrite=true allows you to register a new upload session for the same asset, and the previously published version continues to be used until new results are published.</p>
+             * <p>The stable ID of the asset. You can specify this ID when creating an asset. If assetId is not specified but clientToken is provided, the platform stably derives the ID based on the resource scope and clientToken. If neither is provided, a new asset is created for each request. Setting overwrite to true allows you to register a new upload session for the same asset, and the previously published version continues to be used until the new result is published.</p>
              * 
              * <strong>example:</strong>
              * <p>asset-001</p>
@@ -893,7 +893,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The effective chunking configuration used for the current asset processing. Explicitly uploaded configurations take precedence over the default knowledge base values. Subsequent modifications to the knowledge base configuration do not change this snapshot.</p>
+             * <p>The effective chunking configuration used for the current asset processing. The explicit configuration uploaded takes precedence over the knowledge base default values. Subsequent modifications to the knowledge base configuration do not change this snapshot.</p>
              */
             public Builder chunkConfiguration(ChunkConfiguration chunkConfiguration) {
                 this.chunkConfiguration = chunkConfiguration;
@@ -901,7 +901,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of chunks in the currently published results. The value is 0 before the first publication. During re-chunking or editing, the count still reflects the published results.</p>
+             * <p>The total number of chunks in the currently published result. This value is 0 before the first publication. During re-chunking or editing, the count still reflects the published result.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -912,7 +912,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The MIME type of the uploaded original file for this asset.</p>
+             * <p>The MIME type of the uploaded original file for the asset.</p>
              * 
              * <strong>example:</strong>
              * <p>application/pdf</p>
@@ -923,7 +923,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time in ISO 8601 UTC format.</p>
+             * <p>The creation time in ISO 8601 UTC format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-27T02:00:00Z</p>
@@ -934,7 +934,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>If disabled, the asset does not participate in regular viewing, retrieval, and downloading. Management APIs are still controlled by management permissions.</p>
+             * <p>Specifies whether the asset is enabled. If disabled, the asset is excluded from regular viewing, retrieval, and downloading. Management APIs remain subject to administrative permissions.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -956,7 +956,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The knowledge base to which the asset belongs.</p>
+             * <p>The ID of the knowledge base to which the asset belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>kb-001</p>
@@ -967,7 +967,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The masked error of the current upload or processing. It does not contain internal credentials, paths, or run identifiers.</p>
+             * <p>The masked error of the current upload or processing. This value does not contain internal credentials, paths, or run identifiers.</p>
              */
             public Builder lastError(LastError lastError) {
                 this.lastError = lastError;
@@ -975,7 +975,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The complete list of effective metadata key-value pairs, including constants and system variable results. Patches involving retrieval projection do not overwrite old effective values until new results are published.</p>
+             * <p>The complete list of effective metadata key-value pairs, including constants and system variable results. Patches involving retrieval projections do not overwrite the old effective values until the new result is published.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;key&quot;:&quot;department&quot;,&quot;value&quot;:&quot;engineering&quot;}]</p>
@@ -986,7 +986,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The default value is the uploaded file name. You can modify the display name by calling UpdateAsset.</p>
+             * <p>The default name is the uploaded file name. You can modify the display name by calling UpdateAsset.</p>
              * 
              * <strong>example:</strong>
              * <p>guide.pdf</p>
@@ -997,7 +997,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the published result is available. The value is true if a published version exists and the asset is neither disabled nor deleted. The value may still be true if re-chunking or editing fails, and is false if the initial processing fails.</p>
+             * <p>Indicates whether the published result is available. This value is true if a published version exists and the asset is neither disabled nor deleted. This value may still be true if re-chunking or editing fails, and is false if the first processing fails.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1008,7 +1008,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the current original file in bytes. This parameter is not returned before the upload is confirmed. After confirmation, the actual size verified by the OSS HEAD request is returned.</p>
+             * <p>The size of the current original file in bytes. This value is not returned before the upload is confirmed. After confirmation, the actual size verified by the OSS HEAD request is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>102400</p>
@@ -1019,7 +1019,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modification time of the source file in UTC epoch milliseconds. This parameter is not returned if the time is not provided.</p>
+             * <p>The last modification time of the source file in UTC epoch milliseconds. This value is not returned if it is not provided.</p>
              * 
              * <strong>example:</strong>
              * <p>1793066400000</p>
@@ -1052,7 +1052,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current upload or processing status of the document. Upload, rebuild, and chunk body editing are all polled through GetAsset. PENDING indicates waiting for processing, PROCESSING indicates processing in progress, COMPLETED indicates that publication is finished, and FAILED indicates final failure with lastError returned. This does not represent the result of a specific historical request. No readable results are available if the first processing fails. During overwrite upload, rebuild, or editing, and after failure, published results remain readable if the enabled and deleted statuses allow.</p>
+             * <p>The current upload or processing status of the document. Upload, rebuild, and chunk body editing are all polled through GetAsset. PENDING indicates waiting for processing, PROCESSING indicates processing in progress, COMPLETED indicates that the publication is finished, and FAILED indicates a final failure with lastError returned. This does not represent the result of a specific historical request. No readable result is available if the first processing fails. During overwrite upload, rebuild, or editing, and after a failure, the published result remains readable if the enabled and deletion statuses allow.</p>
              * 
              * <strong>example:</strong>
              * <p>PROCESSING</p>
@@ -1063,7 +1063,7 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time in ISO 8601 UTC format.</p>
+             * <p>The creation time in ISO 8601 UTC format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-27T02:05:00Z</p>

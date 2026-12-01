@@ -408,7 +408,7 @@ public class GetVirtualMcpToolValidationResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The current definition. This field is not returned if the read operation fails or the tool does not exist.</p>
+             * <p>The current definition. This field is not returned if the read fails or the tool does not exist.</p>
              */
             public Builder currentDefinition(CurrentDefinition currentDefinition) {
                 this.currentDefinition = currentDefinition;
@@ -703,7 +703,7 @@ public class GetVirtualMcpToolValidationResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The revision number of this check.</p>
+             * <p>The revision number for this check.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -879,7 +879,7 @@ public class GetVirtualMcpToolValidationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security reason description returned only when the status is FAILED. It does not contain internal exceptions, credentials, or upstream raw responses. When you query a failed task, the API operation itself still succeeds. You need to read data.status and this field.</p>
+             * <p>The secure reason description returned only when the status is FAILED. It does not contain internal exceptions, credentials, or upstream raw responses. When querying a failed task, the API operation itself still succeeds. You need to read data.status and this field.</p>
              * 
              * <strong>example:</strong>
              * <p>Failed to validate virtual MCP tools.</p>
@@ -901,7 +901,7 @@ public class GetVirtualMcpToolValidationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The itemized validation report. It does not modify tool selection.</p>
+             * <p>The itemized validation report. Tool selection is not modified.</p>
              */
             public Builder items(java.util.List<Items> items) {
                 this.items = items;

@@ -144,6 +144,9 @@ public class SubmitSkillVersionRequest extends Request {
 
         /**
          * <p>The request body.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         public Builder body(SubmitSkillVersionRequestBody body) {
             String bodyShrink = shrink(body, "body", "json");

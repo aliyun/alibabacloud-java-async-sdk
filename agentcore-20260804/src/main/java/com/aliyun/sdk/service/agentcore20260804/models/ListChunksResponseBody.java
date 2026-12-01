@@ -188,7 +188,7 @@ public class ListChunksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page size used for the current request.</p>
+         * <p>The page size used for this request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -210,7 +210,7 @@ public class ListChunksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token for the next page. Pass this value as is in the nextToken parameter of the subsequent request to continue pagination. If this value is empty, all results have been returned.</p>
+         * <p>The next token. Pass the nextToken from the previous response as is to continue pagination. If this parameter is empty, pagination ends.</p>
          * 
          * <strong>example:</strong>
          * <p>opaque-next-token</p>
@@ -240,7 +240,7 @@ public class ListChunksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of chunks that match the filter conditions in the current published generation of the asset. This parameter is returned only when assetId is specified. It is not returned for cross-asset queries.</p>
+         * <p>The total number of chunks that meet the filter conditions in the current published generation of the asset. This parameter is returned only when assetId is specified. It is not returned for cross-asset queries.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -437,7 +437,7 @@ public class ListChunksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The logical sequence number that starts from 1 within the published asset. Resplitting may change the sequence number. You must pass back the chunkToken of this chunk when you edit it.</p>
+             * <p>The logical sequence number starting from 1 within the published asset. Re-chunking may change the sequence number. When editing, you must pass back the chunkToken of this item at the same time.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -448,7 +448,7 @@ public class ListChunksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of UTF-16 code units in the chunk content. This metric follows the EB ChunkSize calculation standard.</p>
+             * <p>The number of UTF-16 code units in the chunk content, following the EB ChunkSize metric.</p>
              * 
              * <strong>example:</strong>
              * <p>512</p>
@@ -459,7 +459,7 @@ public class ListChunksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The opaque token that must be passed back as is during updates. The token is validated against the current publish result at the beginning of the request. An error is returned if the token has expired. After a pure enable or disable operation starts, the token does not follow new concurrent publish results. Do not parse or generate this token.</p>
+             * <p>The opaque token passed back as is during updates. The token is verified against the current publish result at the beginning of the request. If the token has expired, an error is returned. After a pure enable or disable operation starts, the token does not follow new concurrent publish results. Do not parse or generate this token manually.</p>
              * 
              * <strong>example:</strong>
              * <p>ct-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</p>
@@ -481,7 +481,7 @@ public class ListChunksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time in ISO 8601 format in UTC.</p>
+             * <p>The creation time in ISO 8601 UTC format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-27T02:00:00Z</p>
@@ -492,7 +492,7 @@ public class ListChunksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the chunk is enabled. Disabled chunks are not included in searches. Administrative permissions are still required for chunk O&amp;M queries.</p>
+             * <p>Indicates whether the chunk is enabled. Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&amp;M queries.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -503,7 +503,7 @@ public class ListChunksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the source file that corresponds to the published chunk.</p>
+             * <p>The name of the original file corresponding to the published chunk.</p>
              * 
              * <strong>example:</strong>
              * <p>guide.pdf</p>
@@ -514,7 +514,7 @@ public class ListChunksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The location in the source file. The format follows the EB positioning convention, such as p.3 for PDF files, s.2 for PPT files, or the worksheet name for spreadsheets. The previous location is not returned if manual editing invalidates the mapping.</p>
+             * <p>The location in the original file, following the EB positioning format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The old location is not returned if manual editing invalidates the mapping.</p>
              * 
              * <strong>example:</strong>
              * <p>p.3</p>
@@ -525,7 +525,7 @@ public class ListChunksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The hierarchical heading path where the chunk is located. This parameter is not returned if the location cannot be determined.</p>
+             * <p>The hierarchical title path where the chunk is located. This parameter is not returned if the location cannot be determined.</p>
              * 
              * <strong>example:</strong>
              * <p>Product Guide &gt; Configuration</p>
@@ -536,7 +536,7 @@ public class ListChunksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update time in ISO 8601 format in UTC.</p>
+             * <p>The creation time in ISO 8601 UTC format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-27T02:05:00Z</p>

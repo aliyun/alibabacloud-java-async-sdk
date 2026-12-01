@@ -104,7 +104,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
         } 
 
         /**
-         * <p>The tenant ID is resolved from the trusted gateway identity via Magic, and workspace ownership is verified. Knowledge bases are created or accessed within this tenant and workspace, and cannot be queried across tenants by using only the knowledge base ID.</p>
+         * <p>The workspace ID. Magic resolves the tenant ID from the trusted gateway identity and verifies workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. You cannot query across tenants by using only the knowledge base ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,7 +130,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
         }
 
         /**
-         * <p>Provide at least one field to be updated. Unprovided fields remain unchanged. You can pass an empty string for the description field to clear the description, or omit it to keep the description unchanged.</p>
+         * <p>The request body for updating a knowledge base. You must provide at least one field to update. Fields that are not provided remain unchanged. You can pass an empty string for the description field to clear the description. If the description field is omitted, it is not modified.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(UpdateKnowledgeBaseRequestBody body) {
@@ -141,7 +141,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
         }
 
         /**
-         * <p>Optional. For retries on the same knowledge base with the same client token and identical update content, the accepted result is returned without further modifications. If the content differs, an IdempotencyConflict error is returned.</p>
+         * <p>Optional. The client token for idempotency. If a retry is performed on the same knowledge base with the same client token and the same update content, the accepted result is returned without further modifications. If the content is different, an IdempotencyConflict error is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>kb-update-001</p>
@@ -348,7 +348,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             } 
 
             /**
-             * <p>Required when the strategy is BY_HEADING, with a valid range of 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. This parameter is ignored for other strategies and is validated by the backend based on the strategy.</p>
+             * <p>The heading level for chunking. This parameter is required when the strategy is set to BY_HEADING. Valid values: 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence chunking. Documents without headings fall back to intelligent chunking. This parameter is ignored for other strategies and is validated by the backend based on the strategy.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -359,7 +359,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>The maximum chunk size ranges from 1 to 6,000 characters. This follows the character length metric of EB, not the token count. If omitted, the server-side default value is used.</p>
+             * <p>The maximum chunk size. Valid values: 1 to 6000 characters. This value is measured by character length, not by the number of tokens. If this parameter is omitted, the server-side default value is used.</p>
              * 
              * <strong>example:</strong>
              * <p>512</p>
@@ -370,7 +370,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>Takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize, ensuring that the chunk size with overlap does not exceed the maximum chunk size. This parameter is ignored for other strategies and is validated by the backend based on the strategy.</p>
+             * <p>The overlap size. This parameter takes effect only when the strategy is set to BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The chunk size after overlapping must not exceed the maximum chunk size. This parameter is ignored for other strategies and is validated by the backend based on the strategy.</p>
              * 
              * <strong>example:</strong>
              * <p>40</p>
@@ -389,7 +389,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>Required and non-empty when the strategy is BY_SEPARATOR. The delimiter is matched as a whole literal string without using regular expressions. This parameter is ignored for other strategies.</p>
+             * <p>The separator. This parameter is required and cannot be empty when the strategy is set to BY_SEPARATOR. The separator is matched as a whole literal string without using regular expressions. This parameter is ignored for other strategies.</p>
              * 
              * <strong>example:</strong>
              * <p>\n\n</p>
@@ -400,7 +400,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates delimiter-based chunking. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when creating or updating configurations in the current phase.</p>
+             * <p>The chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when you create or update a configuration.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -538,7 +538,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             } 
 
             /**
-             * <p>KEYWORD indicates keyword retrieval, VECTOR indicates vector retrieval, and HYBRID indicates hybrid retrieval. The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.</p>
+             * <p>The retrieval mode. KEYWORD indicates keyword retrieval, VECTOR indicates vector retrieval, and HYBRID indicates hybrid retrieval. The retrieval mode specified in the request takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.</p>
              * 
              * <strong>example:</strong>
              * <p>HYBRID</p>
@@ -549,7 +549,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalized fusion. This parameter takes effect only in HYBRID mode. The system default is RRF.</p>
+             * <p>The fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only when the search mode is set to HYBRID. The default value is RRF.</p>
              * 
              * <strong>example:</strong>
              * <p>RRF</p>
@@ -560,7 +560,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable reranking. This applies to all three search modes. An explicit specification in the request overrides this configuration. If neither is configured, the value is false.</p>
+             * <p>Specifies whether to enable reranking by default. This parameter applies to all three search modes. The value explicitly specified in the request overrides this configuration. If neither is configured, the default value is false.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -571,7 +571,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>Supported models include qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request configuration takes precedence over this configuration. If neither is configured, qwen3-rerank is used.</p>
+             * <p>The reranking model. Supported models include qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The model specified in the request takes precedence over this configuration. If neither is configured, qwen3-rerank is used.</p>
              * 
              * <strong>example:</strong>
              * <p>qwen3-rerank</p>
@@ -582,7 +582,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>The k parameter for RRF. The system default is 60, and the value must be greater than 0.</p>
+             * <p>The k parameter for RRF. The default value is 60. The value must be greater than 0.</p>
              * 
              * <strong>example:</strong>
              * <p>60</p>
@@ -593,7 +593,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>The maximum number of results to return is 100. The request configuration takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after permission and release version filtering.</p>
+             * <p>The default number of results to return. Maximum value: 100. The value specified in the request takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of returned results may be less than this value after permission and release version filtering.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -604,7 +604,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>The vector path weight for WEIGHTED fusion. The system default is 0.7. The keyword path weight is 1 minus this value.</p>
+             * <p>The weight for the vector search path when the WEIGHTED algorithm is used. The default value is 0.7. The weight for the keyword search path is 1 minus this value.</p>
              * 
              * <strong>example:</strong>
              * <p>0.7</p>
@@ -732,7 +732,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>Updates the default search configuration at the knowledge base level, which takes effect immediately for subsequent search requests. If omitted, the configuration is not modified.</p>
+             * <p>The default search configuration at the knowledge base level. Updates take effect immediately for subsequent search requests. If this parameter is omitted, the configuration is not modified.</p>
              */
             public Builder searchConfiguration(SearchConfiguration searchConfiguration) {
                 this.searchConfiguration = searchConfiguration;

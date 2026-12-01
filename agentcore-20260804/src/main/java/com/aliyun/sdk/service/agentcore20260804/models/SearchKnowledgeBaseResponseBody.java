@@ -130,7 +130,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The published results that the caller has permission to access.</p>
+         * <p>Contains only published results that the caller is authorized to access.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -263,7 +263,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The normalized score for the fusion stage. This field is not returned if the stage is not involved.</p>
+             * <p>The normalized score for the fusion stage. It is not returned if this stage is not involved.</p>
              * 
              * <strong>example:</strong>
              * <p>0.85</p>
@@ -274,7 +274,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The normalized score for the keyword channel. This field is not returned if the stage is not involved.</p>
+             * <p>The normalized score for the keyword channel. It is not returned if this stage is not involved.</p>
              * 
              * <strong>example:</strong>
              * <p>0.8</p>
@@ -285,7 +285,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The normalized score for the reranking stage. This field is not returned if the stage is not involved.</p>
+             * <p>The normalized score for the reranking stage. It is not returned if this stage is not involved.</p>
              * 
              * <strong>example:</strong>
              * <p>0.92</p>
@@ -296,7 +296,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The normalized score for the vector channel. This field is not returned if the stage is not involved.</p>
+             * <p>The normalized score for the vector channel. It is not returned if this stage is not involved.</p>
              * 
              * <strong>example:</strong>
              * <p>0.9</p>
@@ -503,7 +503,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The opaque token passed back as-is during updates. It is verified against the current published results at the start of the request, and an error is returned if it has expired. It does not follow newly published concurrent results after a simple start-stop operation, and must not be parsed or generated manually.</p>
+             * <p>An opaque token to be passed back as-is during updates. It is validated against the current published results at the beginning of the request, and an error is returned if it has expired. It does not track concurrently published new results after pure start-stop operations, and must not be parsed or generated manually.</p>
              * 
              * <strong>example:</strong>
              * <p>ct-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</p>
@@ -514,7 +514,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The chunk content that has passed the permission, enablement status, and published version verifications.</p>
+             * <p>The chunk content that has passed permission, enablement status, and published version validations.</p>
              * 
              * <strong>example:</strong>
              * <p>Welcome to the product</p>
@@ -536,7 +536,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ranking score interpreted by scoreType. Normalization is not guaranteed, and scores cannot be directly compared across different modes or queries.</p>
+             * <p>The ranking score interpreted by scoreType. It is not guaranteed to be normalized and cannot be directly compared across different modes or queries.</p>
              * 
              * <strong>example:</strong>
              * <p>0.0325</p>
@@ -547,7 +547,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The detailed normalized scores for the vector, keyword, fusion, and reranking stages. Stages that are not involved are not returned.</p>
+             * <p>Retains the detailed normalized scores for the vector, keyword, fusion, and reranking stages. Stages not involved are not returned.</p>
              */
             public Builder scores(Scores scores) {
                 this.scores = scores;
@@ -555,7 +555,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source location, such as p.3 for a PDF page, s.2 for a PPT slide, or a worksheet name. This field is not returned if the location cannot be mapped.</p>
+             * <p>The source location, such as p.3 for PDF pages, s.2 for PPT slides, or a worksheet name. It is not returned if it cannot be mapped.</p>
              * 
              * <strong>example:</strong>
              * <p>p.3</p>
@@ -566,7 +566,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The title hierarchy to which the matched chunk belongs. This field is not returned if the hierarchy cannot be located.</p>
+             * <p>The title hierarchy to which the matched chunk belongs. It is not returned if it cannot be located.</p>
              * 
              * <strong>example:</strong>
              * <p>Product Guide &gt; Configuration</p>
@@ -649,7 +649,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The final authorized and published candidates. The number of candidates may be less than topK. If a backend failure occurs, an error is returned instead of a fake success with empty results.</p>
+             * <p>The final authorized and published candidates, which may be fewer than topK. Backend failures return an error rather than faking success with empty results.</p>
              */
             public Builder chunks(java.util.List<Chunks> chunks) {
                 this.chunks = chunks;
@@ -657,7 +657,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The actual final ranking stage, such as keyword, vector, rrf, weighted, or rerank. This does not replace the detailed scores.</p>
+             * <p>Specifies the actual final ranking stage: keyword, vector, rrf, weighted, or rerank. This does not replace the detailed scores.</p>
              * 
              * <strong>example:</strong>
              * <p>rrf</p>
@@ -668,7 +668,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The server-side processing duration for the current knowledge base retrieval, in milliseconds.</p>
+             * <p>The server-side processing duration for this knowledge base retrieval, in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>120</p>

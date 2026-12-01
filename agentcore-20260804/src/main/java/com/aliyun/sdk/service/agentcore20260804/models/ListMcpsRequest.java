@@ -200,7 +200,7 @@ public class ListMcpsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AgentCore workspace.</p>
+         * <p>The AgentCore workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -222,7 +222,7 @@ public class ListMcpsRequest extends Request {
         }
 
         /**
-         * <p>The custom tags used to filter results. An exact match is required.</p>
+         * <p>Filters the results by custom tag. The value must exactly match the tag.</p>
          * 
          * <strong>example:</strong>
          * <p>Knowledge base</p>
@@ -234,7 +234,7 @@ public class ListMcpsRequest extends Request {
         }
 
         /**
-         * <p>默认 false，仅返回修订号、状态、源和工具数量。需要完整配置时使用 GetMcp，或显式设置为 true。</p>
+         * <p>Specifies whether to return the full configuration of the virtual MCP. Default value: false. If this parameter is set to false, only the revision number, status, source, and number of tools are returned. To obtain the full configuration, call GetMcp or explicitly set this parameter to true.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -282,7 +282,7 @@ public class ListMcpsRequest extends Request {
         }
 
         /**
-         * <p>The official usage tags used to filter results.</p>
+         * <p>Filters the results by official usage tag.</p>
          * 
          * <strong>example:</strong>
          * <p>KNOWLEDGE_BASE</p>
@@ -306,7 +306,7 @@ public class ListMcpsRequest extends Request {
         }
 
         /**
-         * <p>按 MCP 类型筛选，省略时返回全部类型。</p>
+         * <p>Filters the results by MCP type. If this parameter is not specified, all types are returned.</p>
          * 
          * <strong>example:</strong>
          * <p>VIRTUAL</p>
@@ -318,7 +318,7 @@ public class ListMcpsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the service is still subject to official template usage constraints.</p>
+         * <p>Specifies whether the service is still subject to the official template usage constraints.</p>
          */
         public Builder usageActive(Boolean usageActive) {
             this.putQueryParameter("usageActive", usageActive);

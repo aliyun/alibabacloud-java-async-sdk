@@ -298,7 +298,7 @@ public class GetAssetDownloadUrlResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The short-term presigned GET URL authorized only for downloading the published original object, using a unified OSS public endpoint. Long-term credentials are not returned, and the URL is not recorded in common logs.</p>
+             * <p>The short-term presigned GET URL authorized only for downloading the published original object. A unified OSS public endpoint is used. Long-term credentials are not returned, and the URL is not recorded in common logs.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://example.com/tenants/1234567890123456/workspaces/ws-001/kb/kb-001/assets/asset-001/original/upload-001/source?signature=REDACTED">https://example.com/tenants/1234567890123456/workspaces/ws-001/kb/kb-001/assets/asset-001/original/upload-001/source?signature=REDACTED</a></p>

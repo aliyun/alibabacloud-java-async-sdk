@@ -105,7 +105,7 @@ public class GetChunkRequest extends Request {
         } 
 
         /**
-         * <p>Resolves the tenant ID and verifies workspace ownership through a trusted gateway call by Magic. Knowledge bases are created or accessed within this tenant and workspace. Cross-tenant queries cannot be performed by using only the knowledge base ID.</p>
+         * <p>The ID of the workspace. The system resolves the tenant ID from the trusted gateway identity and verifies workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. You cannot perform cross-tenant queries by using only the knowledge base ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -119,7 +119,7 @@ public class RetryImageCacheRequest extends Request {
         } 
 
         /**
-         * <p>The cache record ID.</p>
+         * <p>The cache record identifier.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -133,6 +133,9 @@ public class RetryImageCacheRequest extends Request {
 
         /**
          * <p>The retry image cache request body.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         public Builder body(RetryImageCacheRequestBody body) {
             String bodyShrink = shrink(body, "body", "json");
@@ -142,7 +145,7 @@ public class RetryImageCacheRequest extends Request {
         }
 
         /**
-         * <p>The non-empty request token passed as a query parameter. The current implementation does not guarantee deduplication or recovery of the original acceptance result based on this token.</p>
+         * <p>The non-empty request identifier passed as a query parameter. The current implementation does not provide deduplication based on this identifier or guarantee the restoration of the original acceptance result.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

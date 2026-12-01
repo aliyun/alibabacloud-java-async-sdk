@@ -134,7 +134,7 @@ public class UpdateChunkRequest extends Request {
         } 
 
         /**
-         * <p>The system resolves the tenantId from the trusted gateway and validates the workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. You cannot query across tenants by using only the knowledgeBaseId.</p>
+         * <p>The system resolves the tenantId from the trusted gateway and validates the workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. Cross-tenant queries cannot be performed by using only the knowledgeBaseId.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -186,7 +186,7 @@ public class UpdateChunkRequest extends Request {
         }
 
         /**
-         * <p>You must provide the chunkToken and at least one of the content or enabled parameters.</p>
+         * <p>The chunkToken must be provided, and at least one of content or enabled must be specified.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(UpdateChunkRequestBody body) {
@@ -197,7 +197,7 @@ public class UpdateChunkRequest extends Request {
         }
 
         /**
-         * <p>Required when modifying the content. Used for idempotent retries of asynchronous edits. This parameter is not used as a query parameter for GetAsset. If the same token is used with different parameters, IdempotencyConflict is returned. This parameter can be omitted when only modifying the enabled status, and no asynchronous receipt is created.</p>
+         * <p>Required when modifying the content. Used for idempotent retries of asynchronous editing. This parameter is not used as a query parameter for GetAsset. If the same token is used with different parameters, IdempotencyConflict is returned. This parameter can be omitted when only the enabled status is modified, and no asynchronous receipt is created.</p>
          * 
          * <strong>example:</strong>
          * <p>chunk-update-001</p>
@@ -283,7 +283,7 @@ public class UpdateChunkRequest extends Request {
             } 
 
             /**
-             * <p>Pass back the chunkToken returned by GetChunk, ListChunks, or SearchKnowledgeBase as is. Do not parse or generate it yourself. If the token has expired at the beginning of the request, Chunk.VersionConflict is returned.</p>
+             * <p>The chunkToken returned by GetChunk, ListChunks, or SearchKnowledgeBase. Pass this token back as is without parsing or generating it. If the token has expired at the beginning of the request, Chunk.VersionConflict is returned.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -295,7 +295,7 @@ public class UpdateChunkRequest extends Request {
             }
 
             /**
-             * <p>Replaces the chunk content. The maximum length is 32,768 characters. Affected vectors are regenerated before the new generation is published. If omitted, the original content is retained.</p>
+             * <p>The content to replace the chunk content. Maximum length is 32,768 characters. Affected vectors are regenerated before the new generation is published. If omitted, the original content is retained.</p>
              * 
              * <strong>example:</strong>
              * <p>Welcome to the product</p>
@@ -306,12 +306,7 @@ public class UpdateChunkRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether the chunk is enabled. Valid values:</p>
-             * <ul>
-             * <li>true: Enabled.</li>
-             * <li>false: Disabled.
-             * Enabling or disabling only modifies the published result determined at the beginning of the request, and does not follow new results during the process. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. If omitted, the original enabled status is retained.</li>
-             * </ul>
+             * <p>Specifies whether to enable the chunk. Valid values: true: Enabled. false: Disabled. Enabling or disabling only modifies the published results determined at the beginning of the request, and does not follow new results during the process. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. If omitted, the original enabled status is retained.</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;

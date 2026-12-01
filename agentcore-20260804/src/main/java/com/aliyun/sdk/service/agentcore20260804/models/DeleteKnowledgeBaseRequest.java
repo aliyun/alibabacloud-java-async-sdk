@@ -75,7 +75,7 @@ public class DeleteKnowledgeBaseRequest extends Request {
         } 
 
         /**
-         * <p>Resolves the tenant ID from the trusted gateway through Magic and verifies workspace ownership. A knowledge base is created or accessed within this tenant and workspace. Cross-tenant queries are not supported by using only the knowledge base ID.</p>
+         * <p>The ID of the AgentCore workspace. Magic resolves the tenant ID by calling the identity service from the trusted gateway and verifies workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. Cross-tenant queries using only the knowledge base ID are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

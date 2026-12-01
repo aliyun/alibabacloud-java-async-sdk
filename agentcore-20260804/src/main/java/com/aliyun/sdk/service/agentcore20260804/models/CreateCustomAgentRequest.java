@@ -101,7 +101,7 @@ public class CreateCustomAgentRequest extends Request {
         }
 
         /**
-         * <p>The JSON configuration of the custom code or image agent. You must specify name, artifact, roleArn, and runtime.</p>
+         * <p>The JSON configuration of the custom code or image agent. You must provide name, artifact, roleArn, and runtime.</p>
          */
         public Builder body(CreateCustomAgentRequestBody body) {
             String bodyShrink = shrink(body, "body", "json");
@@ -111,7 +111,7 @@ public class CreateCustomAgentRequest extends Request {
         }
 
         /**
-         * <p>The idempotency token passed as a query parameter. This parameter is required when you explicitly submit a customImage or set container.type to custom. It is optional when you submit an ACR image or a code package. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the same token for retries of the same submission. If you use the same token for different parameters, the request is rejected.</p>
+         * <p>The idempotency token passed as a query parameter. This parameter is required when explicitly submitting customImage or when container.type is set to custom. It is optional when submitting an ACR image or a code package. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the same token for retries of the same submission. Using the same token for different parameters will be rejected.</p>
          * 
          * <strong>example:</strong>
          * <p>custom-agent-request-20261010-001</p>
@@ -208,7 +208,7 @@ public class CreateCustomAgentRequest extends Request {
             } 
 
             /**
-             * <p>The absolute mount path within the container, such as /data/train. Mount targets cannot be duplicated or form parent-child directory overrides, and must avoid platform reserved directories.</p>
+             * <p>The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overrides, and must avoid platform reserved directories.</p>
              * 
              * <strong>example:</strong>
              * <p>/mnt/agenticfs/data</p>
@@ -241,7 +241,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The AccessPoint domain name. This field is required for each mount item and validated by the backend. Use the DomainName from the NAS ListAccessPoints response. Do not include the protocol, port, or path.</p>
+             * <p>The AccessPoint domain name. This field is required for each mount item. Use the DomainName from the NAS ListAccessPoints response. Do not include the protocol, port, or path.</p>
              * 
              * <strong>example:</strong>
              * <p>ap-0123456789abcdef0.0123456789-vlm36.cn-hangzhou.nas.aliyuncs.com</p>
@@ -339,7 +339,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The identifier of the code runtime environment, such as python3.12. When creating or switching environments, use the identifier returned by ListAgentCodeRuntimes. The identifier is validated by the current version catalog and is not a fixed enum.</p>
+             * <p>The identifier of the code runtime environment, such as python3.12. When creating or switching environments, use the identifier returned by ListAgentCodeRuntimes. The identifier is validated by the current version catalog and is not a fixed enumeration.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -351,7 +351,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The source URI of the code package. OSS URIs (oss://) and HTTPS object URLs of a standard OSS public domain name (including OSS signed URLs) are supported. External sites, custom domain names, and extra authentication request headers are not supported. For local uploads, use the sourceUri returned by GetAgentCodePackageUploadUrl. The URI is revalidated and transferred during creation or update. A fixed oss:// URI of the platform is returned after saving and can be reused for regular updates.</p>
+             * <p>The source URL of the code package. OSS URLs (oss://) or HTTPS object URLs of standard OSS public domain names (including OSS signed URLs) are supported. External sites, custom domain names, or additional authentication request headers are not supported. For local uploads, use the sourceUri returned by GetAgentCodePackageUploadUrl. The URL is re-validated and transferred during creation or update. After saving, the platform returns a fixed oss:// URL, which can be reused for regular updates.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -376,8 +376,14 @@ public class CreateCustomAgentRequest extends Request {
      * <p>CreateCustomAgentRequest</p>
      */
     public static class Container extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("accountType")
+        private String accountType;
+
         @com.aliyun.core.annotation.NameInMap("entrypoint")
         private String entrypoint;
+
+        @com.aliyun.core.annotation.NameInMap("image")
+        private String image;
 
         @com.aliyun.core.annotation.NameInMap("instanceId")
         private String instanceId;
@@ -396,7 +402,9 @@ public class CreateCustomAgentRequest extends Request {
         private String type;
 
         private Container(Builder builder) {
+            this.accountType = builder.accountType;
             this.entrypoint = builder.entrypoint;
+            this.image = builder.image;
             this.instanceId = builder.instanceId;
             this.namespace = builder.namespace;
             this.repo = builder.repo;
@@ -413,10 +421,24 @@ public class CreateCustomAgentRequest extends Request {
         }
 
         /**
+         * @return accountType
+         */
+        public String getAccountType() {
+            return this.accountType;
+        }
+
+        /**
          * @return entrypoint
          */
         public String getEntrypoint() {
             return this.entrypoint;
+        }
+
+        /**
+         * @return image
+         */
+        public String getImage() {
+            return this.image;
         }
 
         /**
@@ -455,7 +477,9 @@ public class CreateCustomAgentRequest extends Request {
         }
 
         public static final class Builder {
+            private String accountType; 
             private String entrypoint; 
+            private String image; 
             private String instanceId; 
             private String namespace; 
             private String repo; 
@@ -466,13 +490,26 @@ public class CreateCustomAgentRequest extends Request {
             } 
 
             private Builder(Container model) {
+                this.accountType = model.accountType;
                 this.entrypoint = model.entrypoint;
+                this.image = model.image;
                 this.instanceId = model.instanceId;
                 this.namespace = model.namespace;
                 this.repo = model.repo;
                 this.tag = model.tag;
                 this.type = model.type;
             } 
+
+            /**
+             * <p>The account to which the ACR image belongs. By default, this is processed as current. For cross-account access, use other.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>other</p>
+             */
+            public Builder accountType(String accountType) {
+                this.accountType = accountType;
+                return this;
+            }
 
             /**
              * <p>The optional image startup command. If specified, it must be a non-empty string. If omitted, the default startup method of the image is used.</p>
@@ -482,6 +519,17 @@ public class CreateCustomAgentRequest extends Request {
              */
             public Builder entrypoint(String entrypoint) {
                 this.entrypoint = entrypoint;
+                return this;
+            }
+
+            /**
+             * <p>The original image address for cross-account ACR. This parameter is required when explicitly submitting the source. Specify registry/namespace/repo:tag or registry/namespace/repo@sha256:&lt;64-character lowercase hexadecimal&gt;, omitting the protocol prefix. Both address formats support direct pull and caching.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>registry.example.cn-hangzhou.cr.aliyuncs.com/team/agent:v1</p>
+             */
+            public Builder image(String image) {
+                this.image = image;
                 return this;
             }
 
@@ -530,7 +578,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The image source type. acr indicates an ACR image, and custom indicates a custom image source. For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.</p>
+             * <p>The source type of the image. Valid values: acr indicates an ACR image, and custom indicates a custom image source. For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -739,7 +787,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The pull network type. This field is required when submitting pullNetwork and is validated by the backend. The default value for new creations is public. It is independent of the agent runtime network.</p>
+             * <p>The pull network type. This field is required and verified by the backend when pullNetwork is submitted. The default value for new creations is public network, which is independent of the agent runtime network.</p>
              * 
              * <strong>example:</strong>
              * <p>public</p>
@@ -761,7 +809,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The VPC ID. This field is required when type is vpc. The associated account and region are validated by the backend.</p>
+             * <p>The VPC ID. This field is required when type is vpc. The associated account and region are verified by the backend.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-example</p>
@@ -870,7 +918,7 @@ public class CreateCustomAgentRequest extends Request {
             } 
 
             /**
-             * <p>The image address. This field is required when submitting customImage and is validated by the backend. Specify the complete registry[:port]/repository:tag or registry[:port]/repository@sha256:digest. Multi-level paths are supported. Do not include the protocol or user information.</p>
+             * <p>The image address. This field is required and verified by the backend when customImage is submitted. Specify the complete registry[:port]/repository:tag or registry[:port]/repository@sha256:digest. Multi-level paths are supported. Do not include the protocol or user information.</p>
              * 
              * <strong>example:</strong>
              * <p>registry.example.com/team/agent:v1</p>
@@ -892,7 +940,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The image pull network configuration. This field is required when submitting customImage and is validated by the backend. Specify the complete independent pull network configuration. For the Internet, only pass type=public.</p>
+             * <p>The image pull network configuration. This field is required and verified by the backend when customImage is submitted. Specify the complete independent pull network configuration. For public networks, only pass type=public.</p>
              */
             public Builder pullNetwork(PullNetwork pullNetwork) {
                 this.pullNetwork = pullNetwork;
@@ -1184,7 +1232,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The interval between two health checks, in seconds. This parameter must be a positive integer. Default value: 10.</p>
+             * <p>The interval between two health checks, in seconds. It must be a positive integer. If omitted, the default value is 10.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -1195,7 +1243,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The HTTP health check path. It must start with a forward slash (/). Default value: /healthz.</p>
+             * <p>The HTTP health check path. It must start with a forward slash (/). If omitted, the default value is /healthz.</p>
              * 
              * <strong>example:</strong>
              * <p>/healthz</p>
@@ -1206,7 +1254,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The port accessed for health checks. This parameter is required when health checks are configured. Valid values: 1 to 65535.</p>
+             * <p>The port accessed for health checks. This parameter is required when configuring a health check. Valid values: 1 to 65535.</p>
              * 
              * <strong>example:</strong>
              * <p>8080</p>
@@ -1217,7 +1265,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The timeout period for a single health check, in seconds. This parameter must be a positive integer and less than intervalSeconds. Default value: 2.</p>
+             * <p>The timeout period for a single health check, in seconds. It must be a positive integer and less than the value of intervalSeconds. If omitted, the default value is 2.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -1228,7 +1276,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The number of consecutive health check failures required to mark the instance as unhealthy. This parameter must be a positive integer. Default value: 3.</p>
+             * <p>The number of consecutive health check failures required to mark the instance as unhealthy. It must be a positive integer. If omitted, the default value is 3.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -1366,7 +1414,7 @@ public class CreateCustomAgentRequest extends Request {
             } 
 
             /**
-             * <p>The Simple Log Service log delivery destination. When this object is configured, neither project nor logstore can be empty.</p>
+             * <p>The Simple Log Service log delivery destination. When configuring this object, neither project nor logstore can be empty.</p>
              */
             public Builder sls(Sls sls) {
                 this.sls = sls;
@@ -1420,7 +1468,7 @@ public class CreateCustomAgentRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to allow the agent to access the Internet. A Boolean value must be provided when accessInternet is configured. For this setting to take effect, the workspace must also allow Internet access.</p>
+             * <p>Specifies whether to allow the agent to access the Internet. A Boolean value must be provided when configuring accessInternet. For this configuration to take effect, the workspace must also allow Internet access.</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -1474,7 +1522,7 @@ public class CreateCustomAgentRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to allow the agent to access the user VPC configured for the workspace. A Boolean value must be provided when accessVpc is configured. For this setting to take effect, the workspace must also allow VPC access.</p>
+             * <p>Specifies whether to allow the agent to access the user VPC configured in the workspace. A Boolean value must be provided when configuring accessVpc. For this configuration to take effect, the workspace must also allow VPC access.</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -1541,7 +1589,7 @@ public class CreateCustomAgentRequest extends Request {
             } 
 
             /**
-             * <p>The Internet access configuration. If this access item is omitted, Internet access is not restricted on the agent side. However, the workspace must still allow Internet access.</p>
+             * <p>The Internet access configuration. When this access item is omitted, Internet access is not restricted on the agent side. However, the workspace must still allow Internet access.</p>
              */
             public Builder accessInternet(AccessInternet accessInternet) {
                 this.accessInternet = accessInternet;
@@ -1549,7 +1597,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The user VPC access configuration. If this access item is omitted, VPC access is not restricted on the agent side. However, the workspace must still be configured to allow access to the user VPC.</p>
+             * <p>The user VPC access configuration. When this access item is omitted, VPC access is not restricted on the agent side. However, the workspace must still be configured to allow access to the user VPC.</p>
              */
             public Builder accessVpc(AccessVpc accessVpc) {
                 this.accessVpc = accessVpc;
@@ -1696,7 +1744,7 @@ public class CreateCustomAgentRequest extends Request {
             } 
 
             /**
-             * <p>The name of the OSS bucket. This parameter is required for each mount. The name must be 3 to 63 characters in length and can contain only lowercase letters, digits, and hyphens. It cannot start or end with a hyphen.</p>
+             * <p>The name of the OSS bucket. This parameter is required for each mount item. The name must be 3 to 63 characters in length and can contain only lowercase letters, digits, and hyphens. It cannot start or end with a hyphen.</p>
              * 
              * <strong>example:</strong>
              * <p>my-agent-data</p>
@@ -1707,7 +1755,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The absolute mount path within the container, such as /data/train. Mount targets cannot be duplicated or form parent-child directory overrides, and must avoid platform reserved directories.</p>
+             * <p>The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overrides, and must avoid platform reserved directories.</p>
              * 
              * <strong>example:</strong>
              * <p>/mnt/oss/train</p>
@@ -1718,7 +1766,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The non-empty relative object directory prefix in the bucket. This parameter is required for each mount. Root directory and parent directory traversal are not allowed.</p>
+             * <p>The non-empty relative object directory prefix in the bucket. This parameter is required for each mount item.</p>
              * 
              * <strong>example:</strong>
              * <p>datasets/train</p>
@@ -1797,10 +1845,10 @@ public class CreateCustomAgentRequest extends Request {
             } 
 
             /**
-             * <p>The description of the current API path.</p>
+             * <p>The purpose description of the current API path.</p>
              * 
              * <strong>example:</strong>
-             * <p>AG-UI chat API</p>
+             * <p>AG-UI conversation API</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1808,7 +1856,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The non-empty API path for the current protocol.</p>
+             * <p>The non-empty API path corresponding to the current protocol.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1901,7 +1949,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The list of API paths for the current protocol.</p>
+             * <p>The list of API paths corresponding to the current protocol.</p>
              */
             public Builder paths(java.util.List<Paths> paths) {
                 this.paths = paths;
@@ -1909,7 +1957,12 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The Protocol Type of the invoke protocol. Valid values: agui: AG-UI protocol. openai-chat-completion: OpenAI Chat Completions compatible protocol. custom: custom protocol.</p>
+             * <p>The invocation protocol type. Valid values:</p>
+             * <ul>
+             * <li>agui: AG-UI protocol.</li>
+             * <li>openai-chat-completion: OpenAI Chat Completions compatible protocol.</li>
+             * <li>custom: Custom protocol.</li>
+             * </ul>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1968,7 +2021,7 @@ public class CreateCustomAgentRequest extends Request {
             } 
 
             /**
-             * <p>The compute specification. Valid values:</p>
+             * <p>The computing specification. Valid values:</p>
              * <ul>
              * <li>INTERACTIVE: 1 vCPU and 2 GiB of memory.</li>
              * <li>STANDARD: 2 vCPUs and 4 GiB of memory.</li>
@@ -2317,7 +2370,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The session policy configuration used to set the session association method for requests.</p>
+             * <p>The session policy configuration, which is used to set the session affinity method for requests.</p>
              * <p>This parameter is required.</p>
              */
             public Builder sessionPolicy(SessionPolicy sessionPolicy) {
@@ -2606,7 +2659,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The NAS storage mount configuration. Currently, only the AgenticFS type is supported. It is used to mount file directories from access points to agent runtime instances. This is a list of AgenticFS directory mounts. The total number of items in this list and ossMounts cannot exceed 10. If omitted or set to [] during creation, no mounts are configured. During an update, omitting the field retains the existing mounts, and [] clears the mounts. Null is not accepted.</p>
+             * <p>The NAS storage mount configuration. Currently, the AgenticFS type is supported to mount file directories in access points to agent runtime instances. The list of AgenticFS directory mounts. The total number of items in this list and ossMounts cannot exceed 10. If omitted or set to an empty array during creation, no mount is configured. During updates, omitting the field retains the existing configuration, and an empty array clears the configuration. Null is not accepted.</p>
              */
             public Builder agenticFsMounts(java.util.List<AgenticFsMounts> agenticFsMounts) {
                 this.agenticFsMounts = agenticFsMounts;
@@ -2650,7 +2703,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The optional HTTP health check configuration. If this object is provided, port must be specified. Unspecified items use default values. Omitting this object during creation means no health check is configured. During an update, omitting this top-level field retains the original configuration, while passing null removes the health check.</p>
+             * <p>The optional HTTP health check configuration. If this object is provided, the port parameter is required, and other unspecified parameters use default values. If omitted during creation, no health check is configured. If this top-level field is omitted during an update, the original configuration is retained. If null is passed, the health check is removed.</p>
              */
             public Builder healthCheck(HealthCheck healthCheck) {
                 this.healthCheck = healthCheck;
@@ -2658,7 +2711,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The log delivery configuration for the agent. You can specify the Simple Log Service project and Logstore. After a successful creation or update, verify whether logs are delivered properly.</p>
+             * <p>The log delivery configuration for the agent. You can specify the Simple Log Service project and Logstore. After a successful creation or update, verify whether logs are delivered normally.</p>
              */
             public Builder logging(Logging logging) {
                 this.logging = logging;
@@ -2678,7 +2731,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The network access configuration for the agent. If this object is provided, omitted access items are treated as allowed. The actual accessible range is still restricted by the workspace network configuration. To retain the original restrictions during an update, specify both accessInternet and accessVpc.</p>
+             * <p>The network access configuration for the agent. When this object is provided, omitted access items are treated as allowed. The actual accessible range is still restricted by the workspace network configuration. To retain the original restrictions during an update, specify both accessInternet and accessVpc.</p>
              */
             public Builder network(Network network) {
                 this.network = network;
@@ -2694,7 +2747,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The list of OSS directory mounts. You can specify a combined maximum of 10 items for OSS and agenticFsMounts. When you update this parameter, the entire list is replaced. Pass an empty array [] to clear the list.</p>
+             * <p>The list of OSS directory mounts. The total number of items in this list and agenticFsMounts cannot exceed 10. During an update, this list is replaced entirely. Pass an empty array [] to clear the list.</p>
              */
             public Builder ossMounts(java.util.List<OssMounts> ossMounts) {
                 this.ossMounts = ossMounts;
@@ -2702,7 +2755,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The list of invocation protocols supported by the agent. Each item includes the protocol type, and optional paths and request headers. When you update this parameter, the entire list is replaced.</p>
+             * <p>The list of invocation protocols supported by the agent. Each item includes the protocol type and optional paths and request headers. During an update, this list is replaced entirely.</p>
              */
             public Builder protocol(java.util.List<Protocol> protocol) {
                 this.protocol = protocol;
@@ -2731,7 +2784,7 @@ public class CreateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to use the image cache. If omitted during creation, the default value is false. You can explicitly set it to true or false. The new contract rejects null and invalid types. Existing compatible endpoints handle this based on migration agreements. In the current phase, the custom source is normalized to false by the console. The frontend omits it, and explicit true is rejected. The platform copy is still retained.</p>
+             * <p>Specifies whether to use the image cache. If omitted during creation, the default value is false. You can explicitly set it to true or false. New contracts reject null and invalid types. Existing compatible endpoints are processed according to migration agreements.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>

@@ -177,7 +177,7 @@ public class InstallMcpMarketItemRequest extends Request {
         }
 
         /**
-         * <p>The reserved query request identifier. The console backend does not read this parameter and does not provide idempotency guarantees for deduplication or restoration of original processing results based on this identifier.</p>
+         * <p>The reserved query request identifier. The console backend does not read this parameter and does not provide idempotency guarantees for deduplication or restoring the original processing result based on this identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>123e4567-e89b-12d3-a456-426655440000</p>
@@ -189,7 +189,7 @@ public class InstallMcpMarketItemRequest extends Request {
         }
 
         /**
-         * <p>The version of the template to install. You can call GetMcpMarketItem to query available versions.</p>
+         * <p>The version of the template to install. You can query available versions by calling GetMcpMarketItem.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -403,7 +403,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The parameter name of the API key.</p>
+             * <p>The name of the API key parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>X-API-Key</p>
@@ -604,7 +604,7 @@ public class InstallMcpMarketItemRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the AgentCore credential referenced when the mode is set to CREDENTIAL.</p>
+             * <p>References an AgentCore credential when mode is set to CREDENTIAL.</p>
              * 
              * <strong>example:</strong>
              * <p>credential-id</p>
@@ -623,7 +623,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates authentication by using AgentCore credentials.</p>
+             * <p>ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.</p>
              * 
              * <strong>example:</strong>
              * <p>CREDENTIAL</p>
@@ -727,7 +727,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The ARN of the credential provider.</p>
+             * <p>The credential provider ARN.</p>
              * 
              * <strong>example:</strong>
              * <p>acs:agentidentity:cn-hangzhou:1234567890123456:provider/example</p>
@@ -738,7 +738,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The type of the credential provider.</p>
+             * <p>The credential provider type.</p>
              * 
              * <strong>example:</strong>
              * <p>oauth2</p>
@@ -749,7 +749,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable agent identity.</p>
+             * <p>Specifies whether to enable Agent Identity.</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -872,7 +872,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The code package runtime. Valid values: python3.13, nodejs22, and java17.</p>
+             * <p>The runtime environment for the code package. Valid values: python3.13, nodejs22, and java17.</p>
              * 
              * <strong>example:</strong>
              * <p>python3.13</p>
@@ -942,7 +942,7 @@ public class InstallMcpMarketItemRequest extends Request {
             } 
 
             /**
-             * <p>镜像仓库密码，由服务端加密保存，查询时不返回。更新时省略该字段保留已有密码。</p>
+             * <p>The password for the image registry. The password is encrypted and stored on the server, and is not returned during queries. If you omit this field during an update, the existing password is retained.</p>
              * 
              * <strong>example:</strong>
              * <p>example-password</p>
@@ -953,7 +953,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>镜像仓库用户名</p>
+             * <p>The username for the image registry.</p>
              * 
              * <strong>example:</strong>
              * <p>puller</p>
@@ -1023,7 +1023,12 @@ public class InstallMcpMarketItemRequest extends Request {
             } 
 
             /**
-             * <p>true 表示不校验镜像仓库 TLS 证书，默认 false</p>
+             * <p>Specifies whether to skip the verification of the TLS certificate for the image registry. Valid values:</p>
+             * <ul>
+             * <li>true: Skips the verification.</li>
+             * <li>false: Verifies the certificate.
+             * Default value: false.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1034,7 +1039,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>Base64 编码的镜像仓库根 CA 证书，用于校验自签证书</p>
+             * <p>The Base64-encoded root CA certificate of the image registry, which is used to verify self-signed certificates.</p>
              * 
              * <strong>example:</strong>
              * <p>LS0tLS1CRUdJTi...</p>
@@ -1117,7 +1122,7 @@ public class InstallMcpMarketItemRequest extends Request {
             } 
 
             /**
-             * <p>拉取镜像使用的安全组 ID</p>
+             * <p>The ID of the security group used to pull images.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-example</p>
@@ -1128,7 +1133,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>拉取镜像使用的交换机 ID</p>
+             * <p>The ID of the vSwitch used to pull images.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-example</p>
@@ -1139,7 +1144,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>镜像仓库所在 VPC ID</p>
+             * <p>The ID of the VPC where the image registry is located.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-example</p>
@@ -1222,7 +1227,7 @@ public class InstallMcpMarketItemRequest extends Request {
             } 
 
             /**
-             * <p>镜像仓库需要用户名密码认证时填写</p>
+             * <p>The authentication configuration for the image registry. Specify this parameter when the image registry requires username and password authentication.</p>
              */
             public Builder authConfig(AuthConfig authConfig) {
                 this.authConfig = authConfig;
@@ -1230,7 +1235,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>镜像仓库 TLS 证书校验配置</p>
+             * <p>The TLS certificate verification configuration for the image registry.</p>
              */
             public Builder certConfig(CertConfig certConfig) {
                 this.certConfig = certConfig;
@@ -1238,7 +1243,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>镜像仓库仅在 VPC 内可访问时填写，FC 通过该网络拉取镜像</p>
+             * <p>The network configuration for pulling images. Specify this parameter when the image registry is accessible only within a VPC. Function Compute pulls images through this network.</p>
              */
             public Builder networkConfig(NetworkConfig networkConfig) {
                 this.networkConfig = networkConfig;
@@ -1383,7 +1388,7 @@ public class InstallMcpMarketItemRequest extends Request {
             } 
 
             /**
-             * <p>The ACR instance ID.</p>
+             * <p>The ID of the ACR instance.</p>
              * 
              * <strong>example:</strong>
              * <p>cri-example</p>
@@ -1402,7 +1407,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The container entrypoint arguments.</p>
+             * <p>The entrypoint parameters of the container.</p>
              */
             public Builder entrypoint(java.util.List<String> entrypoint) {
                 this.entrypoint = entrypoint;
@@ -1410,7 +1415,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The container image URL.</p>
+             * <p>The URL of the container image.</p>
              * 
              * <strong>example:</strong>
              * <p>registry.cn-hangzhou.aliyuncs.com/example/mcp:1.0.0</p>
@@ -1421,7 +1426,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The image repository type.</p>
+             * <p>The type of the image registry.</p>
              * 
              * <strong>example:</strong>
              * <p>ACR</p>
@@ -1432,7 +1437,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The MCP runtime mode. Custom containers must expose standard MCP by themselves. Set the value to SELF_HOSTED.</p>
+             * <p>The MCP runtime mode for custom containers. Currently, custom containers must expose the standard MCP themselves. Set this parameter to SELF_HOSTED.</p>
              * 
              * <strong>example:</strong>
              * <p>SELF_HOSTED</p>
@@ -1443,7 +1448,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>仅 ImageRegistryType 为 CUSTOM 时生效，用于配置镜像拉取认证、TLS 证书校验和私网拉取网络</p>
+             * <p>The configuration of the custom image registry. This parameter takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for pulling images.</p>
              */
             public Builder registryConfig(RegistryConfig registryConfig) {
                 this.registryConfig = registryConfig;
@@ -1451,7 +1456,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The container source type. Currently fixed to CONTAINER_IMAGE.</p>
+             * <p>The source type of the container. Currently, this parameter is fixed to CONTAINER_IMAGE.</p>
              * 
              * <strong>example:</strong>
              * <p>CONTAINER_IMAGE</p>
@@ -1586,7 +1591,7 @@ public class InstallMcpMarketItemRequest extends Request {
             } 
 
             /**
-             * <p>The API version of the hook.</p>
+             * <p>The hook API version.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0</p>
@@ -1597,7 +1602,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The description of the hook.</p>
+             * <p>The hook description.</p>
              * 
              * <strong>example:</strong>
              * <p>Log MCP tool calling</p>
@@ -1635,7 +1640,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The timeout in milliseconds.</p>
+             * <p>The timeout period in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>3000</p>
@@ -1646,7 +1651,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The callback URL of the hook.</p>
+             * <p>The hook callback URL.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://example.com/mcp-hook">https://example.com/mcp-hook</a></p>
@@ -1703,7 +1708,7 @@ public class InstallMcpMarketItemRequest extends Request {
             } 
 
             /**
-             * <p>The ordered list of hooks. The PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks are executed in the sequence of the array.</p>
+             * <p>Executes PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the order of the array.</p>
              */
             public Builder hooks(java.util.List<Hooks> hooks) {
                 this.hooks = hooks;
@@ -1825,7 +1830,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The start rule for splitting Function Compute logs.</p>
+             * <p>The Function Compute log splitting start rule.</p>
              * 
              * <strong>example:</strong>
              * <p>DefaultRegex</p>
@@ -1956,7 +1961,7 @@ public class InstallMcpMarketItemRequest extends Request {
             } 
 
             /**
-             * <p>The MCP endpoint path, such as /mcp or /sse.</p>
+             * <p>The endpoint path, such as /mcp or /sse.</p>
              * 
              * <strong>example:</strong>
              * <p>/mcp</p>
@@ -1967,7 +1972,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The session concurrency per instance. Currently fixed to 1.</p>
+             * <p>The session concurrency per instance. Currently fixed at 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1978,7 +1983,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The session idle timeout period in seconds. Default value: 1800.</p>
+             * <p>The session idle timeout in seconds. Default value: 1800.</p>
              * 
              * <strong>example:</strong>
              * <p>1800</p>
@@ -2000,7 +2005,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The session mode. This parameter applies only to StreamableHTTP. Default value for creation: STATEFUL. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP by themselves.</p>
+             * <p>Applicable only to StreamableHTTP. The default value is STATEFUL upon creation. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP.</p>
              * 
              * <strong>example:</strong>
              * <p>STATEFUL</p>
@@ -2102,7 +2107,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The NAS server address.</p>
+             * <p>The NAS service address.</p>
              * 
              * <strong>example:</strong>
              * <p>example.cn-hangzhou.nas.aliyuncs.com</p>
@@ -2196,7 +2201,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The NAS mount points.</p>
+             * <p>The list of NAS mount points.</p>
              */
             public Builder mountPoints(java.util.List<MountPoints> mountPoints) {
                 this.mountPoints = mountPoints;
@@ -2322,7 +2327,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The vSwitch IDs.</p>
+             * <p>The list of vSwitch IDs.</p>
              */
             public Builder vSwitchIds(java.util.List<String> vSwitchIds) {
                 this.vSwitchIds = vSwitchIds;
@@ -2537,7 +2542,7 @@ public class InstallMcpMarketItemRequest extends Request {
             } 
 
             /**
-             * <p>The OSS mount points.</p>
+             * <p>The list of OSS mount points.</p>
              */
             public Builder mountPoints(java.util.List<OssMountConfigurationMountPoints> mountPoints) {
                 this.mountPoints = mountPoints;
@@ -2625,7 +2630,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The reserved reference to the parameter transformation and result enhancement rule set.</p>
+             * <p>The reserved reference for the parameter transformation and result enhancement rule set.</p>
              * 
              * <strong>example:</strong>
              * <p>rules-1</p>
@@ -2636,7 +2641,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The version of the transformation rule.</p>
+             * <p>The transformation rule version.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0</p>
@@ -2838,7 +2843,7 @@ public class InstallMcpMarketItemRequest extends Request {
             } 
 
             /**
-             * <p>The CPU specification in cores. Default value: 0.25.</p>
+             * <p>The CPU specifications. Unit: cores. Default value: 0.25.</p>
              * 
              * <strong>example:</strong>
              * <p>0.25</p>
@@ -2849,7 +2854,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The ephemeral disk size in MB. Valid values: 512 and 10240.</p>
+             * <p>The size of the temporary disk. Unit: MB. Valid values: 512 and 10240.</p>
              * 
              * <strong>example:</strong>
              * <p>512</p>
@@ -2868,7 +2873,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The ARN of the RAM role used when user code accesses downstream Alibaba Cloud resources.</p>
+             * <p>The ARN of the RAM role used by user code to access downstream Alibaba Cloud resources.</p>
              * 
              * <strong>example:</strong>
              * <p>acs:ram::1234567890123456:role/agentcore-mcp-execution</p>
@@ -2879,7 +2884,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The request concurrency per instance. Default value: 200.</p>
+             * <p>The maximum number of concurrent requests per instance. Default value: 200.</p>
              * 
              * <strong>example:</strong>
              * <p>200</p>
@@ -2890,7 +2895,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The memory specification in MB. Default value: 512.</p>
+             * <p>The memory specifications. Unit: MB. Default value: 512.</p>
              * 
              * <strong>example:</strong>
              * <p>512</p>
@@ -2901,7 +2906,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The service port. Default value: 9000.</p>
+             * <p>Default value: 9000.</p>
              * 
              * <strong>example:</strong>
              * <p>9000</p>
@@ -2912,7 +2917,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The function timeout period in seconds. Default value: 300.</p>
+             * <p>The timeout period of the function. Unit: seconds. Default value: 300.</p>
              * 
              * <strong>example:</strong>
              * <p>300</p>
@@ -3146,7 +3151,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The agent identity configuration.</p>
+             * <p>The Agent Identity configuration.</p>
              */
             public Builder agentIdentityConfiguration(AgentIdentityConfiguration agentIdentityConfiguration) {
                 this.agentIdentityConfiguration = agentIdentityConfiguration;
@@ -3419,7 +3424,7 @@ public class InstallMcpMarketItemRequest extends Request {
             }
 
             /**
-             * <p>The custom tags. Multiple tags are supported, and they are merged and deduplicated with the fixed tags of the template.</p>
+             * <p>The custom tags. Multiple tags are supported and are merged and deduplicated with the fixed tags of the template.</p>
              */
             public Builder customTags(java.util.List<String> customTags) {
                 this.customTags = customTags;

@@ -130,7 +130,7 @@ public class DeleteKnowledgeBaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Returns the knowledge base details when a deletion request is accepted. If you repeatedly delete a resource that is in the Deleting or Deleted state, the current state is returned without initiating the cleanup process again. GetKnowledgeBase returns a resource not found error for deleted resources, and ListKnowledgeBases excludes the resource. The backend continues asynchronous cleanup. A successful response does not indicate that physical data cleanup is complete.</p>
+         * <p>Returns the knowledge base details when a deletion request is accepted. If you repeatedly delete a resource that is in the Deleting or Deleted state, the current state is returned without initiating the cleanup process again. GetKnowledgeBase returns a resource not found error for deleted resources, and ListKnowledgeBases excludes the resource. The backend continues asynchronous cleanup. A successful response does not indicate that the physical data has been completely cleaned up.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -373,7 +373,7 @@ public class DeleteKnowledgeBaseResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Required when the strategy is BY_HEADING. Valid values: 1 to 6. Headings at or below this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. It is ignored for other strategies and verified by the backend based on the strategy.</p>
+             * <p>Required when the strategy is BY_HEADING. Valid values: 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. Ignored for other strategies and verified by the backend based on the strategy.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -395,7 +395,7 @@ public class DeleteKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. A valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The length after overlapping must not exceed the maximum chunk length. It is ignored for other strategies and verified by the backend based on the strategy.</p>
+             * <p>Takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. A valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The length after overlapping must not exceed the maximum chunk length. Ignored for other strategies and verified by the backend based on the strategy.</p>
              * 
              * <strong>example:</strong>
              * <p>40</p>
@@ -414,7 +414,7 @@ public class DeleteKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. It is ignored for other strategies.</p>
+             * <p>Required and non-empty when the strategy is BY_SEPARATOR. It matches the entire literal string without using regular expressions. Ignored for other strategies.</p>
              * 
              * <strong>example:</strong>
              * <p>\n\n</p>
@@ -425,7 +425,7 @@ public class DeleteKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when you create or update a configuration in the first phase.</p>
+             * <p>Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when you create or update a configuration in the first phase.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -496,7 +496,7 @@ public class DeleteKnowledgeBaseResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The stable product error code. It does not return internal task identifiers, stack traces, or storage addresses.</p>
+             * <p>A stable product error code. Internal task identifiers, stack traces, and storage addresses are not returned.</p>
              * 
              * <strong>example:</strong>
              * <p>ProcessingFailed</p>
@@ -607,7 +607,7 @@ public class DeleteKnowledgeBaseResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the metadata field for the knowledge base in the workspace. It must be unique within the same schema and must not occupy system-controlled fields.</p>
+             * <p>The name of the metadata field for the knowledge base within the workspace. The name must be unique within the same schema and must not conflict with system-reserved fields.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -619,7 +619,7 @@ public class DeleteKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The field type, which can be STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. Uploaded and updated string values are parsed by the backend based on this type. Nested objects are not accepted.</p>
+             * <p>The field type, such as STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. String values in upload and update requests are parsed by the backend based on this type. Nested objects are not accepted.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -631,7 +631,7 @@ public class DeleteKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The fixed value or system variable name. The following variables are retained: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. DOCUMENT_* refers to the original asset in this API operation, and the variable names are retained for EB compatibility.</p>
+             * <p>A fixed value or the name of a system variable. The following system variables are supported: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. In this API operation, DOCUMENT_* refers to the original asset. These variable names are retained for backward compatibility with EB.</p>
              * 
              * <strong>example:</strong>
              * <p>engineering</p>
@@ -642,7 +642,7 @@ public class DeleteKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value mode. CONSTANT indicates a constant: a fixed value is used when the value is not empty, and the value is assigned during upload when no value is configured. SYSTEM_VARIABLE indicates that the value is generated by the system and cannot be overwritten by customers. The schema cannot be modified after creation.</p>
+             * <p>CONSTANT indicates a constant. If the value is not empty, a fixed value is used. If no value is configured, the value is assigned during upload. SYSTEM_VARIABLE indicates that the value is generated by the system and must not be overwritten by users. The value mode cannot be modified after the schema is created.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -780,7 +780,7 @@ public class DeleteKnowledgeBaseResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>KEYWORD indicates keyword retrieval, VECTOR indicates vector retrieval, and HYBRID indicates hybrid retrieval. The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.</p>
+             * <p>KEYWORD indicates keyword retrieve, VECTOR indicates AISearch retrieve, and HYBRID indicates hybrid retrieve. The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.</p>
              * 
              * <strong>example:</strong>
              * <p>HYBRID</p>
@@ -791,7 +791,7 @@ public class DeleteKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. It takes effect only for HYBRID. The system default is RRF.</p>
+             * <p>RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. Takes effect only for HYBRID. Default value: RRF.</p>
              * 
              * <strong>example:</strong>
              * <p>RRF</p>
@@ -802,7 +802,7 @@ public class DeleteKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Applies to all three search modes. It is overridden when explicitly specified in the request. If neither is configured, the value is false.</p>
+             * <p>Applies to all three search modes. The request configuration overrides this setting when explicitly specified. If neither is configured, the value is false.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -813,7 +813,7 @@ public class DeleteKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Supports qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request configuration takes precedence over this configuration. If neither is configured, qwen3-rerank is used.</p>
+             * <p>Supports qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request configuration takes precedence over this setting. If neither is configured, qwen3-rerank is used.</p>
              * 
              * <strong>example:</strong>
              * <p>qwen3-rerank</p>
@@ -824,7 +824,7 @@ public class DeleteKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The k parameter for RRF. The system default is 60. It must be greater than 0.</p>
+             * <p>The k parameter for RRF. Default value: 60. The value must be greater than 0.</p>
              * 
              * <strong>example:</strong>
              * <p>60</p>
@@ -846,7 +846,7 @@ public class DeleteKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vector path weight for WEIGHTED. The system default is 0.7. The keyword path weight is 1 minus this value.</p>
+             * <p>The vector path weight for WEIGHTED. Default value: 0.7. The keyword path weight is 1 minus this value.</p>
              * 
              * <strong>example:</strong>
              * <p>0.7</p>
@@ -1085,7 +1085,7 @@ public class DeleteKnowledgeBaseResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The valid configuration with default values resolved. It only affects subsequently uploaded or explicitly reprocessed assets.</p>
+             * <p>The valid configuration with parsed default values. It only affects subsequently uploaded or explicitly reprocessed assets.</p>
              */
             public Builder chunkConfiguration(ChunkConfiguration chunkConfiguration) {
                 this.chunkConfiguration = chunkConfiguration;
@@ -1093,7 +1093,7 @@ public class DeleteKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time in ISO 8601 UTC format.</p>
+             * <p>The creation time in ISO 8601 UTC format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-27T02:00:00Z</p>
@@ -1148,7 +1148,7 @@ public class DeleteKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sanitized error summary when a lifecycle operation fails.</p>
+             * <p>The sanitized error summary returned when a lifecycle operation fails.</p>
              */
             public Builder lastError(LastError lastError) {
                 this.lastError = lastError;
@@ -1156,7 +1156,7 @@ public class DeleteKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The metadata schema is determined during creation and cannot be modified after creation. It includes constant or system variable configurations.</p>
+             * <p>The metadata schema is determined during creation and cannot be modified afterward. It includes configurations for constants or system variables.</p>
              */
             public Builder metadataSchema(java.util.List<MetadataSchema> metadataSchema) {
                 this.metadataSchema = metadataSchema;
@@ -1175,7 +1175,7 @@ public class DeleteKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region where the knowledge base is located. It is consistent with the workspace to which it belongs and is maintained by the server.</p>
+             * <p>The region where the knowledge base resides. This region matches the region of the associated workspace and is maintained by the server.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -1186,7 +1186,7 @@ public class DeleteKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The valid search configuration with platform default values resolved. It can be overridden by a single search request.</p>
+             * <p>The valid search configuration with parsed platform default values. It can be overridden by a single search request.</p>
              */
             public Builder searchConfiguration(SearchConfiguration searchConfiguration) {
                 this.searchConfiguration = searchConfiguration;
@@ -1216,7 +1216,7 @@ public class DeleteKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time in ISO 8601 UTC format.</p>
+             * <p>The update time in ISO 8601 UTC format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-27T02:05:00Z</p>

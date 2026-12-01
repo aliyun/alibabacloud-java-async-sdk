@@ -118,7 +118,7 @@ public class ListMcpReferencesRequest extends Request {
         } 
 
         /**
-         * <p>AgentCore 工作空间 ID。</p>
+         * <p>The AgentCore workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class ListMcpReferencesRequest extends Request {
         }
 
         /**
-         * <p>MCP 服务 ID。</p>
+         * <p>The MCP service ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -153,7 +153,7 @@ public class ListMcpReferencesRequest extends Request {
         }
 
         /**
-         * <p>单页数量，1～100，默认 20。</p>
+         * <p>The maximum number of results per page. Valid values: 1 to 100. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -165,7 +165,7 @@ public class ListMcpReferencesRequest extends Request {
         }
 
         /**
-         * <p>上一页返回的分页令牌。</p>
+         * <p>The pagination token returned from the previous page.</p>
          * 
          * <strong>example:</strong>
          * <p>next-token-123</p>

@@ -160,7 +160,7 @@ public class DeleteAssetResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request trace ID.</p>
+         * <p>The request tracking ID.</p>
          * 
          * <strong>example:</strong>
          * <p>01A00000-0000-0000-0000-000000000001</p>
@@ -373,7 +373,7 @@ public class DeleteAssetResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The heading level used for splitting, ranging from 1 to 6. This parameter is required when the strategy is BY_HEADING. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. This parameter is ignored for other strategies and is validated by the backend based on the strategy.</p>
+             * <p>This parameter is required when the strategy is set to BY_HEADING, and the value ranges from 1 to 6. Headings at or below this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. This parameter is ignored for other strategies and is verified by the backend based on the strategy.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -384,7 +384,7 @@ public class DeleteAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum chunk length, ranging from 1 to 6,000 characters. This value follows the character length metric of EB and is not the number of tokens. If omitted, the server default value is used.</p>
+             * <p>The maximum chunk size, which ranges from 1 to 6,000 characters. This value follows the character length metric of EB and is not the number of tokens. If this parameter is omitted, the server-side default value is used.</p>
              * 
              * <strong>example:</strong>
              * <p>512</p>
@@ -395,7 +395,7 @@ public class DeleteAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The overlap size in characters. This parameter takes effect only when the strategy is BY_LENGTH. The default value is 0. A valid value must be greater than or equal to 0 and less than the effective maxChunkSize. The chunk length after overlapping must not exceed the maximum chunk length. This parameter is ignored for other strategies and is validated by the backend based on the strategy.</p>
+             * <p>This parameter takes effect only when the strategy is set to BY_LENGTH. The unit is characters, and the default value is 0. A valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The size after overlapping must not exceed the maximum chunk size. This parameter is ignored for other strategies and is verified by the backend based on the strategy.</p>
              * 
              * <strong>example:</strong>
              * <p>40</p>
@@ -406,7 +406,7 @@ public class DeleteAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The text preprocessing rules applied before splitting.</p>
+             * <p>The text preprocessing rules before splitting.</p>
              */
             public Builder preprocessRules(PreprocessRules preprocessRules) {
                 this.preprocessRules = preprocessRules;
@@ -414,7 +414,7 @@ public class DeleteAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The separator string. This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. This parameter is ignored for other strategies.</p>
+             * <p>This parameter is required and cannot be empty when the strategy is set to BY_SEPARATOR. The separator is matched as a whole literal string without using regular expressions. This parameter is ignored for other strategies.</p>
              * 
              * <strong>example:</strong>
              * <p>\n\n</p>
@@ -425,7 +425,7 @@ public class DeleteAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when creating or updating configurations in the current phase.</p>
+             * <p>The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when you create or update a configuration in the first phase.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -496,7 +496,7 @@ public class DeleteAssetResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The stable product error code. This code does not return internal task identifiers, stacks, or storage addresses.</p>
+             * <p>The stable product error code. Internal task IDs, stacks, or storage addresses are not returned.</p>
              * 
              * <strong>example:</strong>
              * <p>ProcessingFailed</p>
@@ -579,7 +579,7 @@ public class DeleteAssetResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The field name declared in metadataSchema. This name must be unique within the same request. Fixed value and system variable fields are generated by the server and cannot be overwritten by customers.</p>
+             * <p>The field name declared in metadataSchema. The name must be unique within the same request. Fixed value and system variable fields are generated by the server and cannot be overwritten by customers.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -591,7 +591,7 @@ public class DeleteAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The string value parsed according to the schema type. If omitted or set to null during upload, no value is assigned and the field is populated by the schema. In the UpdateAsset operation, omitting the key, setting it to null, or providing an empty string deletes the key. Unsubmitted keys remain unchanged. For the DATETIME type, accepted formats include ISO 8601 with a time zone, yyyy-MM-dd HH:mm:ss, and yyyy-MM-dd.</p>
+             * <p>The string parsed based on the schema type. If omitted or set to null during upload, no value is assigned and the field is populated by the schema. In the UpdateAsset operation, if the field is omitted, set to null, or set to an empty string, the key is deleted. Unsubmitted keys remain unchanged. For the DATETIME type, accepted formats include ISO 8601 with a time zone, yyyy-MM-dd HH:mm:ss, and yyyy-MM-dd.</p>
              * 
              * <strong>example:</strong>
              * <p>engineering</p>
@@ -893,7 +893,7 @@ public class DeleteAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The effective chunk configuration used for the current asset processing. Explicitly uploaded configurations take precedence over the knowledge base default values. Subsequent modifications to the knowledge base configuration do not change this snapshot.</p>
+             * <p>The effective chunk configuration used for the current asset processing. Explicitly uploaded configurations take precedence over the default values of the knowledge base. Subsequent modifications to the knowledge base configuration do not change this snapshot.</p>
              */
             public Builder chunkConfiguration(ChunkConfiguration chunkConfiguration) {
                 this.chunkConfiguration = chunkConfiguration;
@@ -901,7 +901,7 @@ public class DeleteAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of chunks in the currently published result. This value is 0 before the first publication. During re-chunking or editing, the count still reflects the published result.</p>
+             * <p>The total number of chunks in the currently published result. The value is 0 before the first publication. During re-chunking or editing, the published result is still counted.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -956,7 +956,7 @@ public class DeleteAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the knowledge base to which the asset belongs.</p>
+             * <p>The knowledge base to which the asset belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>kb-001</p>
@@ -967,7 +967,7 @@ public class DeleteAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The masked error of the current upload or processing. This error does not contain internal credentials, paths, or run identifiers.</p>
+             * <p>The masked error of the current upload or processing. This error does not contain internal credentials, paths, or run IDs.</p>
              */
             public Builder lastError(LastError lastError) {
                 this.lastError = lastError;
@@ -975,7 +975,7 @@ public class DeleteAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The complete list of effective metadata key-value pairs, including constants and system variable results. Patches involving retrieval projections do not overwrite old effective values until a new result is published.</p>
+             * <p>The complete list of effective metadata key-value pairs, including constants and system variable results. Patches related to retrieval projection do not overwrite old effective values before a new result is published.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;key&quot;:&quot;department&quot;,&quot;value&quot;:&quot;engineering&quot;}]</p>
@@ -986,7 +986,7 @@ public class DeleteAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the asset. By default, the uploaded file name is used. You can modify the display name by calling UpdateAsset.</p>
+             * <p>The display name of the asset. By default, the uploaded file name is used. You can call the UpdateAsset operation to modify the display name.</p>
              * 
              * <strong>example:</strong>
              * <p>guide.pdf</p>
@@ -997,7 +997,7 @@ public class DeleteAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the published result is available. This value is true if a published version exists and the asset is neither disabled nor deleted. This value may still be true if re-chunking or editing fails, and is false if the first processing fails.</p>
+             * <p>Indicates whether the published result is available. The value is true if a published version exists and the asset is neither disabled nor deleted. The value may still be true if re-chunking or editing fails, and is false if the first processing fails.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1008,7 +1008,7 @@ public class DeleteAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the current original file in bytes. This value is not returned before the upload is confirmed. After confirmation, the actual size verified by the OSS HEAD request is returned.</p>
+             * <p>The size of the current original file in bytes. This parameter is not returned before the upload is confirmed. After confirmation, the actual size verified by the OSS HEAD request is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>102400</p>
@@ -1019,7 +1019,7 @@ public class DeleteAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modification time of the source file in UTC epoch milliseconds. This value is not returned if it is not provided.</p>
+             * <p>The last modification time of the source file in UTC epoch milliseconds. This parameter is not returned if the time is not provided.</p>
              * 
              * <strong>example:</strong>
              * <p>1793066400000</p>
@@ -1041,7 +1041,7 @@ public class DeleteAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URI of the original file source. This URI is used only for tracing. It does not grant download authorization or trigger server-side fetching.</p>
+             * <p>The URI of the original file source. This URI is used only for tracing. It does not grant download permissions or trigger server-side fetching.</p>
              * 
              * <strong>example:</strong>
              * <p>oss://source-bucket/path/guide.pdf</p>
@@ -1052,7 +1052,7 @@ public class DeleteAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current upload or processing status of the document. Upload, rebuild, and chunk body editing operations are polled by using GetAsset. PENDING indicates waiting for processing, PROCESSING indicates processing, COMPLETED indicates that the publication is complete, and FAILED indicates a final failure and returns lastError. This status does not represent the result of a specific historical request. No readable result is available if the first processing fails. During overwrite upload, rebuild, or editing, and after a failure, the published result remains readable if the enabled and deletion statuses allow it.</p>
+             * <p>The current upload or processing status of the document. Upload, rebuild, and chunk body editing are all polled by using GetAsset. PENDING indicates waiting for processing, PROCESSING indicates processing, COMPLETED indicates that the publication is complete, and FAILED indicates that the final processing failed and lastError is returned. This status does not indicate the result of a historical request. No readable result is available if the first processing fails. During overwrite upload, rebuild, or editing, and after a failure, the published result remains readable if the enabled and deleted statuses allow it.</p>
              * 
              * <strong>example:</strong>
              * <p>DELETING</p>
