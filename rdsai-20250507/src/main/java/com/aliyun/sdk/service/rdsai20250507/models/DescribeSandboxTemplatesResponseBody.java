@@ -132,7 +132,7 @@ public class DescribeSandboxTemplatesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>A reserved parameter. Ignore this parameter.</p>
+         * <p>The backup parameter. You can ignore this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -143,7 +143,7 @@ public class DescribeSandboxTemplatesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The position from which the current query starts. If this parameter is left empty, the query starts from the beginning.</p>
+         * <p>The position from which the current read starts. An empty value indicates that the read starts from the beginning.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAc3HCuYhJi/wvpk4xOr0VLYz/NvD85HpgBeRBCusEIeVQ0dHZH9jr+NP3X9Jx0iSoql55b9nd4PIDm252/a0f+U=</p>
@@ -195,7 +195,7 @@ public class DescribeSandboxTemplatesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries that meet the request conditions.</p>
+         * <p>The total count of data under the current request conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -381,7 +381,11 @@ public class DescribeSandboxTemplatesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The creation source of the sandbox template. Valid values: user (created by a user) and system (created by the system).</p>
+             * <p>The creation source of the sandbox template. Valid values:</p>
+             * <ul>
+             * <li>user: Created by a user.</li>
+             * <li>system: Created by the system.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>user</p>
@@ -392,7 +396,7 @@ public class DescribeSandboxTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of vCPUs allocated to the sandbox created by using this template.</p>
+             * <p>The number of CPUs for the sandbox created by using this template.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -403,7 +407,7 @@ public class DescribeSandboxTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The default disk space of the sandbox created by using this template.</p>
+             * <p>The default disk space size of the sandbox created by using this template.</p>
              * 
              * <strong>example:</strong>
              * <p>30Gi</p>
@@ -469,7 +473,7 @@ public class DescribeSandboxTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of replicas of the sandbox template.</p>
+             * <p>The number of replicas for the sandbox template.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -480,7 +484,7 @@ public class DescribeSandboxTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom tags of the sandbox template. The key is the tag name and the value is the tag value.</p>
+             * <p>The custom tags of the sandbox template. The key is the tag name, and the value is the tag value.</p>
              */
             public Builder tags(java.util.Map<String, String> tags) {
                 this.tags = tags;
@@ -488,7 +492,7 @@ public class DescribeSandboxTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the sandbox template. Specify this ID when you create a sandbox by using this template.</p>
+             * <p>The ID of the sandbox template. Specify this ID when you use the template to create a sandbox.</p>
              * 
              * <strong>example:</strong>
              * <p>code-interpreter-asdxxxx</p>

@@ -89,7 +89,7 @@ public class GetContextDatabaseUsageRequest extends Request {
         } 
 
         /**
-         * <p>The end time of the query range, exclusive. It must be later than <code>StartTime</code>. Use the ISO 8601 time format, such as <code>2026-08-01T00:00:00Z</code> (UTC).</p>
+         * <p>The end time of the query range, exclusive of this moment, which must be later than <code>StartTime</code>. Use the ISO 8601 time format, such as <code>2026-08-01T00:00:00Z</code> (UTC).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class GetContextDatabaseUsageRequest extends Request {
         }
 
         /**
-         * <p>The start time of the query range, inclusive. Use the ISO 8601 time format, such as <code>2026-07-01T00:00:00Z</code> (UTC).</p>
+         * <p>The start time of the query range, inclusive of this moment. Use the ISO 8601 time format, such as <code>2026-07-01T00:00:00Z</code> (UTC).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class GetContextDatabaseUsageRequest extends Request {
         }
 
         /**
-         * <p>The ID of the workspace to query. If specified, only the data of this workspace under the caller account is queried. Locked workspaces can also be queried. If omitted, all workspaces under the caller account are queried.</p>
+         * <p>The ID of the workspace to query. If specified, only the data of this workspace under the caller account is queried, and locked workspaces can also be queried. If omitted, all workspaces under the caller account are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>ws-x9z4ctzed9gfu2w</p>

@@ -101,7 +101,7 @@ public class CreateInspectionTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message.</p>
+         * <p>The returned message.</p>
          * 
          * <strong>example:</strong>
          * <p>Task created successfully</p>
@@ -123,7 +123,7 @@ public class CreateInspectionTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request result.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -179,7 +179,7 @@ public class CreateInspectionTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The inspection task ID.</p>
+             * <p>The ID of the inspection task.</p>
              * 
              * <strong>example:</strong>
              * <p>9adf8567-b619-4d37-8ff2-01d38a76****</p>

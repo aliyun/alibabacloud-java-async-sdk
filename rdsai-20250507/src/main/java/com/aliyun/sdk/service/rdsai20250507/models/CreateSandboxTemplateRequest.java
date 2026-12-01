@@ -187,7 +187,7 @@ public class CreateSandboxTemplateRequest extends Request {
         } 
 
         /**
-         * <p>The number of CPUs for sandboxes created by using this template. Valid values: 1 to 4.</p>
+         * <p>The number of vCPUs for sandboxes created by using this template. Valid values: 1 to 4.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -199,7 +199,10 @@ public class CreateSandboxTemplateRequest extends Request {
         }
 
         /**
-         * DefaultDisk.
+         * <p>The default disk space size for sandboxes created by using this template.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>30Gi</p>
          */
         public Builder defaultDisk(String defaultDisk) {
             this.putQueryParameter("DefaultDisk", defaultDisk);
@@ -208,7 +211,7 @@ public class CreateSandboxTemplateRequest extends Request {
         }
 
         /**
-         * <p>The memory size of sandboxes created by using this template. Unit: GiB. Valid values: 1 to 8.</p>
+         * <p>The memory size for sandboxes created by using this template. Unit: GiB. Valid values: 1 to 8.</p>
          * 
          * <strong>example:</strong>
          * <p>1Gi</p>
@@ -220,7 +223,7 @@ public class CreateSandboxTemplateRequest extends Request {
         }
 
         /**
-         * <p>The description of the sandbox template. It must be unique within the VPC.</p>
+         * <p>The description of the sandbox template. The description must be unique within the VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>code-interpreter</p>

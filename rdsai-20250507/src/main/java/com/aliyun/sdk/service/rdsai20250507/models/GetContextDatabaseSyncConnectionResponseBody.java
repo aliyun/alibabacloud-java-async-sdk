@@ -122,7 +122,7 @@ public class GetContextDatabaseSyncConnectionResponseBody extends TeaModel {
          * <p>The error code.</p>
          * 
          * <strong>example:</strong>
-         * <p>SampleValue</p>
+         * <p>Sample value</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -149,10 +149,10 @@ public class GetContextDatabaseSyncConnectionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message.</p>
+         * <p>The message.</p>
          * 
          * <strong>example:</strong>
-         * <p>SampleValue</p>
+         * <p>Sample value</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -171,7 +171,7 @@ public class GetContextDatabaseSyncConnectionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -203,6 +203,9 @@ public class GetContextDatabaseSyncConnectionResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("DisplayName")
         private String displayName;
 
+        @com.aliyun.core.annotation.NameInMap("EgressAllowlist")
+        private java.util.List<String> egressAllowlist;
+
         @com.aliyun.core.annotation.NameInMap("Id")
         private String id;
 
@@ -221,6 +224,9 @@ public class GetContextDatabaseSyncConnectionResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("SecretUpdatedAt")
         private String secretUpdatedAt;
 
+        @com.aliyun.core.annotation.NameInMap("SourceDomain")
+        private String sourceDomain;
+
         @com.aliyun.core.annotation.NameInMap("UpdatedAt")
         private String updatedAt;
 
@@ -232,12 +238,14 @@ public class GetContextDatabaseSyncConnectionResponseBody extends TeaModel {
             this.authState = builder.authState;
             this.createdAt = builder.createdAt;
             this.displayName = builder.displayName;
+            this.egressAllowlist = builder.egressAllowlist;
             this.id = builder.id;
             this.pluginId = builder.pluginId;
             this.remediation = builder.remediation;
             this.scopeReport = builder.scopeReport;
             this.secretFingerprint = builder.secretFingerprint;
             this.secretUpdatedAt = builder.secretUpdatedAt;
+            this.sourceDomain = builder.sourceDomain;
             this.updatedAt = builder.updatedAt;
             this.verifiedAt = builder.verifiedAt;
         }
@@ -276,6 +284,13 @@ public class GetContextDatabaseSyncConnectionResponseBody extends TeaModel {
          */
         public String getDisplayName() {
             return this.displayName;
+        }
+
+        /**
+         * @return egressAllowlist
+         */
+        public java.util.List<String> getEgressAllowlist() {
+            return this.egressAllowlist;
         }
 
         /**
@@ -321,6 +336,13 @@ public class GetContextDatabaseSyncConnectionResponseBody extends TeaModel {
         }
 
         /**
+         * @return sourceDomain
+         */
+        public String getSourceDomain() {
+            return this.sourceDomain;
+        }
+
+        /**
          * @return updatedAt
          */
         public String getUpdatedAt() {
@@ -339,12 +361,14 @@ public class GetContextDatabaseSyncConnectionResponseBody extends TeaModel {
             private String authState; 
             private String createdAt; 
             private String displayName; 
+            private java.util.List<String> egressAllowlist; 
             private String id; 
             private String pluginId; 
             private String remediation; 
             private java.util.Map<String, ?> scopeReport; 
             private String secretFingerprint; 
             private String secretUpdatedAt; 
+            private String sourceDomain; 
             private String updatedAt; 
             private String verifiedAt; 
 
@@ -356,24 +380,20 @@ public class GetContextDatabaseSyncConnectionResponseBody extends TeaModel {
                 this.authState = model.authState;
                 this.createdAt = model.createdAt;
                 this.displayName = model.displayName;
+                this.egressAllowlist = model.egressAllowlist;
                 this.id = model.id;
                 this.pluginId = model.pluginId;
                 this.remediation = model.remediation;
                 this.scopeReport = model.scopeReport;
                 this.secretFingerprint = model.secretFingerprint;
                 this.secretUpdatedAt = model.secretUpdatedAt;
+                this.sourceDomain = model.sourceDomain;
                 this.updatedAt = model.updatedAt;
                 this.verifiedAt = model.verifiedAt;
             } 
 
             /**
-             * <p>The authorization method. Valid values:</p>
-             * <ul>
-             * <li>app: DingTalk application authorization.</li>
-             * <li>pasted-url: pasted URL authorization.</li>
-             * <li>static-secret: static secret authorization.</li>
-             * <li>none: no authorization required.</li>
-             * </ul>
+             * <p>The authorization method. Valid values: app, pasted-url, static-secret, and none.</p>
              * 
              * <strong>example:</strong>
              * <p>app</p>
@@ -409,7 +429,7 @@ public class GetContextDatabaseSyncConnectionResponseBody extends TeaModel {
              * <p>The display name.</p>
              * 
              * <strong>example:</strong>
-             * <p>R&amp;D Team DingTalk Datasource</p>
+             * <p>R&amp;D team DingTalk data source</p>
              */
             public Builder displayName(String displayName) {
                 this.displayName = displayName;
@@ -417,7 +437,15 @@ public class GetContextDatabaseSyncConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The connection ID, which is a UUID generated by the system.</p>
+             * <p>The outbound whitelist for the connection, which includes the origin of SourceDomain. This value is null if it is not configured.</p>
+             */
+            public Builder egressAllowlist(java.util.List<String> egressAllowlist) {
+                this.egressAllowlist = egressAllowlist;
+                return this;
+            }
+
+            /**
+             * <p>The connection ID, which is a system-generated UUID.</p>
              * 
              * <strong>example:</strong>
              * <p>550e8400-e29b-41d4-a716-446655440000</p>
@@ -428,7 +456,7 @@ public class GetContextDatabaseSyncConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The plug-in ID.</p>
+             * <p>The plugin ID.</p>
              * 
              * <strong>example:</strong>
              * <p>dingtalk</p>
@@ -442,7 +470,7 @@ public class GetContextDatabaseSyncConnectionResponseBody extends TeaModel {
              * <p>The remediation suggestion.</p>
              * 
              * <strong>example:</strong>
-             * <p>Re-authorize the datasource configuration</p>
+             * <p>Re-authorize the data source</p>
              */
             public Builder remediation(String remediation) {
                 this.remediation = remediation;
@@ -472,13 +500,24 @@ public class GetContextDatabaseSyncConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the credential was last updated.</p>
+             * <p>The credential update time.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-23T10:00:00+08:00</p>
              */
             public Builder secretUpdatedAt(String secretUpdatedAt) {
                 this.secretUpdatedAt = secretUpdatedAt;
+                return this;
+            }
+
+            /**
+             * <p>The base URL of the privately deployed instance. This value is null for cloud plugins or when it is not configured.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://kb.example.com/wiki">https://kb.example.com/wiki</a></p>
+             */
+            public Builder sourceDomain(String sourceDomain) {
+                this.sourceDomain = sourceDomain;
                 return this;
             }
 

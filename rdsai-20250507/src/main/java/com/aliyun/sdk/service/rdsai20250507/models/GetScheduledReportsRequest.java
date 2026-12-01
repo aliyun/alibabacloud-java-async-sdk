@@ -116,7 +116,7 @@ public class GetScheduledReportsRequest extends Request {
         } 
 
         /**
-         * <p>The end time for filtering. Format: YYYY-MM-DDTHH:mm:ssZ. If you do not specify this parameter, no filtering is applied.</p>
+         * <p>The end time for filtering in the YYYY-MM-DDTHH:mm:ssZ format. If this parameter is not specified, no filtering is applied.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-01-25T02:02:00Z</p>
@@ -165,7 +165,7 @@ public class GetScheduledReportsRequest extends Request {
         }
 
         /**
-         * <p>The start time for filtering. Format: YYYY-MM-DDTHH:mm:ssZ. If you do not specify this parameter, no filtering is applied.</p>
+         * <p>The start time for filtering in the YYYY-MM-DDTHH:mm:ssZ format. If this parameter is not specified, no filtering is applied.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-01-25T01:02:00Z</p>

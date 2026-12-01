@@ -247,7 +247,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>For write operations, you can specify a ClientToken to ensure idempotency. If no ClientToken is provided, the backend automatically generates one. Upon successful creation, the complete information of the created object is returned, including the ID that can be used for subsequent queries or updates.</p>
+     * <p>You can pass a ClientToken for write operations to ensure idempotence. If not provided, the backend automatically generates one.
+     * Upon successful creation, the complete information of the created object is returned. The returned Id can be used for subsequent queries or updates.</p>
      * 
      * @param request the request parameters of CreateContextDatabaseSyncConnection  CreateContextDatabaseSyncConnectionRequest
      * @return CreateContextDatabaseSyncConnectionResponse
@@ -746,9 +747,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engines</h3>
      * <p>RDS Supabase</p>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <p><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></p>
      * 
      * @param request the request parameters of DescribeCommonSandboxTemplates  DescribeCommonSandboxTemplatesRequest
@@ -1039,7 +1040,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <p>RDS Supabase</p>
      * <h3>Related documentation</h3>
      * <p><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></p>
@@ -1172,7 +1173,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the credit consumption of the caller account within a specified UTC time range, bucketed by hour or day and by billing item. When WorkspaceId is provided, the query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. When omitted, it aggregates all workspaces under the account dimension (primary account UID). Buckets are sorted strictly by BucketStart, Item, and SubItem. Unpriced records are not included in Credits. Note that member filtering does not split buckets. To view details by member, use ListContextDatabaseCreditUsageRecords or GetContextDatabaseCreditUsageSummaryByMember. Credit is represented as a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places.</p>
+     * <p>Queries the credit consumption of the caller account within a specified UTC time range, bucketed by hour or day and by billing item. When WorkspaceId is provided, the query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. When omitted, the query aggregates all workspaces at the account dimension, identified by the primary account UID. Buckets are sorted strictly by BucketStart, Item, and SubItem. Unpriced records are not included in Credits. Note that member filtering does not split buckets. To view details by member, use ListContextDatabaseCreditUsageRecords or GetContextDatabaseCreditUsageSummaryByMember. Credit is represented as a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places.</p>
      * 
      * @param request the request parameters of GetContextDatabaseCreditUsageSummary  GetContextDatabaseCreditUsageSummaryRequest
      * @return GetContextDatabaseCreditUsageSummaryResponse
@@ -1193,7 +1194,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Aggregates and ranks the credit consumption of a single workspace by member within a specified UTC time range, with one row per member. This operation uses a fixed workspace dimension: WorkspaceId is required and its ownership is verified (locked workspaces can still be queried), and there are no Dimension, Interval, or sorting input parameters. Members are returned in descending order of aggregated credits. Pagination and ranking are handled by the upstream service. This layer does not re-sort, re-price, or drop rows, so Total represents the number of filtered members rather than the number of records. Credits are returned as a decimal string (1 credit = 1 CNY, up to 6 decimal places), and the value is null if a member has no priced records.</p>
+     * <p>Aggregates and ranks the credit consumption of a single workspace by member within a specified UTC time range, with one row per member. This operation uses a fixed workspace dimension: WorkspaceId is required and its ownership is verified (locked workspaces can still be queried), and there are no Dimension, Interval, or sorting input parameters. Members are returned in descending order of aggregated credits. Pagination and ranking are handled by the upstream service. This layer does not re-sort, re-price, or drop rows, so Total represents the number of filtered members rather than the number of records. Credits are returned as decimal strings (1 credit = 1 CNY, up to 6 decimal places), and the value is null for members without priced records.</p>
      * 
      * @param request the request parameters of GetContextDatabaseCreditUsageSummaryByMember  GetContextDatabaseCreditUsageSummaryByMemberRequest
      * @return GetContextDatabaseCreditUsageSummaryByMemberResponse
@@ -1633,7 +1634,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the paginated credit consumption details of the caller account within a specified UTC time range. Each record corresponds to a metered read or write request for a knowledge base or memory base, or a write request for a knowledge base. The credit amount is frozen at the time of metering and does not change afterward. By default, results are sorted in descending order of request time, but can be sorted by credits. Sorting only changes the order within a page and does not change the total count or the record set. If WorkspaceId is specified, paged query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. If omitted, paged query aggregates all workspaces under the account dimension (primary account UID). Storage billing items do not consume credits and do not appear in the details. Credits are represented as decimal strings (1 credit = 1 CNY, up to 6 decimal places). Records that cannot be priced are null and are not included in the aggregated amount.</p>
+     * <p>Queries the credit consumption details of the caller account within a specified UTC time range in a paginated manner. Each record corresponds to a metered read or write request for a knowledge base or memory base, or a write request for a knowledge base. The credit amount is frozen at the time of metering and does not change afterward. By default, results are sorted in descending order of request time, but can be sorted by credit. Sorting only changes the order within a page and does not change the total count or the record set. If WorkspaceId is specified, paged query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. If omitted, paged query aggregates all workspaces under the account dimension, which is the primary account UID. Storage billing items do not consume credits and do not appear in the details. The credit is a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places. Records that cannot be priced are null and are not included in the total amount.</p>
      * 
      * @param request the request parameters of ListContextDatabaseCreditUsageRecords  ListContextDatabaseCreditUsageRecordsRequest
      * @return ListContextDatabaseCreditUsageRecordsResponse
@@ -1675,8 +1676,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>By default, the list operation returns paginated results. The Page and PageSize parameters are optional.
-     * The Data field in the response is returned as an array, and Total indicates the total number of matching entries.</p>
+     * <p>By default, this list operation returns paginated results. The Page and PageSize parameters are optional.
+     * The Data list field in the response is returned as an array. The Total field indicates the total number of entries that meet the specified conditions.</p>
      * 
      * @param request the request parameters of ListContextDatabaseSyncConnections  ListContextDatabaseSyncConnectionsRequest
      * @return ListContextDatabaseSyncConnectionsResponse
@@ -1762,8 +1763,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>This operation returns a fixed-length array of available plugins in the workspace and does not support pagination.
-     * The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.</p>
+     * <p>This operation returns a fixed-length array of available plugins in the workspace. Pagination is not supported. The Data list field in the response is returned as an array, and Total indicates the total number of items that meet the conditions.</p>
      * 
      * @param request the request parameters of ListContextDatabaseSyncPlugins  ListContextDatabaseSyncPluginsRequest
      * @return ListContextDatabaseSyncPluginsResponse
@@ -2025,7 +2025,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported engine</h3>
      * <p>ApsaraDB RDS for PostgreSQL</p>
      * <h3>Related feature documentation</h3>
      * <p><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></p>
@@ -2626,7 +2626,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>For write operations, you can specify a ClientToken to ensure idempotence. If you do not specify it, the backend automatically generates one.</p>
+     * <p>For write operations, you can pass ClientToken to ensure idempotency. If not provided, the backend automatically generates one.</p>
      * 
      * @param request the request parameters of UpdateContextDatabaseSyncConnection  UpdateContextDatabaseSyncConnectionRequest
      * @return UpdateContextDatabaseSyncConnectionResponse

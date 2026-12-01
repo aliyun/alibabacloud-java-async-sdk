@@ -106,7 +106,7 @@ public class ModifyAppInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>A reserved parameter.</p>
+         * <p>The reserved parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>Reserved parameter</p>
@@ -147,7 +147,7 @@ public class ModifyAppInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>A reserved parameter.</p>
+         * <p>The reserved parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>Reserved parameter</p>

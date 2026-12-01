@@ -164,7 +164,7 @@ public class GetContextDatabaseCreditUsageSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The end time of the query interval passed in the request, exclusive.</p>
+         * <p>The end time of the query range passed in the request, exclusive.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-15T00:00:00Z</p>
@@ -186,7 +186,7 @@ public class GetContextDatabaseCreditUsageSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the API request, which is used to troubleshoot call issues.</p>
+         * <p>The ID of the OpenAPI request, used to troubleshoot call issues.</p>
          * 
          * <strong>example:</strong>
          * <p>00000000-0000-4000-8000-000000000001</p>
@@ -197,7 +197,7 @@ public class GetContextDatabaseCreditUsageSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The start time of the query interval passed in the request, inclusive.</p>
+         * <p>The start time of the query range passed in the request, inclusive.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-09-15T00:00:00Z</p>
@@ -208,7 +208,7 @@ public class GetContextDatabaseCreditUsageSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total credit consumption of priced records that meet the filter conditions within the query interval. Returned as a decimal string with up to 6 decimal places, where 1 credit equals 1 CNY. Returns the string <code>0</code> when there are no priced records. Unpriced records are not included in the total. Do not treat this value as the final bill amount.</p>
+         * <p>The total credit consumption of priced records that meet the filter conditions within the query range. Returned as a decimal string with up to 6 decimal places, where 1 credit equals 1 CNY. Returns the string 0 when there are no priced records. Unpriced records are not included in the total, and this value should not be considered the final bill amount.</p>
          * 
          * <strong>example:</strong>
          * <p>0.2513</p>
@@ -353,7 +353,7 @@ public class GetContextDatabaseCreditUsageSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The start time of the bucket, in ISO 8601 UTC time format ending with <code>Z</code>.</p>
+             * <p>The start time of the bucket, in ISO 8601 UTC time format ending with Z.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-01T00:00:00Z</p>
@@ -364,7 +364,7 @@ public class GetContextDatabaseCreditUsageSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total credit consumption of priced records in the bucket. Returned as a decimal string with up to 6 decimal places, where 1 credit equals 1 CNY. Returns the string <code>0</code> when all records are unpriced.</p>
+             * <p>The total credit consumption of priced records in the bucket. Returned as a decimal string with up to 6 decimal places, where 1 credit equals 1 CNY. Returns the string 0 when all records are unpriced.</p>
              * 
              * <strong>example:</strong>
              * <p>0.2513</p>
@@ -375,7 +375,7 @@ public class GetContextDatabaseCreditUsageSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The billing item corresponding to the bucket. Valid values: KnowledgeBaseRead (knowledge base read), MemoryRead (memory read), MemoryWrite (memory write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context growth).</p>
+             * <p>The billing item corresponding to the bucket. Valid values: KnowledgeBaseRead (knowledge base read), MemoryRead (memory read), MemoryWrite (memory write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context evolution).</p>
              * 
              * <strong>example:</strong>
              * <p>ContextGrowth</p>

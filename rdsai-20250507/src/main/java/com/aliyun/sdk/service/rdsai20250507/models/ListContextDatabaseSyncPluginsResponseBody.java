@@ -212,6 +212,12 @@ public class ListContextDatabaseSyncPluginsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("SourceConfig")
         private String sourceConfig;
 
+        @com.aliyun.core.annotation.NameInMap("UserEgressAllowlist")
+        private Boolean userEgressAllowlist;
+
+        @com.aliyun.core.annotation.NameInMap("UserSourceDomain")
+        private Boolean userSourceDomain;
+
         @com.aliyun.core.annotation.NameInMap("Version")
         private String version;
 
@@ -222,6 +228,8 @@ public class ListContextDatabaseSyncPluginsResponseBody extends TeaModel {
             this.id = builder.id;
             this.kind = builder.kind;
             this.sourceConfig = builder.sourceConfig;
+            this.userEgressAllowlist = builder.userEgressAllowlist;
+            this.userSourceDomain = builder.userSourceDomain;
             this.version = builder.version;
         }
 
@@ -276,6 +284,20 @@ public class ListContextDatabaseSyncPluginsResponseBody extends TeaModel {
         }
 
         /**
+         * @return userEgressAllowlist
+         */
+        public Boolean getUserEgressAllowlist() {
+            return this.userEgressAllowlist;
+        }
+
+        /**
+         * @return userSourceDomain
+         */
+        public Boolean getUserSourceDomain() {
+            return this.userSourceDomain;
+        }
+
+        /**
          * @return version
          */
         public String getVersion() {
@@ -289,6 +311,8 @@ public class ListContextDatabaseSyncPluginsResponseBody extends TeaModel {
             private String id; 
             private String kind; 
             private String sourceConfig; 
+            private Boolean userEgressAllowlist; 
+            private Boolean userSourceDomain; 
             private String version; 
 
             private Builder() {
@@ -301,6 +325,8 @@ public class ListContextDatabaseSyncPluginsResponseBody extends TeaModel {
                 this.id = model.id;
                 this.kind = model.kind;
                 this.sourceConfig = model.sourceConfig;
+                this.userEgressAllowlist = model.userEgressAllowlist;
+                this.userSourceDomain = model.userSourceDomain;
                 this.version = model.version;
             } 
 
@@ -349,7 +375,7 @@ public class ListContextDatabaseSyncPluginsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The plugin type. This operation returns only plugins of the source type.</p>
+             * <p>The plugin type. This operation returns only source plugins.</p>
              * 
              * <strong>example:</strong>
              * <p>source</p>
@@ -360,13 +386,29 @@ public class ListContextDatabaseSyncPluginsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The datasource config template (JSON character string, structure varies depending on the plugin).</p>
+             * <p>The datasource config template. It is a JSON string and its structure varies depending on the plugin.</p>
              * 
              * <strong>example:</strong>
-             * <p>{&quot;hint&quot;:&quot;Select import scope&quot;,&quot;fields&quot;:[{&quot;key&quot;:&quot;folderIds&quot;,&quot;type&quot;:&quot;string-list&quot;,&quot;label&quot;:&quot;Folder / document scope&quot;}]}</p>
+             * <p>{&quot;hint&quot;:&quot;Select the import scope&quot;,&quot;fields&quot;:[{&quot;key&quot;:&quot;folderIds&quot;,&quot;type&quot;:&quot;string-list&quot;,&quot;label&quot;:&quot;Folder / Document scope&quot;}]}</p>
              */
             public Builder sourceConfig(String sourceConfig) {
                 this.sourceConfig = sourceConfig;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether the plugin allows users to append an egress allowlist (EgressAllowlist) for the connection. If this parameter is set to true, you can submit this field when creating or updating a connection. If this parameter is set to false or not returned, submitting this field returns a 400 egress_allowlist_not_supported error.</p>
+             */
+            public Builder userEgressAllowlist(Boolean userEgressAllowlist) {
+                this.userEgressAllowlist = userEgressAllowlist;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether the plugin requires users to specify an instance address (SourceDomain) for the connection. If this parameter is set to true, you must provide SourceDomain when creating a connection. If this parameter is set to false or not returned, submitting this field returns a 400 source_domain_not_supported error.</p>
+             */
+            public Builder userSourceDomain(Boolean userSourceDomain) {
+                this.userSourceDomain = userSourceDomain;
                 return this;
             }
 

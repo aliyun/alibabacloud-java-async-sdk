@@ -181,7 +181,7 @@ public class DescribeSandboxTemplatesRequest extends Request {
         }
 
         /**
-         * <p>A reserved parameter. Ignore this parameter.</p>
+         * <p>The backup parameter. You can ignore this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>

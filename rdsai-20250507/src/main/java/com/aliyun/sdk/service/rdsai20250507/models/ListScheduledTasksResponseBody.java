@@ -132,7 +132,7 @@ public class ListScheduledTasksResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response message.</p>
+         * <p>The returned message.</p>
          * 
          * <strong>example:</strong>
          * <p>Task information queried successfully</p>
@@ -195,7 +195,7 @@ public class ListScheduledTasksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of records.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -431,10 +431,10 @@ public class ListScheduledTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The inspection description.</p>
+             * <p>The description of the inspection.</p>
              * 
              * <strong>example:</strong>
-             * <p>Automatically inspect production ApsaraDB RDS instances at 2:00 AM every day</p>
+             * <p>Automatically inspects ApsaraDB RDS instances in the production environment at 02:00 every day</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -453,7 +453,7 @@ public class ListScheduledTasksResponseBody extends TeaModel {
              * <li>Saturday: Saturday</li>
              * <li>Sunday: Sunday</li>
              * </ul>
-             * <h3>Note: DAILY overrides weekly values. For example, if you specify DAILY,Monday, the backend uses DAILY as the inspection frequency.</h3>
+             * <h3>Note: DAILY overrides the days of the week. For example, if you specify DAILY,Monday, the backend uses DAILY as the inspection frequency.</h3>
              * 
              * <strong>example:</strong>
              * <p>Monday</p>
@@ -464,7 +464,10 @@ public class ListScheduledTasksResponseBody extends TeaModel {
             }
 
             /**
-             * InspectionItems.
+             * <p>The list of legacy inspection items. Separate multiple values with commas (,). This field is used for compatibility with existing clients. The complete execution scope of a custom template is subject to the template content.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>instance_info,resource_usage</p>
              */
             public Builder inspectionItems(String inspectionItems) {
                 this.inspectionItems = inspectionItems;
@@ -483,7 +486,7 @@ public class ListScheduledTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task name.</p>
+             * <p>The name of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>Inspection test</p>
@@ -494,7 +497,10 @@ public class ListScheduledTasksResponseBody extends TeaModel {
             }
 
             /**
-             * RegionId.
+             * <p>The region ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-beijing</p>
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
@@ -502,7 +508,10 @@ public class ListScheduledTasksResponseBody extends TeaModel {
             }
 
             /**
-             * ReportLanguage.
+             * <p>The language used for the report. zh-CN indicates Simplified Chinese, zh-TW indicates Traditional Chinese, en-US indicates English, and ja-JP indicates Japanese.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>zh-CN</p>
              */
             public Builder reportLanguage(String reportLanguage) {
                 this.reportLanguage = reportLanguage;
@@ -510,7 +519,10 @@ public class ListScheduledTasksResponseBody extends TeaModel {
             }
 
             /**
-             * ReportType.
+             * <p>The report type. mysql indicates the standard inspection compatibility type, and rds_custom_report indicates the extended report type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>mysql</p>
              */
             public Builder reportType(String reportType) {
                 this.reportType = reportType;
@@ -540,7 +552,10 @@ public class ListScheduledTasksResponseBody extends TeaModel {
             }
 
             /**
-             * TemplateId.
+             * <p>The ID of the inspection template associated with the scheduled inspection task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>system-default-mysql-template</p>
              */
             public Builder templateId(String templateId) {
                 this.templateId = templateId;
@@ -548,7 +563,10 @@ public class ListScheduledTasksResponseBody extends TeaModel {
             }
 
             /**
-             * TemplateName.
+             * <p>The name of the inspection template associated with the scheduled inspection task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MySQL default inspection template</p>
              */
             public Builder templateName(String templateName) {
                 this.templateName = templateName;

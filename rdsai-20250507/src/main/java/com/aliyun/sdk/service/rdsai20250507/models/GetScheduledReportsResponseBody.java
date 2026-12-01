@@ -184,7 +184,7 @@ public class GetScheduledReportsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful.</p>
+         * <p>Indicates whether the request was successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -366,7 +366,7 @@ public class GetScheduledReportsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the inspection. Format: YYYY-MM-DDTHH:mm:ssZ.</p>
+             * <p>The end time of the inspection in the YYYY-MM-DDTHH:mm:ssZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-01-01T23:59:59Z</p>
@@ -377,7 +377,10 @@ public class GetScheduledReportsResponseBody extends TeaModel {
             }
 
             /**
-             * InspectionItems.
+             * <p>The list of legacy inspection items. Separate multiple values with commas. This field is maintained for compatibility with existing clients. The complete execution scope of a custom template is subject to the template content.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>instance_info,resource_usage</p>
              */
             public Builder inspectionItems(String inspectionItems) {
                 this.inspectionItems = inspectionItems;
@@ -396,7 +399,10 @@ public class GetScheduledReportsResponseBody extends TeaModel {
             }
 
             /**
-             * ReportLanguage.
+             * <p>The language of the report. Valid values: zh-CN for Simplified Chinese, zh-TW for Traditional Chinese, en-US for English, and ja-JP for Japanese.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>zh-CN</p>
              */
             public Builder reportLanguage(String reportLanguage) {
                 this.reportLanguage = reportLanguage;
@@ -404,7 +410,10 @@ public class GetScheduledReportsResponseBody extends TeaModel {
             }
 
             /**
-             * ReportType.
+             * <p>The report type. Valid values: mysql for the standard inspection compatibility type and rds_custom_report for the extended report type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>mysql</p>
              */
             public Builder reportType(String reportType) {
                 this.reportType = reportType;
@@ -412,7 +421,7 @@ public class GetScheduledReportsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the inspection. Format: YYYY-MM-DDTHH:mm:ssZ.</p>
+             * <p>The start time of the inspection in the YYYY-MM-DDTHH:mm:ssZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-01-01T00:00:00Z</p>

@@ -203,6 +203,9 @@ public class GetContextDatabaseSyncConnectionAuthorizationResponseBody extends T
         @com.aliyun.core.annotation.NameInMap("DisplayName")
         private String displayName;
 
+        @com.aliyun.core.annotation.NameInMap("EgressAllowlist")
+        private java.util.List<String> egressAllowlist;
+
         @com.aliyun.core.annotation.NameInMap("Id")
         private String id;
 
@@ -221,6 +224,9 @@ public class GetContextDatabaseSyncConnectionAuthorizationResponseBody extends T
         @com.aliyun.core.annotation.NameInMap("SecretUpdatedAt")
         private String secretUpdatedAt;
 
+        @com.aliyun.core.annotation.NameInMap("SourceDomain")
+        private String sourceDomain;
+
         @com.aliyun.core.annotation.NameInMap("UpdatedAt")
         private String updatedAt;
 
@@ -232,12 +238,14 @@ public class GetContextDatabaseSyncConnectionAuthorizationResponseBody extends T
             this.authState = builder.authState;
             this.createdAt = builder.createdAt;
             this.displayName = builder.displayName;
+            this.egressAllowlist = builder.egressAllowlist;
             this.id = builder.id;
             this.pluginId = builder.pluginId;
             this.remediation = builder.remediation;
             this.scopeReport = builder.scopeReport;
             this.secretFingerprint = builder.secretFingerprint;
             this.secretUpdatedAt = builder.secretUpdatedAt;
+            this.sourceDomain = builder.sourceDomain;
             this.updatedAt = builder.updatedAt;
             this.verifiedAt = builder.verifiedAt;
         }
@@ -276,6 +284,13 @@ public class GetContextDatabaseSyncConnectionAuthorizationResponseBody extends T
          */
         public String getDisplayName() {
             return this.displayName;
+        }
+
+        /**
+         * @return egressAllowlist
+         */
+        public java.util.List<String> getEgressAllowlist() {
+            return this.egressAllowlist;
         }
 
         /**
@@ -321,6 +336,13 @@ public class GetContextDatabaseSyncConnectionAuthorizationResponseBody extends T
         }
 
         /**
+         * @return sourceDomain
+         */
+        public String getSourceDomain() {
+            return this.sourceDomain;
+        }
+
+        /**
          * @return updatedAt
          */
         public String getUpdatedAt() {
@@ -339,12 +361,14 @@ public class GetContextDatabaseSyncConnectionAuthorizationResponseBody extends T
             private String authState; 
             private String createdAt; 
             private String displayName; 
+            private java.util.List<String> egressAllowlist; 
             private String id; 
             private String pluginId; 
             private String remediation; 
             private java.util.Map<String, ?> scopeReport; 
             private String secretFingerprint; 
             private String secretUpdatedAt; 
+            private String sourceDomain; 
             private String updatedAt; 
             private String verifiedAt; 
 
@@ -356,12 +380,14 @@ public class GetContextDatabaseSyncConnectionAuthorizationResponseBody extends T
                 this.authState = model.authState;
                 this.createdAt = model.createdAt;
                 this.displayName = model.displayName;
+                this.egressAllowlist = model.egressAllowlist;
                 this.id = model.id;
                 this.pluginId = model.pluginId;
                 this.remediation = model.remediation;
                 this.scopeReport = model.scopeReport;
                 this.secretFingerprint = model.secretFingerprint;
                 this.secretUpdatedAt = model.secretUpdatedAt;
+                this.sourceDomain = model.sourceDomain;
                 this.updatedAt = model.updatedAt;
                 this.verifiedAt = model.verifiedAt;
             } 
@@ -378,7 +404,7 @@ public class GetContextDatabaseSyncConnectionAuthorizationResponseBody extends T
             }
 
             /**
-             * <p>The authorization status.</p>
+             * <p>The authorization state.</p>
              * 
              * <strong>example:</strong>
              * <p>ready</p>
@@ -407,6 +433,14 @@ public class GetContextDatabaseSyncConnectionAuthorizationResponseBody extends T
              */
             public Builder displayName(String displayName) {
                 this.displayName = displayName;
+                return this;
+            }
+
+            /**
+             * <p>The egress allowlist that takes effect for the connection, which includes the origin of SourceDomain. This value is null if it is not configured.</p>
+             */
+            public Builder egressAllowlist(java.util.List<String> egressAllowlist) {
+                this.egressAllowlist = egressAllowlist;
                 return this;
             }
 
@@ -473,6 +507,17 @@ public class GetContextDatabaseSyncConnectionAuthorizationResponseBody extends T
              */
             public Builder secretUpdatedAt(String secretUpdatedAt) {
                 this.secretUpdatedAt = secretUpdatedAt;
+                return this;
+            }
+
+            /**
+             * <p>The base URL of the privately deployed instance. This value is null for cloud plugins or when it is not configured.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://kb.example.com/wiki">https://kb.example.com/wiki</a></p>
+             */
+            public Builder sourceDomain(String sourceDomain) {
+                this.sourceDomain = sourceDomain;
                 return this;
             }
 

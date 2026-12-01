@@ -49,6 +49,10 @@ public class ModifyAppInstanceRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("RegionId")
     private String regionId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("VSwitchId")
+    private String vSwitchId;
+
     private ModifyAppInstanceRequest(Builder builder) {
         super(builder);
         this.branchName = builder.branchName;
@@ -59,6 +63,7 @@ public class ModifyAppInstanceRequest extends Request {
         this.instanceName = builder.instanceName;
         this.migrationMode = builder.migrationMode;
         this.regionId = builder.regionId;
+        this.vSwitchId = builder.vSwitchId;
     }
 
     public static Builder builder() {
@@ -130,6 +135,13 @@ public class ModifyAppInstanceRequest extends Request {
         return this.regionId;
     }
 
+    /**
+     * @return vSwitchId
+     */
+    public String getVSwitchId() {
+        return this.vSwitchId;
+    }
+
     public static final class Builder extends Request.Builder<ModifyAppInstanceRequest, Builder> {
         private String branchName; 
         private String clientToken; 
@@ -139,6 +151,7 @@ public class ModifyAppInstanceRequest extends Request {
         private String instanceName; 
         private String migrationMode; 
         private String regionId; 
+        private String vSwitchId; 
 
         private Builder() {
             super();
@@ -154,10 +167,11 @@ public class ModifyAppInstanceRequest extends Request {
             this.instanceName = request.instanceName;
             this.migrationMode = request.migrationMode;
             this.regionId = request.regionId;
+            this.vSwitchId = request.vSwitchId;
         } 
 
         /**
-         * <p>A reserved parameter.</p>
+         * <p>The reserved parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>Reserved parameter</p>
@@ -169,7 +183,7 @@ public class ModifyAppInstanceRequest extends Request {
         }
 
         /**
-         * <p>The client token used to ensure idempotence.</p>
+         * <p>The idempotency parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>ETnLKlblzczshOTUbOCz****</p>
@@ -228,7 +242,7 @@ public class ModifyAppInstanceRequest extends Request {
         }
 
         /**
-         * <p>A reserved parameter.</p>
+         * <p>The reserved parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>Reserved parameter</p>
@@ -248,6 +262,18 @@ public class ModifyAppInstanceRequest extends Request {
         public Builder regionId(String regionId) {
             this.putQueryParameter("RegionId", regionId);
             this.regionId = regionId;
+            return this;
+        }
+
+        /**
+         * <p>The reserved parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Reserved parameter</p>
+         */
+        public Builder vSwitchId(String vSwitchId) {
+            this.putQueryParameter("VSwitchId", vSwitchId);
+            this.vSwitchId = vSwitchId;
             return this;
         }
 

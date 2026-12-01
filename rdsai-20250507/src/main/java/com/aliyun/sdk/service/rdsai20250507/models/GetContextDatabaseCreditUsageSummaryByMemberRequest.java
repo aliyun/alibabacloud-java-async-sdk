@@ -146,7 +146,7 @@ public class GetContextDatabaseCreditUsageSummaryByMemberRequest extends Request
         } 
 
         /**
-         * <p>The end time of the query interval, exclusive. It must be later than <code>StartTime</code>. Use the ISO 8601 time format, such as <code>2026-10-08T00:00:00Z</code> (UTC).</p>
+         * <p>The end time of the query range, exclusive. It must be later than StartTime. Use the ISO 8601 format, such as <code>2026-10-08T00:00:00Z</code> (UTC).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -159,7 +159,7 @@ public class GetContextDatabaseCreditUsageSummaryByMemberRequest extends Request
         }
 
         /**
-         * <p>The billing item used to filter records. Supported values include KnowledgeBaseRead (knowledge base read), MemoryRead (memory read), MemoryWrite (memory write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context growth). If omitted, all billing items that consume credits are included. Specifying storage items or unlisted values returns an <code>InvalidParameter</code> error.</p>
+         * <p>The billing item used to filter records. Supported values include KnowledgeBaseRead (knowledge base read), MemoryRead (memory read), MemoryWrite (memory write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context growth). If omitted, all billing items that consume credits are included. Specifying storage items or unlisted values returns an InvalidParameter error.</p>
          * 
          * <strong>example:</strong>
          * <p>MemoryWrite</p>
@@ -171,7 +171,7 @@ public class GetContextDatabaseCreditUsageSummaryByMemberRequest extends Request
         }
 
         /**
-         * <p>The member ID used to filter the aggregated results. If specified, only this member is analyzed without changing the caller identity. An empty list is returned if no matching records are found.</p>
+         * <p>The member ID used to filter the aggregated results. If specified, only this member is analyzed, and the caller identity remains unchanged. An empty list is returned if no matching records are found.</p>
          * 
          * <strong>example:</strong>
          * <p>mb-abcdefghijklmno</p>
@@ -207,7 +207,7 @@ public class GetContextDatabaseCreditUsageSummaryByMemberRequest extends Request
         }
 
         /**
-         * <p>The start time of the query interval, inclusive. Use the ISO 8601 time format, such as <code>2026-10-01T00:00:00Z</code> (UTC).</p>
+         * <p>The start time of the query range, inclusive. Use the ISO 8601 format, such as <code>2026-10-01T00:00:00Z</code> (UTC).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

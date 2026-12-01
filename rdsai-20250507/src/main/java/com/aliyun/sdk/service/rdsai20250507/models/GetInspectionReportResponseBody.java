@@ -130,7 +130,7 @@ public class GetInspectionReportResponseBody extends TeaModel {
          * <p>The Markdown text.</p>
          * 
          * <strong>example:</strong>
-         * <h1>RDS Batch Inspection Summary Report\n\n&gt; This batch inspection checked <strong>1</strong> instance; <strong>1</strong> instance was found with warnings (1 warning in total)..</h1>
+         * <h1>RDS Batch Inspection Summary Report\n\n&gt; This batch inspection checked a total of <strong>1</strong> instance and found <strong>1</strong> instance with warnings (1 warning in total)..</h1>
          */
         public Builder markdownText(String markdownText) {
             this.markdownText = markdownText;
@@ -160,7 +160,10 @@ public class GetInspectionReportResponseBody extends TeaModel {
         }
 
         /**
-         * TemplateId.
+         * <p>The ID of the inspection template used to generate the inspection report.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>system-default-mysql-template</p>
          */
         public Builder templateId(String templateId) {
             this.templateId = templateId;
@@ -168,7 +171,10 @@ public class GetInspectionReportResponseBody extends TeaModel {
         }
 
         /**
-         * TemplateName.
+         * <p>The name of the inspection template used to generate the inspection report.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>MySQL default inspection template</p>
          */
         public Builder templateName(String templateName) {
             this.templateName = templateName;
@@ -371,7 +377,7 @@ public class GetInspectionReportResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The category name.</p>
+             * <p>The name of the category.</p>
              * 
              * <strong>example:</strong>
              * <p>instance_runningstatus</p>
@@ -452,7 +458,7 @@ public class GetInspectionReportResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The attached resource names.</p>
+             * <p>The name of the attached resource.</p>
              */
             public Builder items(java.util.List<Items> items) {
                 this.items = items;
@@ -545,7 +551,7 @@ public class GetInspectionReportResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of error items.</p>
+             * <p>Error.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -556,7 +562,7 @@ public class GetInspectionReportResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of failed items.</p>
+             * <p>Failed.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -567,7 +573,7 @@ public class GetInspectionReportResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of normal items.</p>
+             * <p>Normal.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -578,7 +584,7 @@ public class GetInspectionReportResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of warning items.</p>
+             * <p>Warning.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -747,7 +753,7 @@ public class GetInspectionReportResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The inspection end time in the format of YYYY-MM-DDTHH:mm:ssZ.</p>
+             * <p>The end time of the inspection. Format: YYYY-MM-DDTHH:mm:ssZ.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-01-31T02:05:04Z</p>
@@ -801,12 +807,12 @@ public class GetInspectionReportResponseBody extends TeaModel {
             /**
              * <p>The Markdown text.</p>
              * <ul>
-             * <li>If the InstanceId parameter is not specified, the reports for all instances in the inspection report are returned, but the MarkdownText field is empty (&quot;&quot;).</li>
-             * <li>If the InstanceId parameter is specified, the report for the specified instance is returned, and the MarkdownText field contains the detailed content.</li>
+             * <li>If the InstanceId request parameter is not specified: the reports for all instances in this inspection report are returned, but the MarkdownText field is empty (&quot;&quot;).</li>
+             * <li>If the InstanceId request parameter is specified: the report for the specified instance is returned, and the MarkdownText field contains the specific content.</li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <h1>RDS Instance Inspection Report\n\n<strong>Instance ID</strong>: <code>rm-2zep6e5u6l2yu****</code>\n\n<strong>Engine Type</strong>: MySQL\n\n<strong>Region</strong>: cn-beijing\n\n<strong>Time Range (UTC)</strong>: 2026-02-04T03:31:00Z ~ 2026-02-05T03:31:00Z\n\n&gt; This inspection includes <strong>60</strong> checks, of which 1 warning, 57 normal, and 2 failed to retrieve data..</h1>
+             * <h1>RDS Instance Inspection Report\n\n<strong>Instance ID</strong>: <code>rm-2zep6e5u6l2yu****</code>\n\n<strong>Engine Type</strong>: MySQL\n\n<strong>Region</strong>: cn-beijing\n\n<strong>Time Range (UTC)</strong>: 2026-02-04T03:31:00Z ~ 2026-02-05T03:31:00Z\n\n&gt; This inspection includes a total of <strong>60</strong> checks, including 1 warning, 57 normal items, and 2 data retrieval failures..</h1>
              */
             public Builder markdownText(String markdownText) {
                 this.markdownText = markdownText;
@@ -825,7 +831,7 @@ public class GetInspectionReportResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The inspection start time in the format of YYYY-MM-DDTHH:mm:ssZ.</p>
+             * <p>The start time of the inspection. Format: YYYY-MM-DDTHH:mm:ssZ.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-11-06T16:00:00Z</p>
