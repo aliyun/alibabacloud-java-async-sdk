@@ -67,7 +67,7 @@ public class AddIpamPoolCidrResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The successfully provisioned CIDR block.</p>
+         * <p>The CIDR block that is successfully provisioned for the pool.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.1.0/24</p>

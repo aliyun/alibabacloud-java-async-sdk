@@ -143,7 +143,7 @@ public class CreateIpamResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the default resource discovery instance.</p>
+         * <p>The instance ID of the default resource discovery.</p>
          * 
          * <strong>example:</strong>
          * <p>ipam-res-disco-jt5f2af2u6nk2z321****</p>
@@ -154,7 +154,7 @@ public class CreateIpamResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the IPAM.</p>
+         * <p>The instance ID of the IPAM.</p>
          * 
          * <strong>example:</strong>
          * <p>ipam-ccxbnsbhew0d6t****</p>
@@ -165,7 +165,7 @@ public class CreateIpamResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The default private scope created by the system after the IPAM is created.</p>
+         * <p>The ID of the default private IPAM scope created by the system after the IPAM instance is created.</p>
          * 
          * <strong>example:</strong>
          * <p>ipam-scope-8wiontzmiy6cg0****</p>
@@ -176,7 +176,7 @@ public class CreateIpamResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The default public scope created by the system after the IPAM is created.</p>
+         * <p>The ID of the default public IPAM scope created by the system after the IPAM instance is created.</p>
          * 
          * <strong>example:</strong>
          * <p>ipam-scope-r5c5c7bmym1brc****</p>
@@ -187,7 +187,7 @@ public class CreateIpamResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>0ED8D006-F706-4D23-88ED-E11ED39DCAC0</p>
@@ -198,7 +198,7 @@ public class CreateIpamResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of discovered resources.</p>
+         * <p>The number of resource discovery associations.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

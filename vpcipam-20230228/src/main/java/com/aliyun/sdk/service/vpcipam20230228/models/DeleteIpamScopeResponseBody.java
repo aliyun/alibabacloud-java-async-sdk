@@ -54,7 +54,7 @@ public class DeleteIpamScopeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>9F8315CB-560E-5F1E-B069-6E44B440CAF8</p>

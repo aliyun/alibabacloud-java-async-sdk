@@ -54,7 +54,7 @@ public class AssociateIpamResourceDiscoveryResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>E897D16A-50EB-543F-B002-C5A26AB818FF</p>

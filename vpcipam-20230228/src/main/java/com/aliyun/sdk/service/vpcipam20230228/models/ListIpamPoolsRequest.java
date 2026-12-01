@@ -285,7 +285,16 @@ public class ListIpamPoolsRequest extends Request {
         } 
 
         /**
-         * IpVersion.
+         * <p>The IP version. Valid values:</p>
+         * <ul>
+         * <li><p><strong>IPv4</strong>: IPv4.</p>
+         * </li>
+         * <li><p><strong>IPv6</strong>: IPv6.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>IPv4</p>
          */
         public Builder ipVersion(String ipVersion) {
             this.putQueryParameter("IpVersion", ipVersion);
@@ -294,7 +303,7 @@ public class ListIpamPoolsRequest extends Request {
         }
 
         /**
-         * <p>The IDs of IPAM pools. Valid values of N: 1 to 100. A maximum of 100 IPAM pools can be queried at a time.</p>
+         * <p>The instance IDs of the IPAM pools. Valid values of N: 1 to 100. You can query up to 100 IPAM pools at a time.</p>
          */
         public Builder ipamPoolIds(java.util.List<String> ipamPoolIds) {
             this.putQueryParameter("IpamPoolIds", ipamPoolIds);
@@ -303,8 +312,8 @@ public class ListIpamPoolsRequest extends Request {
         }
 
         /**
-         * <p>The name of the IPAM pool. You can enter at most 20 names.</p>
-         * <p>It must be 1 to 128 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
+         * <p>The name of the IPAM pool.</p>
+         * <p>The name must be 1 to 128 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -316,7 +325,7 @@ public class ListIpamPoolsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the IPAM scope.</p>
+         * <p>The instance ID of the IPAM scope.</p>
          * 
          * <strong>example:</strong>
          * <p>ipam-scope-glfmcyldpm8lsy****</p>
@@ -328,7 +337,19 @@ public class ListIpamPoolsRequest extends Request {
         }
 
         /**
-         * Ipv6Isp.
+         * <p>The ISP type of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools. Valid values:</p>
+         * <ul>
+         * <li><strong>BGP</strong> (default): Alibaba Cloud BGP IPv6.</li>
+         * <li><strong>ChinaMobile</strong>: China Mobile (single ISP).</li>
+         * <li><strong>ChinaUnicom</strong>: China Unicom (single ISP).</li>
+         * <li><strong>ChinaTelecom</strong>: China Telecom (single ISP).</li>
+         * </ul>
+         * <blockquote>
+         * <p>If you are added to the whitelist for single-ISP bandwidth, you can set this parameter to <strong>ChinaTelecom</strong>, <strong>ChinaUnicom</strong>, or <strong>ChinaMobile</strong>.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>BGP</p>
          */
         public Builder ipv6Isp(String ipv6Isp) {
             this.putQueryParameter("Ipv6Isp", ipv6Isp);
@@ -337,7 +358,7 @@ public class ListIpamPoolsRequest extends Request {
         }
 
         /**
-         * <p>Whether it is a shared pool.</p>
+         * <p>Specifies whether the IPAM pool is shared.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -349,7 +370,7 @@ public class ListIpamPoolsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: 1 to 100. Default value: 10.</p>
+         * <p>The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -361,10 +382,10 @@ public class ListIpamPoolsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>The pagination token for the next query. Valid values:</p>
          * <ul>
-         * <li>If NextToken is empty, no next page exists.</li>
-         * <li>You must specify the token that is obtained from the previous query as the value of NextToken.</li>
+         * <li>If this is the first query or no next query is required, leave this parameter empty.</li>
+         * <li>If a next query is required, set this parameter to the NextToken value returned from the previous API call.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -395,7 +416,7 @@ public class ListIpamPoolsRequest extends Request {
         }
 
         /**
-         * <p>The effective region of the IPAM pool.</p>
+         * <p>The region where the IPAM pool takes effect.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -407,7 +428,7 @@ public class ListIpamPoolsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region where the IPAM instance is hosted. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The ID of the hosted region for IPAM. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -450,7 +471,7 @@ public class ListIpamPoolsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the source IPAM pool.</p>
+         * <p>The instance ID of the source IPAM pool.</p>
          * 
          * <strong>example:</strong>
          * <p>ipam-pool-lfnwi4jok1ss0g****</p>
@@ -462,7 +483,7 @@ public class ListIpamPoolsRequest extends Request {
         }
 
         /**
-         * <p>The tag information.</p>
+         * <p>The tags.</p>
          */
         public Builder tags(java.util.List<Tags> tags) {
             this.putQueryParameter("Tags", tags);
@@ -530,8 +551,8 @@ public class ListIpamPoolsRequest extends Request {
             } 
 
             /**
-             * <p>The tag key. You can specify at most 20 tag keys. It cannot be an empty string.</p>
-             * <p>The tag key can be up to 64 characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-). The tag key must start with a letter but cannot start with <code>aliyun</code> or <code>acs:</code>. The tag key cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * <p>The tag key. You can specify up to 20 tag keys. The tag key cannot be an empty string.</p>
+             * <p>A tag key can be up to 64 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <code>aliyun</code> or <code>acs:</code> and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>FinanceDept</p>
@@ -542,8 +563,8 @@ public class ListIpamPoolsRequest extends Request {
             }
 
             /**
-             * <p>The tag value. You can specify at most 20 tag values. It can be an empty string.</p>
-             * <p>The tag value can be up to 128 characters in length. It must start with a letter and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * <p>The tag value. You can specify up to 20 tag values. The tag value can be an empty string.</p>
+             * <p>A tag value can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>FinanceJoshua</p>

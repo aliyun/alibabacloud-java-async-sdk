@@ -159,7 +159,10 @@ public class ListIpamMembersRequest extends Request {
         } 
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -168,7 +171,7 @@ public class ListIpamMembersRequest extends Request {
         }
 
         /**
-         * MemberIds.
+         * <p>The IDs of the members managed by the IPAM trusted service.</p>
          */
         public Builder memberIds(java.util.List<String> memberIds) {
             this.putQueryParameter("MemberIds", memberIds);
@@ -177,7 +180,14 @@ public class ListIpamMembersRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The token for the next query. Valid values:</p>
+         * <ul>
+         * <li>If <strong>NextToken</strong> is empty, no subsequent query is available.</li>
+         * <li>If <strong>NextToken</strong> returns a value, the value is the token used to start the next query.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>FFmyTO70tTpLG6I3FmYAXGKPd****</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -204,6 +214,7 @@ public class ListIpamMembersRequest extends Request {
         }
 
         /**
+         * <p>The ID of the region where IPAM is hosted. You can call the <a href="https://help.aliyun.com/document_detail/448570.html">DescribeRegions</a> operation to query the region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

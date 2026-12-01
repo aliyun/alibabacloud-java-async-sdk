@@ -75,7 +75,7 @@ public class GetIpamPoolAllocationRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the instance to which CIDR blocks are allocated from the IPAM pool.</p>
+         * <p>The instance ID used to allocate the IPAM pool CIDR.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,9 +88,9 @@ public class GetIpamPoolAllocationRequest extends Request {
         }
 
         /**
-         * <p>The region of the IPAM pool.</p>
+         * <p>The region of the IPAM pool to which the IPAM pool CIDR allocation belongs.</p>
          * <blockquote>
-         * <p> If the IPAM pool to which CIDR allocation belongs has the region attribute, this parameter is the region of the IPAM pool. If not, this parameter is the IPAM hosted region.</p>
+         * <p>If the IPAM pool to which the IPAM pool CIDR allocation belongs has a region attribute, this parameter specifies the region of the IPAM pool. If the IPAM pool does not have a region attribute, this parameter specifies the hosted region of the IPAM.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

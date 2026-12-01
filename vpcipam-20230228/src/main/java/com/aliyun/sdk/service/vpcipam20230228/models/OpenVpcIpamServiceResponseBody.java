@@ -80,7 +80,7 @@ public class OpenVpcIpamServiceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Status code.</p>
+         * <p>The status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -91,7 +91,7 @@ public class OpenVpcIpamServiceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Information returned upon successful IPAM activation.</p>
+         * <p>The returned message.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -102,7 +102,7 @@ public class OpenVpcIpamServiceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>3F814C37-B032-5477-AF5A-2925D0593CD4</p>

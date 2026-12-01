@@ -117,9 +117,9 @@ public class GetIpamPoolNextAvailableCidrRequest extends Request {
         } 
 
         /**
-         * <p>CIDR to be allocated.</p>
+         * <p>The CIDR block to be allocated.</p>
          * <blockquote>
-         * <p> You must enter at least one of the CidrBlock and CidrMask fields.</p>
+         * <p>You must specify CidrBlock or CidrMask.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -132,9 +132,9 @@ public class GetIpamPoolNextAvailableCidrRequest extends Request {
         }
 
         /**
-         * <p>The length of the CIDR mask to be allocated.</p>
+         * <p>The mask length of the CIDR block to be allocated.</p>
          * <blockquote>
-         * <p> You must enter at least one of the CidrBlock and CidrMask fields.</p>
+         * <p>You must specify CidrBlock or CidrMask.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -147,9 +147,9 @@ public class GetIpamPoolNextAvailableCidrRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. Generate a unique value for this parameter from your client. The ClientToken value can contain only ASCII characters.</p>
          * <blockquote>
-         * <p> If you do not specify this parameter, the system automatically uses the request ID as the client token. The request ID may be different for each request.</p>
+         * <p>If you do not specify this parameter, the system uses the RequestId as the ClientToken. The RequestId of each request is unique.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -162,7 +162,7 @@ public class GetIpamPoolNextAvailableCidrRequest extends Request {
         }
 
         /**
-         * <p>The ID of the IPAM pool.</p>
+         * <p>The instance ID of the IPAM pool.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -177,7 +177,7 @@ public class GetIpamPoolNextAvailableCidrRequest extends Request {
         /**
          * <p>The region of the IPAM pool.</p>
          * <blockquote>
-         * <p> If the IPAM pool has the region attribute, this parameter is set to the effective region of the IPAM pool. If not, this is set to the hosted region.</p>
+         * <p>If the IPAM pool has a region property, this parameter specifies the region where the pool is active. If the IPAM pool does not have a region property, this parameter specifies the managed region of IPAM.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

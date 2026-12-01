@@ -188,7 +188,7 @@ public class ListTagResourcesRequest extends Request {
         } 
 
         /**
-         * <p>The number of entries per page. Valid values: <strong>1</strong> to <strong>50</strong>. Default value: <strong>10</strong>.</p>
+         * <p>The number of entries to return on each page. Valid values: 1 to 50. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -200,10 +200,12 @@ public class ListTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>The token that is used for the next query. Valid values:</p>
          * <ul>
-         * <li>You do not need to specify this parameter for the first request.</li>
-         * <li>If a value is returned for NextToken, you must specify the token that is obtained from the previous query as the value of <strong>NextToken</strong>.</li>
+         * <li><p>You do not need to specify this parameter for the first query.</p>
+         * </li>
+         * <li><p>For a subsequent query, set this parameter to the NextToken value returned from the last API call.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -276,9 +278,12 @@ public class ListTagResourcesRequest extends Request {
         /**
          * <p>The resource type. Valid values:</p>
          * <ul>
-         * <li><strong>IPAM</strong></li>
-         * <li><strong>IPAMSCOPE</strong></li>
-         * <li><strong>IPAMPOOL</strong></li>
+         * <li><p><strong>IPAM</strong>: IPAM</p>
+         * </li>
+         * <li><p><strong>IPAMSCOPE</strong>: IPAM scope</p>
+         * </li>
+         * <li><p><strong>IPAMPOOL</strong>: IPAM address pool</p>
+         * </li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -292,7 +297,7 @@ public class ListTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The tag list.</p>
+         * <p>The tags.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
@@ -360,10 +365,10 @@ public class ListTagResourcesRequest extends Request {
             } 
 
             /**
-             * <p>The tag key. You can specify at most 20 tag keys. The tag key cannot be an empty string.</p>
-             * <p>The tag key can be up to 64 characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It cannot start with a <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * <p>The tag key. You can specify up to 20 tag keys. The tag key cannot be an empty string.</p>
+             * <p>The tag key can be up to 64 characters in length. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-). The tag key cannot start with <code>aliyun</code> or <code>acs:</code> and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * <blockquote>
-             * <p> You must specify <strong>ResourceId.N</strong> or <strong>Tag.N</strong> that consists of <strong>Tag.N.Key</strong> and <strong>Tag.N.Value</strong>.</p>
+             * <p>You must specify <strong>ResourceId.N</strong> or <strong>Tag.N</strong> (<strong>Tag.N.Key</strong> and <strong>Tag.N.Value</strong>).</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -375,10 +380,10 @@ public class ListTagResourcesRequest extends Request {
             }
 
             /**
-             * <p>The tag value. You can specify at most 20 tag values. The tag value can be an empty string.</p>
-             * <p>The tag value can be up to 128 characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It cannot start with a <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * <p>The tag value. You can specify up to 20 tag values. The tag value can be an empty string.</p>
+             * <p>The tag value can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * <blockquote>
-             * <p> You must specify <strong>ResourceId.N</strong> or <strong>Tag.N</strong> that consists of <strong>Tag.N.Key</strong> and <strong>Tag.N.Value</strong>.</p>
+             * <p>You must specify <strong>ResourceId.N</strong> or <strong>Tag.N</strong> (<strong>Tag.N.Key</strong> and <strong>Tag.N.Value</strong>).</p>
              * </blockquote>
              * 
              * <strong>example:</strong>

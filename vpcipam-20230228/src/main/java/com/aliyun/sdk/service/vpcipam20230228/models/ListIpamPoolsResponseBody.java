@@ -119,7 +119,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of entries returned.</p>
+         * <p>The number of entries returned for the paginated query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -138,7 +138,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: 1 to 100. Default value: 10.</p>
+         * <p>The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -149,10 +149,10 @@ public class ListIpamPoolsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>The pagination token for the next query. Valid values:</p>
          * <ul>
-         * <li>If <strong>NextToken</strong> is empty, no next page exists.</li>
-         * <li>If a value of <strong>NextToken</strong> is returned, the value indicates the token that is used for the next query.</li>
+         * <li>If <strong>NextToken</strong> is empty, no next query is required.</li>
+         * <li>If <strong>NextToken</strong> returns a value, the value is the token for the next query.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -175,7 +175,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of queried entries.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -624,8 +624,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The default network mask assigned to the IPAM pool.</p>
-             * <p>An IPv4 mask must be <strong>0 to 32</strong> bits in length.</p>
+             * <p>The default network mask to allocate from the IPAM pool.</p>
              * 
              * <strong>example:</strong>
              * <p>28</p>
@@ -636,8 +635,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum network mask assigned to the IPAM pool.</p>
-             * <p>An IPv4 mask must be <strong>0 to 32</strong> bits in length.</p>
+             * <p>The maximum network mask to allocate from the IPAM pool.</p>
              * 
              * <strong>example:</strong>
              * <p>32</p>
@@ -648,8 +646,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum network mask assigned to the IPAM pool.</p>
-             * <p>An IPv4 mask must be <strong>0 to 32</strong> bits in length.</p>
+             * <p>The minimum network mask to allocate from the IPAM pool.</p>
              * 
              * <strong>example:</strong>
              * <p>8</p>
@@ -660,7 +657,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Whether the pool has the auto-import feature enabled.</p>
+             * <p>Indicates whether the automatic import feature is enabled for the IPAM pool.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -671,7 +668,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * Cidrs.
+             * <p>The preset CIDR blocks of the IPAM pool.</p>
              */
             public Builder cidrs(java.util.List<String> cidrs) {
                 this.cidrs = cidrs;
@@ -679,7 +676,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the IPAM pool was created.</p>
+             * <p>The time when the IPAM pool was created. The time is in ISO 8601 format and in the UTC time zone.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-04-19T16:49:01Z</p>
@@ -690,10 +687,10 @@ public class ListIpamPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the pool is a subpool. Valid values:</p>
+             * <p>Indicates whether the IPAM pool has subpools. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
+             * <li><strong>true</strong>: yes.</li>
+             * <li><strong>false</strong>: no.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -705,7 +702,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP version. Only <strong>IPv4</strong> may be returned.</p>
+             * <p>The IP version.</p>
              * 
              * <strong>example:</strong>
              * <p>IPv4</p>
@@ -716,7 +713,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the IPAM.</p>
+             * <p>The instance ID of the IPAM.</p>
              * 
              * <strong>example:</strong>
              * <p>ipam-b5mtlx3q7xcnyr****</p>
@@ -738,7 +735,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the IPAM pool.</p>
+             * <p>The instance ID of the IPAM pool.</p>
              * 
              * <strong>example:</strong>
              * <p>ipam-pool-6rcq3tobayc20t****</p>
@@ -760,7 +757,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the region where the IPAM to which the IPAM pool belongs is hosted.</p>
+             * <p>The hosted region of the IPAM instance to which the queried IPAM pool belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -771,7 +768,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the IPAM scope.</p>
+             * <p>The instance ID of the IPAM scope.</p>
              * 
              * <strong>example:</strong>
              * <p>ipam-scope-glfmcyldpm8lsy****</p>
@@ -782,10 +779,10 @@ public class ListIpamPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the IPAM scope. Valid values:</p>
+             * <p>The scope type of the IPAM scope. Valid values:</p>
              * <ul>
-             * <li><strong>public</strong></li>
-             * <li><strong>private</strong></li>
+             * <li><strong>public</strong>: public network.</li>
+             * <li><strong>private</strong>: private network.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -797,7 +794,10 @@ public class ListIpamPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * Ipv6Isp.
+             * <p>The ISP type of the IPv6 CIDR block.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>BGP</p>
              */
             public Builder ipv6Isp(String ipv6Isp) {
                 this.ipv6Isp = ipv6Isp;
@@ -805,7 +805,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Whether it is a shared pool.</p>
+             * <p>Specifies whether the IPAM pool is shared.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -816,7 +816,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud account of the owner for the IPAM pool.</p>
+             * <p>The Alibaba Cloud account ID of the owner of the IPAM pool.</p>
              * 
              * <strong>example:</strong>
              * <p>1210123456******</p>
@@ -827,7 +827,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The depth of the IPAM pool. Valid values: <strong>0 to 10</strong>.</p>
+             * <p>The depth of the IPAM pool. Valid values: <strong>0</strong> to <strong>10</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -838,7 +838,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The effective region of the IPAM pool. The ID of the effective region for the IPAM pool.</p>
+             * <p>The ID of the region where the queried IPAM pool takes effect.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -849,7 +849,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the region where the operation is called.</p>
+             * <p>The ID of the current region for the query request.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -860,7 +860,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource group ID.</p>
+             * <p>The ID of the resource group to which the IPAM pool belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>rg-acfmxazb4ph6aiy****</p>
@@ -871,7 +871,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the source IPAM pool.</p>
+             * <p>The instance ID of the source IPAM pool.</p>
              * 
              * <strong>example:</strong>
              * <p>ipam-pool-lfnwi4jok1ss0g****</p>
@@ -884,11 +884,11 @@ public class ListIpamPoolsResponseBody extends TeaModel {
             /**
              * <p>The status of the IPAM pool. Valid values:</p>
              * <ul>
-             * <li><strong>Creating</strong></li>
-             * <li><strong>Created</strong>: indicates that the creation is complete.</li>
-             * <li><strong>Modifying</strong></li>
-             * <li><strong>Deleting</strong></li>
-             * <li><strong>Deleted</strong></li>
+             * <li><strong>Creating</strong>: The IPAM pool is being created.</li>
+             * <li><strong>Created</strong>: The IPAM pool is created.</li>
+             * <li><strong>Modifying</strong>: The IPAM pool is being modified.</li>
+             * <li><strong>Deleting</strong>: The IPAM pool is being deleted.</li>
+             * <li><strong>Deleted</strong>: The IPAM pool is deleted.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -900,7 +900,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag list.</p>
+             * <p>The tags.</p>
              */
             public Builder tags(java.util.List<Tags> tags) {
                 this.tags = tags;

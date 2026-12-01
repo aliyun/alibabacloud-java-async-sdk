@@ -54,7 +54,10 @@ public class AddIpamMembersResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>BB2C39DE-CEB8-595A-981A-F2EFCBE7324E</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

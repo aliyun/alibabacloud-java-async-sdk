@@ -159,7 +159,10 @@ public class RemoveIpamMembersRequest extends Request {
         } 
 
         /**
-         * ClientToken.
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters. Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123e4567-e89b-12d3-a456-426655440000</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -168,7 +171,14 @@ public class RemoveIpamMembersRequest extends Request {
         }
 
         /**
-         * DryRun.
+         * <p>Specifies whether to only precheck the request. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: Sends a precheck request. The members managed by the IPAM trusted service are not removed. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the DryRunOperation error code is returned.</li>
+         * <li><strong>false</strong> (default): Sends a regular request. If the request passes the precheck, an HTTP 2xx status code is returned and the members managed by the IPAM trusted service are removed.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder dryRun(Boolean dryRun) {
             this.putQueryParameter("DryRun", dryRun);
@@ -177,6 +187,7 @@ public class RemoveIpamMembersRequest extends Request {
         }
 
         /**
+         * <p>The members managed by the IPAM trusted service.</p>
          * <p>This parameter is required.</p>
          */
         public Builder members(java.util.List<Members> members) {
@@ -204,6 +215,7 @@ public class RemoveIpamMembersRequest extends Request {
         }
 
         /**
+         * <p>The ID of the region where IPAM is hosted. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -293,7 +305,16 @@ public class RemoveIpamMembersRequest extends Request {
             } 
 
             /**
-             * MemberId.
+             * <p>The ID of the member.</p>
+             * <ul>
+             * <li><p><strong>Folder ID</strong>: The ID of the folder.</p>
+             * </li>
+             * <li><p><strong>Account UID</strong>: The UID of the member accounts in the resource directory.</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>fd-ccccncASqa</p>
              */
             public Builder memberId(String memberId) {
                 this.memberId = memberId;
@@ -301,7 +322,16 @@ public class RemoveIpamMembersRequest extends Request {
             }
 
             /**
-             * MemberType.
+             * <p>The type of the member. Valid values:</p>
+             * <ul>
+             * <li><p><strong>Folder</strong>: folder</p>
+             * </li>
+             * <li><p><strong>Account</strong>: member accounts in the resource directory</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>Folder</p>
              */
             public Builder memberType(String memberType) {
                 this.memberType = memberType;

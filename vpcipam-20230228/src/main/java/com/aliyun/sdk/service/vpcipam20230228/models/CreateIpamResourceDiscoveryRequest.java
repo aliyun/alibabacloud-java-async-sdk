@@ -215,9 +215,9 @@ public class CreateIpamResourceDiscoveryRequest extends Request {
         } 
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</p>
          * <blockquote>
-         * <p> If you do not specify this parameter, the system automatically uses the request ID as the client token. The request ID may be different for each request.</p>
+         * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -230,10 +230,10 @@ public class CreateIpamResourceDiscoveryRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to perform a dry run, without sending the actual request. Valid value:</p>
+         * <p>Specifies whether to only precheck the request. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Performs the dry run without creating a custom resource discovery instance. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error code is returned. If the request passes the dry run, the DryRunOperation error code is returned.</li>
-         * <li><strong>false</strong> (default): Performs a dry run and the actual request. If the request passes the dry run, an HTTP 2xx status code is returned and a custom resource discovery instance is created.</li>
+         * <li><strong>true</strong>: sends a check request. No custom resource discovery instance is created. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the check fails, an error is returned. If the check succeeds, the DryRunOperation error code is returned.</li>
+         * <li><strong>false</strong> (default): sends a regular request. If the check succeeds, an HTTP 2xx status code is returned and a custom resource discovery instance is created.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -246,7 +246,7 @@ public class CreateIpamResourceDiscoveryRequest extends Request {
         }
 
         /**
-         * <p>The description of resource discovery.</p>
+         * <p>The description of the resource discovery.</p>
          * 
          * <strong>example:</strong>
          * <p>description</p>
@@ -270,7 +270,7 @@ public class CreateIpamResourceDiscoveryRequest extends Request {
         }
 
         /**
-         * <p>The list of effective regions.</p>
+         * <p>The list of operating regions for the resource discovery.</p>
          * <p>This parameter is required.</p>
          */
         public Builder operatingRegionList(java.util.List<String> operatingRegionList) {
@@ -298,9 +298,9 @@ public class CreateIpamResourceDiscoveryRequest extends Request {
         }
 
         /**
-         * <p>The request region.</p>
+         * <p>The region ID.</p>
          * <blockquote>
-         * <p> The request region is the hosted region of the resource discovery instance.</p>
+         * <p>The region specified in the request is the hosted region of the resource discovery instance.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -314,7 +314,7 @@ public class CreateIpamResourceDiscoveryRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-aek2sermdd6****</p>
@@ -344,7 +344,7 @@ public class CreateIpamResourceDiscoveryRequest extends Request {
         }
 
         /**
-         * <p>The tag information.</p>
+         * <p>The list of tags.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
@@ -412,8 +412,8 @@ public class CreateIpamResourceDiscoveryRequest extends Request {
             } 
 
             /**
-             * <p>The tag keys. You can specify at most 20 tag keys. It cannot be an empty string.</p>
-             * <p>The tag key can be up to 64 characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter but cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * <p>The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.</p>
+             * <p>The tag key can be up to 64 characters in length. It must start with a letter or a Chinese character, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>FinanceDept</p>
@@ -424,8 +424,8 @@ public class CreateIpamResourceDiscoveryRequest extends Request {
             }
 
             /**
-             * <p>The tag value of the resource. You can specify up to 20 tag values. You can specify empty strings as tag values.</p>
-             * <p>The tag value can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * <p>The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.</p>
+             * <p>The tag value can be up to 128 characters in length, and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>FinanceJoshua</p>

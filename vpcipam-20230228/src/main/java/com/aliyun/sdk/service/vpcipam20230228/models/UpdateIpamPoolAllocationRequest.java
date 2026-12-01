@@ -131,9 +131,9 @@ public class UpdateIpamPoolAllocationRequest extends Request {
         } 
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.</p>
+         * <p>A client token to ensure the idempotence of the request. Generate a unique value from your client for each request. ClientToken supports only ASCII characters.</p>
          * <blockquote>
-         * <p> If you do not specify this parameter, the system automatically uses the request ID as the client token. The request ID may be different for each request.</p>
+         * <p>If you do not specify this parameter, the system uses the request ID as the client token. The request ID is different for each request.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -146,10 +146,12 @@ public class UpdateIpamPoolAllocationRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to precheck this request. Valid values:</p>
+         * <p>Specifies whether to perform a dry run. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: performs a dry run without modifying the CIDR blocks of IPAM pools. The system checks the required parameters, request syntax, and limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</li>
-         * <li><strong>false</strong> (default): performs a dry run and the actual request. If the request passes the check, an HTTP 2xx status code is returned and the CIDR allocation information of the IPAM address pool is modified.</li>
+         * <li><p><strong>true</strong>: Sends a check request without modifying the CIDR allocation. The system checks for required parameters, request format, and service limits. If the check fails, an error is returned. If the check passes, the DryRunOperation error code is returned.</p>
+         * </li>
+         * <li><p><strong>false</strong> (default): Sends a normal request. After the check passes, an HTTP 2xx status code is returned and the CIDR allocation is modified.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -162,8 +164,8 @@ public class UpdateIpamPoolAllocationRequest extends Request {
         }
 
         /**
-         * <p>The description of the CIDR allocation of the IPAM pool.</p>
-         * <p>The description must be 1 to 256 characters in length and start with a letter, but cannot start with a <code>http://</code> or <code>https://</code>. This parameter is empty by default.</p>
+         * <p>The description of the CIDR allocation.</p>
+         * <p>The description must be 1 to 256 characters long and must start with a letter or a Chinese character. It cannot start with <code>http://</code> or <code>https://</code>. If you do not specify this parameter, the description is empty.</p>
          * 
          * <strong>example:</strong>
          * <p>test description</p>
@@ -175,7 +177,7 @@ public class UpdateIpamPoolAllocationRequest extends Request {
         }
 
         /**
-         * <p>The ID of the instance to which CIDR blocks are allocated from the IPAM pool.</p>
+         * <p>The ID of the CIDR allocation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -188,8 +190,8 @@ public class UpdateIpamPoolAllocationRequest extends Request {
         }
 
         /**
-         * <p>The name of the CIDR allocation of the IPAM pool.</p>
-         * <p>It must be 1 to 128 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
+         * <p>The name of the CIDR allocation.</p>
+         * <p>The name must be 1 to 128 characters long. It cannot start with <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>test name</p>
@@ -201,7 +203,7 @@ public class UpdateIpamPoolAllocationRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region where you want to perform the operation. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region list.</p>
+         * <p>The ID of the region where the CIDR allocation is located. To obtain a region ID, call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

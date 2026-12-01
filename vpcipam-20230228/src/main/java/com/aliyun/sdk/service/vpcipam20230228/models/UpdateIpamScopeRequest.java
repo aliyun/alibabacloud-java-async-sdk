@@ -59,6 +59,10 @@ public class UpdateIpamScopeRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("ResourceOwnerId")
     private Long resourceOwnerId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("VSwitchConflictDetection")
+    private Boolean vSwitchConflictDetection;
+
     private UpdateIpamScopeRequest(Builder builder) {
         super(builder);
         this.clientToken = builder.clientToken;
@@ -71,6 +75,7 @@ public class UpdateIpamScopeRequest extends Request {
         this.regionId = builder.regionId;
         this.resourceOwnerAccount = builder.resourceOwnerAccount;
         this.resourceOwnerId = builder.resourceOwnerId;
+        this.vSwitchConflictDetection = builder.vSwitchConflictDetection;
     }
 
     public static Builder builder() {
@@ -156,6 +161,13 @@ public class UpdateIpamScopeRequest extends Request {
         return this.resourceOwnerId;
     }
 
+    /**
+     * @return vSwitchConflictDetection
+     */
+    public Boolean getVSwitchConflictDetection() {
+        return this.vSwitchConflictDetection;
+    }
+
     public static final class Builder extends Request.Builder<UpdateIpamScopeRequest, Builder> {
         private String clientToken; 
         private Boolean dryRun; 
@@ -167,6 +179,7 @@ public class UpdateIpamScopeRequest extends Request {
         private String regionId; 
         private String resourceOwnerAccount; 
         private Long resourceOwnerId; 
+        private Boolean vSwitchConflictDetection; 
 
         private Builder() {
             super();
@@ -184,12 +197,13 @@ public class UpdateIpamScopeRequest extends Request {
             this.regionId = request.regionId;
             this.resourceOwnerAccount = request.resourceOwnerAccount;
             this.resourceOwnerId = request.resourceOwnerId;
+            this.vSwitchConflictDetection = request.vSwitchConflictDetection;
         } 
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must ensure that the value is unique among different requests. The client token can contain only ASCII characters.</p>
          * <blockquote>
-         * <p> If you do not specify this parameter, the system automatically uses the request ID as the client token. The request ID may be different for each request.</p>
+         * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -202,10 +216,10 @@ public class UpdateIpamScopeRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to perform only a dry run without performing the actual request. Valid values:</p>
+         * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, DryRunOperation is returned.</li>
-         * <li><strong>false</strong> (default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.</li>
+         * <li><strong>true</strong>: performs a dry run without updating the IPAM scope information. The system checks whether required parameters are specified, the request format, and the instance status. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</li>
+         * <li><strong>false</strong> (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the IPAM scope information is updated.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -218,8 +232,8 @@ public class UpdateIpamScopeRequest extends Request {
         }
 
         /**
-         * <p>The new description of the IPAM scope.</p>
-         * <p>It must be 2 to 256 characters in length. It must start with a letter but cannot start with <code>http://</code> or <code>https://</code>. This parameter is empty by default.</p>
+         * <p>The description of the IPAM scope to be updated.</p>
+         * <p>The description must be 1 to 256 characters in length, must start with a letter, and cannot start with <code>http://</code> or <code>https://</code>. If you do not specify this parameter, the description is empty. The default value is empty.</p>
          * 
          * <strong>example:</strong>
          * <p>test description</p>
@@ -231,7 +245,7 @@ public class UpdateIpamScopeRequest extends Request {
         }
 
         /**
-         * <p>The ID of the IPAM scope.</p>
+         * <p>The instance ID of the IPAM scope.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -244,8 +258,8 @@ public class UpdateIpamScopeRequest extends Request {
         }
 
         /**
-         * <p>The new name of the IPAM scope.</p>
-         * <p>It must be 1 to 128 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
+         * <p>The name of the IPAM scope to be updated.</p>
+         * <p>The name must be 1 to 128 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -275,7 +289,7 @@ public class UpdateIpamScopeRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region where the IPAM instance is hosted. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The ID of the region where IPAM is hosted. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -302,6 +316,18 @@ public class UpdateIpamScopeRequest extends Request {
         public Builder resourceOwnerId(Long resourceOwnerId) {
             this.putQueryParameter("ResourceOwnerId", resourceOwnerId);
             this.resourceOwnerId = resourceOwnerId;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to enable vSwitch CIDR block conflict detection within a custom scope.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        public Builder vSwitchConflictDetection(Boolean vSwitchConflictDetection) {
+            this.putQueryParameter("VSwitchConflictDetection", vSwitchConflictDetection);
+            this.vSwitchConflictDetection = vSwitchConflictDetection;
             return this;
         }
 

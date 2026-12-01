@@ -71,6 +71,10 @@ public class CreateIpamScopeRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Tag")
     private java.util.List<Tag> tag;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("VSwitchConflictDetection")
+    private Boolean vSwitchConflictDetection;
+
     private CreateIpamScopeRequest(Builder builder) {
         super(builder);
         this.clientToken = builder.clientToken;
@@ -86,6 +90,7 @@ public class CreateIpamScopeRequest extends Request {
         this.resourceOwnerAccount = builder.resourceOwnerAccount;
         this.resourceOwnerId = builder.resourceOwnerId;
         this.tag = builder.tag;
+        this.vSwitchConflictDetection = builder.vSwitchConflictDetection;
     }
 
     public static Builder builder() {
@@ -192,6 +197,13 @@ public class CreateIpamScopeRequest extends Request {
         return this.tag;
     }
 
+    /**
+     * @return vSwitchConflictDetection
+     */
+    public Boolean getVSwitchConflictDetection() {
+        return this.vSwitchConflictDetection;
+    }
+
     public static final class Builder extends Request.Builder<CreateIpamScopeRequest, Builder> {
         private String clientToken; 
         private Boolean dryRun; 
@@ -206,6 +218,7 @@ public class CreateIpamScopeRequest extends Request {
         private String resourceOwnerAccount; 
         private Long resourceOwnerId; 
         private java.util.List<Tag> tag; 
+        private Boolean vSwitchConflictDetection; 
 
         private Builder() {
             super();
@@ -226,12 +239,13 @@ public class CreateIpamScopeRequest extends Request {
             this.resourceOwnerAccount = request.resourceOwnerAccount;
             this.resourceOwnerId = request.resourceOwnerId;
             this.tag = request.tag;
+            this.vSwitchConflictDetection = request.vSwitchConflictDetection;
         } 
 
         /**
-         * <p>The client token used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.</p>
          * <blockquote>
-         * <p> If you do not specify this parameter, the system automatically uses the request ID as the client token. The request ID may be different for each request.</p>
+         * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is unique.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -244,10 +258,12 @@ public class CreateIpamScopeRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to perform only a dry run, without performing the actual request. Valid values:</p>
+         * <p>Specifies whether to perform a dry run. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: performs only a dry run. The system checks the request for potential issues, including invalid AccessKey pairs, unauthorized RAM users, and missing parameter values. If the request fails the dry run, an error code is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</li>
-         * <li><strong>false</strong>: performs a dry run and the actual request. After the request passes the dry run, a 2xx HTTP status code is returned and the IPAM scope is created.</li>
+         * <li><p><strong>true</strong>: performs a dry run without creating the IPAM scope. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</p>
+         * </li>
+         * <li><p><strong>false</strong> (default): sends a Normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the IPAM scope is created.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -260,7 +276,7 @@ public class CreateIpamScopeRequest extends Request {
         }
 
         /**
-         * <p>The ID of the IPAM.</p>
+         * <p>The instance ID of the IPAM.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -274,7 +290,7 @@ public class CreateIpamScopeRequest extends Request {
 
         /**
          * <p>The description of the IPAM scope.</p>
-         * <p>It must be 1 to 256 characters in length. It must start with a letter but cannot start with <code>http://</code> or <code>https://</code>. This parameter is empty by default.</p>
+         * <p>The description must be 1 to 256 characters in length and must start with a letter. It cannot start with <code>http://</code> or <code>https://</code>. If you do not specify this parameter, the description is empty. The default value is empty.</p>
          * 
          * <strong>example:</strong>
          * <p>test description</p>
@@ -287,7 +303,7 @@ public class CreateIpamScopeRequest extends Request {
 
         /**
          * <p>The name of the IPAM scope.</p>
-         * <p>It must be 1 to 128 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
+         * <p>The name must be 1 to 128 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -299,8 +315,11 @@ public class CreateIpamScopeRequest extends Request {
         }
 
         /**
-         * <p>The type of IPAM scope: <strong>private</strong></p>
-         * <p><strong>Usage notes</strong> You can create only private IPAM scopes.</p>
+         * <p>The type of the IPAM scope. Valid value:</p>
+         * <p><strong>private</strong>.</p>
+         * <blockquote>
+         * <p>Only private scopes can be created.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>private</p>
@@ -330,7 +349,7 @@ public class CreateIpamScopeRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region where the IPAM instance is hosted. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The ID of the region where the IPAM is hosted. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -343,7 +362,7 @@ public class CreateIpamScopeRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID of the IPAM scope.</p>
+         * <p>The ID of the resource group to which the IPAM scope belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmxazb4ph6aiy****</p>
@@ -373,11 +392,23 @@ public class CreateIpamScopeRequest extends Request {
         }
 
         /**
-         * <p>The tag list.</p>
+         * <p>The tags.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
             this.tag = tag;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to enable vSwitch CIDR block conflict detection within a custom scope.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        public Builder vSwitchConflictDetection(Boolean vSwitchConflictDetection) {
+            this.putQueryParameter("VSwitchConflictDetection", vSwitchConflictDetection);
+            this.vSwitchConflictDetection = vSwitchConflictDetection;
             return this;
         }
 
@@ -441,8 +472,8 @@ public class CreateIpamScopeRequest extends Request {
             } 
 
             /**
-             * <p>The tag key of the resource. You can specify at most 20 tag keys. It cannot be an empty string.</p>
-             * <p>The tag key can be up to 64 characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter but cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * <p>The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.</p>
+             * <p>The tag key can be up to 64 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <code>aliyun</code> or <code>acs:</code> and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>FinanceDept</p>
@@ -453,7 +484,7 @@ public class CreateIpamScopeRequest extends Request {
             }
 
             /**
-             * <p>The tag value of the resource. You can specify up to 20 tag values. You can specify empty strings as tag values.</p>
+             * <p>The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.</p>
              * <p>The tag value can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>

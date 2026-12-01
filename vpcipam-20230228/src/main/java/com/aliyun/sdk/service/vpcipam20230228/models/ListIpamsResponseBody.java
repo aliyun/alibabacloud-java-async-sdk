@@ -119,7 +119,7 @@ public class ListIpamsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of entries returned.</p>
+         * <p>The number of entries returned for the paginated query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -130,7 +130,7 @@ public class ListIpamsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The IPAMs.</p>
+         * <p>The list of IPAM instances.</p>
          */
         public Builder ipams(java.util.List<Ipams> ipams) {
             this.ipams = ipams;
@@ -138,7 +138,7 @@ public class ListIpamsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: 1 to 100. Default value: 10.</p>
+         * <p>The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -149,10 +149,10 @@ public class ListIpamsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>The token for the next query. Valid values:</p>
          * <ul>
-         * <li>If <strong>NextToken</strong> is empty, no next page exists.</li>
-         * <li>If a value of <strong>NextToken</strong> is returned, the value indicates the token that is used for the next query.</li>
+         * <li>If <strong>NextToken</strong> is empty, no next query is to be sent.</li>
+         * <li>If <strong>NextToken</strong> has a return value, the value indicates the token used to start the next query.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -175,7 +175,7 @@ public class ListIpamsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -507,7 +507,7 @@ public class ListIpamsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the IPAM was created.</p>
+             * <p>The time when the IPAM was created. The time follows the ISO 8601 standard and is in the UTC time zone.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-07-01T02:05:23Z</p>
@@ -518,7 +518,7 @@ public class ListIpamsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Default resource discovery association ID.</p>
+             * <p>The ID of the default resource discovery association.</p>
              * 
              * <strong>example:</strong>
              * <p>ipam-res-disco-assoc-jt5fac8twugdbbgip****</p>
@@ -529,7 +529,7 @@ public class ListIpamsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Default resource discovery instance ID.</p>
+             * <p>The instance ID of the default resource discovery.</p>
              * 
              * <strong>example:</strong>
              * <p>ipam-res-disco-jt5f2af2u6nk2z321****</p>
@@ -551,7 +551,7 @@ public class ListIpamsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the IPAM.</p>
+             * <p>The instance ID of the IPAM.</p>
              * 
              * <strong>example:</strong>
              * <p>ipam-ccxbnsbhew0d6t****</p>
@@ -573,12 +573,12 @@ public class ListIpamsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the IPAM. Valid values:</p>
+             * <p>The status of the IPAM instance. Valid values:</p>
              * <ul>
-             * <li><strong>Creating</strong></li>
-             * <li><strong>Created</strong></li>
-             * <li><strong>Deleting</strong></li>
-             * <li><strong>Deleted</strong></li>
+             * <li><strong>Creating</strong>: The instance is being created.</li>
+             * <li><strong>Created</strong>: The instance is created.</li>
+             * <li><strong>Deleting</strong>: The instance is being deleted.</li>
+             * <li><strong>Deleted</strong>: The instance is deleted.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -590,7 +590,7 @@ public class ListIpamsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The effective regions of the IPAM.</p>
+             * <p>The list of effective regions for the IPAM.</p>
              */
             public Builder operatingRegionList(java.util.List<String> operatingRegionList) {
                 this.operatingRegionList = operatingRegionList;
@@ -598,7 +598,7 @@ public class ListIpamsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud account that owns the IPAM.</p>
+             * <p>The Alibaba Cloud account of the resource owner of the IPAM instance.</p>
              * 
              * <strong>example:</strong>
              * <p>1210123456******</p>
@@ -609,7 +609,7 @@ public class ListIpamsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The default private scope created by the system after the IPAM is created.</p>
+             * <p>The ID of the default private IPAM scope created by the system after the IPAM is created.</p>
              * 
              * <strong>example:</strong>
              * <p>ipam-scope-okoerbco6unqfr****</p>
@@ -620,7 +620,7 @@ public class ListIpamsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The default public scope created by the system after the IPAM is created.</p>
+             * <p>The ID of the default public IPAM scope created by the system after the IPAM is created.</p>
              * 
              * <strong>example:</strong>
              * <p>ipam-scope-ovb76p1g1m19dr****</p>
@@ -631,7 +631,7 @@ public class ListIpamsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID of the IPAM.</p>
+             * <p>The region ID of the queried IPAM instance.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -642,7 +642,7 @@ public class ListIpamsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Number of resource discovery associations.</p>
+             * <p>The number of resource discovery.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -653,7 +653,7 @@ public class ListIpamsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource group ID of the IPAM.</p>
+             * <p>The ID of the resource group to which the IPAM belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>rg-aek2dbprgpt****</p>
@@ -664,7 +664,7 @@ public class ListIpamsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of IPAM scopes. Value: <strong>2 to 5</strong>.</p>
+             * <p>The number of IPAM scopes. Valid values: <strong>2 to 5</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -675,7 +675,7 @@ public class ListIpamsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag list.</p>
+             * <p>The list of tags.</p>
              */
             public Builder tags(java.util.List<Tags> tags) {
                 this.tags = tags;

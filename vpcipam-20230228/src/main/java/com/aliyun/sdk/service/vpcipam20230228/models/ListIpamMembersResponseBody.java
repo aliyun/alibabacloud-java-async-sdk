@@ -119,7 +119,10 @@ public class ListIpamMembersResponseBody extends TeaModel {
         } 
 
         /**
-         * Count.
+         * <p>The number of entries returned in the paginated query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>6</p>
          */
         public Builder count(Long count) {
             this.count = count;
@@ -127,7 +130,10 @@ public class ListIpamMembersResponseBody extends TeaModel {
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.maxResults = maxResults;
@@ -135,7 +141,7 @@ public class ListIpamMembersResponseBody extends TeaModel {
         }
 
         /**
-         * MemberInfos.
+         * <p>The information about the members managed by the IPAM trusted service.</p>
          */
         public Builder memberInfos(java.util.List<MemberInfos> memberInfos) {
             this.memberInfos = memberInfos;
@@ -143,7 +149,14 @@ public class ListIpamMembersResponseBody extends TeaModel {
         }
 
         /**
-         * NextToken.
+         * <p>The token for the next query. Valid values:</p>
+         * <ul>
+         * <li>If <strong>NextToken</strong> is empty, no subsequent query is available.</li>
+         * <li>If <strong>NextToken</strong> returns a value, the value is the token used to start the next query.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>FFmyTO70tTpLG6I3FmYAXGKPd****</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -151,7 +164,10 @@ public class ListIpamMembersResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>B90776C8-F703-51D5-893A-AD1CA699D535</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +175,10 @@ public class ListIpamMembersResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of entries queried.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder totalCount(Long totalCount) {
             this.totalCount = totalCount;
@@ -251,7 +270,10 @@ public class ListIpamMembersResponseBody extends TeaModel {
             } 
 
             /**
-             * CreationTime.
+             * <p>The time when the member was added. The time is in the ISO 8601 format and the UTC time zone.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2025-07-11T07:18:07Z</p>
              */
             public Builder creationTime(String creationTime) {
                 this.creationTime = creationTime;
@@ -259,7 +281,16 @@ public class ListIpamMembersResponseBody extends TeaModel {
             }
 
             /**
-             * MemberId.
+             * <p>The ID of the member.</p>
+             * <ul>
+             * <li><p><strong>Folder ID</strong>: the ID of the folder.</p>
+             * </li>
+             * <li><p><strong>Account UID</strong>: the UID of member accounts in the resource directory.</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>fd-ccccncASqa</p>
              */
             public Builder memberId(String memberId) {
                 this.memberId = memberId;
@@ -267,7 +298,16 @@ public class ListIpamMembersResponseBody extends TeaModel {
             }
 
             /**
-             * MemberType.
+             * <p>The type of the member. Valid values:</p>
+             * <ul>
+             * <li><p><strong>Folder</strong>: folder.</p>
+             * </li>
+             * <li><p><strong>Account</strong>: member accounts in the resource directory.</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>Folder</p>
              */
             public Builder memberType(String memberType) {
                 this.memberType = memberType;
@@ -275,7 +315,14 @@ public class ListIpamMembersResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The status of the member managed by the IPAM trusted service. Valid values:</p>
+             * <ul>
+             * <li><strong>Created</strong>: The member is managed.</li>
+             * <li><strong>Deleted</strong>: The member is removed.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>Created</p>
              */
             public Builder status(String status) {
                 this.status = status;

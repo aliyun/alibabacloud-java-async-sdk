@@ -54,7 +54,10 @@ public class RemoveIpamMembersResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3F814C37-B032-5477-AF5A-2925D0593CD4</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

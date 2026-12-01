@@ -119,7 +119,7 @@ public class ListIpamPoolAllocationsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of entries returned.</p>
+         * <p>The number of entries returned for the paginated query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -130,7 +130,7 @@ public class ListIpamPoolAllocationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The IDs of the instances to which CIDR blocks are allocated from the IPAM pool.</p>
+         * <p>The list of CIDR allocations of the IPAM pool.</p>
          */
         public Builder ipamPoolAllocations(java.util.List<IpamPoolAllocations> ipamPoolAllocations) {
             this.ipamPoolAllocations = ipamPoolAllocations;
@@ -138,7 +138,7 @@ public class ListIpamPoolAllocationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -149,10 +149,10 @@ public class ListIpamPoolAllocationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>The token for the next query. Valid values:</p>
          * <ul>
-         * <li>If <strong>NextToken</strong> is empty, no next page exists.</li>
-         * <li>If a value of <strong>NextToken</strong> is returned, the value indicates the token that is used for the next query.</li>
+         * <li>If <strong>NextToken</strong> is empty, no subsequent query is available.</li>
+         * <li>If <strong>NextToken</strong> has a return value, the value indicates the token for the next query.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -175,7 +175,7 @@ public class ListIpamPoolAllocationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries that meet the request conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -398,7 +398,7 @@ public class ListIpamPoolAllocationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance was created.</p>
+             * <p>The time when the instance was created. The time follows the ISO 8601 standard in the UTC time zone.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-05-19T08:59:18Z</p>
@@ -409,7 +409,7 @@ public class ListIpamPoolAllocationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the allocation.</p>
+             * <p>The description of the CIDR allocation of the IPAM pool.</p>
              * 
              * <strong>example:</strong>
              * <p>test description</p>
@@ -420,7 +420,7 @@ public class ListIpamPoolAllocationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the instance to which CIDR blocks are allocated from the IPAM pool.</p>
+             * <p>The instance ID of the CIDR block that you allocate from the IPAM pool.</p>
              * 
              * <strong>example:</strong>
              * <p>ipam-pool-alloc-112za33e4****</p>
@@ -431,7 +431,7 @@ public class ListIpamPoolAllocationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the allocation.</p>
+             * <p>The name of the CIDR allocation of the IPAM pool.</p>
              * 
              * <strong>example:</strong>
              * <p>test name</p>
@@ -442,7 +442,7 @@ public class ListIpamPoolAllocationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the IPAM pool.</p>
+             * <p>The instance ID of the IPAM pool.</p>
              * 
              * <strong>example:</strong>
              * <p>ipam-pool-6rcq3tobayc20t****</p>
@@ -453,7 +453,10 @@ public class ListIpamPoolAllocationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID of the resource.</p>
+             * <p>The region of the IPAM pool to which the CIDR allocation belongs.</p>
+             * <blockquote>
+             * <p>If the IPAM pool to which the CIDR allocation belongs has a region attribute, this value is the region of the IPAM pool. If the IPAM pool does not have a region attribute, this value is the hosted region of the IPAM.</p>
+             * </blockquote>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -475,7 +478,7 @@ public class ListIpamPoolAllocationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Alibaba Cloud account to which the resource belongs.</p>
+             * <p>The ID of the Alibaba Cloud account that has resource ownership.</p>
              * 
              * <strong>example:</strong>
              * <p>132193271328****</p>
@@ -486,7 +489,7 @@ public class ListIpamPoolAllocationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The effective region ID of the resource.</p>
+             * <p>The ID of the region where the resource takes effect.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -499,9 +502,9 @@ public class ListIpamPoolAllocationsResponseBody extends TeaModel {
             /**
              * <p>The type of the resource to which the CIDR block is allocated. Valid values:</p>
              * <ul>
-             * <li><strong>VPC</strong></li>
-             * <li><strong>IpamPool</strong></li>
-             * <li><strong>Custom</strong></li>
+             * <li><strong>VPC</strong>: The resource is a VPC.</li>
+             * <li><strong>IpamPool</strong>: The resource is a subpool.</li>
+             * <li><strong>Custom</strong>: The resource is a custom reserved CIDR block.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -526,8 +529,8 @@ public class ListIpamPoolAllocationsResponseBody extends TeaModel {
             /**
              * <p>The status of the instance. Valid values:</p>
              * <ul>
-             * <li><strong>Created</strong></li>
-             * <li><strong>Deleted</strong></li>
+             * <li><strong>Created</strong>: The instance is created.</li>
+             * <li><strong>Deleted</strong>: The instance is deleted.</li>
              * </ul>
              * 
              * <strong>example:</strong>

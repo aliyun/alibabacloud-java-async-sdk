@@ -119,7 +119,7 @@ public class ListIpamResourceDiscoveriesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The maximum number of entries on each page.</p>
+         * <p>The number of entries returned for the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -130,7 +130,7 @@ public class ListIpamResourceDiscoveriesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of resource discovery instances.</p>
+         * <p>The resource discovery instances.</p>
          */
         public Builder ipamResourceDiscoveries(java.util.List<IpamResourceDiscoveries> ipamResourceDiscoveries) {
             this.ipamResourceDiscoveries = ipamResourceDiscoveries;
@@ -138,7 +138,7 @@ public class ListIpamResourceDiscoveriesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries on each page. Valid values: 1 to 100. Default value: 10.</p>
+         * <p>The maximum number of entries to return for a single request. Valid values: 1 to 100. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -149,10 +149,10 @@ public class ListIpamResourceDiscoveriesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>The pagination token for the next query. Valid values:</p>
          * <ul>
-         * <li>If <strong>NextToken</strong> is empty, there is no next page.</li>
-         * <li>If a value of <strong>NextToken</strong> is returned, it indicates the token that is used for the next query.</li>
+         * <li>If <strong>NextToken</strong> is empty, no subsequent query is available.</li>
+         * <li>If <strong>NextToken</strong> returns a value, the value indicates the token for the next query.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -175,7 +175,7 @@ public class ListIpamResourceDiscoveriesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -455,7 +455,7 @@ public class ListIpamResourceDiscoveriesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the resource was discovered.</p>
+             * <p>The time when the resource discovery was created. The time is displayed in the ISO 8601 standard in the UTC time zone.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-07-01T02:05:23Z</p>
@@ -477,7 +477,7 @@ public class ListIpamResourceDiscoveriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of resource discovery instance.</p>
+             * <p>The instance ID of the resource discovery.</p>
              * 
              * <strong>example:</strong>
              * <p>ipam-res-disco-jt5f2af2u6nk2z321****</p>
@@ -501,11 +501,11 @@ public class ListIpamResourceDiscoveriesResponseBody extends TeaModel {
             /**
              * <p>The status of the resource discovery instance. Valid values:</p>
              * <ul>
-             * <li><strong>Creating</strong></li>
-             * <li><strong>Created</strong></li>
-             * <li><strong>Modifying</strong></li>
-             * <li><strong>Deleting</strong></li>
-             * <li><strong>Deleted</strong></li>
+             * <li><strong>Creating</strong>: The instance is being created.</li>
+             * <li><strong>Created</strong>: The instance is created.</li>
+             * <li><strong>Modifying</strong>: The instance is being modified.</li>
+             * <li><strong>Deleting</strong>: The instance is being deleted.</li>
+             * <li><strong>Deleted</strong>: The instance is deleted.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -517,7 +517,7 @@ public class ListIpamResourceDiscoveriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of resource discovery regions.</p>
+             * <p>The operating regions of the resource discovery.</p>
              */
             public Builder operatingRegionList(java.util.List<String> operatingRegionList) {
                 this.operatingRegionList = operatingRegionList;
@@ -525,7 +525,7 @@ public class ListIpamResourceDiscoveriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud account that owns the resource discovery.</p>
+             * <p>The Alibaba Cloud account ID of the owner of the resource discovery instance.</p>
              * 
              * <strong>example:</strong>
              * <p>1210123456******</p>
@@ -547,7 +547,7 @@ public class ListIpamResourceDiscoveriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the resource group that resource discovery belongs.</p>
+             * <p>The resource group ID of the resource discovery.</p>
              * 
              * <strong>example:</strong>
              * <p>rg-aek2sermdd6****</p>
@@ -558,11 +558,14 @@ public class ListIpamResourceDiscoveriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sharing status of the resource.</p>
+             * <p>The sharing status of the resource discovery.</p>
              * <ul>
-             * <li>If the value is empty, the resource is as an average instance.</li>
-             * <li>If the value is Shared, the resource discovery comes from a shared source.</li>
-             * <li>If the value is Sharing, the resource discovery is being shared.</li>
+             * <li><p>If the value is empty, the resource discovery is a regular instance.</p>
+             * </li>
+             * <li><p>If the value is Shared, the resource discovery is obtained through sharing.</p>
+             * </li>
+             * <li><p>If the value is Sharing, the resource discovery is being shared.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -574,7 +577,7 @@ public class ListIpamResourceDiscoveriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag list.</p>
+             * <p>The tags.</p>
              */
             public Builder tags(java.util.List<Tags> tags) {
                 this.tags = tags;
@@ -582,7 +585,7 @@ public class ListIpamResourceDiscoveriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of resource discovery.</p>
+             * <p>The type of the resource discovery.</p>
              * 
              * <strong>example:</strong>
              * <p>system</p>

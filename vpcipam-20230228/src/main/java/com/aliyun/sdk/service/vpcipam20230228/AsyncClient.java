@@ -20,6 +20,20 @@ public interface AsyncClient extends SdkAutoCloseable {
     }
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Multi-account management in IPAM can only be performed by the IPAM delegated administrator of a resource directory.</li>
+     * <li>The IPAM delegated administrator can select an IPAM instance in only one region for multi-account management. The total number of managed member accounts cannot exceed 1,000.
+     * <notice>When the managed member is of the Folder type, the number of managed member accounts is calculated based on the number of resource directory member accounts contained in the folder.</notice></li>
+     * <li>The types of managed members include Folder and Account:<ul>
+     * <li>Folder: The IPAM delegated administrator can view the IP address usage of all resource directory member accounts under the folder in the region where IPAM takes effect.</li>
+     * <li>Account: The IPAM delegated administrator can view the IP address usage of a specified resource directory account in the region where IPAM takes effect.</li>
+     * </ul>
+     * </li>
+     * <li>Managed members are not allowed to share resource discovery with the IPAM delegated administrator. The IPAM delegated administrator is also not allowed to manage members that have already shared their resource discovery with the administrator.</li>
+     * <li>After the IPAM delegated administrator adds a managed member for the first time, the IPAM trusted service for the resource directory is enabled.</li>
+     * </ul>
+     * 
      * @param request the request parameters of AddIpamMembers  AddIpamMembersRequest
      * @return AddIpamMembersResponse
      */
@@ -27,14 +41,14 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  Before you provision a CIDR block, make sure that an IPAM pool is created. You can call the <strong>CreateIpamPool</strong> operation to create an IPAM pool.</p>
      * <ul>
-     * <li>If no CIDR block is provisioned to a parent pool, you cannot provision CIDR blocks to its subpools.</li>
-     * <li>If a CIDR block is provisioned to a parent pool, you can provision CIDR blocks to its subpools and the CIDR blocks must be subsets of the CIDR block provisioned to the parent pool.</li>
-     * <li>If a CIDR block is provisioned to a parent pool and allocations are created, CIDR blocks provisioned to its subpools cannot overlap with existing allocated CIDR blocks.</li>
-     * <li>You can provision CIDR blocks to a pool only in the region where the IPAM is hosted.</li>
-     * <li>CIDR blocks provisioned to an IPAM pool cannot overlap with the CIDR blocks provisioned to other pools in the same scope.</li>
-     * <li>A maximum of 1 CIDR block can be provisioned to a public IPv6 top-level pool, while up to 50 CIDR blocks can be provisioned to other types of address pools.</li>
+     * <li>Before provisioning a CIDR block, ensure that you have created an IPAM pool. You can call <strong>CreateIpamPool</strong> to create a pool.</li>
+     * <li>If the parent pool does not have a provisioned CIDR block, you cannot provision a CIDR block for the child pool.</li>
+     * <li>If the parent pool has a provisioned CIDR block, you can provision a CIDR block for the child pool. The provisioned CIDR block must be a subset of the CIDR block provisioned for the parent pool.</li>
+     * <li>If the parent pool has a provisioned CIDR block and a CIDR allocation, the CIDR block provisioned for the child pool cannot conflict with the existing CIDR allocation.</li>
+     * <li>Requests to provision a CIDR block for a pool must be initiated from the IPAM hosted region.</li>
+     * <li>The CIDR block provisioned for an IPAM pool cannot conflict with the CIDR blocks provisioned for other pools within the same scope.</li>
+     * <li>The number of CIDR blocks that can be provisioned for a pool is limited. By default, a public IPv6 top-level pool supports up to 1 CIDR block, and other types of pools support up to 50 CIDR blocks.</li>
      * </ul>
      * 
      * @param request the request parameters of AddIpamPoolCidr  AddIpamPoolCidrRequest
@@ -44,7 +58,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  The specified resource discovery instance can only be associated with one IPAM instance and associations cannot be duplicated.</p>
+     * <ul>
+     * <li>A specified resource discovery instance and an IPAM instance can have only one association. Duplicate associations are not allowed.</li>
+     * </ul>
      * 
      * @param request the request parameters of AssociateIpamResourceDiscovery  AssociateIpamResourceDiscoveryRequest
      * @return AssociateIpamResourceDiscoveryResponse
@@ -59,12 +75,13 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>You can create only one IPAM with each Alibaba Cloud account in each region.</li>
-     * <li>Only IPv4 IP addresses can be allocated.</li>
+     * <li>Each Alibaba Cloud account can create only one IPAM instance in each region.</li>
+     * <li>Currently, IPAM supports only the allocation of IPv4 addresses.</li>
      * <li>When you create an IPAM instance:<ul>
-     * <li>If there is no custom resource discovery in the region, the system creates a default resource discovery associated with the IPAM instance.</li>
-     * <li>If there is a custom resource discovery in the region, the system converts it to a default resource discovery and associates it with the IPAM instance.</li>
+     * <li>If no custom resource discovery instance exists in the current region, the system automatically creates a default resource discovery instance and associates it with the IPAM instance.</li>
+     * <li>If a custom resource discovery instance already exists in the current region, the system converts it into a default resource discovery instance and associates it with the IPAM instance.</li>
      * </ul>
      * </li>
      * </ul>
@@ -76,7 +93,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The number of public IPv6 IPAM top pool for a specific ISP that a user is allowed to create per region is limited to 1.</p>
+     * <ul>
+     * <li>By default, you can create a maximum of one public IPv6 top-level pool for each ISP type in each region.</li>
+     * </ul>
      * 
      * @param request the request parameters of CreateIpamPool  CreateIpamPoolRequest
      * @return CreateIpamPoolResponse
@@ -85,11 +104,11 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  Before you reserve a custom CIDR block, make sure that an IPAM pool is created and CIDR blocks are added to the pool. You can call <strong>CreateIpamPool</strong> to create an IPAM pool and call <strong>AddIpamPoolCidr</strong> to add CIDR blocks to the pool.</p>
      * <ul>
-     * <li>When you specify Cidr or CidrMask to reserve a custom CIDR block, the mask must fall within the range specified by the IPAM pool.</li>
-     * <li>If the IPAM pool has the region attribute, you must reserve a custom CIDR block in the region to which the IPAM pool belongs.</li>
-     * <li>The custom CIDR block that you want to reserve cannot overlap with existing CIDR blocks created from the IPAM pool.</li>
+     * <li>Before you create a custom reserved CIDR block, ensure that you have created an IPAM pool and added a CIDR block to the pool. You can call the <strong>CreateIpamPool</strong> and <strong>AddIpamPoolCidr</strong> operations to create an IPAM pool and add a CIDR block to the pool, respectively.</li>
+     * <li>When you specify the Cidr or CidrMask parameter to create a custom reserved CIDR block, the corresponding mask must fall within the range specified for the IPAM pool.</li>
+     * <li>If the IPAM pool has a region attribute, the request to create a custom reserved CIDR block must be initiated from the region where the pool resides.</li>
+     * <li>The custom reserved CIDR block to be created must not conflict with existing CIDR allocations in the IPAM pool.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateIpamPoolAllocation  CreateIpamPoolAllocationRequest
@@ -99,9 +118,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  Each Alibaba Cloud account can create only one resource discovery instance in each region.</p>
      * <ul>
-     * <li>You can create only custom resource discovery instances.</li>
+     * <li>Each Alibaba Cloud account supports only one resource discovery instance per region.</li>
+     * <li>This API operation only supports creating custom resource discovery instances.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateIpamResourceDiscovery  CreateIpamResourceDiscoveryRequest
@@ -117,10 +136,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Prerequisites</h2>
+     * <h2>Before you begin</h2>
      * <ul>
-     * <li>Before you delete an IPAM, make sure that all IPAM pools of the IPAM are deleted. You can call <strong>DeleteIpamPool</strong> to delete IPAM pools.</li>
-     * <li>Before you delete an IPAM, make sure that all IPAM scopes of the IPAM are deleted. You can call <strong>DeleteIpamScope</strong> to delete IPAM scopes.</li>
+     * <li>Before deleting an IPAM instance, ensure that all IPAM pools under the IPAM instance are deleted. You can call the <strong>DeleteIpamPool</strong> operation to delete IPAM pools.</li>
+     * <li>Before deleting an IPAM instance, ensure that all newly created IPAM scopes under the IPAM instance are deleted. You can call the <strong>DeleteIpamScope</strong> operation to delete IPAM scopes.</li>
+     * <li>Before deleting an IPAM instance, ensure that the default resource discovery instance under the IPAM instance is not shared.</li>
+     * <li>Before deleting an IPAM instance, ensure that no shared resource discovery instances are associated with the IPAM instance.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteIpam  DeleteIpamRequest
@@ -130,11 +151,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Usage notes</h3>
+     * <h3>Usage notes</h3>
      * <ul>
-     * <li>Before you delete a parent pool, make sure that all subpools of the parent pool are deleted.</li>
-     * <li>If an effective region is specified for a parent pool and IP addresses are allocated from the parent pool, you cannot delete the parent pool.</li>
-     * <li>If an effective region is specified for a subpool and IP addresses are allocated from the subpool, you cannot delete the subpool.</li>
+     * <li>Before deleting a parent pool, ensure that all subpools under the parent pool have been deleted.</li>
+     * <li>You cannot delete a parent pool if an effective region is configured for the parent pool and the parent pool has allocated IP addresses.</li>
+     * <li>You cannot delete a subpool if an effective region is configured for the subpool and the subpool has allocated IP addresses.</li>
+     * <li>You cannot delete a pool if the pool is shared.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteIpamPool  DeleteIpamPoolRequest
@@ -150,11 +172,11 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  If CIDR blocks are provisioned to a parent pool and its subpools, you must first delete the CIDR blocks provisioned to the subpools before you delete the ones provisioned to the parent pool.</p>
      * <ul>
-     * <li>If CIDR blocks are provisioned only to the parent pool, directly delete them.</li>
-     * <li>If CIDR blocks are allocated from provisioned ones, you must first delete the allocated CIDR blocks before you delete the provisioned ones.</li>
-     * <li>You can delete CIDR blocks provisioned to an IPAM pool only in the region where the IPAM is hosted.</li>
+     * <li>If CIDR blocks are preset in both the parent pool and the child pool, you must delete the CIDR block from the child pool before you delete the CIDR block from the parent pool.</li>
+     * <li>If a CIDR block is preset only in the parent pool, you can directly delete the CIDR block from the parent pool.</li>
+     * <li>If allocations are created under the preset CIDR block, you must delete the allocations before you delete the CIDR block.</li>
+     * <li>Requests to delete a preset CIDR block from an IPAM pool must be initiated from the IPAM hosted region.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteIpamPoolCidr  DeleteIpamPoolCidrRequest
@@ -164,7 +186,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  If a resource discovery instance is shared, it cannot be deleted.</p>
+     * <ul>
+     * <li>You cannot delete a resource discovery instance that is shared.</li>
+     * </ul>
      * 
      * @param request the request parameters of DeleteIpamResourceDiscovery  DeleteIpamResourceDiscoveryRequest
      * @return DeleteIpamResourceDiscoveryResponse
@@ -173,10 +197,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Usage notes</h3>
+     * <h3>Usage notes</h3>
      * <ul>
-     * <li>You cannot delete the private scope and public scope created by the system.</li>
-     * <li>Before you delete an IPAM scope, make sure that all pools within the scope are deleted. You can call <strong>DeleteIpamPool</strong> to delete IPAM pools.</li>
+     * <li>You cannot delete the two default IPAM scopes created by the system.</li>
+     * <li>Before you delete a custom IPAM scope, make sure that all IPAM pools in the scope are deleted. You can call the <strong>DeleteIpamPool</strong> operation to delete IPAM pools.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteIpamScope  DeleteIpamScopeRequest
@@ -209,6 +233,17 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetVpcIpamServiceStatusResponse> getVpcIpamServiceStatus(GetVpcIpamServiceStatusRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Supported query combinations:</p>
+     * <ul>
+     * <li><code>VpcId</code> only</li>
+     * <li><code>VSwitchId</code> only</li>
+     * <li><code>VpcId</code> + <code>VSwitchId</code></li>
+     * <li><code>VpcId</code> + <code>CidrBlock</code></li>
+     * <li><code>VSwitchId</code> + <code>CidrBlock</code></li>
+     * <li><code>VpcId</code> + <code>VSwitchId</code> + <code>CidrBlock</code></li>
+     * </ul>
+     * 
      * @param request the request parameters of ListIpamDiscoveredIpAddresses  ListIpamDiscoveredIpAddressesRequest
      * @return ListIpamDiscoveredIpAddressesResponse
      */
@@ -276,12 +311,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Usage notes</h3>
+     * <h3>Usage notes</h3>
      * <ul>
-     * <li>You must specify <strong>ResourceId.N</strong> or <strong>Tag.N</strong> that consists of <strong>Tag.N.Key</strong> and <strong>Tag.N.Value</strong> in the request to specify the object that you want to query.</li>
-     * <li><strong>Tag.N</strong> is a resource tag that consists of a key-value pair. If you specify only <strong>Tag.N.Key</strong>, all tag values that are associated with the specified key are returned. If you specify only <strong>Tag.N.Value</strong>, an error message is returned.</li>
-     * <li>If you specify <strong>Tag.N</strong> and <strong>ResourceId.N</strong> to filter tags, <strong>ResourceId.N</strong> must match all specified key-value pairs.</li>
-     * <li>If you specify multiple key-value pairs, resources that contain these key-value pairs are returned.</li>
+     * <li>You must specify at least <strong>ResourceId.N</strong> or <strong>Tag.N</strong> (<strong>Tag.N.Key</strong> and <strong>Tag.N.Value</strong>) in a request to identify the resources to query.</li>
+     * <li><strong>Tag.N</strong> is a resource tag that consists of a key-value pair. If you specify only <strong>Tag.N.Key</strong>, all tag values associated with the tag key are returned. An error is returned if you specify only <strong>Tag.N.Value</strong>.</li>
+     * <li>If you specify both <strong>Tag.N</strong> and <strong>ResourceId.N</strong>, the query returns only the resources that are specified by <strong>ResourceId.N</strong> and are associated with all the specified tag key-value pairs.</li>
+     * <li>If you specify multiple tag key-value pairs, the query returns only resources that are associated with all the specified key-value pairs.</li>
      * </ul>
      * 
      * @param request the request parameters of ListTagResources  ListTagResourcesRequest
@@ -296,6 +331,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<OpenVpcIpamServiceResponse> openVpcIpamService(OpenVpcIpamServiceRequest request);
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>After the IPAM delegated administrator removes the last managed member, the IPAM trusted service for the resource directory is disabled.</li>
+     * </ul>
+     * 
      * @param request the request parameters of RemoveIpamMembers  RemoveIpamMembersRequest
      * @return RemoveIpamMembersResponse
      */
@@ -323,6 +363,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UntagResourcesResponse> untagResources(UntagResourcesRequest request);
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>The managed region of an IPAM instance cannot be removed.</li>
+     * </ul>
+     * 
      * @param request the request parameters of UpdateIpam  UpdateIpamRequest
      * @return UpdateIpamResponse
      */
@@ -342,9 +387,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  You can add or remove effective regions only for custom resource discovery instances.</p>
      * <ul>
-     * <li>When removing effective regions from a resource discovery instance, the hosted region cannot be included.</li>
+     * <li>You can add or remove operating regions only for custom resource discovery instances.</li>
+     * <li>When you remove an operating region from a resource discovery instance, you cannot remove the managed region of the resource discovery instance.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateIpamResourceDiscovery  UpdateIpamResourceDiscoveryRequest

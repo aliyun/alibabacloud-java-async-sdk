@@ -67,7 +67,7 @@ public class CreateIpamPoolResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the IPAM pool.</p>
+         * <p>The instance ID of the IPAM pool.</p>
          * 
          * <strong>example:</strong>
          * <p>ipam-pool-6rcq3tobayc20t****</p>

@@ -93,7 +93,7 @@ public class CreateIpamPoolAllocationResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The custom reserved CIDR block.</p>
+         * <p>The created custom reserved CIDR block.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.1.0/24</p>
@@ -104,7 +104,7 @@ public class CreateIpamPoolAllocationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the custom reserved CIDR block.</p>
+         * <p>The instance ID of the created custom reserved CIDR block.</p>
          * 
          * <strong>example:</strong>
          * <p>ipam-pool-alloc-112za33e4****</p>

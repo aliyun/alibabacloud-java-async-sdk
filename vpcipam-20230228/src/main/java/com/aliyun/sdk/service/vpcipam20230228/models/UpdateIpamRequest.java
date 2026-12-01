@@ -215,7 +215,7 @@ public class UpdateIpamRequest extends Request {
         } 
 
         /**
-         * <p>The effective region that you want to add.</p>
+         * <p>The list of operating regions to add to the IPAM.</p>
          */
         public Builder addOperatingRegion(java.util.List<String> addOperatingRegion) {
             this.putQueryParameter("AddOperatingRegion", addOperatingRegion);
@@ -224,9 +224,9 @@ public class UpdateIpamRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. ClientToken can contain only ASCII characters.</p>
          * <blockquote>
-         * <p> If you do not specify this parameter, the system automatically uses the request ID as the client token. The request ID may be different for each request.</p>
+         * <p>If you do not specify this parameter, the system automatically uses the request ID as the client token. The request ID for each request is unique.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -239,10 +239,12 @@ public class UpdateIpamRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to perform only a dry run, without performing the actual request. Valid values:</p>
+         * <p>Specifies whether to perform a dry run. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</li>
-         * <li><strong>false</strong> (default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.</li>
+         * <li><p><strong>true</strong>: Performs a dry run. The system checks the required parameters, request format, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</p>
+         * </li>
+         * <li><p><strong>false</strong> (default): Sends the request. If the request passes the check, a 2xx HTTP status code is returned and the IPAM instance is modified.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -255,8 +257,8 @@ public class UpdateIpamRequest extends Request {
         }
 
         /**
-         * <p>The description of the IPAM.</p>
-         * <p>It must be 2 to 256 characters in length and must start with a letter. It cannot start with <code>http://</code> or <code>https://</code>. The default value is empty.</p>
+         * <p>The description of the IPAM. The description must be 1 to 256 characters in length and must start with a letter or a Chinese character. It cannot start with <code>http://</code> or <code>https://</code>. If you do not specify this parameter, the description is empty.</p>
+         * <p>It must be 1 to 256 characters in length and start with a letter or a Chinese character, but cannot start with <code>http://</code> or <code>https://</code>. The default value is empty.</p>
          * 
          * <strong>example:</strong>
          * <p>test description</p>
@@ -268,7 +270,7 @@ public class UpdateIpamRequest extends Request {
         }
 
         /**
-         * <p>The ID of the IPAM.</p>
+         * <p>The instance ID of the IPAM.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -281,8 +283,8 @@ public class UpdateIpamRequest extends Request {
         }
 
         /**
-         * <p>The name of the IPAM.</p>
-         * <p>It must be 1 to 128 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
+         * <p>The name of the IPAM. The name must be 1 to 128 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
+         * <p>The value must be 1 to 128 characters long and cannot start with <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -312,7 +314,7 @@ public class UpdateIpamRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region where the IPAM instance is hosted. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The ID of the hosted region. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to get the region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -325,7 +327,7 @@ public class UpdateIpamRequest extends Request {
         }
 
         /**
-         * <p>The effective region that you want to remove.</p>
+         * <p>The list of operating regions to remove from the IPAM.</p>
          */
         public Builder removeOperatingRegion(java.util.List<String> removeOperatingRegion) {
             this.putQueryParameter("RemoveOperatingRegion", removeOperatingRegion);

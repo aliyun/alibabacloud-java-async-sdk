@@ -133,7 +133,7 @@ public class ListIpamDiscoveredResourceRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the resource discovery instance.</p>
+         * <p>The instance ID of the resource discovery.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -146,7 +146,7 @@ public class ListIpamDiscoveredResourceRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries on each page. Valid values: 1 to 100. Default value: 10.</p>
+         * <p>The maximum number of entries to return for a single request. Valid values: 1 to 100. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -158,10 +158,10 @@ public class ListIpamDiscoveredResourceRequest extends Request {
         }
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>The token for the next query. Valid values:</p>
          * <ul>
-         * <li>You do not need to specify this parameter for the first request.</li>
-         * <li>You must specify the token that is obtained from the previous query as the value of <strong>NextToken</strong>.</li>
+         * <li>You do not need to specify this parameter for the first query or when no subsequent queries are required.</li>
+         * <li>If a subsequent query is required, set this parameter to the <strong>NextToken</strong> value returned from the previous API call.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -174,8 +174,8 @@ public class ListIpamDiscoveredResourceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the hosted region of the IPAM pool.</p>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region list.</p>
+         * <p>The hosted region ID of the resource discovery instance.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -188,7 +188,7 @@ public class ListIpamDiscoveredResourceRequest extends Request {
         }
 
         /**
-         * <p>The region where resource discovery is performed.</p>
+         * <p>The operation region for resource discovery.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -203,8 +203,10 @@ public class ListIpamDiscoveredResourceRequest extends Request {
         /**
          * <p>The resource type. Valid values:</p>
          * <ul>
-         * <li><strong>VPC</strong></li>
-         * <li><strong>VSwitch</strong></li>
+         * <li><p><strong>VPC</strong>: VPC</p>
+         * </li>
+         * <li><p><strong>VSwitch</strong>: vSwitch</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

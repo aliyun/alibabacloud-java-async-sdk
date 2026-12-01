@@ -117,9 +117,9 @@ public class ListIpamPoolCidrsRequest extends Request {
         } 
 
         /**
-         * <p>The provisioned CIDR block that you want to query.</p>
+         * <p>The provisioned CIDR block to query.</p>
          * <blockquote>
-         * <p> Only IPv4 CIDR blocks are supported.</p>
+         * <p>Currently, only IPv4 CIDR blocks are supported.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -132,7 +132,7 @@ public class ListIpamPoolCidrsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the IPAM pool.</p>
+         * <p>The instance ID of the IPAM pool.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -145,7 +145,7 @@ public class ListIpamPoolCidrsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: <strong>1</strong> to <strong>100</strong>. Default value: <strong>10</strong>.</p>
+         * <p>The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -157,10 +157,10 @@ public class ListIpamPoolCidrsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>The token for the next query. Valid values:</p>
          * <ul>
-         * <li>If <strong>NextToken</strong> is empty, no next page exists.</li>
-         * <li>If a value of <strong>NextToken</strong> is returned, the value indicates the token that is used for the next query.</li>
+         * <li>If <strong>NextToken</strong> is empty, no next query is available.</li>
+         * <li>If <strong>NextToken</strong> returns a value, the value is the token used to start the next query.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -173,8 +173,8 @@ public class ListIpamPoolCidrsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region where the IPAM instance is hosted.</p>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The ID of the hosted region for IPAM.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to obtain the region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

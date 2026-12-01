@@ -145,9 +145,10 @@ public class ListIpamPoolAllocationsRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to query allocations by specifying allocated CIDR blocks.</p>
-         * <p>**</p>
-         * <p><strong>Usage notes</strong> Only IPv4 CIDR blocks are supported.</p>
+         * <p>The allocated CIDR block used to query allocation information.</p>
+         * <blockquote>
+         * <p>Currently, only IPv4 CIDR blocks are supported.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>192.168.1.0/24</p>
@@ -159,7 +160,7 @@ public class ListIpamPoolAllocationsRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the instances to which CIDR blocks are allocated from the IPAM pool.</p>
+         * <p>The list of instance IDs of the CIDR blocks that you allocate from the IPAM pool.</p>
          */
         public Builder ipamPoolAllocationIds(java.util.List<String> ipamPoolAllocationIds) {
             this.putQueryParameter("IpamPoolAllocationIds", ipamPoolAllocationIds);
@@ -168,7 +169,8 @@ public class ListIpamPoolAllocationsRequest extends Request {
         }
 
         /**
-         * <p>The name of  allocations.</p>
+         * <p>The name of the CIDR allocation of the IPAM pool.</p>
+         * <p>The name must be 1 to 128 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>test name</p>
@@ -180,7 +182,7 @@ public class ListIpamPoolAllocationsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the IPAM pool.</p>
+         * <p>The instance ID of the IPAM pool.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -193,7 +195,7 @@ public class ListIpamPoolAllocationsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: <strong>1</strong> to <strong>100</strong>. Default value: <strong>10</strong>.</p>
+         * <p>The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -205,10 +207,10 @@ public class ListIpamPoolAllocationsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>The token for the next query. Valid values:</p>
          * <ul>
-         * <li>If <strong>NextToken</strong> is empty, no next page exists.</li>
-         * <li>If a value of <strong>NextToken</strong> is returned, the value indicates the token that is used for the next query.</li>
+         * <li>If <strong>NextToken</strong> is empty, no subsequent query is available.</li>
+         * <li>If <strong>NextToken</strong> has a return value, the value indicates the token for the next query.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -221,8 +223,10 @@ public class ListIpamPoolAllocationsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region where you want to perform the operation.</p>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The region of the IPAM pool to which the CIDR allocation belongs.</p>
+         * <blockquote>
+         * <p>If the IPAM pool to which the CIDR allocation belongs has a region attribute, this value is the region of the IPAM pool. If the IPAM pool does not have a region attribute, this value is the hosted region of the IPAM.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

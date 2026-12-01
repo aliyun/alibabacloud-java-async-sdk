@@ -119,7 +119,7 @@ public class ListIpamPoolCidrsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of entries returned.</p>
+         * <p>The number of entries returned for a paginated query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -130,7 +130,7 @@ public class ListIpamPoolCidrsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The IDs of IPAM pools.</p>
+         * <p>The list of provisioned CIDR blocks for the IPAM pool.</p>
          */
         public Builder ipamPoolCidrs(java.util.List<IpamPoolCidrs> ipamPoolCidrs) {
             this.ipamPoolCidrs = ipamPoolCidrs;
@@ -138,7 +138,7 @@ public class ListIpamPoolCidrsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -149,10 +149,10 @@ public class ListIpamPoolCidrsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>The token for the next query. Valid values:</p>
          * <ul>
-         * <li>If <strong>NextToken</strong> is empty, no next page exists.</li>
-         * <li>If a value of <strong>NextToken</strong> is returned, the value indicates the token that is used for the next query.</li>
+         * <li>If <strong>NextToken</strong> is empty, no next query is available.</li>
+         * <li>If <strong>NextToken</strong> returns a value, the value is the token used to start the next query.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -175,7 +175,7 @@ public class ListIpamPoolCidrsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of queried entries.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -268,7 +268,7 @@ public class ListIpamPoolCidrsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the IPAM pool.</p>
+             * <p>The instance ID of the IPAM pool.</p>
              * 
              * <strong>example:</strong>
              * <p>ipam-pool-6rcq3tobayc20t****</p>
@@ -279,10 +279,10 @@ public class ListIpamPoolCidrsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the CIDR block provisioned to the IPAM pool. Valid values:</p>
+             * <p>The instance status of the provisioned CIDR block for the IPAM pool. Valid values:</p>
              * <ul>
-             * <li><strong>Created</strong></li>
-             * <li><strong>Deleted</strong></li>
+             * <li><strong>Created</strong>: The creation is complete.</li>
+             * <li><strong>Deleted</strong>: The CIDR block is deleted.</li>
              * </ul>
              * 
              * <strong>example:</strong>

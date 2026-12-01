@@ -119,7 +119,10 @@ public class ListIpamDiscoveredIpAddressesResponseBody extends TeaModel {
         } 
 
         /**
-         * Count.
+         * <p>The number of entries returned on the current page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder count(Integer count) {
             this.count = count;
@@ -127,7 +130,7 @@ public class ListIpamDiscoveredIpAddressesResponseBody extends TeaModel {
         }
 
         /**
-         * IpamDiscoveredIpAddresses.
+         * <p>Details of the used IP addresses.</p>
          */
         public Builder ipamDiscoveredIpAddresses(java.util.List<IpamDiscoveredIpAddresses> ipamDiscoveredIpAddresses) {
             this.ipamDiscoveredIpAddresses = ipamDiscoveredIpAddresses;
@@ -135,7 +138,10 @@ public class ListIpamDiscoveredIpAddressesResponseBody extends TeaModel {
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries to return per page. Valid values: 1 to 200. Default value: 100.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.maxResults = maxResults;
@@ -143,7 +149,16 @@ public class ListIpamDiscoveredIpAddressesResponseBody extends TeaModel {
         }
 
         /**
-         * NextToken.
+         * <p>The pagination token. Use this token in a subsequent request to retrieve the next page of results. Valid values:</p>
+         * <ul>
+         * <li><p>Empty: All results have been returned.</p>
+         * </li>
+         * <li><p>If <strong>NextToken</strong> has a value, it is the token for the next page of results.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>FFmyTO70tTpLG6I3FmYAXGKPd****</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -151,7 +166,10 @@ public class ListIpamDiscoveredIpAddressesResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>9F8315CB-560E-5F1E-B069-6E44B440CAF8</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +177,10 @@ public class ListIpamDiscoveredIpAddressesResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of entries that match the query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1000</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -290,7 +311,10 @@ public class ListIpamDiscoveredIpAddressesResponseBody extends TeaModel {
             } 
 
             /**
-             * IpAddress.
+             * <p>The IP address in use.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>192.168.10.40/32</p>
              */
             public Builder ipAddress(String ipAddress) {
                 this.ipAddress = ipAddress;
@@ -298,7 +322,13 @@ public class ListIpamDiscoveredIpAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * IpVersion.
+             * <p>The IP version. Valid value:</p>
+             * <ul>
+             * <li><strong>IPv4</strong>: Indicates the IPv4 protocol.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>IPv4</p>
              */
             public Builder ipVersion(String ipVersion) {
                 this.ipVersion = ipVersion;
@@ -306,7 +336,10 @@ public class ListIpamDiscoveredIpAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceId.
+             * <p>The resource ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>eni-bp1001jpjhzmgc5m****</p>
              */
             public Builder resourceId(String resourceId) {
                 this.resourceId = resourceId;
@@ -314,7 +347,10 @@ public class ListIpamDiscoveredIpAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceRegionId.
+             * <p>The ID of the region in which the resource resides.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-shenzhen</p>
              */
             public Builder resourceRegionId(String resourceRegionId) {
                 this.resourceRegionId = resourceRegionId;
@@ -322,7 +358,10 @@ public class ListIpamDiscoveredIpAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceServiceType.
+             * <p>The cloud service to which the resource belongs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ENI</p>
              */
             public Builder resourceServiceType(String resourceServiceType) {
                 this.resourceServiceType = resourceServiceType;
@@ -330,7 +369,10 @@ public class ListIpamDiscoveredIpAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * VSwitchId.
+             * <p>The vSwitch ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vsw-bp1bmwg5u07e1l3q0is4w</p>
              */
             public Builder vSwitchId(String vSwitchId) {
                 this.vSwitchId = vSwitchId;
@@ -338,7 +380,10 @@ public class ListIpamDiscoveredIpAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * VpcId.
+             * <p>The VPC ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vpc-bp1fjfnrg3av6zb9e****</p>
              */
             public Builder vpcId(String vpcId) {
                 this.vpcId = vpcId;

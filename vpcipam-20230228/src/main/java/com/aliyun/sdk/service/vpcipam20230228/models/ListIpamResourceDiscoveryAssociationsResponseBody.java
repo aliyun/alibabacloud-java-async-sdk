@@ -119,7 +119,7 @@ public class ListIpamResourceDiscoveryAssociationsResponseBody extends TeaModel 
         } 
 
         /**
-         * <p>The number of entries on each page.</p>
+         * <p>The number of entries returned on the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -130,7 +130,7 @@ public class ListIpamResourceDiscoveryAssociationsResponseBody extends TeaModel 
         }
 
         /**
-         * <p>The list of associations.</p>
+         * <p>A list of association details.</p>
          */
         public Builder ipamResourceDiscoveryAssociations(java.util.List<IpamResourceDiscoveryAssociations> ipamResourceDiscoveryAssociations) {
             this.ipamResourceDiscoveryAssociations = ipamResourceDiscoveryAssociations;
@@ -138,7 +138,7 @@ public class ListIpamResourceDiscoveryAssociationsResponseBody extends TeaModel 
         }
 
         /**
-         * <p>The maximum number of entries on each page. Valid values: 1 to 100. Default value: 10.</p>
+         * <p>The maximum number of entries returned per page. Valid values: 1 to 100. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -149,10 +149,12 @@ public class ListIpamResourceDiscoveryAssociationsResponseBody extends TeaModel 
         }
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>The token to use to retrieve the next page of results. This value is empty when there are no more results to return.</p>
          * <ul>
-         * <li>If <strong>NextToken</strong> is empty, there is no next page.</li>
-         * <li>If a value of <strong>NextToken</strong> is returned, it indicates the token that is used for the next query.</li>
+         * <li><p>If <strong>NextToken</strong> is empty, no subsequent query is needed.</p>
+         * </li>
+         * <li><p>If <strong>NextToken</strong> is not empty, its value is the token to start the next query.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -175,7 +177,7 @@ public class ListIpamResourceDiscoveryAssociationsResponseBody extends TeaModel 
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries that match the query criteria.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -296,7 +298,7 @@ public class ListIpamResourceDiscoveryAssociationsResponseBody extends TeaModel 
             } 
 
             /**
-             * <p>The ID of the IPAM.</p>
+             * <p>The ID of the IPAM instance.</p>
              * 
              * <strong>example:</strong>
              * <p>ipam-ccxbnsbhew0d6t****</p>
@@ -307,7 +309,7 @@ public class ListIpamResourceDiscoveryAssociationsResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The ID of resource discovery instance.</p>
+             * <p>The ID of the resource discovery instance.</p>
              * 
              * <strong>example:</strong>
              * <p>ipam-res-disco-jt5f2af2u6nk2z321****</p>
@@ -318,7 +320,7 @@ public class ListIpamResourceDiscoveryAssociationsResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The ID of the Alibaba Cloud account to which the resource discovery belongs.</p>
+             * <p>The ID of the Alibaba Cloud account that owns the resource discovery instance.</p>
              * 
              * <strong>example:</strong>
              * <p>1210123456******</p>
@@ -331,11 +333,16 @@ public class ListIpamResourceDiscoveryAssociationsResponseBody extends TeaModel 
             /**
              * <p>The status of the resource discovery instance. Valid values:</p>
              * <ul>
-             * <li><strong>Creating</strong></li>
-             * <li><strong>Created</strong></li>
-             * <li><strong>Modifying</strong></li>
-             * <li><strong>Deleting</strong></li>
-             * <li><strong>Deleted</strong></li>
+             * <li><p><strong>Creating</strong></p>
+             * </li>
+             * <li><p><strong>Created</strong></p>
+             * </li>
+             * <li><p><strong>Modifying</strong></p>
+             * </li>
+             * <li><p><strong>Deleting</strong></p>
+             * </li>
+             * <li><p><strong>Deleted</strong></p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -347,10 +354,12 @@ public class ListIpamResourceDiscoveryAssociationsResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The type of resource discovery. Valid values:</p>
+             * <p>The type of the resource discovery. Valid values:</p>
              * <ul>
-             * <li><strong>system</strong>: default resource discovery created by the system.</li>
-             * <li><strong>custom</strong>: custom resource discovery created by users.</li>
+             * <li><p><strong>system</strong>: a default resource discovery that is automatically created by the system.</p>
+             * </li>
+             * <li><p><strong>custom</strong>: a custom resource discovery that is created by a user.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -362,10 +371,12 @@ public class ListIpamResourceDiscoveryAssociationsResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The status of the associations. Valid values:</p>
+             * <p>The association status. Valid values:</p>
              * <ul>
-             * <li><strong>Created</strong></li>
-             * <li><strong>Deleted</strong></li>
+             * <li><p><strong>Created</strong></p>
+             * </li>
+             * <li><p><strong>Deleted</strong></p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>

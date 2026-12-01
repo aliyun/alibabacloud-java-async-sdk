@@ -173,7 +173,7 @@ public class ListIpamResourceDiscoveryAssociationsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the IPAM.</p>
+         * <p>The ID of the IPAM instance.</p>
          * 
          * <strong>example:</strong>
          * <p>ipam-ccxbnsbhew0d6t****</p>
@@ -185,7 +185,7 @@ public class ListIpamResourceDiscoveryAssociationsRequest extends Request {
         }
 
         /**
-         * <p>The ID of resource discovery instance.</p>
+         * <p>The ID of the resource discovery instance.</p>
          * 
          * <strong>example:</strong>
          * <p>ipam-res-disco-jt5f2af2u6nk2z321****</p>
@@ -197,7 +197,7 @@ public class ListIpamResourceDiscoveryAssociationsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries on each page. Valid values: 1 to 100. Default value: 10.</p>
+         * <p>The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -209,10 +209,12 @@ public class ListIpamResourceDiscoveryAssociationsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>The token that is used to retrieve the next page of results.</p>
          * <ul>
-         * <li>If this is your first or only query, this parameter is left empty.</li>
-         * <li>If a next query is to be sent, the returned value is the value of NextToken that was returned last time this operation was called.</li>
+         * <li><p>For the first query, leave this parameter empty.</p>
+         * </li>
+         * <li><p>For a subsequent query, set this parameter to the NextToken value returned from the previous response.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -243,7 +245,7 @@ public class ListIpamResourceDiscoveryAssociationsRequest extends Request {
         }
 
         /**
-         * <p>The request region.</p>
+         * <p>The ID of the region.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

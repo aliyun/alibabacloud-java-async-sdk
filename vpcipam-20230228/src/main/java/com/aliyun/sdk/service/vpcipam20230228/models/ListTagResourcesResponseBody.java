@@ -80,10 +80,12 @@ public class ListTagResourcesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>The token that is used for the next query. Valid values:</p>
          * <ul>
-         * <li>If <strong>NextToken</strong> is empty, no next page exists.</li>
-         * <li>If a value of <strong>NextToken</strong> is returned, the value indicates the token that is used for the next query.</li>
+         * <li><p>If <strong>NextToken</strong> is empty, no more results are returned.</p>
+         * </li>
+         * <li><p>If a value is returned for <strong>NextToken</strong>, the value is the token that is used for the next query.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -106,7 +108,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The resources to which the tags are added.</p>
+         * <p>The details of the resources and their tags.</p>
          */
         public Builder tagResources(java.util.List<TagResources> tagResources) {
             this.tagResources = tagResources;
@@ -211,9 +213,12 @@ public class ListTagResourcesResponseBody extends TeaModel {
             /**
              * <p>The resource type. Valid values:</p>
              * <ul>
-             * <li><strong>IPAM</strong></li>
-             * <li><strong>IPAMSCOPE</strong></li>
-             * <li><strong>IPAMPOOL</strong></li>
+             * <li><p><strong>IPAM</strong>: IPAM</p>
+             * </li>
+             * <li><p><strong>IPAMSCOPE</strong>: IPAM scope</p>
+             * </li>
+             * <li><p><strong>IPAMPOOL</strong>: IPAM address pool</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>

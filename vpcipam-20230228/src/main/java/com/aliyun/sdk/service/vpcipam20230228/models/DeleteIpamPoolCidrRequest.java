@@ -118,9 +118,9 @@ public class DeleteIpamPoolCidrRequest extends Request {
         } 
 
         /**
-         * <p>The provisioned CIDR block to be deleted.</p>
+         * <p>The preset CIDR block that you want to delete.</p>
          * <blockquote>
-         * <p> Only IPv4 CIDR blocks are supported.</p>
+         * <p>Only IPv4 CIDR blocks are supported.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -134,9 +134,9 @@ public class DeleteIpamPoolCidrRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, and you must ensure that the token is unique among different requests. The client token can contain only ASCII characters.</p>
          * <blockquote>
-         * <p> If you do not specify this parameter, the system automatically uses the request ID as the client token. The request ID may be different for each request.</p>
+         * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is unique.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -149,10 +149,10 @@ public class DeleteIpamPoolCidrRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to perform only a dry run, without performing the actual request. Valid values:</p>
+         * <p>Specifies whether to perform a dry run for the request. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</li>
-         * <li><strong>false</strong> (default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.</li>
+         * <li><strong>true</strong>: performs a dry run and does not delete the CIDR block from the IPAM pool. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the dry run, an error is returned. If the request passes the dry run, the DryRunOperation error code is returned.</li>
+         * <li><strong>false</strong> (default): sends the actual request. If the request passes the dry run, an HTTP 2xx status code is returned and the CIDR block is deleted.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -165,7 +165,7 @@ public class DeleteIpamPoolCidrRequest extends Request {
         }
 
         /**
-         * <p>The ID of the IPAM pool.</p>
+         * <p>The instance ID of the IPAM pool.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -178,8 +178,8 @@ public class DeleteIpamPoolCidrRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region where the IPAM instance is hosted.</p>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The ID of the IPAM hosted region.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to retrieve the region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

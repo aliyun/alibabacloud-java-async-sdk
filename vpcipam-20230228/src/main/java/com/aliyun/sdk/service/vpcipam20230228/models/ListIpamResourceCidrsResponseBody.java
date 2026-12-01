@@ -119,7 +119,7 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of entries returned.</p>
+         * <p>The number of entries returned for the paginated query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -130,7 +130,7 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of resources in the IPAM pool.</p>
+         * <p>The list of resource information.</p>
          */
         public Builder ipamResourceCidrs(java.util.List<IpamResourceCidrs> ipamResourceCidrs) {
             this.ipamResourceCidrs = ipamResourceCidrs;
@@ -138,7 +138,7 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -149,10 +149,10 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>The pagination token for the next query. Valid values:</p>
          * <ul>
-         * <li>If <strong>NextToken</strong> is empty, no next page exists.</li>
-         * <li>If a value of <strong>NextToken</strong> is returned, the value indicates the token that is used for the next query.</li>
+         * <li>If <strong>NextToken</strong> is empty, no subsequent query is required.</li>
+         * <li>If <strong>NextToken</strong> has a return value, the value is the token for the next query.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -164,7 +164,7 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>49A9DE56-B68C-5FFC-BC06-509D086F287C</p>
@@ -175,7 +175,7 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries that meet the request conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -257,7 +257,10 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
             } 
 
             /**
-             * FreeIpCount.
+             * <p>The number of available IP addresses.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>252</p>
              */
             public Builder freeIpCount(String freeIpCount) {
                 this.freeIpCount = freeIpCount;
@@ -265,7 +268,10 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
             }
 
             /**
-             * TotalIpCount.
+             * <p>The total number of IP addresses.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>256</p>
              */
             public Builder totalIpCount(String totalIpCount) {
                 this.totalIpCount = totalIpCount;
@@ -273,7 +279,10 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
             }
 
             /**
-             * UsedIpCount.
+             * <p>The number of allocated IP addresses.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>4</p>
              */
             public Builder usedIpCount(String usedIpCount) {
                 this.usedIpCount = usedIpCount;
@@ -353,7 +362,7 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The CIDR that overlaps with the current resource.</p>
+             * <p>The CIDR block information of the resource that overlaps with the current resource.</p>
              * 
              * <strong>example:</strong>
              * <p>192.168.1.0/24</p>
@@ -364,7 +373,7 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Instance ID that overlaps with the current resource.</p>
+             * <p>The instance ID that overlaps with the current resource.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-aq3fjgnig5av6jb8d****</p>
@@ -375,7 +384,7 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region of instance that overlaps with the current resource.</p>
+             * <p>The region information of the instance that overlaps with the current resource.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -693,7 +702,7 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
              * <p>The CIDR block of the resource.</p>
              * 
              * <strong>example:</strong>
-             * <p>192.168.1.0/32</p>
+             * <p>192.168.1.0/24</p>
              */
             public Builder cidr(String cidr) {
                 this.cidr = cidr;
@@ -701,12 +710,12 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The compliance status of the resource.</p>
+             * <p>The compliance status of the resource. Valid values:</p>
              * <ul>
-             * <li><strong>Compliant</strong></li>
-             * <li><strong>Noncompliant</strong></li>
-             * <li><strong>Ignored</strong> Ignored resources are not monitored.</li>
-             * <li><strong>Unmanaged</strong>: The resource does not have a CIDR block allocated from the IPAM pool. IPAM does not monitor whether the CIDR block of the resource meets the allocation rules of the IP address pool.</li>
+             * <li><strong>Compliant</strong>: The CIDR block of the managed resource complies with the allocation rules of the IPAM pool.</li>
+             * <li><strong>Noncompliant</strong>: The CIDR block of the managed resource does not comply with one or more allocation rules of the IPAM pool.</li>
+             * <li><strong>Ignored</strong>: The resource is excluded from monitoring. IPAM does not evaluate ignored resources for overlaps or allocation rule compliance.</li>
+             * <li><strong>Unmanaged</strong>: The resource does not have a CIDR block allocated from an IPAM pool. IPAM does not monitor whether the CIDR block of the resource complies with the allocation rules of the pool, but monitors the CIDR block for overlaps.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -718,7 +727,7 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
             }
 
             /**
-             * IpCountDetail.
+             * <p>The details of the IP address count for the resource.</p>
              */
             public Builder ipCountDetail(IpCountDetail ipCountDetail) {
                 this.ipCountDetail = ipCountDetail;
@@ -726,7 +735,7 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP usage that is displayed in decimal form.</p>
+             * <p>The IP address utilization rate, in decimal format.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -737,7 +746,7 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the instance to which CIDR blocks are allocated from the IPAM pool.</p>
+             * <p>The instance ID used to allocate the IPAM pool CIDR.</p>
              * 
              * <strong>example:</strong>
              * <p>ipam-pool-alloc-112za33e4****</p>
@@ -748,7 +757,7 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the IPAM.</p>
+             * <p>The instance ID of the IPAM.</p>
              * 
              * <strong>example:</strong>
              * <p>ipam-uq5dcfc2eqhpf4****</p>
@@ -759,7 +768,7 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the IPAM pool.</p>
+             * <p>The instance ID of the IPAM pool.</p>
              * 
              * <strong>example:</strong>
              * <p>ipam-pool-6rcq3tobayc20t***</p>
@@ -770,7 +779,7 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the IPAM scope.</p>
+             * <p>The instance ID of the IPAM scope.</p>
              * 
              * <strong>example:</strong>
              * <p>ipam-scope-glfmcyldpm8lsy****</p>
@@ -781,11 +790,11 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The management status of the resource.</p>
+             * <p>The management status of the resource. Valid values:</p>
              * <ul>
-             * <li><strong>Managed</strong>: The resource has a CIDR block allocated from an IPAM pool. IPAM is monitoring whether the allocated CIDR block overlaps with other CIDR blocks and whether the allocated CIDR block meets the allocation rules.</li>
-             * <li><strong>Unmanaged</strong>: The resource does not have a CIDR block allocated from the IPAM pool. IPAM is monitoring whether the resource has CIDR blocks that meet the allocation rules. Monitor whether CIDR blocks overlap with each other.</li>
-             * <li><strong>Ignored</strong>: The resource is not monitored. Ignored resources are not monitored. If you ignore a resource, CIDR blocks allocated to the resource are returned to the IPAM pool and will not be automatically allocated to the resource (if automatic allocation rules are specified).</li>
+             * <li><strong>Managed</strong>: The resource has a CIDR block allocated from an IPAM pool. IPAM monitors the resource for potential CIDR overlaps and compliance with pool allocation rules.</li>
+             * <li><strong>Unmanaged</strong>: The resource does not have a CIDR block allocated from an IPAM pool. IPAM monitors the resource for potential CIDR blocks that comply with pool allocation rules and checks for CIDR overlaps.</li>
+             * <li><strong>Ignored</strong>: The resource is excluded from monitoring. IPAM does not evaluate ignored resources for overlaps or allocation rule compliance. When you ignore a resource, any space allocated to it from an IPAM pool is returned to the pool, and the resource is not re-imported through automatic import (if automatic import allocation rules are configured for the pool).</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -797,7 +806,7 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>List of resources that overlap with the current resource.</p>
+             * <p>The list of resources that overlap with the current resource.</p>
              */
             public Builder overlapDetail(java.util.List<OverlapDetail> overlapDetail) {
                 this.overlapDetail = overlapDetail;
@@ -805,11 +814,11 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The overlapping status of the resource.</p>
+             * <p>The overlap status of the resource. Valid values:</p>
              * <ul>
-             * <li><strong>Nonoverlapping</strong></li>
-             * <li><strong>Overlapping</strong></li>
-             * <li><strong>Ignored</strong> Ignored resources are not monitored.</li>
+             * <li><strong>Nonoverlapping</strong>: The CIDR block of the resource does not overlap with other CIDR blocks within the same scope.</li>
+             * <li><strong>Overlapping</strong>: The CIDR block of the resource overlaps with another CIDR block within the same scope.</li>
+             * <li><strong>Ignored</strong>: The resource is excluded from monitoring. IPAM does not evaluate ignored resources for overlaps or allocation rule compliance.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -821,7 +830,7 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource ID.</p>
+             * <p>The ID of the resource.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-bp16qjewdsunr41m1****</p>
@@ -832,7 +841,10 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceName.
+             * <p>The name of the resource.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Vpc-1</p>
              */
             public Builder resourceName(String resourceName) {
                 this.resourceName = resourceName;
@@ -840,7 +852,7 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Alibaba Cloud account to which the resource belongs.</p>
+             * <p>The ID of the Alibaba Cloud account that holds the resource ownership.</p>
              * 
              * <strong>example:</strong>
              * <p>132193271328****</p>
@@ -851,7 +863,7 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The effective region ID of the resource.</p>
+             * <p>The ID of the region where the resource is effective.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -862,10 +874,10 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of resource. Valid values:</p>
+             * <p>The type of the resource. Valid values:</p>
              * <ul>
-             * <li><strong>VPC</strong></li>
-             * <li><strong>VSwitch</strong></li>
+             * <li><strong>VPC</strong>: VPC.</li>
+             * <li><strong>VSwitch</strong>: vSwitch.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -890,8 +902,8 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
             /**
              * <p>The status of the resource in the IPAM pool. Valid values:</p>
              * <ul>
-             * <li><strong>Created</strong></li>
-             * <li><strong>Deleted</strong></li>
+             * <li><strong>Created</strong>: The resource is created.</li>
+             * <li><strong>Deleted</strong>: The resource is deleted.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -903,7 +915,7 @@ public class ListIpamResourceCidrsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC ID.</p>
+             * <p>The instance ID of the VPC-connected instance to which the resource belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-bp1fjfnrg3av6zb9e****</p>

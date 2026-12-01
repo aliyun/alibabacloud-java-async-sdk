@@ -119,7 +119,7 @@ public class ListIpamDiscoveredResourceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The maximum number of entries on each page.</p>
+         * <p>The number of entries returned in the current response.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -138,7 +138,7 @@ public class ListIpamDiscoveredResourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries on each page. Valid values: 1 to 100. Default value: 10.</p>
+         * <p>The maximum number of entries to return for a single request. Valid values: 1 to 100. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -149,10 +149,10 @@ public class ListIpamDiscoveredResourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>The token for the next query. Valid values:</p>
          * <ul>
-         * <li>If <strong>NextToken</strong> is empty, there is no next page.</li>
-         * <li>If a value of <strong>NextToken</strong> is returned, it indicates the token that is used for the next query.</li>
+         * <li>If <strong>NextToken</strong> is empty, no subsequent query is required.</li>
+         * <li>If <strong>NextToken</strong> is returned, the value is the token for the next query.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -164,7 +164,7 @@ public class ListIpamDiscoveredResourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>3748DEFF-68BE-5EED-9937-7C1D0C21BAB4</p>
@@ -175,7 +175,7 @@ public class ListIpamDiscoveredResourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -257,7 +257,10 @@ public class ListIpamDiscoveredResourceResponseBody extends TeaModel {
             } 
 
             /**
-             * FreeIpCount.
+             * <p>The number of available IP addresses.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>252</p>
              */
             public Builder freeIpCount(String freeIpCount) {
                 this.freeIpCount = freeIpCount;
@@ -265,7 +268,10 @@ public class ListIpamDiscoveredResourceResponseBody extends TeaModel {
             }
 
             /**
-             * TotalIpCount.
+             * <p>The total number of IP addresses.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>256</p>
              */
             public Builder totalIpCount(String totalIpCount) {
                 this.totalIpCount = totalIpCount;
@@ -273,7 +279,10 @@ public class ListIpamDiscoveredResourceResponseBody extends TeaModel {
             }
 
             /**
-             * UsedIpCount.
+             * <p>The number of assigned IP addresses.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>4</p>
              */
             public Builder usedIpCount(String usedIpCount) {
                 this.usedIpCount = usedIpCount;
@@ -505,9 +514,9 @@ public class ListIpamDiscoveredResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the resource was discovered.</p>
+             * <p>The time when the resource was discovered. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
              * <blockquote>
-             * <p> If the resource has not been modified since it was created, the discovery time remains unchanged.</p>
+             * <p>If the resource has not been modified since it was created, the discovery time remains unchanged.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -519,7 +528,7 @@ public class ListIpamDiscoveredResourceResponseBody extends TeaModel {
             }
 
             /**
-             * IpCountDetail.
+             * <p>The details about the IP address count of the resource.</p>
              */
             public Builder ipCountDetail(IpCountDetail ipCountDetail) {
                 this.ipCountDetail = ipCountDetail;
@@ -527,7 +536,7 @@ public class ListIpamDiscoveredResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP usage in decimal form.</p>
+             * <p>The IP address utilization, in decimal format.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -538,7 +547,7 @@ public class ListIpamDiscoveredResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of resource discovery instance.</p>
+             * <p>The instance ID of the resource discovery.</p>
              * 
              * <strong>example:</strong>
              * <p>ipam-res-disco-jt5f2af2u6nk2z321****</p>
@@ -560,7 +569,10 @@ public class ListIpamDiscoveredResourceResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceName.
+             * <p>The name of the resource.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Vpc-1</p>
              */
             public Builder resourceName(String resourceName) {
                 this.resourceName = resourceName;
@@ -568,7 +580,7 @@ public class ListIpamDiscoveredResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Alibaba Cloud account to which the resource belongs.</p>
+             * <p>The Alibaba Cloud account ID for resource ownership.</p>
              * 
              * <strong>example:</strong>
              * <p>132193271328****</p>
@@ -579,7 +591,7 @@ public class ListIpamDiscoveredResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the region to which the resource belongs.</p>
+             * <p>The region ID for resource ownership.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -592,8 +604,10 @@ public class ListIpamDiscoveredResourceResponseBody extends TeaModel {
             /**
              * <p>The resource type. Valid values:</p>
              * <ul>
-             * <li><strong>VPC</strong></li>
-             * <li><strong>VSwitch</strong></li>
+             * <li><p><strong>VPC</strong>: VPC</p>
+             * </li>
+             * <li><p><strong>VSwitch</strong>: vSwitch</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -616,7 +630,7 @@ public class ListIpamDiscoveredResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the VPC to which the resource belongs.</p>
+             * <p>The instance ID of the VPC-connected instance to which the resource belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-uf611fp465c7dyb4z****</p>

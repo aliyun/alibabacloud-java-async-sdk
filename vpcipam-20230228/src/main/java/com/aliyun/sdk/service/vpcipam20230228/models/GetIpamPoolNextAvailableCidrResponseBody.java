@@ -67,7 +67,7 @@ public class GetIpamPoolNextAvailableCidrResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Available CIDR.</p>
+         * <p>The available CIDR block.</p>
          * 
          * <strong>example:</strong>
          * <p>172.68.0.0/26</p>

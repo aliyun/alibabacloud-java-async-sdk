@@ -119,7 +119,7 @@ public class ListIpamScopesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of entries returned.</p>
+         * <p>The number of entries returned for the paginated query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -130,7 +130,7 @@ public class ListIpamScopesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The IPAM scopes.</p>
+         * <p>The list of IPAM scopes.</p>
          */
         public Builder ipamScopes(java.util.List<IpamScopes> ipamScopes) {
             this.ipamScopes = ipamScopes;
@@ -138,7 +138,7 @@ public class ListIpamScopesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -149,10 +149,10 @@ public class ListIpamScopesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>The token for the next query. Valid values:</p>
          * <ul>
-         * <li>If <strong>NextToken</strong> is empty, no next page exists.</li>
-         * <li>If a value of <strong>NextToken</strong> is returned, the value indicates the token that is used for the next query.</li>
+         * <li>If <strong>NextToken</strong> is empty, no next query is required.</li>
+         * <li>If <strong>NextToken</strong> has a return value, the value is the token for the next query.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -175,7 +175,7 @@ public class ListIpamScopesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of queried entries.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -318,6 +318,9 @@ public class ListIpamScopesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Tags")
         private java.util.List<Tags> tags;
 
+        @com.aliyun.core.annotation.NameInMap("VSwitchConflictDetection")
+        private Boolean vSwitchConflictDetection;
+
         private IpamScopes(Builder builder) {
             this.createTime = builder.createTime;
             this.ipamId = builder.ipamId;
@@ -332,6 +335,7 @@ public class ListIpamScopesResponseBody extends TeaModel {
             this.resourceGroupId = builder.resourceGroupId;
             this.status = builder.status;
             this.tags = builder.tags;
+            this.vSwitchConflictDetection = builder.vSwitchConflictDetection;
         }
 
         public static Builder builder() {
@@ -433,6 +437,13 @@ public class ListIpamScopesResponseBody extends TeaModel {
             return this.tags;
         }
 
+        /**
+         * @return vSwitchConflictDetection
+         */
+        public Boolean getVSwitchConflictDetection() {
+            return this.vSwitchConflictDetection;
+        }
+
         public static final class Builder {
             private String createTime; 
             private String ipamId; 
@@ -447,6 +458,7 @@ public class ListIpamScopesResponseBody extends TeaModel {
             private String resourceGroupId; 
             private String status; 
             private java.util.List<Tags> tags; 
+            private Boolean vSwitchConflictDetection; 
 
             private Builder() {
             } 
@@ -465,10 +477,11 @@ public class ListIpamScopesResponseBody extends TeaModel {
                 this.resourceGroupId = model.resourceGroupId;
                 this.status = model.status;
                 this.tags = model.tags;
+                this.vSwitchConflictDetection = model.vSwitchConflictDetection;
             } 
 
             /**
-             * <p>The time when the IPAM scope was created.</p>
+             * <p>The time when the IPAM scope was created. The time is displayed in the ISO 8601 standard in the UTC time zone.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-04-18T03:12:37Z</p>
@@ -479,7 +492,7 @@ public class ListIpamScopesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the IPAM.</p>
+             * <p>The instance ID of the IPAM.</p>
              * 
              * <strong>example:</strong>
              * <p>ipam-ccxbnsbhew0d6t****</p>
@@ -501,7 +514,7 @@ public class ListIpamScopesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the IPAM scope.</p>
+             * <p>The instance ID of the IPAM scope.</p>
              * 
              * <strong>example:</strong>
              * <p>ipam-scope-glfmcyldpm8lsy****</p>
@@ -523,10 +536,10 @@ public class ListIpamScopesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the IPAM scope. Valid values:</p>
+             * <p>The scope type of the IPAM scope. Valid values:</p>
              * <ul>
-             * <li><strong>public</strong></li>
-             * <li><strong>private</strong></li>
+             * <li><strong>public</strong>: Indicates the public network type.</li>
+             * <li><strong>private</strong>: Indicates the private network type.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -538,10 +551,10 @@ public class ListIpamScopesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the scope is the default scope. Valid values:</p>
+             * <p>Indicates whether the IPAM scope is the default scope. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
+             * <li><strong>true</strong>: The IPAM scope is the default scope.</li>
+             * <li><strong>false</strong>: The IPAM scope is not the default scope.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -553,7 +566,7 @@ public class ListIpamScopesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud account that owns the IPAM scope.</p>
+             * <p>The Alibaba Cloud account of the resource owner of the IPAM scope.</p>
              * 
              * <strong>example:</strong>
              * <p>1210123456******</p>
@@ -564,7 +577,7 @@ public class ListIpamScopesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of pools in the IPAM scope.</p>
+             * <p>The number of IPAM pools in the IPAM scope.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -575,7 +588,7 @@ public class ListIpamScopesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID of the IPAM.</p>
+             * <p>The region ID of the queried IPAM scope.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -586,7 +599,7 @@ public class ListIpamScopesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource group ID.</p>
+             * <p>The ID of the resource group to which the IPAM scope belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>rg-acfmxazb4ph6aiy****</p>
@@ -599,10 +612,10 @@ public class ListIpamScopesResponseBody extends TeaModel {
             /**
              * <p>The status of the IPAM scope. Valid values:</p>
              * <ul>
-             * <li><strong>Creating</strong></li>
-             * <li><strong>Created</strong></li>
-             * <li><strong>Deleting</strong></li>
-             * <li><strong>Deleted</strong></li>
+             * <li><strong>Creating</strong>: The IPAM scope is being created.</li>
+             * <li><strong>Created</strong>: The IPAM scope is created.</li>
+             * <li><strong>Deleting</strong>: The IPAM scope is being deleted.</li>
+             * <li><strong>Deleted</strong>: The IPAM scope is deleted.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -614,10 +627,21 @@ public class ListIpamScopesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag list.</p>
+             * <p>The list of tags.</p>
              */
             public Builder tags(java.util.List<Tags> tags) {
                 this.tags = tags;
+                return this;
+            }
+
+            /**
+             * <p>Indicates whether the vSwitch CIDR conflict detection feature is enabled in the custom scope.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
+             */
+            public Builder vSwitchConflictDetection(Boolean vSwitchConflictDetection) {
+                this.vSwitchConflictDetection = vSwitchConflictDetection;
                 return this;
             }
 

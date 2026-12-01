@@ -69,8 +69,8 @@ public class GetVpcIpamServiceStatusResponseBody extends TeaModel {
         /**
          * <p>Indicates whether IPAM is activated.</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: Activated.</li>
+         * <li><strong>false</strong>: Not activated.</li>
          * </ul>
          * 
          * <strong>example:</strong>

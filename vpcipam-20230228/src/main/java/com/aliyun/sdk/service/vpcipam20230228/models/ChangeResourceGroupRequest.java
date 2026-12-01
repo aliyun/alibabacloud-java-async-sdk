@@ -192,7 +192,7 @@ public class ChangeResourceGroupRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region where the IPAM instance is hosted. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The ID of the hosted region for IPAM. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -205,7 +205,7 @@ public class ChangeResourceGroupRequest extends Request {
         }
 
         /**
-         * <p>The ID of the IPAM resource.</p>
+         * <p>The instance ID of the resource whose resource group you want to modify.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -236,21 +236,21 @@ public class ChangeResourceGroupRequest extends Request {
         }
 
         /**
-         * <p>Resource type, with values:</p>
+         * <p>The resource type. Valid values:</p>
          * <ul>
-         * <li><p>Ipam:IPAM instance</p>
+         * <li><p>Ipam: IPAM instance</p>
          * </li>
-         * <li><p>IpamScope:IPAM scope</p>
+         * <li><p>IpamScope: IPAM scope</p>
          * </li>
-         * <li><p>IpamPool:IPAM address pool</p>
+         * <li><p>IpamPool: IPAM pool</p>
          * </li>
-         * <li><p>IpamResourceDiscovery:IPAM resource discovery</p>
+         * <li><p>IpamResourceDiscovery: IPAM resource discovery</p>
          * </li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>ipam</p>
+         * <p>Ipam</p>
          */
         public Builder resourceType(String resourceType) {
             this.putQueryParameter("ResourceType", resourceType);
