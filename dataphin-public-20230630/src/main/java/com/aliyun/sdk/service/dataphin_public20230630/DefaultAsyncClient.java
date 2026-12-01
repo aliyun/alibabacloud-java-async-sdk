@@ -695,12 +695,12 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <h2>Request description</h2>
      * <ul>
      * <li>This API operation creates a dataset in a specified project.</li>
-     * <li>ProjectId is a required parameter that specifies the ID of the project in which to create the dataset.</li>
-     * <li>CreateCommand is a complex object that contains various configuration information required to create the dataset.</li>
-     * <li>Name, Type, ContentType, and Scenario are required fields that specify the dataset name, type, content type, and Scenarios, respectively.</li>
-     * <li>You can configure FileStorageConfig and MetadataStorageConfig in VersionConfig as needed.</li>
-     * <li>If real-time metatable configuration is required, provide the RealtimeMetaTableConfig information.</li>
-     * <li>Make sure that all required fields are correctly filled in. Otherwise, the request will be failed.</li>
+     * <li><code>ProjectId</code> is a required parameter that specifies the ID of the project in which to create the dataset.</li>
+     * <li><code>CreateCommand</code> is a complex object that contains various configuration information required to create the dataset.</li>
+     * <li><code>Name</code>, <code>Type</code>, <code>ContentType</code>, and <code>Scenario</code> are required fields that specify the dataset name, type, content type, and Scenarios, respectively.</li>
+     * <li>You can configure <code>FileStorageConfig</code> and <code>MetadataStorageConfig</code> in <code>VersionConfig</code> based on your actual requirements.</li>
+     * <li>If real-time metadata table configuration is required, provide the <code>RealtimeMetaTableConfig</code> information.</li>
+     * <li>Make sure that all required fields are correctly filled in. Otherwise, the request is failed.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateDataset  CreateDatasetRequest
@@ -4485,7 +4485,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API allows you to query the APIs authorized to an application by providing the tenant ID, the AppKey of the data service application, or a keyword of the application name. Pagination is supported. The returned data includes the API ID, name, project, authorization validity period (for development and production environments), permission type, and field lists for production and development environments (including field or parameter name, parameter type, description, example value, and authorization status). Note that pagination parameters are required.</p>
+     * <p>This API operation allows you to query the APIs authorized to an application by providing the tenant ID, the AppKey of the data service application, or a keyword in the application name. Paged queries are supported. The returned data includes the API ID, name, associated project, authorization validity period (for the development and production environments), permission type, and field lists for the production and development environments (including field or parameter name, parameter type, description, example value, and authorization status). Note that pagination parameters are required.</p>
      * 
      * @param request the request parameters of ListAuthorizedDataServiceApiDetails  ListAuthorizedDataServiceApiDetailsRequest
      * @return ListAuthorizedDataServiceApiDetailsResponse
@@ -4816,7 +4816,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API allows you to retrieve dataset information in a specific project by providing the tenant ID, project ID, and other optional parameters such as keywords and type lists. Paging is supported for paged query. The returned data packets include the basic information of the datasets and their version details. Note that <code>ProjectId</code> is required, while other parameters are options, and you can configure the Settings as needed to filter the results.</p>
+     * <p>This API allows you to retrieve dataset information in a specific project by providing the tenant ID, project ID, and other optional parameters such as keywords and type lists. Paged query is supported, and the returned data includes the basic information of the datasets and their version details. Note that <code>ProjectId</code> is required, while other parameters are optional and can be set as needed to filter the results.</p>
      * 
      * @param request the request parameters of ListDatasets  ListDatasetsRequest
      * @return ListDatasetsResponse
@@ -4856,7 +4856,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API operation allows you to retrieve dataset information for a specific project by providing the tenant ID, project ID, and other options such as keywords and type lists. It supports paging and paged query. The returned data packet includes the basic information and version details of the datasets. Note that <code>ProjectId</code> is required. Other parameters are options and can be configured in Settings to filter the results as needed.</p>
+     * <p>This API operation allows you to retrieve dataset information in a specific project by providing a tenant ID, a project ID, and other options such as keywords and type lists. Paged query and paging are supported. The returned data packet includes the basic information and version details of the datasets. Note that <code>ProjectId</code> is required, while other parameters are options and can be specified in the Settings to filter results as needed.</p>
      * 
      * @param request the request parameters of ListGovernObjects  ListGovernObjectsRequest
      * @return ListGovernObjectsResponse
@@ -6803,8 +6803,8 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <li>This API operation updates the details of an existing dataset in a specific project.</li>
      * <li>You must specify the <code>ProjectId</code> and <code>UpdateCommand</code> parameters. The <code>UpdateCommand</code> parameter contains the specific fields of the dataset to be updated.</li>
      * <li>The <code>Id</code> field in <code>UpdateCommand</code> is required to identify the dataset to be updated.</li>
-     * <li>Other fields such as <code>Name</code>, <code>Type</code>, and <code>DataCellId</code> are optional. Specify them based on your actual requirements.</li>
-     * <li>Version configuration (<code>VersionConfig</code>) and real-time metatable configuration (<code>RealtimeMetaTableConfig</code>) provide more detailed setting options, including storage paths and table schemas. These are also optional.</li>
+     * <li>Other fields such as <code>Name</code>, <code>Type</code>, and <code>DataCellId</code> are optional. Specify them as needed.</li>
+     * <li><code>VersionConfig</code> and <code>RealtimeMetaTableConfig</code> provide more detailed configuration options, such as storage paths and table schemas. These are also optional.</li>
      * <li>Make sure that all provided ID values, such as <code>ProjectId</code>, <code>Id</code>, and <code>DataSourceId</code>, are valid and correctly associated in the system.</li>
      * </ul>
      * 

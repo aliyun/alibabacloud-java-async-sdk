@@ -128,7 +128,7 @@ public class DeleteDataServiceAppResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The backend response error details.</p>
+         * <p>The backend response exception details.</p>
          * 
          * <strong>example:</strong>
          * <p>internal error</p>

@@ -112,7 +112,7 @@ public class ListUsersRequest extends Request {
         }
 
         /**
-         * <p>The paged query for paging.</p>
+         * <p>The paging query.</p>
          * <p>This parameter is required.</p>
          */
         public Builder listQuery(ListQuery listQuery) {

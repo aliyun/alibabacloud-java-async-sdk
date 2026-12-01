@@ -222,7 +222,7 @@ public class CreateRowPermissionRequest extends Request {
             } 
 
             /**
-             * <p>The description of the mapping column.</p>
+             * <p>The description of the mapped column.</p>
              * 
              * <strong>example:</strong>
              * <p>Control the business ID field</p>
@@ -233,7 +233,7 @@ public class CreateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>The name of the mapping column.</p>
+             * <p>The name of the mapped column.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -245,7 +245,7 @@ public class CreateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>The type of the mapping column.</p>
+             * <p>The type of the mapped column.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -359,7 +359,7 @@ public class CreateRowPermissionRequest extends Request {
             } 
 
             /**
-             * <p>The name of the mapping column.</p>
+             * <p>The name of the mapped column.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -404,7 +404,7 @@ public class CreateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>The operation values of the expression.</p>
+             * <p>The operand values of the expression.</p>
              */
             public Builder values(java.util.List<String> values) {
                 this.values = values;
@@ -546,9 +546,6 @@ public class CreateRowPermissionRequest extends Request {
             /**
              * <p>The accounts bound to the rule.</p>
              * <p>This parameter is required.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>PERSONAL</p>
              */
             public Builder accounts(java.util.List<Accounts> accounts) {
                 this.accounts = accounts;
@@ -679,10 +676,10 @@ public class CreateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to delete the rule.</p>
+             * <p>Specifies whether the rule is deleted.</p>
              * 
              * <strong>example:</strong>
-             * <p>1</p>
+             * <p>true</p>
              */
             public Builder isDelete(Boolean isDelete) {
                 this.isDelete = isDelete;
@@ -808,7 +805,7 @@ public class CreateRowPermissionRequest extends Request {
             } 
 
             /**
-             * <p>The table column.</p>
+             * <p>The column of the table.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -820,7 +817,7 @@ public class CreateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>The name of the mapping column.</p>
+             * <p>The name of the mapped column.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -944,7 +941,7 @@ public class CreateRowPermissionRequest extends Request {
             } 
 
             /**
-             * <p>The mapping columns.</p>
+             * <p>The mapped columns.</p>
              * <p>This parameter is required.</p>
              */
             public Builder mappingColumns(java.util.List<MappingColumns> mappingColumns) {

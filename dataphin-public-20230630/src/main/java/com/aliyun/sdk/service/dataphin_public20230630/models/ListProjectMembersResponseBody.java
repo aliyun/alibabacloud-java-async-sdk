@@ -119,7 +119,7 @@ public class ListProjectMembersResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request error code. A value of OK indicates that the request is successful.</p>
+         * <p>The error code. OK indicates that the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -141,7 +141,7 @@ public class ListProjectMembersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request error message.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -364,7 +364,7 @@ public class ListProjectMembersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the editor.</p>
+             * <p>The ID of the last editor.</p>
              * 
              * <strong>example:</strong>
              * <p>101111</p>
@@ -375,10 +375,10 @@ public class ListProjectMembersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the editor.</p>
+             * <p>The username of the last editor.</p>
              * 
              * <strong>example:</strong>
-             * <p>Test User</p>
+             * <p>Test user</p>
              */
             public Builder lastModifierName(String lastModifierName) {
                 this.lastModifierName = lastModifierName;
@@ -386,7 +386,7 @@ public class ListProjectMembersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of role codes bound to the member, including system and custom project roles. This list can be used to add or edit project members.</p>
+             * <p>The list of role codes for the member. This list includes the codes of all system roles and custom project roles, which correspond to the RoleList[].RoleKey values returned by ListProjectRoles. You can use these role codes as the RoleCodeList input parameter for AddProjectMember or UpdateProjectMember. If the member has only custom roles, RoleIdList is an empty list. In this case, read this field to obtain the complete role information.</p>
              */
             public Builder roleCodeList(java.util.List<String> roleCodeList) {
                 this.roleCodeList = roleCodeList;
@@ -394,7 +394,7 @@ public class ListProjectMembersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The roles.</p>
+             * <p>The list of numeric IDs for system roles. This list returns only system roles that can be converted to numeric IDs and is used for backward compatibility. Custom roles are not mapped to numeric IDs. If the member has only custom roles, an empty list is returned. Read RoleCodeList to obtain the complete codes of system roles and custom roles.</p>
              */
             public Builder roleIdList(java.util.List<Integer> roleIdList) {
                 this.roleIdList = roleIdList;
@@ -416,7 +416,7 @@ public class ListProjectMembersResponseBody extends TeaModel {
              * <p>The username of the member.</p>
              * 
              * <strong>example:</strong>
-             * <p>Test User</p>
+             * <p>Test user</p>
              */
             public Builder userName(String userName) {
                 this.userName = userName;

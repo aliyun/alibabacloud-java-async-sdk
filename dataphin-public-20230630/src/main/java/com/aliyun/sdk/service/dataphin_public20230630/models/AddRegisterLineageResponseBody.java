@@ -128,7 +128,7 @@ public class AddRegisterLineageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The backend response exception details.</p>
+         * <p>The backend response error details.</p>
          * 
          * <strong>example:</strong>
          * <p>internal error</p>

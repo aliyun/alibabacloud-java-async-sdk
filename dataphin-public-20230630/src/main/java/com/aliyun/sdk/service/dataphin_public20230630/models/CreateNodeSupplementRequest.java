@@ -139,8 +139,8 @@ public class CreateNodeSupplementRequest extends Request {
         /**
          * <p>The environment identifier. Valid values:</p>
          * <ul>
-         * <li>DEV: development environment </li>
-         * <li>PROD: production environment (default)</li>
+         * <li>DEV: development environment. </li>
+         * <li>PROD: production environment. This is the default value.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -166,7 +166,7 @@ public class CreateNodeSupplementRequest extends Request {
         }
 
         /**
-         * <p>The ID of the operator.</p>
+         * <p>The operator user ID.</p>
          * 
          * <strong>example:</strong>
          * <p>30001011</p>
@@ -341,12 +341,12 @@ public class CreateNodeSupplementRequest extends Request {
             /**
              * <p>The filter key. Valid values:</p>
              * <ul>
-             * <li>PROJECT: project</li>
-             * <li>NODE_OUTPUT_NAME: node output name</li>
-             * <li>NODE_NAME: node name</li>
-             * <li>NODE_ID: node ID</li>
-             * <li>TARGETS: specified destination</li>
-             * <li>SOURCES: specified source</li>
+             * <li>PROJECT: Project.</li>
+             * <li>NODE_OUTPUT_NAME: Node output name.</li>
+             * <li>NODE_NAME: Node name.</li>
+             * <li>NODE_ID: Node ID.</li>
+             * <li>TARGETS: Specified destination.</li>
+             * <li>SOURCES: Specified source.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -507,7 +507,7 @@ public class CreateNodeSupplementRequest extends Request {
             } 
 
             /**
-             * <p>The list of field IDs. This parameter can be specified when the node is a logical table node. If you do not specify this parameter, all fields in the table are used by default.</p>
+             * <p>The list of field IDs. This parameter is applicable when the node is a logical table node. If you do not specify this parameter, all fields in the table are used by default.</p>
              */
             public Builder fieldIdList(java.util.List<String> fieldIdList) {
                 this.fieldIdList = fieldIdList;
@@ -975,7 +975,7 @@ public class CreateNodeSupplementRequest extends Request {
             }
 
             /**
-             * <p>The execution status of idle nodes. Valid values: NORMAL, PAUSED, and IDLE.</p>
+             * <p>The execution status of idle nodes, such as NORMAL, PAUSED, and IDLE.</p>
              * 
              * <strong>example:</strong>
              * <p>NORMAL</p>
@@ -986,7 +986,7 @@ public class CreateNodeSupplementRequest extends Request {
             }
 
             /**
-             * <p>The execution status of paused nodes. Valid values: NORMAL, PAUSED, and IDLE.</p>
+             * <p>The execution status of paused nodes, such as NORMAL, PAUSED, and IDLE.</p>
              * 
              * <strong>example:</strong>
              * <p>NORMAL</p>
@@ -1005,7 +1005,7 @@ public class CreateNodeSupplementRequest extends Request {
             }
 
             /**
-             * <p>The global parameters at runtime.</p>
+             * <p>The runtime global parameters.</p>
              */
             public Builder globalParamList(java.util.List<GlobalParamList> globalParamList) {
                 this.globalParamList = globalParamList;
@@ -1013,7 +1013,7 @@ public class CreateNodeSupplementRequest extends Request {
             }
 
             /**
-             * <p>The latest trigger time. Format: HH:MM. This parameter is dedicated to hourly nodes.</p>
+             * <p>The latest trigger time in the HH:MM format. This parameter is dedicated to hourly nodes.</p>
              * 
              * <strong>example:</strong>
              * <p>20:59</p>
@@ -1024,7 +1024,7 @@ public class CreateNodeSupplementRequest extends Request {
             }
 
             /**
-             * <p>The earliest trigger time. Format: HH:MM. This parameter is dedicated to hourly nodes.</p>
+             * <p>The earliest trigger time in the HH:MM format. This parameter is dedicated to hourly nodes.</p>
              * 
              * <strong>example:</strong>
              * <p>00:00</p>
@@ -1038,7 +1038,7 @@ public class CreateNodeSupplementRequest extends Request {
              * <p>The name of the data backfill task. If you do not specify this parameter, the system generates a name.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx test</p>
+             * <p>xx_test</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -1046,7 +1046,7 @@ public class CreateNodeSupplementRequest extends Request {
             }
 
             /**
-             * <p>The IDs of the root nodes for data backfill. Multiple root nodes are supported.</p>
+             * <p>The root nodes for the data backfill task. Multiple root nodes are supported.</p>
              * <p>This parameter is required.</p>
              */
             public Builder nodeIdList(java.util.List<NodeIdList> nodeIdList) {
@@ -1055,7 +1055,7 @@ public class CreateNodeSupplementRequest extends Request {
             }
 
             /**
-             * <p>The custom parameters at runtime, configured by node.</p>
+             * <p>The custom parameters for runtime, configured by node.</p>
              */
             public Builder nodeParamsList(java.util.List<NodeParamsList> nodeParamsList) {
                 this.nodeParamsList = nodeParamsList;
@@ -1086,10 +1086,10 @@ public class CreateNodeSupplementRequest extends Request {
             }
 
             /**
-             * <p>Corresponds to the Task Run Time option in the data backfill dialog box on the page. Valid values:</p>
+             * <p>Specifies whether to run the instances immediately. This parameter corresponds to the Task Run Time option in the data backfill dialog box. Valid values:</p>
              * <ul>
-             * <li>true: ignores the scheduled run time of instances and runs all instances immediately.</li>
-             * <li>false: waits for the scheduled run time of instances and runs each instance only when its scheduled time is reached.
+             * <li>true: ignores the scheduled run time of the instances and runs all instances immediately.</li>
+             * <li>false: waits for the scheduled run time of the instances and runs each instance only when its scheduled time arrives.
              * Default value: true.</li>
              * </ul>
              */

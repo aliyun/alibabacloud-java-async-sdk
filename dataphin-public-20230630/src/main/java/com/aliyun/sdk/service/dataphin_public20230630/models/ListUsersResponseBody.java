@@ -130,7 +130,7 @@ public class ListUsersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code of the backend response.</p>
+         * <p>The HTTP status code returned by the backend.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -798,7 +798,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user name.</p>
+             * <p>The username.</p>
              * 
              * <strong>example:</strong>
              * <p>example-user</p>

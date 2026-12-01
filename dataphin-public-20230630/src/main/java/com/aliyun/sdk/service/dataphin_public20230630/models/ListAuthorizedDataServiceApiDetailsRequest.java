@@ -114,9 +114,6 @@ public class ListAuthorizedDataServiceApiDetailsRequest extends Request {
         /**
          * <p>The query request.</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>30001011</p>
          */
         public Builder listQuery(ListQuery listQuery) {
             String listQueryShrink = shrink(listQuery, "ListQuery", "json");
@@ -241,7 +238,7 @@ public class ListAuthorizedDataServiceApiDetailsRequest extends Request {
             /**
              * <p>The application key.</p>
              * <blockquote>
-             * <p>Notice: Deprecated. Use AppKeyStr.</notice></p>
+             * <p>Notice: Deprecated. Use AppKeyStr instead.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>

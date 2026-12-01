@@ -125,7 +125,7 @@ public class UpdateRowPermissionRequest extends Request {
         }
 
         /**
-         * <p>The operator user ID.</p>
+         * <p>The ID of the operator.</p>
          * 
          * <strong>example:</strong>
          * <p>30001011</p>
@@ -222,7 +222,7 @@ public class UpdateRowPermissionRequest extends Request {
             } 
 
             /**
-             * <p>The mapping column description.</p>
+             * <p>The description of the mapping column.</p>
              * 
              * <strong>example:</strong>
              * <p>Business ID</p>
@@ -233,7 +233,7 @@ public class UpdateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>The mapping column name.</p>
+             * <p>The name of the mapping column.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -245,7 +245,7 @@ public class UpdateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>The mapping column type.</p>
+             * <p>The type of the mapping column.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -359,7 +359,7 @@ public class UpdateRowPermissionRequest extends Request {
             } 
 
             /**
-             * <p>The mapping column name.</p>
+             * <p>The name of the mapping column.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -404,7 +404,7 @@ public class UpdateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>The expression operand value.</p>
+             * <p>The operand values of the expression.</p>
              */
             public Builder values(java.util.List<String> values) {
                 this.values = values;
@@ -667,7 +667,7 @@ public class UpdateRowPermissionRequest extends Request {
             } 
 
             /**
-             * <p>The rule expression.</p>
+             * <p>The rule expressions.</p>
              * <p>This parameter is required.</p>
              */
             public Builder expressions(java.util.List<Expressions> expressions) {
@@ -679,7 +679,7 @@ public class UpdateRowPermissionRequest extends Request {
              * <p>Specifies whether to delete the rule.</p>
              * 
              * <strong>example:</strong>
-             * <p>0</p>
+             * <p>true</p>
              */
             public Builder isDelete(Boolean isDelete) {
                 this.isDelete = isDelete;
@@ -817,7 +817,7 @@ public class UpdateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>The mapping column name.</p>
+             * <p>The name of the mapping column.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -829,7 +829,7 @@ public class UpdateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>The table GUID.</p>
+             * <p>The GUID of the table.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

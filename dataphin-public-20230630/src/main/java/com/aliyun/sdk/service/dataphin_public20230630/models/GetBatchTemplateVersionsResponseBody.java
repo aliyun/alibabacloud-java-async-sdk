@@ -970,7 +970,7 @@ public class GetBatchTemplateVersionsResponseBody extends TeaModel {
              * 
              * <strong>example:</strong>
              * <p>#!/bin/bash
-             * echo \&quot;hello world\&quot;</p>
+             * echo &quot;hello world&quot;</p>
              */
             public Builder content(String content) {
                 this.content = content;

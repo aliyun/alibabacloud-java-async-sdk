@@ -670,7 +670,7 @@ public class UpdateBizMetricRequest extends Request {
             }
 
             /**
-             * <p>The business owner. Enter the username of the owner\&quot;s account.</p>
+             * <p>The business owner. Enter the username of the owner&quot;s account.</p>
              * 
              * <strong>example:</strong>
              * <p>SuperAdmin</p>

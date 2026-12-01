@@ -656,7 +656,7 @@ public class CreateBizMetricRequest extends Request {
             }
 
             /**
-             * <p>The name of the business owner. Enter the username of the owner\&quot;s account.</p>
+             * <p>The name of the business owner. Enter the username of the owner&quot;s account.</p>
              * 
              * <strong>example:</strong>
              * <p>SuperAdmin</p>

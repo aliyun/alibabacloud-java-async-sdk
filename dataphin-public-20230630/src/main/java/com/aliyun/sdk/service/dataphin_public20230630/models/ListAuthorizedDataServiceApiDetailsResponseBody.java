@@ -301,7 +301,23 @@ public class ListAuthorizedDataServiceApiDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data type of the parameter.</p>
+             * <p>The data type of the parameter. Valid values:</p>
+             * <ul>
+             * <li>3: long integer</li>
+             * <li>0: string</li>
+             * <li>4: single-precision floating-point number</li>
+             * <li>11: array</li>
+             * <li>8: binary data</li>
+             * <li>2: short integer</li>
+             * <li>10: date and time (yyyy-MM-dd HH:mm:ss)</li>
+             * <li>1: integer</li>
+             * <li>12: integer array</li>
+             * <li>9: high-precision decimal number</li>
+             * <li>6: byte</li>
+             * <li>5: double-precision floating-point number</li>
+             * <li>13: string array</li>
+             * <li>7: boolean value</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -312,7 +328,7 @@ public class ListAuthorizedDataServiceApiDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the parameter.</p>
+             * <p>The description.</p>
              * 
              * <strong>example:</strong>
              * <p>description1</p>
@@ -454,7 +470,23 @@ public class ListAuthorizedDataServiceApiDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data type of the parameter.</p>
+             * <p>The data type of the parameter. Valid values:</p>
+             * <ul>
+             * <li>3: long integer</li>
+             * <li>0: string</li>
+             * <li>4: single-precision floating-point number</li>
+             * <li>11: array</li>
+             * <li>8: binary data</li>
+             * <li>2: short integer</li>
+             * <li>10: date and time (yyyy-MM-dd HH:mm:ss)</li>
+             * <li>1: integer</li>
+             * <li>12: integer array</li>
+             * <li>9: high-precision decimal number</li>
+             * <li>6: byte</li>
+             * <li>5: double-precision floating-point number</li>
+             * <li>13: string array</li>
+             * <li>7: boolean value</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -465,7 +497,7 @@ public class ListAuthorizedDataServiceApiDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the parameter.</p>
+             * <p>The description.</p>
              * 
              * <strong>example:</strong>
              * <p>description1</p>
@@ -721,7 +753,7 @@ public class ListAuthorizedDataServiceApiDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The validity period of API permissions in the development environment.</p>
+             * <p>The validity period of the API permission in the development environment.</p>
              * 
              * <strong>example:</strong>
              * <p>2035-12-31</p>
@@ -732,7 +764,7 @@ public class ListAuthorizedDataServiceApiDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The validity period of API permissions in the production environment.</p>
+             * <p>The validity period of the API permission in the production environment.</p>
              * 
              * <strong>example:</strong>
              * <p>2035-12-31</p>

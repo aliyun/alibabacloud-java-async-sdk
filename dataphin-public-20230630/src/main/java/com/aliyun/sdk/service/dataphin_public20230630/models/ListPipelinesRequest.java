@@ -234,7 +234,11 @@ public class ListPipelinesRequest extends Request {
             } 
 
             /**
-             * <p>The environment identifier. Valid values: DEV: development environment. PROD: production environment. Default value: PROD.</p>
+             * <p>The environment identifier. Valid values:</p>
+             * <ul>
+             * <li>DEV: Development environment.</li>
+             * <li>PROD: Production environment. This is the default value.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>PROD</p>
@@ -485,7 +489,7 @@ public class ListPipelinesRequest extends Request {
             } 
 
             /**
-             * <p>The user IDs of the creators used for filtering. If this parameter is left empty, no filtering is performed. If multiple IDs are specified, they are evaluated by using the OR operator.</p>
+             * <p>The list of creator user IDs used for filtering. If this parameter is left empty, no filtering is applied. If multiple IDs are specified, they are evaluated with an OR logical operator.</p>
              */
             public Builder creatorList(java.util.List<String> creatorList) {
                 this.creatorList = creatorList;
@@ -493,7 +497,7 @@ public class ListPipelinesRequest extends Request {
             }
 
             /**
-             * <p>The user IDs of the development owners used for filtering. If this parameter is left empty, no filtering is performed. If multiple IDs are specified, they are evaluated by using the OR operator.</p>
+             * <p>The list of development owner user IDs used for filtering. If this parameter is left empty, no filtering is applied. If multiple IDs are specified, they are evaluated with an OR logical operator.</p>
              */
             public Builder developOwnerList(java.util.List<String> developOwnerList) {
                 this.developOwnerList = developOwnerList;
@@ -501,7 +505,7 @@ public class ListPipelinesRequest extends Request {
             }
 
             /**
-             * <p>The full paths of the directories to query. If this parameter is left empty, the root directory is queried.</p>
+             * <p>The list of full paths of the directories to query. If this parameter is left empty, the root directory is queried.</p>
              */
             public Builder directories(java.util.List<String> directories) {
                 this.directories = directories;
@@ -509,7 +513,7 @@ public class ListPipelinesRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether an exact match is performed on the node name. Default value: false.</p>
+             * <p>Specifies whether it is an exact match for the node name. Default value: false.</p>
              */
             public Builder exactMatch(Boolean exactMatch) {
                 this.exactMatch = exactMatch;
@@ -517,7 +521,7 @@ public class ListPipelinesRequest extends Request {
             }
 
             /**
-             * <p>The keywords used to filter task names. This parameter is optional. If this parameter is left empty, tasks are not filtered by name. If exact match is enabled, this parameter specifies a list of full names. If fuzzy match is used, this parameter specifies a list of keywords. If multiple keywords are specified, they are evaluated by using the OR operator.</p>
+             * <p>The list of keywords for the task name. This parameter is optional. If it is left empty, no filtering by name is applied. For exact match, this is a list of full names. For fuzzy match, this is a list of keywords. If multiple keywords are specified, they are evaluated with an OR logical operator.</p>
              */
             public Builder keywords(java.util.List<String> keywords) {
                 this.keywords = keywords;
@@ -536,7 +540,7 @@ public class ListPipelinesRequest extends Request {
             }
 
             /**
-             * <p>The user IDs of the O&amp;M owners used for filtering. If this parameter is left empty, no filtering is performed. If multiple IDs are specified, they are evaluated by using the OR operator.</p>
+             * <p>The list of O&amp;M owner user IDs used for filtering. If this parameter is left empty, no filtering is applied. If multiple IDs are specified, they are evaluated with an OR logical operator.</p>
              */
             public Builder opsOwnerList(java.util.List<String> opsOwnerList) {
                 this.opsOwnerList = opsOwnerList;
@@ -566,7 +570,16 @@ public class ListPipelinesRequest extends Request {
             }
 
             /**
-             * <p>The task types. Default value: [0]. Valid values: 0: offline integration. 1: real-time integration. 13: data ingestion. 14: offline unstructured workflow. 15: real-time unstructured workflow. 16: online unstructured workflow. If you pass null or an empty list, the default value [0] is used.</p>
+             * <p>The list of task types. Default value: [0]. Valid values:</p>
+             * <ul>
+             * <li>0: Offline integration.</li>
+             * <li>1: Real-time integration.</li>
+             * <li>13: Data ingestion.</li>
+             * <li>14: Offline unstructured workflow.</li>
+             * <li>15: Real-time unstructured workflow.</li>
+             * <li>16: Online unstructured workflow.
+             * If null or an empty list is passed, the default value [0] is used.</li>
+             * </ul>
              */
             public Builder pipelineTypeList(java.util.List<Integer> pipelineTypeList) {
                 this.pipelineTypeList = pipelineTypeList;
@@ -585,7 +598,13 @@ public class ListPipelinesRequest extends Request {
             }
 
             /**
-             * <p>The schedule types used for filtering. If this parameter is left empty, no filtering is performed. Valid values: 1: periodic scheduling. 3: manual scheduling. 5: real-time scheduling. 7: online workflow.</p>
+             * <p>The list of schedule types used for filtering. If this parameter is left empty, no filtering is applied. Valid values:</p>
+             * <ul>
+             * <li>1: Periodic scheduling.</li>
+             * <li>3: Manual scheduling.</li>
+             * <li>5: Real-time scheduling.</li>
+             * <li>7: Online workflow.</li>
+             * </ul>
              */
             public Builder scheduleTypeList(java.util.List<Integer> scheduleTypeList) {
                 this.scheduleTypeList = scheduleTypeList;
@@ -593,7 +612,13 @@ public class ListPipelinesRequest extends Request {
             }
 
             /**
-             * <p>The submit statuses used for filtering. If this parameter is left empty, no filtering is performed. Valid values: DRAFT: draft. SUBMITTING: submitting. SUBMITTED: submitted. PUBLISHED: published.</p>
+             * <p>The list of submit statuses used for filtering. If this parameter is left empty, no filtering is applied. Valid values:</p>
+             * <ul>
+             * <li>DRAFT: Draft.</li>
+             * <li>SUBMITTING: Submitting.</li>
+             * <li>SUBMITTED: Submitted.</li>
+             * <li>PUBLISHED: Published.</li>
+             * </ul>
              */
             public Builder submitStatusList(java.util.List<String> submitStatusList) {
                 this.submitStatusList = submitStatusList;
@@ -601,7 +626,7 @@ public class ListPipelinesRequest extends Request {
             }
 
             /**
-             * <p>The tag names used for filtering. If this parameter is left empty, no filtering is performed. If multiple names are specified, they are evaluated by using the OR operator.</p>
+             * <p>The list of tag names used for filtering. If this parameter is left empty, no filtering is applied. If multiple tag names are specified, they are evaluated with an OR logical operator.</p>
              */
             public Builder tagList(java.util.List<String> tagList) {
                 this.tagList = tagList;

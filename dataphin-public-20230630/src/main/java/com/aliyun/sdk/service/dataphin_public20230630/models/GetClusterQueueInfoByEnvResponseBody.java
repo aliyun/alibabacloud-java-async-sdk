@@ -552,7 +552,7 @@ public class GetClusterQueueInfoByEnvResponseBody extends TeaModel {
              * <p>The resource specification.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\n  \&quot;kind\&quot; : \&quot;kubernetes\&quot;,\n  \&quot;kubernetes\{&quot;namespace&quot; : &quot;n1730341728989z7&quot;,    &quot;clusterName&quot; : &quot;a51578bdcce145&quot;  },  &quot;state&quot; : &quot;ONLINE&quot;}</p>
+             * <p>{\n  &quot;kind&quot; : &quot;kubernetes&quot;,\n  &quot;kubernetes{&quot;namespace&quot; : &quot;n1730341728989z7&quot;,    &quot;clusterName&quot; : &quot;a51578bdcce145&quot;  },  &quot;state&quot; : &quot;ONLINE&quot;}</p>
              */
             public Builder spec(String spec) {
                 this.spec = spec;

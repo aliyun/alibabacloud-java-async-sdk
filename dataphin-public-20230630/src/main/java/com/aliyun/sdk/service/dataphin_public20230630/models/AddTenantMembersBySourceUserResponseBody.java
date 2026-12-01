@@ -119,7 +119,7 @@ public class AddTenantMembersBySourceUserResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code. A value of OK indicates that the request was successful.</p>
+         * <p>The error code. OK indicates that the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -130,7 +130,7 @@ public class AddTenantMembersBySourceUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The result of the add operation.</p>
+         * <p>The addition result.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -152,7 +152,7 @@ public class AddTenantMembersBySourceUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned if the request failed.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -174,7 +174,7 @@ public class AddTenantMembersBySourceUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

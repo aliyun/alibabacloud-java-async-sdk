@@ -119,7 +119,7 @@ public class ListRowPermissionByUserIdResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code. A value of OK indicates that the request is successful.</p>
+         * <p>The error code. OK indicates that the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -606,7 +606,7 @@ public class ListRowPermissionByUserIdResponseBody extends TeaModel {
              * <p>Indicates whether the rule is deleted.</p>
              * 
              * <strong>example:</strong>
-             * <p>0</p>
+             * <p>false</p>
              */
             public Builder isDelete(Boolean isDelete) {
                 this.isDelete = isDelete;
@@ -727,7 +727,7 @@ public class ListRowPermissionByUserIdResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The field of the table.</p>
+             * <p>The table column.</p>
              * 
              * <strong>example:</strong>
              * <p>business_id</p>
@@ -1014,7 +1014,7 @@ public class ListRowPermissionByUserIdResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The query result.</p>
+             * <p>The query results.</p>
              */
             public Builder data(java.util.List<Data> data) {
                 this.data = data;

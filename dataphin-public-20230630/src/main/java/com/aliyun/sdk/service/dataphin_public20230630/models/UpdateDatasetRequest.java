@@ -303,7 +303,7 @@ public class UpdateDatasetRequest extends Request {
              * <p>The default value.</p>
              * 
              * <strong>example:</strong>
-             * <p>1</p>
+             * <p>default</p>
              */
             public Builder defaultValue(String defaultValue) {
                 this.defaultValue = defaultValue;
@@ -314,7 +314,7 @@ public class UpdateDatasetRequest extends Request {
              * <p>The description.</p>
              * 
              * <strong>example:</strong>
-             * <p>test</p>
+             * <p>test value</p>
              */
             public Builder descr(String descr) {
                 this.descr = descr;
@@ -331,6 +331,9 @@ public class UpdateDatasetRequest extends Request {
 
             /**
              * <p>Specifies whether the parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder must(Boolean must) {
                 this.must = must;
@@ -341,7 +344,7 @@ public class UpdateDatasetRequest extends Request {
              * <p>The name of the parameter.</p>
              * 
              * <strong>example:</strong>
-             * <p>col01</p>
+             * <p>test</p>
              */
             public Builder paramName(String paramName) {
                 this.paramName = paramName;
@@ -352,7 +355,7 @@ public class UpdateDatasetRequest extends Request {
              * <p>The type of the parameter.</p>
              * 
              * <strong>example:</strong>
-             * <p>int</p>
+             * <p>STRING</p>
              */
             public Builder paramType(String paramType) {
                 this.paramType = paramType;
@@ -360,10 +363,10 @@ public class UpdateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The example value.</p>
+             * <p>The sample value.</p>
              * 
              * <strong>example:</strong>
-             * <p>1</p>
+             * <p>test</p>
              */
             public Builder sample(String sample) {
                 this.sample = sample;
@@ -472,7 +475,7 @@ public class UpdateDatasetRequest extends Request {
              * <p>The description.</p>
              * 
              * <strong>example:</strong>
-             * <p>test</p>
+             * <p>test value</p>
              */
             public Builder descr(String descr) {
                 this.descr = descr;
@@ -481,6 +484,9 @@ public class UpdateDatasetRequest extends Request {
 
             /**
              * <p>Specifies whether the parameter is a URL parameter.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder isUrl(Boolean isUrl) {
                 this.isUrl = isUrl;
@@ -491,7 +497,7 @@ public class UpdateDatasetRequest extends Request {
              * <p>The name of the parameter.</p>
              * 
              * <strong>example:</strong>
-             * <p>col01</p>
+             * <p>test</p>
              */
             public Builder paramName(String paramName) {
                 this.paramName = paramName;
@@ -502,7 +508,7 @@ public class UpdateDatasetRequest extends Request {
              * <p>The type of the parameter.</p>
              * 
              * <strong>example:</strong>
-             * <p>int</p>
+             * <p>STRING</p>
              */
             public Builder paramType(String paramType) {
                 this.paramType = paramType;
@@ -510,10 +516,10 @@ public class UpdateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The example value.</p>
+             * <p>The sample value.</p>
              * 
              * <strong>example:</strong>
-             * <p>1</p>
+             * <p>test</p>
              */
             public Builder sample(String sample) {
                 this.sample = sample;
@@ -682,7 +688,7 @@ public class UpdateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The execution mode. Valid values: 1: synchronous, 2: asynchronous.</p>
+             * <p>The execution mode. Valid values: 1: Synchronous, 2: Asynchronous.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -696,7 +702,7 @@ public class UpdateDatasetRequest extends Request {
              * <p>The data service API group.</p>
              * 
              * <strong>example:</strong>
-             * <p>1011</p>
+             * <p>216</p>
              */
             public Builder osApiGroup(Integer osApiGroup) {
                 this.osApiGroup = osApiGroup;
@@ -707,7 +713,7 @@ public class UpdateDatasetRequest extends Request {
              * <p>The data service project.</p>
              * 
              * <strong>example:</strong>
-             * <p>1012</p>
+             * <p>61</p>
              */
             public Builder osProject(Integer osProject) {
                 this.osProject = osProject;
@@ -729,7 +735,7 @@ public class UpdateDatasetRequest extends Request {
              * <p>The request method. Valid values: 1: GET, 2: LIST.</p>
              * 
              * <strong>example:</strong>
-             * <p>1</p>
+             * <p>2</p>
              */
             public Builder requestMethod(Integer requestMethod) {
                 this.requestMethod = requestMethod;
@@ -1029,7 +1035,7 @@ public class UpdateDatasetRequest extends Request {
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>instance:mongodb</p>
+             * <p>0</p>
              */
             public Builder dimension(Long dimension) {
                 this.dimension = dimension;
@@ -1052,7 +1058,7 @@ public class UpdateDatasetRequest extends Request {
              * <p>The index building parameters. Specify different parameters based on the index type. For example, specify {M:30, efConstruction:360} for HNSW and {nlist:128} for IVF_FLAT.</p>
              * 
              * <strong>example:</strong>
-             * <p>{M:30, efConstruction:360}</p>
+             * <p>{&quot;test&quot;:&quot;test&quot;,&quot;test2&quot;:1}</p>
              */
             public Builder indexParams(java.util.Map<String, ?> indexParams) {
                 this.indexParams = indexParams;
@@ -1234,7 +1240,7 @@ public class UpdateDatasetRequest extends Request {
             }
 
             /**
-             * <p><strong>The subtype of the array element. This parameter is valid only when the column type is ARRAY.</strong></p>
+             * <p><strong>The array element subtype. This parameter is valid only when the type is ARRAY.</strong></p>
              * 
              * <strong>example:</strong>
              * <p>INT64</p>
@@ -1245,7 +1251,7 @@ public class UpdateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The maximum capacity of the array. This parameter is valid only when the column type is ARRAY. Default value: 4096.</p>
+             * <p>The maximum capacity of the array. This parameter is valid only when the type is ARRAY. Default value: 4096.</p>
              * 
              * <strong>example:</strong>
              * <p>250</p>
@@ -1356,7 +1362,7 @@ public class UpdateDatasetRequest extends Request {
             } 
 
             /**
-             * <p>The list of columns.</p>
+             * <p>The column list.</p>
              */
             public Builder columns(java.util.List<Columns> columns) {
                 this.columns = columns;
@@ -1539,7 +1545,7 @@ public class UpdateDatasetRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to store the metadata in a new table or an existing table.</p>
+             * <p>The metadata storage mode.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1700,7 +1706,7 @@ public class UpdateDatasetRequest extends Request {
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>instance</p>
+             * <p>0</p>
              */
             public Builder dimension(Long dimension) {
                 this.dimension = dimension;
@@ -1723,7 +1729,7 @@ public class UpdateDatasetRequest extends Request {
              * <p>The index building parameters. Specify different parameters based on the index type. For example, specify {M:30, efConstruction:360} for HNSW and {nlist:128} for IVF_FLAT.</p>
              * 
              * <strong>example:</strong>
-             * <p>{M:30, efConstruction:360}</p>
+             * <p>{&quot;test&quot;:&quot;test&quot;,&quot;test2&quot;:1}</p>
              */
             public Builder indexParams(java.util.Map<String, ?> indexParams) {
                 this.indexParams = indexParams;
@@ -1905,7 +1911,7 @@ public class UpdateDatasetRequest extends Request {
             }
 
             /**
-             * <p><strong>The subtype of the array element. This parameter is valid only when the column type is ARRAY.</strong></p>
+             * <p><strong>The array element subtype. This parameter is valid only when the type is ARRAY.</strong></p>
              * 
              * <strong>example:</strong>
              * <p>INT64</p>
@@ -1973,7 +1979,7 @@ public class UpdateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The vector index configuration. Configure this parameter when the field type is FLOAT_VECTOR, FLOAT16_VECTOR, or BFLOAT16_VECTOR to specify the dimensions, index type, and similarity metric.</p>
+             * <p>The vector index configuration. Configure this parameter when the field type is FLOAT_VECTOR, FLOAT16_VECTOR, or BFLOAT16_VECTOR to set the dimensions, index type, and similarity metric.</p>
              */
             public Builder vectorIndexConfig(ColumnsVectorIndexConfig vectorIndexConfig) {
                 this.vectorIndexConfig = vectorIndexConfig;
@@ -2027,7 +2033,7 @@ public class UpdateDatasetRequest extends Request {
             } 
 
             /**
-             * <p><strong>The list of columns.</strong></p>
+             * <p><strong>The column list.</strong></p>
              */
             public Builder columns(java.util.List<TableSchemaColumns> columns) {
                 this.columns = columns;
@@ -2123,7 +2129,7 @@ public class UpdateDatasetRequest extends Request {
             } 
 
             /**
-             * <p>The data source type of the metadata table. Only KAFKA is supported in the current version.</p>
+             * <p>The data source type of the meta table. Only KAFKA is supported in the current phase.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2135,11 +2141,11 @@ public class UpdateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The name of the metadata table.</p>
+             * <p>The meta table name.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>Test metadata table</p>
+             * <p>Test meta table</p>
              */
             public Builder metaTableName(String metaTableName) {
                 this.metaTableName = metaTableName;
@@ -2147,7 +2153,7 @@ public class UpdateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The ID of the project to which the metadata table belongs. Cross-project access is supported.</p>
+             * <p>The ID of the project to which the meta table belongs. Cross-project access is supported.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2268,7 +2274,7 @@ public class UpdateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The real-time metadata table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.</p>
+             * <p>The real-time meta table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.</p>
              */
             public Builder realtimeMetaTableConfig(RealtimeMetaTableConfig realtimeMetaTableConfig) {
                 this.realtimeMetaTableConfig = realtimeMetaTableConfig;
@@ -2512,7 +2518,7 @@ public class UpdateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The <strong>content type</strong>.</p>
+             * <p>The content type.</p>
              * 
              * <strong>example:</strong>
              * <p>GENERAL</p>
@@ -2534,7 +2540,7 @@ public class UpdateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The <strong>description</strong>.</p>
+             * <p>The description.</p>
              * 
              * <strong>example:</strong>
              * <p>Test dataset</p>
@@ -2545,7 +2551,7 @@ public class UpdateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The file ID, which is the file ID used during creation.</p>
+             * <p>The file ID used during creation.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2569,7 +2575,7 @@ public class UpdateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The <strong>metastore type</strong>.</p>
+             * <p>The metastore type.</p>
              * 
              * <strong>example:</strong>
              * <p>POSTGRESQL</p>
@@ -2602,7 +2608,7 @@ public class UpdateDatasetRequest extends Request {
             }
 
             /**
-             * <p><strong>Dataset Scenarios:</strong> <code>OFFLINE</code> (offline, default) / <code>REALTIME</code> (real-time).</p>
+             * <p>The dataset scenarios. Valid values: <code>OFFLINE</code> (offline, default) and <code>REALTIME</code> (real-time).</p>
              * 
              * <strong>example:</strong>
              * <p>OFFLINE</p>
@@ -2613,7 +2619,7 @@ public class UpdateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The <strong>storage type</strong>.</p>
+             * <p>The storage type.</p>
              * 
              * <strong>example:</strong>
              * <p>OSS</p>

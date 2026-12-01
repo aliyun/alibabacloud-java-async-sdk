@@ -245,7 +245,7 @@ public class ListAddableUsersRequest extends Request {
              * <p>The search keyword.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>Sample user</p>
              */
             public Builder searchText(String searchText) {
                 this.searchText = searchText;

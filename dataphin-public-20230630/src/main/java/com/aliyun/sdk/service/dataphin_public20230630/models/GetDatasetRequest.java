@@ -153,7 +153,7 @@ public class GetDatasetRequest extends Request {
         }
 
         /**
-         * <p>The ID of the operating user.</p>
+         * <p>The operator user ID.</p>
          * 
          * <strong>example:</strong>
          * <p>30001011</p>

@@ -136,7 +136,7 @@ public class DeleteRegisterLineageRequest extends Request {
         }
 
         /**
-         * <p>The ID of the operator.</p>
+         * <p>The operator ID.</p>
          * 
          * <strong>example:</strong>
          * <p>30001011</p>
@@ -321,6 +321,9 @@ public class DeleteRegisterLineageRequest extends Request {
 
             /**
              * <p>The extended properties.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;key&quot;:&quot;value&quot;}</p>
              */
             public Builder extProperties(java.util.Map<String, ?> extProperties) {
                 this.extProperties = extProperties;
@@ -339,7 +342,7 @@ public class DeleteRegisterLineageRequest extends Request {
             }
 
             /**
-             * <p>The asset type. Specify this parameter as needed.</p>
+             * <p>The asset type. Specify this parameter based on the actual scenario.</p>
              * 
              * <strong>example:</strong>
              * <p>COLUMN</p>
@@ -361,7 +364,7 @@ public class DeleteRegisterLineageRequest extends Request {
             }
 
             /**
-             * <p>The GUID of the parent asset. If the current object is a field, the parent GUID is the GUID of the table to which the field belongs.</p>
+             * <p>The GUID of the parent asset. If the current object is a column, the parent GUID is the GUID of the table to which the column belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>odps.300000001.project1.table1</p>
@@ -567,6 +570,9 @@ public class DeleteRegisterLineageRequest extends Request {
 
             /**
              * <p>The extended properties.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;key&quot;:&quot;value&quot;}</p>
              */
             public Builder extProperties(java.util.Map<String, ?> extProperties) {
                 this.extProperties = extProperties;
@@ -585,7 +591,7 @@ public class DeleteRegisterLineageRequest extends Request {
             }
 
             /**
-             * <p>The asset type. Specify this parameter as needed.</p>
+             * <p>The asset type. Specify this parameter based on the actual scenario.</p>
              * 
              * <strong>example:</strong>
              * <p>COLUMN</p>
@@ -607,7 +613,7 @@ public class DeleteRegisterLineageRequest extends Request {
             }
 
             /**
-             * <p>The GUID of the parent asset. If the current object is a field, the parent GUID is the GUID of the table to which the field belongs.</p>
+             * <p>The GUID of the parent asset. If the current object is a column, the parent GUID is the GUID of the table to which the column belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>odps.300000001.project1.table1</p>
@@ -915,6 +921,9 @@ public class DeleteRegisterLineageRequest extends Request {
 
             /**
              * <p>The extended properties.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;key&quot;:&quot;value&quot;}</p>
              */
             public Builder extProperties(java.util.Map<String, ?> extProperties) {
                 this.extProperties = extProperties;
@@ -1165,6 +1174,9 @@ public class DeleteRegisterLineageRequest extends Request {
 
             /**
              * <p>The extended properties.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;key&quot;:&quot;value&quot;}</p>
              */
             public Builder extProperties(java.util.Map<String, ?> extProperties) {
                 this.extProperties = extProperties;
@@ -1361,7 +1373,7 @@ public class DeleteRegisterLineageRequest extends Request {
             }
 
             /**
-             * <p>The detailed lineage. For tables, the detailed lineage refers to field lineage.</p>
+             * <p>The detailed lineages. For tables, detailed lineages refer to column lineages.</p>
              */
             public Builder detailedLineages(java.util.List<DetailedLineages> detailedLineages) {
                 this.detailedLineages = detailedLineages;
@@ -1398,7 +1410,7 @@ public class DeleteRegisterLineageRequest extends Request {
             }
 
             /**
-             * <p>The ID of the current user.</p>
+             * <p>The current user ID.</p>
              * 
              * <strong>example:</strong>
              * <p>300004567</p>

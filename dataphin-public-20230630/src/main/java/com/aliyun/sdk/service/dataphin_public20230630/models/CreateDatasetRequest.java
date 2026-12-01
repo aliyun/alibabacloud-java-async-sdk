@@ -303,7 +303,7 @@ public class CreateDatasetRequest extends Request {
              * <p>The default value.</p>
              * 
              * <strong>example:</strong>
-             * <p>test</p>
+             * <p>default</p>
              */
             public Builder defaultValue(String defaultValue) {
                 this.defaultValue = defaultValue;
@@ -314,7 +314,7 @@ public class CreateDatasetRequest extends Request {
              * <p>The description.</p>
              * 
              * <strong>example:</strong>
-             * <p>test</p>
+             * <p>test value</p>
              */
             public Builder descr(String descr) {
                 this.descr = descr;
@@ -331,6 +331,9 @@ public class CreateDatasetRequest extends Request {
 
             /**
              * <p>Specifies whether the parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder must(Boolean must) {
                 this.must = must;
@@ -338,10 +341,10 @@ public class CreateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The name of the parameter.</p>
+             * <p>The parameter name.</p>
              * 
              * <strong>example:</strong>
-             * <p>col01</p>
+             * <p>test</p>
              */
             public Builder paramName(String paramName) {
                 this.paramName = paramName;
@@ -349,10 +352,10 @@ public class CreateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The type of the parameter.</p>
+             * <p>The parameter type.</p>
              * 
              * <strong>example:</strong>
-             * <p>int</p>
+             * <p>string</p>
              */
             public Builder paramType(String paramType) {
                 this.paramType = paramType;
@@ -472,7 +475,7 @@ public class CreateDatasetRequest extends Request {
              * <p>The description.</p>
              * 
              * <strong>example:</strong>
-             * <p>test</p>
+             * <p>test value</p>
              */
             public Builder descr(String descr) {
                 this.descr = descr;
@@ -481,6 +484,9 @@ public class CreateDatasetRequest extends Request {
 
             /**
              * <p>Specifies whether the parameter is a URL parameter.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder isUrl(Boolean isUrl) {
                 this.isUrl = isUrl;
@@ -488,10 +494,10 @@ public class CreateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The name of the parameter.</p>
+             * <p>The parameter name.</p>
              * 
              * <strong>example:</strong>
-             * <p>col01</p>
+             * <p>test</p>
              */
             public Builder paramName(String paramName) {
                 this.paramName = paramName;
@@ -499,10 +505,10 @@ public class CreateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The type of the parameter.</p>
+             * <p>The parameter type.</p>
              * 
              * <strong>example:</strong>
-             * <p>int</p>
+             * <p>string</p>
              */
             public Builder paramType(String paramType) {
                 this.paramType = paramType;
@@ -671,7 +677,7 @@ public class CreateDatasetRequest extends Request {
             } 
 
             /**
-             * <p>The execution timeout period in seconds.</p>
+             * <p>The execution timeout in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>60</p>
@@ -685,7 +691,7 @@ public class CreateDatasetRequest extends Request {
              * <p>The execution mode. Valid values: 1: Synchronous. 2: Asynchronous.</p>
              * 
              * <strong>example:</strong>
-             * <p>1</p>
+             * <p>2</p>
              */
             public Builder executeMode(Integer executeMode) {
                 this.executeMode = executeMode;
@@ -696,7 +702,7 @@ public class CreateDatasetRequest extends Request {
              * <p>The data service API group.</p>
              * 
              * <strong>example:</strong>
-             * <p>1011</p>
+             * <p>217</p>
              */
             public Builder osApiGroup(Integer osApiGroup) {
                 this.osApiGroup = osApiGroup;
@@ -707,7 +713,7 @@ public class CreateDatasetRequest extends Request {
              * <p>The data service project.</p>
              * 
              * <strong>example:</strong>
-             * <p>1022</p>
+             * <p>61</p>
              */
             public Builder osProject(Integer osProject) {
                 this.osProject = osProject;
@@ -718,7 +724,7 @@ public class CreateDatasetRequest extends Request {
              * <p>The protocol type. Valid values: 1: HTTPS. 2: HTTP. 3: HTTP and HTTPS.</p>
              * 
              * <strong>example:</strong>
-             * <p>1</p>
+             * <p>2</p>
              */
             public Builder protocol(Integer protocol) {
                 this.protocol = protocol;
@@ -737,7 +743,7 @@ public class CreateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The list of request parameters.</p>
+             * <p>The request parameter list.</p>
              */
             public Builder requestParamList(java.util.List<RequestParamList> requestParamList) {
                 this.requestParamList = requestParamList;
@@ -745,7 +751,7 @@ public class CreateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The list of response parameters.</p>
+             * <p>The response parameter list.</p>
              */
             public Builder responseParamList(java.util.List<ResponseParamList> responseParamList) {
                 this.responseParamList = responseParamList;
@@ -753,7 +759,7 @@ public class CreateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The timeout period in seconds.</p>
+             * <p>The timeout in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>60</p>
@@ -1029,7 +1035,7 @@ public class CreateDatasetRequest extends Request {
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>instance:mongodb</p>
+             * <p>1024</p>
              */
             public Builder dimension(Long dimension) {
                 this.dimension = dimension;
@@ -1052,7 +1058,7 @@ public class CreateDatasetRequest extends Request {
              * <p>The index building parameters. Specify different parameters based on the index type. For example, specify {M:30, efConstruction:360} for HNSW and {nlist:128} for IVF_FLAT.</p>
              * 
              * <strong>example:</strong>
-             * <p>{M:30, efConstruction:360}</p>
+             * <p>{&quot;M&quot;:30,&quot;efConstruction&quot;:360}</p>
              */
             public Builder indexParams(java.util.Map<String, ?> indexParams) {
                 this.indexParams = indexParams;
@@ -1060,7 +1066,7 @@ public class CreateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types. Valid values: AUTOINDEX, FLAT, IVF_FLAT, IVF_SQ8, IVF_PQ, IVF_RABITQ, HNSW, HNSW_SQ, HNSW_PQ, HNSW_PRQ, DISKANN, SCANN, AISAQ, and IVFFlat.</p>
+             * <p>The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1072,7 +1078,7 @@ public class CreateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The similarity type. Default value: COSINE. Valid values: COSINE, L2, and IP.</p>
+             * <p>The similarity type. Valid values: COSINE, L2, and IP. Default value: COSINE.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1302,7 +1308,7 @@ public class CreateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The vector index configuration. This configuration is applied when the column type is FLOAT_VECTOR, FLOAT16_VECTOR, or BFLOAT16_VECTOR to set the dimensions, index type, and similarity metric.</p>
+             * <p>The vector index configuration.</p>
              */
             public Builder vectorIndexConfig(VectorIndexConfig vectorIndexConfig) {
                 this.vectorIndexConfig = vectorIndexConfig;
@@ -1505,7 +1511,7 @@ public class CreateDatasetRequest extends Request {
             } 
 
             /**
-             * <p>The data source ID. The data source must match the metadata storage type.</p>
+             * <p>The data source ID.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1574,7 +1580,7 @@ public class CreateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The table name. Only lowercase letters, digits, and underscores (_) are allowed. The name must start with a lowercase letter and can be up to 64 characters in length.</p>
+             * <p>The table name.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1700,7 +1706,7 @@ public class CreateDatasetRequest extends Request {
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>instance:MySQL.monitor</p>
+             * <p>1024</p>
              */
             public Builder dimension(Long dimension) {
                 this.dimension = dimension;
@@ -1723,7 +1729,7 @@ public class CreateDatasetRequest extends Request {
              * <p>The index building parameters. Specify different parameters based on the index type. For example, specify {M:30, efConstruction:360} for HNSW and {nlist:128} for IVF_FLAT.</p>
              * 
              * <strong>example:</strong>
-             * <p>{M:30, efConstruction:360}</p>
+             * <p>{&quot;M&quot;:30,&quot;efConstruction&quot;:360}</p>
              */
             public Builder indexParams(java.util.Map<String, ?> indexParams) {
                 this.indexParams = indexParams;
@@ -1731,7 +1737,7 @@ public class CreateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types. Valid values: AUTOINDEX, FLAT, IVF_FLAT, IVF_SQ8, IVF_PQ, IVF_RABITQ, HNSW, HNSW_SQ, HNSW_PQ, HNSW_PRQ, DISKANN, SCANN, AISAQ, and IVFFlat.</p>
+             * <p>The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1743,7 +1749,7 @@ public class CreateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The similarity type. Default value: COSINE. Valid values: COSINE, L2, and IP.</p>
+             * <p>The similarity type. Valid values: COSINE, L2, and IP. Default value: COSINE.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2123,7 +2129,7 @@ public class CreateDatasetRequest extends Request {
             } 
 
             /**
-             * <p>The data source type of the meta table. Only KAFKA is supported in the current phase.</p>
+             * <p>The data source type of the metadata table. Only KAFKA is supported in the current phase.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2135,11 +2141,11 @@ public class CreateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The name of the meta table.</p>
+             * <p>The name of the metadata table.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>Test meta table</p>
+             * <p>Test metadata table</p>
              */
             public Builder metaTableName(String metaTableName) {
                 this.metaTableName = metaTableName;
@@ -2147,7 +2153,7 @@ public class CreateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The ID of the project to which the meta table belongs. Cross-project access is supported.</p>
+             * <p>The ID of the project to which the metadata table belongs. Cross-project access is supported.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2268,7 +2274,7 @@ public class CreateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The real-time meta table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.</p>
+             * <p>The real-time metadata table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.</p>
              */
             public Builder realtimeMetaTableConfig(RealtimeMetaTableConfig realtimeMetaTableConfig) {
                 this.realtimeMetaTableConfig = realtimeMetaTableConfig;
@@ -2507,7 +2513,7 @@ public class CreateDatasetRequest extends Request {
             } 
 
             /**
-             * <p>The API information for the online dataset.</p>
+             * <p>The API information for online datasets.</p>
              */
             public Builder apiInfo(ApiInfo apiInfo) {
                 this.apiInfo = apiInfo;
@@ -2515,7 +2521,7 @@ public class CreateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The content type of the dataset. Valid values: GENERAL, TEXT, AUDIO, VIDEO, IMAGE, TABLE, and INDEX.</p>
+             * <p>The dataset content type. Valid values: GENERAL, TEXT, AUDIO, VIDEO, IMAGE, TABLE, and INDEX.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2549,7 +2555,7 @@ public class CreateDatasetRequest extends Request {
             }
 
             /**
-             * <p><strong>The directory (obtained from the file service by using the file ID).</strong></p>
+             * <p><strong>The directory, which is obtained from the file service by using the file ID.</strong></p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2583,11 +2589,11 @@ public class CreateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The name of the dataset.</p>
+             * <p>The dataset name.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx test</p>
+             * <p>xx_test</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -2606,7 +2612,7 @@ public class CreateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The Scenarios in which the dataset is used. Valid values: OFFLINE (offline, default) and REALTIME (real-time).</p>
+             * <p>The dataset Scenarios. Valid values: OFFLINE (offline, default) and REALTIME (real-time).</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2629,7 +2635,7 @@ public class CreateDatasetRequest extends Request {
             }
 
             /**
-             * <p>The type of the dataset. Valid values: FILE, TABLE, and HYBRID.</p>
+             * <p>The dataset type. Valid values: FILE, TABLE, and HYBRID.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

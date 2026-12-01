@@ -119,7 +119,7 @@ public class ListPipelinesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code. OK indicates that the request is successful.</p>
+         * <p>The request error code. OK indicates that the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -149,7 +149,7 @@ public class ListPipelinesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message.</p>
+         * <p>The error message of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -357,7 +357,7 @@ public class ListPipelinesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of user IDs of the development owners.</p>
+             * <p>The list of user IDs of the developers.</p>
              */
             public Builder developOwners(java.util.List<String> developOwners) {
                 this.developOwners = developOwners;
@@ -368,7 +368,7 @@ public class ListPipelinesResponseBody extends TeaModel {
              * <p>The directory.</p>
              * 
              * <strong>example:</strong>
-             * <p>/dwd/Financial domain/</p>
+             * <p>/dwd/Finance domain/</p>
              */
             public Builder directory(String directory) {
                 this.directory = directory;
@@ -585,7 +585,7 @@ public class ListPipelinesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of task information on the current page.</p>
+             * <p>The list of tasks on the current page.</p>
              */
             public Builder list(java.util.List<List> list) {
                 this.list = list;
@@ -626,7 +626,7 @@ public class ListPipelinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of records that meet the query conditions.</p>
+             * <p>The total number of records that meet the conditions.</p>
              * 
              * <strong>example:</strong>
              * <p>105</p>

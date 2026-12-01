@@ -125,7 +125,7 @@ public class PublishObjectListRequest extends Request {
         }
 
         /**
-         * <p>The operator ID.</p>
+         * <p>The ID of the operator.</p>
          * 
          * <strong>example:</strong>
          * <p>30001011</p>
@@ -165,6 +165,9 @@ public class PublishObjectListRequest extends Request {
         @com.aliyun.core.annotation.Validation(required = true)
         private String comment;
 
+        @com.aliyun.core.annotation.NameInMap("OpenPublishApprove")
+        private Boolean openPublishApprove;
+
         @com.aliyun.core.annotation.NameInMap("ProjectId")
         @com.aliyun.core.annotation.Validation(required = true)
         private Long projectId;
@@ -175,6 +178,7 @@ public class PublishObjectListRequest extends Request {
 
         private PublishCommand(Builder builder) {
             this.comment = builder.comment;
+            this.openPublishApprove = builder.openPublishApprove;
             this.projectId = builder.projectId;
             this.submitIdList = builder.submitIdList;
         }
@@ -195,6 +199,13 @@ public class PublishObjectListRequest extends Request {
         }
 
         /**
+         * @return openPublishApprove
+         */
+        public Boolean getOpenPublishApprove() {
+            return this.openPublishApprove;
+        }
+
+        /**
          * @return projectId
          */
         public Long getProjectId() {
@@ -210,6 +221,7 @@ public class PublishObjectListRequest extends Request {
 
         public static final class Builder {
             private String comment; 
+            private Boolean openPublishApprove; 
             private Long projectId; 
             private java.util.List<Long> submitIdList; 
 
@@ -218,12 +230,13 @@ public class PublishObjectListRequest extends Request {
 
             private Builder(PublishCommand model) {
                 this.comment = model.comment;
+                this.openPublishApprove = model.openPublishApprove;
                 this.projectId = model.projectId;
                 this.submitIdList = model.submitIdList;
             } 
 
             /**
-             * <p>The publish comment. The maximum length is 1,024 characters.</p>
+             * <p>The publish message. The maximum string length is 1,024 characters.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -231,6 +244,17 @@ public class PublishObjectListRequest extends Request {
              */
             public Builder comment(String comment) {
                 this.comment = comment;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to enable publish approval. Default value: false.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true/false</p>
+             */
+            public Builder openPublishApprove(Boolean openPublishApprove) {
+                this.openPublishApprove = openPublishApprove;
                 return this;
             }
 
@@ -247,7 +271,7 @@ public class PublishObjectListRequest extends Request {
             }
 
             /**
-             * <p>The list of submit record IDs for the items to be published. A maximum of 50 submit IDs are supported.</p>
+             * <p>The list of IDs of the submit records to be published. A maximum of 50 submit IDs are supported.</p>
              * <p>This parameter is required.</p>
              */
             public Builder submitIdList(java.util.List<Long> submitIdList) {

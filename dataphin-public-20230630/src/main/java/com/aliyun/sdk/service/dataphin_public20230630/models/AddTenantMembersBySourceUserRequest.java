@@ -255,7 +255,7 @@ public class AddTenantMembersBySourceUserRequest extends Request {
             }
 
             /**
-             * <p>The DingTalk number.</p>
+             * <p>The DingTalk ID.</p>
              * 
              * <strong>example:</strong>
              * <p>123@dingding</p>
@@ -269,7 +269,7 @@ public class AddTenantMembersBySourceUserRequest extends Request {
              * <p>The display name.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxTest</p>
+             * <p>xx test</p>
              */
             public Builder displayName(String displayName) {
                 this.displayName = displayName;
@@ -310,7 +310,10 @@ public class AddTenantMembersBySourceUserRequest extends Request {
             }
 
             /**
-             * SourceType.
+             * <p>The source type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>aliyun</p>
              */
             public Builder sourceType(String sourceType) {
                 this.sourceType = sourceType;
