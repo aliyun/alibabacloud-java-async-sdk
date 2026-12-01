@@ -67,7 +67,7 @@ public class DescribeIstioGatewayDomainsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The domain names that are exposed by the ASM gateway.</p>
+         * <p>A list of gateway domain name details.</p>
          */
         public Builder gatewaySecretDetails(java.util.List<GatewaySecretDetails> gatewaySecretDetails) {
             this.gatewaySecretDetails = gatewaySecretDetails;
@@ -209,7 +209,7 @@ public class DescribeIstioGatewayDomainsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the secret that contains the Transport Layer Security (TLS) certificate and certificate authority (CA) certificate.</p>
+             * <p>The name of the secret that contains the Transport Layer Security (TLS) certificate and the certificate authority (CA) certificate.</p>
              * 
              * <strong>example:</strong>
              * <p>bookinfo-secret</p>
@@ -220,7 +220,7 @@ public class DescribeIstioGatewayDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of the domain name in the JSON format.</p>
+             * <p>The detailed information in JSON format.</p>
              * 
              * <strong>example:</strong>
              * <p>{   &quot;servers&quot;: [     {       &quot;port&quot;: {         &quot;number&quot;: 27018,         &quot;name&quot;: &quot;mongo&quot;,         &quot;protocol&quot;: &quot;MONGO&quot;       },       &quot;hosts&quot;: [         &quot;*&quot;       ]     }   ] }</p>
@@ -231,7 +231,7 @@ public class DescribeIstioGatewayDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of domain names.</p>
+             * <p>A list of domain names.</p>
              */
             public Builder domains(java.util.List<String> domains) {
                 this.domains = domains;
@@ -239,7 +239,7 @@ public class DescribeIstioGatewayDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the Istio gateway.</p>
+             * <p>The name of the gateway custom resource (CR).</p>
              * 
              * <strong>example:</strong>
              * <p>ingressgateway</p>
@@ -250,7 +250,7 @@ public class DescribeIstioGatewayDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The namespace in which the ASM gateway resides.</p>
+             * <p>The namespace.</p>
              * 
              * <strong>example:</strong>
              * <p>default</p>
@@ -261,7 +261,7 @@ public class DescribeIstioGatewayDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port name.</p>
+             * <p>The name of the port.</p>
              * 
              * <strong>example:</strong>
              * <p>https-demo</p>
@@ -272,7 +272,7 @@ public class DescribeIstioGatewayDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the protocol. Valid values: <code>HTTP</code>, <code>HTTPS</code>, <code>GRPC</code>, <code>HTTP2</code>, <code>MONGO</code>, <code>TCP</code>, and <code>TLS</code>.</p>
+             * <p>The protocol. Valid values: <code>HTTP</code>, <code>HTTPS</code>, <code>GRPC</code>, <code>HTTP2</code>, <code>MONGO</code>, <code>TCP</code>, and <code>TLS</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>HTTPS</p>

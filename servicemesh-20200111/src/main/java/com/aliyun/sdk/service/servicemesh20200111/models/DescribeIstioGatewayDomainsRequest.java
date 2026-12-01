@@ -114,7 +114,7 @@ public class DescribeIstioGatewayDomainsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of Istio gateways to query.</p>
+         * <p>The maximum number of entries to return.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -126,7 +126,7 @@ public class DescribeIstioGatewayDomainsRequest extends Request {
         }
 
         /**
-         * <p>The namespace in which the ASM gateway resides.</p>
+         * <p>The namespace.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -138,7 +138,7 @@ public class DescribeIstioGatewayDomainsRequest extends Request {
         }
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The ID of the Service Mesh instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

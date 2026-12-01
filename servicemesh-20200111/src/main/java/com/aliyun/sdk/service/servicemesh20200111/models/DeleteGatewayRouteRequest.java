@@ -100,7 +100,7 @@ public class DeleteGatewayRouteRequest extends Request {
         }
 
         /**
-         * <p>The name of the routing rule.</p>
+         * <p>The name of the route.</p>
          * 
          * <strong>example:</strong>
          * <p>http-route</p>
@@ -112,7 +112,7 @@ public class DeleteGatewayRouteRequest extends Request {
         }
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The Service Mesh instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

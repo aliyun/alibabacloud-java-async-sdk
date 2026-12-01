@@ -78,7 +78,7 @@ public class DeleteGatewaySecretResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The records of deleting the secret in all clusters.</p>
+         * <p>The record of the deletion result.</p>
          */
         public Builder secretDeleteRecord(java.util.Map<String, SecretDeleteRecordValue> secretDeleteRecord) {
             this.secretDeleteRecord = secretDeleteRecord;

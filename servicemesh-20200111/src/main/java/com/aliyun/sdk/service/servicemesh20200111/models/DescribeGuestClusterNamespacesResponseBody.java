@@ -80,7 +80,7 @@ public class DescribeGuestClusterNamespacesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The labels of the namespaces. Labels are returned only when <code>ShowNsLabels</code> is set to <code>true</code>.</p>
+         * <p>The labels of the namespaces. This parameter is returned only when <code>ShowNsLabels</code> is set to <code>true</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;default&quot;:{&quot;istio-injection&quot;:&quot;enabled&quot;}}</p>
@@ -91,7 +91,7 @@ public class DescribeGuestClusterNamespacesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The names of the namespaces.</p>
+         * <p>A list of namespaces.</p>
          */
         public Builder nsList(java.util.List<String> nsList) {
             this.nsList = nsList;

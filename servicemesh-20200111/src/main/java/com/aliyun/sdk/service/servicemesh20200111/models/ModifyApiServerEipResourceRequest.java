@@ -87,7 +87,7 @@ public class ModifyApiServerEipResourceRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the EIP.</p>
+         * <p>The ID of the EIP instance.</p>
          * 
          * <strong>example:</strong>
          * <p>eip-bp1adu9jegmxnaoq****</p>
@@ -101,8 +101,10 @@ public class ModifyApiServerEipResourceRequest extends Request {
         /**
          * <p>The type of the operation. Valid values:</p>
          * <ul>
-         * <li><code>UnBindEip</code>: disassociates an EIP from the API server.</li>
-         * <li><code>BindEip</code>: associates an EIP with the API server.</li>
+         * <li><p><code>UnBindEip</code>: Detaches an EIP.</p>
+         * </li>
+         * <li><p><code>BindEip</code>: Attaches an EIP.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -115,7 +117,7 @@ public class ModifyApiServerEipResourceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Alibaba Cloud Service Mesh (ASM) instance.</p>
+         * <p>The ID of the ASM instance.</p>
          * 
          * <strong>example:</strong>
          * <p>cb8963379255149cb98c8686f274x****</p>

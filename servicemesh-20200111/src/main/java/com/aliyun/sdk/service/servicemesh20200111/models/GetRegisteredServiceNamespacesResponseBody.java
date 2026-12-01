@@ -67,7 +67,7 @@ public class GetRegisteredServiceNamespacesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The names of the queried namespaces.</p>
+         * <p>The list of namespaces.</p>
          */
         public Builder namespaces(java.util.List<String> namespaces) {
             this.namespaces = namespaces;

@@ -78,7 +78,7 @@ public class DescribeVersionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The available ASM versions.</p>
+         * <p>The information about the available ASM versions.</p>
          */
         public Builder versionInfo(java.util.List<VersionInfo> versionInfo) {
             this.versionInfo = versionInfo;
@@ -146,8 +146,10 @@ public class DescribeVersionsResponseBody extends TeaModel {
             /**
              * <p>The edition of the ASM instance. Valid values:</p>
              * <ul>
-             * <li><code>Default</code>: Standard Edition</li>
-             * <li><code>Pro</code>: Professional Edition that is commercially released</li>
+             * <li><p><code>Default</code>: ASM Standard Edition</p>
+             * </li>
+             * <li><p><code>Pro</code>: ASM Professional Edition</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -159,7 +161,7 @@ public class DescribeVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of ASM versions available for the ASM instance of the current edition.</p>
+             * <p>A list of available ASM versions for the specified edition.</p>
              */
             public Builder versions(java.util.List<String> versions) {
                 this.versions = versions;

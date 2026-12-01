@@ -74,10 +74,12 @@ public class ReActivateAuditRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to recreate a project that is used to store audit logs. Valid values:</p>
+         * <p>Specifies whether to recreate the ASM audit log. Valid values:</p>
          * <ul>
-         * <li>true: recreates a project.</li>
-         * <li>false: does not recreate a project.</li>
+         * <li><p>true: Recreates the ASM audit log.</p>
+         * </li>
+         * <li><p>false: Does not recreate the ASM audit log.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -90,7 +92,7 @@ public class ReActivateAuditRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Service Mesh (ASM) instance.</p>
+         * <p>The ID of the ASM instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

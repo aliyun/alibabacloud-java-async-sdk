@@ -67,7 +67,7 @@ public class DescribeGatewaySecretDetailsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The detailed information about the secret of the ASM gateway.</p>
+         * <p>A list of the details of gateway certificates and keys.</p>
          */
         public Builder gatewaySecretDetails(java.util.List<GatewaySecretDetails> gatewaySecretDetails) {
             this.gatewaySecretDetails = gatewaySecretDetails;
@@ -243,8 +243,10 @@ public class DescribeGatewaySecretDetailsResponseBody extends TeaModel {
 
             /**
              * <ul>
-             * <li>An error message is returned if the status of the gateway is abnormal. Examples: <code>tls.crt not exist</code>, <code>tls.key not exist</code>, and <code>secret type must be kubernetes.io/tls</code>.</li>
-             * <li>An empty value is returned if the status of the gateway is normal.</li>
+             * <li><p>If the gateway is abnormal, this parameter provides the cause of the error, such as <code>tls.crt not exist</code>, <code>tls.key not exist</code>, or <code>secret type must be kubernetes.io/tls</code>.</p>
+             * </li>
+             * <li><p>If the gateway is Normal, this parameter is empty.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -256,7 +258,7 @@ public class DescribeGatewaySecretDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Server Name Indication (SNI) value.</p>
+             * <p>The Server Name Indication (SNI).</p>
              * 
              * <strong>example:</strong>
              * <p>demo.com</p>
@@ -280,8 +282,10 @@ public class DescribeGatewaySecretDetailsResponseBody extends TeaModel {
             /**
              * <p>The status of the certificate. Valid values:</p>
              * <ul>
-             * <li><code>normal</code></li>
-             * <li><code>abnormal</code></li>
+             * <li><p><code>normal</code>: The gateway is Normal.</p>
+             * </li>
+             * <li><p><code>abnormal</code>: The gateway is abnormal.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>

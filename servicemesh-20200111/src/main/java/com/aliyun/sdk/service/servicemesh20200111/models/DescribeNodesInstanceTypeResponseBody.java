@@ -67,7 +67,7 @@ public class DescribeNodesInstanceTypeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The instance types of the nodes.</p>
+         * <p>A list of node type information.</p>
          */
         public Builder instanceTypes(java.util.List<InstanceTypes> instanceTypes) {
             this.instanceTypes = instanceTypes;
@@ -170,7 +170,7 @@ public class DescribeNodesInstanceTypeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The label keys of nodes which have MultiBuffer optimization supported. (Enable optimization only if pod being scheduled to node which have a label key specified by this field and its value equals with the value field)</p>
+             * <p>The key of the node label that supports MultiBuffer optimization. If you specify this parameter, MultiBuffer optimization is enabled only when a pod is scheduled to a node that has this label key and a label value that matches the `Value` parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>feature.node.kubernetes.io/mb-feature-enable</p>
@@ -181,10 +181,12 @@ public class DescribeNodesInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the instance type supports Multi-Buffer acceleration. Valid values:</p>
+             * <p>Indicates whether the MultiBuffer acceleration feature is supported. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: The MultiBuffer acceleration feature is supported.</p>
+             * </li>
+             * <li><p><code>false</code>: The MultiBuffer acceleration feature is not supported.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -207,7 +209,7 @@ public class DescribeNodesInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The label keys of nodes which have MultiBuffer optimization supported. (Enable optimization only if pod being scheduled to node which have a label key specified by the key field and its value equals with this field)</p>
+             * <p>The value of the node label that supports MultiBuffer optimization. If you specify this parameter, MultiBuffer optimization is enabled only when a pod is scheduled to a node that has the specified `Key` and a label value that matches this parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>

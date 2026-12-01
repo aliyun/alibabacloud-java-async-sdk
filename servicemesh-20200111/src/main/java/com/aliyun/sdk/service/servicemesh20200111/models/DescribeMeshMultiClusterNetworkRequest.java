@@ -60,6 +60,7 @@ public class DescribeMeshMultiClusterNetworkRequest extends Request {
         } 
 
         /**
+         * <p>The ID of the Service Mesh (ASM) instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

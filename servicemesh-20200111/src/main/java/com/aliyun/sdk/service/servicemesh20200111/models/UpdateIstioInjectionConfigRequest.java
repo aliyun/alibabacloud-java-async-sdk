@@ -131,10 +131,12 @@ public class UpdateIstioInjectionConfigRequest extends Request {
         } 
 
         /**
-         * <p>The data plane mode of the namespace. This parameter is valid only when the Ambient Mesh mode is enabled for the current Service Mesh (ASM) instance. Valid values:</p>
+         * <p>The data plane mode of the namespace. This parameter is valid only if Ambient Mesh mode is enabled for the Service Mesh instance. Valid values:</p>
          * <ul>
-         * <li>ambient: sets the data plane mode of the namespace to the Ambient Mesh mode.</li>
-         * <li>sidecar: sets the data plane mode of the namespace to the Sidecar mode.</li>
+         * <li><p>ambient: Sets the data plane mode of the namespace to ambient.</p>
+         * </li>
+         * <li><p>sidecar: Sets the data plane mode of the namespace to sidecar.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -147,7 +149,7 @@ public class UpdateIstioInjectionConfigRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable Istio automatic sidecar injection.</p>
+         * <p>Specifies whether to enable automatic injection.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -159,7 +161,7 @@ public class UpdateIstioInjectionConfigRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable automatic sidecar injection by using SidecarSet.</p>
+         * <p>Specifies whether to enable SidecarSet injection.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -171,7 +173,7 @@ public class UpdateIstioInjectionConfigRequest extends Request {
         }
 
         /**
-         * <p>Specifies the version to be injected into the namespace. This parameter is valid only when the ASM instance performs a canary release. When IstioRev is not empty, you must not specify EnableIstioInjection and EnableSidecarSetInjection.</p>
+         * <p>The injection version for the namespace. This parameter is valid only during a canary upgrade of the service mesh. If you specify IstioRev, do not specify EnableIstioInjection or EnableSidecarSetInjection.</p>
          * 
          * <strong>example:</strong>
          * <p>canary</p>
@@ -183,7 +185,7 @@ public class UpdateIstioInjectionConfigRequest extends Request {
         }
 
         /**
-         * <p>The namespace for which you want to modify the sidecar injection setting.</p>
+         * <p>The namespace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -196,7 +198,7 @@ public class UpdateIstioInjectionConfigRequest extends Request {
         }
 
         /**
-         * <p>The ID of the ASM instance.</p>
+         * <p>The service mesh ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -78,7 +78,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the ASM instance.</p>
+         * <p>The details of the service mesh.</p>
          */
         public Builder serviceMesh(ServiceMesh serviceMesh) {
             this.serviceMesh = serviceMesh;
@@ -196,7 +196,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The endpoint that is used to access the API server from the internal network.</p>
+             * <p>The internal endpoint of the API server.</p>
              * 
              * <strong>example:</strong>
              * <p>https://<code>192.168.**.**</code>:6443</p>
@@ -207,7 +207,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoint that is used to access Istio Pilot from the internal network (Intranet) during canary release.</p>
+             * <p>The internal endpoint of the canary version of Istio Pilot.</p>
              * 
              * <strong>example:</strong>
              * <p><code>192.168.**.**</code>:15011</p>
@@ -218,7 +218,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoint that is used to access Istio Pilot from the internal network.</p>
+             * <p>The internal endpoint of Istio Pilot.</p>
              * 
              * <strong>example:</strong>
              * <p><code>192.168.**.**</code>:15011</p>
@@ -229,7 +229,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoint that is used to access the API server over the Internet.</p>
+             * <p>The public endpoint of the API server.</p>
              * 
              * <strong>example:</strong>
              * <p>https://<code>123.56.**.**</code>:6443</p>
@@ -240,7 +240,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoint that is used to expose Istio Pilot to the public network (Internet) during canary release.</p>
+             * <p>The public endpoint of the canary version of Istio Pilot.</p>
              * 
              * <strong>example:</strong>
              * <p><code>182.92.**.**</code>:15011</p>
@@ -251,7 +251,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoint that is used to expose Istio Pilot to the Internet.</p>
+             * <p>The public endpoint of Istio Pilot.</p>
              * 
              * <strong>example:</strong>
              * <p><code>182.92.**.**</code>:15011</p>
@@ -412,7 +412,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the ASM instance was created.</p>
+             * <p>The time when the service mesh was created.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-04-21T09:42:20+08:00</p>
@@ -423,7 +423,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The returned error message.</p>
+             * <p>The error message.</p>
              * 
              * <strong>example:</strong>
              * <p>error</p>
@@ -434,7 +434,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the ASM instance.</p>
+             * <p>The name of the service mesh.</p>
              * 
              * <strong>example:</strong>
              * <p>mesh1</p>
@@ -445,10 +445,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The edition of the ASM instance. Valid values:</p>
+             * <p>The edition of the mesh. Valid values:</p>
              * <ul>
-             * <li><code>Default</code>: Standard Edition</li>
-             * <li><code>Pro</code>: Enterprise Edition and Ultimate Edition</li>
+             * <li><p><code>Default</code>: Standard Edition.</p>
+             * </li>
+             * <li><p><code>Pro</code>: ASM Commercial Edition (Professional Edition).</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -460,7 +462,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the region in which the ASM instance resides.</p>
+             * <p>The ID of the region where the service mesh resides.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-beijing</p>
@@ -471,7 +473,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ASM instance ID.</p>
+             * <p>The ID of the Service Mesh instance.</p>
              * 
              * <strong>example:</strong>
              * <p>c08ba3fd1e6484b0f8cc1ad8fe10d****</p>
@@ -482,7 +484,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The state of the ASM instance.</p>
+             * <p>The status of the service mesh.</p>
              * 
              * <strong>example:</strong>
              * <p>running</p>
@@ -493,7 +495,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the ASM instance was last modified.</p>
+             * <p>The time when the service mesh was last modified.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-06-03T14:48:54+08:00</p>
@@ -504,7 +506,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version of the ASM instance.</p>
+             * <p>The version number of the service mesh.</p>
              * 
              * <strong>example:</strong>
              * <p>v1.7.4.0-gfb34ba99-aliyun</p>
@@ -652,7 +654,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the CLB instance that is used when the API server is exposed to the Internet.</p>
+             * <p>The ID of the SLB instance that is used to expose the API server to the Internet.</p>
              * 
              * <strong>example:</strong>
              * <p>lb-2zekaak10uxds44vx****</p>
@@ -665,8 +667,10 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             /**
              * <p>Indicates whether the API server is exposed to the Internet. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: The API server is exposed to the Internet.</p>
+             * </li>
+             * <li><p><code>false</code>: The API server is not exposed to the Internet.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -678,7 +682,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the endpoint that is used to expose API server to the Internet.</p>
+             * <p>The public IP address ID of the API server.</p>
              * 
              * <strong>example:</strong>
              * <p>eip-wz9gtwau6b2aklgjk****</p>
@@ -689,7 +693,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Classic Load Balancer (CLB) instance that is used during the canary release of Istio Pilot.</p>
+             * <p>The ID of the SLB instance for the canary version of Istio Pilot.</p>
              * 
              * <strong>example:</strong>
              * <p>lb-2zesa8qs8kbkj9jkl****</p>
@@ -700,7 +704,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the endpoint that is used to expose Istio Pilot to the Internet during canary release.</p>
+             * <p>The public IP address ID of the canary version of Istio Pilot.</p>
              * 
              * <strong>example:</strong>
              * <p>eip-wz9gtwau6b2aklgjk****</p>
@@ -713,8 +717,10 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             /**
              * <p>Indicates whether Istio Pilot is exposed to the Internet. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Istio Pilot is exposed to the Internet.</p>
+             * </li>
+             * <li><p><code>false</code>: Istio Pilot is not exposed to the Internet.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -726,7 +732,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the endpoint that is used to expose Istio Pilot to the Internet.</p>
+             * <p>The public IP address ID of Istio Pilot.</p>
              * 
              * <strong>example:</strong>
              * <p>eip-wz9gtwau6b2aklgjk****</p>
@@ -737,7 +743,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Classic Load Balancer (CLB) instance that is used when Istio Pilot is exposed to the Internet.</p>
+             * <p>The ID of the Server Load Balancer (SLB) instance that is used to expose Istio Pilot to the Internet.</p>
              * 
              * <strong>example:</strong>
              * <p>lb-2zesa8qs8kbkj9jkl****</p>
@@ -807,10 +813,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether access log collection is enabled. Valid values:</p>
+             * <p>Indicates whether to enable access log. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Enable access log.</p>
+             * </li>
+             * <li><p><code>false</code>: Disable access log.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -822,7 +830,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the Simple Log Service project that stores access logs.</p>
+             * <p>The name of the access log project.</p>
              * 
              * <strong>example:</strong>
              * <p>k8s-log-b7b05d08670e41ca8c8fc0b7718f*****</p>
@@ -905,10 +913,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether an audit project exists in the ASM instance. Valid values:</p>
+             * <p>The status of the Service Mesh audit project. Valid values:</p>
              * <ul>
-             * <li><code>audit_project_exist</code>: An audit project exists.</li>
-             * <li><code>audit_project_not_exist</code>: No audit project exists.</li>
+             * <li><p><code>audit_project_exist</code>: The audit project exists.</p>
+             * </li>
+             * <li><p><code>audit_project_not_exist</code>: The audit project does not exist.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -922,8 +932,10 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             /**
              * <p>Indicates whether mesh audit is enabled. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Mesh audit is enabled.</p>
+             * </li>
+             * <li><p><code>false</code>: Mesh audit is disabled.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -935,7 +947,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the Simple Log Service project that is used for mesh audit.</p>
+             * <p>The log project for the mesh audit.</p>
              * 
              * <strong>example:</strong>
              * <p>audit-project</p>
@@ -1018,10 +1030,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the collection of control plane logs is enabled. Valid values:</p>
+             * <p>Indicates whether log collection for the control plane is enabled. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Enabled.</p>
+             * </li>
+             * <li><p><code>false</code>: Disabled.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1033,7 +1047,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time to live (TTL) of the collected control-plane logs. Unit: day.</p>
+             * <p>The retention period for control plane logs, in days.</p>
              * 
              * <strong>example:</strong>
              * <p>30</p>
@@ -1044,7 +1058,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the Simple Log Service project that stores control plane logs.</p>
+             * <p>The name of the SLS Project for control plane log collection.</p>
              * 
              * <strong>example:</strong>
              * <p>mesh-log-cbeb85a09161b4a26ab73e0ac****</p>
@@ -1127,7 +1141,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The version of the Istiod image.</p>
+             * <p>The image version of Istiod.</p>
              * 
              * <strong>example:</strong>
              * <p>v1.9.7.1-3-gb3f1ab3c9c-pro-aliyun</p>
@@ -1138,7 +1152,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the edition.</p>
+             * <p>The version name.</p>
              * 
              * <strong>example:</strong>
              * <p>Pro</p>
@@ -1149,7 +1163,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version of the Istio Proxy image.</p>
+             * <p>The image version of Istio Proxy.</p>
              * 
              * <strong>example:</strong>
              * <p>v1.9.7.1-3-gb3f1ab3c9c-pro-aliyun</p>
@@ -1256,7 +1270,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The retention period for the access logs of the ingress gateway. Unit: day. The logs are collected by using Simple Log Service. For example, the value 30 indicates that the logs are retained for 30 days.</p>
+             * <p>The retention period, in days, for the access logs of the ingress gateway that are collected to SLS. For example, a value of 30 specifies a 30-day retention period.</p>
              * 
              * <strong>example:</strong>
              * <p>30</p>
@@ -1267,7 +1281,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether sidecar log collection is enabled.</p>
+             * <p>Indicates whether Sidecar log collection is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1278,7 +1292,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The retention period for the access logs of sidecar proxies. Unit: day. The logs are collected by using Simple Log Service. For example, the value 30 indicates that the logs are retained for 30 days.</p>
+             * <p>The number of days to retain Sidecar access logs in SLS. For example, a value of 30 means the logs are kept for 30 days.</p>
              * 
              * <strong>example:</strong>
              * <p>30</p>
@@ -1335,7 +1349,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The expected CPU utilization when HPA is enabled. Valid values: 1 to 100. If the CPU utilization exceeds this value, the number of pod replicas increases. If the CPU utilization is less than this value, the number of pod replicas decreases.</p>
+             * <p>The target CPU utilization for the egress gateway when you use Horizontal Pod Autoscaler (HPA) with adaptive configuration push optimization. The value must be an integer from 1 to 100. If utilization exceeds this value, the number of replicas increases. If utilization is below this value, the number of replicas decreases.</p>
              * 
              * <strong>example:</strong>
              * <p>80</p>
@@ -1392,7 +1406,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The expected memory usage when HPA is enabled. Valid values: 1 to 100. If the memory usage exceeds this value, the number of pod replicas increases. If the memory usage is less than this value, the number of pod replicas decreases.</p>
+             * <p>The target memory utilization for the egress gateway&quot;s Horizontal Pod Autoscaler (HPA) when adaptive configuration push is enabled. The value must be an integer from 1 to 100. If memory usage exceeds this value, the number of replicas increases. If memory usage is below this value, the number of replicas decreases.</p>
              * 
              * <strong>example:</strong>
              * <p>80</p>
@@ -1462,7 +1476,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The resources that are available to the egress gateway.</p>
+             * <p>The resource limits for the egress gateway that are optimized by adaptive configuration push.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;cpu&quot;:&quot;200m&quot;, &quot;memory&quot;: &quot;512Mi&quot;}</p>
@@ -1473,7 +1487,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resources that are requested by the egress gateway.</p>
+             * <p>The resource requests for the egress gateway. The adaptive configuration push feature optimizes these requests.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;cpu&quot;:&quot;100m&quot;, &quot;memory&quot;: &quot;256Mi&quot;}</p>
@@ -1621,7 +1635,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether Horizontal Pod Autoscaling (HPA) is enabled for the egress gateway.</p>
+             * <p>Indicates whether to enable auto scaling (HPA) for the egress gateway to optimize adaptive configuration push.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1632,7 +1646,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The CPU resource configurations of the egress gateway when HPA is enabled.</p>
+             * <p>Adaptive configuration push optimizes the CPU metric configuration for the egress gateway HPA.</p>
              */
             public Builder egressHpaCpu(EgressHpaCpu egressHpaCpu) {
                 this.egressHpaCpu = egressHpaCpu;
@@ -1640,7 +1654,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The memory resource configurations of the egress gateway when HPA is enabled.</p>
+             * <p>The memory metric configuration for the egress gateway HPA, which is used for adaptive configuration push optimization.</p>
              */
             public Builder egressHpaMemory(EgressHpaMemory egressHpaMemory) {
                 this.egressHpaMemory = egressHpaMemory;
@@ -1648,7 +1662,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of egress gateway pod replicas when HPA is enabled.</p>
+             * <p>The maximum number of replicas for the egress gateway when Horizontal Pod Autoscaler (HPA) is enabled to optimize adaptive configuration pushes.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -1659,7 +1673,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum number of egress gateway pod replicas when HPA is enabled.</p>
+             * <p>The minimum number of replicas for the egress gateway when Horizontal Pod Autoscaler (HPA) is enabled for adaptive configuration push optimization.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1670,7 +1684,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of the egress gateway pod replicas.</p>
+             * <p>The number of egress gateway replicas for adaptive configuration push optimization.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -1681,7 +1695,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource configurations of the egress gateway that is used by adaptive xDS optimization.</p>
+             * <p>Adaptive configuration push optimizes the resource configuration of the egress gateway.</p>
              */
             public Builder egressResources(EgressResources egressResources) {
                 this.egressResources = egressResources;
@@ -1689,7 +1703,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether adaptive xDS optimization is enabled.</p>
+             * <p>Indicates whether the adaptive configuration push optimization feature is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1746,7 +1760,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether automatic diagnostics is enabled for the ASM instance. If you enable this feature, the ASM instance is automatically diagnosed 5 minutes after you modify an Istio resource.</p>
+             * <p>Specifies whether to automatically diagnose the service mesh after an Istio resource is modified. If enabled, modifying any Istio resource triggers an automatic diagnosis of the service mesh after five minutes.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1803,7 +1817,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether Istio resources can be accessed by using the Kubernetes API on the data plane.</p>
+             * <p>Whether KubeAPI access for the data plane is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1860,10 +1874,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the rollback feature for Istio resources is enabled. Valid values:</p>
+             * <p>Specifies whether to enable the version history feature for Istio resources in ASM. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: The feature is enabled.</p>
+             * </li>
+             * <li><p><code>false</code>: The feature is not enabled.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1945,7 +1961,10 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * PilotEnableQuicListeners.
+             * <p>Specifies whether to enable QUIC protocol listeners.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder pilotEnableQuicListeners(Boolean pilotEnableQuicListeners) {
                 this.pilotEnableQuicListeners = pilotEnableQuicListeners;
@@ -1999,7 +2018,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The executed commands. The value is a string that consists of JSON arrays.</p>
+             * <p>An array of strings that specifies the command to execute.</p>
              */
             public Builder command(java.util.List<String> command) {
                 this.command = command;
@@ -2066,7 +2085,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the HTTP request header.</p>
+             * <p>The key in the header.</p>
              * 
              * <strong>example:</strong>
              * <p>key</p>
@@ -2077,7 +2096,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the HTTP request header.</p>
+             * <p>The value of the header key.</p>
              * 
              * <strong>example:</strong>
              * <p>value</p>
@@ -2173,7 +2192,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The URL of the request.</p>
+             * <p>The endpoint to call.</p>
              * 
              * <strong>example:</strong>
              * <p>127.xx.xx.1</p>
@@ -2184,7 +2203,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The HTTP request headers.</p>
+             * <p>The headers to send with the network request.</p>
              */
             public Builder httpHeaders(java.util.List<HttpHeaders> httpHeaders) {
                 this.httpHeaders = httpHeaders;
@@ -2192,7 +2211,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port number of the request.</p>
+             * <p>The port.</p>
              * 
              * <strong>example:</strong>
              * <p>80</p>
@@ -2203,7 +2222,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The request method. Valid values: <code>http</code> and <code>https</code>.</p>
+             * <p>The request scheme. Valid values are <code>http</code> and <code>https</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>http</p>
@@ -2273,7 +2292,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The URL of the TCP socket request.</p>
+             * <p>The remote TCP socket address.</p>
              * 
              * <strong>example:</strong>
              * <p>127.xx.xx.1</p>
@@ -2284,7 +2303,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port number of the TCP socket request.</p>
+             * <p>The TCP socket port.</p>
              * 
              * <strong>example:</strong>
              * <p>888</p>
@@ -2367,7 +2386,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The post-start script.</p>
+             * <p>The command to execute.</p>
              */
             public Builder exec(Exec exec) {
                 this.exec = exec;
@@ -2375,7 +2394,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The HTTP GET request that is sent before the instance stops.</p>
+             * <p>Executes an HTTP GET request.</p>
              */
             public Builder httpGet(HttpGet httpGet) {
                 this.httpGet = httpGet;
@@ -2383,7 +2402,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The TCP socket request that is sent.</p>
+             * <p>Sends a request using a TCP socket.</p>
              */
             public Builder tcpSocket(TcpSocket tcpSocket) {
                 this.tcpSocket = tcpSocket;
@@ -2437,7 +2456,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The executed commands. The value is a string that consists of JSON arrays.</p>
+             * <p>The command to execute. The command is an array of strings.</p>
              */
             public Builder command(java.util.List<String> command) {
                 this.command = command;
@@ -2504,7 +2523,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the HTTP request header.</p>
+             * <p>The key in the header.</p>
              * 
              * <strong>example:</strong>
              * <p>key</p>
@@ -2515,7 +2534,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the HTTP request header.</p>
+             * <p>The value of the header.</p>
              * 
              * <strong>example:</strong>
              * <p>value</p>
@@ -2611,7 +2630,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The URL of the request.</p>
+             * <p>The endpoint to call.</p>
              * 
              * <strong>example:</strong>
              * <p>127.xx.xx.1</p>
@@ -2622,7 +2641,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The HTTP request headers.</p>
+             * <p>The headers to send with the network request.</p>
              */
             public Builder httpHeaders(java.util.List<HttpGetHttpHeaders> httpHeaders) {
                 this.httpHeaders = httpHeaders;
@@ -2630,7 +2649,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port number of the request.</p>
+             * <p>The port.</p>
              * 
              * <strong>example:</strong>
              * <p>80</p>
@@ -2641,7 +2660,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The request method. Valid values: <code>http</code> and <code>https</code>.</p>
+             * <p>The scheme for the call. Valid values are <code>http</code> and <code>https</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>http</p>
@@ -2711,7 +2730,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The URL of the request.</p>
+             * <p>The address.</p>
              * 
              * <strong>example:</strong>
              * <p>127.xx.xx.1</p>
@@ -2722,7 +2741,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port number of the request.</p>
+             * <p>The port.</p>
              * 
              * <strong>example:</strong>
              * <p>888</p>
@@ -2805,7 +2824,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The pre-close script.</p>
+             * <p>The command to execute.</p>
              */
             public Builder exec(PreStopExec exec) {
                 this.exec = exec;
@@ -2813,7 +2832,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The HTTP GET request that is sent before the instance stops.</p>
+             * <p>Executes an HTTP GET request.</p>
              */
             public Builder httpGet(PreStopHttpGet httpGet) {
                 this.httpGet = httpGet;
@@ -2821,7 +2840,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The TCP socket request that is sent.</p>
+             * <p>Sends a request using a TCP socket.</p>
              */
             public Builder tcpSocket(PreStopTcpSocket tcpSocket) {
                 this.tcpSocket = tcpSocket;
@@ -2888,7 +2907,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The post-start parameters.</p>
+             * <p>The script to execute after the Istio Proxy starts.</p>
              */
             public Builder postStart(PostStart postStart) {
                 this.postStart = postStart;
@@ -2896,7 +2915,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pre-close parameters.</p>
+             * <p>The script to execute before the Istio Proxy stops.</p>
              */
             public Builder preStop(PreStop preStop) {
                 this.preStop = preStop;
@@ -2963,10 +2982,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether MultiBuffer-based TLS acceleration is enabled. Valid values:</p>
+             * <p>Specifies whether to enable MultiBuffer-based TLS performance optimization. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Enables MultiBuffer-based TLS performance optimization.</p>
+             * </li>
+             * <li><p><code>false</code>: Does not enable MultiBuffer-based TLS performance optimization.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2978,7 +2999,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pull-request latency.</p>
+             * <p>The pull latency.</p>
              * 
              * <strong>example:</strong>
              * <p>0.02s</p>
@@ -3048,7 +3069,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether NFD is enabled.</p>
+             * <p>Indicates whether the automatic discovery of node features is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -3059,7 +3080,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether feature labels on nodes are cleared when NFD is disabled.</p>
+             * <p>Indicates whether the feature-related labels on the nodes are purged when automatic node feature discovery is disabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -3116,10 +3137,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the feature of controlling the OPA injection scope is enabled. Valid values:</p>
+             * <p>Specifies whether to enable scope control for OPA injection.</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Enables scope control for OPA injection.</p>
+             * </li>
+             * <li><p><code>false</code>: Disables scope control for OPA injection.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -3177,7 +3200,10 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * Scene.
+             * <p>The ASM Lab scenario.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ewmaLb</p>
              */
             public Builder scene(String scene) {
                 this.scene = scene;
@@ -3244,7 +3270,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The maximum number of CPU cores that are available to the istio-init container.</p>
+             * <p>The CPU resource limit for the istio-init container.</p>
              * 
              * <strong>example:</strong>
              * <p>2000m</p>
@@ -3255,7 +3281,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum size of the memory that is available to the istio-init container.</p>
+             * <p>The memory resource limit for the istio-init container.</p>
              * 
              * <strong>example:</strong>
              * <p>1024Mi</p>
@@ -3325,7 +3351,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of CPU cores that are requested by the istio-init container.</p>
+             * <p>The CPU resource request for the istio-init init container.</p>
              * 
              * <strong>example:</strong>
              * <p>10m</p>
@@ -3336,7 +3362,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the memory that is requested by the istio-init container.</p>
+             * <p>The memory resource required for the istio-init init container.</p>
              * 
              * <strong>example:</strong>
              * <p>10Mi</p>
@@ -3588,7 +3614,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The configurations of additional features for access log collection.</p>
+             * <p>The advanced configurations for the access log feature.</p>
              */
             public Builder accessLogExtraConf(AccessLogExtraConf accessLogExtraConf) {
                 this.accessLogExtraConf = accessLogExtraConf;
@@ -3596,7 +3622,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of adaptive xDS optimization.</p>
+             * <p>The configuration for the adaptive configuration push optimization feature.</p>
              */
             public Builder adaptiveXdsConfiguration(AdaptiveXdsConfiguration adaptiveXdsConfiguration) {
                 this.adaptiveXdsConfiguration = adaptiveXdsConfiguration;
@@ -3604,7 +3630,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of automatic diagnostics for the ASM instance.</p>
+             * <p>The configuration of the automatic diagnosis feature for the mesh.</p>
              */
             public Builder autoDiagnosis(AutoDiagnosis autoDiagnosis) {
                 this.autoDiagnosis = autoDiagnosis;
@@ -3612,7 +3638,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Access to Istio resources by using the Kubernetes API on the data plane.</p>
+             * <p>The ability of the data plane to access the KubeAPI.</p>
              */
             public Builder CRAggregationConfiguration(CRAggregationConfiguration CRAggregationConfiguration) {
                 this.CRAggregationConfiguration = CRAggregationConfiguration;
@@ -3620,10 +3646,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the Kubernetes API of clusters on the data plane can be used to access Istio resources. Valid values:</p>
+             * <p>Indicates whether to enable access to Istio resources from the Kubernetes API of a data plane cluster. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Enables this access.</p>
+             * </li>
+             * <li><p><code>false</code>: Disables this access.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -3635,7 +3663,10 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The label selectors used to specify the namespaces of the clusters on the data plane. The control plane discovers and processes only application services in the specified namespaces.</p>
+             * <p>A list of label selectors for data plane namespaces used for selective service discovery.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[{&quot;matchExpressions&quot;:[{&quot;key&quot;:&quot;asm-discovery&quot;,&quot;operator&quot;:&quot;Exists&quot;}]}]</p>
              */
             public Builder discoverySelectors(java.util.List<java.util.Map<String, ?>> discoverySelectors) {
                 this.discoverySelectors = discoverySelectors;
@@ -3643,7 +3674,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of the rollback feature for Istio resources.</p>
+             * <p>The settings for the Istio resource version history feature.</p>
              */
             public Builder istioCRHistory(IstioCRHistory istioCRHistory) {
                 this.istioCRHistory = istioCRHistory;
@@ -3651,7 +3682,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Additional configurations for Istiod.</p>
+             * <p>Additional Istiod configuration.</p>
              */
             public Builder istiodExtraConfiguration(IstiodExtraConfiguration istiodExtraConfiguration) {
                 this.istiodExtraConfiguration = istiodExtraConfiguration;
@@ -3659,7 +3690,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The lifecycle of Istio Proxy.</p>
+             * <p>The lifecycle of the Istio proxy.</p>
              */
             public Builder lifecycle(Lifecycle lifecycle) {
                 this.lifecycle = lifecycle;
@@ -3667,7 +3698,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about Transport Layer Security (TLS) acceleration based on MultiBuffer.</p>
+             * <p>MultiBuffer-based TLS performance optimization.</p>
              */
             public Builder multiBuffer(MultiBuffer multiBuffer) {
                 this.multiBuffer = multiBuffer;
@@ -3675,7 +3706,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of Node Feature Discovery (NFD).</p>
+             * <p>The configuration for automatic node feature discovery.</p>
              */
             public Builder NFDConfiguration(NFDConfiguration NFDConfiguration) {
                 this.NFDConfiguration = NFDConfiguration;
@@ -3683,7 +3714,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of the feature of controlling the OPA injection scope.</p>
+             * <p>Controls the scope of OPA injection.</p>
              */
             public Builder OPAScopeInjection(OPAScopeInjection OPAScopeInjection) {
                 this.OPAScopeInjection = OPAScopeInjection;
@@ -3691,7 +3722,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * Playground.
+             * <p>The ASM Lab configuration.</p>
              */
             public Builder playground(Playground playground) {
                 this.playground = playground;
@@ -3699,7 +3730,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource limits on the istio-init container.</p>
+             * <p>The resource limit for the istio-init init container.</p>
              */
             public Builder sidecarProxyInitResourceLimit(SidecarProxyInitResourceLimit sidecarProxyInitResourceLimit) {
                 this.sidecarProxyInitResourceLimit = sidecarProxyInitResourceLimit;
@@ -3707,7 +3738,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resources that are required by the istio-init container.</p>
+             * <p>The resources required by the istio-init init container.</p>
              */
             public Builder sidecarProxyInitResourceRequest(SidecarProxyInitResourceRequest sidecarProxyInitResourceRequest) {
                 this.sidecarProxyInitResourceRequest = sidecarProxyInitResourceRequest;
@@ -3715,7 +3746,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum period of time that Istio Proxy waits for a request to end.</p>
+             * <p>The wait time before the Istio proxy is terminated.</p>
              * 
              * <strong>example:</strong>
              * <p>5s</p>
@@ -3772,10 +3803,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether Gateway API is enabled. Valid values:</p>
+             * <p>Specifies whether to enable Gateway API. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Gateway API is enabled.</p>
+             * </li>
+             * <li><p><code>false</code>: Gateway API is disabled.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -3846,10 +3879,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether mesh topology is enabled. Mesh topology can be enabled only when Prometheus monitoring is enabled. If Prometheus monitoring is disabled, you must set this parameter to <code>false</code>.`` Valid values:</p>
+             * <p>Indicates whether to enable the mesh topology. You must first enable the collection of Prometheus monitoring metrics. If this parameter is set to <code>false</code>, the value of this parameter is automatically set to <code>false</code>. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Enable the mesh topology.</p>
+             * </li>
+             * <li><p><code>false</code>: Disable the mesh topology.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -3957,9 +3992,9 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The configurations of cross-region traffic distribution.</p>
+             * <p>The configuration for distributing traffic across regions.</p>
              * <blockquote>
-             * <p> Either <code>Failover</code> or Distribute can be set. If you set <code>Distribute</code>, you cannot set Failover.</p>
+             * <p>You can configure either <code>Distribute</code> or <code>Failover</code>, but not both.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -3971,10 +4006,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether cross-region load balancing is enabled. Valid values:</p>
+             * <p>Specifies whether to enable cross-region load balancing.</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Enables cross-region load balancing.</p>
+             * </li>
+             * <li><p><code>false</code>: Disables cross-region load balancing.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -3986,9 +4023,9 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of cross-region failover.</p>
+             * <p>The cross-region failover configuration.</p>
              * <blockquote>
-             * <p> Either Failover or <code>Distribute</code> can be set. If you set <code>Failover</code>, you cannot set <code>Distribute</code>.</p>
+             * <p>This parameter is mutually exclusive with <code>Distribute</code>. For example, if you configure <code>Failover</code>, you cannot configure <code>Distribute</code>.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -4000,7 +4037,10 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * FailoverPriority.
+             * <p>The list of failover priorities for locality load balancing.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;topology.istio.io/network&quot;,&quot;topology.kubernetes.io/region&quot;,&quot;topology.kubernetes.io/zone&quot;,&quot;topology.istio.io/subzone&quot;]</p>
              */
             public Builder failoverPriority(java.util.Map<String, ?> failoverPriority) {
                 this.failoverPriority = failoverPriority;
@@ -4054,10 +4094,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether MSE is enabled. Valid values:</p>
+             * <p>Indicates whether to enable MSE. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Enable MSE.</p>
+             * </li>
+             * <li><p><code>false</code>: Disable MSE.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -4180,10 +4222,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the OPA plug-in is installed. Valid values:</p>
+             * <p>Indicates whether the OPA plug-in is integrated. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: The OPA plug-in is integrated.</p>
+             * </li>
+             * <li><p><code>false</code>: The OPA plug-in is not integrated.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -4195,7 +4239,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of CPU cores that are available to the OPA proxy container.</p>
+             * <p>The CPU resource limit for the OPA proxy container.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -4206,7 +4250,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum size of the memory that is available to the OPA proxy container.</p>
+             * <p>The memory resource limit for the OPA proxy container.</p>
              * 
              * <strong>example:</strong>
              * <p>512Mi</p>
@@ -4217,7 +4261,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The level of the logs to be generated for OPA.</p>
+             * <p>The log level of the OPA proxy container.</p>
              * 
              * <strong>example:</strong>
              * <p>info</p>
@@ -4228,7 +4272,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of CPU cores that are requested by the OPA proxy container.</p>
+             * <p>The CPU resource requested by the OPA proxy container.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -4239,7 +4283,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the memory that is requested by OPA.</p>
+             * <p>The memory resource requested by the OPA proxy container.</p>
              * 
              * <strong>example:</strong>
              * <p>1024Mi</p>
@@ -4309,10 +4353,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether communication is allowed between external services and services in the mesh. Valid values:</p>
+             * <p>Indicates whether to access external services. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Access external services.</p>
+             * </li>
+             * <li><p><code>false</code>: Do not access external services.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -4394,10 +4440,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether Secret Discovery Service (SDS) is enabled. Valid values:</p>
+             * <p>Indicates whether to enable the Secret Discovery Service (SDS). Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Enable SDS.</p>
+             * </li>
+             * <li><p><code>false</code>: Disable SDS.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -4409,10 +4457,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether gateway configuration filtering is enabled. Valid values:</p>
+             * <p>Indicates whether to filter gateway configurations. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Filter gateway configurations.</p>
+             * </li>
+             * <li><p><code>false</code>: Do not filter gateway configurations.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -4509,7 +4559,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The configurations of communication between external services and services in the mesh.</p>
+             * <p>The configurations for accessing external services.</p>
              */
             public Builder configSource(ConfigSource configSource) {
                 this.configSource = configSource;
@@ -4517,7 +4567,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of Pilot features.</p>
+             * <p>The Pilot feature configurations.</p>
              */
             public Builder feature(Feature feature) {
                 this.feature = feature;
@@ -4525,10 +4575,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether HTTP/1.0 is supported. Valid values:</p>
+             * <p>Indicates whether HTTP 1.0 is supported. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: HTTP 1.0 is supported.</p>
+             * </li>
+             * <li><p><code>false</code>: HTTP 1.0 is not supported.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -4540,7 +4592,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sampling percentage of tracing analysis.</p>
+             * <p>The sampling percentage of Tracing Analysis.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -4610,7 +4662,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The endpoint of Prometheus monitoring. If you use a custom Prometheus instance, this parameter is populated by the system.</p>
+             * <p>The endpoint of the Prometheus service. This parameter is automatically populated when you use an external Prometheus instance.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://prometheus:9090">http://prometheus:9090</a></p>
@@ -4621,10 +4673,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether a custom Prometheus instance is used. Valid values:</p>
+             * <p>Indicates whether to use an external Prometheus instance. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Use an external Prometheus instance.</p>
+             * </li>
+             * <li><p><code>false</code>: Do not use an external Prometheus instance.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -4721,10 +4775,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether Dubbo Filter is enabled. Valid values:</p>
+             * <p>Indicates whether to enable DubboFilter. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Enable DubboFilter.</p>
+             * </li>
+             * <li><p><code>false</code>: Disable DubboFilter.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -4736,10 +4792,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether MySQL Filter is enabled. Valid values:</p>
+             * <p>Indicates whether to enable MysqlFilter. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Enable MysqlFilter.</p>
+             * </li>
+             * <li><p><code>false</code>: Disable MysqlFilter.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -4751,10 +4809,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether Redis Filter is enabled. Valid values:</p>
+             * <p>Indicates whether to enable RedisFilter. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Enable RedisFilter.</p>
+             * </li>
+             * <li><p><code>false</code>: Disable RedisFilter.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -4766,10 +4826,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether Thrift Filter is enabled. Valid values:</p>
+             * <p>Indicates whether to enable ThriftFilter. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Enable ThriftFilter.</p>
+             * </li>
+             * <li><p><code>false</code>: Disable ThriftFilter.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -4957,7 +5019,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The path to the file that stores the access logs of sidecar proxies.</p>
+             * <p>The path to the sidecar access log file.</p>
              * 
              * <strong>example:</strong>
              * <p>/dev/stdout</p>
@@ -4968,7 +5030,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The format of the access logs of sidecar proxies.</p>
+             * <p>The format of the sidecar access log.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;authority_for&quot;:&quot;%REQ(:AUTHORITY)%&quot;,&quot;bytes_received&quot;:&quot;%BYTES_RECEIVED%&quot;,&quot;bytes_sent&quot;:&quot;%BYTES_SENT%&quot;,&quot;downstream_local_address&quot;:&quot;%DOWNSTREAM_LOCAL_ADDRESS%&quot;,&quot;downstream_remote_address&quot;:&quot;%DOWNSTREAM_REMOTE_ADDRESS%&quot;,&quot;duration&quot;:&quot;%DURATION%&quot;,&quot;istio_policy_status&quot;:&quot;%DYNAMIC_METADATA(istio.mixer:status)%&quot;,&quot;method&quot;:&quot;%REQ(:METHOD)%&quot;,&quot;path&quot;:&quot;%REQ(X-ENVOY-ORIGINAL-PATH?:PATH)%&quot;,&quot;protocol&quot;:&quot;%PROTOCOL%&quot;,&quot;request_id&quot;:&quot;%REQ(X-REQUEST-ID)%&quot;,&quot;requested_server_name&quot;:&quot;%REQUESTED_SERVER_NAME%&quot;,&quot;response_code&quot;:&quot;%RESPONSE_CODE%&quot;,&quot;response_flags&quot;:&quot;%RESPONSE_FLAGS%&quot;,&quot;route_name&quot;:&quot;%ROUTE_NAME%&quot;,&quot;start_time&quot;:&quot;%START_TIME%&quot;,&quot;trace_id&quot;:&quot;%REQ(X-B3-TRACEID)%&quot;,&quot;upstream_cluster&quot;:&quot;%UPSTREAM_CLUSTER%&quot;,&quot;upstream_host&quot;:&quot;%UPSTREAM_HOST%&quot;,&quot;upstream_local_address&quot;:&quot;%UPSTREAM_LOCAL_ADDRESS%&quot;,&quot;upstream_service_time&quot;:&quot;%RESP(X-ENVOY-UPSTREAM-SERVICE-TIME)%&quot;,&quot;upstream_transport_failure_reason&quot;:&quot;%UPSTREAM_TRANSPORT_FAILURE_REASON%&quot;,&quot;user_agent&quot;:&quot;%REQ(USER-AGENT)%&quot;,&quot;x_forwarded_for&quot;:&quot;%REQ(X-FORWARDED-FOR)%&quot;}</p>
@@ -4979,10 +5041,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether gRPC Access Log Service (ALS) for Envoy is enabled. Valid values:</p>
+             * <p>Specifies whether to enable the gRPC Access Log Service (ALS) for Envoy. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Enables the service.</p>
+             * </li>
+             * <li><p><code>false</code>: Disables the service.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -4994,7 +5058,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoint of gRPC ALS for Envoy.</p>
+             * <p>The address of the gRPC Access Log Service (ALS) for Envoy.</p>
              * 
              * <strong>example:</strong>
              * <p>0.0.0.0</p>
@@ -5005,7 +5069,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port of gRPC ALS for Envoy.</p>
+             * <p>The port for the Envoy gRPC Access Log Service (ALS).</p>
              * 
              * <strong>example:</strong>
              * <p>9999</p>
@@ -5016,7 +5080,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trusted domain.</p>
+             * <p>The trust domain.</p>
              * 
              * <strong>example:</strong>
              * <p>cluster.domain</p>
@@ -5027,10 +5091,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the Domain Name System (DNS) proxy feature is enabled. Valid values:</p>
+             * <p>Specifies whether DNS Proxying is enabled. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: DNS Proxying is enabled.</p>
+             * </li>
+             * <li><p><code>false</code>: DNS Proxying is disabled.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -5042,7 +5108,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of CPU cores.</p>
+             * <p>The CPU resource limit.</p>
              * 
              * <strong>example:</strong>
              * <p>2000m</p>
@@ -5053,7 +5119,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum size of the memory.</p>
+             * <p>The memory limit.</p>
              * 
              * <strong>example:</strong>
              * <p>1024Mi</p>
@@ -5064,7 +5130,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of CPU cores that are requested.</p>
+             * <p>The requested CPU resource.</p>
              * 
              * <strong>example:</strong>
              * <p>100m</p>
@@ -5075,7 +5141,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the memory that is requested.</p>
+             * <p>The requested memory resource.</p>
              * 
              * <strong>example:</strong>
              * <p>128Mi</p>
@@ -5145,10 +5211,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the CNI plug-in is enabled. Valid values:</p>
+             * <p>Indicates whether to enable CNI. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Enable CNI.</p>
+             * </li>
+             * <li><p><code>false</code>: Disable CNI.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -5160,7 +5228,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The namespaces to exclude. The CNI plug-in ignores pods in the excluded namespaces.</p>
+             * <p>The excluded namespaces.</p>
              * 
              * <strong>example:</strong>
              * <p>kube-system,istio-system</p>
@@ -5321,10 +5389,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether automatic sidecar proxy injection can be enabled by using pod annotations. Valid values:</p>
+             * <p>Indicates whether to enable automatic sidecar injection using pod annotations. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Enable automatic sidecar injection using pod annotations.</p>
+             * </li>
+             * <li><p><code>false</code>: Disable automatic sidecar injection using pod annotations.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -5336,10 +5406,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether automatic sidecar proxy injection is enabled for all namespaces. Valid values:</p>
+             * <p>Indicates whether to enable automatic sidecar injection for all namespaces. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Enable automatic sidecar injection for all namespaces.</p>
+             * </li>
+             * <li><p><code>false</code>: Disable automatic sidecar injection for all namespaces.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -5351,7 +5423,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of Container Network Interface (CNI).</p>
+             * <p>The CNI configurations.</p>
              */
             public Builder initCNIConfiguration(InitCNIConfiguration initCNIConfiguration) {
                 this.initCNIConfiguration = initCNIConfiguration;
@@ -5359,7 +5431,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of CPU cores that are available to the pod where the sidecar injector resides.</p>
+             * <p>The CPU resource limit for the sidecar injector pod.</p>
              * 
              * <strong>example:</strong>
              * <p>4000m</p>
@@ -5370,7 +5442,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum size of the memory that is available to the pod where the sidecar injector resides.</p>
+             * <p>The memory resource limit for the sidecar injector pod.</p>
              * 
              * <strong>example:</strong>
              * <p>2048Mi</p>
@@ -5381,7 +5453,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of CPU cores that are requested by the pod where the sidecar injector resides.</p>
+             * <p>The CPU resource requested by the sidecar injector pod.</p>
              * 
              * <strong>example:</strong>
              * <p>1000m</p>
@@ -5392,7 +5464,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the memory that is requested by the pod where the sidecar injector resides.</p>
+             * <p>The memory resource requested by the sidecar injector pod.</p>
              * 
              * <strong>example:</strong>
              * <p>512Mi</p>
@@ -5403,7 +5475,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of component replicas that are used for sidecar proxy injection. Default value: <code>1</code>.</p>
+             * <p>The number of replicas of the component that is responsible for sidecar injection. Default value: <code>1</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -5414,7 +5486,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Other configurations of automatic sidecar proxy injection, in the YAML format. For more information, see <a href="https://help.aliyun.com/document_detail/186136.html">Enable automatic sidecar proxy injection</a>.</p>
+             * <p>Other configurations for automatic sidecar injection, in YAML format. For more information, see <a href="https://help.aliyun.com/document_detail/186136.html">Enable automatic sidecar injection using flexible methods</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;injectedAnnotations&quot;:{&quot;test/istio-init&quot;:&quot;runtime/default2&quot;,&quot;test/istio-proxy&quot;:&quot;runtime/default&quot;},&quot;replicaCount&quot;:2,&quot;nodeSelector&quot;:{&quot;beta.kubernetes.io/os&quot;:&quot;linux&quot;}}</p>
@@ -5471,10 +5543,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether WebAssembly Filter is enabled. Valid values:</p>
+             * <p>Indicates whether WebAssemblyFilter is enabled. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: WebAssemblyFilter is enabled.</p>
+             * </li>
+             * <li><p><code>false</code>: WebAssemblyFilter is not enabled.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -5844,7 +5918,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The configurations of access log collection.</p>
+             * <p>The access log configurations.</p>
              */
             public Builder accessLog(AccessLog accessLog) {
                 this.accessLog = accessLog;
@@ -5852,7 +5926,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about mesh audit.</p>
+             * <p>The audit information for the Service Mesh.</p>
              */
             public Builder audit(Audit audit) {
                 this.audit = audit;
@@ -5860,7 +5934,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of control-plane log collection.</p>
+             * <p>The collection configuration for control plane logs.</p>
              */
             public Builder controlPlaneLogInfo(ControlPlaneLogInfo controlPlaneLogInfo) {
                 this.controlPlaneLogInfo = controlPlaneLogInfo;
@@ -5868,10 +5942,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether a custom Zipkin system is used. Valid values:</p>
+             * <p>Indicates whether to enable custom Zipkin. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Enable custom Zipkin.</p>
+             * </li>
+             * <li><p><code>false</code>: Disable custom Zipkin.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -5883,7 +5959,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the edition.</p>
+             * <p>The version information.</p>
              */
             public Builder edition(Edition edition) {
                 this.edition = edition;
@@ -5891,10 +5967,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the feature that routes traffic to the nearest instance is enabled. Valid values:</p>
+             * <p>Specifies whether to enable locality-based load balancing. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Locality-based load balancing is enabled.</p>
+             * </li>
+             * <li><p><code>false</code>: Locality-based load balancing is disabled.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -5906,7 +5984,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP ranges in CIDR form to be excluded from redirection to sidecar proxies in the ASM instance.</p>
+             * <p>The IP address ranges that are not intercepted.</p>
              * 
              * <strong>example:</strong>
              * <p>172.16.0.0</p>
@@ -5917,7 +5995,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The inbound ports to be excluded from redirection to sidecar proxies in the ASM instance.</p>
+             * <p>The inbound ports that are not intercepted.</p>
              * 
              * <strong>example:</strong>
              * <p>80,81</p>
@@ -5928,7 +6006,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The outbound ports to be excluded from redirection to sidecar proxies in the ASM instance.</p>
+             * <p>The outbound ports that are not intercepted.</p>
              * 
              * <strong>example:</strong>
              * <p>80,81</p>
@@ -5939,7 +6017,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of additional features for the ASM instance.</p>
+             * <p>The feature enhancement configuration for the Service Mesh.</p>
              */
             public Builder extraConfiguration(ExtraConfiguration extraConfiguration) {
                 this.extraConfiguration = extraConfiguration;
@@ -5947,7 +6025,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP ranges in CIDR form to redirect to the sidecar proxies in the ASM instance.</p>
+             * <p>The IP address ranges that are included.</p>
              * 
              * <strong>example:</strong>
              * <p>192.168.0.0/16</p>
@@ -5958,7 +6036,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the Kubernetes API.</p>
+             * <p>Kubernetes API support.</p>
              */
             public Builder k8sNewAPIsSupport(K8sNewAPIsSupport k8sNewAPIsSupport) {
                 this.k8sNewAPIsSupport = k8sNewAPIsSupport;
@@ -5966,7 +6044,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of mesh topology.</p>
+             * <p>The mesh topology configurations.</p>
              */
             public Builder kiali(Kiali kiali) {
                 this.kiali = kiali;
@@ -5974,7 +6052,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of cross-region load balancing.</p>
+             * <p>The configuration for cross-region load balancing.</p>
              */
             public Builder localityLB(LocalityLB localityLB) {
                 this.localityLB = localityLB;
@@ -5982,7 +6060,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of Microservices Engine (MSE).</p>
+             * <p>The MSE configurations.</p>
              */
             public Builder MSE(MSE MSE) {
                 this.MSE = MSE;
@@ -6000,8 +6078,10 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             /**
              * <p>The outbound traffic policy. Valid values:</p>
              * <ul>
-             * <li><code>ALLOW_ANY</code>: Outbound traffic to all external services is allowed.</li>
-             * <li><code>REGISTRY_ONLY</code>: Outbound traffic is allowed to only external services that are defined in the service registry of the ASM instance.</li>
+             * <li><p><code>ALLOW_ANY</code>: Allow access to all external services.</p>
+             * </li>
+             * <li><p><code>REGISTRY_ONLY</code>: Only allow access to services that are registered in the mesh.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -6021,7 +6101,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of Prometheus monitoring.</p>
+             * <p>The Prometheus configurations.</p>
              */
             public Builder prometheus(Prometheus prometheus) {
                 this.prometheus = prometheus;
@@ -6029,7 +6109,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of protocol support.</p>
+             * <p>The protocol support configurations.</p>
              */
             public Builder protocolSupport(ProtocolSupport protocolSupport) {
                 this.protocolSupport = protocolSupport;
@@ -6037,7 +6117,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The proxy configurations.</p>
+             * <p>The proxy configuration.</p>
              */
             public Builder proxy(Proxy proxy) {
                 this.proxy = proxy;
@@ -6053,10 +6133,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether Prometheus monitoring is enabled. We recommend that you use <a href="https://arms.console.aliyun.com/">Managed Service for Prometheus</a>. Valid values:</p>
+             * <p>Indicates whether to collect Prometheus monitoring metrics. We recommend that you use <a href="https://arms.console.aliyun.com/">Managed Service for Prometheus</a>. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Collect Prometheus monitoring metrics.</p>
+             * </li>
+             * <li><p><code>false</code>: Do not collect Prometheus monitoring metrics.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -6068,10 +6150,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether tracing analysis is enabled. This feature can be enabled only after <a href="https://tracing-analysis.console.aliyun.com/">Managed Service for OpenTelemetry</a> is activated. Valid values:</p>
+             * <p>Indicates whether to enable Tracing Analysis. You must activate <a href="https://tracing-analysis.console.aliyun.com/">Managed Service for OpenTelemetry</a>. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Enable Tracing Analysis.</p>
+             * </li>
+             * <li><p><code>false</code>: Disable Tracing Analysis.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -6083,7 +6167,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of WebAssembly Filter.</p>
+             * <p>The WebAssemblyFilter configuration.</p>
              */
             public Builder webAssemblyFilterDeployment(WebAssemblyFilterDeployment webAssemblyFilterDeployment) {
                 this.webAssemblyFilterDeployment = webAssemblyFilterDeployment;
@@ -6174,7 +6258,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The virtual switches (vSwitches).</p>
+             * <p>The virtual switches.</p>
              */
             public Builder vSwitches(java.util.List<String> vSwitches) {
                 this.vSwitches = vSwitches;
@@ -6182,7 +6266,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the virtual private cloud (VPC).</p>
+             * <p>The virtual private cloud (VPC) ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-2zew0rajjkmxy2369****</p>
@@ -6265,7 +6349,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The information about the load balancer.</p>
+             * <p>The load balancing information.</p>
              */
             public Builder loadBalancer(LoadBalancer loadBalancer) {
                 this.loadBalancer = loadBalancer;
@@ -6273,7 +6357,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of the ASM instance.</p>
+             * <p>The configurations of the service mesh.</p>
              */
             public Builder meshConfig(MeshConfig meshConfig) {
                 this.meshConfig = meshConfig;
@@ -6281,7 +6365,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network configurations of the ASM instance.</p>
+             * <p>The network configurations of the service mesh.</p>
              */
             public Builder network(Network network) {
                 this.network = network;
@@ -6413,11 +6497,14 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The specification of the ASM instance. Valid values:</p>
+             * <p>The instance type of the Service Mesh instance. The value can be one of the following:</p>
              * <ul>
-             * <li><code>standard</code>: Standard Edition</li>
-             * <li><code>enterprise</code>: Enterprise Edition</li>
-             * <li><code>ultimate</code>: Ultimate Edition</li>
+             * <li><p><code>standard</code>: Standard Edition.</p>
+             * </li>
+             * <li><p><code>enterprise</code>: Enterprise Edition.</p>
+             * </li>
+             * <li><p><code>ultimate</code>: Ultimate Edition.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -6429,7 +6516,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The clusters.</p>
+             * <p>The list of clusters.</p>
              */
             public Builder clusters(java.util.List<String> clusters) {
                 this.clusters = clusters;
@@ -6437,7 +6524,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoints of the ASM instance.</p>
+             * <p>The endpoint details.</p>
              */
             public Builder endpoints(Endpoints endpoints) {
                 this.endpoints = endpoints;
@@ -6445,7 +6532,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Alibaba Cloud service instance for which the ASM instance is created.</p>
+             * <p>The ID of the cloud product instance that created the mesh.</p>
              * 
              * <strong>example:</strong>
              * <p>cc3e96f249d124eb38b72718ec5*****</p>
@@ -6456,10 +6543,12 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud service for which the ASM instance is created. Valid values:</p>
+             * <p>The type of cloud product that created the mesh. Valid values:</p>
              * <ul>
-             * <li><code>ackone</code>: The ASM instance is created for Alibaba Cloud Distributed Cloud Container Platform (ACK One).</li>
-             * <li>An empty value indicates that the ASM instance is created by the user.</li>
+             * <li><p><code>ackone</code>: The mesh was created by ACK One.</p>
+             * </li>
+             * <li><p>If this parameter is empty, the mesh was created by a user.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -6471,7 +6560,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The basic information about the ASM instance.</p>
+             * <p>The basic information about the service mesh.</p>
              */
             public Builder serviceMeshInfo(ServiceMeshInfo serviceMeshInfo) {
                 this.serviceMeshInfo = serviceMeshInfo;
@@ -6479,7 +6568,7 @@ public class DescribeServiceMeshDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The specifications of the ASM instance.</p>
+             * <p>The specifications of the service mesh.</p>
              */
             public Builder spec(Spec spec) {
                 this.spec = spec;

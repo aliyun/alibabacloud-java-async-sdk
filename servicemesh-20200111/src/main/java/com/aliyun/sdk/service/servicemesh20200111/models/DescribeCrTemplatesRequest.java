@@ -75,11 +75,11 @@ public class DescribeCrTemplatesRequest extends Request {
         } 
 
         /**
-         * <p>The version of Istio used by the ASM instance.</p>
+         * <p>The Istio version that the service mesh uses.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>v1.9.7.31-g24cdcb43-aliyun</p>
+         * <p>v1.18.0.160-gcc1f41cd-aliyun</p>
          */
         public Builder istioVersion(String istioVersion) {
             this.putBodyParameter("IstioVersion", istioVersion);
@@ -88,19 +88,30 @@ public class DescribeCrTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The type of Istio resource whose common YAML templates you want to query. Valid values:</p>
+         * <p>The type of Istio resource for which you want to obtain common templates. Valid values:</p>
          * <ul>
-         * <li>AuthorizationPolicy</li>
-         * <li>RequestAuthentication</li>
-         * <li>PeerAuthentication</li>
-         * <li>WorkloadGroup</li>
-         * <li>WorkloadEntry</li>
-         * <li>Sidecar</li>
-         * <li>EnvoyFilter</li>
-         * <li>ServiceEntry</li>
-         * <li>Gateway</li>
-         * <li>DestinationRule</li>
-         * <li>VirtualService</li>
+         * <li><p>AuthorizationPolicy</p>
+         * </li>
+         * <li><p>RequestAuthentication</p>
+         * </li>
+         * <li><p>PeerAuthentication</p>
+         * </li>
+         * <li><p>WorkloadGroup</p>
+         * </li>
+         * <li><p>WorkloadEntry</p>
+         * </li>
+         * <li><p>Sidecar</p>
+         * </li>
+         * <li><p>EnvoyFilter</p>
+         * </li>
+         * <li><p>ServiceEntry</p>
+         * </li>
+         * <li><p>Gateway</p>
+         * </li>
+         * <li><p>DestinationRule</p>
+         * </li>
+         * <li><p>VirtualService</p>
+         * </li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

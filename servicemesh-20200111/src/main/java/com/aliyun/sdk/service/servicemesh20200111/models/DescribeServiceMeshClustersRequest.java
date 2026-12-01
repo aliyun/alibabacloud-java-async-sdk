@@ -87,7 +87,7 @@ public class DescribeServiceMeshClustersRequest extends Request {
         } 
 
         /**
-         * <p>The maximum number of entries per page.</p>
+         * <p>The maximum number of clusters to return.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -99,7 +99,7 @@ public class DescribeServiceMeshClustersRequest extends Request {
         }
 
         /**
-         * <p>The position where the query starts.</p>
+         * <p>The start position of the query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -111,7 +111,7 @@ public class DescribeServiceMeshClustersRequest extends Request {
         }
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The service mesh ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cb8963379255149cb98c8686f274x****</p>

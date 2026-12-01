@@ -74,7 +74,7 @@ public class DescribeServiceMeshKubeconfigRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to query the kubeconfig file that is used for Internet access or internal network access.</p>
+         * <p>Specifies whether to access the instance over an internal network.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -86,7 +86,7 @@ public class DescribeServiceMeshKubeconfigRequest extends Request {
         }
 
         /**
-         * <p>The ID of the ASM instance.</p>
+         * <p>The ID of the Service Mesh instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

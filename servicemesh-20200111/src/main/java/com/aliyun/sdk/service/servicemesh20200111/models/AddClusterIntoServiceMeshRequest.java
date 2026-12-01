@@ -117,7 +117,7 @@ public class AddClusterIntoServiceMeshRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the cluster to be added.</p>
+         * <p>The ID of the cluster to add.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,7 +130,7 @@ public class AddClusterIntoServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Indicates whether to add the cluster to an ASM instance in only service discovery mode.</p>
+         * <p>Specifies whether to add the cluster for service discovery only.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -142,7 +142,7 @@ public class AddClusterIntoServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to check that the cluster you want to add to the ASM instance belongs to the istio-system namespace. This parameter is often used in scenarios where you migrate traffic from self-managed open source Istio to ASM. Valid values: true and false.</p>
+         * <p>Specifies whether to skip checking for the `istio-system` namespace in the target cluster. This parameter is typically used when you migrate from a self-managed Istio instance to ASM.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

@@ -59,7 +59,7 @@ public class DescribeCensRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the ASM instance.</p>
+         * <p>The ID of the Service Mesh (ASM) instance.</p>
          * 
          * <strong>example:</strong>
          * <p>ce134b0727aa2492db69f6c3880e1****</p>

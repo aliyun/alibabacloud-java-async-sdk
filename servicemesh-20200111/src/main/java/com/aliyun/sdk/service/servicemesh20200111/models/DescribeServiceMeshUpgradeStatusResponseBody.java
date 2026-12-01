@@ -78,7 +78,7 @@ public class DescribeServiceMeshUpgradeStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The upgrade results.</p>
+         * <p>The details of the upgrade status.</p>
          */
         public Builder upgradeDetail(UpgradeDetail upgradeDetail) {
             this.upgradeDetail = upgradeDetail;
@@ -170,7 +170,7 @@ public class DescribeServiceMeshUpgradeStatusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of ingress gateways that are upgraded.</p>
+             * <p>The number of gateways that are upgraded.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -181,7 +181,7 @@ public class DescribeServiceMeshUpgradeStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the status of the ingress gateways.</p>
+             * <p>The status records of the ASM gateways.</p>
              */
             public Builder gatewayStatusRecord(java.util.Map<String, UpgradeDetailGatewayStatusRecordValue> gatewayStatusRecord) {
                 this.gatewayStatusRecord = gatewayStatusRecord;
@@ -191,9 +191,12 @@ public class DescribeServiceMeshUpgradeStatusResponseBody extends TeaModel {
             /**
              * <p>The status of the ASM instance. Valid values:</p>
              * <ul>
-             * <li>running: The instance is running.</li>
-             * <li><code>upgrading</code>: The instance is being upgraded.</li>
-             * <li><code>upgrading_failed</code>: The upgrade of the instance fails.</li>
+             * <li><p>running: The instance is running.</p>
+             * </li>
+             * <li><p><code>upgrading</code>: The instance is being upgraded.</p>
+             * </li>
+             * <li><p><code>upgrading_failed</code>: The upgrade failed.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -205,7 +208,7 @@ public class DescribeServiceMeshUpgradeStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of ingress gateways in the ASM instance.</p>
+             * <p>The total number of gateways.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>

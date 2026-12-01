@@ -88,7 +88,10 @@ public class UpdateGuestClusterConfigRequest extends Request {
         } 
 
         /**
-         * GuestClusterId.
+         * <p>The ID of the Kubernetes cluster.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>c42186268a27f475c975e5667bb66****</p>
          */
         public Builder guestClusterId(String guestClusterId) {
             this.putBodyParameter("GuestClusterId", guestClusterId);
@@ -97,7 +100,10 @@ public class UpdateGuestClusterConfigRequest extends Request {
         }
 
         /**
-         * SMCEnabled.
+         * <p>Specifies whether to enable SMC-R optimization. This feature improves cross-node communication performance and requires Alibaba Cloud Linux 3 and elastic Remote Direct Memory Access (eRDMA) network devices.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder SMCEnabled(Boolean SMCEnabled) {
             this.putBodyParameter("SMCEnabled", SMCEnabled);
@@ -106,6 +112,7 @@ public class UpdateGuestClusterConfigRequest extends Request {
         }
 
         /**
+         * <p>The ID of the Service Mesh instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

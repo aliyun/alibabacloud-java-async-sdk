@@ -89,7 +89,7 @@ public class DescribeGuestClusterNamespacesRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the Kubernetes cluster that is added to the ASM instance.</p>
+         * <p>The ID of the Kubernetes cluster that is added to the service mesh.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class DescribeGuestClusterNamespacesRequest extends Request {
         }
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The ID of the Service Mesh instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

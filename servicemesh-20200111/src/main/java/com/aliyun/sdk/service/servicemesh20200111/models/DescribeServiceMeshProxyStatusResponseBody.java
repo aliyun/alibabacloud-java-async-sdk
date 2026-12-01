@@ -107,10 +107,12 @@ public class DescribeServiceMeshProxyStatusResponseBody extends TeaModel {
 
         /**
          * <p>The status code. Valid values:</p>
-         * <p><code>200</code>: The operation is successful.</p>
+         * <p>-<code> 200</code>: The status of the Istio proxy was queried.</p>
          * <ul>
-         * <li><code>403</code>: You are not authorized to perform this operation.</li>
-         * <li><code>503</code>: A backend server error occurs.</li>
+         * <li><p><code>403</code>: Permission denied.</p>
+         * </li>
+         * <li><p><code>503</code>: A backend service error occurred.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -122,7 +124,7 @@ public class DescribeServiceMeshProxyStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The response message.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -133,7 +135,7 @@ public class DescribeServiceMeshProxyStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the status of the proxies on the data plane.</p>
+         * <p>A list of proxy statuses.</p>
          */
         public Builder proxyStatus(java.util.List<ProxyStatus> proxyStatus) {
             this.proxyStatus = proxyStatus;
@@ -141,7 +143,7 @@ public class DescribeServiceMeshProxyStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>31d3a0f0-07ed-4f6e-9004-1804498c****</p>
@@ -299,12 +301,16 @@ public class DescribeServiceMeshProxyStatusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The update status of the proxy. Valid values:</p>
+             * <p>The status of the proxy. Valid values:</p>
              * <ul>
-             * <li><code>SYNCED</code>: The status of the proxy is updated.</li>
-             * <li><code>NOT SENT</code>: The status of the proxy is not updated.</li>
-             * <li><code>STALE (Never Acknowledged)</code>: Istiod has sent multiple requests to the Envoy proxy to update the status of the proxy but receives no response.</li>
-             * <li><code>STALE</code>: Istiod has sent a request to the Envoy proxy to update the status of the proxy but receives no response.</li>
+             * <li><p><code>SYNCED</code>: The proxy status is synchronized.</p>
+             * </li>
+             * <li><p><code>NOT SENT</code>: The proxy status is not synchronized.</p>
+             * </li>
+             * <li><p><code>STALE (Never Acknowledged)</code>: Istiod sent a proxy status update to Envoy, but an acknowledgment was never received.</p>
+             * </li>
+             * <li><p><code>STALE</code>: Istiod sent a proxy status update to Envoy, but an acknowledgment has not been received.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -316,7 +322,7 @@ public class DescribeServiceMeshProxyStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The percentage of the updated endpoints.</p>
+             * <p>The percentage of endpoints.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -327,12 +333,16 @@ public class DescribeServiceMeshProxyStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update status of the endpoint. Valid values:</p>
+             * <p>The synchronization status of the endpoint. Valid values:</p>
              * <ul>
-             * <li><code>SYNCED</code>: The status of the endpoint is updated.</li>
-             * <li><code>NOT SENT</code>: The status of the endpoint is not updated.</li>
-             * <li><code>STALE (Never Acknowledged)</code>: Istiod has sent multiple requests to the Envoy proxy to update the status of the endpoint but receives no response.</li>
-             * <li><code>STALE</code>: Istiod has sent a request to the Envoy proxy to update the status of the endpoint but receives no response.</li>
+             * <li><p><code>SYNCED</code>: The endpoint status is synchronized.</p>
+             * </li>
+             * <li><p><code>NOT SENT</code>: The endpoint status is not synchronized.</p>
+             * </li>
+             * <li><p><code>STALE (Never Acknowledged)</code>: Istiod sent an endpoint status update to Envoy, but an acknowledgment was never received.</p>
+             * </li>
+             * <li><p><code>STALE</code>: Istiod sent an endpoint status update to Envoy, but an acknowledgment has not been received.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -355,12 +365,16 @@ public class DescribeServiceMeshProxyStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update status of the listener. Valid values:</p>
+             * <p>The synchronization status of the listener. Valid values:</p>
              * <ul>
-             * <li><code>SYNCED</code>: The status of the listener is updated.</li>
-             * <li><code>NOT SENT</code>: The status of the listener is not updated.</li>
-             * <li><code>STALE (Never Acknowledged)</code>: Istiod has sent multiple requests to the Envoy proxy to update the status of the listener but receives no response.</li>
-             * <li><code>STALE</code>: Istiod has sent a request to the Envoy proxy to update the status of the listener but receives no response.</li>
+             * <li><p><code>SYNCED</code>: The listener status is synchronized.</p>
+             * </li>
+             * <li><p><code>NOT SENT</code>: The listener status is not synchronized.</p>
+             * </li>
+             * <li><p><code>STALE (Never Acknowledged)</code>: Istiod sent a listener status update to Envoy, but an acknowledgment was never received.</p>
+             * </li>
+             * <li><p><code>STALE</code>: Istiod sent a listener status update to Envoy, but an acknowledgment has not been received.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -372,7 +386,7 @@ public class DescribeServiceMeshProxyStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the proxy on the data plane.</p>
+             * <p>The ID of the proxy.</p>
              * 
              * <strong>example:</strong>
              * <p>119q****</p>
@@ -383,7 +397,7 @@ public class DescribeServiceMeshProxyStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version number of a proxy on the data plane.</p>
+             * <p>The version of the proxy.</p>
              * 
              * <strong>example:</strong>
              * <p>1.9.7</p>
@@ -394,12 +408,16 @@ public class DescribeServiceMeshProxyStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update status of the route. Valid values:</p>
+             * <p>The synchronization status of the route. Valid values:</p>
              * <ul>
-             * <li><code>SYNCED</code>: The status of the route is updated.</li>
-             * <li><code>NOT SENT</code>: The status of the route is not updated.</li>
-             * <li><code>STALE (Never Acknowledged)</code>: Istiod has sent multiple requests to the Envoy proxy to update the status of the route but receives no response.</li>
-             * <li><code>STALE</code>: Istiod has sent a request to the Envoy proxy to update the status of the route but receives no response.</li>
+             * <li><p><code>SYNCED</code>: The route status is synchronized.</p>
+             * </li>
+             * <li><p><code>NOT SENT</code>: The route status is not synchronized.</p>
+             * </li>
+             * <li><p><code>STALE (Never Acknowledged)</code>: Istiod sent a route status update to Envoy, but an acknowledgment was never received.</p>
+             * </li>
+             * <li><p><code>STALE</code>: Istiod sent a route status update to Envoy, but an acknowledgment has not been received.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>

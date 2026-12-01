@@ -78,7 +78,7 @@ public class DescribeCrTemplatesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The common YAML templates for the specified type of Istio resource.</p>
+         * <p>The common YAML templates for the specified Istio resource type.</p>
          */
         public Builder templates(java.util.List<Templates> templates) {
             this.templates = templates;
@@ -158,6 +158,9 @@ public class DescribeCrTemplatesResponseBody extends TeaModel {
 
             /**
              * <p>The Chinese name of the YAML template.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>HTTP基础路由</p>
              */
             public Builder chineseName(String chineseName) {
                 this.chineseName = chineseName;
@@ -176,7 +179,7 @@ public class DescribeCrTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The content in the YAML template.</p>
+             * <p>The content of the YAML template.</p>
              * 
              * <strong>example:</strong>
              * <p>apiVersion: networking.istio.io/v1beta1\nkind: VirtualService\nmetadata:\n  name: reviews-route # Name for this VirtualService.\nspec:\n  hosts:\n  - reviews.prod.svc.cluster.local # Service that this VirtualSerivce belongs to. \n  http:\n  - name: &quot;reviews-route&quot; # Name for the route.\n    route:\n    - destination: # Uniquely identifies the instances of a service to which all traffic should be forwarded to.\n        host: reviews.prod.svc.cluster.local # The name of a service from the service registry or ServiceEntry.\n        port:\n          number: 8080&quot;</p>

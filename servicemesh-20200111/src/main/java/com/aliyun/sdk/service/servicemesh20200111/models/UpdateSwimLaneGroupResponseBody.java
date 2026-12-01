@@ -54,7 +54,7 @@ public class UpdateSwimLaneGroupResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The Request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>yyy</p>

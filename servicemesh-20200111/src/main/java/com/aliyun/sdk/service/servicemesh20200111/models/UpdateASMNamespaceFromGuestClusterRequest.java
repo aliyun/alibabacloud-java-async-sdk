@@ -75,7 +75,7 @@ public class UpdateASMNamespaceFromGuestClusterRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the Kubernetes cluster whose namespace information you want to synchronize to ASM. The Kubernetes cluster is added to the ASM instance that is specified by the ServiceMeshId parameter.</p>
+         * <p>The ID of the Kubernetes cluster from which to sync namespaces. The Kubernetes cluster is added to the service mesh that is specified by the ServiceMeshId parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class UpdateASMNamespaceFromGuestClusterRequest extends Request {
         }
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The Service Mesh (ASM) instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

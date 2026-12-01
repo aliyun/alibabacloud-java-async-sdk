@@ -59,7 +59,7 @@ public class DescribeServiceMeshesRequest extends Request {
         } 
 
         /**
-         * <p>The tags.</p>
+         * <p>The list of tags.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);

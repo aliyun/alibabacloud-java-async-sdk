@@ -89,7 +89,7 @@ public class DescribeClusterGrafanaRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the cluster on the data plane.</p>
+         * <p>The ID of the data plane cluster.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class DescribeClusterGrafanaRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to integrate Managed Service for Prometheus for the cluster on the data plane.</p>
+         * <p>Specifies whether to reintegrate Prometheus for the data plane cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -114,7 +114,7 @@ public class DescribeClusterGrafanaRequest extends Request {
         }
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The ID of the Service Mesh (SM) instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -67,7 +67,7 @@ public class DescribeMetadataResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ASM metadata, including the basic information about ASM.</p>
+         * <p>The metadata of the ASM instance. This includes basic information about the ASM product.</p>
          */
         public Builder metaData(MetaData metaData) {
             this.metaData = metaData;
@@ -178,7 +178,7 @@ public class DescribeMetadataResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Other scenarios.</p>
+             * <p>Other scenario categories.</p>
              */
             public Builder other(java.util.List<String> other) {
                 this.other = other;
@@ -298,7 +298,7 @@ public class DescribeMetadataResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The CRDs of all ASM versions.</p>
+             * <p>The CRD information for each ASM version.</p>
              */
             public Builder versionCrds(java.util.List<java.util.Map<String, ?>> versionCrds) {
                 this.versionCrds = versionCrds;
@@ -306,7 +306,7 @@ public class DescribeMetadataResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Istio versions corresponding to the ASM versions.</p>
+             * <p>The Istio version that corresponds to the ASM version.</p>
              */
             public Builder versionRegistry(java.util.List<java.util.Map<String, ?>> versionRegistry) {
                 this.versionRegistry = versionRegistry;
@@ -314,7 +314,7 @@ public class DescribeMetadataResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of ASM versions.</p>
+             * <p>A list of ASM versions.</p>
              */
             public Builder versions(java.util.List<String> versions) {
                 this.versions = versions;
@@ -459,7 +459,7 @@ public class DescribeMetadataResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The Kubernetes versions compatible with ASM.</p>
+             * <p>A list of ASM and Kubernetes (K8s) version compatibilities.</p>
              */
             public Builder compatibilityInfoList(java.util.List<java.util.Map<String, ?>> compatibilityInfoList) {
                 this.compatibilityInfoList = compatibilityInfoList;
@@ -478,7 +478,7 @@ public class DescribeMetadataResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data of the ASM Playground.</p>
+             * <p>The data for ASM lab scenarios.</p>
              */
             public Builder playgroundScene(PlaygroundScene playgroundScene) {
                 this.playgroundScene = playgroundScene;
@@ -486,7 +486,7 @@ public class DescribeMetadataResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version information about ASM of a commercial edition.</p>
+             * <p>The version information of ASM Commercial Edition.</p>
              */
             public Builder proEdition(ProEdition proEdition) {
                 this.proEdition = proEdition;
@@ -494,7 +494,7 @@ public class DescribeMetadataResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The regions where ASM instances can be created.</p>
+             * <p>A list of regions where ASM is available.</p>
              */
             public Builder regions(java.util.List<String> regions) {
                 this.regions = regions;
@@ -502,7 +502,7 @@ public class DescribeMetadataResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom resource definitions (CRDs) of all ASM versions.</p>
+             * <p>The CustomResourceDefinition (CRD) information for each ASM version.</p>
              */
             public Builder versionCrds(java.util.List<java.util.Map<String, ?>> versionCrds) {
                 this.versionCrds = versionCrds;
@@ -510,7 +510,7 @@ public class DescribeMetadataResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Istio versions corresponding to the ASM versions.</p>
+             * <p>The Istio version that corresponds to the ASM version.</p>
              */
             public Builder versionRegistry(java.util.List<java.util.Map<String, ?>> versionRegistry) {
                 this.versionRegistry = versionRegistry;
@@ -518,7 +518,7 @@ public class DescribeMetadataResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of ASM versions.</p>
+             * <p>A list of ASM versions.</p>
              */
             public Builder versions(java.util.List<String> versions) {
                 this.versions = versions;

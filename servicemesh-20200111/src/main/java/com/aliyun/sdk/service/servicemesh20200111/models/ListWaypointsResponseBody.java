@@ -80,7 +80,7 @@ public class ListWaypointsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Base64 encoded string. If it is empty, it means that all waypoints have been obtained; if it is not empty, this value should be included in the next list, and you can continue to obtain it from the offset that ends this time.</p>
+         * <p>A Base64-encoded string. If this parameter is empty, all waypoints have been returned. If this parameter is not empty, include it in your next request to retrieve the next page of results.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJ2IjoibWV0YS5rOHMuaW8vdjEiLCJydiI6MjY4Njc5Miwic3RhcnQiOiJkZWZhdWx0L2Jvb2tpbmZvLXByb2R1Y3RwYWdlXHUwMDAwIn0</p>
@@ -102,7 +102,7 @@ public class ListWaypointsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The configurations of waypoint proxies.</p>
+         * <p>A list of Waypoint configurations.</p>
          */
         public Builder waypoints(java.util.List<Waypoints> waypoints) {
             this.waypoints = waypoints;
@@ -335,7 +335,7 @@ public class ListWaypointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of waypoint proxy pods when HPA is enabled.</p>
+             * <p>The maximum number of replicas for HPA.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -346,7 +346,7 @@ public class ListWaypointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum number of waypoint proxy pods when HPA is enabled.</p>
+             * <p>The minimum number of replicas for HPA.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -357,7 +357,7 @@ public class ListWaypointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expected CPU utilization when HPA is enabled.</p>
+             * <p>The target CPU utilization for HPA.</p>
              * 
              * <strong>example:</strong>
              * <p>93</p>
@@ -368,7 +368,7 @@ public class ListWaypointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expected memory usage when HPA is enabled.</p>
+             * <p>The target memory usage for HPA.</p>
              * 
              * <strong>example:</strong>
              * <p>91</p>
@@ -379,7 +379,7 @@ public class ListWaypointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum amount of CPU resources that are available to the waypoint proxy pods.</p>
+             * <p>The CPU resource limit for the Waypoint pod.</p>
              * 
              * <strong>example:</strong>
              * <p>2000m</p>
@@ -390,7 +390,7 @@ public class ListWaypointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum amount of memory resources that are available to the waypoint proxy pods.</p>
+             * <p>The memory resource limit for the Waypoint pod.</p>
              * 
              * <strong>example:</strong>
              * <p>1024Mi</p>
@@ -401,7 +401,7 @@ public class ListWaypointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the gateway resource for the waypoint proxy. If the waypoint proxy applies to a service account, the name is the service account name. If the waypoint proxy applies to the entire namespace, the name is <code>namespace</code>.</p>
+             * <p>The name of the Gateway resource for the Waypoint. If the Waypoint applies to a service account, this value is the same as the service account name. If the Waypoint applies to a namespace, the name is <code>namespace</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>namespace</p>
@@ -423,7 +423,7 @@ public class ListWaypointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether waypoint proxy pods are preferentially scheduled to elastic container instances.</p>
+             * <p>Indicates whether the Waypoint is preferentially scheduled to Elastic Container Instance (ECI) nodes.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -434,7 +434,7 @@ public class ListWaypointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of waypoint proxy pods.</p>
+             * <p>The number of replicas for the Waypoint pod.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -445,7 +445,7 @@ public class ListWaypointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of CPU resources requested by the waypoint proxy pods.</p>
+             * <p>The CPU resources requested for the Waypoint pod.</p>
              * 
              * <strong>example:</strong>
              * <p>100m</p>
@@ -456,7 +456,7 @@ public class ListWaypointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of memory resources requested by the waypoint proxy pods.</p>
+             * <p>The memory resources requested for the Waypoint pod.</p>
              * 
              * <strong>example:</strong>
              * <p>128Mi</p>
@@ -467,7 +467,7 @@ public class ListWaypointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The service account to which the waypoint proxy applies. If no value is returned for this parameter, the waypoint proxy applies to the entire namespace.</p>
+             * <p>The service account for which the Waypoint is effective. If this parameter is empty, the Waypoint applies to the entire namespace.</p>
              * 
              * <strong>example:</strong>
              * <p>bookinfo-productpage</p>

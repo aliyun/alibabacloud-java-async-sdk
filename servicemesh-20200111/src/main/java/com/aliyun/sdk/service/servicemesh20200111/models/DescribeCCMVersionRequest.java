@@ -60,7 +60,7 @@ public class DescribeCCMVersionRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the Service Mesh (ASM) instance.</p>
+         * <p>The ASM instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

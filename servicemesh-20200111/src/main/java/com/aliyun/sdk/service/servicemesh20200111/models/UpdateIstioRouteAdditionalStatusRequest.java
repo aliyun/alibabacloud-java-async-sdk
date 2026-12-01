@@ -130,7 +130,7 @@ public class UpdateIstioRouteAdditionalStatusRequest extends Request {
         } 
 
         /**
-         * <p>The description of the routing rule.</p>
+         * <p>The description of the route.</p>
          * 
          * <strong>example:</strong>
          * <p>demo route</p>
@@ -154,7 +154,7 @@ public class UpdateIstioRouteAdditionalStatusRequest extends Request {
         }
 
         /**
-         * <p>The priority of the routing rule. The value of this parameter is an integer. A smaller value indicates a higher priority.</p>
+         * <p>The route priority. This is an integer. A smaller value indicates a higher priority.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -166,7 +166,7 @@ public class UpdateIstioRouteAdditionalStatusRequest extends Request {
         }
 
         /**
-         * <p>The name of the routing rule.</p>
+         * <p>The name of the route.</p>
          * 
          * <strong>example:</strong>
          * <p>http-test</p>
@@ -178,7 +178,7 @@ public class UpdateIstioRouteAdditionalStatusRequest extends Request {
         }
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The ID of the Service Mesh (ASM) instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -191,7 +191,7 @@ public class UpdateIstioRouteAdditionalStatusRequest extends Request {
         }
 
         /**
-         * <p>The status of the routing rule. Valid values: 0: The routing rule is valid. 1: The routing rule is invalid. 2: An error occurs during the creation or update of the routing rule.</p>
+         * <p>The status of the route. A value of 0 indicates that the route is published. A value of 1 indicates that the route is unpublished. A value of 2 indicates that a fault occurred when the route was created or updated.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

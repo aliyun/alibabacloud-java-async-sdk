@@ -116,7 +116,7 @@ public class GetRegisteredServiceEndpointsRequest extends Request {
         } 
 
         /**
-         * <p>The name of the registered service.</p>
+         * <p>A list of cluster IDs, separated by commas.</p>
          * 
          * <strong>example:</strong>
          * <p>c8b054ee8c3914d079b5ce9733328****,c58faedb8a78640d3aeb0372e4c02****</p>
@@ -128,11 +128,7 @@ public class GetRegisteredServiceEndpointsRequest extends Request {
         }
 
         /**
-         * <p>The type of the registered service. Valid values:</p>
-         * <ul>
-         * <li><code>ServiceEntry</code>: indicates that the service is registered by creating a service entry.</li>
-         * <li><code>Kubernetes</code>: indicates that the service is registered on a Kubernetes cluster on the data plane.</li>
-         * </ul>
+         * <p>The service name.</p>
          * 
          * <strong>example:</strong>
          * <p>reviews</p>
@@ -144,7 +140,7 @@ public class GetRegisteredServiceEndpointsRequest extends Request {
         }
 
         /**
-         * <p>The IDs of clusters in the ASM instance. Separate multiple cluster IDs with commas (,).</p>
+         * <p>The namespace.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -156,7 +152,7 @@ public class GetRegisteredServiceEndpointsRequest extends Request {
         }
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The ID of the Service Mesh instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -169,7 +165,13 @@ public class GetRegisteredServiceEndpointsRequest extends Request {
         }
 
         /**
-         * <p>The endpoints of the registered service.</p>
+         * <p>The type of the service. Valid values:</p>
+         * <ul>
+         * <li><p><code>ServiceEntry</code>: a service registered in the Service Mesh by a service entry.</p>
+         * </li>
+         * <li><p><code>Kubernetes</code>: a service registered in a Kubernetes cluster on the data plane.</p>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>Kubernetes</p>

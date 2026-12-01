@@ -104,7 +104,7 @@ public class UpdateControlPlaneLogConfigRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to collect control plane logs to Simple Log Service.</p>
+         * <p>Specifies whether to collect control plane logs and send them to SLS.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -117,7 +117,7 @@ public class UpdateControlPlaneLogConfigRequest extends Request {
         }
 
         /**
-         * <p>The time to live (TTL) period of the collected logs. Unit: day.</p>
+         * <p>The retention period of the collected logs, in days.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -129,7 +129,7 @@ public class UpdateControlPlaneLogConfigRequest extends Request {
         }
 
         /**
-         * <p>The name of the Simple Log Service project to which control plane logs are collected.</p>
+         * <p>The name of the custom SLS project where control plane logs are stored.</p>
          * 
          * <strong>example:</strong>
          * <p>aia-asm-deva-sh</p>
@@ -141,7 +141,7 @@ public class UpdateControlPlaneLogConfigRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Service Mesh (ASM) instance.</p>
+         * <p>The ID of the Service Mesh instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

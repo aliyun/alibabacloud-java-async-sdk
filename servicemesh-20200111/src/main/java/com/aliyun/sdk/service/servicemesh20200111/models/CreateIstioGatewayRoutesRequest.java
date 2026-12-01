@@ -130,7 +130,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
         } 
 
         /**
-         * <p>The description of the routing rule.</p>
+         * <p>The description of the route.</p>
          * 
          * <strong>example:</strong>
          * <p>demo route</p>
@@ -142,7 +142,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
         }
 
         /**
-         * <p>The information about the routing rule to be created for the ASM gateway.</p>
+         * <p>The information about the gateway route.</p>
          */
         public Builder gatewayRoute(GatewayRoute gatewayRoute) {
             String gatewayRouteShrink = shrink(gatewayRoute, "GatewayRoute", "json");
@@ -164,7 +164,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
         }
 
         /**
-         * <p>The priority of the routing rule. The value of this parameter is an integer. A smaller value indicates a higher priority.</p>
+         * <p>The priority of the route. A smaller integer indicates a higher priority.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -176,7 +176,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
         }
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The ID of the ASM instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -189,11 +189,14 @@ public class CreateIstioGatewayRoutesRequest extends Request {
         }
 
         /**
-         * <p>The status of the routing rule. Valid values:</p>
+         * <p>The status of the gateway route. Valid values:</p>
          * <ul>
-         * <li><code>0</code>: The routing rule is valid.</li>
-         * <li><code>1</code>: The routing rule is invalid.</li>
-         * <li><code>2</code>: An error occurs during the creation or update of the routing rule.</li>
+         * <li><p><code>0</code>: online.</p>
+         * </li>
+         * <li><p><code>1</code>: offline.</p>
+         * </li>
+         * <li><p><code>2</code>: creation or update error.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -265,7 +268,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             } 
 
             /**
-             * <p>The name of the virtual service.</p>
+             * <p>The name.</p>
              * 
              * <strong>example:</strong>
              * <p>reviews</p>
@@ -276,7 +279,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The namespace to which the virtual service belongs.</p>
+             * <p>The namespace.</p>
              * 
              * <strong>example:</strong>
              * <p>default</p>
@@ -333,7 +336,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             } 
 
             /**
-             * <p>The percentage of requests that are aborted with the specified error code, which is expressed as a decimal.</p>
+             * <p>The percentage of requests to abort with the specified error code, in decimals.</p>
              * 
              * <strong>example:</strong>
              * <p>0.1</p>
@@ -414,7 +417,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The percentage of requests that are aborted with the specified error code.</p>
+             * <p>The percentage of requests to abort with the specified error code.</p>
              */
             public Builder percentage(Percentage percentage) {
                 this.percentage = percentage;
@@ -468,7 +471,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             } 
 
             /**
-             * <p>The percentage of requests to which the delay fault is injected, which is expressed as a decimal.</p>
+             * <p>The percentage of requests to which the delay is injected, in decimals.</p>
              * 
              * <strong>example:</strong>
              * <p>0.1</p>
@@ -538,7 +541,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             } 
 
             /**
-             * <p>The fixed duration for request delay.</p>
+             * <p>The fixed delay duration.</p>
              * 
              * <strong>example:</strong>
              * <p>5s</p>
@@ -549,7 +552,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The percentage of requests to which the delay fault is injected.</p>
+             * <p>The percentage of requests to which the delay is injected.</p>
              */
             public Builder percentage(DelayPercentage percentage) {
                 this.percentage = percentage;
@@ -616,7 +619,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             } 
 
             /**
-             * <p>The configurations for aborting requests with specified error codes.</p>
+             * <p>Aborts a request in advance with a specified error code.</p>
              */
             public Builder abort(Abort abort) {
                 this.abort = abort;
@@ -624,7 +627,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The duration to delay a request.</p>
+             * <p>The delay settings.</p>
              */
             public Builder delay(Delay delay) {
                 this.delay = delay;
@@ -704,7 +707,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             } 
 
             /**
-             * <p>The value to be used to overwrite the value of the Authority or Host header during redirection.``</p>
+             * <p>The value used to overwrite the <code>Authority/Host</code> part of the URL during redirection.</p>
              * 
              * <strong>example:</strong>
              * <p>newratings.default.svc.cluster.local</p>
@@ -715,7 +718,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The HTTP status code to be used to indicate URL redirection. Default value: 301.</p>
+             * <p>The HTTP status code to use in the redirection response. The default response code is 301.</p>
              * 
              * <strong>example:</strong>
              * <p>301</p>
@@ -726,7 +729,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The value to be used to overwrite the URL path during redirection.</p>
+             * <p>The value used to overwrite the path of the URL during redirection.</p>
              * 
              * <strong>example:</strong>
              * <p>/v1/getProductRatings</p>
@@ -796,7 +799,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             } 
 
             /**
-             * <p>The name of the service defined in the service registry.</p>
+             * <p>The name of the service in the service registry.</p>
              * 
              * <strong>example:</strong>
              * <p>reviews.default.svc.cluster.local</p>
@@ -807,7 +810,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The name of the service subset.</p>
+             * <p>The name of the subset in the service.</p>
              * 
              * <strong>example:</strong>
              * <p>v1</p>
@@ -864,7 +867,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             } 
 
             /**
-             * <p>The percentage of requests that are mirrored to another destination except for the original destination, which is expressed as a decimal.</p>
+             * <p>The percentage of traffic to mirror, in decimals.</p>
              * 
              * <strong>example:</strong>
              * <p>0.2</p>
@@ -921,10 +924,12 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to allow retries to other localities. Valid values:</p>
+             * <p>A flag that specifies whether to retry requests to other localities. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Retries requests to other localities.</p>
+             * </li>
+             * <li><p><code>false</code>: Does not retry requests to other localities.</p>
+             * </li>
              * </ul>
              * <p>Default value: <code>false</code>.</p>
              * 
@@ -1022,7 +1027,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             } 
 
             /**
-             * <p>The number of retries that are allowed for a request.</p>
+             * <p>The number of retries allowed for a given request.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -1033,7 +1038,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The timeout period for each retry. Example: <code>5s</code>.</p>
+             * <p>The timeout period for each retry of a given request. Example: <code>5s</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>5s</p>
@@ -1044,7 +1049,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The condition for retries. Example: <code>connect-failure,refused-stream,503</code>.</p>
+             * <p>The condition that triggers a retry. Example: <code>connect-failure,refused-stream,503</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>connect-failure,refused-stream,503</p>
@@ -1055,7 +1060,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to allow retries to other localities.</p>
+             * <p>A flag that specifies whether to retry requests to other localities.</p>
              */
             public Builder retryRemoteLocalities(RetryRemoteLocalities retryRemoteLocalities) {
                 this.retryRemoteLocalities = retryRemoteLocalities;
@@ -1122,7 +1127,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             } 
 
             /**
-             * <p>The value to be used to overwrite the value of the Authority or Host header.</p>
+             * <p>The value used to rewrite the Authority or Host header.</p>
              * 
              * <strong>example:</strong>
              * <p>newratings.default.svc.cluster.local</p>
@@ -1133,7 +1138,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The value to be used to overwrite the path or prefix of the URI.</p>
+             * <p>The value used to rewrite the path or prefix of the URI.</p>
              * 
              * <strong>example:</strong>
              * <p>/v1/getProductRatings</p>
@@ -1281,7 +1286,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             } 
 
             /**
-             * <p>The virtual service that defines traffic routing.</p>
+             * <p>The virtual service to which traffic is delegated.</p>
              */
             public Builder delegate(Delegate delegate) {
                 this.delegate = delegate;
@@ -1289,7 +1294,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The configurations of fault injection.</p>
+             * <p>The fault injection settings.</p>
              */
             public Builder fault(Fault fault) {
                 this.fault = fault;
@@ -1297,7 +1302,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The HTTP redirection rule.</p>
+             * <p>The HTTP redirection.</p>
              */
             public Builder HTTPRedirect(HTTPRedirect HTTPRedirect) {
                 this.HTTPRedirect = HTTPRedirect;
@@ -1305,7 +1310,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The configurations for mirroring HTTP traffic to another destination in addition to forwarding requests to the specified destination.</p>
+             * <p>Mirrors HTTP traffic to another destination in addition to forwarding the requests to the intended destination.</p>
              */
             public Builder mirror(Mirror mirror) {
                 this.mirror = mirror;
@@ -1313,7 +1318,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The percentage of requests that are mirrored to another destination except for the original destination.</p>
+             * <p>The percentage of traffic to mirror.</p>
              */
             public Builder mirrorPercentage(MirrorPercentage mirrorPercentage) {
                 this.mirrorPercentage = mirrorPercentage;
@@ -1321,7 +1326,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The configurations of retries for failed requests.</p>
+             * <p>The request retry configuration.</p>
              */
             public Builder retries(Retries retries) {
                 this.retries = retries;
@@ -1329,7 +1334,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The configurations for rewriting the virtual service.</p>
+             * <p>The request rewrite rule.</p>
              */
             public Builder rewrite(Rewrite rewrite) {
                 this.rewrite = rewrite;
@@ -1337,7 +1342,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The timeout period for requests.</p>
+             * <p>The timeout period.</p>
              * 
              * <strong>example:</strong>
              * <p>5s</p>
@@ -1420,7 +1425,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             } 
 
             /**
-             * <p>The header value to be matched.</p>
+             * <p>The content to match in the header.</p>
              * 
              * <strong>example:</strong>
              * <p>v1</p>
@@ -1433,9 +1438,12 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             /**
              * <p>The matching mode for the header value. Valid values:</p>
              * <ul>
-             * <li><code>exact</code>: exact match</li>
-             * <li><code>prefix</code>: match by prefix</li>
-             * <li><code>regex</code>: match by regular expression</li>
+             * <li><p><code>exact</code>: exact match.</p>
+             * </li>
+             * <li><p><code>prefix</code>: prefix match.</p>
+             * </li>
+             * <li><p><code>regex</code>: regular expression match.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1447,7 +1455,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The header key to be matched.</p>
+             * <p>The key of the header to match.</p>
              * 
              * <strong>example:</strong>
              * <p>x-request-id</p>
@@ -1517,7 +1525,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             } 
 
             /**
-             * <p>The Server Name Indication (SNI) values to be matched.</p>
+             * <p>The list of SNI values.</p>
              */
             public Builder SNIHosts(java.util.List<String> SNIHosts) {
                 this.SNIHosts = SNIHosts;
@@ -1595,7 +1603,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             } 
 
             /**
-             * <p>The content to be matched.</p>
+             * <p>The content to match.</p>
              * 
              * <strong>example:</strong>
              * <p>/ratings/v2/</p>
@@ -1606,11 +1614,14 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The matching mode for the routing rule. Valid values:</p>
+             * <p>The matching mode for the route rule. Valid values:</p>
              * <ul>
-             * <li><code>exact</code>: exact match</li>
-             * <li><code>prefix</code>: match by prefix</li>
-             * <li><code>regex</code>: match by regular expression</li>
+             * <li><p><code>exact</code>: exact match.</p>
+             * </li>
+             * <li><p><code>prefix</code>: prefix match.</p>
+             * </li>
+             * <li><p><code>regex</code>: regular expression match.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1707,7 +1718,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             } 
 
             /**
-             * <p>The request headers to be matched.</p>
+             * <p>The list of request headers to match.</p>
              */
             public Builder headers(java.util.List<Headers> headers) {
                 this.headers = headers;
@@ -1715,7 +1726,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The ports of destination services for Layer 4 weighted routing.</p>
+             * <p>The list of Layer 4 destination ports.</p>
              */
             public Builder ports(java.util.List<Integer> ports) {
                 this.ports = ports;
@@ -1723,7 +1734,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The matching rule for Transport Layer Security (TLS) traffic.</p>
+             * <p>The list of TLS connection matching attributes.</p>
              */
             public Builder TLSMatchAttributes(java.util.List<TLSMatchAttributes> TLSMatchAttributes) {
                 this.TLSMatchAttributes = TLSMatchAttributes;
@@ -1731,7 +1742,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The matching rule for URIs.</p>
+             * <p>The URI matching rule.</p>
              */
             public Builder URI(URI URI) {
                 this.URI = URI;
@@ -1868,7 +1879,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             } 
 
             /**
-             * <p>The name of the service defined in the service registry.</p>
+             * <p>The name of the service in the service registry.</p>
              * 
              * <strong>example:</strong>
              * <p>reviews</p>
@@ -1887,7 +1898,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The name of the service subset.</p>
+             * <p>The name of the subset in the service.</p>
              * 
              * <strong>example:</strong>
              * <p>v1</p>
@@ -1957,7 +1968,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             } 
 
             /**
-             * <p>The unique endpoint of the destination service to which the specified requests are sent.</p>
+             * <p>The destination that uniquely identifies the service instance to which requests or connections are forwarded.</p>
              */
             public Builder destination(Destination destination) {
                 this.destination = destination;
@@ -2113,7 +2124,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             } 
 
             /**
-             * <p>The requested domain names.</p>
+             * <p>The list of requested domain names.</p>
              */
             public Builder domains(java.util.List<String> domains) {
                 this.domains = domains;
@@ -2121,7 +2132,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The advanced settings for routing HTTP traffic.</p>
+             * <p>The advanced options for HTTP routing.</p>
              */
             public Builder HTTPAdvancedOptions(HTTPAdvancedOptions HTTPAdvancedOptions) {
                 this.HTTPAdvancedOptions = HTTPAdvancedOptions;
@@ -2129,7 +2140,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The matching rules for traffic routing.</p>
+             * <p>The route matching rule.</p>
              */
             public Builder matchRequest(MatchRequest matchRequest) {
                 this.matchRequest = matchRequest;
@@ -2148,7 +2159,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>A JSON string. This parameter corresponds to the three routing types in virtual services and provides configuration entries for advanced features. The value of this parameter overwrites the configurations in RouteName, RouteType, MatchRequest, and HTTPAdvancedOptions.</p>
+             * <p>A JSON string that corresponds to the three route types in a virtual service. It provides an entry point for advanced configurations. These configurations overwrite the settings of RouteName, RouteType, MatchRequest, and HTTPAdvancedOptions.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -2185,7 +2196,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The endpoints of destination services for Layer 4 weighted routing.</p>
+             * <p>The list of weighted destinations for the Layer 4 routing rule.</p>
              */
             public Builder routeDestinations(java.util.List<RouteDestinations> routeDestinations) {
                 this.routeDestinations = routeDestinations;
@@ -2193,7 +2204,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The name of the routing rule.</p>
+             * <p>The name of the route.</p>
              * 
              * <strong>example:</strong>
              * <p>reviews-v2-routes</p>
@@ -2204,7 +2215,7 @@ public class CreateIstioGatewayRoutesRequest extends Request {
             }
 
             /**
-             * <p>The type of the traffic to be routed. Valid values: <code>HTTP</code>, <code>TLS</code>, and <code>TCP</code>.</p>
+             * <p>The route type. Valid values: <code>HTTP</code>, <code>TLS</code>, and <code>TCP</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>HTTP</p>

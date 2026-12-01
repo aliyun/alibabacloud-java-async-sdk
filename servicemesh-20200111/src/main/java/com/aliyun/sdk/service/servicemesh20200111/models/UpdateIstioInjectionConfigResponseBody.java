@@ -54,7 +54,7 @@ public class UpdateIstioInjectionConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>98B268E6-9381-5A98-8012-6E7E82******</p>

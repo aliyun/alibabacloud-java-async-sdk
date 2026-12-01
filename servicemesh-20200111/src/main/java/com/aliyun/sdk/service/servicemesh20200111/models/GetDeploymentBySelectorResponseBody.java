@@ -80,7 +80,7 @@ public class GetDeploymentBySelectorResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The queried workloads.</p>
+         * <p>A list of workload names.</p>
          */
         public Builder deploymentNameList(java.util.List<byte[]> deploymentNameList) {
             this.deploymentNameList = deploymentNameList;
@@ -88,10 +88,10 @@ public class GetDeploymentBySelectorResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The end-of-data marker.</p>
+         * <p>The token that marks the end of the returned data.</p>
          * 
          * <strong>example:</strong>
-         * <p>eyJ2IjoibWV0YS5rOHMuaW8vdjEiLCJydiI6NTgyMDUzMzk5MCwic3RhcnQiOiJwbXMtYWRhcHRlci1kZGxsXHUwMDA****</p>
+         * <p>eyJ2IjoibWV0YS5rOHMuaW8vdjEiLCJydiI6NTgyMDUzMzk5MCwic3RhcnQiOiJwbXMtYWRhcHRlci1kZGxsXHUwMDAwIn0</p>
          */
         public Builder mark(String mark) {
             this.mark = mark;
@@ -99,10 +99,10 @@ public class GetDeploymentBySelectorResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
-         * <p>946690C2-41D3-55A0-A501-E2FFAB5F****</p>
+         * <p>946690C2-41D3-55A0-A501-E2FFAB5F8C24</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

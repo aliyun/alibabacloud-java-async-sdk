@@ -191,7 +191,7 @@ public class CreateIstioGatewayDomainsRequest extends Request {
         } 
 
         /**
-         * <p>The name of the secret that contains the Transport Layer Security (TLS) certificate and certificate authority (CA) certificate.</p>
+         * <p>The name of the secret that contains the Transport Layer Security (TLS) certificate and the certificate authority (CA) certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>bookinfo-secret</p>
@@ -203,10 +203,12 @@ public class CreateIstioGatewayDomainsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to forcibly use TLS to protect connection security.</p>
+         * <p>Specifies whether to enforce TLS encryption for connections. Valid values:</p>
          * <ul>
-         * <li><code>true</code>: forcibly uses TLS to protect connection security.</li>
-         * <li><code>false</code>: does not forcibly use TLS to protect connection security.</li>
+         * <li><p><code>true</code>: Enforces TLS encryption for connections.</p>
+         * </li>
+         * <li><p><code>false</code>: Does not enforce TLS encryption for connections.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -219,7 +221,7 @@ public class CreateIstioGatewayDomainsRequest extends Request {
         }
 
         /**
-         * <p>The one or more domain names that are exposed by the ASM gateway. Separate multiple domain names with commas (,).</p>
+         * <p>One or more hosts exposed by the gateway. Separate multiple hosts with commas (,).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -245,7 +247,7 @@ public class CreateIstioGatewayDomainsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of ASM gateways to query.</p>
+         * <p>The maximum number of gateway resources to query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -257,7 +259,7 @@ public class CreateIstioGatewayDomainsRequest extends Request {
         }
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The namespace.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -269,7 +271,7 @@ public class CreateIstioGatewayDomainsRequest extends Request {
         }
 
         /**
-         * <p>The port that is provided by the ASM gateway.</p>
+         * <p>The port number provided by the gateway.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -295,7 +297,7 @@ public class CreateIstioGatewayDomainsRequest extends Request {
         }
 
         /**
-         * <p>The type of the protocol. Valid values: <code>HTTP</code>, <code>HTTPS</code>, <code>GRPC</code>, <code>HTTP2</code>, <code>MONGO</code>, <code>TCP</code>, and <code>TLS</code>.</p>
+         * <p>The protocol. Valid values: <code>HTTP</code>, <code>HTTPS</code>, <code>GRPC</code>, <code>HTTP2</code>, <code>MONGO</code>, <code>TCP</code>, and <code>TLS</code>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -308,7 +310,7 @@ public class CreateIstioGatewayDomainsRequest extends Request {
         }
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The ID of the Service Mesh (ASM) instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

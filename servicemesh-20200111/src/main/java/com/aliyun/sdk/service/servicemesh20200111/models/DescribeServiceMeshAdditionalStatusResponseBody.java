@@ -67,7 +67,7 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The cluster status.</p>
+         * <p>The status of the cluster.</p>
          */
         public Builder clusterStatus(ClusterStatus clusterStatus) {
             this.clusterStatus = clusterStatus;
@@ -183,10 +183,12 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the CLB instance is locked. Valid values:</p>
+             * <p>Indicates whether the SLB instance is locked. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: The SLB instance is locked.</p>
+             * </li>
+             * <li><p><code>false</code>: The SLB instance is not locked.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -198,10 +200,12 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The billing method of the CLB instance. Valid values:</p>
+             * <p>The billing method of the SLB instance. Valid values:</p>
              * <ul>
-             * <li><code>PrePay</code>: subscription</li>
-             * <li><code>PayOnDemand</code>: pay-as-you-go</li>
+             * <li><p><code>PrePay</code>: subscription</p>
+             * </li>
+             * <li><p><code>PayOnDemand</code>: pay-as-you-go</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -213,10 +217,12 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the CLB instance is reused. Valid values:</p>
+             * <p>Indicates whether the SLB instance is reused. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: The SLB instance is reused.</p>
+             * </li>
+             * <li><p><code>false</code>: The SLB instance is not reused.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -228,11 +234,14 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The check results of the number of backend servers of the CLB instance created for exposing Istio Pilot. Valid values:</p>
+             * <p>The status of the number of backend servers of the SLB instance. Valid values:</p>
              * <ul>
-             * <li><code>too_much</code>: An excessive number of backend servers are created.</li>
-             * <li><code>num_exact</code>: A proper number of backend servers are created.</li>
-             * <li><code>too_little</code>: The number of backend servers falls short.</li>
+             * <li><p><code>too_much</code>: The number of backend servers is greater than expected.</p>
+             * </li>
+             * <li><p><code>num_exact</code>: The number of backend servers is as expected.</p>
+             * </li>
+             * <li><p><code>too_little</code>: The number of backend servers is less than expected.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -244,13 +253,18 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The check results of the CLB instance. Valid values:</p>
+             * <p>The status of the SLB instance. Valid values:</p>
              * <ul>
-             * <li><code>exist</code>: The CLB instance exists.</li>
-             * <li><code>not_exist</code>: The CLB instance does not exist.</li>
-             * <li><code>conflict</code>: Conflicts are detected.</li>
-             * <li><code>failed</code>: The check fails.</li>
-             * <li><code>time_out</code>: The check times out.</li>
+             * <li><p><code>exist</code>: The SLB instance exists.</p>
+             * </li>
+             * <li><p><code>not_exist</code>: The SLB instance does not exist.</p>
+             * </li>
+             * <li><p><code>conflict</code>: A conflict is detected.</p>
+             * </li>
+             * <li><p><code>failed</code>: The check failed.</p>
+             * </li>
+             * <li><p><code>time_out</code>: The check timed out.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -360,10 +374,12 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the CLB instance is locked due to overdue payments. Valid values:</p>
+             * <p>Indicates whether the SLB instance has a financial lock. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: The SLB instance has a financial lock.</p>
+             * </li>
+             * <li><p><code>false</code>: The SLB instance does not have a financial lock.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -375,10 +391,12 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The billing method of the CLB instance. Valid values:</p>
+             * <p>The billing method of the SLB instance. Valid values:</p>
              * <ul>
-             * <li><code>PrePay</code>: subscription</li>
-             * <li><code>PayOnDemand</code> (default): pay-as-you-go</li>
+             * <li><p><code>PrePay</code>: subscription</p>
+             * </li>
+             * <li><p><code>PayOnDemand</code> (default): pay-as-you-go</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -390,10 +408,12 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the CLB instance is reused. Valid values:</p>
+             * <p>Indicates whether the SLB instance is reused. Valid values:</p>
              * <ul>
-             * <li><code>true</code>: The CLB instance is reused. Non-ASM listener configuration is detected in the listener configurations of the CLB instance.</li>
-             * <li><code>false</code>: The CLB instance is not reused.</li>
+             * <li><p><code>true</code>: The SLB instance is reused. A listener that is not for the service mesh is detected on the SLB instance.</p>
+             * </li>
+             * <li><p><code>false</code>: The SLB instance is not reused.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -405,11 +425,14 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The check result of the number of backend servers of the CLB instance created for exposing Istio Pilot. Valid values:</p>
+             * <p>The status of the number of backend servers of the SLB instance. Valid values:</p>
              * <ul>
-             * <li><code>num_exact</code>: A proper number of backend servers are created.</li>
-             * <li><code>too_much</code>: An excessive number of backend servers are created.</li>
-             * <li><code>too_little</code>: The number of backend servers falls short.</li>
+             * <li><p><code>num_exact</code>: The number is as expected.</p>
+             * </li>
+             * <li><p><code>too_much</code>: The number of backend servers is too large.</p>
+             * </li>
+             * <li><p><code>too_little</code>: The number of backend servers is too small.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -421,12 +444,16 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The check result of the CLB instance. Valid values:</p>
+             * <p>Indicates whether the SLB instance exists. Valid values:</p>
              * <ul>
-             * <li><code>exist</code>: The CLB instance exists.</li>
-             * <li><code>not_exist</code>: The CLB instance does not exist.</li>
-             * <li><code>time_out</code>: The check times out.</li>
-             * <li><code>failed</code>: The CLB instance has expired.</li>
+             * <li><p><code>exist</code>: The SLB instance exists.</p>
+             * </li>
+             * <li><p><code>not_exist</code>: The SLB instance does not exist.</p>
+             * </li>
+             * <li><p><code>time_out</code>: A timeout occurred when obtaining the status.</p>
+             * </li>
+             * <li><p><code>failed</code>: The instance is invalid.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -536,10 +563,12 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the CLB instance is locked. Valid values:</p>
+             * <p>Indicates whether the SLB instance is locked. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: The SLB instance is locked.</p>
+             * </li>
+             * <li><p><code>false</code>: The SLB instance is not locked.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -551,10 +580,12 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The billing method of the CLB instance. Valid values:</p>
+             * <p>The billing method of the SLB instance. Valid values:</p>
              * <ul>
-             * <li><code>PrePay</code>: subscription</li>
-             * <li><code>PayOnDemand</code>: pay-as-you-go</li>
+             * <li><p><code>PrePay</code>: subscription</p>
+             * </li>
+             * <li><p><code>PayOnDemand</code>: pay-as-you-go</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -566,10 +597,12 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the CLB instance is reused. Valid values:</p>
+             * <p>Indicates whether the SLB instance is reused. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: The SLB instance is reused.</p>
+             * </li>
+             * <li><p><code>false</code>: The SLB instance is not reused.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -581,11 +614,14 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The check results of the number of backend servers of the CLB instance created for exposing Istio Pilot. Valid values:</p>
+             * <p>The status of the number of backend servers of the SLB instance. Valid values:</p>
              * <ul>
-             * <li><code>too_much</code>: An excessive number of backend servers are created.</li>
-             * <li><code>num_exact</code>: A proper number of backend servers are created.</li>
-             * <li><code>too_little</code>: The number of backend servers falls short.</li>
+             * <li><p><code>too_much</code>: The number of backend servers is greater than expected.</p>
+             * </li>
+             * <li><p><code>num_exact</code>: The number of backend servers is as expected.</p>
+             * </li>
+             * <li><p><code>too_little</code>: The number of backend servers is less than expected.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -597,13 +633,18 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The check results of the CLB instance. Valid values:</p>
+             * <p>The status of the SLB instance. Valid values:</p>
              * <ul>
-             * <li><code>exist</code>: The CLB instance exists.</li>
-             * <li><code>not_exist</code>: The CLB instance does not exist.</li>
-             * <li><code>conflict</code>: Conflicts are detected.</li>
-             * <li><code>failed</code>: The check fails.</li>
-             * <li><code>time_out</code>: The check times out.</li>
+             * <li><p><code>exist</code>: The SLB instance exists.</p>
+             * </li>
+             * <li><p><code>not_exist</code>: The SLB instance does not exist.</p>
+             * </li>
+             * <li><p><code>conflict</code>: A conflict is detected.</p>
+             * </li>
+             * <li><p><code>failed</code>: The check failed.</p>
+             * </li>
+             * <li><p><code>time_out</code>: The check timed out.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -804,12 +845,16 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether access logs exist. Valid values:</p>
+             * <p>The status of the access log project. Valid values:</p>
              * <ul>
-             * <li><code>exist</code>: Access logs exist.</li>
-             * <li><code>not_exist</code>: Access logs do not exist.</li>
-             * <li><code>failed</code>: The check fails.</li>
-             * <li><code>time_out</code>: The check times out.</li>
+             * <li><p><code>exist</code>: The project exists.</p>
+             * </li>
+             * <li><p><code>not_exist</code>: The project does not exist.</p>
+             * </li>
+             * <li><p><code>failed</code>: The check failed.</p>
+             * </li>
+             * <li><p><code>time_out</code>: The check timed out.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -821,14 +866,20 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The check result of the EIP associated with the API server. Valid values:</p>
+             * <p>The status of the elastic IP address (EIP) that is attached to the API Server. Valid values:</p>
              * <ul>
-             * <li><code>exist</code>: The EIP exists.</li>
-             * <li><code>not_exist</code>: The EIP does not exist.</li>
-             * <li><code>failed</code>: The check fails.</li>
-             * <li><code>time_out</code>: The check times out.</li>
-             * <li><code>not_in_use</code>: The EIP is not associated with the API Server.</li>
-             * <li><code>locked</code>: The EIP is locked.</li>
+             * <li><p><code>exist</code>: The EIP exists.</p>
+             * </li>
+             * <li><p><code>not_exist</code>: The EIP does not exist.</p>
+             * </li>
+             * <li><p><code>failed</code>: The check failed.</p>
+             * </li>
+             * <li><p><code>time_out</code>: The check timed out.</p>
+             * </li>
+             * <li><p><code>not_in_use</code>: The EIP is not attached to the API Server.</p>
+             * </li>
+             * <li><p><code>locked</code>: The EIP is locked.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -840,7 +891,7 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The check results of the CLB instance created for exposing the API server.</p>
+             * <p>The status of API Server load balancing.</p>
              */
             public Builder apiServerLoadBalancerStatus(ApiServerLoadBalancerStatus apiServerLoadBalancerStatus) {
                 this.apiServerLoadBalancerStatus = apiServerLoadBalancerStatus;
@@ -848,10 +899,12 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether audit logs exist. Valid values:</p>
+             * <p>The status of the audit log project. Valid values:</p>
              * <ul>
-             * <li><code>exist</code></li>
-             * <li><code>not exist</code></li>
+             * <li><p><code>exist</code>: The project exists.</p>
+             * </li>
+             * <li><p><code>not exist</code>: The project does not exist.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -863,7 +916,10 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             }
 
             /**
-             * CanaryPilotEIPStatus.
+             * <p>The status of the EIP for the canary release version of Pilot.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>exist</p>
              */
             public Builder canaryPilotEIPStatus(String canaryPilotEIPStatus) {
                 this.canaryPilotEIPStatus = canaryPilotEIPStatus;
@@ -871,7 +927,7 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The check results of the CLB instance that is created for exposing Istio Pilot and used during canary release.</p>
+             * <p>The status of Pilot load balancing for the canary release version.</p>
              */
             public Builder canaryPilotLoadBalancerStatus(CanaryPilotLoadBalancerStatus canaryPilotLoadBalancerStatus) {
                 this.canaryPilotLoadBalancerStatus = canaryPilotLoadBalancerStatus;
@@ -879,12 +935,16 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether control plane logs exist. Valid values:</p>
+             * <p>The status of the control plane log project. Valid values:</p>
              * <ul>
-             * <li><code>exist</code>: Control plane logs exist.</li>
-             * <li><code>not_exist</code>: Control plane logs do not exist.</li>
-             * <li><code>failed</code>: The check fails.</li>
-             * <li><code>time_out</code>: The check times out.</li>
+             * <li><p><code>exist</code>: The project exists.</p>
+             * </li>
+             * <li><p><code>not_exist</code>: The project does not exist.</p>
+             * </li>
+             * <li><p><code>failed</code>: The check failed.</p>
+             * </li>
+             * <li><p><code>time_out</code>: The check timed out.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -896,7 +956,7 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether Logtail is installed in clusters on the data plane.</p>
+             * <p>The Logtail installation status of each data plane cluster.</p>
              */
             public Builder logtailStatusRecord(java.util.Map<String, ?> logtailStatusRecord) {
                 this.logtailStatusRecord = logtailStatusRecord;
@@ -904,14 +964,20 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The check result of whether the EIP is associated with the API server. Valid values:</p>
+             * <p>The status of the EIP that is attached to Pilot. Valid values:</p>
              * <ul>
-             * <li><code>exist</code>: The EIP exists.</li>
-             * <li><code>not_exist</code>: The EIP does not exist.</li>
-             * <li><code>failed</code>: The check fails.</li>
-             * <li><code>time_out</code>: The check is timed out.</li>
-             * <li><code>not_in_use</code>: The EIP is not associated with the API server.</li>
-             * <li><code>locked</code>: The EIP is locked.</li>
+             * <li><p><code>exist</code>: The EIP exists.</p>
+             * </li>
+             * <li><p><code>not_exist</code>: The EIP does not exist.</p>
+             * </li>
+             * <li><p><code>failed</code>: The check failed.</p>
+             * </li>
+             * <li><p><code>time_out</code>: The check timed out.</p>
+             * </li>
+             * <li><p><code>not_in_use</code>: The EIP is not attached to the API Server.</p>
+             * </li>
+             * <li><p><code>locked</code>: The EIP is locked.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -923,7 +989,7 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The check results of the CLB instance created for exposing Istio Pilot.</p>
+             * <p>The status of Pilot load balancing.</p>
              */
             public Builder pilotLoadBalancerStatus(PilotLoadBalancerStatus pilotLoadBalancerStatus) {
                 this.pilotLoadBalancerStatus = pilotLoadBalancerStatus;
@@ -931,13 +997,18 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the RAM OAuth application that is integrated with Mesh Topology. Valid values:</p>
+             * <p>The status of the RAM OAuth application that is integrated with the service mesh topology. Valid values:</p>
              * <ul>
-             * <li><code>exist</code>: The RAM OAuth application exists.</li>
-             * <li><code>reused</code>: The RAM OAuth application is reused.</li>
-             * <li><code>not_exist</code>: The RAM OAuth application does not exist.</li>
-             * <li><code>failed</code>: The check fails.</li>
-             * <li><code>time_out</code>: The check times out.</li>
+             * <li><p><code>exist</code>: The application exists.</p>
+             * </li>
+             * <li><p><code>reused</code>: The application is reused.</p>
+             * </li>
+             * <li><p><code>not_exist</code>: The application does not exist.</p>
+             * </li>
+             * <li><p><code>failed</code>: The check failed.</p>
+             * </li>
+             * <li><p><code>time_out</code>: The check timed out.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -949,12 +1020,16 @@ public class DescribeServiceMeshAdditionalStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the security group is reused. Valid values:</p>
+             * <p>The reuse status of the service mesh security group. Valid values:</p>
              * <ul>
-             * <li><code>reused</code>: The security group is reused.</li>
-             * <li><code>not_reused</code>: The security group is not reused.</li>
-             * <li><code>failed</code>: The check fails.</li>
-             * <li><code>time_out</code>: The check times out.</li>
+             * <li><p><code>reused</code>: The security group is reused.</p>
+             * </li>
+             * <li><p><code>not_reused</code>: The security group is not reused.</p>
+             * </li>
+             * <li><p><code>failed</code>: The check failed.</p>
+             * </li>
+             * <li><p><code>time_out</code>: The check timed out.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>

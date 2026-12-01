@@ -60,11 +60,11 @@ public class GetSwimLaneGroupListRequest extends Request {
         } 
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The ID of the Service Mesh (ASM) instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxx</p>
+         * <p>c1234567890abcdef1234567890abcdef</p>
          */
         public Builder serviceMeshId(String serviceMeshId) {
             this.putBodyParameter("ServiceMeshId", serviceMeshId);

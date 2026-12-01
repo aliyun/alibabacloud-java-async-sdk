@@ -141,7 +141,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The priority of the routing rule. The value of this parameter is an integer. A smaller value indicates a higher priority.</p>
+         * <p>The route priority. The smaller the integer, the higher the priority.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -163,7 +163,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The detailed information about the routing rule.</p>
+         * <p>The details of the routing rule.</p>
          */
         public Builder routeDetail(RouteDetail routeDetail) {
             this.routeDetail = routeDetail;
@@ -171,11 +171,14 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status of the routing rule. Valid values:</p>
+         * <p>The status of the gateway routing rule. Valid values:</p>
          * <ul>
-         * <li><code>0</code>: The routing rule is valid.</li>
-         * <li><code>1</code>: The routing rule is invalid.</li>
-         * <li><code>2</code>: An error occurs during the creation or update of the routing rule.</li>
+         * <li><p><code>0</code>: The routing rule is published.</p>
+         * </li>
+         * <li><p><code>1</code>: The routing rule is unpublished.</p>
+         * </li>
+         * <li><p><code>2</code>: An error occurred when the routing rule was created or updated.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -245,7 +248,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the virtual service.</p>
+             * <p>The name.</p>
              * 
              * <strong>example:</strong>
              * <p>reviews</p>
@@ -256,7 +259,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The namespace to which the virtual service belongs.</p>
+             * <p>The namespace.</p>
              * 
              * <strong>example:</strong>
              * <p>default</p>
@@ -313,7 +316,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The percentage of requests that are mirrored to another destination except for the original destination, which is expressed as a decimal.</p>
+             * <p>The percentage of requests to be aborted, specified as a decimal.</p>
              * 
              * <strong>example:</strong>
              * <p>0.1</p>
@@ -394,7 +397,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The percentage of requests that are aborted with the specified error code.</p>
+             * <p>The percentage of requests to be aborted with the provided error code.</p>
              */
             public Builder percentage(Percentage percentage) {
                 this.percentage = percentage;
@@ -448,7 +451,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The percentage of requests that are aborted with the specified error code, which is expressed as a decimal.</p>
+             * <p>The percentage of requests to which the delay is injected, specified as a decimal.</p>
              * 
              * <strong>example:</strong>
              * <p>0.1</p>
@@ -531,7 +534,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The duration for request delay is expressed as 2 raised to the power of x. You must specify the value of x.</p>
+             * <p>The exponential delay. The wait time is 2 raised to the power of the input value.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -542,7 +545,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The fixed duration for request delay.</p>
+             * <p>The fixed delay time.</p>
              * 
              * <strong>example:</strong>
              * <p>5s</p>
@@ -553,7 +556,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The percentage of requests to which the delay fault is injected.</p>
+             * <p>The percentage of requests to which the delay is injected.</p>
              */
             public Builder percentage(DelayPercentage percentage) {
                 this.percentage = percentage;
@@ -620,7 +623,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The configurations for aborting requests with specified error codes.</p>
+             * <p>Aborts a request in advance with a pre-specified error code.</p>
              */
             public Builder abort(Abort abort) {
                 this.abort = abort;
@@ -628,7 +631,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The duration to delay a request.</p>
+             * <p>The delay settings.</p>
              */
             public Builder delay(Delay delay) {
                 this.delay = delay;
@@ -708,7 +711,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The value to be used to overwrite the value of the Authority or Host header during redirection.</p>
+             * <p>The value used to overwrite the authority or host of the URL during redirection.</p>
              * 
              * <strong>example:</strong>
              * <p>newratings.default.svc.cluster.local</p>
@@ -719,7 +722,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The HTTP status code to be used to indicate URL redirection. Default value: 301.</p>
+             * <p>The HTTP status code to use in the redirection response. The default is 301.</p>
              * 
              * <strong>example:</strong>
              * <p>301</p>
@@ -730,7 +733,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value to be used to overwrite the URL path during redirection.</p>
+             * <p>The value used to overwrite the path of the URL during redirection.</p>
              * 
              * <strong>example:</strong>
              * <p>/v1/getProductRatings</p>
@@ -800,7 +803,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the service defined in the service registry.</p>
+             * <p>The name of the service in the service registry.</p>
              * 
              * <strong>example:</strong>
              * <p>reviews.default.svc.cluster.local</p>
@@ -868,7 +871,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The percentage of requests that are aborted with the specified error code, which is expressed as a decimal.</p>
+             * <p>The percentage of traffic to mirror, specified as a decimal.</p>
              * 
              * <strong>example:</strong>
              * <p>0.2</p>
@@ -925,10 +928,12 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether to allow retries to other localities. Valid values:</p>
+             * <p>Specifies whether to retry requests to other localities. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Retries requests to other localities.</p>
+             * </li>
+             * <li><p><code>false</code>: Does not retry requests to other localities.</p>
+             * </li>
              * </ul>
              * <p>Default value: <code>false</code>.</p>
              * 
@@ -1026,7 +1031,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of retries that are allowed for a request.</p>
+             * <p>The number of retries allowed for a given request.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -1048,7 +1053,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The condition for retries. Example: <code>connect-failure,refused-stream,503</code>.</p>
+             * <p>The condition for a retry, such as <code>connect-failure,refused-stream,503</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>connect-failure,refused-stream,503</p>
@@ -1059,7 +1064,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to allow retries to other localities.</p>
+             * <p>The settings for retrying requests to other localities.</p>
              */
             public Builder retryRemoteLocalities(RetryRemoteLocalities retryRemoteLocalities) {
                 this.retryRemoteLocalities = retryRemoteLocalities;
@@ -1126,7 +1131,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The value to be used to overwrite the value of the Authority or Host header.</p>
+             * <p>The value used to rewrite the Authority or Host header.</p>
              * 
              * <strong>example:</strong>
              * <p>newratings.default.svc.cluster.local</p>
@@ -1137,7 +1142,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value to be used to overwrite the path or prefix of the URI.</p>
+             * <p>The value used to rewrite the path or prefix of the URI.</p>
              * 
              * <strong>example:</strong>
              * <p>/v1/getProductRatings</p>
@@ -1285,7 +1290,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The virtual service that defines traffic routing.</p>
+             * <p>The proxy for the virtual service traffic.</p>
              */
             public Builder delegate(Delegate delegate) {
                 this.delegate = delegate;
@@ -1293,7 +1298,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of fault injection.</p>
+             * <p>The fault injection settings.</p>
              */
             public Builder fault(Fault fault) {
                 this.fault = fault;
@@ -1301,7 +1306,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The HTTP redirection rule.</p>
+             * <p>The HTTP redirection.</p>
              */
             public Builder HTTPRedirect(HTTPRedirect HTTPRedirect) {
                 this.HTTPRedirect = HTTPRedirect;
@@ -1309,7 +1314,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations for mirroring HTTP traffic to another destination in addition to forwarding requests to the specified destination.</p>
+             * <p>Mirrors HTTP traffic to another destination in addition to forwarding the requests to the intended destination.</p>
              */
             public Builder mirror(Mirror mirror) {
                 this.mirror = mirror;
@@ -1317,7 +1322,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The percentage of requests that are aborted with the specified error code.</p>
+             * <p>The percentage of traffic to mirror.</p>
              */
             public Builder mirrorPercentage(MirrorPercentage mirrorPercentage) {
                 this.mirrorPercentage = mirrorPercentage;
@@ -1325,7 +1330,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of retries for failed requests.</p>
+             * <p>The request retry configuration.</p>
              */
             public Builder retries(Retries retries) {
                 this.retries = retries;
@@ -1333,7 +1338,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations for rewriting the virtual service.</p>
+             * <p>The virtual service rewrite.</p>
              */
             public Builder rewrite(Rewrite rewrite) {
                 this.rewrite = rewrite;
@@ -1341,7 +1346,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timeout period for requests.</p>
+             * <p>The timeout period.</p>
              * 
              * <strong>example:</strong>
              * <p>5s</p>
@@ -1424,7 +1429,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The header value to be matched.</p>
+             * <p>The content to match in the header.</p>
              * 
              * <strong>example:</strong>
              * <p>v1</p>
@@ -1437,9 +1442,12 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             /**
              * <p>The matching mode for the header value. Valid values:</p>
              * <ul>
-             * <li><code>exact</code>: exact match</li>
-             * <li><code>prefix</code>: match by prefix</li>
-             * <li><code>regex</code>: match by regular expression</li>
+             * <li><p><code>exact</code>: exact match.</p>
+             * </li>
+             * <li><p><code>prefix</code>: prefix match.</p>
+             * </li>
+             * <li><p><code>regex</code>: regular expression match.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1451,7 +1459,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The header key to be matched.</p>
+             * <p>The key of the header to match.</p>
              * 
              * <strong>example:</strong>
              * <p>x-request-id</p>
@@ -1521,7 +1529,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The Server Name Indication (SNI) values to be matched.</p>
+             * <p>The list of Server Name Indication (SNI) hosts.</p>
              */
             public Builder SNIHosts(java.util.List<String> SNIHosts) {
                 this.SNIHosts = SNIHosts;
@@ -1599,7 +1607,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The content to be matched.</p>
+             * <p>The content to match.</p>
              * 
              * <strong>example:</strong>
              * <p>/ratings/v2/</p>
@@ -1610,11 +1618,14 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The matching mode. Valid values:</p>
+             * <p>The matching mode for the routing rule. Valid values:</p>
              * <ul>
-             * <li><code>exact</code>: exact match</li>
-             * <li><code>prefix</code>: match by prefix</li>
-             * <li><code>regex</code>: match by regular expression</li>
+             * <li><p><code>exact</code>: exact match.</p>
+             * </li>
+             * <li><p><code>prefix</code>: prefix match.</p>
+             * </li>
+             * <li><p><code>regex</code>: regular expression match.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1711,7 +1722,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The request headers to be matched.</p>
+             * <p>The list of request headers to match.</p>
              */
             public Builder headers(java.util.List<Headers> headers) {
                 this.headers = headers;
@@ -1719,7 +1730,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ports.</p>
+             * <p>The list of ports.</p>
              */
             public Builder ports(java.util.List<Integer> ports) {
                 this.ports = ports;
@@ -1727,7 +1738,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The matching rules for Transport Layer Security (TLS) traffic.</p>
+             * <p>The list of Transport Layer Security (TLS) connection matching attributes.</p>
              */
             public Builder TLSMatchAttributes(java.util.List<TLSMatchAttributes> TLSMatchAttributes) {
                 this.TLSMatchAttributes = TLSMatchAttributes;
@@ -1735,7 +1746,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The matching rule for URIs.</p>
+             * <p>The URI matching rule.</p>
              */
             public Builder URI(URI URI) {
                 this.URI = URI;
@@ -1789,7 +1800,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ports of the specified hosts to which the traffic is routed.</p>
+             * <p>The port on the host to be addressed.</p>
              * 
              * <strong>example:</strong>
              * <p>443</p>
@@ -1872,7 +1883,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the service defined in the service registry.</p>
+             * <p>The name of the service in the service registry.</p>
              * 
              * <strong>example:</strong>
              * <p>reviews</p>
@@ -1883,7 +1894,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ports of the specified hosts from which the traffic is routed.</p>
+             * <p>The list of ports.</p>
              */
             public Builder port(Port port) {
                 this.port = port;
@@ -1914,7 +1925,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
      *
      * <p>DescribeIstioGatewayRouteDetailResponseBody</p>
      */
-    public static class Request extends TeaModel {
+    public static class HeadersRequest extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Add")
         private java.util.Map<String, ?> add;
 
@@ -1924,7 +1935,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Set")
         private java.util.Map<String, String> set;
 
-        private Request(Builder builder) {
+        private HeadersRequest(Builder builder) {
             this.add = builder.add;
             this.remove = builder.remove;
             this.set = builder.set;
@@ -1934,7 +1945,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             return new Builder();
         }
 
-        public static Request create() {
+        public static HeadersRequest create() {
             return builder().build();
         }
 
@@ -1967,17 +1978,14 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             private Builder() {
             } 
 
-            private Builder(Request model) {
+            private Builder(HeadersRequest model) {
                 this.add = model.add;
                 this.remove = model.remove;
                 this.set = model.set;
             } 
 
             /**
-             * <p>The values to be added to the header key.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>key</p>
+             * <p>Adds a value to the header.</p>
              */
             public Builder add(java.util.Map<String, ?> add) {
                 this.add = add;
@@ -1985,7 +1993,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The header value to be deleted.</p>
+             * <p>The values to remove from the header.</p>
              */
             public Builder remove(java.util.List<String> remove) {
                 this.remove = remove;
@@ -1993,15 +2001,15 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The header key to be used to overwrite the original header key.</p>
+             * <p>Overwrites the header specified by the key with the given value.</p>
              */
             public Builder set(java.util.Map<String, String> set) {
                 this.set = set;
                 return this;
             }
 
-            public Request build() {
-                return new Request(this);
+            public HeadersRequest build() {
+                return new HeadersRequest(this);
             } 
 
         } 
@@ -2013,7 +2021,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
      *
      * <p>DescribeIstioGatewayRouteDetailResponseBody</p>
      */
-    public static class Response extends TeaModel {
+    public static class HeadersResponse extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Add")
         private java.util.Map<String, ?> add;
 
@@ -2023,7 +2031,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Set")
         private java.util.Map<String, ?> set;
 
-        private Response(Builder builder) {
+        private HeadersResponse(Builder builder) {
             this.add = builder.add;
             this.remove = builder.remove;
             this.set = builder.set;
@@ -2033,7 +2041,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             return new Builder();
         }
 
-        public static Response create() {
+        public static HeadersResponse create() {
             return builder().build();
         }
 
@@ -2066,17 +2074,14 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             private Builder() {
             } 
 
-            private Builder(Response model) {
+            private Builder(HeadersResponse model) {
                 this.add = model.add;
                 this.remove = model.remove;
                 this.set = model.set;
             } 
 
             /**
-             * <p>The values to be added to the header key.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>key</p>
+             * <p>Adds a value to the header.</p>
              */
             public Builder add(java.util.Map<String, ?> add) {
                 this.add = add;
@@ -2084,7 +2089,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The header value to be deleted.</p>
+             * <p>The values to remove from the header.</p>
              */
             public Builder remove(java.util.List<String> remove) {
                 this.remove = remove;
@@ -2092,18 +2097,15 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The header key to be used to overwrite the original header key.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>key</p>
+             * <p>Overwrites the header specified by the key with the given value.</p>
              */
             public Builder set(java.util.Map<String, ?> set) {
                 this.set = set;
                 return this;
             }
 
-            public Response build() {
-                return new Response(this);
+            public HeadersResponse build() {
+                return new HeadersResponse(this);
             } 
 
         } 
@@ -2117,10 +2119,10 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
      */
     public static class RouteDestinationsHeaders extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Request")
-        private Request request;
+        private HeadersRequest request;
 
         @com.aliyun.core.annotation.NameInMap("Response")
-        private Response response;
+        private HeadersResponse response;
 
         private RouteDestinationsHeaders(Builder builder) {
             this.request = builder.request;
@@ -2138,20 +2140,20 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
         /**
          * @return request
          */
-        public Request getRequest() {
+        public HeadersRequest getRequest() {
             return this.request;
         }
 
         /**
          * @return response
          */
-        public Response getResponse() {
+        public HeadersResponse getResponse() {
             return this.response;
         }
 
         public static final class Builder {
-            private Request request; 
-            private Response response; 
+            private HeadersRequest request; 
+            private HeadersResponse response; 
 
             private Builder() {
             } 
@@ -2162,17 +2164,17 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The request header to be matched.</p>
+             * <p>The request headers to manipulate.</p>
              */
-            public Builder request(Request request) {
+            public Builder request(HeadersRequest request) {
                 this.request = request;
                 return this;
             }
 
             /**
-             * <p>The processing of the headers of the response that is to be returned.</p>
+             * <p>The processing to perform before a response is returned.</p>
              */
-            public Builder response(Response response) {
+            public Builder response(HeadersResponse response) {
                 this.response = response;
                 return this;
             }
@@ -2250,7 +2252,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The unique endpoint of the destination service to which the specified requests are sent.</p>
+             * <p>The destination that uniquely identifies the service instance to which the request or connection is forwarded.</p>
              */
             public Builder destination(Destination destination) {
                 this.destination = destination;
@@ -2258,7 +2260,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of the request headers to be matched.</p>
+             * <p>The request and response headers to be manipulated.</p>
              */
             public Builder headers(RouteDestinationsHeaders headers) {
                 this.headers = headers;
@@ -2266,7 +2268,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The traffic weight. Valid values: 1 to 100.</p>
+             * <p>The traffic weight. The value ranges from 1 to 100.</p>
              * 
              * <strong>example:</strong>
              * <p>80</p>
@@ -2414,7 +2416,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Domain list.</p>
+             * <p>The list of domain names to match.</p>
              */
             public Builder domains(java.util.List<String> domains) {
                 this.domains = domains;
@@ -2422,7 +2424,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The advanced settings for routing HTTP traffic.</p>
+             * <p>The advanced configuration options for HTTP routing.</p>
              */
             public Builder HTTPAdvancedOptions(HTTPAdvancedOptions HTTPAdvancedOptions) {
                 this.HTTPAdvancedOptions = HTTPAdvancedOptions;
@@ -2430,7 +2432,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>If the value is true, the original YAML file contains features that are not supported on the current interface.</p>
+             * <p>If this parameter is set to `true`, the raw YAML contains features that are not supported by the current interface.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -2441,7 +2443,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The matching rules for traffic routing.</p>
+             * <p>The route matching rules.</p>
              */
             public Builder matchRequest(MatchRequest matchRequest) {
                 this.matchRequest = matchRequest;
@@ -2449,7 +2451,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original YAML file of the virtual service that is serialized into a JSON string.</p>
+             * <p>The raw YAML of the VirtualService, serialized as a JSON string.</p>
              * 
              * <strong>example:</strong>
              * <p>{}</p>
@@ -2460,7 +2462,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoints of destination services for Layer 4 weighted routing.</p>
+             * <p>The list of weighted destinations for the Layer 4 routing rule.</p>
              */
             public Builder routeDestinations(java.util.List<RouteDestinations> routeDestinations) {
                 this.routeDestinations = routeDestinations;
@@ -2479,7 +2481,7 @@ public class DescribeIstioGatewayRouteDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the traffic to be routed. Valid values: <code>HTTP</code>, <code>TLS</code>, and <code>TCP</code>.</p>
+             * <p>The type of the routing rule. Valid values: <code>HTTP</code>, <code>TLS</code>, and <code>TCP</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>HTTP</p>

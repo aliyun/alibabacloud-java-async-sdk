@@ -105,7 +105,7 @@ public class TagResourcesRequest extends Request {
         } 
 
         /**
-         * <p>The region ID of the Service Mesh (ASM) instance.</p>
+         * <p>The ID of the region where the Service Mesh instance is located.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -118,7 +118,7 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the ASM instances.</p>
+         * <p>A list of mesh instance IDs.</p>
          * <p>This parameter is required.</p>
          */
         public Builder resourceId(java.util.List<String> resourceId) {
@@ -128,7 +128,7 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The resource type. Set the value to <code>servicemesh</code>.</p>
+         * <p>A required parameter. Set the value to <code>servicemesh</code>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -141,7 +141,7 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The tags.</p>
+         * <p>The list of tags.</p>
          * <p>This parameter is required.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
@@ -212,14 +212,19 @@ public class TagResourcesRequest extends Request {
             } 
 
             /**
-             * <p>The tag keys.</p>
-             * <p>The following limits apply:</p>
+             * <p>The tag key.</p>
+             * <p>Constraints:</p>
              * <ul>
-             * <li>The key of tag N cannot be an empty string.</li>
-             * <li>Valid values of N: 1 to 20.</li>
-             * <li>The tag key can be up to 128 characters in length.</li>
-             * <li>The tag key cannot start with <code>aliyun</code> or <code>acs:</code>.</li>
-             * <li>The tag key cannot contain <code>http://</code> or <code>https://</code>.</li>
+             * <li><p>The tag key cannot be an empty string.</p>
+             * </li>
+             * <li><p>The tag key can be up to 128 characters in length.</p>
+             * </li>
+             * <li><p>The tag key cannot start with <code>aliyun</code> or <code>acs:</code>.</p>
+             * </li>
+             * <li><p>The tag key cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * </li>
+             * <li><p>Must not contain <code>http://</code> or <code>https://</code>.</p>
+             * </li>
              * </ul>
              * <p>This parameter is required.</p>
              * 
@@ -232,13 +237,17 @@ public class TagResourcesRequest extends Request {
             }
 
             /**
-             * <p>The tag values.</p>
-             * <p>The following limits apply:</p>
+             * <p>The tag value.</p>
+             * <p>Constraints:</p>
              * <ul>
-             * <li>The value of tag N cannot be an empty string.</li>
-             * <li>Valid values of N: 1 to 20.</li>
-             * <li>The tag value can be up to 128 characters in length.</li>
-             * <li>The tag value cannot contain <code>http://</code> or <code>https://</code>.</li>
+             * <li><p>The tag value cannot be an empty string.</p>
+             * </li>
+             * <li><p>The tag value can be up to 128 characters in length.</p>
+             * </li>
+             * <li><p>The tag value cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * </li>
+             * <li><p>Cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * </li>
              * </ul>
              * <p>This parameter is required.</p>
              * 

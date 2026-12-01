@@ -78,7 +78,7 @@ public class CreateServiceMeshResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the ASM instance.</p>
+         * <p>The Service Mesh instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>c08ba3fd1e6484b0f8cc1ad8fe10d****</p>

@@ -60,7 +60,7 @@ public class DescribeServiceMeshLogsRequest extends Request {
         } 
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The ID of the ASM instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

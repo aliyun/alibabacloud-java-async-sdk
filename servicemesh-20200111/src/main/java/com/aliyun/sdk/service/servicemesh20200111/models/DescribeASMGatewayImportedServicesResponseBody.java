@@ -67,7 +67,7 @@ public class DescribeASMGatewayImportedServicesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of the imported services.</p>
+         * <p>A list of imported services.</p>
          */
         public Builder importedServices(java.util.List<ImportedServices> importedServices) {
             this.importedServices = importedServices;
@@ -144,7 +144,7 @@ public class DescribeASMGatewayImportedServicesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of a service.</p>
+             * <p>The service name.</p>
              * 
              * <strong>example:</strong>
              * <p>productpage</p>
@@ -155,7 +155,7 @@ public class DescribeASMGatewayImportedServicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The namespace in which the service resides.</p>
+             * <p>The namespace where the service resides.</p>
              * 
              * <strong>example:</strong>
              * <p>default</p>

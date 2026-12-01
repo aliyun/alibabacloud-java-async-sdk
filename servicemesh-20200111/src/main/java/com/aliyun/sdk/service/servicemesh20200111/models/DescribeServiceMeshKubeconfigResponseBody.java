@@ -80,7 +80,7 @@ public class DescribeServiceMeshKubeconfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The expiration time of the kubeconfig certificate. The format is: YYYY-MM-DD hh: mm: ss.</p>
+         * <p>The expiration time of the kubeconfig certificate. The format is YYYY-MM-DD hh:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-05-28 16:00:00</p>
@@ -91,7 +91,7 @@ public class DescribeServiceMeshKubeconfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The content of the kubeconfig file of the cluster.</p>
+         * <p>The content of the kubeconfig file.</p>
          * 
          * <strong>example:</strong>
          * <p>apiVersion: v1 clusters: - cluster:     server: <a href="https://47.110.xx.xx:6443">https://47.110.xx.xx:6443</a>     certificate-authority-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURUakNDQWphZ0F3SUJBZ0lVYzBQVy82ejR1aHlxYkRRdnNsV1htSmpJeFdNd0RRWUpLb1pJaHZjTkFRRUwKQlFBd1BqRW5NQThHQTFVRUNoTUlhR0Z1WjNwb2IzVXdGQVlEVlFRS0V3MWhiR2xpWVdKaElHTnNiM1ZrTVJNdwpFUVlEVlFRREV3cHJkV0psY201bGRHVnpNQ0FYRFRJeU1EUXdOekExTVRnd01Gb1lEekl3TlRJd016TXdNRFV4Ck9EQXdXakErTVNjd0R3WURWUVFLRXdob1lXNW5lbWh2ZFRBVUJnTlZCQW9URFdGc2FXSmhZbUVnWTJ4dmRXUXgKRXpBUkJnTlZCQU1UQ210MVltVnlibVYwWlhNd2dnRWlNQTBHQ1NxR1NJYjNEUUVCQVFVQUE0SUJE****</p>

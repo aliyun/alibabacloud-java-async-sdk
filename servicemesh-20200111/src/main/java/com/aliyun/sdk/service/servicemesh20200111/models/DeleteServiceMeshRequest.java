@@ -88,10 +88,12 @@ public class DeleteServiceMeshRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to forcibly delete the ASM instance. Valid values:</p>
+         * <p>Specifies whether to force delete the ASM instance. Valid values:</p>
          * <ul>
-         * <li><code>true</code>: forcibly deletes the ASM instance.</li>
-         * <li><code>false</code>: does not forcibly delete the ASM instance.</li>
+         * <li><p><code>true</code>: Force deletes the ASM instance.</p>
+         * </li>
+         * <li><p><code>false</code>: Does not force delete the ASM instance.</p>
+         * </li>
          * </ul>
          * <p>Default value: false.</p>
          * 
@@ -105,7 +107,7 @@ public class DeleteServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>A JSON string that can be parsed into a string array. You can use this JSON string to specify the IDs of the resource instances that need to be retained when the ASM instance is deleted.</p>
+         * <p>A JSON string that can be parsed into an array of strings. The array contains the instance IDs of the resources to retain when you delete the Service Mesh instance.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot; lb-bp1fxvl3q8akbj6m*****&quot;, &quot;lb-bp1hoxkolggdw0y3*****&quot;]</p>
@@ -117,7 +119,7 @@ public class DeleteServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The Service Mesh instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

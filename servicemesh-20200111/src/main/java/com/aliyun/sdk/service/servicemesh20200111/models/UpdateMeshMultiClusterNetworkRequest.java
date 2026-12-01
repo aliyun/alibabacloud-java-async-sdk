@@ -74,7 +74,7 @@ public class UpdateMeshMultiClusterNetworkRequest extends Request {
         } 
 
         /**
-         * <p>The network configuration descriptions of multiple Kubernetes clusters. The key in the map is the ID of a Kubernetes cluster, and the value is the network configuration of the cluster.</p>
+         * <p>A map that contains the network partition configurations for multiple Kubernetes clusters. The key is the cluster ID and the value is the network partition configuration.</p>
          */
         public Builder multiClusterNetworks(java.util.Map<String, MultiClusterNetworksValue> multiClusterNetworks) {
             String multiClusterNetworksShrink = shrink(multiClusterNetworks, "MultiClusterNetworks", "json");
@@ -84,7 +84,7 @@ public class UpdateMeshMultiClusterNetworkRequest extends Request {
         }
 
         /**
-         * <p>The ID of the ASM instance.</p>
+         * <p>The ID of the Service Mesh instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

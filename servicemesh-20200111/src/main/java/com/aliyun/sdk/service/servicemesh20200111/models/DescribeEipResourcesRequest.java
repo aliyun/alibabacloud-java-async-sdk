@@ -87,7 +87,7 @@ public class DescribeEipResourcesRequest extends Request {
         } 
 
         /**
-         * <p>The number of the page to return. Default value: 1.</p>
+         * <p>The page number for paged queries. The first page is returned by default.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

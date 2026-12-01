@@ -78,7 +78,7 @@ public class GetSwimLaneGroupListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the lane group.</p>
+         * <p>A list of traffic lane groups.</p>
          */
         public Builder swimLaneGroupList(java.util.List<SwimLaneGroupList> swimLaneGroupList) {
             this.swimLaneGroupList = swimLaneGroupList;
@@ -274,7 +274,7 @@ public class GetSwimLaneGroupListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the baseline lane of the lane group in permissive mode. This parameter is valid only for a lane group in permissive mode.</p>
+             * <p>The name of the baseline traffic lane for the traffic lane group. This parameter applies only if the group is in loose mode (<code>IsPermissive</code> is <code>true</code>).</p>
              * 
              * <strong>example:</strong>
              * <p>s1</p>
@@ -285,7 +285,7 @@ public class GetSwimLaneGroupListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of a lane group.</p>
+             * <p>The name of the traffic lane group.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -296,7 +296,7 @@ public class GetSwimLaneGroupListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the ASM ingress gateway.</p>
+             * <p>The name of the ASM gateway.</p>
              * 
              * <strong>example:</strong>
              * <p>ingressgateway</p>
@@ -307,10 +307,12 @@ public class GetSwimLaneGroupListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The policy used to route requests among multiple lanes in a lane group. Valid values:</p>
+             * <p>The policy for shifting traffic to different traffic lanes within the traffic lane group. Valid values:</p>
              * <ul>
-             * <li>weighted: a weight-based request routing policy. Requests are matched based on uniform rules and then routed to different lanes in a lane group at a specified ratio.</li>
-             * <li>rule-based: a rule-based request routing policy. Each lane is configured with request routing rules. Only requests that match the request routing rules of a specific lane are routed to the lane.</li>
+             * <li><p><code>weighted</code>: A policy that distributes traffic based on weights. A single rule matches requests, and the policy then distributes matched requests to different traffic lanes based on specified proportions.</p>
+             * </li>
+             * <li><p><code>rule-based</code>: A policy that routes traffic based on specific rules. Each traffic lane has a unique matching rule, and a request is routed to a lane only if it matches that lane&quot;s rule.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -322,7 +324,7 @@ public class GetSwimLaneGroupListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of gateways in which you can configure request routing rules. You can configure request routing rules only in ASM gateways.</p>
+             * <p>The type of ingress gateway. Only ASM gateways support traffic shifting. The value must be <code>ASM</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>ASM</p>
@@ -333,7 +335,7 @@ public class GetSwimLaneGroupListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the lane group is in permissive mode.</p>
+             * <p>Specifies whether the traffic lane group is in loose mode.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -344,7 +346,7 @@ public class GetSwimLaneGroupListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The request routing header of the lane group. It is valid only for a lane group in permissive mode.</p>
+             * <p>The request header for traffic shifting when the traffic lane group is in loose mode.</p>
              * 
              * <strong>example:</strong>
              * <p>x-asm-prefer-tag</p>
@@ -355,7 +357,10 @@ public class GetSwimLaneGroupListResponseBody extends TeaModel {
             }
 
             /**
-             * ServiceLevelFallbackTarget.
+             * <p>Specifies a fallback version for each service. This setting overrides the group-level fallback policy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;bbbbbbb/ccccccc&quot;:&quot;v9&quot;,&quot;bbbbbbb/ddddddddddd&quot;:&quot;v9&quot;,&quot;bbbbbbb/eeeeeee&quot;:&quot;v9&quot;,&quot;bbbbbbb/fffffff&quot;:&quot;v9&quot;}</p>
              */
             public Builder serviceLevelFallbackTarget(String serviceLevelFallbackTarget) {
                 this.serviceLevelFallbackTarget = serviceLevelFallbackTarget;
@@ -363,7 +368,7 @@ public class GetSwimLaneGroupListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Services associated with the lane group.</p>
+             * <p>A serialized JSON string that lists the services associated with the traffic lane group.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mocka&quot;,&quot;sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockb&quot;,&quot;sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockc&quot;]</p>
@@ -374,7 +379,7 @@ public class GetSwimLaneGroupListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A serialized JSON string. The keys of the JSON object are the keys of the labels owned by all services in the lane group, and the values of the JSON object are arrays of all possible label values of the services in the lane group.</p>
+             * <p>A serialized JSON string. Each key represents a label key that is common to all services in the traffic lane group. The corresponding value is an array of all possible values for that label key.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;ASM_TRAFFIC_TAG&quot;:[&quot;v2&quot;,&quot;v3&quot;,&quot;v1&quot;],&quot;version&quot;:[&quot;v3&quot;,&quot;v1&quot;,&quot;v2&quot;]}</p>
@@ -385,7 +390,7 @@ public class GetSwimLaneGroupListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end-to-end (E2E) pass-through request header of the lane group. It is valid only for a lane group in permissive mode.</p>
+             * <p>The request header for trace pass-through in a traffic lane group that is in loose mode.</p>
              * 
              * <strong>example:</strong>
              * <p>my-request-id</p>
@@ -396,7 +401,7 @@ public class GetSwimLaneGroupListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The weight-based request routing rules for a lane group. This parameter is returned only when the IngressRoutingStrategy parameter is set to weighted.</p>
+             * <p>The traffic shifting rule for the entire traffic lane group. This parameter applies only when the traffic shifting policy is <code>weighted</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;Domains&quot;:[&quot;*&quot;],&quot;MatchRequests&quot;:[{&quot;URI&quot;:{&quot;MatchingMode&quot;:&quot;exact&quot;,&quot;MatchingContent&quot;:&quot;/mock&quot;},&quot;Headers&quot;:[{&quot;Name&quot;:&quot;test&quot;,&quot;MatchingMode&quot;:&quot;exact&quot;,&quot;MatchingContent&quot;:&quot;yes&quot;}]}]}</p>

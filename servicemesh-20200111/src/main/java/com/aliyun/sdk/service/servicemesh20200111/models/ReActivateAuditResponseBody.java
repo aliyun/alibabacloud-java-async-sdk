@@ -67,7 +67,7 @@ public class ReActivateAuditResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The name of the project that is used to store audit logs.</p>
+         * <p>The name of the SLS project for the mesh audit.</p>
          * 
          * <strong>example:</strong>
          * <p>k8s-log-c0703599f695f4b8fa1c6492a33af****</p>

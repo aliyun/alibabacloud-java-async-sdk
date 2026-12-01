@@ -105,7 +105,7 @@ public class DeleteWaypointRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the cluster on the data plane.</p>
+         * <p>The ID of the data plane cluster.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -118,7 +118,7 @@ public class DeleteWaypointRequest extends Request {
         }
 
         /**
-         * <p>Waypoint name.</p>
+         * <p>The name of the Waypoint.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,7 +144,7 @@ public class DeleteWaypointRequest extends Request {
         }
 
         /**
-         * <p>The Service Mesh (ASM) instance ID.</p>
+         * <p>The ID of the Service Mesh instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -78,7 +78,7 @@ public class DescribeServiceMeshVMsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ECS instances that reside in the same VPC as the ASM instance.</p>
+         * <p>The list of VMs that reside in the same VPC as the Service Mesh.</p>
          */
         public Builder vMs(java.util.List<VMs> vMs) {
             this.vMs = vMs;
@@ -222,7 +222,7 @@ public class DescribeServiceMeshVMsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the ECS instance has labels.</p>
+             * <p>Indicates whether the VM has been tagged.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -233,7 +233,7 @@ public class DescribeServiceMeshVMsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The host name.</p>
+             * <p>The hostname.</p>
              * 
              * <strong>example:</strong>
              * <p>iZ2ze45cgxkx4q12eh****</p>
@@ -244,7 +244,7 @@ public class DescribeServiceMeshVMsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the ECS instance.</p>
+             * <p>The ID of the VM.</p>
              * 
              * <strong>example:</strong>
              * <p>i-2ze0kub9scdguom****</p>
@@ -255,7 +255,7 @@ public class DescribeServiceMeshVMsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP address of the ECS instance.</p>
+             * <p>The IP address of the VM.</p>
              * 
              * <strong>example:</strong>
              * <p>192.168.2.241</p>
@@ -277,7 +277,7 @@ public class DescribeServiceMeshVMsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security group to which the ECS instance belongs.</p>
+             * <p>The security group.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-2zeaqy08amco9osl****</p>
@@ -288,7 +288,7 @@ public class DescribeServiceMeshVMsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ASM instance ID.</p>
+             * <p>The Service Mesh ID.</p>
              * 
              * <strong>example:</strong>
              * <p>ccb37ff104caf419fbf48fb38e6f3****</p>
@@ -299,7 +299,7 @@ public class DescribeServiceMeshVMsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The state of the ECS instance.</p>
+             * <p>The status of the VM.</p>
              * 
              * <strong>example:</strong>
              * <p>Running</p>

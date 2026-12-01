@@ -176,7 +176,7 @@ public class CreateSwimLaneGroupRequest extends Request {
         } 
 
         /**
-         * <p>The name of the lane group.</p>
+         * <p>The name of the swimlane group.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -189,7 +189,7 @@ public class CreateSwimLaneGroupRequest extends Request {
         }
 
         /**
-         * <p>The name of the ingress gateway.</p>
+         * <p>The name of the ASM gateway used for traffic routing. A gateway rule that has the same name as the ASM gateway is required. For ASM instances of v1.17.2.28 or later, you can specify the name of a gateway rule. The gateway rule does not need to have the same name as the ASM gateway.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -202,7 +202,10 @@ public class CreateSwimLaneGroupRequest extends Request {
         }
 
         /**
-         * IngressGatewayNamespace.
+         * <p>The namespace of the gateway rule used to route traffic for the swimlane group. This parameter is available for ASM instances of v1.17.2.28 or later.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>istio-system</p>
          */
         public Builder ingressGatewayNamespace(String ingressGatewayNamespace) {
             this.putBodyParameter("IngressGatewayNamespace", ingressGatewayNamespace);
@@ -211,7 +214,7 @@ public class CreateSwimLaneGroupRequest extends Request {
         }
 
         /**
-         * <p>The type of the gateway for ingress traffic. Only ASM ingress gateways are supported.</p>
+         * <p>The type of Ingress traffic. Only ASM gateways are supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -224,7 +227,7 @@ public class CreateSwimLaneGroupRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the permissive mode is enabled for the lane group to be created.</p>
+         * <p>Specifies whether to create the swimlane in loose mode.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -236,7 +239,7 @@ public class CreateSwimLaneGroupRequest extends Request {
         }
 
         /**
-         * <p>The request routing header of the lane group if you plan to create a lane group in permissive mode. This parameter must be specified when IsPermissive is set to true.</p>
+         * <p>The request header for routing traffic in a loose-mode swimlane group. This parameter is required if IsPermissive is set to true.</p>
          * 
          * <strong>example:</strong>
          * <p>x-asm-prefer-tag</p>
@@ -248,11 +251,11 @@ public class CreateSwimLaneGroupRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Alibaba Cloud Service Mesh (ASM) instance.</p>
+         * <p>The ID of the Service Mesh (ASM) instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>c1234567890abcdef1234567890abcdef</p>
          */
         public Builder serviceMeshId(String serviceMeshId) {
             this.putBodyParameter("ServiceMeshId", serviceMeshId);
@@ -261,7 +264,7 @@ public class CreateSwimLaneGroupRequest extends Request {
         }
 
         /**
-         * <p>A list of services associated with the lane group. The value is a JSON array. The format of a service is <code>$Cluster name/$Cluster ID/$Namespace/$Service name</code>.</p>
+         * <p>The services to associate with the swimlane group. The value must be a JSON array. The format for a single service is <code>$ClusterName/$ClusterID/$Namespace/$ServiceName</code>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -274,7 +277,7 @@ public class CreateSwimLaneGroupRequest extends Request {
         }
 
         /**
-         * <p>The end-to-end (E2E) pass-through request header of the lane group if you plan to create a lane group in permissive mode. This parameter must be specified when IsPermissive is set to true.</p>
+         * <p>The request header for passing through requests in a loose-mode swimlane group. This parameter is required if IsPermissive is set to true.</p>
          * 
          * <strong>example:</strong>
          * <p>my-request-id</p>

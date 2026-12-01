@@ -60,7 +60,7 @@ public class DescribeNodesInstanceTypeRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the Alibaba Cloud Service Mesh (ASM) instance.</p>
+         * <p>The ID of the ASM instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

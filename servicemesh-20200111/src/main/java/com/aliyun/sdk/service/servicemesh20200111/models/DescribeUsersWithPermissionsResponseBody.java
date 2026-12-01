@@ -78,7 +78,7 @@ public class DescribeUsersWithPermissionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of the IDs of the RAM users or RAM roles to which an RBAC role is assigned.</p>
+         * <p>A list of IDs for the RAM users or RAM roles that currently have RBAC permissions.</p>
          */
         public Builder UIDs(java.util.List<String> UIDs) {
             this.UIDs = UIDs;

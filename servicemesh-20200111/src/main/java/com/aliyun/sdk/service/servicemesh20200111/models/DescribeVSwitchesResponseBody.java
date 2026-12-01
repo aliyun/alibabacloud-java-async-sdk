@@ -107,7 +107,7 @@ public class DescribeVSwitchesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The maximum number of entries returned.</p>
+         * <p>The maximum number of entries returned on a single page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -118,7 +118,7 @@ public class DescribeVSwitchesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists.</p>
+         * <p>The token that indicates the start of the next page of results. If this parameter is empty, all results have been returned.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -141,7 +141,7 @@ public class DescribeVSwitchesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of vSwitches that are deployed in the VPC in the region. This parameter is optional and is not returned by default.</p>
+         * <p>The total number of entries that meet the query conditions. This parameter is optional and may not be returned.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -152,7 +152,7 @@ public class DescribeVSwitchesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The available vSwitches.</p>
+         * <p>The list of available vSwitches.</p>
          */
         public Builder vSwitches(java.util.List<VSwitches> vSwitches) {
             this.vSwitches = vSwitches;
@@ -272,8 +272,10 @@ public class DescribeVSwitchesResponseBody extends TeaModel {
             /**
              * <p>Indicates whether the vSwitch is the default vSwitch. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: The vSwitch is the default vSwitch.</p>
+             * </li>
+             * <li><p><code>false</code>: The vSwitch is not the default vSwitch.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -285,10 +287,12 @@ public class DescribeVSwitchesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The state of the vSwitch. Valid values:</p>
+             * <p>The status of the vSwitch. Valid values:</p>
              * <ul>
-             * <li><code>Pending</code>: The vSwitch is being configured.</li>
-             * <li><code>Available</code>: The vSwitch is available.</li>
+             * <li><p><code>Pending</code>: The vSwitch is being configured.</p>
+             * </li>
+             * <li><p><code>Available</code>: The vSwitch is available.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -300,7 +304,7 @@ public class DescribeVSwitchesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch ID.</p>
+             * <p>The ID of the vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-bp1g24p9no0iqir46****</p>
@@ -333,7 +337,7 @@ public class DescribeVSwitchesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The zone to which the switch belongs.</p>
+             * <p>The zone to which the vSwitch belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou-k</p>

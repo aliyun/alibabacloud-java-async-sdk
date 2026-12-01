@@ -67,7 +67,7 @@ public class DescribeImportedServicesDetailResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the services.</p>
+         * <p>A list of service details.</p>
          */
         public Builder details(java.util.List<Details> details) {
             this.details = details;
@@ -183,7 +183,7 @@ public class DescribeImportedServicesDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of a port.</p>
+             * <p>The name of the port.</p>
              * 
              * <strong>example:</strong>
              * <p>http-0</p>
@@ -349,7 +349,7 @@ public class DescribeImportedServicesDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The clusters on the data plane.</p>
+             * <p>A list of data plane clusters.</p>
              */
             public Builder clusterIds(java.util.List<String> clusterIds) {
                 this.clusterIds = clusterIds;
@@ -357,7 +357,7 @@ public class DescribeImportedServicesDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The labels of the service.</p>
+             * <p>A list of labels.</p>
              */
             public Builder labels(java.util.Map<String, String> labels) {
                 this.labels = labels;
@@ -365,7 +365,7 @@ public class DescribeImportedServicesDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The namespace in which the service resides.</p>
+             * <p>The namespace where the service resides.</p>
              * 
              * <strong>example:</strong>
              * <p>default</p>
@@ -376,7 +376,7 @@ public class DescribeImportedServicesDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ports declared for the service.</p>
+             * <p>A list of ports that are declared for the service.</p>
              */
             public Builder ports(java.util.List<Ports> ports) {
                 this.ports = ports;
@@ -384,7 +384,7 @@ public class DescribeImportedServicesDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of a service.</p>
+             * <p>The name of the service.</p>
              * 
              * <strong>example:</strong>
              * <p>productpage</p>

@@ -78,7 +78,7 @@ public class DescribeReusableSlbResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of SLB instances that can be reused.</p>
+         * <p>The list of reusable load balancer instances.</p>
          */
         public Builder reusableSlbList(java.util.List<ReusableSlbList> reusableSlbList) {
             this.reusableSlbList = reusableSlbList;
@@ -144,7 +144,7 @@ public class DescribeReusableSlbResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the SLB instance.</p>
+             * <p>The ID of the load balancer instance.</p>
              * 
              * <strong>example:</strong>
              * <p>lb-bp17xygzsxth0bwlz****</p>
@@ -155,10 +155,10 @@ public class DescribeReusableSlbResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the SLB instance.</p>
+             * <p>The name of the load balancer instance.</p>
              * 
              * <strong>example:</strong>
-             * <p>ad6044b015ac54484a20c47241175bb3</p>
+             * <p>ad6044b015ac54484a20c4724117****</p>
              */
             public Builder loadBalancerName(String loadBalancerName) {
                 this.loadBalancerName = loadBalancerName;

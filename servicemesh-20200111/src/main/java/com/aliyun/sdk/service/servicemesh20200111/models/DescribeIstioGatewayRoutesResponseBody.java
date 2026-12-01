@@ -67,7 +67,7 @@ public class DescribeIstioGatewayRoutesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The routing rules.</p>
+         * <p>The list of routes.</p>
          */
         public Builder managementRoutes(java.util.List<ManagementRoutes> managementRoutes) {
             this.managementRoutes = managementRoutes;
@@ -246,7 +246,7 @@ public class DescribeIstioGatewayRoutesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the routing rule.</p>
+             * <p>The description of the route.</p>
              * 
              * <strong>example:</strong>
              * <p>demo route</p>
@@ -257,7 +257,7 @@ public class DescribeIstioGatewayRoutesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Destination hosts list.</p>
+             * <p>A list of domain names that are matched by the request.</p>
              */
             public Builder destinationHost(java.util.List<String> destinationHost) {
                 this.destinationHost = destinationHost;
@@ -265,7 +265,7 @@ public class DescribeIstioGatewayRoutesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Destination subset list.</p>
+             * <p>A list of destination service subsets.</p>
              */
             public Builder destinationSubSet(java.util.List<String> destinationSubSet) {
                 this.destinationSubSet = destinationSubSet;
@@ -284,7 +284,7 @@ public class DescribeIstioGatewayRoutesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The priority of the routing rule. The value of this parameter is an integer. A smaller value indicates a higher priority.</p>
+             * <p>The route priority. The value is an integer. A smaller value indicates a higher priority.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -295,7 +295,7 @@ public class DescribeIstioGatewayRoutesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the routing rule.</p>
+             * <p>The name of the route.</p>
              * 
              * <strong>example:</strong>
              * <p>http-route</p>
@@ -306,7 +306,7 @@ public class DescribeIstioGatewayRoutesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The path that is used to match request URLs.</p>
+             * <p>The path of the route.</p>
              * 
              * <strong>example:</strong>
              * <p>/reviews/v1</p>
@@ -317,11 +317,14 @@ public class DescribeIstioGatewayRoutesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the routing rule. Valid values:</p>
+             * <p>The status of the gateway route. Valid values:</p>
              * <ul>
-             * <li><code>0</code>: The routing rule is valid.</li>
-             * <li><code>1</code>: The routing rule is invalid.</li>
-             * <li><code>2</code>: An error occurs during the creation or update of the routing rule.</li>
+             * <li><p><code>0</code>: The route is online.</p>
+             * </li>
+             * <li><p><code>1</code>: The route is offline.</p>
+             * </li>
+             * <li><p><code>2</code>: A fault occurred when the route was created or updated.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>

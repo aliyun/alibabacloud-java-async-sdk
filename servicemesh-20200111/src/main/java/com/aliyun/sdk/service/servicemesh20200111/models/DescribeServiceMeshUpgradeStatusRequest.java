@@ -88,7 +88,7 @@ public class DescribeServiceMeshUpgradeStatusRequest extends Request {
         } 
 
         /**
-         * <p>The fully qualified names of ingress gateways in the ASM instance. Separate multiple names with commas (,).</p>
+         * <p>The fully qualified names of the ASM gateways. Separate multiple names with commas.</p>
          * 
          * <strong>example:</strong>
          * <p>istio-system:ingressgateway1,istio-system:ingressgateway2</p>
@@ -100,7 +100,7 @@ public class DescribeServiceMeshUpgradeStatusRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the clusters on the data plane of the ASM instance. Separate multiple clusters with commas (,).</p>
+         * <p>The IDs of the data plane clusters that are added to the ASM instance. Separate multiple IDs with commas.</p>
          * 
          * <strong>example:</strong>
          * <p>caeac85a793c94afbbb0a4bb20320****</p>
@@ -112,7 +112,7 @@ public class DescribeServiceMeshUpgradeStatusRequest extends Request {
         }
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The ID of the ASM instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

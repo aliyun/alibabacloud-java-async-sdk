@@ -80,7 +80,7 @@ public class DescribeEipResourcesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The EIPs.</p>
+         * <p>A list of EIP resources.</p>
          */
         public Builder eipList(java.util.List<EipList> eipList) {
             this.eipList = eipList;
@@ -88,7 +88,7 @@ public class DescribeEipResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination information.</p>
+         * <p>The paging information.</p>
          */
         public Builder pageResult(PageResult pageResult) {
             this.pageResult = pageResult;
@@ -96,7 +96,7 @@ public class DescribeEipResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>BD65C0AD-D3C6-48D3-8D93-38D2015C****</p>
@@ -191,7 +191,7 @@ public class DescribeEipResourcesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the EIP.</p>
+             * <p>The ID of the EIP instance.</p>
              * 
              * <strong>example:</strong>
              * <p>eip-2zeerraiwb7ujxscd****</p>
@@ -202,15 +202,20 @@ public class DescribeEipResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the resource that is associated with the EIP. Valid values:</p>
+             * <p>The type of the EIP. Valid values:</p>
              * <ul>
-             * <li><code>EcsInstance</code>: an ECS instance in a VPC</li>
-             * <li><code>SlbInstance</code>: a Server Load Balancer (SLB) instance in a VPC</li>
-             * <li><code>Nat</code>: a NAT gateway</li>
-             * <li><code>HaVip</code>: a high-availability virtual IP address (HAVIP)</li>
-             * <li><code>NetworkInterface</code>: a secondary elastic network interface (ENI)</li>
+             * <li><p><code>EcsInstance</code>: an ECS instance in a VPC.</p>
+             * </li>
+             * <li><p><code>SlbInstance</code>: an SLB instance in a VPC.</p>
+             * </li>
+             * <li><p><code>Nat</code>: a NAT Gateway.</p>
+             * </li>
+             * <li><p><code>HaVip</code>: a high-availability virtual IP address.</p>
+             * </li>
+             * <li><p><code>NetworkInterface</code>: a secondary elastic network interface (ENI).</p>
+             * </li>
              * </ul>
-             * <p>Default value: <code>EcsInstance</code>.</p>
+             * <p>Default: <code>EcsInstance</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>SlbInstance</p>
@@ -234,10 +239,14 @@ public class DescribeEipResourcesResponseBody extends TeaModel {
             /**
              * <p>The status of the EIP. Valid values:</p>
              * <ul>
-             * <li><code>Associating</code>: The EIP is being associated with a resource.</li>
-             * <li><code>Unassociating</code>: The EIP is being disassociated from a resource.</li>
-             * <li><code>InUse</code>: The EIP is associated with a resource.</li>
-             * <li><code>Available</code>: The EIP is available.</li>
+             * <li><p><code>Associating</code>: The EIP is being attached.</p>
+             * </li>
+             * <li><p><code>Unassociating</code>: The EIP is being detached.</p>
+             * </li>
+             * <li><p><code>InUse</code>: The EIP is allocated.</p>
+             * </li>
+             * <li><p><code>Available</code>: The EIP is available.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -321,7 +330,7 @@ public class DescribeEipResourcesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The page number of the returned page.</p>
+             * <p>The current page number.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -332,7 +341,7 @@ public class DescribeEipResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of entries returned per page.</p>
+             * <p>The number of entries per page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -343,7 +352,7 @@ public class DescribeEipResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of entries returned.</p>
+             * <p>The total number of entries.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

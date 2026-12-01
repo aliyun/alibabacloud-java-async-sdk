@@ -67,7 +67,7 @@ public class RevokeKubeconfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The new kubeconfig file generated.</p>
+         * <p>The new Kubeconfig that is generated after the revocation.</p>
          * 
          * <strong>example:</strong>
          * <p>apiVersion: v1 clusters: - cluster:     server: <a href="https://121.**.**.**:6443">https://121.**.**.**:6443</a>     certificate-authority-data: *****   name: kubernetes contexts: - context:     cluster: kubernetes     user: &quot;<em><strong><strong>&quot;   name: ***** current-context: ***** kind: Config preferences: {} users: - name: &quot;</strong></strong></em>&quot;   user:     client-certificate-data: *****     client-key-data: *****</p>

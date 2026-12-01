@@ -60,7 +60,7 @@ public class DescribeGuestClusterAccessLogDashboardsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the cluster on the data plane.</p>
+         * <p>The ID of the data plane cluster.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

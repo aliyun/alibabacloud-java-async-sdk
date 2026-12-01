@@ -67,7 +67,7 @@ public class ListServiceAccountsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>8349374D-0F22-5CAB-9DE3-8CCE8EFA71FF</p>
@@ -78,7 +78,7 @@ public class ListServiceAccountsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of service accounts.</p>
+         * <p>A list of service accounts.</p>
          */
         public Builder serviceAccounts(java.util.List<ServiceAccounts> serviceAccounts) {
             this.serviceAccounts = serviceAccounts;
@@ -155,7 +155,7 @@ public class ListServiceAccountsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The namespace where the service account resides.</p>
+             * <p>The namespace of the service account.</p>
              * 
              * <strong>example:</strong>
              * <p>default</p>

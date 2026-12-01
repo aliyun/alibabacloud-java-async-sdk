@@ -117,7 +117,7 @@ public class ListTagResourcesRequest extends Request {
         } 
 
         /**
-         * <p>A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists.</p>
+         * <p>The token that is used to retrieve the next page of results. If this parameter is empty, all results have been returned.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -129,7 +129,7 @@ public class ListTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the ASM instance.</p>
+         * <p>The ID of the region where the Service Mesh (ASM) instance is located.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -142,7 +142,7 @@ public class ListTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the ASM instances.</p>
+         * <p>A list of Service Mesh instance IDs.</p>
          */
         public Builder resourceId(java.util.List<String> resourceId) {
             this.putQueryParameter("ResourceId", resourceId);
@@ -151,7 +151,7 @@ public class ListTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The resource type. Set the value to <code>servicemesh</code>.</p>
+         * <p>A required parameter. The value must be <code>servicemesh</code>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -164,7 +164,7 @@ public class ListTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The tags. A maximum of 20 tags are supported.</p>
+         * <p>A list of tags. It can contain up to 20 items.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
@@ -233,7 +233,7 @@ public class ListTagResourcesRequest extends Request {
 
             /**
              * <p>The tag key.</p>
-             * <p>A tag key can be up to 128 characters in length. The tag key cannot contain <code>http://</code> or <code>https://</code> and cannot start with <code>aliyun</code> or <code>acs:</code>.</p>
+             * <p>The key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -244,9 +244,9 @@ public class ListTagResourcesRequest extends Request {
             }
 
             /**
-             * <p>The tag value of the resource.</p>
-             * <p>The tag value can be left empty or a string of up to 128 characters. The tag value cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
-             * <p>Each tag key must have a unique tag value. You can specify at most 20 tag values in each call.</p>
+             * <p>The tag value.</p>
+             * <p>The value can be an empty string or a string of up to 128 characters. It cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
+             * <p>Each tag key must have a corresponding tag value. You can specify up to 20 tag key-value pairs at a time.</p>
              * 
              * <strong>example:</strong>
              * <p>yahaha</p>

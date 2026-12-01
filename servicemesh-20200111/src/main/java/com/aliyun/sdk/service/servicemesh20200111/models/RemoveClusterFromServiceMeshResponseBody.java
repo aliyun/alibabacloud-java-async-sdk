@@ -80,7 +80,7 @@ public class RemoveClusterFromServiceMeshResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned status code.</p>
+         * <p>The status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>

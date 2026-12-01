@@ -114,7 +114,7 @@ public class UpdateASMGatewayImportedServicesRequest extends Request {
         }
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The ID of the Service Mesh instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -127,7 +127,7 @@ public class UpdateASMGatewayImportedServicesRequest extends Request {
         }
 
         /**
-         * <p>The names of the services. Separate multiple service names with commas (,). Example: reviews,sleep.</p>
+         * <p>A list of service names. Separate multiple names with commas (,). For example: reviews,sleep</p>
          * 
          * <strong>example:</strong>
          * <p>reviews,sleep</p>
@@ -139,7 +139,7 @@ public class UpdateASMGatewayImportedServicesRequest extends Request {
         }
 
         /**
-         * <p>The namespace in which the service resides.</p>
+         * <p>The namespace where the services reside.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>

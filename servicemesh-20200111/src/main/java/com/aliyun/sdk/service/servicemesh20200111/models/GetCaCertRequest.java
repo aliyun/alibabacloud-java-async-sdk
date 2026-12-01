@@ -60,7 +60,7 @@ public class GetCaCertRequest extends Request {
         } 
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The Service Mesh ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -80,10 +80,12 @@ public class SecretCreateRecordValue extends TeaModel {
         } 
 
         /**
-         * <p>The result of creating the secret. Valid values:</p>
+         * <p>The state of the gateway secret creation. Valid values:</p>
          * <ul>
-         * <li><code>success</code>: The secret was created.</li>
-         * <li><code>fail</code>: The secret failed to be created.</li>
+         * <li><p><code>success</code>: The creation is successful.</p>
+         * </li>
+         * <li><p><code>fail</code>: The creation failed.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -95,7 +97,7 @@ public class SecretCreateRecordValue extends TeaModel {
         }
 
         /**
-         * <p>The ID of the cluster on the data plane.</p>
+         * <p>The ID of the data plane cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>c08ba3fd1e6484b0f8cc1ad8xe10d****</p>
@@ -106,7 +108,7 @@ public class SecretCreateRecordValue extends TeaModel {
         }
 
         /**
-         * <p>The error message returned when exceptions occur. Otherwise, an empty value is returned.</p>
+         * <p>If an error occurs, an error message is returned. If the operation is successful, this parameter is empty.</p>
          * 
          * <strong>example:</strong>
          * <p>timeout</p>

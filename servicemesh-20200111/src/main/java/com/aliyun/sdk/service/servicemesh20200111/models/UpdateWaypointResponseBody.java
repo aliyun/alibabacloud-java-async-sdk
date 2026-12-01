@@ -54,7 +54,7 @@ public class UpdateWaypointResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Id of the request</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>71680038-8009-5073-B43E-C057E9******</p>

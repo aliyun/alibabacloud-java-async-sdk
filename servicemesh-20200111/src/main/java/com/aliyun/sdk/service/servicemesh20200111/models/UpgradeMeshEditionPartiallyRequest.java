@@ -131,10 +131,12 @@ public class UpgradeMeshEditionPartiallyRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to upgrade the ASM gateways for the ASM instance. Valid values:</p>
+         * <p>Specifies whether to continue upgrading the ASM gateway. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Upgrades the ASM gateway.</p>
+         * </li>
+         * <li><p><code>false</code>: Does not upgrade the ASM gateway.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -147,7 +149,7 @@ public class UpgradeMeshEditionPartiallyRequest extends Request {
         }
 
         /**
-         * <p>The expected version that desired to be upgraded to.</p>
+         * <p>The version to which you want to upgrade the instance. If you set this parameter, the backend checks if the target version matches this expected version. The upgrade proceeds only if the versions match. If they do not match, the <code>UpgradedVersion.NotExpected</code> fault is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>v1.15.3.118-g4712daf0-aliyun</p>
@@ -159,10 +161,10 @@ public class UpgradeMeshEditionPartiallyRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to perform an upgrade check. If the value of this parameter is set to true, only the upgrade check is performed and the ASM instance is not upgraded.</p>
+         * <p>Specifies whether to perform only a precheck. If set to true, the system performs a precheck but does not start the upgrade.</p>
          * 
          * <strong>example:</strong>
-         * <p>true</p>
+         * <p>false</p>
          */
         public Builder preCheck(Boolean preCheck) {
             this.putBodyParameter("PreCheck", preCheck);
@@ -171,7 +173,7 @@ public class UpgradeMeshEditionPartiallyRequest extends Request {
         }
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The ID of the ASM instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -184,10 +186,12 @@ public class UpgradeMeshEditionPartiallyRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to upgrade the ASM instance to Professional Edition. Valid values:</p>
+         * <p>Specifies whether to switch the instance to the Professional Edition. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Switches the instance to the Professional Edition.</p>
+         * </li>
+         * <li><p><code>false</code>: Does not switch the instance to the Professional Edition.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -200,10 +204,10 @@ public class UpgradeMeshEditionPartiallyRequest extends Request {
         }
 
         /**
-         * <p>Specifies the ASM gateways to be upgraded. Separate multiple ASM gateways with commas (,).</p>
+         * <p>The list of ASM gateways to upgrade. Separate multiple gateway names with commas.</p>
          * 
          * <strong>example:</strong>
-         * <p>ingressgateway1,ingressgateway2</p>
+         * <p>istio-system:ingressgateway1,istio-system:ingressgateway2</p>
          */
         public Builder upgradeGatewayRecords(String upgradeGatewayRecords) {
             this.putBodyParameter("UpgradeGatewayRecords", upgradeGatewayRecords);

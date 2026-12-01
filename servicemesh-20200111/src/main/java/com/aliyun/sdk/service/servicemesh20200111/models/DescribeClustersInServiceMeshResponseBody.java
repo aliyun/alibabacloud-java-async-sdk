@@ -67,7 +67,7 @@ public class DescribeClustersInServiceMeshResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of the clusters in the ASM instance.</p>
+         * <p>The list of clusters.</p>
          */
         public Builder clusters(java.util.List<Clusters> clusters) {
             this.clusters = clusters;
@@ -75,7 +75,7 @@ public class DescribeClustersInServiceMeshResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>31d3a0f0-07ed-4f6e-9004-1804498c****</p>
@@ -144,7 +144,7 @@ public class DescribeClustersInServiceMeshResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the dashboard for access logs.</p>
+             * <p>The title of the access log.</p>
              * 
              * <strong>example:</strong>
              * <p>mesh-access-log_details_cn</p>
@@ -155,7 +155,7 @@ public class DescribeClustersInServiceMeshResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URL of the dashboard for access logs.</p>
+             * <p>The URL of the access log.</p>
              */
             public Builder url(String url) {
                 this.url = url;
@@ -209,7 +209,7 @@ public class DescribeClustersInServiceMeshResponseBody extends TeaModel {
             } 
 
             /**
-             * Enabled.
+             * <p>Indicates whether SMC-R optimization is enabled.</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -263,7 +263,7 @@ public class DescribeClustersInServiceMeshResponseBody extends TeaModel {
             } 
 
             /**
-             * SMC.
+             * <p>The SMC-R optimization configuration.</p>
              */
             public Builder SMC(SMC SMC) {
                 this.SMC = SMC;
@@ -272,6 +272,210 @@ public class DescribeClustersInServiceMeshResponseBody extends TeaModel {
 
             public GuestClusterConfig build() {
                 return new GuestClusterConfig(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link DescribeClustersInServiceMeshResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeClustersInServiceMeshResponseBody</p>
+     */
+    public static class LoadBalancers extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Endpoint")
+        private String endpoint;
+
+        @com.aliyun.core.annotation.NameInMap("EndpointType")
+        private String endpointType;
+
+        @com.aliyun.core.annotation.NameInMap("LoadBalancerId")
+        private String loadBalancerId;
+
+        private LoadBalancers(Builder builder) {
+            this.endpoint = builder.endpoint;
+            this.endpointType = builder.endpointType;
+            this.loadBalancerId = builder.loadBalancerId;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static LoadBalancers create() {
+            return builder().build();
+        }
+
+        /**
+         * @return endpoint
+         */
+        public String getEndpoint() {
+            return this.endpoint;
+        }
+
+        /**
+         * @return endpointType
+         */
+        public String getEndpointType() {
+            return this.endpointType;
+        }
+
+        /**
+         * @return loadBalancerId
+         */
+        public String getLoadBalancerId() {
+            return this.loadBalancerId;
+        }
+
+        public static final class Builder {
+            private String endpoint; 
+            private String endpointType; 
+            private String loadBalancerId; 
+
+            private Builder() {
+            } 
+
+            private Builder(LoadBalancers model) {
+                this.endpoint = model.endpoint;
+                this.endpointType = model.endpointType;
+                this.loadBalancerId = model.loadBalancerId;
+            } 
+
+            /**
+             * <p>The address used to access the API server of the ACK cluster through load balancing.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://nlb-bp1example123456789.cn-hangzhou.nlb.aliyuncsslb.com:6443">https://nlb-bp1example123456789.cn-hangzhou.nlb.aliyuncsslb.com:6443</a></p>
+             */
+            public Builder endpoint(String endpoint) {
+                this.endpoint = endpoint;
+                return this;
+            }
+
+            /**
+             * <p>The endpoint type of the API server. private indicates the private network, and public indicates the public network.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>private</p>
+             */
+            public Builder endpointType(String endpointType) {
+                this.endpointType = endpointType;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the load balancing instance.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>nlb-bp1example123456789</p>
+             */
+            public Builder loadBalancerId(String loadBalancerId) {
+                this.loadBalancerId = loadBalancerId;
+                return this;
+            }
+
+            public LoadBalancers build() {
+                return new LoadBalancers(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link DescribeClustersInServiceMeshResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeClustersInServiceMeshResponseBody</p>
+     */
+    public static class GuestClusterEndpoints extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("CurrentServer")
+        private String currentServer;
+
+        @com.aliyun.core.annotation.NameInMap("LoadBalancers")
+        private java.util.List<LoadBalancers> loadBalancers;
+
+        @com.aliyun.core.annotation.NameInMap("LoadFailed")
+        private Boolean loadFailed;
+
+        private GuestClusterEndpoints(Builder builder) {
+            this.currentServer = builder.currentServer;
+            this.loadBalancers = builder.loadBalancers;
+            this.loadFailed = builder.loadFailed;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static GuestClusterEndpoints create() {
+            return builder().build();
+        }
+
+        /**
+         * @return currentServer
+         */
+        public String getCurrentServer() {
+            return this.currentServer;
+        }
+
+        /**
+         * @return loadBalancers
+         */
+        public java.util.List<LoadBalancers> getLoadBalancers() {
+            return this.loadBalancers;
+        }
+
+        /**
+         * @return loadFailed
+         */
+        public Boolean getLoadFailed() {
+            return this.loadFailed;
+        }
+
+        public static final class Builder {
+            private String currentServer; 
+            private java.util.List<LoadBalancers> loadBalancers; 
+            private Boolean loadFailed; 
+
+            private Builder() {
+            } 
+
+            private Builder(GuestClusterEndpoints model) {
+                this.currentServer = model.currentServer;
+                this.loadBalancers = model.loadBalancers;
+                this.loadFailed = model.loadFailed;
+            } 
+
+            /**
+             * <p>The API server address of the ACK cluster currently used by ASM.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://192.0.2.10:6443">https://192.0.2.10:6443</a></p>
+             */
+            public Builder currentServer(String currentServer) {
+                this.currentServer = currentServer;
+                return this;
+            }
+
+            /**
+             * <p>The list of load balancing instances attached to the API server of the ACK cluster.</p>
+             */
+            public Builder loadBalancers(java.util.List<LoadBalancers> loadBalancers) {
+                this.loadBalancers = loadBalancers;
+                return this;
+            }
+
+            /**
+             * <p>Indicates whether the system failed to read the current API server address. true indicates that the read operation failed.</p>
+             */
+            public Builder loadFailed(Boolean loadFailed) {
+                this.loadFailed = loadFailed;
+                return this;
+            }
+
+            public GuestClusterEndpoints build() {
+                return new GuestClusterEndpoints(this);
             } 
 
         } 
@@ -305,6 +509,9 @@ public class DescribeClustersInServiceMeshResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("GuestClusterConfig")
         private GuestClusterConfig guestClusterConfig;
 
+        @com.aliyun.core.annotation.NameInMap("GuestClusterEndpoints")
+        private GuestClusterEndpoints guestClusterEndpoints;
+
         @com.aliyun.core.annotation.NameInMap("LogtailInstalledState")
         private String logtailInstalledState;
 
@@ -337,6 +544,7 @@ public class DescribeClustersInServiceMeshResponseBody extends TeaModel {
             this.creationTime = builder.creationTime;
             this.errorMessage = builder.errorMessage;
             this.guestClusterConfig = builder.guestClusterConfig;
+            this.guestClusterEndpoints = builder.guestClusterEndpoints;
             this.logtailInstalledState = builder.logtailInstalledState;
             this.name = builder.name;
             this.regionId = builder.regionId;
@@ -405,6 +613,13 @@ public class DescribeClustersInServiceMeshResponseBody extends TeaModel {
         }
 
         /**
+         * @return guestClusterEndpoints
+         */
+        public GuestClusterEndpoints getGuestClusterEndpoints() {
+            return this.guestClusterEndpoints;
+        }
+
+        /**
          * @return logtailInstalledState
          */
         public String getLogtailInstalledState() {
@@ -468,6 +683,7 @@ public class DescribeClustersInServiceMeshResponseBody extends TeaModel {
             private String creationTime; 
             private String errorMessage; 
             private GuestClusterConfig guestClusterConfig; 
+            private GuestClusterEndpoints guestClusterEndpoints; 
             private String logtailInstalledState; 
             private String name; 
             private String regionId; 
@@ -488,6 +704,7 @@ public class DescribeClustersInServiceMeshResponseBody extends TeaModel {
                 this.creationTime = model.creationTime;
                 this.errorMessage = model.errorMessage;
                 this.guestClusterConfig = model.guestClusterConfig;
+                this.guestClusterEndpoints = model.guestClusterEndpoints;
                 this.logtailInstalledState = model.logtailInstalledState;
                 this.name = model.name;
                 this.regionId = model.regionId;
@@ -499,7 +716,7 @@ public class DescribeClustersInServiceMeshResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The configurations of access log collection.</p>
+             * <p>The list of access log configurations.</p>
              */
             public Builder accessLogDashboards(java.util.List<AccessLogDashboards> accessLogDashboards) {
                 this.accessLogDashboards = accessLogDashboards;
@@ -562,7 +779,7 @@ public class DescribeClustersInServiceMeshResponseBody extends TeaModel {
             }
 
             /**
-             * GuestClusterConfig.
+             * <p>The guest cluster configuration, including SMC-R optimization settings.</p>
              */
             public Builder guestClusterConfig(GuestClusterConfig guestClusterConfig) {
                 this.guestClusterConfig = guestClusterConfig;
@@ -570,13 +787,22 @@ public class DescribeClustersInServiceMeshResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the Logtail component is installed in the cluster. Valid values:</p>
+             * <p>The API server address of the ACK cluster currently used by ASM and the load balancing attach information for the cluster.</p>
+             */
+            public Builder guestClusterEndpoints(GuestClusterEndpoints guestClusterEndpoints) {
+                this.guestClusterEndpoints = guestClusterEndpoints;
+                return this;
+            }
+
+            /**
+             * <p>The installation state of the Logtail component in the cluster. Valid values:</p>
              * <ul>
-             * <li><code>logtail_installed</code>: The Logtail component is installed.</li>
-             * </ul>
-             * <p>-<code>logtail_uninstalled</code>: The Logtail component is not installed.</p>
-             * <ul>
-             * <li><code>logtail_state_get_error</code>: The Logtail component failed to be installed.</li>
+             * <li><p><code>logtail_installed</code>: The Logtail component is installed.</p>
+             * </li>
+             * <li><p><code>logtail_uninstalled</code>: The Logtail component is not installed.</p>
+             * </li>
+             * <li><p><code>logtail_state_get_error</code>: The installation of the Logtail component failed.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -599,7 +825,7 @@ public class DescribeClustersInServiceMeshResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the region in which the cluster resides.</p>
+             * <p>The ID of the region where the cluster resides.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -621,7 +847,7 @@ public class DescribeClustersInServiceMeshResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the cluster.</p>
+             * <p>The state of the cluster.</p>
              * 
              * <strong>example:</strong>
              * <p>running</p>
@@ -632,7 +858,7 @@ public class DescribeClustersInServiceMeshResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the cluster was last modified.</p>
+             * <p>The time when the cluster was last updated.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-05-12T15:38:16+08:00</p>
@@ -643,7 +869,7 @@ public class DescribeClustersInServiceMeshResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version number of the cluster.</p>
+             * <p>The version of the cluster.</p>
              * 
              * <strong>example:</strong>
              * <p>v1.16.6-aliyun.1</p>
@@ -654,7 +880,7 @@ public class DescribeClustersInServiceMeshResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the virtual private cloud (VPC).</p>
+             * <p>The ID of the VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-2zew0rajjkmxy2369****</p>

@@ -54,10 +54,10 @@ public class DeleteSwimLaneGroupResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxx</p>
+         * <p>12345678-1234-4abc-8def-1234567890ab</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

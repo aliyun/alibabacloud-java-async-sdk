@@ -67,7 +67,7 @@ public class DescribeUserPermissionsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The permissions that are granted to an entity.</p>
+         * <p>The list of permissions.</p>
          */
         public Builder permissions(java.util.List<Permissions> permissions) {
             this.permissions = permissions;
@@ -196,7 +196,7 @@ public class DescribeUserPermissionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The entity to which the permissions are granted. A value of <code>true</code> indicates that the permissions are granted to a RAM user. A value of <code>false</code> indicates that the permissions are granted to a RAM role.</p>
+             * <p>The entity to which the permissions are granted. The value is <code>true</code> if the entity is a RAM role. Otherwise, the value is <code>false</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -207,7 +207,7 @@ public class DescribeUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value is fixed as <code>0</code>.</p>
+             * <p>A required parameter. The value is fixed to <code>0</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -218,7 +218,7 @@ public class DescribeUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the ASM instance.</p>
+             * <p>The ID of the grid instance.</p>
              * 
              * <strong>example:</strong>
              * <p>c57b848115458460583a4260cb713****</p>
@@ -229,7 +229,7 @@ public class DescribeUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value is fixed as <code>cluster</code>.</p>
+             * <p>A required parameter. The value is fixed to <code>cluster</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>cluster</p>
@@ -240,11 +240,14 @@ public class DescribeUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the permissions. Valid values:</p>
+             * <p>The name of the permission. Valid values:</p>
              * <ul>
-             * <li><code>istio-admin</code>: the permissions of ASM administrators.</li>
-             * <li><code>istio-ops</code>: the permissions of ASM restricted users.</li>
-             * <li><code>istio-readonly</code>: the read-only permissions.</li>
+             * <li><p><code>istio-admin</code>: administrator.</p>
+             * </li>
+             * <li><p><code>istio-ops</code>: grid resource administrator.</p>
+             * </li>
+             * <li><p><code>istio-readonly</code>: read-only permission.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -256,7 +259,7 @@ public class DescribeUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value is fixed as <code>custom</code>.</p>
+             * <p>A required parameter. The value is fixed to <code>custom</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>custom</p>

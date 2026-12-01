@@ -78,7 +78,7 @@ public class CreateGatewaySecretResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The record of creating the secret.</p>
+         * <p>The record of the creation result.</p>
          */
         public Builder secretCreateRecord(java.util.Map<String, SecretCreateRecordValue> secretCreateRecord) {
             this.secretCreateRecord = secretCreateRecord;

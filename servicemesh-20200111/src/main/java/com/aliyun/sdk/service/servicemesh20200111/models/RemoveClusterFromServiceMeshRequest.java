@@ -89,7 +89,7 @@ public class RemoveClusterFromServiceMeshRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the cluster that you want to delete.</p>
+         * <p>The ID of the cluster to delete.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class RemoveClusterFromServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to reserve the istio-system namespace when you delete the cluster. Valid values: true and false.</p>
+         * <p>Specifies whether to retain the istio-system namespace when the cluster is removed.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -114,7 +114,7 @@ public class RemoveClusterFromServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Service Mesh (ASM) instance.</p>
+         * <p>The service mesh ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

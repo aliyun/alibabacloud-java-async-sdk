@@ -102,7 +102,7 @@ public class GetVmMetaRequest extends Request {
         } 
 
         /**
-         * <p>The name of the namespace. This parameter is valid only after you set the Namespace and the ServiceAccount parameters.</p>
+         * <p>The namespace. This parameter takes effect only when both the namespace and the service account are specified. Otherwise, it is ignored.</p>
          * 
          * <strong>example:</strong>
          * <p>hello</p>
@@ -114,7 +114,7 @@ public class GetVmMetaRequest extends Request {
         }
 
         /**
-         * <p>The service account. This parameter is valid only after you set the Namespace and the ServiceAccount parameters.</p>
+         * <p>The service account. This parameter takes effect only when both the namespace and the service account are specified. Otherwise, it is ignored.</p>
          * 
          * <strong>example:</strong>
          * <p>http-sa</p>
@@ -126,7 +126,7 @@ public class GetVmMetaRequest extends Request {
         }
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The ID of the Service Mesh (ASM) instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -139,7 +139,7 @@ public class GetVmMetaRequest extends Request {
         }
 
         /**
-         * <p>The trusted domain. Default value: cluster.local. This parameter is valid only after you set the Namespace and the ServiceAccount parameters.</p>
+         * <p>The trust domain. If both the namespace and the service account are specified, the default value is cluster.local. Otherwise, this parameter is ignored.</p>
          * 
          * <strong>example:</strong>
          * <p>cluster.local</p>

@@ -662,7 +662,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         } 
 
         /**
-         * <p>The number of worker threads to run in Istio Proxy.</p>
+         * <p>The concurrency settings for the istio-proxy.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -674,10 +674,12 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the core dump feature for the sidecar proxy containers. Valid values:</p>
+         * <p>Specifies whether to enable core dumps for the sidecar proxy container. A core dump captures the memory state when a program crashes. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: enables core dumps for the sidecar proxy container.</p>
+         * </li>
+         * <li><p><code>false</code>: disables core dumps for the sidecar proxy container.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -690,7 +692,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The range of IP addresses that are allowed to access external services. (<code>global.proxy.excludelPRanges</code>)</p>
+         * <p>The IP address ranges for outbound access that are not intercepted, corresponding to <code>global.proxy.excludelPRanges</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>172.16.0.0/12</p>
@@ -702,7 +704,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The port that the inbound traffic of the sidecar proxy does not pass through.</p>
+         * <p>The inbound traffic ports that bypass the sidecar proxy.</p>
          * 
          * <strong>example:</strong>
          * <p>82</p>
@@ -714,7 +716,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The port that the outbound traffic of the sidecar proxy does not pass through.</p>
+         * <p>The outbound traffic ports that bypass the sidecar proxy.</p>
          * 
          * <strong>example:</strong>
          * <p>81</p>
@@ -726,10 +728,12 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether applications can be started only after Istio Proxy starts. Valid values:</p>
+         * <p>Specifies whether to wait for the istio-proxy to start before the application starts. Valid values:</p>
          * <ul>
-         * <li><code>true</code>: Applications can be started only after Istio Proxy starts.</li>
-         * <li><code>false</code>: Applications can be started before Istio Proxy starts.</li>
+         * <li><p><code>true</code>: waits for the istio-proxy to start before the application starts.</p>
+         * </li>
+         * <li><p><code>false</code>: does not wait for the istio-proxy to start before the application starts.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -742,7 +746,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The range of IP addresses that are denied to access external services. (<code>global.proxy.includelPRanges</code>)</p>
+         * <p>The IP address ranges for outbound access that are intercepted, corresponding to <code>global.proxy.includelPRanges</code>.</p>
          * 
          * <strong>example:</strong>
          * <ul>
@@ -756,7 +760,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The port that the inbound traffic of the sidecar proxy passes through.</p>
+         * <p>The inbound traffic ports that are routed through the sidecar proxy.</p>
          * 
          * <strong>example:</strong>
          * <p>83</p>
@@ -768,7 +772,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The port that the outbound traffic of the sidecar proxy passes through.</p>
+         * <p>The outbound traffic ports that are routed through the sidecar proxy.</p>
          * 
          * <strong>example:</strong>
          * <p>84</p>
@@ -780,10 +784,10 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The mode in which the sidecar proxy intercepts inbound traffic. Valid values:</p>
+         * <p>The interception policy of the sidecar proxy for inbound traffic. Valid values:</p>
          * <ul>
-         * <li><code>REDIRECT</code>: The sidecar proxy intercepts inbound traffic in the REDIRECT mode.</li>
-         * <li><code>TPROXY</code>: The sidecar proxy intercepts inbound traffic in the TPROXY mode.</li>
+         * <li><code>REDIRECT</code>: the default interception policy. The sidecar proxy intercepts inbound traffic by using redirection.</li>
+         * <li><code>TPROXY</code>: the transparent proxy interception policy. The sidecar proxy intercepts inbound traffic in transparent proxy mode.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -796,10 +800,12 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the Domain Name System (DNS) proxy feature. Valid values:</p>
+         * <p>Specifies whether to enable the DNS proxy feature. Valid values:</p>
          * <ul>
-         * <li><code>true</code>: The DNS proxy feature is enabled.</li>
-         * <li><code>false</code>: The DNS proxy feature is disabled.</li>
+         * <li><p><code>true</code>: enables the DNS proxy feature.</p>
+         * </li>
+         * <li><p><code>false</code>: disables the DNS proxy feature.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -812,7 +818,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The lifecycle of the sidecar proxy.</p>
+         * <p>The lifecycle settings of the sidecar proxy.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;postStart&quot;:{&quot;exec&quot;:{&quot;command&quot;:[&quot;pilot-agent&quot;,&quot;wait&quot;]}},&quot;preStop&quot;:{&quot;exec&quot;:{&quot;command&quot;:[&quot;/bin/sh&quot;,&quot;-c&quot;,&quot;sleep 15&quot;]}}}</p>
@@ -836,7 +842,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The namespace for which you want to update the sidecar proxy configurations.</p>
+         * <p>The namespace.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -848,7 +854,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The post-start parameters of Istio Proxy.</p>
+         * <p>The post-start hook parameters for the istio-proxy.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;exec&quot;:{&quot;command&quot;:[&quot;pilot-agent&quot;,&quot;wait&quot;]}}</p>
@@ -860,7 +866,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The pre-close parameters of Istio Proxy.</p>
+         * <p>The pre-stop hook parameters for the istio-proxy.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;exec&quot;:{&quot;command&quot;:[&quot;/bin/sh&quot;,&quot;-c&quot;,&quot;sleep 15&quot;]}}</p>
@@ -872,10 +878,12 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the privileged mode in the security context of the sidecar proxy containers. Valid values:</p>
+         * <p>Specifies whether to run the sidecar proxy container in privileged mode in its security context. Valid values:</p>
          * <ul>
-         * <li><code>true</code>: enables the privileged mode. This means that the sidecar proxy containers run in privileged mode.</li>
-         * <li><code>false</code>: does not enable the privileged mode.</li>
+         * <li><p><code>true</code>: The sidecar proxy container runs in privileged mode.</p>
+         * </li>
+         * <li><p><code>false</code>: The sidecar proxy container does not run in privileged mode.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -888,7 +896,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of reclaimed CPU cores provided by Container Service for Kubernetes (ACK) that are available to the istio-init container. Reclaimed resources, including CPU cores and memory, are resources that can be dynamically overcommitted. This configuration item is used to set the maximum number of CPU cores that are available to the istio-init container in a pod labeled with <code>koordinator.sh/qosClass</code>. Unit: millicore.</p>
+         * <p>The CPU resource limit for the sidecar proxy init container in the form of ACK dynamic resource overcommitment. When a pod has the ACK dynamic resource overcommitment label <code>labelkoordinator.sh/qosClass</code>, this value is used to set the CPU resource limit for the sidecar proxy init container. Unit: millicore.</p>
          * 
          * <strong>example:</strong>
          * <p>2000</p>
@@ -900,7 +908,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The minimum number of reclaimed CPU cores provided by ACK that the istio-init container requires at runtime. This configuration item is used to set the minimum number of reclaimed CPU cores for the istio-init container in a pod labeled with <code>koordinator.sh/qosClass</code>. Unit: millicore.</p>
+         * <p>The minimum CPU resource request for the sidecar proxy init container in the form of ACK dynamic resource overcommitment. When a pod has the ACK dynamic resource overcommitment label <code>labelkoordinator.sh/qosClass</code>, this value is used to set the minimum CPU resource request for the sidecar proxy init container. Unit: millicore.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -912,7 +920,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The maximum size of reclaimed memory resources provided by ACK that are available to the istio-init container. This configuration item is used to set the maximum size of memory that is available to the istio-init container in a pod labeled with <code>koordinator.sh/qosClass</code>.</p>
+         * <p>The memory resource limit for the sidecar proxy init container in the form of ACK dynamic resource overcommitment. When a pod has the ACK dynamic resource overcommitment label <code>labelkoordinator.sh/qosClass</code>, this value is used to set the memory resource limit for the sidecar proxy init container.</p>
          * 
          * <strong>example:</strong>
          * <p>2048Mi</p>
@@ -924,7 +932,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The minimum size of reclaimed memory provided by ACK that the istio-init container requires at runtime. This configuration item is used to set the minimum size of reclaimed memory for the istio-init container in a pod labeled with <code>koordinator.sh/qosClass</code>.</p>
+         * <p>The minimum memory resource request for the sidecar proxy init container in the form of ACK dynamic resource overcommitment. When a pod has the ACK dynamic resource overcommitment label <code>labelkoordinator.sh/qosClass</code>, this value is used to set the minimum memory resource request for the sidecar proxy init container.</p>
          * 
          * <strong>example:</strong>
          * <p>128Mi</p>
@@ -936,7 +944,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of CPU cores that are available to the sidecar proxy init container.</p>
+         * <p>The CPU resource limit for the sidecar proxy init container.</p>
          * 
          * <strong>example:</strong>
          * <p>2000 m</p>
@@ -948,7 +956,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The minimum number of CPU cores that are requested by the sidecar proxy init container.</p>
+         * <p>The minimum CPU resource request for the sidecar proxy init container.</p>
          * 
          * <strong>example:</strong>
          * <p>60 m</p>
@@ -960,7 +968,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The maximum size of memory that is available to the sidecar proxy init container.</p>
+         * <p>The memory resource limit for the sidecar proxy init container.</p>
          * 
          * <strong>example:</strong>
          * <p>50 Mi</p>
@@ -972,7 +980,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The minimum size of memory that is requested by the sidecar proxy init container.</p>
+         * <p>The minimum memory resource request for the sidecar proxy init container.</p>
          * 
          * <strong>example:</strong>
          * <p>30 Mi</p>
@@ -984,7 +992,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The environment variables that are added to a sidecar proxy. The environment variables are represented as JSON objects. The keys and values in the JSON objects represent the keys and values added to the environment variables of the sidecar proxy.</p>
+         * <p>The additional environment variables added to the sidecar proxy, represented as a JSON object. The keys and values in the JSON object represent the keys and values of the environment variables added to the sidecar proxy.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;EXIT_ON_ZERO_ACTIVE_CONNECTIONS&quot;:&quot;true&quot;}</p>
@@ -996,7 +1004,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The monitoring metrics for data collected by Envoy proxies. The value is in the JSON format.</p>
+         * <p>The metrics used for Envoy monitoring and statistics, represented in JSON format.</p>
          * 
          * <strong>example:</strong>
          * <p>{ &quot;inclusionPrefixes&quot;: [ &quot;cluster.outbound&quot;, &quot;cluster_manager&quot;, &quot;listener_manager&quot;, &quot;server&quot;, &quot;cluster.xds-grpc&quot; ], &quot;inclusionRegexps&quot;: [ &quot;listener.<em>.downstream_cx_total&quot;, &quot;listener.</em>.downstream_cx_active&quot; ] }</p>
@@ -1008,7 +1016,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The number of readiness check failures required before marking a sidecar proxy container as not ready.</p>
+         * <p>The minimum number of consecutive failed readiness probes required to consider the sidecar proxy container not ready.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -1020,7 +1028,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The amount of time to wait before the first readiness check of a sidecar proxy container is performed. Unit: seconds.</p>
+         * <p>The wait time before the readiness probe starts for the sidecar proxy container. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1032,7 +1040,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The interval between two readiness checks of a sidecar proxy container. Unit: seconds.</p>
+         * <p>The interval between two consecutive readiness probes for the sidecar proxy container. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -1044,10 +1052,10 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>Indicates the runtime parameters of Envoy proxy processes in the sidecar proxy container. This parameter is a serialized JSON string. The keys and values of a JSON object are the keys and the values of a Envoy Runtime Parameter respectively.</p>
-         * <p>Valid values:</p>
+         * <p>The Envoy runtime parameters in the sidecar proxy. The value is a serialized JSON string of an object, where the keys are the Envoy runtime parameters and the values are the corresponding parameter values.</p>
+         * <p>Currently, the following runtime parameter can be configured:</p>
          * <ul>
-         * <li>global_downstream_max_connections: indicates that the limits on the number of connections from downstream to Envoy.</li>
+         * <li>global_downstream_max_connections: the maximum number of downstream connections allowed by Envoy.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1060,7 +1068,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable Shared Memory Communications over Remote Direct Memory Access (SMC-R) optimization. The SMC-R optimization feature uses Alibaba Cloud Linux 3 and elastic remote direct memory access (eRDMA) network devices, which optimizes cross-node communication.</p>
+         * <p>Specifies whether to enable SMC-R optimization. SMC-R optimization improves cross-node communication performance and relies on Alibaba Cloud Linux 3 and eRDMA network devices on nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1072,7 +1080,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * ScaledSidecarResource.
+         * <p>The dynamic configuration of sidecar resources by proportion.</p>
          */
         public Builder scaledSidecarResource(ScaledSidecarResource scaledSidecarResource) {
             String scaledSidecarResourceShrink = shrink(scaledSidecarResource, "ScaledSidecarResource", "json");
@@ -1082,7 +1090,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The ID of the ASM instance.</p>
+         * <p>The ASM instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1095,7 +1103,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of reclaimed CPU cores provided by ACK that are available to the sidecar proxy container. This configuration item is used to set the maximum number of CPU cores that are available to the sidecar proxy container in a pod labeled with <code>koordinator.sh/qosClass</code>. Unit: millicore.</p>
+         * <p>The CPU resource limit for the sidecar proxy container in the form of ACK dynamic resource overcommitment. When a pod has the ACK dynamic resource overcommitment label <code>labelkoordinator.sh/qosClass</code>, this value is used to set the CPU resource limit for the sidecar proxy container. Unit: millicore.</p>
          * 
          * <strong>example:</strong>
          * <p>2000</p>
@@ -1107,7 +1115,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The minimum number of reclaimed CPU cores provided by ACK that the sidecar proxy container requires at runtime. This configuration item is used to set the minimum number of reclaimed CPU cores for the sidecar proxy container in a pod labeled with <code>koordinator.sh/qosClass</code>. Unit: millicore.</p>
+         * <p>The minimum CPU resource request for the sidecar proxy container in the form of ACK dynamic resource overcommitment. When a pod has the ACK dynamic resource overcommitment label <code>labelkoordinator.sh/qosClass</code>, this value is used to set the minimum CPU resource request for the sidecar proxy container. Unit: millicore.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -1119,7 +1127,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The maximum size of reclaimed memory resources provided by ACK that are available to the sidecar proxy container. This configuration item is used to set the maximum size of memory that is available to the sidecar proxy container in a pod labeled with <code>koordinator.sh/qosClass</code>.</p>
+         * <p>The memory resource limit for the sidecar proxy container in the form of ACK dynamic resource overcommitment. When a pod has the ACK dynamic resource overcommitment label <code>labelkoordinator.sh/qosClass</code>, this value is used to set the memory resource limit for the sidecar proxy container.</p>
          * 
          * <strong>example:</strong>
          * <p>2048Mi</p>
@@ -1131,7 +1139,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The minimum size of reclaimed memory provided by ACK that the sidecar proxy container requires at runtime. This configuration item is used to set the minimum size of reclaimed memory for the sidecar proxy container in a pod labeled with <code>koordinator.sh/qosClass</code>.</p>
+         * <p>The minimum memory resource request for the sidecar proxy container in the form of ACK dynamic resource overcommitment. When a pod has the ACK dynamic resource overcommitment label <code>labelkoordinator.sh/qosClass</code>, this value is used to set the minimum memory resource request for the sidecar proxy container.</p>
          * 
          * <strong>example:</strong>
          * <p>128Mi</p>
@@ -1143,7 +1151,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of CPU cores that are available to the sidecar proxy container.</p>
+         * <p>The CPU resource limit for the sidecar proxy container.</p>
          * 
          * <strong>example:</strong>
          * <p>2000 m</p>
@@ -1155,7 +1163,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The minimum number of CPU cores that are requested by the sidecar proxy container.</p>
+         * <p>The minimum CPU resource request for the sidecar proxy container.</p>
          * 
          * <strong>example:</strong>
          * <p>60 m</p>
@@ -1167,7 +1175,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The maximum size of memory that is available to the sidecar proxy container.</p>
+         * <p>The memory resource limit for the sidecar proxy container.</p>
          * 
          * <strong>example:</strong>
          * <p>50 Mi</p>
@@ -1179,7 +1187,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The minimum size of memory that is requested by the sidecar proxy container.</p>
+         * <p>The minimum memory resource request for the sidecar proxy container.</p>
          * 
          * <strong>example:</strong>
          * <p>30 Mi</p>
@@ -1191,7 +1199,7 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The maximum period of time that the sidecar proxy waits for a request to end.</p>
+         * <p>The termination drain duration of the sidecar proxy.</p>
          * 
          * <strong>example:</strong>
          * <p>6s</p>
@@ -1203,15 +1211,15 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The custom configurations of Tracing Analysis. The configurations must be serialized into JSON strings. The configurations contain the following parameters:</p>
+         * <p>The custom tracing configuration. You must serialize the tracing configuration into a JSON string. The tracing configuration includes the following fields:</p>
          * <ul>
-         * <li><p><code>sampling</code>: The sampling rate, which is of the DOUBLE type.</p>
+         * <li><p><code>sampling</code>: the sampling rate for tracing, of the Double type.</p>
          * </li>
-         * <li><p><code>custom_tags</code>: The custom tags added to reported spans, which are of the MAP type. The key of a tag is of the string type. The value of a tag is in the JSON format. A custom tag can belong to one of the following types:</p>
+         * <li><p><code>custom_tags</code>: the custom tracing tags, of the Map type. The key is the key of the custom tracing tag, of the String type. The value is the value of the custom tracing tag, of the JSON object type. You can specify one of the following fields:</p>
          * <ul>
-         * <li><code>literal</code>: The tag value is a fixed value in the JSON format. This tag must contain the <code>value</code> field that specifies a literal. Example: <code>{&quot;value&quot;:&quot;test&quot;}</code>.</li>
-         * <li><code>header</code>: The tag value is a request header in the JSON format. This tag must contain the <code>name</code> field and <code>defaultValue</code> field.The name field indicates the name of the request header. The defaultValue field indicates the default value that is used when no request header is available. Example: <code>{&quot;name&quot;:&quot;test&quot;,&quot;defaultValue&quot;:&quot;test&quot;}</code>.</li>
-         * <li><code>environment</code>: The tag value is an environment variable in the JSON format. This tag must contain the <code>name</code> field and <code>defaultValue</code> field. The name field indicates the name of the environment variable. The defaultValue field indicates the environment variable that is used when no environment variable is available. Example: <code>{&quot;name&quot;:&quot;test&quot;,&quot;defaultValue&quot;:&quot;test&quot;}</code>.</li>
+         * <li><code>literal</code>: the tracing tag value is a fixed value, of the JSON object type. It must contain the <code>value</code> field to specify the fixed literal value, such as <code>{&quot;value&quot;:&quot;test&quot;}</code>.</li>
+         * <li><code>header</code>: the tracing tag value is obtained from a specified request header, of the JSON object type. It must contain the <code>name</code> and <code>defaultValue</code> fields to specify the name of the request header and the default value when the header is not found, such as <code>{&quot;name&quot;:&quot;test&quot;,&quot;defaultValue&quot;:&quot;test&quot;}</code>.</li>
+         * <li><code>environment</code>: the tracing tag value is obtained from a specified environment variable, of the JSON object type. It must contain the <code>name</code> and <code>defaultValue</code> fields to specify the name of the environment variable and the default value when the variable is not found, such as <code>{&quot;name&quot;:&quot;test&quot;,&quot;defaultValue&quot;:&quot;test&quot;}</code>.</li>
          * </ul>
          * </li>
          * </ul>
@@ -1298,7 +1306,10 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
             } 
 
             /**
-             * ContainerRef.
+             * <p>The baseline container for calculating sidecar resources.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>app</p>
              */
             public Builder containerRef(String containerRef) {
                 this.containerRef = containerRef;
@@ -1306,7 +1317,10 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
             }
 
             /**
-             * ResourceCalculationStrategy.
+             * <p>The resource calculation strategy for the sidecar.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PercentageRef</p>
              */
             public Builder resourceCalculationStrategy(String resourceCalculationStrategy) {
                 this.resourceCalculationStrategy = resourceCalculationStrategy;
@@ -1314,7 +1328,10 @@ public class UpdateNamespaceScopeSidecarConfigRequest extends Request {
             }
 
             /**
-             * ResourcePercentage.
+             * <p>The resource percentage for the sidecar.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
              */
             public Builder resourcePercentage(Integer resourcePercentage) {
                 this.resourcePercentage = resourcePercentage;

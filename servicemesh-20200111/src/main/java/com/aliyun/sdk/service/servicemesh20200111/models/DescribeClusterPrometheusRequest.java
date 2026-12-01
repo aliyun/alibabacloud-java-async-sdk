@@ -87,7 +87,7 @@ public class DescribeClusterPrometheusRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the cluster on the data plane.</p>
+         * <p>The ID of the data plane cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>ce3c25e247da24f3aab9b7edfae83****</p>
@@ -99,7 +99,7 @@ public class DescribeClusterPrometheusRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region where the cluster on the data plane resides.</p>
+         * <p>The region ID of the data plane cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -111,7 +111,7 @@ public class DescribeClusterPrometheusRequest extends Request {
         }
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The ID of the Service Mesh instance.</p>
          * 
          * <strong>example:</strong>
          * <p>cb8963379255149cb98c8686f274x****</p>

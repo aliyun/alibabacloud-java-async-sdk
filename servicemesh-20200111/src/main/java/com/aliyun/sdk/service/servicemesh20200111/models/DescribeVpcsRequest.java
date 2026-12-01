@@ -60,7 +60,7 @@ public class DescribeVpcsRequest extends Request {
         } 
 
         /**
-         * <p>The region ID.</p>
+         * <p>Region ID</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

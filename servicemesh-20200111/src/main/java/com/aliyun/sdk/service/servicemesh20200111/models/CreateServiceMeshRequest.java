@@ -1142,10 +1142,12 @@ public class CreateServiceMeshRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to enable access log collection. Valid values:</p>
+         * <p>Specifies whether to enable access log. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Enables access log.</p>
+         * </li>
+         * <li><p><code>false</code>: Disables access log.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -1159,10 +1161,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable access log collection. Valid values:</p>
+         * <p>Specifies whether to enable or disable access log. Valid values:</p>
          * <ul>
-         * <li>&quot;&quot;: disables access log collection.</li>
-         * <li><code>/dev/stdout</code>: enables access log collection. Access logs are written to /dev/stdout.</li>
+         * <li><p>&quot;&quot;: Disables access log.</p>
+         * </li>
+         * <li><p><code>/dev/stdout</code>: Enables access log.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1175,7 +1179,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Custom fields of access logs. To set this parameter, you must enable access log collection. Otherwise, you cannot set this parameter. The value must be a JSON string. The following key values must be contained: authority_for, bytes_received, bytes_sent, downstream_local_address, downstream_remote_address, duration, istio_policy_status, method, path, protocol, requested_server_name, response_code, response_flags, route_name, start_time, trace_id, upstream_cluster, upstream_host, upstream_local_address, upstream_service_time, upstream_transport_failure_reason, user_agent, and x_forwarded_for.</p>
+         * <p>The custom format of access logs. This parameter is available only if you enable access log. The value must be a JSON string that contains the following keys: authority_for, bytes_received, bytes_sent, downstream_local_address, downstream_remote_address, duration, istio_policy_status, method, path, protocol, requested_server_name, response_code, response_flags, route_name, start_time, trace_id, upstream_cluster, upstream_host, upstream_local_address, upstream_service_time, upstream_transport_failure_reason, user_agent, and x_forwarded_for.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;authority_for&quot;:&quot;%REQ(:AUTHORITY)%&quot;,&quot;bytes_received&quot;:&quot;%BYTES_RECEIVED%&quot;,&quot;bytes_sent&quot;:&quot;%BYTES_SENT%&quot;,&quot;downstream_local_address&quot;:&quot;%DOWNSTREAM_LOCAL_ADDRESS%&quot;,&quot;downstream_remote_address&quot;:&quot;%DOWNSTREAM_REMOTE_ADDRESS%&quot;,&quot;duration&quot;:&quot;%DURATION%&quot;,&quot;istio_policy_status&quot;:&quot;%DYNAMIC_METADATA(istio.mixer:status)%&quot;,&quot;method&quot;:&quot;%REQ(:METHOD)%&quot;,&quot;path&quot;:&quot;%REQ(X-ENVOY-ORIGINAL-PATH?:PATH)%&quot;,&quot;protocol&quot;:&quot;%PROTOCOL%&quot;,&quot;request_id&quot;:&quot;%REQ(X-REQUEST-ID)%&quot;,&quot;requested_server_name&quot;:&quot;%REQUESTED_SERVER_NAME%&quot;,&quot;response_code&quot;:&quot;%RESPONSE_CODE%&quot;,&quot;response_flags&quot;:&quot;%RESPONSE_FLAGS%&quot;,&quot;route_name&quot;:&quot;%ROUTE_NAME%&quot;,&quot;start_time&quot;:&quot;%START_TIME%&quot;,&quot;trace_id&quot;:&quot;%REQ(X-B3-TRACEID)%&quot;,&quot;upstream_cluster&quot;:&quot;%UPSTREAM_CLUSTER%&quot;,&quot;upstream_host&quot;:&quot;%UPSTREAM_HOST%&quot;,&quot;upstream_local_address&quot;:&quot;%UPSTREAM_LOCAL_ADDRESS%&quot;,&quot;upstream_service_time&quot;:&quot;%RESP(X-ENVOY-UPSTREAM-SERVICE-TIME)%&quot;,&quot;upstream_transport_failure_reason&quot;:&quot;%UPSTREAM_TRANSPORT_FAILURE_REASON%&quot;,&quot;user_agent&quot;:&quot;%REQ(USER-AGENT)%&quot;,&quot;x_forwarded_for&quot;:&quot;%REQ(X-FORWARDED-FOR)%&quot;}</p>
@@ -1187,7 +1191,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The SLS project from which access logs are collected.</p>
+         * <p>The Simple Log Service project for access log collection.</p>
          * 
          * <strong>example:</strong>
          * <p>mesh-log-cf245a429b6ff4b6e97f20797758*****</p>
@@ -1199,10 +1203,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable gRPC Access Log Service (ALS) of Envoy. gRPC is short for Google Remote Procedure Call. Valid values:</p>
+         * <p>Specifies whether to enable the gRPC Access Log Service (ALS) for Envoy. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Enables the gRPC ALS for Envoy.</p>
+         * </li>
+         * <li><p><code>false</code>: Disables the gRPC ALS for Envoy.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -1216,7 +1222,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The endpoint of Envoy&quot;s gRPC ALS.</p>
+         * <p>The endpoint of the gRPC ALS for Envoy.</p>
          * 
          * <strong>example:</strong>
          * <p>0.0.0.0</p>
@@ -1228,7 +1234,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The port of Envoy&quot;s gRPC ALS.</p>
+         * <p>The port of the gRPC ALS for Envoy.</p>
          * 
          * <strong>example:</strong>
          * <p>9999</p>
@@ -1240,7 +1246,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The type of the Classic Load Balancer (CLB) instance that is bound to the API server. Valid values: <code>slb.s1.small</code>, <code>slb.s2.small</code>, <code>slb.s2.medium</code>, <code>slb.s3.small</code>, <code>slb.s3.medium</code>, and <code>slb.s3.large</code>.</p>
+         * <p>The specification of the Server Load Balancer (SLB) instance that is bound to the API server. Valid values: <code>slb.s1.small</code>, <code>slb.s2.small</code>, <code>slb.s2.medium</code>, <code>slb.s3.small</code>, <code>slb.s3.medium</code>, and <code>slb.s3.large</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>slb.s1.small</p>
@@ -1254,12 +1260,14 @@ public class CreateServiceMeshRequest extends Request {
         /**
          * <p>Specifies whether to expose the API server to the Internet. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Exposes the API server to the Internet.</p>
+         * </li>
+         * <li><p><code>false</code>: Does not expose the API server to the Internet.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * <blockquote>
-         * <p>If you set this parameter to <code>false</code>, the API server cannot be accessed over the Internet.</p>
+         * <p>If this parameter is set to false, you cannot access the API server of the cluster from the Internet.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1272,8 +1280,8 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The name of the Log Service project that is used for mesh audit.</p>
-         * <p>Default value: mesh-log-{ASM instance ID}.</p>
+         * <p>The name of the Simple Log Service project that is used for mesh audit.</p>
+         * <p>Default value: mesh-log-{meshId}.</p>
          * 
          * <strong>example:</strong>
          * <p>mesh-log-xxxx</p>
@@ -1285,10 +1293,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable auto-renewal for the CLB instance if the CLB instance uses the subscription billing method. Valid values:</p>
+         * <p>Specifies whether to enable auto-renewal for the subscription SLB instance. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Enables auto-renewal.</p>
+         * </li>
+         * <li><p><code>false</code>: Disables auto-renewal.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1301,7 +1311,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The auto-renewal period of the subscription CLB instance. This parameter is valid only if <code>ChargeType</code> is set to <code>PrePay</code>. If the original subscription period of the CLB instance is less than one year, the value of this parameter indicates the number of months for auto-renewal. If the original subscription period of the CLB instance is more than one year, the value of this parameter indicates the number of years for auto-renewal.</p>
+         * <p>This parameter is valid only if you set <code>ChargeType</code> to <code>PrePay</code>. The auto-renewal period. If the subscription duration is less than one year, the value of this parameter indicates the number of months for which you want to renew the instance. If the subscription duration is more than one year, the value of this parameter indicates the number of years for which you want to renew the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -1313,10 +1323,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to allow the Kubernetes API of clusters on the data plane to access Istio resources. The version of the ASM instance must be V1.9.7.93 or later. Valid values:</p>
+         * <p>Specifies whether to enable data plane clusters to access Istio resources using the Kubernetes API. This feature is available only for ASM instances of v1.9.7.93 or later. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Enables data plane clusters to access Istio resources.</p>
+         * </li>
+         * <li><p><code>false</code>: Disables data plane clusters to access Istio resources.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -1330,10 +1342,10 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The certificate chain from the CA certificate to the root certificate. At least two certificates are included in the chain.</p>
+         * <p>The certificate chain from the CA certificate to the root certificate. The chain must contain at least two certificates.</p>
          * 
          * <strong>example:</strong>
-         * <p>Base64 encoded PEM certificate chain.</p>
+         * <p>Base64-encoded PEM certificate chain.</p>
          */
         public Builder certChain(String certChain) {
             this.putBodyParameter("CertChain", certChain);
@@ -1342,10 +1354,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The billing method of the CLB instance. Valid values:</p>
+         * <p>The billing method of the SLB instance. Valid values:</p>
          * <ul>
-         * <li><code>PayOnDemand</code>: pay-as-you-go</li>
-         * <li><code>PrePay</code>: subscription</li>
+         * <li><p><code>PayOnDemand</code>: Pay-as-you-go.</p>
+         * </li>
+         * <li><p><code>PrePay</code>: Subscription.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1358,7 +1372,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>ASM cluster domain.</p>
+         * <p>The cluster domain.</p>
          * 
          * <strong>example:</strong>
          * <p>cluster.local</p>
@@ -1370,13 +1384,13 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The edition of the ASM instance. Valid values:</p>
+         * <p>The specification of the Service Mesh instance. Valid values:</p>
          * <ul>
-         * <li><p><code>standard</code>: Standard Edition</p>
+         * <li><p><code>standard</code>: Standard Edition.</p>
          * </li>
-         * <li><p><code>enterprise</code>: Enterprise Edition</p>
+         * <li><p><code>enterprise</code>: Enterprise Edition.</p>
          * </li>
-         * <li><p><code>ultimate</code>: Ultimate Edition</p>
+         * <li><p><code>ultimate</code>: Ultimate Edition.</p>
          * </li>
          * </ul>
          * 
@@ -1390,10 +1404,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the external service registry. Valid values:</p>
+         * <p>Specifies whether to enable an external service registry. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Enables an external service registry.</p>
+         * </li>
+         * <li><p><code>false</code>: Disables an external service registry.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -1407,7 +1423,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The instance ID of the Nacos registry.</p>
+         * <p>The ID of the Nacos instance.</p>
          * 
          * <strong>example:</strong>
          * <p>mse-cn-tl326******</p>
@@ -1419,10 +1435,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the collection of control plane logs. Valid values:</p>
+         * <p>Specifies whether to enable control plane log collection. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Enables control plane log collection.</p>
+         * </li>
+         * <li><p><code>false</code>: Disables control plane log collection.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -1436,7 +1454,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The name of the Log Service project that is used to collect the logs of the control plane.</p>
+         * <p>The Simple Log Service project for control plane log collection.</p>
          * 
          * <strong>example:</strong>
          * <p>mesh-log-cf245a429b6ff4b6e97f20797758*****</p>
@@ -1448,10 +1466,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to use a custom Prometheus instance. Valid values:</p>
+         * <p>Specifies whether to use a self-managed Prometheus system. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Uses a self-managed Prometheus system.</p>
+         * </li>
+         * <li><p><code>false</code>: Does not use a self-managed Prometheus system.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -1465,10 +1485,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to use a self-managed Zipkin system to collect tracing data. Valid values:</p>
+         * <p>Specifies whether to use a self-managed Zipkin system. Valid values:</p>
          * <ul>
-         * <li><code>true</code>: uses a self-managed Zipkin system to collect tracing data.</li>
-         * <li><code>false</code>: uses Alibaba Cloud Tracing Analysis to collect tracing data.</li>
+         * <li><p><code>true</code>: Uses a self-managed Zipkin system.</p>
+         * </li>
+         * <li><p><code>false</code>: Uses Alibaba Cloud Tracing Analysis.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -1482,10 +1504,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the DNS proxy feature. Valid values:</p>
+         * <p>Specifies whether to enable DNS proxy. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Enables DNS proxy.</p>
+         * </li>
+         * <li><p><code>false</code>: Disables DNS proxy.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -1499,10 +1523,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable Dubbo Filter. Valid values:</p>
+         * <p>Specifies whether to enable the Dubbo filter. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Enables the Dubbo filter.</p>
+         * </li>
+         * <li><p><code>false</code>: Disables the Dubbo filter.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -1528,7 +1554,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the ACMG mode for the ASM instance.</p>
+         * <p>Specifies whether to enable the ACMG mode.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1540,7 +1566,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the Ambient Mesh mode for the ASM instance.</p>
+         * <p>Specifies whether to enable the Ambient Mesh mode for the Service Mesh instance.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1552,10 +1578,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the mesh audit feature. To enable this feature, make sure that you have activated <a href="https://sls.console.aliyun.com/">Log Service</a>. Valid values:</p>
+         * <p>Specifies whether to enable mesh audit. To enable this feature, you must first activate <a href="https://sls.console.aliyun.com/">Simple Log Service</a>. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Enables mesh audit.</p>
+         * </li>
+         * <li><p><code>false</code>: Disables mesh audit.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -1569,10 +1597,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the rollback feature for Istio resources. Valid values:</p>
+         * <p>Specifies whether to enable the history version management feature for Istio resources in ASM. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Enables the history version management feature.</p>
+         * </li>
+         * <li><p><code>false</code>: Disables the history version management feature.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -1586,10 +1616,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable Secret Discovery Service (SDS). Valid values:</p>
+         * <p>Specifies whether to enable the Secret Discovery Service (SDS). Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Enables SDS.</p>
+         * </li>
+         * <li><p><code>false</code>: Disables SDS.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -1603,7 +1635,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The IP ranges in CIDR form to be excluded from redirection to the sidecar proxy in the ASM instance.</p>
+         * <p>The IP address ranges that are not allowed to access the proxy.</p>
          * 
          * <strong>example:</strong>
          * <p>100.100.10*.***</p>
@@ -1615,7 +1647,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The inbound ports to be excluded from redirection to the sidecar proxy in the ASM instance. Separate multiple port numbers with commas (,).</p>
+         * <p>A comma-separated list of inbound ports to be excluded.</p>
          * 
          * <strong>example:</strong>
          * <p>80,81</p>
@@ -1627,7 +1659,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The outbound ports to be excluded from redirection to the sidecar proxy in the ASM instance. Separate multiple port numbers with commas (,).</p>
+         * <p>A comma-separated list of outbound ports to be excluded.</p>
          * 
          * <strong>example:</strong>
          * <p>80,81</p>
@@ -1639,10 +1671,10 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The existing CA certificate, which is encoded in Base64. This parameter is used in scenarios where you migrate open source Istio to ASM. It specifies the content of the ca-cert.pem file in the istio-ca-secret secret. The secret is in the istio-system namespace of the Kubernetes cluster where the open source Istio is installed.</p>
+         * <p>The CA certificate in Base64-encoded format. This parameter is typically used to migrate a self-managed Istio cluster to ASM. The value corresponds to the content of the ca-cert.pem file in the istio-ca-secret secret, which is in the istio-system namespace of the self-managed Istio cluster.</p>
          * 
          * <strong>example:</strong>
-         * <p>CA cert content, base64 encoded format.</p>
+         * <p>Ca cert content, base64 encoding format</p>
          */
         public Builder existingCaCert(String existingCaCert) {
             this.putBodyParameter("ExistingCaCert", existingCaCert);
@@ -1651,10 +1683,10 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The existing CA key, which is encoded in Base64. This parameter is used in scenarios where you migrate open source Istio to ASM. It specifies the content of the ca-key.pem file in the istio-ca-secret secret. The secret is in the istio-system namespace of the Kubernetes cluster where the open source Istio is installed.</p>
+         * <p>The CA private key in Base64-encoded format. This parameter is typically used to migrate a self-managed Istio cluster to ASM. The value corresponds to the content of the ca-key.pem file in the istio-ca-secret secret, which is in the istio-system namespace of the self-managed Istio cluster.</p>
          * 
          * <strong>example:</strong>
-         * <p>CA key content, base64 encoded format.</p>
+         * <p>Ca key content, base64 encoding format</p>
          */
         public Builder existingCaKey(String existingCaKey) {
             this.putBodyParameter("ExistingCaKey", existingCaKey);
@@ -1663,10 +1695,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The type of the existing CA certificate. Valid values:</p>
+         * <p>The type of the existing certificate:</p>
          * <ul>
-         * <li>1: Self-signed certificate generated by istiod. The certificate corresponds to the secret named istio-ca-secret in the istio-system namespace. If you use this type of certificate, you must set the <code>ExistingCaCert</code> and <code>ExistingCaKey</code> parameters.</li>
-         * <li>2: Administrator-specified certificate. For more information, see <a href="https://istio.io/latest/docs/tasks/security/cert-management/plugin-ca-cert/">plugin ca cert</a>. In most cases, the certificate corresponds to the secret named cacerts in the istio-system namespace. If you use this type of certificate, you must set the <code>ExisingRootCaCert</code> and <code>ExisingRootCaKey</code> parameters.</li>
+         * <li><p>1: A self-signed certificate of Istiod. This corresponds to the istio-ca-secret secret in the istio-system namespace. If you use this type, you must also provide the <code>ExistingCaCert</code> and <code>ExsitingCaKey</code> parameters.</p>
+         * </li>
+         * <li><p>2: An external certificate of Istiod. For more information, see <a href="https://istio.io/latest/docs/tasks/security/cert-management/plugin-ca-cert/">plugin ca cert</a>. This generally corresponds to the cacerts secret in the istio-system namespace. If you use this type, you must also provide the <code>ExisingRootCaCert</code> and <code>ExisingRootCaKey</code> parameters.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1679,10 +1713,10 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The existing root certificate, which is encoded in Base64.</p>
+         * <p>The existing root certificate.</p>
          * 
          * <strong>example:</strong>
-         * <p>Existing CA cert content, base64 encoded format.</p>
+         * <p>Root certificate content in base64 encoding</p>
          */
         public Builder existingRootCaCert(String existingRootCaCert) {
             this.putBodyParameter("ExistingRootCaCert", existingRootCaCert);
@@ -1691,10 +1725,10 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The private key that corresponds to the root certificate, which is encoded in Base64.</p>
+         * <p>The private key that corresponds to the existing root certificate.</p>
          * 
          * <strong>example:</strong>
-         * <p>Existing CA key content, base64 encoded format.</p>
+         * <p>Root key content, base64 encoding format</p>
          */
         public Builder existingRootCaKey(String existingRootCaKey) {
             this.putBodyParameter("ExistingRootCaKey", existingRootCaKey);
@@ -1705,8 +1739,10 @@ public class CreateServiceMeshRequest extends Request {
         /**
          * <p>Specifies whether to enable gateway configuration filtering. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Enables gateway configuration filtering.</p>
+         * </li>
+         * <li><p><code>false</code>: Disables gateway configuration filtering.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -1720,10 +1756,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable Gateway API. Valid values:</p>
+         * <p>Specifies whether to enable the Gateway API. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Enables the Gateway API.</p>
+         * </li>
+         * <li><p><code>false</code>: Disables the Gateway API.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -1737,10 +1775,10 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>When you create an ASM instance, you can add a cluster to the ASM instance. If you do not specify this parameter, no cluster is added to the ASM instance. The cluster and the ASM instance must be in the same vSwitch of the same VPC and have the same domain name.</p>
+         * <p>When you create a Service Mesh instance, you can add a cluster to the instance. If you do not specify this parameter, no cluster is added. The cluster must be in the same VPC and vSwitch as the Service Mesh instance, and must have the same domain name.</p>
          * 
          * <strong>example:</strong>
-         * <p>ACK cluster id</p>
+         * <p>ACK clusterid</p>
          */
         public Builder guestCluster(String guestCluster) {
             this.putBodyParameter("GuestCluster", guestCluster);
@@ -1749,7 +1787,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The IP ranges in CIDR form for which traffic is to be redirected to the sidecar proxy in the ASM instance.</p>
+         * <p>The IP address ranges that are allowed to access the proxy.</p>
          * 
          * <strong>example:</strong>
          * <ul>
@@ -1763,7 +1801,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The Istio version of the ASM instance.</p>
+         * <p>The Istio version.</p>
          * 
          * <strong>example:</strong>
          * <p>v1.5.4.1-g5960ec40-aliyun</p>
@@ -1775,10 +1813,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the mesh topology feature. To enable this feature, make sure that you have enabled Prometheus monitoring. If Prometheus monitoring is disabled, you must set this parameter to <code>false</code>.`` Valid values:</p>
+         * <p>Specifies whether to enable the mesh topology feature. To enable this feature, you must first enable Prometheus monitoring. If Prometheus monitoring is disabled, this feature is forcibly disabled. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Enables the mesh topology feature.</p>
+         * </li>
+         * <li><p><code>false</code>: Disables the mesh topology feature.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -1792,7 +1832,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The configurations for the access to the nearest instance.</p>
+         * <p>The configurations of locality load balancing.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;failover&quot;:[{&quot;from&quot;:&quot;cn-hangzhou&quot;,&quot;to&quot;:&quot;cn-shanghai&quot;}]}</p>
@@ -1804,10 +1844,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to route traffic to the nearest instance. Valid values:</p>
+         * <p>Specifies whether to enable locality load balancing. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Enables locality load balancing.</p>
+         * </li>
+         * <li><p><code>false</code>: Disables locality load balancing.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -1823,8 +1865,10 @@ public class CreateServiceMeshRequest extends Request {
         /**
          * <p>Specifies whether to enable Microservices Engine (MSE). Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Enables MSE.</p>
+         * </li>
+         * <li><p><code>false</code>: Disables MSE.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -1838,14 +1882,14 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable MultiBuffer-based Transport Layer Security (TLS) acceleration. Valid values:</p>
+         * <p>Specifies whether to enable TLS performance optimization that is based on MultiBuffer. Valid values:</p>
          * <ul>
-         * <li><p><code>true</code></p>
+         * <li><p><code>true</code>: Enables the feature.</p>
          * </li>
-         * <li><p><code>false</code></p>
+         * <li><p><code>false</code>: Disables the feature.</p>
          * </li>
          * </ul>
-         * <p>Default value: <code>true</code></p>
+         * <p>Default value: <code>true</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1857,7 +1901,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The pull-request latency. Default value: 30. Unit: seconds.</p>
+         * <p>The synchronization period of the MultiBuffer enabling status. Default value: <code>30s</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>30s</p>
@@ -1869,10 +1913,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable MySQL Filter. Valid values:</p>
+         * <p>Specifies whether to enable the MySQL filter. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Enables the MySQL filter.</p>
+         * </li>
+         * <li><p><code>false</code>: Disables the MySQL filter.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -1886,7 +1932,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The name of the ASM instance.</p>
+         * <p>The name of the Service Mesh instance.</p>
          * 
          * <strong>example:</strong>
          * <p>mesh1</p>
@@ -1898,7 +1944,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of CPU cores that are available to the OPA container.</p>
+         * <p>The CPU resource limit of the OPA proxy container.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -1910,7 +1956,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The maximum size of the memory that is available to the OPA container. You can specify the parameter value in the standard quantity representation form used by Kubernetes. 1 Mi equals 1,024 KB.</p>
+         * <p>The memory resource limit of the OPA proxy container. You can use the standard Kubernetes memory format. For example, 1 Mi indicates 1024 KB.</p>
          * 
          * <strong>example:</strong>
          * <p>1024Mi</p>
@@ -1922,7 +1968,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The log level of the OPA container.</p>
+         * <p>The log level of the OPA proxy container.</p>
          * 
          * <strong>example:</strong>
          * <p>info</p>
@@ -1934,7 +1980,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The minimum number of CPU cores that are required by the OPA container. You can specify the parameter value in the standard representation form of CPUs in Kubernetes. For example, if you set the value to 1, one CPU core is required.</p>
+         * <p>The CPU resource request of the OPA proxy container. You can use the standard Kubernetes CPU format. For example, 1 indicates one vCPU.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1946,7 +1992,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The minimum size of the memory that is required by the OPA container. You can specify the parameter value in the standard quantity representation form used by Kubernetes. 1 Mi equals 1,024 KB.</p>
+         * <p>The memory resource request of the OPA proxy container. You can use the standard Kubernetes memory format. For example, 1 Mi indicates 1024 KB.</p>
          * 
          * <strong>example:</strong>
          * <p>512Mi</p>
@@ -1958,10 +2004,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the OPA plug-in. Valid values:</p>
+         * <p>Specifies whether to enable OPA. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Enables OPA.</p>
+         * </li>
+         * <li><p><code>false</code>: Disables OPA.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -1975,10 +2023,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to install the Open Policy Agent (OPA) plug-in. Valid values:</p>
+         * <p>Specifies whether to integrate with the Open Policy Agent (OPA) plug-in. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Integrates with the OPA plug-in.</p>
+         * </li>
+         * <li><p><code>false</code>: Does not integrate with the OPA plug-in.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -1992,7 +2042,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The subscription period of the CLB instance. This parameter is valid only if <code>ChargeType</code> is set to <code>PrePay</code>. The value of this parameter indicates the subscription period of the CLB instance. Unit: month. For example, if the subscription period is one year, set this parameter to 12.</p>
+         * <p>This parameter is valid only if you set <code>ChargeType</code> to <code>PrePay</code>. The subscription duration of the SLB instance. Unit: months. If you want to purchase the instance for one year, enter 12.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -2004,7 +2054,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The type of the CLB instance that is bound to Istio Pilot. Valid values: <code>slb.s1.small</code>, <code>slb.s2.small</code>, <code>slb.s2.medium</code>, <code>slb.s3.small</code>, <code>slb.s3.medium</code>, and <code>slb.s3.large</code>.</p>
+         * <p>The specification of the SLB instance that is bound to Istio Pilot of the control plane. Valid values: <code>slb.s1.small</code>, <code>slb.s2.small</code>, <code>slb.s2.medium</code>, <code>slb.s3.small</code>, <code>slb.s3.medium</code>, and <code>slb.s3.large</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>slb.s1.small</p>
@@ -2016,9 +2066,9 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The playground scenario. If you specify this parameter, an ASM playground instance is created. Valid values:</p>
+         * <p>The playground scenario. If you specify this parameter, an ASM playground instance is created. Valid value:</p>
          * <ul>
-         * <li>ewmaLb: the exponentially weighted moving average (EWMA) load balancing algorithm.</li>
+         * <li>ewmaLb: the exponentially weighted moving average (EWMA) load balancing scenario</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2031,7 +2081,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The endpoint of the custom Prometheus instance.</p>
+         * <p>The endpoint of the self-managed Prometheus system.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://prometheus:9090">http://prometheus:9090</a></p>
@@ -2043,7 +2093,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of CPU cores that are available to the proxy container.</p>
+         * <p>The CPU resource limit of the proxy container.</p>
          * 
          * <strong>example:</strong>
          * <p>2000m</p>
@@ -2055,7 +2105,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The maximum size of the memory that is available to the proxy container.</p>
+         * <p>The memory resource limit of the proxy container.</p>
          * 
          * <strong>example:</strong>
          * <p>1024Mi</p>
@@ -2067,7 +2117,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The minimum number of CPU cores that are required by the proxy container.</p>
+         * <p>The CPU resource request of the proxy container.</p>
          * 
          * <strong>example:</strong>
          * <p>100m</p>
@@ -2079,7 +2129,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The minimum size of the memory that is required by the proxy container.</p>
+         * <p>The memory resource request of the proxy container.</p>
          * 
          * <strong>example:</strong>
          * <p>128Mi</p>
@@ -2091,10 +2141,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable Redis Filter. Valid values:</p>
+         * <p>Specifies whether to enable the Redis filter. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Enables the Redis filter.</p>
+         * </li>
+         * <li><p><code>false</code>: Disables the Redis filter.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -2108,7 +2160,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region in which the ASM instance resides.</p>
+         * <p>The ID of the region where the Service Mesh instance resides.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -2121,10 +2173,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Tag of the ASM instance. A tag contains the following information:</p>
+         * <p>The tags to add to the Service Mesh instance. The following information is included:</p>
          * <ul>
-         * <li>key: the name of the tag</li>
-         * <li>value: the value of the tag</li>
+         * <li><p>key: The tag key.</p>
+         * </li>
+         * <li><p>value: The tag value.</p>
+         * </li>
          * </ul>
          */
         public Builder tag(java.util.List<Tag> tag) {
@@ -2134,10 +2188,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable Prometheus monitoring. We recommend that you use Prometheus Service of <a href="https://arms.console.aliyun.com/">Application Real-Time Monitoring Service (ARMS)</a>. Valid values:</p>
+         * <p>Specifies whether to enable Prometheus monitoring. We recommend that you use <a href="https://arms.console.aliyun.com/">Managed Service for Prometheus</a>. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Enables Prometheus monitoring.</p>
+         * </li>
+         * <li><p><code>false</code>: Disables Prometheus monitoring.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -2151,10 +2207,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable Thrift Filter. Valid values:</p>
+         * <p>Specifies whether to enable the Thrift filter. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Enables the Thrift filter.</p>
+         * </li>
+         * <li><p><code>false</code>: Disables the Thrift filter.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -2168,7 +2226,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The sampling percentage of Tracing Analysis.</p>
+         * <p>The tracing sampling percentage.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -2180,10 +2238,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the Tracing Analysis feature. Valid values:</p>
+         * <p>Specifies whether to enable Tracing Analysis. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Enables Tracing Analysis.</p>
+         * </li>
+         * <li><p><code>false</code>: Disables Tracing Analysis.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -2197,7 +2257,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to use an existing CA certificate and private key.</p>
+         * <p>Specifies whether to use an existing certificate authority (CA) certificate and private key.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -2209,7 +2269,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The ID of the vSwitch to which the ASM instance is connected.</p>
+         * <p>The virtual switch ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -2222,7 +2282,7 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The ID of the virtual private cloud (VPC) in which the ASM instance resides.</p>
+         * <p>The virtual private cloud (VPC) ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -2235,10 +2295,12 @@ public class CreateServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable WebAssembly Filter. Valid values:</p>
+         * <p>Specifies whether to enable the WebAssembly filter. Valid values:</p>
          * <ul>
-         * <li><code>true</code></li>
-         * <li><code>false</code></li>
+         * <li><p><code>true</code>: Enables the WebAssembly filter.</p>
+         * </li>
+         * <li><p><code>false</code>: Disables the WebAssembly filter.</p>
+         * </li>
          * </ul>
          * <p>Default value: <code>false</code>.</p>
          * 
@@ -2311,7 +2373,7 @@ public class CreateServiceMeshRequest extends Request {
             } 
 
             /**
-             * <p>The name of the tag.</p>
+             * <p>The tag key.</p>
              * 
              * <strong>example:</strong>
              * <p>env</p>
@@ -2322,7 +2384,7 @@ public class CreateServiceMeshRequest extends Request {
             }
 
             /**
-             * <p>The value of the tag.</p>
+             * <p>The tag value.</p>
              * 
              * <strong>example:</strong>
              * <p>prod</p>

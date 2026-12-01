@@ -107,7 +107,7 @@ public class DescribeVpcsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The maximum number of entries returned on a single page.</p>
+         * <p>The maximum number of records returned by this request</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -118,7 +118,7 @@ public class DescribeVpcsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token that marks the end of the current returned page. If this parameter is empty, it indicates that you have retrieved all the data.</p>
+         * <p>Indicates the position where the current call returns reading to. Empty indicates that all data has been read</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,7 +130,7 @@ public class DescribeVpcsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>Request ID</p>
          * 
          * <strong>example:</strong>
          * <p>BD65C0AD-D3C6-48D3-8D93-38D2015C****</p>
@@ -141,7 +141,7 @@ public class DescribeVpcsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned. By default, this parameter is not returned.</p>
+         * <p>The total amount of data under the current request conditions. This parameter is optional and can be omitted by default</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -152,7 +152,7 @@ public class DescribeVpcsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of VPCs that are available in the specified region.</p>
+         * <p>List of available VPCs in the specified region</p>
          */
         public Builder vpcs(java.util.List<Vpcs> vpcs) {
             this.vpcs = vpcs;
@@ -244,10 +244,10 @@ public class DescribeVpcsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the VPC is the default VPC in the specified region. Valid values:</p>
+             * <p>Whether it is the default VPC for the region, values:</p>
              * <ul>
-             * <li><code>true</code>: yes</li>
-             * <li><code>false</code>: no</li>
+             * <li><code>true</code>: Default VPC</li>
+             * <li><code>false</code>: Not the default VPC</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -259,10 +259,10 @@ public class DescribeVpcsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the VPC. Valid values:</p>
+             * <p>The status of the VPC, values:</p>
              * <ul>
-             * <li><code>Pending</code>: The VPC is being configured.</li>
-             * <li><code>Available</code>: The VPC is available for use.</li>
+             * <li><code>Pending</code>: Configuring</li>
+             * <li><code>Available</code>: Available</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -274,7 +274,7 @@ public class DescribeVpcsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of a VPC.</p>
+             * <p>The ID of the VPC</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-bp1qkf2o3xmqc2519****</p>
@@ -285,7 +285,7 @@ public class DescribeVpcsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the VPC.</p>
+             * <p>VPC name</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-test</p>

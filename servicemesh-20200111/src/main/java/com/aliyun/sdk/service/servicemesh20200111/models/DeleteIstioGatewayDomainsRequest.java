@@ -130,7 +130,7 @@ public class DeleteIstioGatewayDomainsRequest extends Request {
         } 
 
         /**
-         * <p>The domain names of the one or more hosts that are exposed by the ASM gateway. Separate multiple domain names with commas (,).</p>
+         * <p>One or more hosts exposed by the gateway. Separate multiple hosts with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>example.com,demo.com</p>
@@ -154,7 +154,7 @@ public class DeleteIstioGatewayDomainsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of Istio gateways to query.</p>
+         * <p>The maximum number of gateway resources to query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -166,7 +166,7 @@ public class DeleteIstioGatewayDomainsRequest extends Request {
         }
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The namespace.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -190,7 +190,7 @@ public class DeleteIstioGatewayDomainsRequest extends Request {
         }
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The ID of the Service Mesh instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

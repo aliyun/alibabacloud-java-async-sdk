@@ -67,7 +67,7 @@ public class DescribeGuestClusterPodsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of the names of the queried pods.</p>
+         * <p>The list of pod names in the Kubernetes cluster.</p>
          */
         public Builder podList(java.util.List<String> podList) {
             this.podList = podList;

@@ -86,7 +86,7 @@ public class DescribeNamespaceScopeSidecarConfigRequest extends Request {
         }
 
         /**
-         * <p>The ID of the ASM instance.</p>
+         * <p>The Service Mesh (ASM) instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

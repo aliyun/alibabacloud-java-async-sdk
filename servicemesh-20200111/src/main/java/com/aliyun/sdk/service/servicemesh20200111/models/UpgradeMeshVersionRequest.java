@@ -74,7 +74,7 @@ public class UpgradeMeshVersionRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to perform a precheck. Default value: false. If this parameter is set to true, this call only checks whether the current ASM instance meets the upgrade conditions and does not actually perform an upgrade.</p>
+         * <p>Specifies whether to perform a precheck. The default value is false. If this parameter is set to true, this operation checks whether the Service Mesh instance can be upgraded but does not perform the upgrade.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -86,7 +86,7 @@ public class UpgradeMeshVersionRequest extends Request {
         }
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The ID of the ASM instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

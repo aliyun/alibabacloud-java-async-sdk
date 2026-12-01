@@ -144,7 +144,7 @@ public class UpdateSwimLaneGroupRequest extends Request {
         } 
 
         /**
-         * <p>The name of the baseline lane in the lane group if the lane group is in permissive mode. This parameter is valid only for a lane group in permissive mode.</p>
+         * <p>The name of the baseline swim lane for the group. This parameter is used only if the group operates in loose mode.</p>
          * 
          * <strong>example:</strong>
          * <p>s1</p>
@@ -156,7 +156,7 @@ public class UpdateSwimLaneGroupRequest extends Request {
         }
 
         /**
-         * <p>The name of the lane group.</p>
+         * <p>The name of the swim lane group.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -168,10 +168,12 @@ public class UpdateSwimLaneGroupRequest extends Request {
         }
 
         /**
-         * <p>The policy used to route requests among multiple lanes in a lane group. Valid values:</p>
+         * <p>The policy for routing requests to the swim lanes in the group. Valid values:</p>
          * <ul>
-         * <li>weighted: a weight-based request routing policy. Requests are matched based on uniform rules and then routed to different lanes in a lane group at a specified ratio.</li>
-         * <li>rule-based: a rule-based request routing policy. Each lane is configured with request routing rules. Only requests that match the request routing rules of a specific lane are routed to the lane.</li>
+         * <li><p><code>weighted</code>: Specifies a weight-based routing policy. Requests that match a single, group-wide routing rule are routed to different swim lanes based on specified weights.</p>
+         * </li>
+         * <li><p><code>rule-based</code>: Specifies a rule-based routing policy. Each swim lane has its own routing rule. A request is forwarded to a swim lane only if it matches that swim lane&quot;s routing rule.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -184,7 +186,7 @@ public class UpdateSwimLaneGroupRequest extends Request {
         }
 
         /**
-         * ServiceLevelFallbackTarget.
+         * <p>This parameter is not in use.</p>
          */
         public Builder serviceLevelFallbackTarget(String serviceLevelFallbackTarget) {
             this.putBodyParameter("ServiceLevelFallbackTarget", serviceLevelFallbackTarget);
@@ -193,11 +195,11 @@ public class UpdateSwimLaneGroupRequest extends Request {
         }
 
         /**
-         * <p>The Service Mesh (ASM) instance ID.</p>
+         * <p>The ID of the Service Mesh instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>c1234567890abcdef1234567890abcdef</p>
          */
         public Builder serviceMeshId(String serviceMeshId) {
             this.putBodyParameter("ServiceMeshId", serviceMeshId);
@@ -206,7 +208,7 @@ public class UpdateSwimLaneGroupRequest extends Request {
         }
 
         /**
-         * <p>A list of services associated with the lane group.</p>
+         * <p>The list of services associated with the swim lane group.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mocka&quot;,&quot;sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockb&quot;,&quot;sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockc&quot;]</p>
@@ -218,7 +220,7 @@ public class UpdateSwimLaneGroupRequest extends Request {
         }
 
         /**
-         * <p>The weight-based request routing rules for a lane group. You can specify this parameter only when the IngressRoutingStrategy parameter is set to weighted.</p>
+         * <p>The routing rule for the entire swim lane group. This parameter is used when the group&quot;s routing policy is <code>weighted</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;Domains&quot;:[&quot;*&quot;],&quot;MatchRequests&quot;:[{&quot;URI&quot;:{&quot;MatchingMode&quot;:&quot;exact&quot;,&quot;MatchingContent&quot;:&quot;/mock&quot;},&quot;Headers&quot;:[{&quot;Name&quot;:&quot;test&quot;,&quot;MatchingMode&quot;:&quot;exact&quot;,&quot;MatchingContent&quot;:&quot;yes&quot;}]}]}</p>

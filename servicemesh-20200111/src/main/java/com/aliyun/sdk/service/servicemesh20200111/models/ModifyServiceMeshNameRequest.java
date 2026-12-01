@@ -75,7 +75,7 @@ public class ModifyServiceMeshNameRequest extends Request {
         } 
 
         /**
-         * <p>The new name of the ASM instance.</p>
+         * <p>The new name of the Service Mesh instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class ModifyServiceMeshNameRequest extends Request {
         }
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The ID of the Service Mesh instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

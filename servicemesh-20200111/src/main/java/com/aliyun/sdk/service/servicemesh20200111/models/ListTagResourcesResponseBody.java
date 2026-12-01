@@ -80,7 +80,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists.</p>
+         * <p>The token that is used to retrieve the next page of results. If this parameter is empty, all results have been returned.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -102,7 +102,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the queried clusters and tags.</p>
+         * <p>Information about the queried instances and their tags.</p>
          */
         public Builder tagResources(java.util.List<TagResources> tagResources) {
             this.tagResources = tagResources;
@@ -194,10 +194,10 @@ public class ListTagResourcesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the ASM instance.</p>
+             * <p>The ID of the Service Mesh instance.</p>
              * 
              * <strong>example:</strong>
-             * <p>863c333b-9a8e-4b53-a13f-52a979362431</p>
+             * <p>863c333b-9a8e-4b53-a13f-52a97936****</p>
              */
             public Builder resourceId(String resourceId) {
                 this.resourceId = resourceId;
@@ -205,7 +205,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource type. Set the value to <code>servicemesh</code>.</p>
+             * <p>The resource type. The value is <code>servicemesh</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>servicemesh</p>

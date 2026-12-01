@@ -67,7 +67,7 @@ public class GetVmAppMeshInfoResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response parameters.</p>
+         * <p>The returned information.</p>
          * 
          * <strong>example:</strong>
          * <p>...</p>
@@ -78,7 +78,7 @@ public class GetVmAppMeshInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>9522f7c9-63a1-4603-b850-37d12a****</p>

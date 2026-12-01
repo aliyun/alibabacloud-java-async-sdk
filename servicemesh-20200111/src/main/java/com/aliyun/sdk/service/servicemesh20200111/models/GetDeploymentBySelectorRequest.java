@@ -133,7 +133,7 @@ public class GetDeploymentBySelectorRequest extends Request {
          * <p>The name of the cluster.</p>
          * 
          * <strong>example:</strong>
-         * <p>cbe80a56d07ed45818b4d39273e23****</p>
+         * <p>cbe80a56d07ed45818b4d39273e234688</p>
          */
         public Builder guestCluster(String guestCluster) {
             this.putBodyParameter("GuestCluster", guestCluster);
@@ -142,7 +142,7 @@ public class GetDeploymentBySelectorRequest extends Request {
         }
 
         /**
-         * <p>The label selector information.</p>
+         * <p>The label selector.</p>
          */
         public Builder labelSelector(java.util.Map<String, String> labelSelector) {
             String labelSelectorShrink = shrink(labelSelector, "LabelSelector", "json");
@@ -152,7 +152,7 @@ public class GetDeploymentBySelectorRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of returned data entries.</p>
+         * <p>The maximum number of entries to return.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -164,10 +164,10 @@ public class GetDeploymentBySelectorRequest extends Request {
         }
 
         /**
-         * <p>The marker of data queried last time.</p>
+         * <p>The pagination token that is returned from the previous query.</p>
          * 
          * <strong>example:</strong>
-         * <p>eyJ2IjoibWV0YS5rOHMuaW8vdjEiLCJydiI6NzgxODk3MCwic3RhcnQiOiJuZ2lueDQ1N1x1MDAw****</p>
+         * <p>eyJ2IjoibWV0YS5rOHMuaW8vdjEiLCJydiI6NzgxODk3MCwic3RhcnQiOiJuZ2lueDQ1N1x1MDAwMCJ9</p>
          */
         public Builder mark(String mark) {
             this.putBodyParameter("Mark", mark);
@@ -188,11 +188,11 @@ public class GetDeploymentBySelectorRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Alibaba Cloud Service Mesh (ASM) instance.</p>
+         * <p>The ID of the Service Mesh instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>ce9fc65def2aa4c918747b9360fbd****</p>
+         * <p>ce9fc65def2aa4c918747b9360fbda737</p>
          */
         public Builder serviceMeshId(String serviceMeshId) {
             this.putBodyParameter("ServiceMeshId", serviceMeshId);

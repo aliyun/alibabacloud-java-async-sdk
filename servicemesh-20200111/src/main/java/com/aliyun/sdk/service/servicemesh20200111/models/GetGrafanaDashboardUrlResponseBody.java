@@ -67,7 +67,7 @@ public class GetGrafanaDashboardUrlResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The information about the dashboard.</p>
+         * <p>The dashboard information.</p>
          */
         public Builder dashboards(java.util.List<Dashboards> dashboards) {
             this.dashboards = dashboards;

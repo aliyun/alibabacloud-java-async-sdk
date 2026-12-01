@@ -260,7 +260,7 @@ public class CreateWaypointRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the cluster on the data plane.</p>
+         * <p>The ID of the data plane cluster.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -285,7 +285,7 @@ public class CreateWaypointRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of waypoint proxy pods when HPA is enabled.</p>
+         * <p>The maximum number of replicas for HPA.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -297,7 +297,7 @@ public class CreateWaypointRequest extends Request {
         }
 
         /**
-         * <p>The minimum number of waypoint proxy pods when HPA is enabled.</p>
+         * <p>The minimum number of replicas for HPA.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -309,7 +309,7 @@ public class CreateWaypointRequest extends Request {
         }
 
         /**
-         * <p>The expected CPU utilization when HPA is enabled.</p>
+         * <p>The target CPU utilization for HPA.</p>
          * 
          * <strong>example:</strong>
          * <p>93</p>
@@ -321,7 +321,7 @@ public class CreateWaypointRequest extends Request {
         }
 
         /**
-         * <p>The expected memory usage when HPA is enabled.</p>
+         * <p>The target memory usage for HPA.</p>
          * 
          * <strong>example:</strong>
          * <p>91</p>
@@ -333,7 +333,7 @@ public class CreateWaypointRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of CPU cores that are available to the waypoint proxy pods.</p>
+         * <p>The CPU limit for the waypoint pod.</p>
          * 
          * <strong>example:</strong>
          * <p>2000m</p>
@@ -345,7 +345,7 @@ public class CreateWaypointRequest extends Request {
         }
 
         /**
-         * <p>The maximum size of the memory that is available to the waypoint proxy pods.</p>
+         * <p>The memory limit for the waypoint pod.</p>
          * 
          * <strong>example:</strong>
          * <p>1024Mi</p>
@@ -370,7 +370,7 @@ public class CreateWaypointRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to deploy waypoint proxy pods based on Elastic Container Instance (ECI).</p>
+         * <p>Specifies whether to preferentially schedule the waypoint to Elastic Container Instance (ECI) nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -382,7 +382,7 @@ public class CreateWaypointRequest extends Request {
         }
 
         /**
-         * <p>The number of waypoint proxy pods.</p>
+         * <p>The number of replicas for the waypoint pod.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -394,7 +394,7 @@ public class CreateWaypointRequest extends Request {
         }
 
         /**
-         * <p>The number of CPU cores requested by the waypoint proxy pods.</p>
+         * <p>The CPU resources requested for the waypoint pod.</p>
          * 
          * <strong>example:</strong>
          * <p>100m</p>
@@ -406,7 +406,7 @@ public class CreateWaypointRequest extends Request {
         }
 
         /**
-         * <p>The size of the memory requested by the waypoint proxy pods.</p>
+         * <p>The memory resources requested for the waypoint pod.</p>
          * 
          * <strong>example:</strong>
          * <p>128Mi</p>
@@ -418,7 +418,7 @@ public class CreateWaypointRequest extends Request {
         }
 
         /**
-         * <p>The service account on which the waypoint proxy takes effect. If you do not specify this parameter, the waypoint proxy takes effect for the entire namespace.</p>
+         * <p>The service account for the waypoint. If this parameter is empty, the waypoint applies to the entire namespace.</p>
          * 
          * <strong>example:</strong>
          * <p>bookinfo-productpage</p>
@@ -430,7 +430,7 @@ public class CreateWaypointRequest extends Request {
         }
 
         /**
-         * <p>The Service Mesh (ASM) instance ID.</p>
+         * <p>The ID of the Service Mesh (ASM) instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

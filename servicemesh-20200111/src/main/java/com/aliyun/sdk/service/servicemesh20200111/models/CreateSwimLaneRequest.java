@@ -130,7 +130,7 @@ public class CreateSwimLaneRequest extends Request {
         } 
 
         /**
-         * <p>The name of the lane group.</p>
+         * <p>The name of the swimlane group.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -142,7 +142,7 @@ public class CreateSwimLaneRequest extends Request {
         }
 
         /**
-         * <p>The label key of the associated service workload. Set the value to <code>ASM_TRAFFIC_TAG</code>.</p>
+         * <p>The label of the workload. The value is fixed to <code>ASM_TRAFFIC_TAG</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>ASM_TRAFFIC_TAG</p>
@@ -154,7 +154,7 @@ public class CreateSwimLaneRequest extends Request {
         }
 
         /**
-         * <p>The label value of the associated service workload.``</p>
+         * <p>The value of the <code>ASM_TRAFFIC_TAG</code> label for the service workload.</p>
          * 
          * <strong>example:</strong>
          * <p>v3</p>
@@ -166,11 +166,11 @@ public class CreateSwimLaneRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Service Mesh (ASM) instance.</p>
+         * <p>The Service Mesh (ASM) instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>c1234567890abcdef1234567890abcdef</p>
          */
         public Builder serviceMeshId(String serviceMeshId) {
             this.putBodyParameter("ServiceMeshId", serviceMeshId);
@@ -179,7 +179,7 @@ public class CreateSwimLaneRequest extends Request {
         }
 
         /**
-         * <p>The list of services associated with the lane. The value is a JSON array. The format of a single service is <code>$Cluster name/$Cluster ID/$Namespace/$Service name</code>.</p>
+         * <p>The list of services to associate with the swimlane. The value is a JSON array. The format for a single service is <code>$ClusterName/$ClusterID/$Namespace/$ServiceName</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mocka&quot;,&quot;sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockb&quot;,&quot;sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockc&quot;]</p>
@@ -191,7 +191,7 @@ public class CreateSwimLaneRequest extends Request {
         }
 
         /**
-         * <p>The name of the lane.</p>
+         * <p>The name of the swimlane.</p>
          * 
          * <strong>example:</strong>
          * <p>s3</p>

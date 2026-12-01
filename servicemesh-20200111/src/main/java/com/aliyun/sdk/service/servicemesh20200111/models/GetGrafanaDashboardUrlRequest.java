@@ -90,7 +90,7 @@ public class GetGrafanaDashboardUrlRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the Container Service for Kubernetes (ACK) or ACK Serverless cluster.</p>
+         * <p>The ID of the ACK or ASK cluster.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -103,7 +103,7 @@ public class GetGrafanaDashboardUrlRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Service Mesh (ASM) instance.</p>
+         * <p>The service mesh ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

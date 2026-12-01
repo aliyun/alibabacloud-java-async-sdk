@@ -78,7 +78,7 @@ public class GetVmMetaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The metadata that is required to add a non-containerized application to the ASM instance.</p>
+         * <p>The metadata required for adding a VM to the mesh.</p>
          */
         public Builder vmMetaInfo(VmMetaInfo vmMetaInfo) {
             this.vmMetaInfo = vmMetaInfo;
@@ -157,7 +157,7 @@ public class GetVmMetaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The content of the EnvoyEnv file.</p>
+             * <p>The content of the EnvoyEnv configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>....</p>
@@ -179,7 +179,7 @@ public class GetVmMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The content of the Token file.</p>
+             * <p>The content of the token.</p>
              * 
              * <strong>example:</strong>
              * <p>....</p>

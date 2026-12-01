@@ -118,10 +118,12 @@ public class UntagResourcesRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to delete all tags. This parameter takes effect only when the TagKey.N parameter is not specified. Valid values:</p>
+         * <p>Specifies whether to remove all tags. This parameter is valid only when you leave TagKey.N empty. Valid values:</p>
          * <ul>
-         * <li>true</li>
-         * <li>false</li>
+         * <li><p>true: Remove all tags.</p>
+         * </li>
+         * <li><p>false: Do not remove all tags.</p>
+         * </li>
          * </ul>
          * <p>Default value: false.</p>
          * 
@@ -135,7 +137,7 @@ public class UntagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the ASM instance.</p>
+         * <p>The ID of the region where the Service Mesh instance is located.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -148,7 +150,7 @@ public class UntagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the ASM instances.</p>
+         * <p>The IDs of the Service Mesh instances.</p>
          * <p>This parameter is required.</p>
          */
         public Builder resourceId(java.util.List<String> resourceId) {
@@ -158,7 +160,7 @@ public class UntagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The resource type. Set the value to <code>servicemesh</code>.</p>
+         * <p>A required parameter. The value must be <code>servicemesh</code>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

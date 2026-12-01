@@ -67,7 +67,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The namespace-level sidecar configurations.</p>
+         * <p>The Sidecar Proxy configurations for the namespace.</p>
          */
         public Builder configPatches(ConfigPatches configPatches) {
             this.configPatches = configPatches;
@@ -157,7 +157,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The prefixes of the custom Envoy statistics that are reported by the sidecar proxy.</p>
+             * <p>The prefixes for the metrics to be included in Envoy monitoring.</p>
              */
             public Builder inclusionPrefixes(java.util.List<String> inclusionPrefixes) {
                 this.inclusionPrefixes = inclusionPrefixes;
@@ -165,7 +165,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The regular expressions for specifying the custom Envoy statistics that are reported by the sidecar proxy.</p>
+             * <p>The regular expressions for including metrics in Envoy monitoring.</p>
              */
             public Builder inclusionRegexps(java.util.List<String> inclusionRegexps) {
                 this.inclusionRegexps = inclusionRegexps;
@@ -173,7 +173,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The suffixes of the custom Envoy statistics that are reported by the sidecar proxy.</p>
+             * <p>The suffixes for the metrics to be included in Envoy monitoring.</p>
              */
             public Builder inclusionSuffixes(java.util.List<String> inclusionSuffixes) {
                 this.inclusionSuffixes = inclusionSuffixes;
@@ -227,7 +227,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the SMC-R optimization feature is enabled. The SMC-R optimization feature uses Alibaba Cloud Linux 3 and elastic remote direct memory access (eRDMA) network devices, which optimizes cross-node communication.</p>
+             * <p>Enables or disables SMC-R optimization. SMC-R improves cross-node communication performance and requires Alibaba Cloud Linux 3 and an elastic Remote Direct Memory Access (eRDMA) network device on the node.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -310,7 +310,10 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * ContainerRef.
+             * <p>The baseline container for calculating sidecar resources.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>app</p>
              */
             public Builder containerRef(String containerRef) {
                 this.containerRef = containerRef;
@@ -318,7 +321,10 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceCalculationStrategy.
+             * <p>The calculation strategy for sidecar resources.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PercentageRef</p>
              */
             public Builder resourceCalculationStrategy(String resourceCalculationStrategy) {
                 this.resourceCalculationStrategy = resourceCalculationStrategy;
@@ -326,7 +332,10 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * ResourcePercentage.
+             * <p>The resource percentage for the sidecar.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
              */
             public Builder resourcePercentage(Integer resourcePercentage) {
                 this.resourcePercentage = resourcePercentage;
@@ -393,10 +402,12 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The maximum size of reclaimed ACK resources that are available to the sidecar proxy container. This configuration item indicates the maximum size of resources that are available to the sidecar proxy container in a pod labeled with <code>koordinator.sh/qosClass</code>. The object can contain the following two types of keys, which indicate two types of resources:</p>
+             * <p>The resource limits for the sidecar proxy container, specified as ACK dynamic overcommitment resources. These settings apply when the pod has the ACK dynamic overcommitment label <code>labelkoordinator.sh/qosClass</code>. The object can contain keys for the following resource types:</p>
              * <ul>
-             * <li><code>kubernetes.io/batch-cpu</code>: CPU resources that can be dynamically overcommitted. Unit: millicore.</li>
-             * <li><code>kubernetes.io/batch-memory</code>: memory resources that can be dynamically overcommitted.</li>
+             * <li><p><code>kubernetes.io/batch-cpu</code>: The CPU resources of the ACK overcommitment type. Unit: millicores.</p>
+             * </li>
+             * <li><p><code>kubernetes.io/batch-memory</code>: The memory resources of the ACK overcommitment type.</p>
+             * </li>
              * </ul>
              */
             public Builder limits(java.util.Map<String, String> limits) {
@@ -405,10 +416,12 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum size of reclaimed ACK resources that the sidecar proxy container needs to use at runtime. This configuration item indicates the minimum size of reclaimed ACK resources for the sidecar proxy container in a pod labeled with <code>koordinator.sh/qosClass</code>. The object can contain the following two types of keys, which indicate two types of resources:</p>
+             * <p>The resource requests for the sidecar proxy container, specified as ACK dynamic overcommitment resources. These settings apply when the pod has the ACK dynamic overcommitment label <code>labelkoordinator.sh/qosClass</code>. The object can contain keys for the following resource types:</p>
              * <ul>
-             * <li><code>kubernetes.io/batch-cpu</code>: CPU resources that can be dynamically overcommitted. Unit: millicore.</li>
-             * <li><code>kubernetes.io/batch-memory</code>: memory resources that can be dynamically overcommitted.</li>
+             * <li><p><code>kubernetes.io/batch-cpu</code>: The CPU resources of the ACK overcommitment type. Unit: millicores.</p>
+             * </li>
+             * <li><p><code>kubernetes.io/batch-memory</code>: The memory resources of the ACK overcommitment type.</p>
+             * </li>
              * </ul>
              */
             public Builder requests(java.util.Map<String, String> requests) {
@@ -476,10 +489,12 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The maximum size of reclaimed ACK resources that are available to the istio-init container. This configuration item indicates the maximum size of resources that are available to the istio-init container in a pod labeled with <code>koordinator.sh/qosClass</code>. The object can contain the following two types of keys, which indicate two types of resources:</p>
+             * <p>The resource limits for the sidecar proxy init container, specified as ACK dynamic overcommitment resources. These settings apply when the pod has the ACK dynamic overcommitment label <code>labelkoordinator.sh/qosClass</code>. The object can contain keys for the following resource types:</p>
              * <ul>
-             * <li><code>kubernetes.io/batch-cpu</code>: CPU resources that can be dynamically overcommitted. Unit: millicore.</li>
-             * <li><code>kubernetes.io/batch-memory</code>: memory resources that can be dynamically overcommitted.</li>
+             * <li><p><code>kubernetes.io/batch-cpu</code>: The CPU resources of the ACK overcommitment type. Unit: millicores.</p>
+             * </li>
+             * <li><p><code>kubernetes.io/batch-memory</code>: The memory resources of the ACK overcommitment type.</p>
+             * </li>
              * </ul>
              */
             public Builder limits(java.util.Map<String, String> limits) {
@@ -488,10 +503,12 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum size of reclaimed ACK resources that the istio-init container needs to use at runtime. This configuration item indicates the minimum size of reclaimed ACK resources for the istio-init container in a pod labeled with <code>koordinator.sh/qosClass</code>. The object can contain the following two types of keys, which indicate two types of resources:</p>
+             * <p>The resource requests for the sidecar proxy init container, specified as ACK dynamic overcommitment resources. These settings apply when the pod has the ACK dynamic overcommitment label <code>labelkoordinator.sh/qosClass</code>. The object can contain keys for the following resource types:</p>
              * <ul>
-             * <li><code>kubernetes.io/batch-cpu</code>: CPU resources that can be dynamically overcommitted. Unit: millicore.</li>
-             * <li><code>kubernetes.io/batch-memory</code>: memory resources that can be dynamically overcommitted.</li>
+             * <li><p><code>kubernetes.io/batch-cpu</code>: The CPU resources of the ACK overcommitment type. Unit: millicores.</p>
+             * </li>
+             * <li><p><code>kubernetes.io/batch-memory</code>: The memory resources of the ACK overcommitment type.</p>
+             * </li>
              * </ul>
              */
             public Builder requests(java.util.Map<String, String> requests) {
@@ -559,7 +576,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The maximum number of CPU cores.</p>
+             * <p>The CPU resource limit.</p>
              * 
              * <strong>example:</strong>
              * <p>2000 m</p>
@@ -570,7 +587,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum size of the memory.</p>
+             * <p>The memory resource limit.</p>
              * 
              * <strong>example:</strong>
              * <p>50 Mi</p>
@@ -640,7 +657,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The minimum number of CPU cores.</p>
+             * <p>The CPU resource request.</p>
              * 
              * <strong>example:</strong>
              * <p>60 m</p>
@@ -651,7 +668,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum size of the memory.</p>
+             * <p>The memory resource request.</p>
              * 
              * <strong>example:</strong>
              * <p>30 Mi</p>
@@ -721,7 +738,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The maximum number of CPU cores.</p>
+             * <p>The CPU resource limit.</p>
              * 
              * <strong>example:</strong>
              * <p>2000 m</p>
@@ -732,7 +749,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum size of the memory.</p>
+             * <p>The memory resource limit.</p>
              * 
              * <strong>example:</strong>
              * <p>50 Mi</p>
@@ -802,7 +819,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The minimum number of CPU cores.</p>
+             * <p>The CPU resource request.</p>
              * 
              * <strong>example:</strong>
              * <p>60 m</p>
@@ -813,7 +830,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum size of the memory.</p>
+             * <p>The Memory Resource Request.</p>
              * 
              * <strong>example:</strong>
              * <p>30 Mi</p>
@@ -896,11 +913,14 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The custom tags added to reported spans. The key of a tag is of the string type. The value of a tag is in the JSON format. A custom tag can belong to one of the following types:</p>
+             * <p>The custom tags to add to reported traces. The key is the custom tag name. The value is a JSON object that defines how to obtain the tag&quot;s value. You can source the value in one of the following ways:</p>
              * <ul>
-             * <li><code>literal</code>: The tag value is a fixed value in the JSON format. This tag must contain the <code>value</code> field that specifies a literal. Example: <code>{&quot;value&quot;:&quot;test&quot;}</code>.</li>
-             * <li><code>header</code>: The tag value is a request header in the JSON format. This tag must contain the <code>name</code> field and the <code>defaultValue</code> field. The name field indicates the name of the request header. The defaultValue field indicates the default value that is used when no request header is available. Example: <code>{&quot;name&quot;:&quot;test&quot;,&quot;defaultValue&quot;:&quot;test&quot;}</code>.</li>
-             * <li><code>environment</code>: The tag value is an environment variable in the JSON format. This tag must contain the <code>name</code> field and the <code>defaultValue</code> field. The name field indicates the name of the environment variable. The defaultValue field indicates the environment variable that is used when no environment variable is available. Example: <code>{&quot;name&quot;:&quot;test&quot;,&quot;defaultValue&quot;:&quot;test&quot;}</code>.</li>
+             * <li><p><code>literal</code>: The tag has a static value. The JSON object must contain a <code>value</code> field to specify the literal value. For example: <code>{&quot;value&quot;:&quot;test&quot;}</code>.</p>
+             * </li>
+             * <li><p><code>header</code>: The tag takes its value from a request header. The JSON object must contain <code>name</code> and <code>defaultValue</code> fields. The <code>name</code> field specifies the name of the request header, and the <code>defaultValue</code> field provides a fallback value. For example: <code>{&quot;name&quot;:&quot;test&quot;,&quot;defaultValue&quot;:&quot;test&quot;}</code>.</p>
+             * </li>
+             * <li><p><code>environment</code>: The tag takes its value from an environment variable. The JSON object must contain <code>name</code> and <code>defaultValue</code> fields. The <code>name</code> field specifies the name of the environment variable, and the <code>defaultValue</code> field provides a fallback value. For example: <code>{&quot;name&quot;:&quot;test&quot;,&quot;defaultValue&quot;:&quot;test&quot;}</code>.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -912,7 +932,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum tag length.</p>
+             * <p>The maximum length of the tracing tag.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -923,7 +943,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sampling rate.</p>
+             * <p>The sampling rate for tracing.</p>
              * 
              * <strong>example:</strong>
              * <p>99.8</p>
@@ -1357,7 +1377,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of worker threads to run in the istio-proxy container.</p>
+             * <p>The number of worker threads for the istio-proxy.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -1368,10 +1388,12 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the core dump feature is enabled for the sidecar proxy containers. Valid values:</p>
+             * <p>Specifies whether to enable core dump for the sidecar proxy container. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Enables core dump.</p>
+             * </li>
+             * <li><p><code>false</code>: Disables core dump.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1383,7 +1405,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The inbound ports to be excluded from redirection to the sidecar proxy in the ASM instance.</p>
+             * <p>The inbound traffic ports to exclude from sidecar proxy interception.</p>
              * 
              * <strong>example:</strong>
              * <p>82</p>
@@ -1394,7 +1416,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The outbound IP ranges in CIDR form to be excluded from redirection to the sidecar proxy in the ASM instance.</p>
+             * <p>The outbound traffic IP ranges to exclude from sidecar proxy interception.</p>
              * 
              * <strong>example:</strong>
              * <p>192.168.1.3/31</p>
@@ -1405,7 +1427,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The outbound ports to be excluded from redirection to the sidecar proxy in the ASM instance.</p>
+             * <p>The outbound traffic ports to exclude from sidecar proxy interception.</p>
              * 
              * <strong>example:</strong>
              * <p>81</p>
@@ -1416,10 +1438,12 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether applications can be started only after the istio-proxy container starts. Valid values:</p>
+             * <p>Specifies whether the application container should wait for the istio-proxy container to be ready before starting. Valid values:</p>
              * <ul>
-             * <li><code>true</code>: Applications can be started only after the istio-proxy container starts.</li>
-             * <li><code>false</code>: Applications can be started before the istio-proxy container starts.</li>
+             * <li><p><code>true</code>: Wait for the istio-proxy container to be ready.</p>
+             * </li>
+             * <li><p><code>false</code>: Do not wait for the istio-proxy container to be ready.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1431,7 +1455,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The inbound ports for which traffic is to be redirected to the sidecar proxy in the ASM instance.</p>
+             * <p>The inbound traffic ports to include in sidecar proxy interception.</p>
              * 
              * <strong>example:</strong>
              * <p>83</p>
@@ -1442,7 +1466,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The outbound IP ranges in CIDR form for which traffic is to be redirected to the sidecar proxy in the ASM instance.</p>
+             * <p>The outbound traffic IP ranges to include in sidecar proxy interception.</p>
              * 
              * <strong>example:</strong>
              * <p>192.168.1.4/31</p>
@@ -1453,7 +1477,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The outbound ports for which traffic is to be redirected to the sidecar proxy in the ASM instance.</p>
+             * <p>The outbound traffic ports to include in sidecar proxy interception.</p>
              * 
              * <strong>example:</strong>
              * <p>84</p>
@@ -1464,10 +1488,12 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mode in which the sidecar proxy intercepts inbound traffic. Valid values:</p>
+             * <p>The traffic interception mode for the sidecar. Valid values:</p>
              * <ul>
-             * <li><code>REDIRECT</code> (default): In this mode, source IP addresses are lost during traffic redirection to the sidecar proxy.</li>
-             * <li><code>TPROXY</code>: In this mode, both the source and destination IP addresses and ports are preserved.</li>
+             * <li><p><code>REDIRECT</code>: The default mode. The sidecar proxy uses iptables redirection to intercept traffic.</p>
+             * </li>
+             * <li><p><code>TPROXY</code>: The transparent proxy mode. The sidecar proxy uses TPROXY to intercept traffic.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1479,10 +1505,12 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the Domain Name System (DNS) proxy feature is enabled. Valid values:</p>
+             * <p>Specifies whether to enable the DNS proxy feature. Valid values:</p>
              * <ul>
-             * <li><code>true</code></li>
-             * <li><code>false</code></li>
+             * <li><p><code>true</code>: Enables the DNS proxy feature.</p>
+             * </li>
+             * <li><p><code>false</code>: Disables the DNS proxy feature.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1494,7 +1522,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The JSON string that describes the lifecycle of the sidecar proxy.</p>
+             * <p>The lifecycle of the sidecar proxy, defined as a JSON string.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;postStart&quot;:{&quot;exec&quot;:{&quot;command&quot;:[&quot;pilot-agent&quot;,&quot;wait&quot;]}},&quot;preStop&quot;:{&quot;exec&quot;:{&quot;command&quot;:[&quot;/bin/sh&quot;,&quot;-c&quot;,&quot;sleep 15&quot;]}}}</p>
@@ -1516,10 +1544,12 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the privileged mode is enabled in the security context of the sidecar proxy containers. Valid values:</p>
+             * <p>Specifies whether to run the sidecar proxy container in privileged mode. Valid values:</p>
              * <ul>
-             * <li><code>true</code>: The privileged mode is enabled, that is, the sidecar proxy containers run in privileged mode.</li>
-             * <li><code>false</code>: The privileged mode is not enabled.</li>
+             * <li><p><code>true</code>: The sidecar proxy container runs in privileged mode.</p>
+             * </li>
+             * <li><p><code>false</code>: The sidecar proxy container does not run in privileged mode.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1531,7 +1561,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * ProxyMetadata.
+             * <p>Additional environment variables for the sidecar proxy. The keys are the variable names and the values are their corresponding values.</p>
              */
             public Builder proxyMetadata(java.util.Map<String, String> proxyMetadata) {
                 this.proxyMetadata = proxyMetadata;
@@ -1539,7 +1569,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom Envoy statistics that are reported by the sidecar proxy.</p>
+             * <p>The metrics for Envoy monitoring.</p>
              */
             public Builder proxyStatsMatcher(ProxyStatsMatcher proxyStatsMatcher) {
                 this.proxyStatsMatcher = proxyStatsMatcher;
@@ -1547,7 +1577,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of readiness check failures required before marking a sidecar proxy container as not ready.</p>
+             * <p>The number of consecutive failed readiness probes before the sidecar proxy container is marked as not ready.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -1558,7 +1588,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of time to wait before the first readiness check of a sidecar proxy container is performed. Unit: seconds.</p>
+             * <p>The delay in seconds before the first readiness probe is run on the sidecar proxy container.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -1569,7 +1599,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The interval between two readiness checks of a sidecar proxy container. Unit: seconds.</p>
+             * <p>The interval in seconds between readiness probes for the sidecar proxy container.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -1580,7 +1610,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates the runtime parameters of Envoy proxy processes in the sidecar proxy container.</p>
+             * <p>The runtime parameters for the Envoy proxy.</p>
              */
             public Builder runtimeValues(java.util.Map<String, String> runtimeValues) {
                 this.runtimeValues = runtimeValues;
@@ -1588,7 +1618,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of the Shared Memory Communications over Remote Direct Memory Access (SMC-R) optimization feature.</p>
+             * <p>The configurations for SMC-R optimization.</p>
              */
             public Builder SMCConfiguration(SMCConfiguration SMCConfiguration) {
                 this.SMCConfiguration = SMCConfiguration;
@@ -1596,7 +1626,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * ScaledSidecarResource.
+             * <p>The settings for dynamically scaling sidecar resources based on a specified percentage.</p>
              */
             public Builder scaledSidecarResource(ScaledSidecarResource scaledSidecarResource) {
                 this.scaledSidecarResource = scaledSidecarResource;
@@ -1604,7 +1634,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum size of reclaimed ACK resources that are available to the sidecar proxy container. This configuration item indicates the maximum size of resources that are available to the sidecar proxy container in a pod labeled with <code>koordinator.sh/qosClass</code>.</p>
+             * <p>The resource settings for the sidecar proxy container, specified as ACK dynamic overcommitment resources. These settings are used when the pod has the ACK dynamic overcommitment label <code>labelkoordinator.sh/qosClass</code>.</p>
              */
             public Builder sidecarProxyAckSloResource(SidecarProxyAckSloResource sidecarProxyAckSloResource) {
                 this.sidecarProxyAckSloResource = sidecarProxyAckSloResource;
@@ -1612,7 +1642,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reclaimed Container Service for Kubernetes (ACK) resources for the istio-init container. This configuration item indicates the resources of the istio-init container in a pod labeled with <code>koordinator.sh/qosClass</code>. Reclaimed ACK resources are resources that can be dynamically overcommitted.</p>
+             * <p>The resource limit and resource request for the sidecar proxy init container, specified as ACK (Alibaba Cloud Container Service for Kubernetes) dynamic overcommitment resources. These settings apply if the pod has the ACK dynamic overcommitment label <code>labelkoordinator.sh/qosClass</code>.</p>
              */
             public Builder sidecarProxyInitAckSloResource(SidecarProxyInitAckSloResource sidecarProxyInitAckSloResource) {
                 this.sidecarProxyInitAckSloResource = sidecarProxyInitAckSloResource;
@@ -1620,7 +1650,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum size of resources that are available to the istio-init container in the pod into which the sidecar proxy is injected. The istio-init container is used in this topic.</p>
+             * <p>The resource limits for the sidecar proxy init container.</p>
              */
             public Builder sidecarProxyInitResourceLimit(SidecarProxyInitResourceLimit sidecarProxyInitResourceLimit) {
                 this.sidecarProxyInitResourceLimit = sidecarProxyInitResourceLimit;
@@ -1628,7 +1658,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum size of resources that are required by the istio-init container.</p>
+             * <p>The resource requests for the sidecar proxy init container.</p>
              */
             public Builder sidecarProxyInitResourceRequest(SidecarProxyInitResourceRequest sidecarProxyInitResourceRequest) {
                 this.sidecarProxyInitResourceRequest = sidecarProxyInitResourceRequest;
@@ -1636,7 +1666,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum size of resources that are available to the sidecar proxy container.</p>
+             * <p>The resource limits for the sidecar proxy container.</p>
              */
             public Builder sidecarProxyResourceLimit(SidecarProxyResourceLimit sidecarProxyResourceLimit) {
                 this.sidecarProxyResourceLimit = sidecarProxyResourceLimit;
@@ -1644,7 +1674,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum size of resources that are required by the sidecar proxy container.</p>
+             * <p>The resource requests for the sidecar proxy container.</p>
              */
             public Builder sidecarProxyResourceRequest(SidecarProxyResourceRequest sidecarProxyResourceRequest) {
                 this.sidecarProxyResourceRequest = sidecarProxyResourceRequest;
@@ -1652,7 +1682,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum period of time allowed for connections to complete on sidecar proxy shutdown.</p>
+             * <p>The termination drain duration for the sidecar proxy.</p>
              * 
              * <strong>example:</strong>
              * <p>6s</p>
@@ -1663,7 +1693,7 @@ public class DescribeNamespaceScopeSidecarConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom configurations of Tracing Analysis.</p>
+             * <p>The custom tracing configurations.</p>
              */
             public Builder tracing(Tracing tracing) {
                 this.tracing = tracing;

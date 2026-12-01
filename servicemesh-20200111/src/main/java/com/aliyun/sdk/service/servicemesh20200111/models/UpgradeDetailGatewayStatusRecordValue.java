@@ -80,14 +80,20 @@ public class UpgradeDetailGatewayStatusRecordValue extends TeaModel {
         } 
 
         /**
-         * <p>The upgrade status of the ingress gateway. Valid values:</p>
+         * <p>The upgrade status of the ASM gateway. Valid values:</p>
          * <ul>
-         * <li><code>upgrading</code>: The ingress gateway is being upgraded.</li>
-         * <li><code>pending</code>: The ingress gateway waits to be upgraded.</li>
-         * <li><code>finished</code>: The ingress gateway upgrade is complete.</li>
-         * <li><code>notStart</code>: The ingress gateway upgrade does not start.</li>
-         * <li><code>failed</code>: The ingress gateway upgrade fails.</li>
-         * <li><code>unknown</code>: The upgrade status of the ingress gateway is unknown.</li>
+         * <li><p><code>upgrading</code>: The gateway is being upgraded.</p>
+         * </li>
+         * <li><p><code>pending</code>: The upgrade is pending.</p>
+         * </li>
+         * <li><p><code>finished</code>: The upgrade is complete.</p>
+         * </li>
+         * <li><p><code>notStart</code>: The upgrade has not started.</p>
+         * </li>
+         * <li><p><code>failed</code>: The upgrade failed.</p>
+         * </li>
+         * <li><p><code>unknown</code>: The status is unknown.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -99,7 +105,7 @@ public class UpgradeDetailGatewayStatusRecordValue extends TeaModel {
         }
 
         /**
-         * <p>Additional status information of the ingress gateway.</p>
+         * <p>The additional status information about the ASM gateway.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -110,7 +116,7 @@ public class UpgradeDetailGatewayStatusRecordValue extends TeaModel {
         }
 
         /**
-         * <p>The version of the ingress gateway.</p>
+         * <p>The version of the ASM gateway.</p>
          * 
          * <strong>example:</strong>
          * <p>1.9.7</p>

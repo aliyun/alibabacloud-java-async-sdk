@@ -67,7 +67,7 @@ public class DescribeCensResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of Kubernetes clusters that are added to the same ASM instance but are in different VPCs and are not connected by using a Cloud Enterprise Network (CEN) instance.</p>
+         * <p>A list of Kubernetes clusters that are added to the same service mesh but are in different VPCs and are not connected through Cloud Enterprise Network (CEN).</p>
          */
         public Builder clusters(java.util.List<String> clusters) {
             this.clusters = clusters;
@@ -75,7 +75,7 @@ public class DescribeCensResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>BD65C0AD-D3C6-48D3-8D93-38D2015C****</p>

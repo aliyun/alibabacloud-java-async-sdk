@@ -57,7 +57,7 @@ public class CreateSwimLaneResponseBody extends TeaModel {
          * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>12345678-1234-4abc-8def-1234567890ab</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

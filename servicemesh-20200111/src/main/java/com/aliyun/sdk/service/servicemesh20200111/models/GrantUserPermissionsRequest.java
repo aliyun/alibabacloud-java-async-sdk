@@ -87,12 +87,16 @@ public class GrantUserPermissionsRequest extends Request {
         } 
 
         /**
-         * <p>The permissions that are granted to an entity. The content is a string that consists of JSON arrays. You must specify all permissions that you want to grant to an entity. You can add or remove permissions by modifying the content. Field definition of the sample code:</p>
+         * <p>The list of permissions. The value is a JSON array string. You must pass all permissions. To add a permission, add an item to the list. To delete a permission, remove the item from the list. The following list describes the fields in the example value:</p>
          * <ul>
-         * <li><code>IsCustom</code>: a parameter that is required by the system. Set the value to <code>true</code>.</li>
-         * <li><code>Cluster</code>: the ID of the Service Mesh (ASM) instance.</li>
-         * <li><code>RoleName</code>: the name of the permissions. Valid values: <code>istio-admin</code>, <code>istio-ops</code>, and <code>istio-readonly</code>. A value of istio-admin indicates the permissions of ASM administrators. A value of istio-ops indicates the permissions of ASM restricted users. A value of istio-readonly indicates the read-only permissions.</li>
-         * <li><code>IsRamRole</code>: the entity to which you want to grant the permissions. To grant the permissions to a RAM role, set the value to <code>true</code>. Otherwise, set the value to <code>false</code>.</li>
+         * <li><p><code>IsCustom</code>: A required parameter. The value is fixed to <code>true</code>.</p>
+         * </li>
+         * <li><p><code>Cluster</code>: The ID of the service mesh instance.</p>
+         * </li>
+         * <li><p><code>RoleName</code>: The name of the permission. Valid values: <code>istio-admin</code>, <code>istio-ops</code>, and <code>istio-readonly</code>. These values correspond to the administrator, mesh resource administrator, and read-only permissions, respectively.</p>
+         * </li>
+         * <li><p><code>IsRamRole</code>: The entity to which the permissions are granted. Set the value to <code>true</code> if the entity is a RAM role. Otherwise, set the value to <code>false</code>.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -117,7 +121,7 @@ public class GrantUserPermissionsRequest extends Request {
         }
 
         /**
-         * <p>The IDs of RAM users or RAM roles. You can grant permissions to multiple users at a time.</p>
+         * <p>A list of RAM user or RAM role IDs. You can grant permissions to multiple users at a time.</p>
          */
         public Builder subAccountUserIds(java.util.List<String> subAccountUserIds) {
             String subAccountUserIdsShrink = shrink(subAccountUserIds, "SubAccountUserIds", "json");

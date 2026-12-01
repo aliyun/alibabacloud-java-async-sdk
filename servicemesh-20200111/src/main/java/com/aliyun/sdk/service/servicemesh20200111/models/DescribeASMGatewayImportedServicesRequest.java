@@ -100,7 +100,7 @@ public class DescribeASMGatewayImportedServicesRequest extends Request {
         }
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The ID of the ASM instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -113,7 +113,7 @@ public class DescribeASMGatewayImportedServicesRequest extends Request {
         }
 
         /**
-         * <p>The namespace in which the services reside.</p>
+         * <p>The namespace where the service resides.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>

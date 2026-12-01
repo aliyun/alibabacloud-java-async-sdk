@@ -78,7 +78,7 @@ public class GetSwimLaneListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The swimlanes.</p>
+         * <p>A list of swimlanes.</p>
          */
         public Builder swimLaneList(java.util.List<SwimLaneList> swimLaneList) {
             this.swimLaneList = swimLaneList;
@@ -235,7 +235,7 @@ public class GetSwimLaneListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of a lane group.</p>
+             * <p>The name of the swimlane group.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -246,7 +246,7 @@ public class GetSwimLaneListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The request routing rules.</p>
+             * <p>The traffic routing rule.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;Domains&quot;:[&quot;<em>&quot;],&quot;RouteName&quot;:&quot;r1&quot;,&quot;MatchRequest&quot;:{&quot;Headers&quot;:[{&quot;Name&quot;:&quot;x-asm-prefer-tag&quot;,&quot;MatchingMode&quot;:&quot;exact&quot;,&quot;MatchingContent&quot;:&quot;s1&quot;}],&quot;URI&quot;:{&quot;MatchingMode&quot;:&quot;exact&quot;,&quot;MatchingContent&quot;:&quot;/mock&quot;}},&quot;RouteDestinations&quot;:[{&quot;Destination&quot;:{&quot;Host&quot;:&quot;mocka.default.svc.cluster.local&quot;,&quot;Subset&quot;:&quot;s1&quot;}}]},{&quot;Domains&quot;:[&quot;</em>&quot;],&quot;RouteName&quot;:&quot;hello&quot;,&quot;MatchRequest&quot;:{&quot;Headers&quot;:[{&quot;Name&quot;:&quot;x-asm-prefer-tag&quot;,&quot;MatchingMode&quot;:&quot;exact&quot;,&quot;MatchingContent&quot;:&quot;s1&quot;}],&quot;URI&quot;:{&quot;MatchingMode&quot;:&quot;exact&quot;,&quot;MatchingContent&quot;:&quot;/mocktest&quot;}},&quot;RouteDestinations&quot;:[{&quot;Destination&quot;:{&quot;Host&quot;:&quot;mocka.default.svc.cluster.local&quot;,&quot;Subset&quot;:&quot;s1&quot;}}]}]</p>
@@ -268,7 +268,7 @@ public class GetSwimLaneListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The label key of the associated service workload. The value is fixed as <code>ASM_TRAFFIC_TAG</code>.</p>
+             * <p>The label key for the associated service workload. The value is fixed to <code>ASM_TRAFFIC_TAG</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>ASM_TRAFFIC_TAG</p>
@@ -279,7 +279,7 @@ public class GetSwimLaneListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The label value of the associated service workload. The value is fixed as <code>ASM_TRAFFIC_TAG</code>.</p>
+             * <p>The value of the <code>ASM_TRAFFIC_TAG </code>label.</p>
              * 
              * <strong>example:</strong>
              * <p>v1</p>
@@ -290,7 +290,7 @@ public class GetSwimLaneListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the lane.</p>
+             * <p>The name of the swimlane.</p>
              * 
              * <strong>example:</strong>
              * <p>s1</p>
@@ -301,7 +301,7 @@ public class GetSwimLaneListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Services associated with the lane.</p>
+             * <p>A list of associated services.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mocka&quot;,&quot;sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockb&quot;,&quot;sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockc&quot;]</p>
@@ -312,7 +312,7 @@ public class GetSwimLaneListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The verification messages of the lane group. If the service does not exist in the lane group, the verification message is displayed in the verification messages of the lane group.</p>
+             * <p>A list of validation messages for the swimlane. If an issue occurs, such as a service in the swimlane group not existing, this list displays the corresponding validation information. If the configuration is successful and takes effect, `null` is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;code&quot;:&quot;CODE_UNEFFECTED_SWIMLANE_LABEL&quot;,&quot;level&quot;:&quot;warning&quot;,&quot;message&quot;:&quot;The label selector defined in the ASMSwimLane has no effect on any workload instance.&quot;}]</p>
@@ -323,7 +323,7 @@ public class GetSwimLaneListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is returned only when the IngressRoutingStrategy parameter is set to weighted. This parameter indicates the domain name of Services in each lane and the request routing weight. The value of this parameter is a serialized JSON string.</p>
+             * <p>This parameter is available when the traffic routing policy of the swimlane group is `weighted`. The value is a JSON-serialized string that specifies the ingress service domain name and traffic weight for the swimlane.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;RouteDestination&quot;:{&quot;Host&quot;:&quot;mocka.default.svc.cluster.local&quot;,&quot;Subset&quot;:&quot;s1&quot;},&quot;Weight&quot;:40}</p>

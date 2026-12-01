@@ -90,7 +90,7 @@ public class DescribeGuestClusterPodsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the Kubernetes cluster that is added to the ASM instance.</p>
+         * <p>The ID of the Kubernetes cluster that is added to the service mesh.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class DescribeGuestClusterPodsRequest extends Request {
         }
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The service mesh ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

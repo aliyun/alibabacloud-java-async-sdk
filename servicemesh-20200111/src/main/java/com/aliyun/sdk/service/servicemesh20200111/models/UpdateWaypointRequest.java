@@ -261,7 +261,7 @@ public class UpdateWaypointRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the cluster on the data plane.</p>
+         * <p>The ID of the data plane cluster.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -286,7 +286,7 @@ public class UpdateWaypointRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of waypoint proxy pods when HPA is enabled.</p>
+         * <p>The maximum number of replicas for HPA.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -298,7 +298,7 @@ public class UpdateWaypointRequest extends Request {
         }
 
         /**
-         * <p>The minimum number of waypoint proxy pods when HPA is enabled.</p>
+         * <p>The minimum number of replicas for HPA.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -310,7 +310,7 @@ public class UpdateWaypointRequest extends Request {
         }
 
         /**
-         * <p>The expected CPU utilization when HPA is enabled.</p>
+         * <p>The target CPU utilization for HPA.</p>
          * 
          * <strong>example:</strong>
          * <p>91</p>
@@ -322,7 +322,7 @@ public class UpdateWaypointRequest extends Request {
         }
 
         /**
-         * <p>The expected memory usage when HPA is enabled.</p>
+         * <p>The target memory usage for HPA.</p>
          * 
          * <strong>example:</strong>
          * <p>89</p>
@@ -334,7 +334,7 @@ public class UpdateWaypointRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of CPU cores that are available to the waypoint proxy pods.</p>
+         * <p>The CPU resource limit for the Waypoint pod.</p>
          * 
          * <strong>example:</strong>
          * <p>2000m</p>
@@ -346,7 +346,7 @@ public class UpdateWaypointRequest extends Request {
         }
 
         /**
-         * <p>The maximum size of the memory that is available to the waypoint proxy pods.</p>
+         * <p>The memory resource limit for the Waypoint pod.</p>
          * 
          * <strong>example:</strong>
          * <p>1024Mi</p>
@@ -358,7 +358,7 @@ public class UpdateWaypointRequest extends Request {
         }
 
         /**
-         * <p>Waypoint名称。</p>
+         * <p>The name of the Waypoint.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -384,7 +384,7 @@ public class UpdateWaypointRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to deploy waypoint proxy pods based on Elastic Container Instance (ECI).</p>
+         * <p>Specifies whether to preferentially schedule pods to Elastic Container Instance (ECI) nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -396,7 +396,7 @@ public class UpdateWaypointRequest extends Request {
         }
 
         /**
-         * <p>The number of waypoint proxy pods.</p>
+         * <p>The number of replicas for the Waypoint pod.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -408,7 +408,7 @@ public class UpdateWaypointRequest extends Request {
         }
 
         /**
-         * <p>The number of CPU cores requested by the waypoint proxy pods.</p>
+         * <p>The CPU resources requested by the Waypoint pod.</p>
          * 
          * <strong>example:</strong>
          * <p>100m</p>
@@ -420,7 +420,7 @@ public class UpdateWaypointRequest extends Request {
         }
 
         /**
-         * <p>The size of the memory requested by the waypoint proxy pods.</p>
+         * <p>The memory resources requested by the Waypoint pod.</p>
          * 
          * <strong>example:</strong>
          * <p>128Mi</p>
@@ -432,7 +432,7 @@ public class UpdateWaypointRequest extends Request {
         }
 
         /**
-         * <p>The Service Mesh (ASM) instance ID.</p>
+         * <p>The ID of the Service Mesh instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

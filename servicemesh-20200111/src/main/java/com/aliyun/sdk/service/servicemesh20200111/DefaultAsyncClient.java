@@ -30,7 +30,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         this.product = "servicemesh";
         this.version = "2020-01-11";
         this.endpointRule = "central";
-        this.endpointMap = new java.util.HashMap<>();
+        this.endpointMap = CommonUtil.buildMap(
+            new TeaPair("us-west-1", "servicemesh.us-west-1.aliyuncs.com"),
+            new TeaPair("us-east-1", "servicemesh.us-east-1.aliyuncs.com")
+        );
         this.REQUEST = TeaRequest.create().setProduct(product).setEndpointRule(endpointRule).setEndpointMap(endpointMap).setVersion(version);
     }
 
@@ -671,6 +674,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Use DescribeASMSidecarExpectedVersion to query the expected version of a sidecar in the Service Mesh (ASM) data plane. For example, say a Pod has a v1.11 sidecar. You then upgrade the Service Mesh (ASM) instance to v1.12 but do not restart the Pod. Although the sidecar continues to run its actual version (v1.11), the DescribeASMSidecarExpectedVersion API returns the expected version: v1.12.</p>
+     * 
      * @param request the request parameters of DescribeNamespaceScopeSidecarConfig  DescribeNamespaceScopeSidecarConfigRequest
      * @return DescribeNamespaceScopeSidecarConfigResponse
      */
@@ -1123,6 +1129,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>You can call the <strong>DescribeASMSidecarExpectedVersion</strong> API to query the <strong>expected version</strong> of sidecars in the ASM <strong>data plane</strong>. For example, if a sidecar is injected with version v1.11 prior to an ASM upgrade, and the ASM instance is then upgraded to v1.12, the <strong>actual version</strong> of the sidecar will remain v1.11 as long as the Pod is not restarted. However, invoking this API will return v1.12 as the expected version.</p>
+     * 
      * @param request the request parameters of GetSwimLaneGroupList  GetSwimLaneGroupListRequest
      * @return GetSwimLaneGroupListResponse
      */
@@ -1324,7 +1333,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing methods of Simple Log Service. For more information, visit the <a href="https://www.alibabacloud.com/zh/pricing-calculator?_p_lc=1%5C&spm=a2796.7960336.3034855210.1.44e6b91aaSp2M7#/commodity/vm_intl">pricing page</a>.</p>
+     * <p>Before you call this operation, make sure you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product?spm=5176.10695662.1119587.4.194c6a67rcPWQH#/sls/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/pricing-calculator?_p_lc=1%5C&spm=a2796.7960336.3034855210.1.44e6b91aaSp2M7#/commodity/vm_intl">pricing</a> of SLS.</p>
      * 
      * @param request the request parameters of ReActivateAudit  ReActivateAuditRequest
      * @return ReActivateAuditResponse
@@ -1669,6 +1678,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Call the DescribeASMSidecarExpectedVersion API to query the expected version of a sidecar proxy on the Service Mesh (ASM) data plane. For example, after an ASM instance is upgraded to v1.12, the actual version of a v1.11 sidecar proxy remains v1.11 until its pod is restarted. However, a call to the DescribeASMSidecarExpectedVersion API returns the new expected version, v1.12.</p>
+     * 
      * @param request the request parameters of UpdateSwimLaneGroup  UpdateSwimLaneGroupRequest
      * @return UpdateSwimLaneGroupResponse
      */

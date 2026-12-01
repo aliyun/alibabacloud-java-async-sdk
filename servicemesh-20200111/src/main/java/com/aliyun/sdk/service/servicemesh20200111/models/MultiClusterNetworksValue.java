@@ -93,7 +93,10 @@ public class MultiClusterNetworksValue extends TeaModel {
         } 
 
         /**
-         * Network.
+         * <p>The name of the network partition.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>network1</p>
          */
         public Builder network(String network) {
             this.network = network;
@@ -101,7 +104,14 @@ public class MultiClusterNetworksValue extends TeaModel {
         }
 
         /**
-         * EnableGateway.
+         * <p>Specifies whether to enable the east-west gateway for the cluster.</p>
+         * <ul>
+         * <li>true: The east-west gateway is enabled.</li>
+         * <li>false: The east-west gateway is disabled.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder enableGateway(Boolean enableGateway) {
             this.enableGateway = enableGateway;
@@ -109,7 +119,10 @@ public class MultiClusterNetworksValue extends TeaModel {
         }
 
         /**
-         * CustomGatewayAddress.
+         * <p>The custom endpoint of the east-west gateway. The value must be in the `ip:port` format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>8.16x.1x.1x:15443</p>
          */
         public Builder customGatewayAddress(String customGatewayAddress) {
             this.customGatewayAddress = customGatewayAddress;
@@ -117,7 +130,10 @@ public class MultiClusterNetworksValue extends TeaModel {
         }
 
         /**
-         * GatewayName.
+         * <p>The name of the east-west gateway that provides cross-cluster access.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>asm-cross-network-ccb37ff104***</p>
          */
         public Builder gatewayName(String gatewayName) {
             this.gatewayName = gatewayName;

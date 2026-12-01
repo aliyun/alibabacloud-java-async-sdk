@@ -67,7 +67,7 @@ public class DescribeClusterPrometheusResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The public endpoint of the Prometheus service that is used to monitor a cluster in the ASM instance.</p>
+         * <p>The public endpoint of Prometheus.</p>
          * 
          * <strong>example:</strong>
          * <p>p.com</p>

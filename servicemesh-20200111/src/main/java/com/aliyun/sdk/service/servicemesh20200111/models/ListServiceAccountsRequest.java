@@ -89,7 +89,7 @@ public class ListServiceAccountsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the cluster on the data plane.</p>
+         * <p>The ID of the data plane cluster.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -114,7 +114,7 @@ public class ListServiceAccountsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Service Mesh (ASM) instance.</p>
+         * <p>The ID of the service mesh.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

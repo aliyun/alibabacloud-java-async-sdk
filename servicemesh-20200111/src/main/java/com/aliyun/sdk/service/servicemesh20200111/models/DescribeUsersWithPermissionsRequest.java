@@ -60,10 +60,12 @@ public class DescribeUsersWithPermissionsRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to query the IDs of all RAM users or RAM roles to which an RBAC role is assigned. Valid values:</p>
+         * <p>Specifies whether to list the IDs of RAM users or RAM roles. Valid values:</p>
          * <ul>
-         * <li><code>SubUser</code>: Query the IDs of all RAM users to which an RBAC role is assigned.</li>
-         * <li><code>RamRole</code>: Query the IDs of all RAM roles to which an RBAC role is assigned.</li>
+         * <li><p><code>SubUser</code>: Lists the IDs of RAM users.</p>
+         * </li>
+         * <li><p><code>RamRole</code>: Lists the IDs of RAM roles.</p>
+         * </li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

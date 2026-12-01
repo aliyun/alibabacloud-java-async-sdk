@@ -60,7 +60,7 @@ public class DescribeUserPermissionsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of a RAM user or RAM role.</p>
+         * <p>The ID of the RAM user or RAM role.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

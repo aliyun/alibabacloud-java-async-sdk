@@ -75,7 +75,7 @@ public class RemoveVMFromServiceMeshRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the ECS instance.</p>
+         * <p>The virtual machine ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class RemoveVMFromServiceMeshRequest extends Request {
         }
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The service mesh ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

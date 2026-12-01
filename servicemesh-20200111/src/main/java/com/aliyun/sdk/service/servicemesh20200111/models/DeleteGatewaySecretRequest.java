@@ -100,7 +100,7 @@ public class DeleteGatewaySecretRequest extends Request {
         }
 
         /**
-         * <p>The name of the secret.</p>
+         * <p>The name of the key.</p>
          * 
          * <strong>example:</strong>
          * <p>bookinfo-secret</p>
@@ -112,7 +112,7 @@ public class DeleteGatewaySecretRequest extends Request {
         }
 
         /**
-         * <p>The ASM instance ID.</p>
+         * <p>The ID of the Service Mesh (ASM) instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

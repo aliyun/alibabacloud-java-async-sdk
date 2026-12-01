@@ -80,7 +80,7 @@ public class DescribeServiceMeshClustersResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The queried clusters.</p>
+         * <p>A list of clusters.</p>
          */
         public Builder clusters(java.util.List<Clusters> clusters) {
             this.clusters = clusters;
@@ -88,7 +88,7 @@ public class DescribeServiceMeshClustersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of ACK clusters in the current Region.</p>
+         * <p>The total number of container service clusters in the current region.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -359,7 +359,7 @@ public class DescribeServiceMeshClustersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cluster type.</p>
+             * <p>The type of the cluster.</p>
              * 
              * <strong>example:</strong>
              * <p>Ask</p>
@@ -381,7 +381,7 @@ public class DescribeServiceMeshClustersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message about the cluster.</p>
+             * <p>The error message returned if the cluster is in an abnormal state.</p>
              * 
              * <strong>example:</strong>
              * <p>fail</p>
@@ -392,13 +392,18 @@ public class DescribeServiceMeshClustersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates that the cluster is available or the reason why the cluster cannot be added to the ASM instance. Valid values:</p>
+             * <p>The reason why the data plane cluster cannot be added to the ASM instance. Valid values:</p>
              * <ul>
-             * <li><code>0</code>: The cluster can be added to the ASM instance.</li>
-             * <li><code>1</code>: The cluster cannot be added to the ASM instance because you do not have administrator permissions on the cluster.</li>
-             * <li><code>2</code>: The cluster cannot be added to the ASM instance because the cluster and the ASM instance reside in different VPCs between which no private connections are built.</li>
-             * <li><code>3</code>: The CIDR block of the cluster conflicts with that of the ASM instance.</li>
-             * <li><code>4</code>: The cluster has a namespace that is named istio-system.</li>
+             * <li><p><code>0</code>: The cluster is normal and can be added.</p>
+             * </li>
+             * <li><p><code>1</code>: You do not have the administrative permissions on the cluster.</p>
+             * </li>
+             * <li><p><code>2</code>: The cluster and the service mesh are in different VPCs, and no Cloud Enterprise Network (CEN) instance is used to connect them.</p>
+             * </li>
+             * <li><p><code>3</code>: The CIDR block of the cluster conflicts with that of the service mesh.</p>
+             * </li>
+             * <li><p><code>4</code>: The cluster has a namespace named istio-system.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -410,7 +415,7 @@ public class DescribeServiceMeshClustersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reason why the cluster on the data plane cannot be added to the ASM instance. The value is a JSON string in the following format:</p>
+             * <p>The detailed reason why the data plane cluster cannot be added to the ASM instance. The value is a JSON string in the following format:</p>
              * <pre><code>[
              *   {
              *     &quot;cluster&quot;: &quot;cdd55bd6e054b4c6ca18ec02614******&quot;,
@@ -424,14 +429,19 @@ public class DescribeServiceMeshClustersResponseBody extends TeaModel {
              *   }
              * ]
              * </code></pre>
-             * <p>In the preceding example, the CIDR block <code>172.16.0.0/24</code> of the pod in the <code>cdd55bd6e054b4c6ca18ec02614******</code> cluster conflicts with the CIDR block <code>172.16.0.0/24</code> of the pod in the <code>cfa37fdf7cb1641e1976f8293ac******</code> cluster.</p>
-             * <p>Valid values of the <code>object</code> parameter:</p>
+             * <p>The preceding example indicates that the pod CIDR block <code>172.16.0.0/24</code> of the cluster <code>cdd55bd6e054b4c6ca18ec02614******</code> conflicts with the pod CIDR block <code>172.16.0.0/24</code> of the cluster <code>cfa37fdf7cb1641e1976f8293ac******</code>.</p>
+             * <p>Valid values of <code>object</code>:</p>
              * <ul>
-             * <li><code>Pod</code></li>
-             * <li><code>Service</code></li>
-             * <li><code>VSwitch</code></li>
-             * <li><code>VPC</code></li>
-             * <li><code>VPC CIDR</code></li>
+             * <li><p><code>Pod</code></p>
+             * </li>
+             * <li><p><code>Service</code></p>
+             * </li>
+             * <li><p><code>VSwitch</code></p>
+             * </li>
+             * <li><p><code>VPC</code></p>
+             * </li>
+             * <li><p><code>VPC CIDR</code></p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -454,7 +464,7 @@ public class DescribeServiceMeshClustersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the region in which the cluster resides.</p>
+             * <p>The ID of the region where the cluster resides.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -465,7 +475,7 @@ public class DescribeServiceMeshClustersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ASM instance ID.</p>
+             * <p>The service mesh ID.</p>
              * 
              * <strong>example:</strong>
              * <p>cb8963379255149cb98c8686f274x****</p>
@@ -476,7 +486,7 @@ public class DescribeServiceMeshClustersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the security group.</p>
+             * <p>The security group ID.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-bp197668l6iupljy****</p>
@@ -487,13 +497,18 @@ public class DescribeServiceMeshClustersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The state of the cluster. Valid values:</p>
+             * <p>The status of the cluster. Valid values:</p>
              * <ul>
-             * <li><code>running</code>: The cluster is running.</li>
-             * <li><code>starting</code>: The cluster is starting.</li>
-             * <li><code>stopping</code>: The cluster is being stopped.</li>
-             * <li><code>stopped</code>: The cluster is stopped.</li>
-             * <li><code>failed</code>: The cluster fails to be run.</li>
+             * <li><p><code>running</code>: The cluster is running.</p>
+             * </li>
+             * <li><p><code>starting </code>: The cluster is being started.</p>
+             * </li>
+             * <li><p><code>stopping </code>: The cluster is being stopped.</p>
+             * </li>
+             * <li><p><code>stopped</code>: The cluster is stopped.</p>
+             * </li>
+             * <li><p><code>failed</code>: The cluster is in the failed state.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -527,7 +542,7 @@ public class DescribeServiceMeshClustersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the virtual private cloud (VPC).</p>
+             * <p>The virtual private cloud (VPC) ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-8vbrwmt95b4zf6wf7****</p>

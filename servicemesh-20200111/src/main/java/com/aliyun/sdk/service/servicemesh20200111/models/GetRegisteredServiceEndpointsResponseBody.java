@@ -80,7 +80,7 @@ public class GetRegisteredServiceEndpointsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The name of the registered service.</p>
+         * <p>A list of detailed information about the service endpoints.</p>
          */
         public Builder endPointSlice(EndPointSlice endPointSlice) {
             this.endPointSlice = endPointSlice;
@@ -88,7 +88,10 @@ public class GetRegisteredServiceEndpointsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>31d3a0f0-07ed-4f6e-9004-1804498c****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -96,7 +99,7 @@ public class GetRegisteredServiceEndpointsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The IP address of the registered service.</p>
+         * <p>A list of service endpoint information.</p>
          */
         public Builder serviceEndpoints(java.util.List<ServiceEndpoints> serviceEndpoints) {
             this.serviceEndpoints = serviceEndpoints;
@@ -214,7 +217,7 @@ public class GetRegisteredServiceEndpointsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The port of the registered service.</p>
+             * <p>The endpoint of the service.</p>
              * 
              * <strong>example:</strong>
              * <p><code>127.2.**.**</code></p>
@@ -225,7 +228,7 @@ public class GetRegisteredServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the region in which the registered service resides.</p>
+             * <p>The endpoint of the service.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://www.demo.com">www.demo.com</a></p>
@@ -236,7 +239,7 @@ public class GetRegisteredServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP address of the registered service.</p>
+             * <p>The pod name.</p>
              * 
              * <strong>example:</strong>
              * <p>provider-v1-8c86b6898-h***</p>
@@ -247,7 +250,7 @@ public class GetRegisteredServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The host name of the registered service.</p>
+             * <p>A list of ports.</p>
              */
             public Builder ports(java.util.List<Integer> ports) {
                 this.ports = ports;
@@ -255,11 +258,7 @@ public class GetRegisteredServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether sidecar proxies are injected. Valid values:</p>
-             * <ul>
-             * <li><code>true</code>: yes</li>
-             * <li><code>false</code>: no</li>
-             * </ul>
+             * <p>The region ID.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -270,7 +269,13 @@ public class GetRegisteredServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the request.</p>
+             * <p>Indicates whether a sidecar proxy is injected. Valid values:</p>
+             * <ul>
+             * <li><p><code>true</code>: A sidecar proxy is injected.</p>
+             * </li>
+             * <li><p><code>false</code>: A sidecar proxy is not injected.</p>
+             * </li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -366,7 +371,7 @@ public class GetRegisteredServiceEndpointsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the pod.</p>
+             * <p>A list of detailed information about the service endpoints.</p>
              */
             public Builder endpointsDetails(java.util.List<EndpointsDetails> endpointsDetails) {
                 this.endpointsDetails = endpointsDetails;
@@ -374,7 +379,13 @@ public class GetRegisteredServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of the endpoint of the registered service.</p>
+             * <p>The location of the service. Valid values:</p>
+             * <ul>
+             * <li><p><code>MESH_INTERNAL</code>: The service is inside the mesh.</p>
+             * </li>
+             * <li><p><code>MESH_EXTERNAL</code>: The service is outside the mesh.</p>
+             * </li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>MESH_INTERNAL</p>
@@ -385,11 +396,7 @@ public class GetRegisteredServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The location of the registered service. Valid values:</p>
-             * <ul>
-             * <li><code>MESH_INTERNAL</code>: The service is deployed inside the ASM instance.</li>
-             * <li><code>MESH_EXTERNAL</code>: The service is deployed outside the ASM instance.</li>
-             * </ul>
+             * <p>The namespace.</p>
              * 
              * <strong>example:</strong>
              * <p>default</p>
@@ -400,7 +407,7 @@ public class GetRegisteredServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the namespace.</p>
+             * <p>The service name.</p>
              * 
              * <strong>example:</strong>
              * <p>reviews</p>
@@ -470,7 +477,7 @@ public class GetRegisteredServiceEndpointsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the cluster on the data plane.</p>
+             * <p>The endpoint of the service.</p>
              * 
              * <strong>example:</strong>
              * <p>192.168.25.153</p>
@@ -481,7 +488,7 @@ public class GetRegisteredServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of the endpoints of the registered service.</p>
+             * <p>The ID of the cluster on the data plane.</p>
              * 
              * <strong>example:</strong>
              * <p>c80f45444b3da447da60a911390c2****</p>

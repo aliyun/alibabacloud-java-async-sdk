@@ -67,7 +67,7 @@ public class DescribeMeshMultiClusterNetworkResponseBody extends TeaModel {
         } 
 
         /**
-         * MultiClusterNetworks.
+         * <p>The network partition configurations for multiple Kubernetes clusters. The key is the cluster ID, and the value is the network partition configuration for the cluster.</p>
          */
         public Builder multiClusterNetworks(java.util.Map<String, MultiClusterNetworksValue> multiClusterNetworks) {
             this.multiClusterNetworks = multiClusterNetworks;
@@ -75,7 +75,7 @@ public class DescribeMeshMultiClusterNetworkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Id of the request</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>71680038-8009-5073-B43E-C057E9******</p>

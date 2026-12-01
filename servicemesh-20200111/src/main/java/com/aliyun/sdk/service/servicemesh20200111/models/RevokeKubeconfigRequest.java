@@ -74,10 +74,12 @@ public class RevokeKubeconfigRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to return the kubeconfig file for private access.</p>
+         * <p>Specifies whether to return a Kubeconfig for internal access. Valid values:</p>
          * <ul>
-         * <li><code>true</code>: returns the kubeconfig file for private access.</li>
-         * <li><code>false</code>: returns the kubeconfig file for public access.</li>
+         * <li><p><code>true</code>: Returns the Kubeconfig for internal access.</p>
+         * </li>
+         * <li><p><code>false</code>: Returns the Kubeconfig for Internet access.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -90,7 +92,7 @@ public class RevokeKubeconfigRequest extends Request {
         }
 
         /**
-         * <p>The ID of the ASM instance for which you want to revoke its kubeconfig file.</p>
+         * <p>The ID of the Service Mesh instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

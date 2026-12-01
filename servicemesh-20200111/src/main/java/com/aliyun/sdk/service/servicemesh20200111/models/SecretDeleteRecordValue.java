@@ -80,10 +80,12 @@ public class SecretDeleteRecordValue extends TeaModel {
         } 
 
         /**
-         * <p>The result of deleting the secret. Valid values:</p>
+         * <p>The status of the key deletion. Valid values:</p>
          * <ul>
-         * <li><code>success</code>: The secret was deleted.</li>
-         * <li><code>fail</code>: The secret failed to be deleted.</li>
+         * <li><p><code>success</code>: The key was deleted.</p>
+         * </li>
+         * <li><p><code>fail</code>: The deletion failed.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -95,7 +97,7 @@ public class SecretDeleteRecordValue extends TeaModel {
         }
 
         /**
-         * <p>The ID of the cluster.</p>
+         * <p>The cluster ID.</p>
          * 
          * <strong>example:</strong>
          * <p>BD65C0AD-D3C6-48D3-8D93-38D2015C****</p>
@@ -106,7 +108,7 @@ public class SecretDeleteRecordValue extends TeaModel {
         }
 
         /**
-         * <p>The error message returned when exceptions occur. Otherwise, an empty value is returned.</p>
+         * <p>The error message that is returned if an error occurs. This parameter is empty if the operation is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>timeout</p>

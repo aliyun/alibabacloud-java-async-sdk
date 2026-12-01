@@ -67,7 +67,7 @@ public class DescribeClusterGrafanaResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The information about Grafana dashboards.</p>
+         * <p>The information about the Grafana reports.</p>
          */
         public Builder dashboards(java.util.List<Dashboards> dashboards) {
             this.dashboards = dashboards;
@@ -144,7 +144,7 @@ public class DescribeClusterGrafanaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The title of the Grafana dashboard.</p>
+             * <p>The title of the report.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -155,7 +155,7 @@ public class DescribeClusterGrafanaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoint of the Grafana dashboard.</p>
+             * <p>The endpoint of the Grafana report.</p>
              * 
              * <strong>example:</strong>
              * <p>test.com</p>

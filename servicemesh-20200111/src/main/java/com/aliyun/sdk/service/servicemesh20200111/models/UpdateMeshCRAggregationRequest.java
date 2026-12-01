@@ -144,7 +144,7 @@ public class UpdateMeshCRAggregationRequest extends Request {
         } 
 
         /**
-         * <p>The maximum number of CPU cores that are available for the components installed in the ACK cluster on the data plane if you enable the Kubernetes API to access Istio resources in the ASM instance. You can specify the parameter value in the standard quantity representation used by Kubernetes.</p>
+         * <p>When KubeAPI-based access to Istio resources is enabled, a component is installed in the data plane cluster. This parameter specifies the CPU resource limit for the component. Use the standard Kubernetes format for CPU resources.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -156,7 +156,7 @@ public class UpdateMeshCRAggregationRequest extends Request {
         }
 
         /**
-         * <p>The number of CPU cores that are requested by the components installed in the Container Service for Kubernetes (ACK) cluster on the data plane if you enable the Kubernetes API to access Istio resources in the ASM instance. You can specify the parameter value in the standard quantity representation used by Kubernetes.</p>
+         * <p>When KubeAPI-based access to Istio resources is enabled, a component is installed in the data plane cluster. This parameter specifies the CPU resource request for the component. Use the standard Kubernetes format for CPU resources.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -168,10 +168,12 @@ public class UpdateMeshCRAggregationRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the Kubernetes API on the data plane to access Istio resources in the ASM instance. Valid values:</p>
+         * <p>Specifies whether the data plane can access Istio resources in ASM using the KubeAPI. Valid values:</p>
          * <ul>
-         * <li><code>true</code>: enables the Kubernetes API to access Istio resources in the ASM instance.</li>
-         * <li><code>false</code>: disables the Kubernetes API to access Istio resources in the ASM instance.</li>
+         * <li><p><code>true</code>: Enable the feature.</p>
+         * </li>
+         * <li><p><code>false</code>: Disable the feature.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -184,7 +186,7 @@ public class UpdateMeshCRAggregationRequest extends Request {
         }
 
         /**
-         * <p>The maximum size of the memory that is available for the components installed in the ACK cluster on the data plane if you enable the Kubernetes API to access Istio resources in the ASM instance. You can specify the parameter value in the standard quantity representation used by Kubernetes. 1 Mi equals 1,024 KB.</p>
+         * <p>When KubeAPI-based access to Istio resources is enabled, a component is installed in the data plane cluster. This parameter specifies the memory resource limit for the component. Use the standard Kubernetes format for memory resources. 1 Mi is equivalent to 1024 KiB.</p>
          * 
          * <strong>example:</strong>
          * <p>500Mi</p>
@@ -196,7 +198,7 @@ public class UpdateMeshCRAggregationRequest extends Request {
         }
 
         /**
-         * <p>The size of the memory that is requested by the components installed in the ACK cluster on the data plane if you enable the Kubernetes API to access Istio resources in the ASM instance. You can specify the parameter value in the standard quantity representation used by Kubernetes. 1 Mi equals 1,024 KB.</p>
+         * <p>When KubeAPI-based access to Istio resources is enabled, a component is installed in the data plane cluster. This parameter specifies the memory resource request for the component. Use the standard Kubernetes format for memory resources. 1 Mi is equivalent to 1024 KiB.</p>
          * 
          * <strong>example:</strong>
          * <p>500Mi</p>
@@ -208,7 +210,7 @@ public class UpdateMeshCRAggregationRequest extends Request {
         }
 
         /**
-         * <p>The Service Mesh (ASM) instance ID.</p>
+         * <p>The ID of the ASM instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -221,12 +223,14 @@ public class UpdateMeshCRAggregationRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the Kubernetes API on the data plane uses the public endpoint of the API server to access Istio resources in the ASM instance. Valid values:</p>
+         * <p>Specifies whether the data plane uses the public endpoint of the ASM API server to access Istio resources. This parameter applies only when KubeAPI-based access is enabled. Valid values:</p>
          * <ul>
-         * <li><code>true</code>: The Kubernetes API on the data plane uses the public endpoint of the API server to access Istio resources in the ASM instance.</li>
-         * <li><code>false</code>: The Kubernetes API on the data plane uses the private endpoint of the API server to access Istio resources in the ASM instance.</li>
+         * <li><p><code>true</code>: The data plane uses the public endpoint of the ASM API server to access Istio resources.</p>
+         * </li>
+         * <li><p><code>false</code>: The data plane uses the private endpoint of the ASM API server to access Istio resources.</p>
+         * </li>
          * </ul>
-         * <p>Default value: <code>false</code>.</p>
+         * <p>The default value is <code>false</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

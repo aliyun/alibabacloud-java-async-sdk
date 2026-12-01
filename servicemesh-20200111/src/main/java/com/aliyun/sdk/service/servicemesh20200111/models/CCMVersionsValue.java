@@ -120,11 +120,14 @@ public class CCMVersionsValue extends TeaModel {
         } 
 
         /**
-         * <p>The status of the query. Valid values:</p>
+         * <p>The cause of the query failure. Valid values:</p>
          * <ul>
-         * <li><code>time_out</code>: The query times out.</li>
-         * <li><code>failed</code>: The query fails.</li>
-         * <li><code>Empty string</code>: The query is successful.</li>
+         * <li><p><code>time_out</code>: Timeout.</p>
+         * </li>
+         * <li><p><code>failed</code>: Failure.</p>
+         * </li>
+         * <li><p><code>Empty string</code>: Normal.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -147,7 +150,7 @@ public class CCMVersionsValue extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether Classic Load Balancer (CLB) graceful shutdown is supported.</p>
+         * <p>Indicates whether graceful shutdown of CLB is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -158,7 +161,7 @@ public class CCMVersionsValue extends TeaModel {
         }
 
         /**
-         * <p>The ID of the cluster instance on the data plane.</p>
+         * <p>The data plane cluster instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cfbb81b9b51a44b299349xxxxxxxxxxxx</p>
@@ -169,7 +172,7 @@ public class CCMVersionsValue extends TeaModel {
         }
 
         /**
-         * <p>The additional information that is returned when the query fails. This parameter is empty if the query is successful.</p>
+         * <p>The additional information when the query fails. This parameter is empty when the query succeeds.</p>
          * 
          * <strong>example:</strong>
          * <p>timeout error</p>
@@ -180,7 +183,7 @@ public class CCMVersionsValue extends TeaModel {
         }
 
         /**
-         * SLBGracefulDrainSupport.
+         * <p>Indicates whether graceful shutdown of CLB is supported.</p>
          */
         public Builder SLBGracefulDrainSupport(Boolean SLBGracefulDrainSupport) {
             this.SLBGracefulDrainSupport = SLBGracefulDrainSupport;

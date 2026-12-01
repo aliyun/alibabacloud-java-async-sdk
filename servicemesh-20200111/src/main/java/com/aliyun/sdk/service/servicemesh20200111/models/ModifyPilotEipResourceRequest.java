@@ -101,7 +101,10 @@ public class ModifyPilotEipResourceRequest extends Request {
         } 
 
         /**
-         * EipId.
+         * <p>The ID of the Elastic IP Address (EIP) instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>eip-hp36jpqq5eged********</p>
          */
         public Builder eipId(String eipId) {
             this.putBodyParameter("EipId", eipId);
@@ -110,10 +113,12 @@ public class ModifyPilotEipResourceRequest extends Request {
         }
 
         /**
-         * <p>The type of the Istio Pilot with which you want to associate the EIPs. Valid values:</p>
+         * <p>The type of pilot to which the EIP is attached. Valid values:</p>
          * <ul>
-         * <li><code>true</code>: Bind an EIP to the Istio Pilot during canary release (only valid during the canary release).</li>
-         * <li><code>false</code>: Bind an EIP to the Istio Pilot in stable state.</li>
+         * <li><p><code>true</code>: The EIP is attached to a canary pilot. This value is valid only during a canary release.</p>
+         * </li>
+         * <li><p><code>false</code>: The EIP is attached to a stable pilot.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -126,10 +131,12 @@ public class ModifyPilotEipResourceRequest extends Request {
         }
 
         /**
-         * <p>The type of the operation that you want to perform. Valid values:</p>
+         * <p>The operation to perform. Valid values:</p>
          * <ul>
-         * <li><code>UnBindEip</code>: unbinds an elastic IP address (EIP) from the Istio Pilot.</li>
-         * <li><code>BindEip</code>: binds an EIP to the Istio Pilot.</li>
+         * <li><p><code>UnBindEip</code>: Detach an EIP.</p>
+         * </li>
+         * <li><p><code>BindEip</code>: Attach an EIP.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -142,7 +149,10 @@ public class ModifyPilotEipResourceRequest extends Request {
         }
 
         /**
-         * ServiceMeshId.
+         * <p>The Service Mesh instance ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>c1f5a67154bec40629c2698ec********</p>
          */
         public Builder serviceMeshId(String serviceMeshId) {
             this.putBodyParameter("ServiceMeshId", serviceMeshId);

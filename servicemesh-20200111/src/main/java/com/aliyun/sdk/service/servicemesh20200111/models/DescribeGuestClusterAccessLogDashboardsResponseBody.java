@@ -80,7 +80,7 @@ public class DescribeGuestClusterAccessLogDashboardsResponseBody extends TeaMode
         } 
 
         /**
-         * <p>The access log dashboards of the cluster on the data plane.</p>
+         * <p>The access log reports of the data plane cluster.</p>
          */
         public Builder dashboards(java.util.List<Dashboards> dashboards) {
             this.dashboards = dashboards;
@@ -88,7 +88,7 @@ public class DescribeGuestClusterAccessLogDashboardsResponseBody extends TeaMode
         }
 
         /**
-         * <p>The ID of the cluster on the data plane.</p>
+         * <p>The ID of the data plane cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>ce3c25e247da24f3aab9b7edfae83****</p>
@@ -168,7 +168,7 @@ public class DescribeGuestClusterAccessLogDashboardsResponseBody extends TeaMode
             } 
 
             /**
-             * <p>The title of the dashboard.</p>
+             * <p>The title of the report.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -179,7 +179,7 @@ public class DescribeGuestClusterAccessLogDashboardsResponseBody extends TeaMode
             }
 
             /**
-             * <p>The URL of a dashboard.</p>
+             * <p>The URL of the report.</p>
              * 
              * <strong>example:</strong>
              * <p>test.com</p>

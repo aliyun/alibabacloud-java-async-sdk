@@ -102,7 +102,7 @@ public class DescribeReusableSlbRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the cluster on the data plane. If you specify this parameter, you cannot specify ServiceMeshId. This parameter and ServiceMeshId cannot be left empty at the same time.</p>
+         * <p>The ID of the data plane cluster. You must specify either this parameter or ServiceMeshId, but not both.</p>
          * 
          * <strong>example:</strong>
          * <p>ca2cfe41fefeb489d9b9dba18a7c5****</p>
@@ -114,14 +114,14 @@ public class DescribeReusableSlbRequest extends Request {
         }
 
         /**
-         * <p>Load balancer type, value:</p>
+         * <p>The type of the load balancer. Valid values:</p>
          * <ul>
          * <li><p><code>clb</code>: Classic Load Balancer</p>
          * </li>
-         * <li><p><code>nlb</code>: Network Load Balancer</p>
+         * <li><p><code>nlb</code>: Network Load Balancer (NLB)</p>
          * </li>
          * </ul>
-         * <p>default is <code>clb</code>.</p>
+         * <p>The default value is <code>clb</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>clb</p>
@@ -133,10 +133,12 @@ public class DescribeReusableSlbRequest extends Request {
         }
 
         /**
-         * <p>The network type of the SLB instance. Valid values:</p>
+         * <p>The network type. Valid values:</p>
          * <ul>
-         * <li><code>intranet</code></li>
-         * <li><code>internet</code></li>
+         * <li><p><code>intranet</code>: virtual private cloud (VPC)</p>
+         * </li>
+         * <li><p><code>internet</code>: Internet</p>
+         * </li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -150,7 +152,7 @@ public class DescribeReusableSlbRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Service Mesh (ASM) instance. If you specify this parameter, you cannot specify K8sClusterId. This parameter and K8sClusterId cannot be left empty at the same time.</p>
+         * <p>The ID of the ASM instance. You must specify either this parameter or K8sClusterId, but not both.</p>
          * 
          * <strong>example:</strong>
          * <p>cb8963379255149cb98c8686f274x****</p>

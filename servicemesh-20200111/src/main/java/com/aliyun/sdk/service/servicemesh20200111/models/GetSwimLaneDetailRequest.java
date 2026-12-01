@@ -88,7 +88,7 @@ public class GetSwimLaneDetailRequest extends Request {
         } 
 
         /**
-         * <p>The name of the lane group.</p>
+         * <p>The name of the swimlane group.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -100,11 +100,11 @@ public class GetSwimLaneDetailRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Service Mesh (ASM) instance.</p>
+         * <p>The service mesh ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>c1234567890abcdef1234567890abcdef</p>
          */
         public Builder serviceMeshId(String serviceMeshId) {
             this.putBodyParameter("ServiceMeshId", serviceMeshId);
@@ -113,7 +113,7 @@ public class GetSwimLaneDetailRequest extends Request {
         }
 
         /**
-         * <p>The name of the lane.</p>
+         * <p>The name of the swimlane.</p>
          * 
          * <strong>example:</strong>
          * <p>s1</p>
