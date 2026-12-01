@@ -78,7 +78,11 @@ public class ModifyOfficeSiteSecurityProtectionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation is successful. Valid values: true: Successful. false: Failed.</p>
+         * <p>Indicates whether the operation is successful. Valid values:</p>
+         * <ul>
+         * <li>true: The operation is successful.</li>
+         * <li>false: The operation fails.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>True</p>

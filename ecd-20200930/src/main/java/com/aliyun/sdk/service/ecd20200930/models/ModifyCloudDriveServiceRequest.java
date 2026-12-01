@@ -170,7 +170,7 @@ public class ModifyCloudDriveServiceRequest extends Request {
         }
 
         /**
-         * <p>The maximum size of the personal space for a user during the automatic creation of a cloud disk user, in bytes.</p>
+         * <p>The maximum personal space capacity for a user during the automatic creation of a cloud disk user, in bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>536870912</p>
@@ -207,7 +207,7 @@ public class ModifyCloudDriveServiceRequest extends Request {
         }
 
         /**
-         * <p>The maximum storage space of the cloud disk, in bytes.</p>
+         * <p>The maximum storage capacity of the cloud disk, in bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>536870912000</p>

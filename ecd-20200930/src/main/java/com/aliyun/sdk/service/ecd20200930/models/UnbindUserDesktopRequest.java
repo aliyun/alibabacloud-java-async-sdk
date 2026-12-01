@@ -30,6 +30,10 @@ public class UnbindUserDesktopRequest extends Request {
     private java.util.List<String> desktopIds;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("EndUserId")
+    private String endUserId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Force")
     private Boolean force;
 
@@ -46,6 +50,7 @@ public class UnbindUserDesktopRequest extends Request {
         this.desktopAgentIds = builder.desktopAgentIds;
         this.desktopGroupId = builder.desktopGroupId;
         this.desktopIds = builder.desktopIds;
+        this.endUserId = builder.endUserId;
         this.force = builder.force;
         this.reason = builder.reason;
         this.userDesktopIds = builder.userDesktopIds;
@@ -86,6 +91,13 @@ public class UnbindUserDesktopRequest extends Request {
     }
 
     /**
+     * @return endUserId
+     */
+    public String getEndUserId() {
+        return this.endUserId;
+    }
+
+    /**
      * @return force
      */
     public Boolean getForce() {
@@ -110,6 +122,7 @@ public class UnbindUserDesktopRequest extends Request {
         private java.util.List<String> desktopAgentIds; 
         private String desktopGroupId; 
         private java.util.List<String> desktopIds; 
+        private String endUserId; 
         private Boolean force; 
         private String reason; 
         private java.util.List<String> userDesktopIds; 
@@ -123,6 +136,7 @@ public class UnbindUserDesktopRequest extends Request {
             this.desktopAgentIds = request.desktopAgentIds;
             this.desktopGroupId = request.desktopGroupId;
             this.desktopIds = request.desktopIds;
+            this.endUserId = request.endUserId;
             this.force = request.force;
             this.reason = request.reason;
             this.userDesktopIds = request.userDesktopIds;
@@ -152,6 +166,15 @@ public class UnbindUserDesktopRequest extends Request {
         public Builder desktopIds(java.util.List<String> desktopIds) {
             this.putQueryParameter("DesktopIds", desktopIds);
             this.desktopIds = desktopIds;
+            return this;
+        }
+
+        /**
+         * EndUserId.
+         */
+        public Builder endUserId(String endUserId) {
+            this.putQueryParameter("EndUserId", endUserId);
+            this.endUserId = endUserId;
             return this;
         }
 

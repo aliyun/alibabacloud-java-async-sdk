@@ -225,7 +225,7 @@ public class CreateDriveRequest extends Request {
         /**
          * <p>The storage resource ID.</p>
          * <blockquote>
-         * <p>You can obtain the ID by calling the DescribeDrives operation.</p>
+         * <p>You can obtain this ID by calling the DescribeDrives operation.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -252,7 +252,7 @@ public class CreateDriveRequest extends Request {
         /**
          * <p>The external storage resource ID.</p>
          * <blockquote>
-         * <p>You can obtain the ID by calling the DescribeDrives operation.</p>
+         * <p>You can obtain this ID by calling the DescribeDrives operation.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -265,7 +265,7 @@ public class CreateDriveRequest extends Request {
         }
 
         /**
-         * <p>The list of image platforms for VHD initialization, such as WINDOWS_SERVER_2025. This parameter applies to UPM binding scenarios such as workspaces, desktop pools, and cloud application delivery groups. If you specify this parameter, the VHD is initialized based on the specified platforms. If you do not specify this parameter, the original platform derivation rules for each scenario are used.</p>
+         * <p>The list of image platforms for which to initialize VHDs, such as WINDOWS_SERVER_2025. This parameter applies to UPM binding scenarios such as workspaces, desktop pools, and cloud application delivery groups. If you specify this parameter, the VHDs are initialized based on the specified platforms. If you do not specify this parameter, the original platform derivation rules for each scenario are used.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;WINDOWS_11&quot;,&quot;WINDOWS_SERVER_2025&quot;]</p>
@@ -305,7 +305,7 @@ public class CreateDriveRequest extends Request {
         }
 
         /**
-         * <p>The storage resource type.</p>
+         * <p>The type of the storage resource.</p>
          * 
          * <strong>example:</strong>
          * <p>NAS</p>

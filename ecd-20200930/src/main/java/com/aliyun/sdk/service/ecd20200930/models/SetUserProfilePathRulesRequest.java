@@ -102,7 +102,7 @@ public class SetUserProfilePathRulesRequest extends Request {
         } 
 
         /**
-         * <p>The desktop group ID.</p>
+         * <p>The ID of the desktop group.</p>
          * 
          * <strong>example:</strong>
          * <p>dg-2i8qxpv6t1a03****</p>
@@ -127,7 +127,7 @@ public class SetUserProfilePathRulesRequest extends Request {
         }
 
         /**
-         * <p>The list of folder blacklists and whitelists configurations.</p>
+         * <p>The list of folder blacklists and whitelists settings.</p>
          */
         public Builder userProfilePathRule(java.util.List<UserProfilePathRule> userProfilePathRule) {
             String userProfilePathRuleShrink = shrink(userProfilePathRule, "UserProfilePathRule", "json");
@@ -137,7 +137,7 @@ public class SetUserProfilePathRulesRequest extends Request {
         }
 
         /**
-         * <p>The directory type to be configured.</p>
+         * <p>The directory type to configure.</p>
          * 
          * <strong>example:</strong>
          * <p>DesktopGroup</p>

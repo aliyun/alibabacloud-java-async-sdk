@@ -89,6 +89,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ApplyCoordinationForMonitoringResponse> applyCoordinationForMonitoring(ApplyCoordinationForMonitoringRequest request);
 
     /**
+     * @param request the request parameters of ApproveFotaImageUpdate  ApproveFotaImageUpdateRequest
+     * @return ApproveFotaImageUpdateResponse
+     */
+    CompletableFuture<ApproveFotaImageUpdateResponse> approveFotaImageUpdate(ApproveFotaImageUpdateRequest request);
+
+    /**
      * <b>description</b> :
      * <p>The cloud computer must be in the Running state.</p>
      * 
@@ -181,6 +187,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CancelCopyImageResponse> cancelCopyImage(CancelCopyImageRequest request);
 
     /**
+     * @param request the request parameters of CheckUserTags  CheckUserTagsRequest
+     * @return CheckUserTagsResponse
+     */
+    CompletableFuture<CheckUserTagsResponse> checkUserTags(CheckUserTagsRequest request);
+
+    /**
      * @param request the request parameters of CloneCenterPolicy  CloneCenterPolicyRequest
      * @return CloneCenterPolicyResponse
      */
@@ -270,6 +282,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return CreateBandwidthResourcePackagesResponse
      */
     CompletableFuture<CreateBandwidthResourcePackagesResponse> createBandwidthResourcePackages(CreateBandwidthResourcePackagesRequest request);
+
+    /**
+     * @param request the request parameters of CreateBlindWatermarkBucket  CreateBlindWatermarkBucketRequest
+     * @return CreateBlindWatermarkBucketResponse
+     */
+    CompletableFuture<CreateBlindWatermarkBucketResponse> createBlindWatermarkBucket(CreateBlindWatermarkBucketRequest request);
 
     /**
      * <b>description</b> :
@@ -521,6 +539,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreatePolicyGroupResponse> createPolicyGroup(CreatePolicyGroupRequest request);
 
     /**
+     * @param request the request parameters of CreatePostTransferLogToSls  CreatePostTransferLogToSlsRequest
+     * @return CreatePostTransferLogToSlsResponse
+     */
+    CompletableFuture<CreatePostTransferLogToSlsResponse> createPostTransferLogToSls(CreatePostTransferLogToSlsRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Cloud computer templates are divided into system templates and custom templates. System templates are default templates provided by Alibaba Cloud. You can call this operation to create a custom template.</p>
      * 
@@ -553,6 +577,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return CreateRouteTableResponse
      */
     CompletableFuture<CreateRouteTableResponse> createRouteTable(CreateRouteTableRequest request);
+
+    /**
+     * @param request the request parameters of CreateServiceLinkedRole  CreateServiceLinkedRoleRequest
+     * @return CreateServiceLinkedRoleResponse
+     */
+    CompletableFuture<CreateServiceLinkedRoleResponse> createServiceLinkedRole(CreateServiceLinkedRoleRequest request);
 
     /**
      * @param request the request parameters of CreateSimpleOfficeSite  CreateSimpleOfficeSiteRequest
@@ -781,6 +811,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteQosRulesResponse> deleteQosRules(DeleteQosRulesRequest request);
 
     /**
+     * @param request the request parameters of DeleteRecordFile  DeleteRecordFileRequest
+     * @return DeleteRecordFileResponse
+     */
+    CompletableFuture<DeleteRecordFileResponse> deleteRecordFile(DeleteRecordFileRequest request);
+
+    /**
      * @param request the request parameters of DeleteRouteEntry  DeleteRouteEntryRequest
      * @return DeleteRouteEntryResponse
      */
@@ -821,6 +857,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DeleteTemplatesResponse
      */
     CompletableFuture<DeleteTemplatesResponse> deleteTemplates(DeleteTemplatesRequest request);
+
+    /**
+     * @param request the request parameters of DeleteUserTags  DeleteUserTagsRequest
+     * @return DeleteUserTagsResponse
+     */
+    CompletableFuture<DeleteUserTagsResponse> deleteUserTags(DeleteUserTagsRequest request);
 
     /**
      * <b>description</b> :
@@ -1007,6 +1049,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeDesktopSessionsResponse> describeDesktopSessions(DescribeDesktopSessionsRequest request);
 
     /**
+     * @param request the request parameters of DescribeDesktopStatus  DescribeDesktopStatusRequest
+     * @return DescribeDesktopStatusResponse
+     */
+    CompletableFuture<DescribeDesktopStatusResponse> describeDesktopStatus(DescribeDesktopStatusRequest request);
+
+    /**
      * @param request the request parameters of DescribeDesktopTypes  DescribeDesktopTypesRequest
      * @return DescribeDesktopTypesResponse
      */
@@ -1047,6 +1095,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DescribeEcdReportTasksResponse
      */
     CompletableFuture<DescribeEcdReportTasksResponse> describeEcdReportTasks(DescribeEcdReportTasksRequest request);
+
+    /**
+     * @param request the request parameters of DescribeEndUserApplyCoordinate  DescribeEndUserApplyCoordinateRequest
+     * @return DescribeEndUserApplyCoordinateResponse
+     */
+    CompletableFuture<DescribeEndUserApplyCoordinateResponse> describeEndUserApplyCoordinate(DescribeEndUserApplyCoordinateRequest request);
 
     /**
      * @param request the request parameters of DescribeFlowMetric  DescribeFlowMetricRequest
@@ -1449,6 +1503,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeUserProfilePathRulesResponse> describeUserProfilePathRules(DescribeUserProfilePathRulesRequest request);
 
     /**
+     * @param request the request parameters of DescribeUserSlsProject  DescribeUserSlsProjectRequest
+     * @return DescribeUserSlsProjectResponse
+     */
+    CompletableFuture<DescribeUserSlsProjectResponse> describeUserSlsProject(DescribeUserSlsProjectRequest request);
+
+    /**
      * @param request the request parameters of DescribeUsersInGroup  DescribeUsersInGroupRequest
      * @return DescribeUsersInGroupResponse
      */
@@ -1540,6 +1600,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DownloadCdsFileResponse
      */
     CompletableFuture<DownloadCdsFileResponse> downloadCdsFile(DownloadCdsFileRequest request);
+
+    /**
+     * @param request the request parameters of EnableDeliveryUserLog  EnableDeliveryUserLogRequest
+     * @return EnableDeliveryUserLogResponse
+     */
+    CompletableFuture<EnableDeliveryUserLogResponse> enableDeliveryUserLog(EnableDeliveryUserLogRequest request);
 
     /**
      * @param request the request parameters of ExportClientEvents  ExportClientEventsRequest
@@ -1736,6 +1802,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<MigrateImageProtocolResponse> migrateImageProtocol(MigrateImageProtocolRequest request);
 
     /**
+     * @param request the request parameters of MigratePolicyGroup  MigratePolicyGroupRequest
+     * @return MigratePolicyGroupResponse
+     */
+    CompletableFuture<MigratePolicyGroupResponse> migratePolicyGroup(MigratePolicyGroupRequest request);
+
+    /**
      * <b>description</b> :
      * <p>You can modify the following domain name- and Domain Name System (DNS)-related parameters only for Active Directory (AD) directories that are in the ERROR or REGISTERING state: <code>DomainName</code>, <code>SubDomainName</code>, <code>DnsAddress.N</code>, and <code>SubDomainDnsAddress</code>.</p>
      * 
@@ -1800,9 +1872,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>When accessing the file storage within WUYING Workspace, file uploads and downloads between them are always allowed because both reside in a secure environment. However, if the visibility of the file storage on WUYING Terminal has been enabled, end users can directly access the file storage through the WUYING Terminal interface.
-     * To prevent end users from transferring sensitive data from WUYING Workspace to on-premises devices via the file storage, the default policy allows users to upload files from on-premises devices to the enterprise file storage but prohibits downloading files from the enterprise file storage to on-premises devices. This default policy applies to all users of the file storage, and you do not need to configure its scope.
-     * If needed, you can invoke this API to control user permissions for file transfer between the enterprise file storage and on-premises devices. Users added here will be exempt from the default policy.</p>
+     * <p>When you access the cloud disk from a cloud computer, file uploads and downloads between them are always allowed because both are in a secure environment. However, if the visibility of the cloud disk on the Wuying terminal is enabled, terminal users can directly access the cloud disk through the Wuying terminal interface.
+     * To prevent terminal users from transferring sensitive data from the cloud computer to on-premises devices through the cloud disk, the default policy allows users to upload files from on-premises devices to the enterprise cloud disk and prohibits downloading files from the enterprise cloud disk to on-premises devices. This default policy applies to all users of the cloud disk, and you do not need to configure its effective scope.
+     * If necessary, you can call this operation to control the file transfer permissions between the cloud disk and on-premises devices for specific users. The users added by using this operation are exempt from the default policy.</p>
      * 
      * @param request the request parameters of ModifyCloudDrivePermission  ModifyCloudDrivePermissionRequest
      * @return ModifyCloudDrivePermissionResponse
@@ -1928,7 +2000,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>When you create a cloud desktop, you can select specifications by creating a custom template. Enterprise Graphics or High-frequency Office cloud desktops use ESSDs by default and support disk capacity and performance level settings. You can change the performance level of the system cloud disk or data cloud disk as needed.</p>
+     * <p>When you create a cloud desktop, you can select specifications by creating a custom template. Enterprise Graphics or High-frequency Office cloud desktops use standard SSDs by default and support settings for disk capacity and performance level (PL). You can change the performance level of the system cloud disk or data cloud disk as needed.</p>
      * <blockquote>
      * <p>Only Enterprise Graphics and High-frequency Office cloud desktops support changing the disk performance level.</p>
      * </blockquote>
@@ -2256,6 +2328,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<RebootDesktopsResponse> rebootDesktops(RebootDesktopsRequest request);
 
     /**
+     * @param request the request parameters of RebootDesktopsInGroup  RebootDesktopsInGroupRequest
+     * @return RebootDesktopsInGroupResponse
+     */
+    CompletableFuture<RebootDesktopsInGroupResponse> rebootDesktopsInGroup(RebootDesktopsInGroupRequest request);
+
+    /**
      * <b>description</b> :
      * <p>The change image operation has the following limits:</p>
      * <ul>
@@ -2465,6 +2543,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<StartDesktopsResponse> startDesktops(StartDesktopsRequest request);
 
     /**
+     * @param request the request parameters of StartDesktopsInGroup  StartDesktopsInGroupRequest
+     * @return StartDesktopsInGroupResponse
+     */
+    CompletableFuture<StartDesktopsInGroupResponse> startDesktopsInGroup(StartDesktopsInGroupRequest request);
+
+    /**
      * <b>description</b> :
      * <p>The cloud computers must be in the Running state.</p>
      * 
@@ -2474,6 +2558,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<StopDesktopsResponse> stopDesktops(StopDesktopsRequest request);
 
     /**
+     * @param request the request parameters of StopDesktopsInGroup  StopDesktopsInGroupRequest
+     * @return StopDesktopsInGroupResponse
+     */
+    CompletableFuture<StopDesktopsInGroupResponse> stopDesktopsInGroup(StopDesktopsInGroupRequest request);
+
+    /**
      * <b>description</b> :
      * <p>When you stop a one-time execution of a command, the command continues to run on the cloud desktops where it has started to run, and will not run on the cloud desktops where it has not started to run.</p>
      * 
@@ -2481,6 +2571,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return StopInvocationResponse
      */
     CompletableFuture<StopInvocationResponse> stopInvocation(StopInvocationRequest request);
+
+    /**
+     * @param request the request parameters of StopPostUserAuditLog  StopPostUserAuditLogRequest
+     * @return StopPostUserAuditLogResponse
+     */
+    CompletableFuture<StopPostUserAuditLogResponse> stopPostUserAuditLog(StopPostUserAuditLogRequest request);
 
     /**
      * <b>description</b> :
@@ -2529,6 +2625,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpdateFotaTaskResponse
      */
     CompletableFuture<UpdateFotaTaskResponse> updateFotaTask(UpdateFotaTaskRequest request);
+
+    /**
+     * @param request the request parameters of UpdatePeripheralDriverSwitchStatus  UpdatePeripheralDriverSwitchStatusRequest
+     * @return UpdatePeripheralDriverSwitchStatusResponse
+     */
+    CompletableFuture<UpdatePeripheralDriverSwitchStatusResponse> updatePeripheralDriverSwitchStatus(UpdatePeripheralDriverSwitchStatusRequest request);
 
     /**
      * <b>description</b> :
