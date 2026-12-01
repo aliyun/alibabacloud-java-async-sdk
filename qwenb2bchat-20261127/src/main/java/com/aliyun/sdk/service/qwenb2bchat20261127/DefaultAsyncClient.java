@@ -70,13 +70,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h1>Query and manage Internet agent entitlements</h1>
-     * <p>Customers who have activated the service can query their current entitlements or adjust the edition. Zhenyuan uses Alibaba Cloud OpenAPI for authentication. Customers also sign requests with the tenant AccessKey ID and AccessKey secret issued by OpenService. The management console identifies the tenant based on the tenant AccessKey ID.</p>
+     * <h1>Query and manage network-connected agent entitlements</h1>
+     * <p>Customers who have activated the service through self-service can query their current entitlements or adjust the edition. Zhenyuan uses Alibaba Cloud OpenAPI for authentication. Customers also sign requests with the tenant AccessKey ID and AccessKey secret issued by OpenService. The management console identifies the tenant based on the tenant AccessKey ID.</p>
      * <table>
      * <thead>
      * <tr>
      * <th>Item</th>
-     * <th>Details</th>
+     * <th>Content</th>
      * </tr>
      * </thead>
      * <tbody><tr>
@@ -113,19 +113,19 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <tr>
      * <td><code>edition</code></td>
      * <td>string</td>
-     * <td>Required for upgrades and downgrades</td>
+     * <td>Required for upgrade or downgrade</td>
      * <td>None</td>
-     * <td>The target edition. The order is <code>BASIC</code> for Basic Edition, <code>FLAGSHIP</code> for Ultimate Edition, and <code>PROFESSIONAL</code> for Professional Edition. You can specify any edition that aligns with the upgrade or downgrade direction.</td>
+     * <td>The target edition. The order is Basic Edition (<code>BASIC</code>), Flagship Edition (<code>FLAGSHIP</code>), and Professional Edition (<code>PROFESSIONAL</code>). You can specify any edition that matches the upgrade or downgrade direction.</td>
      * </tr>
      * <tr>
      * <td><code>operationId</code></td>
      * <td>string</td>
-     * <td>Required for upgrades and downgrades</td>
+     * <td>Required for upgrade or downgrade</td>
      * <td>None</td>
-     * <td>An idempotency key consisting of 1 to 64 letters, digits, or <code>._-</code>. Use the same value for retries of the same operation.</td>
+     * <td>A string of 1 to 64 characters, including letters, digits, and <code>._-</code>. Use the same value for retries of the same operation.</td>
      * </tr>
      * <tr>
-     * <td>Set the request header <code>Content-Type: application/json</code>. Set <code>X-GW-Access</code> to the tenant AccessKey ID, <code>X-GW-Timestamp</code> to the current UNIX timestamp in milliseconds, <code>X-GW-Nonce</code> to a random string for the current request, and <code>X-GW-Signature</code> to the signature. Calculate the HMAC-SHA256 signature by using the tenant AccessKey secret on the UTF-8 bytes of the following content, and format the result in lowercase hexadecimal. Concatenate the segments with line breaks. Do not add a line break after the last segment.</td>
+     * <td>Set the <code>Content-Type: application/json</code> request header. Set <code>X-GW-Access</code> to the tenant AccessKey ID, <code>X-GW-Timestamp</code> to the current UNIX timestamp in milliseconds, <code>X-GW-Nonce</code> to a random string for the current request, and <code>X-GW-Signature</code> to the signature. Use the tenant AccessKey secret to calculate the HMAC-SHA256 signature for the UTF-8 bytes of the following content, and format the result in lowercase hexadecimal. Connect each segment with a line break. Do not add a line break after the last segment.</td>
      * <td></td>
      * <td></td>
      * <td></td>
@@ -158,7 +158,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <tr>
      * <td><code>edition</code></td>
      * <td>string</td>
-     * <td>The current entitlement edition. The value is <code>NONE</code> if no edition is granted or the service is suspended.</td>
+     * <td>The current entitlement edition. The value is <code>NONE</code> if no edition is granted or the entitlement is disabled.</td>
      * </tr>
      * <tr>
      * <td><code>effective</code></td>
@@ -168,7 +168,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <tr>
      * <td><code>error</code></td>
      * <td>object</td>
-     * <td>The error object returned when an error occurs, including <code>code</code>, <code>message</code>, and <code>requestId</code>.</td>
+     * <td>The error object, which includes <code>code</code>, <code>message</code>, and <code>requestId</code> when an error occurs.</td>
      * </tr>
      * </tbody></table>
      * 

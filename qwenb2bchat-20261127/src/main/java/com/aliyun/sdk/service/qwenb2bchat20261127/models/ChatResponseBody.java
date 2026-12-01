@@ -132,7 +132,7 @@ public class ChatResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>After HTTP audio output is enabled, the complete JSON can return audio frames in audioFrames. When type is audio, data is Base64 audio data, and last is a Boolean identifier for the last frame. When type is error, it may contain code, requestId, and message. It can be empty or omitted when no audio is available.</p>
+         * <p>After HTTP audio output is enabled, the complete JSON can return audio frames in <code>audioFrames</code>. When <code>type</code> is <code>audio</code>, <code>data</code> is Base64 audio data, and <code>last</code> is a Boolean identifier for the final frame. When <code>type</code> is <code>error</code>, it may contain <code>code</code>, <code>requestId</code>, and <code>message</code>. It can be empty or omitted when no audio is present.</p>
          */
         public Builder audioFrames(java.util.List<AudioFrames> audioFrames) {
             this.audioFrames = audioFrames;
@@ -148,7 +148,7 @@ public class ChatResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The optional business object. Fields appear based on the actual response. For single-frame HTTP audio responses, the data field may directly be a Base64 string. For the complete polymorphic audio structure, refer to the API description. Clients must not assume that all fixed fields are present.</p>
+         * <p>The optional business object. Fields appear based on the actual response. For single-frame HTTP audio responses, the <code>data</code> field may directly be a Base64 string. For the complete polymorphic audio structure, refer to the API description. Clients must not assume that all fixed fields are present.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -156,7 +156,7 @@ public class ChatResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The optional error object. If present, treat the request as failed. During the preparation phase, an error HTTP status code and JSON can be returned. For identified business errors, HTTP 200 can be retained, and an error final frame can be used after the first SSE frame is submitted. Prioritize using the HTTP X-Request-Id for correlation.</p>
+         * <p>The optional error object. If it appears, handle it as a failure. During the preparation phase, an error HTTP status code and JSON can be returned. For identified business errors, HTTP 200 can be retained, and an error final frame can be used after the first SSE frame is submitted. Prioritize associating with the HTTP <code>X-Request-Id</code>.</p>
          */
         public Builder error(Error error) {
             this.error = error;
@@ -164,7 +164,7 @@ public class ChatResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The optional string or numeric value. A value of 0 indicates a successful business response, whereas non-zero or failure codes are treated as errors. The absence of this field does not automatically indicate a failure. You must evaluate the error, HTTP status, and stream end frame to determine the overall result.</p>
+         * <p>The optional string or numeric value. A successful business response may return the number 0. Non-zero or failure codes are treated as errors. The absence of this field does not automatically indicate a failure. You must comprehensively evaluate the error, HTTP status, and stream end frame.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -175,7 +175,7 @@ public class ChatResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description that corresponds to the top-level business status code in the response.</p>
+         * <p>The description corresponding to the top-level business status code in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -186,7 +186,7 @@ public class ChatResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The optional business request correlation ID at the top level of the response. The POP request ID is provided in the x-acs-request-id response header.</p>
+         * <p>The optional business request correlation ID at the top level of the response. The POP request ID is provided by the <code>x-acs-request-id</code> response header.</p>
          * 
          * <strong>example:</strong>
          * <p>req-example-001</p>
@@ -307,7 +307,7 @@ public class ChatResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error code, which may be provided when audio processing fails.</p>
+             * <p>The error code that may be provided when audio processing fails.</p>
              * 
              * <strong>example:</strong>
              * <p>DOWNSTREAM_ERROR</p>
@@ -318,7 +318,7 @@ public class ChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Base64 data of the audio frame. The value for the last frame can be an empty string.</p>
+             * <p>The Base64 data of the audio frame. The value for the final frame can be an empty string.</p>
              * 
              * <strong>example:</strong>
              * <p>SUQz</p>
@@ -329,7 +329,7 @@ public class ChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether this is the last frame of the current audio stream. A value of true indicates the last frame.</p>
+             * <p>Specifies whether this is the last frame of the current audio stream.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -340,7 +340,7 @@ public class ChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message returned based on the actual error when audio processing fails.</p>
+             * <p>The error description returned based on the actual error when audio processing fails.</p>
              * 
              * <strong>example:</strong>
              * <p>Speech synthesis is temporarily unavailable</p>
@@ -351,7 +351,7 @@ public class ChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The request ID used to associate the audio error with the current business request.</p>
+             * <p>The ID used to associate the audio error with the current business request.</p>
              * 
              * <strong>example:</strong>
              * <p>req-example-001</p>
@@ -362,7 +362,7 @@ public class ChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The frame type. audio indicates an audio frame, and error indicates a processing failure.</p>
+             * <p>The frame type. <code>audio</code> indicates audio, and <code>error</code> indicates processing failure.</p>
              * 
              * <strong>example:</strong>
              * <p>audio</p>
@@ -445,7 +445,7 @@ public class ChatResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The business request ID to which the current response belongs. When returned, it is consistent with communication.requestId in the request.</p>
+             * <p>The business request ID to which the current response belongs. When returned, it is consistent with <code>communication.requestId</code> in the request.</p>
              * 
              * <strong>example:</strong>
              * <p>req-example-001</p>
@@ -456,7 +456,7 @@ public class ChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The optional integer that identifies the business response frame. It can be 0 for gateway multi-frame aggregation. It does not represent a sequence number that can sort all network frames, nor is it a session or request ID.</p>
+             * <p>The optional integer that serves as the business response frame identifier. It can be 0 for gateway multi-frame aggregation. It does not represent a sequence number that can sort all network frames, nor is it a session or request ID.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -576,7 +576,7 @@ public class ChatResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The zero-based index in the original content array, including text blocks.</p>
+             * <p>The zero-based index, counted according to the original <code>content</code> array, including text blocks.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -587,7 +587,7 @@ public class ChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file name, returned when available.</p>
+             * <p>Returned when a file name is available.</p>
              * 
              * <strong>example:</strong>
              * <p>cat.png</p>
@@ -598,7 +598,7 @@ public class ChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the input resource in the current round, used to associate the corresponding resource.</p>
+             * <p>The identifier of the input resource in the current round, used to associate the corresponding resource.</p>
              * 
              * <strong>example:</strong>
              * <p>ws_example_001</p>
@@ -757,7 +757,7 @@ public class ChatResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The optional content. The structure varies based on the card type. Image-text cards may contain resources.</p>
+             * <p>The optional content. The structure varies with the card type. Image-text cards may contain resources.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;list&quot;:[{&quot;imageUrl&quot;:&quot;<a href="https://images.example.com/cat.png%22%7D%5D%7D">https://images.example.com/cat.png&quot;}]}</a></p>
@@ -768,7 +768,7 @@ public class ChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Associates with the card reference in the body. The same ID represents the same card.</p>
+             * <p>Associates with the card reference in the body. The same identifier represents the same card.</p>
              * 
              * <strong>example:</strong>
              * <p>image_waterfall_1</p>
@@ -888,7 +888,7 @@ public class ChatResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The context title used to display the current process. For the processing status, refer to the status of the corresponding message.</p>
+             * <p>The context title used to display the current process. For the processing status, see the <code>status</code> of the corresponding message.</p>
              * 
              * <strong>example:</strong>
              * <p>Issue analysis</p>
@@ -899,7 +899,7 @@ public class ChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data structure varies based on the module type. In bar/progress, the thinking process uses body, tools and completion prompts use title, and retrieved materials or images during the process use docs and images respectively. For complete keys and examples, refer to the integration guide.</p>
+             * <p>The data structure varies with the module type. In <code>bar/progress</code>, the thinking process uses <code>body</code>, tools and completion prompts use <code>title</code>, and materials or images retrieved during the process use <code>docs</code> and <code>images</code> respectively. For complete keys and examples, refer to the integration guide.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;body&quot;:&quot;Analyzing the issue&quot;,&quot;status&quot;:&quot;processing&quot;}</p>
@@ -910,7 +910,7 @@ public class ChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of structured content associated with the body, such as image-text cards, returned based on the message type.</p>
+             * <p>The list of structured content associated with the body, such as image-text cards, returned by message type.</p>
              */
             public Builder multiLoad(java.util.List<MultiLoad> multiLoad) {
                 this.multiLoad = multiLoad;
@@ -918,7 +918,7 @@ public class ChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Associates updates of the same module based on the current request and sourceSeq. A new complete snapshot replaces the old snapshot.</p>
+             * <p>Associates updates of the same module based on the current request and <code>sourceSeq</code>. A new complete snapshot replaces the old snapshot.</p>
              * 
              * <strong>example:</strong>
              * <p>thinking-1</p>
@@ -929,7 +929,7 @@ public class ChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The process module type, such as bar_thinking, bar_tool, bar_think_finish, bar_ref_source_inline, or bar_image_inline. Select the display component based on the actual type.</p>
+             * <p>The process module type, such as <code>bar_thinking</code>, <code>bar_tool</code>, <code>bar_think_finish</code>, <code>bar_ref_source_inline</code>, or <code>bar_image_inline</code>. Select the display component based on the actual type.</p>
              * 
              * <strong>example:</strong>
              * <p>bar_thinking</p>
@@ -1025,10 +1025,10 @@ public class ChatResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The optional polymorphic content, parsed based on mimeType. The multi_load/iframe content is typically a cumulative text snapshot, and subsequent frames update the current content. Process and card messages are handled based on their respective types. Do not force-cast arbitrary content to a string.</p>
+             * <p>The optional polymorphic content, parsed based on <code>mimeType</code>. The <code>multi_load/iframe</code> content is usually a cumulative text snapshot, and subsequent frames update the current content. Process and card messages are handled according to their respective types. Do not force-cast any <code>content</code> to a string.</p>
              * 
              * <strong>example:</strong>
-             * <p>The image is as follows [(image_waterfall_1)]</p>
+             * <p>Image as follows [(image_waterfall_1)]</p>
              */
             public Builder content(Object content) {
                 this.content = content;
@@ -1036,7 +1036,7 @@ public class ChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The optional and extensible message metadata. Body messages can provide cards through multiLoad. Process messages can include sourceSeq, type, barTitle, and content based on the type to associate and display the corresponding content.</p>
+             * <p>The optional and extensible message metadata. Body messages can provide cards through <code>multiLoad</code>. Process messages can include <code>sourceSeq</code>, <code>type</code>, <code>barTitle</code>, and <code>content</code> based on the type, which are used to associate and display the corresponding content.</p>
              */
             public Builder metaData(MetaData metaData) {
                 this.metaData = metaData;
@@ -1055,7 +1055,7 @@ public class ChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The optional message status, such as processing or complete. The complete status only ends the current message and does not replace the SSE event:complete. An HTTP 200 status code or a single message complete status is not sufficient to determine the success of the entire stream.</p>
+             * <p>The optional message status, such as <code>processing</code> or <code>complete</code>. The <code>complete</code> status only ends this message and does not replace the SSE <code>event:complete</code>. Neither HTTP 200 nor a single message <code>complete</code> status is sufficient to determine the success of the entire stream.</p>
              * 
              * <strong>example:</strong>
              * <p>complete</p>
@@ -1138,7 +1138,7 @@ public class ChatResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The optional business debug information, which can be omitted or null. In supported joint debugging scenarios, it may contain intentLabel. Read the specific structure and return timing based on the actual response.</p>
+             * <p>The optional business debugging information, which can be omitted or null. It may contain <code>intentLabel</code> in supported joint debugging scenarios. Read the specific structure and return timing based on the actual response.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;intentLabel&quot;:&quot;image_search&quot;}</p>
@@ -1149,7 +1149,7 @@ public class ChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The optional extra information attached to the business response. inputResources is an array of processing results for the input resources in the current round. Elements may contain contentIndex, type, resourceId, url, and fileName. contentIndex is the zero-based index of the original message content array, and text blocks are also counted.</p>
+             * <p>The optional extended information attached to the business response. <code>inputResources</code> is an array of processing results for the input resources in the current round. Elements may contain <code>contentIndex</code>, <code>type</code>, <code>resourceId</code>, <code>url</code>, and <code>fileName</code>. <code>contentIndex</code> is the zero-based index of the original message <code>content</code> array, and text blocks are also counted.</p>
              */
             public Builder extraInfo(ExtraInfo extraInfo) {
                 this.extraInfo = extraInfo;
@@ -1157,7 +1157,7 @@ public class ChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The optional array that may contain multiple body, process, or card messages. The multi_load/iframe text is a cumulative snapshot. Do not concatenate the full text of each frame repeatedly. Do not always retrieve only messages[0].</p>
+             * <p>The optional array that may contain multiple body, process, or card messages. The <code>multi_load/iframe</code> text is a cumulative snapshot. Do not repeatedly concatenate the full text of each frame. Do not always fetch only <code>messages[0]</code>.</p>
              */
             public Builder messages(java.util.List<Messages> messages) {
                 this.messages = messages;
@@ -1237,7 +1237,7 @@ public class ChatResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The optional error code, which can be a string or a number, indicating the specific error type of the service or agent. Programs should make judgments based on code rather than relying on the full text of message. A numeric business code of 500 does not necessarily mean the HTTP status code is 500.</p>
+             * <p>The optional error code, which can be a string or a number, indicating the specific error type of the service or agent. Programs should make judgments based on <code>code</code> rather than relying on the full text of <code>message</code>. A numeric business code of 500 does not necessarily mean the HTTP status is 500.</p>
              * 
              * <strong>example:</strong>
              * <p>INVALID_REQUEST</p>
@@ -1248,7 +1248,7 @@ public class ChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The descriptive text of the business error.</p>
+             * <p>The description text of the business error.</p>
              * 
              * <strong>example:</strong>
              * <p>Invalid request parameters</p>

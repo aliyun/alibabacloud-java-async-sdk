@@ -131,7 +131,7 @@ public class OpenServiceRequest extends Request {
         } 
 
         /**
-         * <p>The AccessKey used for legacy tenant signatures. Omit this header during pre-release self-service activation and probing.</p>
+         * <p>The access key used for legacy tenant signatures. Omit this parameter during staging self-service activation and probing.</p>
          * 
          * <strong>example:</strong>
          * <p>your-gateway-access-key</p>
@@ -143,7 +143,7 @@ public class OpenServiceRequest extends Request {
         }
 
         /**
-         * <p>The random string used for legacy tenant signatures, regenerated for each request. Omit this header during pre-release self-service activation and probing.</p>
+         * <p>The random string used for legacy tenant signatures. Regenerate it for each request. Omit this parameter during staging self-service activation and probing.</p>
          * 
          * <strong>example:</strong>
          * <p>cbe5a839-2a4e-4992-a621-10f1ba894cd8</p>
@@ -155,7 +155,7 @@ public class OpenServiceRequest extends Request {
         }
 
         /**
-         * <p>The HMAC-SHA256 signature used for legacy tenant signatures, represented as a 64-character lowercase hexadecimal string. Omit this header during pre-release self-service activation and probing.</p>
+         * <p>The HMAC-SHA256 signature used for legacy tenant signatures, which is a 64-character lowercase hexadecimal string. Omit this parameter during staging self-service activation and probing.</p>
          * 
          * <strong>example:</strong>
          * <p>0000000000000000000000000000000000000000000000000000000000000000</p>
@@ -167,7 +167,7 @@ public class OpenServiceRequest extends Request {
         }
 
         /**
-         * <p>The UNIX millisecond timestamp used for legacy tenant signatures. Omit this header during pre-release self-service activation and probing.</p>
+         * <p>The UNIX millisecond timestamp used for legacy tenant signatures. Omit this parameter during staging self-service activation and probing.</p>
          * 
          * <strong>example:</strong>
          * <p>1800000000000</p>
@@ -179,7 +179,7 @@ public class OpenServiceRequest extends Request {
         }
 
         /**
-         * <p>Required. The customer request correlation ID. Exactly one ID is allowed, matching the pattern [A-Za-z0-9._:-]{1,128}. The reserved prefix gw-ingress- cannot be used. This ID is only used to correlate the current call and is not an order ID or idempotency token.</p>
+         * <p>The required customer request correlation ID. Exactly one ID is allowed, matching the pattern <code>[A-Za-z0-9._:-]{1,128}</code>. The <code>gw-ingress-</code> reserved prefix cannot be used. This ID is only used to correlate the current call and is not an order ID or idempotency token.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -192,7 +192,7 @@ public class OpenServiceRequest extends Request {
         }
 
         /**
-         * <p>Required. The JSON boolean value with no default value. If set to false, the API only validates the interface, authentication, identity, and request parameters, and returns TEST_OK upon success without actual activation. If set to true, the API initiates service activation. If OPENING is returned, the activation is still being processed. Repeatedly sending true still triggers the activation operation and is not a read-only status query. String values such as true or false are invalid.</p>
+         * <p>Specifies whether to activate the service. This is a required JSON boolean value with no default value. Set to <code>false</code> to validate the API, authentication, identity, and request parameters only. A successful validation returns <code>TEST_OK</code> without actual activation. Set to <code>true</code> to initiate service activation. If <code>OPENING</code> is returned, the activation is still in progress. Repeatedly sending <code>true</code> still triggers an activation operation and is not a read-only status query. String values such as <code>true</code> or <code>false</code> are invalid.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
