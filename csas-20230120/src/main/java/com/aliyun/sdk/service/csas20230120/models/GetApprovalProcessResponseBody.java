@@ -1982,7 +1982,7 @@ public class GetApprovalProcessResponseBody extends TeaModel {
              * <p>The username of the approver.</p>
              * 
              * <strong>example:</strong>
-             * <p>张三</p>
+             * <p>Zhang San</p>
              */
             public Builder username(String username) {
                 this.username = username;

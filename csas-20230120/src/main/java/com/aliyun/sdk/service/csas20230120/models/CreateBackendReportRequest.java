@@ -133,7 +133,7 @@ public class CreateBackendReportRequest extends Request {
         } 
 
         /**
-         * <p>The expiration time of the report, which is a UNIX timestamp in seconds. This parameter is required when ValidityType is set to FixedTime or is not specified, and the value must be later than the current time. When ValidityType is set to Permanent, do not specify this parameter or set it to 0.</p>
+         * <p>The report expiration time. It is a UNIX timestamp in seconds. Required when ValidityType is set to FixedTime or not specified, and must be later than the current time. Do not specify this parameter or set it to 0 when ValidityType is set to Permanent.</p>
          * 
          * <strong>example:</strong>
          * <p>1788192000</p>
@@ -145,14 +145,14 @@ public class CreateBackendReportRequest extends Request {
         }
 
         /**
-         * <p>The policy type. Valid values:</p>
+         * <p>The report policy type. Valid values:</p>
          * <ul>
          * <li>PrivateAccessBlock: private network access</li>
          * <li>DomainWhitelist: domain name whitelist</li>
          * <li>DomainBlacklist: domain name blacklist</li>
          * <li>SoftwareBlock: software blocking</li>
          * <li>DlpSend: outbound file transfer</li>
-         * <li>PeripheralBlock: peripheral control</li>
+         * <li>PeripheralBlock: peripheral device control</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -170,7 +170,7 @@ public class CreateBackendReportRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Temporary access for a project</p>
+         * <p>Temporary project access</p>
          */
         public Builder reason(String reason) {
             this.putBodyParameter("Reason", reason);
@@ -179,7 +179,7 @@ public class CreateBackendReportRequest extends Request {
         }
 
         /**
-         * <p>The list of report objects in flat serialization format. You can specify 1 to 100 report objects of the same policy type. The object fields must match the policy type.</p>
+         * <p>The list of report objects in flat serialization format. Supports 1 to 100 report objects of the same policy type. The object fields must match the PolicyType.</p>
          * <p>This parameter is required.</p>
          */
         public Builder reportObjects(java.util.List<ReportObjects> reportObjects) {
@@ -189,7 +189,7 @@ public class CreateBackendReportRequest extends Request {
         }
 
         /**
-         * <p>The list of target users in flat serialization format. You can specify 1 to 100 users. Only specific SASE users under the current Alibaba Cloud account are supported. The product of the number of deduplicated users and the number of report objects cannot exceed 100.</p>
+         * <p>The list of reported users in flat serialization format. Supports 1 to 100 users. Only specific SASE users under the current Alibaba Cloud account are supported. The product of the number of deduplicated users and the number of report objects cannot exceed 100.</p>
          * <p>This parameter is required.</p>
          */
         public Builder targets(java.util.List<Targets> targets) {
@@ -199,10 +199,10 @@ public class CreateBackendReportRequest extends Request {
         }
 
         /**
-         * <p>The validity type. If you do not specify this parameter, the default value is FixedTime. Valid values:</p>
+         * <p>The validity duration type. If not specified, the default value is FixedTime. Valid values:</p>
          * <ul>
-         * <li>FixedTime: The exemption expires at the specified time.</li>
-         * <li>Permanent: The exemption is permanently valid.</li>
+         * <li>FixedTime: expires at a specified time</li>
+         * <li>Permanent: valid permanently</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -231,6 +231,9 @@ public class CreateBackendReportRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("ApplicationId")
         private String applicationId;
 
+        @com.aliyun.core.annotation.NameInMap("ChannelId")
+        private String channelId;
+
         @com.aliyun.core.annotation.NameInMap("DevType")
         private String devType;
 
@@ -251,6 +254,7 @@ public class CreateBackendReportRequest extends Request {
 
         private ReportObjects(Builder builder) {
             this.applicationId = builder.applicationId;
+            this.channelId = builder.channelId;
             this.devType = builder.devType;
             this.deviceType = builder.deviceType;
             this.fileMd5 = builder.fileMd5;
@@ -272,6 +276,13 @@ public class CreateBackendReportRequest extends Request {
          */
         public String getApplicationId() {
             return this.applicationId;
+        }
+
+        /**
+         * @return channelId
+         */
+        public String getChannelId() {
+            return this.channelId;
         }
 
         /**
@@ -318,6 +329,7 @@ public class CreateBackendReportRequest extends Request {
 
         public static final class Builder {
             private String applicationId; 
+            private String channelId; 
             private String devType; 
             private String deviceType; 
             private String fileMd5; 
@@ -330,6 +342,7 @@ public class CreateBackendReportRequest extends Request {
 
             private Builder(ReportObjects model) {
                 this.applicationId = model.applicationId;
+                this.channelId = model.channelId;
                 this.devType = model.devType;
                 this.deviceType = model.deviceType;
                 this.fileMd5 = model.fileMd5;
@@ -339,7 +352,7 @@ public class CreateBackendReportRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the private access application. This parameter is required when PolicyType is set to PrivateAccessBlock. You can call ListPrivateAccessApplications to query the application ID.</p>
+             * <p>The private network application ID. Required when PolicyType is set to PrivateAccessBlock. You can call ListPrivateAccessApplications to query the ID.</p>
              * 
              * <strong>example:</strong>
              * <p>pa-app-****************1234</p>
@@ -350,7 +363,18 @@ public class CreateBackendReportRequest extends Request {
             }
 
             /**
-             * <p>The operating system of the endpoint. This parameter is required when PolicyType is set to PeripheralBlock. Valid values:</p>
+             * <p>The full outbound file transfer channel ID. Required when PolicyType is set to DlpSend and Scope is set to FileChannel or Channel. Retain the full built-in or custom channel ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1.1</p>
+             */
+            public Builder channelId(String channelId) {
+                this.channelId = channelId;
+                return this;
+            }
+
+            /**
+             * <p>The endpoint operating system. Required when PolicyType is set to PeripheralBlock. Valid values:</p>
              * <ul>
              * <li>windows: Windows</li>
              * <li>macOS: macOS</li>
@@ -365,7 +389,7 @@ public class CreateBackendReportRequest extends Request {
             }
 
             /**
-             * <p>The peripheral channel. This parameter is required when PolicyType is set to PeripheralBlock. Windows supports usbStorage, printer, mobile, cardReader, cdrom, and bluetooth. macOS supports usbStorage, airDrop, mobile, and bluetooth.</p>
+             * <p>The peripheral channel. Required when PolicyType is set to PeripheralBlock. Windows supports usbStorage, printer, mobile, cardReader, cdrom, and bluetooth. macOS supports usbStorage, airDrop, mobile, and bluetooth.</p>
              * 
              * <strong>example:</strong>
              * <p>usbStorage</p>
@@ -376,7 +400,7 @@ public class CreateBackendReportRequest extends Request {
             }
 
             /**
-             * <p>The MD5 hash of the file. This parameter is required when PolicyType is set to DlpSend. The value must be a 32-character hexadecimal string and is not case-sensitive.</p>
+             * <p>The MD5 hash of the file. Required when PolicyType is set to DlpSend. The value must be a 32-character hexadecimal string and is case-insensitive.</p>
              * 
              * <strong>example:</strong>
              * <p>c936226c4745125b5786527d205a****</p>
@@ -387,7 +411,7 @@ public class CreateBackendReportRequest extends Request {
             }
 
             /**
-             * <p>The domain name to be reported. This parameter is required when PolicyType is set to DomainWhitelist or DomainBlacklist. Regular domain names and wildcard domain names starting with *. are supported. Protocols, ports, and paths are not supported.</p>
+             * <p>The report domain name. Required when PolicyType is set to DomainWhitelist or DomainBlacklist. Supports regular domain names or wildcard domain names starting with *. Protocols, ports, and paths are not supported.</p>
              * 
              * <strong>example:</strong>
              * <p>*.example.com</p>
@@ -398,7 +422,7 @@ public class CreateBackendReportRequest extends Request {
             }
 
             /**
-             * <p>The reporting granularity for peripherals. This parameter is required when PolicyType is set to PeripheralBlock. Only Channel is supported, which indicates reporting by peripheral channel.</p>
+             * <p>The report granularity for peripheral devices. Required when PolicyType is set to PeripheralBlock. Currently, only Channel is supported, which indicates reporting by peripheral channel.</p>
              * 
              * <strong>example:</strong>
              * <p>Channel</p>
@@ -409,7 +433,7 @@ public class CreateBackendReportRequest extends Request {
             }
 
             /**
-             * <p>The ID of the blocked software. This parameter is required when PolicyType is set to SoftwareBlock.</p>
+             * <p>The blocked software ID. Required when PolicyType is set to SoftwareBlock.</p>
              * 
              * <strong>example:</strong>
              * <p>swb-c717ee516145****</p>
@@ -467,7 +491,7 @@ public class CreateBackendReportRequest extends Request {
             } 
 
             /**
-             * <p>The SASE user ID. You can call ListUsers to query the user ID.</p>
+             * <p>The SASE user ID. You can call ListUsers to query the ID.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
