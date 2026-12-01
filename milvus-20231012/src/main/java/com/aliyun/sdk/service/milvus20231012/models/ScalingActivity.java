@@ -211,6 +211,9 @@ public class ScalingActivity extends TeaModel {
 
         /**
          * <p>The types of components involved in the auto scaling activity.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>query</p>
          */
         public Builder componentTypes(String componentTypes) {
             this.componentTypes = componentTypes;
@@ -219,6 +222,9 @@ public class ScalingActivity extends TeaModel {
 
         /**
          * <p>The detailed description of the auto scaling activity, which can be used to identify the cause when the activity fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Confilct with activity: asa-7f3a2c186c474eb7a6bb8432a394a620</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -235,6 +241,9 @@ public class ScalingActivity extends TeaModel {
 
         /**
          * <p>The ID of the Milvus instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>c-xxx</p>
          */
         public Builder instanceId(String instanceId) {
             this.instanceId = instanceId;
@@ -243,6 +252,9 @@ public class ScalingActivity extends TeaModel {
 
         /**
          * <p>The type of the elastic scaling policy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AUTO</p>
          */
         public Builder policyType(String policyType) {
             this.policyType = policyType;
@@ -251,6 +263,9 @@ public class ScalingActivity extends TeaModel {
 
         /**
          * <p>The ID of the elastic scaling activity.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>asa-7f3a2c186c474eb7a6bb8432a394a620</p>
          */
         public Builder scalingActivityId(String scalingActivityId) {
             this.scalingActivityId = scalingActivityId;
@@ -259,6 +274,9 @@ public class ScalingActivity extends TeaModel {
 
         /**
          * <p>The execution status of the auto scaling activity.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SUCCESSFUL</p>
          */
         public Builder scalingActivityState(String scalingActivityState) {
             this.scalingActivityState = scalingActivityState;
@@ -267,6 +285,9 @@ public class ScalingActivity extends TeaModel {
 
         /**
          * <p>The ID of the elastic scaling policy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>asp-7f3a2c186c474eb7a6bb8432a394a620</p>
          */
         public Builder scalingPolicyId(String scalingPolicyId) {
             this.scalingPolicyId = scalingPolicyId;
@@ -275,6 +296,9 @@ public class ScalingActivity extends TeaModel {
 
         /**
          * <p>The details of the elastic scaling rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;ruleId&quot;:&quot;asr-7f3a2c186c474eb7a6bb8432a394a620&quot;,&quot;ruleName&quot;:&quot;rule1&quot;,&quot;timeZone&quot;:&quot;Asia/Shanghai&quot;,&quot;cronStr&quot;:&quot;0 0 8 * * ?&quot;,&quot;startTime&quot;:1794182400000,&quot;endTime&quot;:1794268800000,&quot;adjustInfos&quot;:[{&quot;componentType&quot;:&quot;query&quot;,&quot;targetValue&quot;:2}],&quot;disabled&quot;:false}</p>
          */
         public Builder scalingRuleDetail(String scalingRuleDetail) {
             this.scalingRuleDetail = scalingRuleDetail;
@@ -283,6 +307,9 @@ public class ScalingActivity extends TeaModel {
 
         /**
          * <p>The ID of the elastic scaling rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>asr-7f3a2c186c474eb7a6bb8432a394a620</p>
          */
         public Builder scalingRuleId(String scalingRuleId) {
             this.scalingRuleId = scalingRuleId;
@@ -291,6 +318,9 @@ public class ScalingActivity extends TeaModel {
 
         /**
          * <p>The name of the rule that triggered the auto scaling activity.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rule1</p>
          */
         public Builder scalingRuleName(String scalingRuleName) {
             this.scalingRuleName = scalingRuleName;
@@ -307,6 +337,9 @@ public class ScalingActivity extends TeaModel {
 
         /**
          * <p>The time zone used by the elastic scaling rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Asia/Shanghai</p>
          */
         public Builder timeZone(String timeZone) {
             this.timeZone = timeZone;

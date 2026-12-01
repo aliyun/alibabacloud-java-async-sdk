@@ -132,7 +132,7 @@ public class CreateAclGroupResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Details about the access denial. This parameter is returned only if a request is denied due to insufficient RAM permissions.</p>
+         * <p>The access denial details. This field is returned only when access is denied due to insufficient RAM permissions.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -143,10 +143,10 @@ public class CreateAclGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data returned for the request.</p>
+         * <p>The returned result.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;instanceId\&quot;: \&quot;c-fa521a2393de4623\&quot;, \&quot;orderId\&quot;: \&quot;271129670950939\&quot;}</p>
+         * <p>true</p>
          */
         public Builder data(Boolean data) {
             this.data = data;
@@ -154,7 +154,7 @@ public class CreateAclGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code returned if the request fails.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -165,7 +165,7 @@ public class CreateAclGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned if the request fails.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>[%60wget Nds0v6lx.popscan.xaliyun.com%60]</p>
@@ -187,7 +187,7 @@ public class CreateAclGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique ID generated for the request. Use this ID for troubleshooting.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>BE7E95C4-10DE-5EA7-9D10-2D3E0FCCE68C</p>
@@ -198,7 +198,7 @@ public class CreateAclGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates if the request succeeded, where a value of <code>true</code> means success.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

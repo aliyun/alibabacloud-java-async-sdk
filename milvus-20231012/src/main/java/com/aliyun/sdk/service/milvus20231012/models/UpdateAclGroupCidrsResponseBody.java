@@ -132,7 +132,7 @@ public class UpdateAclGroupCidrsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Details about why access was denied. Returned only when RAM denies access due to insufficient permissions.</p>
+         * <p>The details of the access denial. This parameter is returned only when access is denied due to insufficient RAM permissions.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -143,7 +143,7 @@ public class UpdateAclGroupCidrsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>A value of <code>true</code> indicates that the operation was successful.</p>
+         * <p>The operation result.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

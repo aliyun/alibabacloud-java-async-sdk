@@ -89,6 +89,9 @@ public class MigrationSource extends TeaModel {
 
         /**
          * <p>The name of the database to be migrated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test_db</p>
          */
         public Builder database(String database) {
             this.database = database;
@@ -189,6 +192,9 @@ public class MigrationSource extends TeaModel {
 
             /**
              * <p>The authentication type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TOKEN</p>
              */
             public Builder authType(String authType) {
                 this.authType = authType;
@@ -197,6 +203,9 @@ public class MigrationSource extends TeaModel {
 
             /**
              * <p>The password used for authentication.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>YourPassword123</p>
              */
             public Builder password(String password) {
                 this.password = password;
@@ -205,6 +214,9 @@ public class MigrationSource extends TeaModel {
 
             /**
              * <p>The token used for authentication.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>root:YourPassword123</p>
              */
             public Builder token(String token) {
                 this.token = token;
@@ -213,6 +225,9 @@ public class MigrationSource extends TeaModel {
 
             /**
              * <p>The username used for authentication.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>root</p>
              */
             public Builder username(String username) {
                 this.username = username;
@@ -280,6 +295,9 @@ public class MigrationSource extends TeaModel {
 
             /**
              * <p>The endpoint of the migration source.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>c-example-internal.milvus.aliyuncs.com</p>
              */
             public Builder endpoint(String endpoint) {
                 this.endpoint = endpoint;
@@ -288,6 +306,9 @@ public class MigrationSource extends TeaModel {
 
             /**
              * <p>The port number of the migration source.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>19530</p>
              */
             public Builder port(String port) {
                 this.port = port;

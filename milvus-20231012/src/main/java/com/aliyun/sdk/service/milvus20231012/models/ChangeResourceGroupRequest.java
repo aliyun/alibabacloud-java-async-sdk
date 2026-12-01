@@ -116,7 +116,7 @@ public class ChangeResourceGroupRequest extends Request {
         } 
 
         /**
-         * <p>The new resource group ID.</p>
+         * <p>The ID of the destination resource group.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

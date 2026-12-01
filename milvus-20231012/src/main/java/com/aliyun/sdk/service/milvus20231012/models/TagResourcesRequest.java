@@ -141,7 +141,7 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The tags to add to the resources. You can add up to 20 tags.</p>
+         * <p>The list of tags to add. You can specify up to 20 tags.</p>
          * <p>This parameter is required.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {

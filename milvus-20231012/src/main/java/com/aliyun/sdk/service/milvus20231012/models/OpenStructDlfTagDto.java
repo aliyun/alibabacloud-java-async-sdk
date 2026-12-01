@@ -20,6 +20,9 @@ public class OpenStructDlfTagDto extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("snapshotId")
     private Long snapshotId;
 
+    @com.aliyun.core.annotation.NameInMap("snapshotIdString")
+    private String snapshotIdString;
+
     @com.aliyun.core.annotation.NameInMap("tagName")
     private String tagName;
 
@@ -31,6 +34,7 @@ public class OpenStructDlfTagDto extends TeaModel {
 
     private OpenStructDlfTagDto(Builder builder) {
         this.snapshotId = builder.snapshotId;
+        this.snapshotIdString = builder.snapshotIdString;
         this.tagName = builder.tagName;
         this.timeMillis = builder.timeMillis;
         this.totalRecordCount = builder.totalRecordCount;
@@ -56,6 +60,13 @@ public class OpenStructDlfTagDto extends TeaModel {
     }
 
     /**
+     * @return snapshotIdString
+     */
+    public String getSnapshotIdString() {
+        return this.snapshotIdString;
+    }
+
+    /**
      * @return tagName
      */
     public String getTagName() {
@@ -78,6 +89,7 @@ public class OpenStructDlfTagDto extends TeaModel {
 
     public static final class Builder {
         private Long snapshotId; 
+        private String snapshotIdString; 
         private String tagName; 
         private Long timeMillis; 
         private Long totalRecordCount; 
@@ -87,6 +99,7 @@ public class OpenStructDlfTagDto extends TeaModel {
 
         private Builder(OpenStructDlfTagDto model) {
             this.snapshotId = model.snapshotId;
+            this.snapshotIdString = model.snapshotIdString;
             this.tagName = model.tagName;
             this.timeMillis = model.timeMillis;
             this.totalRecordCount = model.totalRecordCount;
@@ -97,6 +110,14 @@ public class OpenStructDlfTagDto extends TeaModel {
          */
         public Builder snapshotId(Long snapshotId) {
             this.snapshotId = snapshotId;
+            return this;
+        }
+
+        /**
+         * snapshotIdString.
+         */
+        public Builder snapshotIdString(String snapshotIdString) {
+            this.snapshotIdString = snapshotIdString;
             return this;
         }
 

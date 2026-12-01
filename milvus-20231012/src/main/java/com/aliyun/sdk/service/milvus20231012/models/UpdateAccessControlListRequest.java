@@ -110,7 +110,7 @@ public class UpdateAccessControlListRequest extends Request {
         }
 
         /**
-         * <p>The public access control ID.</p>
+         * <p>The public network access control ID.</p>
          * 
          * <strong>example:</strong>
          * <p>acl-123xxx</p>
@@ -123,9 +123,6 @@ public class UpdateAccessControlListRequest extends Request {
 
         /**
          * <p>The CIDR block.</p>
-         * 
-         * <strong>example:</strong>
-         * <p><code>192.168.**.**</code>/24,<code>172.1.**.**</code>/16</p>
          */
         public Builder cidr(String cidr) {
             this.putQueryParameter("Cidr", cidr);

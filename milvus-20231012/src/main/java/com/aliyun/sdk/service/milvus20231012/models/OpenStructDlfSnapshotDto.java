@@ -32,6 +32,9 @@ public class OpenStructDlfSnapshotDto extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("snapshotId")
     private Long snapshotId;
 
+    @com.aliyun.core.annotation.NameInMap("snapshotIdString")
+    private String snapshotIdString;
+
     @com.aliyun.core.annotation.NameInMap("timeMillis")
     private Long timeMillis;
 
@@ -44,6 +47,7 @@ public class OpenStructDlfSnapshotDto extends TeaModel {
         this.deltaRecordCount = builder.deltaRecordCount;
         this.schemaId = builder.schemaId;
         this.snapshotId = builder.snapshotId;
+        this.snapshotIdString = builder.snapshotIdString;
         this.timeMillis = builder.timeMillis;
         this.totalRecordCount = builder.totalRecordCount;
     }
@@ -96,6 +100,13 @@ public class OpenStructDlfSnapshotDto extends TeaModel {
     }
 
     /**
+     * @return snapshotIdString
+     */
+    public String getSnapshotIdString() {
+        return this.snapshotIdString;
+    }
+
+    /**
      * @return timeMillis
      */
     public Long getTimeMillis() {
@@ -115,6 +126,7 @@ public class OpenStructDlfSnapshotDto extends TeaModel {
         private Long deltaRecordCount; 
         private Long schemaId; 
         private Long snapshotId; 
+        private String snapshotIdString; 
         private Long timeMillis; 
         private Long totalRecordCount; 
 
@@ -127,6 +139,7 @@ public class OpenStructDlfSnapshotDto extends TeaModel {
             this.deltaRecordCount = model.deltaRecordCount;
             this.schemaId = model.schemaId;
             this.snapshotId = model.snapshotId;
+            this.snapshotIdString = model.snapshotIdString;
             this.timeMillis = model.timeMillis;
             this.totalRecordCount = model.totalRecordCount;
         } 
@@ -168,6 +181,14 @@ public class OpenStructDlfSnapshotDto extends TeaModel {
          */
         public Builder snapshotId(Long snapshotId) {
             this.snapshotId = snapshotId;
+            return this;
+        }
+
+        /**
+         * snapshotIdString.
+         */
+        public Builder snapshotIdString(String snapshotIdString) {
+            this.snapshotIdString = snapshotIdString;
             return this;
         }
 

@@ -132,7 +132,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The access denied details.</p>
+         * <p>The access denial details.</p>
          * 
          * <strong>example:</strong>
          * <p>{     &quot;PolicyType&quot;: &quot;AccountLevelIdentityBasedPolicy&quot;,     &quot;AuthPrincipalOwnerId&quot;: &quot;xxxx&quot;,     &quot;EncodedDiagnosticMessage&quot;: &quot;xxxx&quot;,     &quot;AuthPrincipalType&quot;: &quot;SubUser&quot;,     &quot;AuthPrincipalDisplayName&quot;: &quot;xxxx&quot;,     &quot;NoPermissionType&quot;: &quot;ImplicitDeny&quot;,     &quot;AuthAction&quot;: &quot;milvus:xxxx&quot; }</p>
@@ -265,6 +265,9 @@ public class GetInstanceDetailResponseBody extends TeaModel {
 
             /**
              * <p>The pod ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>milvus-milvus-standalone-123abc456-7defg</p>
              */
             public Builder podId(String podId) {
                 this.podId = podId;
@@ -273,6 +276,9 @@ public class GetInstanceDetailResponseBody extends TeaModel {
 
             /**
              * <p>The name of the pod.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>milvus-milvus-standalone-123abc456-7defg</p>
              */
             public Builder podName(String podName) {
                 this.podName = podName;
@@ -329,6 +335,9 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("podsList")
         private java.util.List<PodsList> podsList;
 
+        @com.aliyun.core.annotation.NameInMap("serviceLocalDisk")
+        private Boolean serviceLocalDisk;
+
         private MilvusResourceInfoList(Builder builder) {
             this.componentType = builder.componentType;
             this.cuNum = builder.cuNum;
@@ -342,6 +351,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             this.dataDiskSize = builder.dataDiskSize;
             this.dataDiskStorageClass = builder.dataDiskStorageClass;
             this.podsList = builder.podsList;
+            this.serviceLocalDisk = builder.serviceLocalDisk;
         }
 
         public static Builder builder() {
@@ -436,6 +446,13 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             return this.podsList;
         }
 
+        /**
+         * @return serviceLocalDisk
+         */
+        public Boolean getServiceLocalDisk() {
+            return this.serviceLocalDisk;
+        }
+
         public static final class Builder {
             private String componentType; 
             private Integer cuNum; 
@@ -449,6 +466,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             private Integer dataDiskSize; 
             private String dataDiskStorageClass; 
             private java.util.List<PodsList> podsList; 
+            private Boolean serviceLocalDisk; 
 
             private Builder() {
             } 
@@ -466,6 +484,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
                 this.dataDiskSize = model.dataDiskSize;
                 this.dataDiskStorageClass = model.dataDiskStorageClass;
                 this.podsList = model.podsList;
+                this.serviceLocalDisk = model.serviceLocalDisk;
             } 
 
             /**
@@ -488,7 +507,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of compute units (CUs).</p>
+             * <p>The number of CUs.</p>
              * 
              * <strong>example:</strong>
              * <p>8</p>
@@ -537,6 +556,9 @@ public class GetInstanceDetailResponseBody extends TeaModel {
 
             /**
              * <p>The billing method of the component.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>postPaid</p>
              */
             public Builder payType(String payType) {
                 this.payType = payType;
@@ -556,6 +578,9 @@ public class GetInstanceDetailResponseBody extends TeaModel {
 
             /**
              * <p>The ID of the zone where the component is deployed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-shanghai-f</p>
              */
             public Builder zoneId(String zoneId) {
                 this.zoneId = zoneId;
@@ -563,7 +588,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the data cloud disk is enabled.</p>
+             * <p>Specifies whether the data cloud disk is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -574,7 +599,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The capacity of the data cloud disk. Unit: GiB.</p>
+             * <p>The capacity of the data cloud disk, in GiB.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -600,6 +625,14 @@ public class GetInstanceDetailResponseBody extends TeaModel {
              */
             public Builder podsList(java.util.List<PodsList> podsList) {
                 this.podsList = podsList;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether the DN/SN uses a local disk. If this parameter is not returned, the legacy storage policy is used.</p>
+             */
+            public Builder serviceLocalDisk(Boolean serviceLocalDisk) {
+                this.serviceLocalDisk = serviceLocalDisk;
                 return this;
             }
 
@@ -893,7 +926,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the OSS storage metric is collected.</p>
+             * <p>The timestamp for OSS storage metrics.</p>
              * 
              * <strong>example:</strong>
              * <p>1718604000000</p>
@@ -904,7 +937,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port of the proxy.</p>
+             * <p>The proxy port.</p>
              * 
              * <strong>example:</strong>
              * <p>19530</p>
@@ -959,7 +992,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total disk size.</p>
+             * <p>The total number of disks.</p>
              * 
              * <strong>example:</strong>
              * <p>500</p>
@@ -1056,6 +1089,9 @@ public class GetInstanceDetailResponseBody extends TeaModel {
 
             /**
              * <p>The current active zone.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>primary</p>
              */
             public Builder currentActiveAZ(String currentActiveAZ) {
                 this.currentActiveAZ = currentActiveAZ;
@@ -1063,7 +1099,10 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The high availability pattern.</p>
+             * <p>The high-availability mode.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>single</p>
              */
             public Builder mode(String mode) {
                 this.mode = mode;
@@ -1071,7 +1110,10 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the primary zone in the high availability deployment.</p>
+             * <p>The primary zone ID in the high-availability deployment.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-shanghai-f</p>
              */
             public Builder primaryZoneId(String primaryZoneId) {
                 this.primaryZoneId = primaryZoneId;
@@ -1079,7 +1121,10 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the secondary zone in the high availability deployment.</p>
+             * <p>The secondary zone ID in the high-availability deployment.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-shenzhen-e</p>
              */
             public Builder secondaryZoneId(String secondaryZoneId) {
                 this.secondaryZoneId = secondaryZoneId;
@@ -1250,7 +1295,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of compute units (CUs) for data nodes.</p>
+             * <p>The number of CUs for data nodes.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -1272,7 +1317,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of compute units (CUs) for index nodes.</p>
+             * <p>The number of CUs for index nodes.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -1294,7 +1339,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of compute units (CUs) for MixCoordinator nodes.</p>
+             * <p>The number of CUs for mix coordinator nodes.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -1305,7 +1350,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of replicas for MixCoordinator nodes.</p>
+             * <p>The number of replicas for mix coordinator nodes.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -1316,7 +1361,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of compute units (CUs) for proxy nodes.</p>
+             * <p>The number of CUs for proxy nodes.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -1338,7 +1383,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of compute units (CUs) for query nodes.</p>
+             * <p>The number of CUs for query nodes.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -1501,6 +1546,9 @@ public class GetInstanceDetailResponseBody extends TeaModel {
 
             /**
              * <p>The vSwitch ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vsw-123xxx</p>
              */
             public Builder vswId(String vswId) {
                 this.vswId = vswId;
@@ -1509,6 +1557,9 @@ public class GetInstanceDetailResponseBody extends TeaModel {
 
             /**
              * <p>The zone ID of the vSwitch.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-beijing-g</p>
              */
             public Builder zoneId(String zoneId) {
                 this.zoneId = zoneId;
@@ -1631,6 +1682,9 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("maintainablePeriodTimeZone")
         private String maintainablePeriodTimeZone;
 
+        @com.aliyun.core.annotation.NameInMap("resourceOwnerId")
+        private Long resourceOwnerId;
+
         private Data(Builder builder) {
             this.aclId = builder.aclId;
             this.beginTime = builder.beginTime;
@@ -1666,6 +1720,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             this.vswId = builder.vswId;
             this.zoneId = builder.zoneId;
             this.maintainablePeriodTimeZone = builder.maintainablePeriodTimeZone;
+            this.resourceOwnerId = builder.resourceOwnerId;
         }
 
         public static Builder builder() {
@@ -1914,6 +1969,13 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             return this.maintainablePeriodTimeZone;
         }
 
+        /**
+         * @return resourceOwnerId
+         */
+        public Long getResourceOwnerId() {
+            return this.resourceOwnerId;
+        }
+
         public static final class Builder {
             private String aclId; 
             private Long beginTime; 
@@ -1949,6 +2011,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             private String vswId; 
             private String zoneId; 
             private String maintainablePeriodTimeZone; 
+            private Long resourceOwnerId; 
 
             private Builder() {
             } 
@@ -1988,10 +2051,11 @@ public class GetInstanceDetailResponseBody extends TeaModel {
                 this.vswId = model.vswId;
                 this.zoneId = model.zoneId;
                 this.maintainablePeriodTimeZone = model.maintainablePeriodTimeZone;
+                this.resourceOwnerId = model.resourceOwnerId;
             } 
 
             /**
-             * <p>The ID of the public network access control list (ACL).</p>
+             * <p>The ACL ID for public network access control.</p>
              * 
              * <strong>example:</strong>
              * <p>acl-123xxx</p>
@@ -2002,7 +2066,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time. It is a UNIX timestamp in milliseconds.</p>
+             * <p>The start time, which is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1716863508000</p>
@@ -2066,6 +2130,9 @@ public class GetInstanceDetailResponseBody extends TeaModel {
 
             /**
              * <p>The encryption information of the instance.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder encrypted(String encrypted) {
                 this.encrypted = encrypted;
@@ -2073,7 +2140,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time. It is a UNIX timestamp in milliseconds.</p>
+             * <p>The expiration time, which is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1721664000000</p>
@@ -2084,7 +2151,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The high availability configuration information of the instance.</p>
+             * <p>The high-availability configuration information of the instance.</p>
              */
             public Builder highAvailability(HighAvailability highAvailability) {
                 this.highAvailability = highAvailability;
@@ -2107,7 +2174,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
              * <ul>
              * <li>creating: The instance is being created.</li>
              * <li>running: The instance is running.</li>
-             * <li>updating: The instance is being updated. This includes specification changes, configuration changes, and enabling or disabling public network access.</li>
+             * <li>updating: The instance is being upgraded. This includes cluster specification upgrades and downgrades, configuration changes, and enabling or disabling public network access.</li>
              * <li>disable: The instance is unavailable. The cluster has expired and must be renewed to be activated.</li>
              * <li>deleting: The instance is being deleted.</li>
              * <li>deleted: The instance is deleted.</li>
@@ -2123,6 +2190,9 @@ public class GetInstanceDetailResponseBody extends TeaModel {
 
             /**
              * <p>The KMS key ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>key-xxx</p>
              */
             public Builder kmsKeyId(String kmsKeyId) {
                 this.kmsKeyId = kmsKeyId;
@@ -2131,6 +2201,9 @@ public class GetInstanceDetailResponseBody extends TeaModel {
 
             /**
              * <p>The maintenance window of the instance.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>00:00-02:00</p>
              */
             public Builder maintainablePeriod(String maintainablePeriod) {
                 this.maintainablePeriod = maintainablePeriod;
@@ -2147,6 +2220,9 @@ public class GetInstanceDetailResponseBody extends TeaModel {
 
             /**
              * <p>The zone deployment mode of the instance.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Single</p>
              */
             public Builder multiZoneMode(String multiZoneMode) {
                 this.multiZoneMode = multiZoneMode;
@@ -2156,8 +2232,8 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             /**
              * <p>The node type. Valid values:</p>
              * <ul>
-             * <li>perf: compute-optimized</li>
-             * <li>cap: storage-optimized</li>
+             * <li>perf: Compute-optimized instance.</li>
+             * <li>cap: Storage-optimized.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2182,8 +2258,8 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             /**
              * <p>The edition details. Valid values:</p>
              * <ul>
-             * <li>trial: starter edition</li>
-             * <li>standard: standard edition</li>
+             * <li>trial: Starter Edition.</li>
+             * <li>standard: Standard Edition.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2197,8 +2273,8 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             /**
              * <p>The billing method. Valid values:</p>
              * <ul>
-             * <li>0: pay-as-you-go</li>
-             * <li>1: subscription</li>
+             * <li>0: Pay-as-you-go.</li>
+             * <li>1: Subscription.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2347,10 +2423,24 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * maintainablePeriodTimeZone.
+             * <p>The time zone used for the instance maintenance time window.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Asia/Shanghai</p>
              */
             public Builder maintainablePeriodTimeZone(String maintainablePeriodTimeZone) {
                 this.maintainablePeriodTimeZone = maintainablePeriodTimeZone;
+                return this;
+            }
+
+            /**
+             * <p>The Alibaba Cloud account ID of the resource owner.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567890123456</p>
+             */
+            public Builder resourceOwnerId(Long resourceOwnerId) {
+                this.resourceOwnerId = resourceOwnerId;
                 return this;
             }
 

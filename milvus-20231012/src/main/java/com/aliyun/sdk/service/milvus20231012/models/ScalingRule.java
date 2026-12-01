@@ -153,7 +153,10 @@ public class ScalingRule extends TeaModel {
         }
 
         /**
-         * <p>The scheduled execution expression of the rule.</p>
+         * <p>The cron expression that defines when the rule runs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0 0 8 * * ?</p>
          */
         public Builder cronStr(String cronStr) {
             this.cronStr = cronStr;
@@ -170,6 +173,9 @@ public class ScalingRule extends TeaModel {
 
         /**
          * <p>The end time of the effective period for the rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794268800000</p>
          */
         public Builder endTime(Long endTime) {
             this.endTime = endTime;
@@ -178,6 +184,9 @@ public class ScalingRule extends TeaModel {
 
         /**
          * <p>The ID of the elastic scaling rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>asr-7f3a2c186c474eb7a6bb8432a394a620</p>
          */
         public Builder ruleId(String ruleId) {
             this.ruleId = ruleId;
@@ -186,6 +195,9 @@ public class ScalingRule extends TeaModel {
 
         /**
          * <p>The name of the elastic scaling rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rule1</p>
          */
         public Builder scalingRuleName(String scalingRuleName) {
             this.scalingRuleName = scalingRuleName;
@@ -194,6 +206,9 @@ public class ScalingRule extends TeaModel {
 
         /**
          * <p>The start time of the effective period for the rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794182400000</p>
          */
         public Builder startTime(Long startTime) {
             this.startTime = startTime;
@@ -201,7 +216,7 @@ public class ScalingRule extends TeaModel {
         }
 
         /**
-         * <p>The time zone used for the execution time of the rule.</p>
+         * <p>The time zone used to schedule the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>Asia/Shanghai</p>
@@ -271,6 +286,9 @@ public class ScalingRule extends TeaModel {
 
             /**
              * <p>index  query data proxy streaming mix_coordinator</p>
+             * 
+             * <strong>example:</strong>
+             * <p>query</p>
              */
             public Builder componentType(String componentType) {
                 this.componentType = componentType;

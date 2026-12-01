@@ -89,6 +89,9 @@ public class DBVersionDetail extends TeaModel {
 
         /**
          * <p>The status of the database version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>normal</p>
          */
         public Builder status(String status) {
             this.status = status;
@@ -97,6 +100,9 @@ public class DBVersionDetail extends TeaModel {
 
         /**
          * <p>The database version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2.4</p>
          */
         public Builder version(String version) {
             this.version = version;
@@ -228,6 +234,9 @@ public class DBVersionDetail extends TeaModel {
 
             /**
              * <p>The default number of replicas for the component.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder defaultReplicas(Integer defaultReplicas) {
                 this.defaultReplicas = defaultReplicas;
@@ -236,6 +245,9 @@ public class DBVersionDetail extends TeaModel {
 
             /**
              * <p>The maximum number of replicas allowed for the component.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>50</p>
              */
             public Builder maxReplicas(Integer maxReplicas) {
                 this.maxReplicas = maxReplicas;
@@ -244,6 +256,9 @@ public class DBVersionDetail extends TeaModel {
 
             /**
              * <p>The minimum number of replicas allowed for the component.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder minReplicas(Integer minReplicas) {
                 this.minReplicas = minReplicas;
@@ -252,6 +267,9 @@ public class DBVersionDetail extends TeaModel {
 
             /**
              * <p>The name of the component.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>query</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -267,7 +285,10 @@ public class DBVersionDetail extends TeaModel {
             }
 
             /**
-             * <p>The step size for adjusting the number of replicas for the component.</p>
+             * <p>The step size for adjusting the number of component replicas.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder step(Integer step) {
                 this.step = step;
@@ -276,6 +297,9 @@ public class DBVersionDetail extends TeaModel {
 
             /**
              * <p>The type of the component.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>perf</p>
              */
             public Builder type(String type) {
                 this.type = type;
@@ -414,6 +438,9 @@ public class DBVersionDetail extends TeaModel {
 
             /**
              * <p>The zone deployment mode supported by the specification.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>single</p>
              */
             public Builder zoneMode(String zoneMode) {
                 this.zoneMode = zoneMode;

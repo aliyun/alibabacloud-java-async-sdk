@@ -47,6 +47,14 @@ public class ListInstancesRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Tag")
     private java.util.List<Tag> tag;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("dbVersion")
+    private String dbVersion;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("excludeDbVersion")
+    private String excludeDbVersion;
+
     private ListInstancesRequest(Builder builder) {
         super(builder);
         this.clusterId = builder.clusterId;
@@ -56,6 +64,8 @@ public class ListInstancesRequest extends Request {
         this.regionId = builder.regionId;
         this.resourceGroupId = builder.resourceGroupId;
         this.tag = builder.tag;
+        this.dbVersion = builder.dbVersion;
+        this.excludeDbVersion = builder.excludeDbVersion;
     }
 
     public static Builder builder() {
@@ -120,6 +130,20 @@ public class ListInstancesRequest extends Request {
         return this.tag;
     }
 
+    /**
+     * @return dbVersion
+     */
+    public String getDbVersion() {
+        return this.dbVersion;
+    }
+
+    /**
+     * @return excludeDbVersion
+     */
+    public String getExcludeDbVersion() {
+        return this.excludeDbVersion;
+    }
+
     public static final class Builder extends Request.Builder<ListInstancesRequest, Builder> {
         private String clusterId; 
         private String clusterName; 
@@ -128,6 +152,8 @@ public class ListInstancesRequest extends Request {
         private String regionId; 
         private String resourceGroupId; 
         private java.util.List<Tag> tag; 
+        private String dbVersion; 
+        private String excludeDbVersion; 
 
         private Builder() {
             super();
@@ -142,6 +168,8 @@ public class ListInstancesRequest extends Request {
             this.regionId = request.regionId;
             this.resourceGroupId = request.resourceGroupId;
             this.tag = request.tag;
+            this.dbVersion = request.dbVersion;
+            this.excludeDbVersion = request.excludeDbVersion;
         } 
 
         /**
@@ -181,7 +209,7 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * <p>The page size.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -223,6 +251,30 @@ public class ListInstancesRequest extends Request {
             String tagShrink = shrink(tag, "Tag", "json");
             this.putQueryParameter("Tag", tagShrink);
             this.tag = tag;
+            return this;
+        }
+
+        /**
+         * <p>The Milvus version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3.0</p>
+         */
+        public Builder dbVersion(String dbVersion) {
+            this.putQueryParameter("dbVersion", dbVersion);
+            this.dbVersion = dbVersion;
+            return this;
+        }
+
+        /**
+         * <p>The Milvus versions to exclude.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3.0</p>
+         */
+        public Builder excludeDbVersion(String excludeDbVersion) {
+            this.putQueryParameter("excludeDbVersion", excludeDbVersion);
+            this.excludeDbVersion = excludeDbVersion;
             return this;
         }
 

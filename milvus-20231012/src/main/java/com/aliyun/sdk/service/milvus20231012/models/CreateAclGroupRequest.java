@@ -101,7 +101,7 @@ public class CreateAclGroupRequest extends Request {
         } 
 
         /**
-         * <p>Specify one or more CIDR blocks, separated by commas.</p>
+         * <p>A comma-separated list of CIDR blocks.</p>
          * 
          * <strong>example:</strong>
          * <p>140.205.11.0/24,140.205.11.2</p>
@@ -113,7 +113,7 @@ public class CreateAclGroupRequest extends Request {
         }
 
         /**
-         * <p>The name of the ACL group.</p>
+         * <p>The ACL group name.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>

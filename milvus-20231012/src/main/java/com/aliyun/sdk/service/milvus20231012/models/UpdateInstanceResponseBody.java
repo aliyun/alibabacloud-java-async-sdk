@@ -116,6 +116,9 @@ public class UpdateInstanceResponseBody extends TeaModel {
 
         /**
          * <p>The order ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2001234567890123</p>
          */
         public Builder orderId(String orderId) {
             this.orderId = orderId;

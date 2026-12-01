@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class CreateInstanceRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DryRun")
+    private Boolean dryRun;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RegionId")
     private String regionId;
 
@@ -135,6 +139,7 @@ public class CreateInstanceRequest extends Request {
 
     private CreateInstanceRequest(Builder builder) {
         super(builder);
+        this.dryRun = builder.dryRun;
         this.regionId = builder.regionId;
         this.aiFunction = builder.aiFunction;
         this.autoBackup = builder.autoBackup;
@@ -176,6 +181,13 @@ public class CreateInstanceRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     /**
@@ -375,6 +387,7 @@ public class CreateInstanceRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<CreateInstanceRequest, Builder> {
+        private Boolean dryRun; 
         private String regionId; 
         private Boolean aiFunction; 
         private Boolean autoBackup; 
@@ -410,6 +423,7 @@ public class CreateInstanceRequest extends Request {
 
         private Builder(CreateInstanceRequest request) {
             super(request);
+            this.dryRun = request.dryRun;
             this.regionId = request.regionId;
             this.aiFunction = request.aiFunction;
             this.autoBackup = request.autoBackup;
@@ -439,6 +453,18 @@ public class CreateInstanceRequest extends Request {
             this.zoneId = request.zoneId;
             this.clientToken = request.clientToken;
         } 
+
+        /**
+         * <p>Specifies whether to only validate the creation request. If you set this parameter to true, only the creation parameters and purchasing conditions are validated. If the validation succeeds, the system returns HTTP 200 and success is set to true. No instance or order is created, and the ClientToken is not consumed. If you set this parameter to false or do not specify this parameter, the instance is created normally.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("DryRun", dryRun);
+            this.dryRun = dryRun;
+            return this;
+        }
 
         /**
          * <p>The region ID.</p>
@@ -476,8 +502,8 @@ public class CreateInstanceRequest extends Request {
         /**
          * <p>Specifies whether to enable automatic payment. Default value: true. Valid values:</p>
          * <ul>
-         * <li>true: Enables automatic payment.</li>
-         * <li>false: Generates an order without payment.</li>
+         * <li>true: Automatic payment.</li>
+         * <li>false: Only generates an order without payment.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -490,7 +516,7 @@ public class CreateInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable auto-renewal. This parameter takes effect only when the billing method of the instance is Subscription.</p>
+         * <p>Specifies whether to enable auto-renewal. This parameter takes effect only when the billing method of the instance is set to Subscription.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -512,6 +538,9 @@ public class CreateInstanceRequest extends Request {
 
         /**
          * <p>The component information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;type&quot;:&quot;standalone_pro&quot;,&quot;replica&quot;:1,&quot;cuNum&quot;:8,&quot;cuType&quot;:&quot;general&quot;}]</p>
          */
         public Builder components(java.util.List<Components> components) {
             this.putBodyParameter("components", components);
@@ -520,7 +549,7 @@ public class CreateInstanceRequest extends Request {
         }
 
         /**
-         * <p>The configuration items.</p>
+         * <p>The configuration item.</p>
          * 
          * <strong>example:</strong>
          * <p>rootCoord:
@@ -571,7 +600,7 @@ public class CreateInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable high availability (HA).</p>
+         * <p>Specifies whether to enable high availability.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -640,7 +669,7 @@ public class CreateInstanceRequest extends Request {
         }
 
         /**
-         * <p>The node type. Valid values for standalone instances: perf, enhanced, and cap. Default value: perf.</p>
+         * <p>The QueryNode type.</p>
          * 
          * <strong>example:</strong>
          * <p>perf</p>
@@ -664,7 +693,7 @@ public class CreateInstanceRequest extends Request {
         }
 
         /**
-         * <p>The unit of the subscription duration.</p>
+         * <p>The billing unit.</p>
          * 
          * <strong>example:</strong>
          * <p>month</p>
@@ -760,10 +789,10 @@ public class CreateInstanceRequest extends Request {
         }
 
         /**
-         * <p>Ensures the idempotence of the request. The value is generated by the client and must be unique across requests. The value can be up to 64 ASCII characters in length.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. The client generates the token and ensures that it is unique across different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>7f3a2c18-6c47-4eb7-a6bb-8432a394a620</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("clientToken", clientToken);
@@ -858,7 +887,7 @@ public class CreateInstanceRequest extends Request {
              * <p>The backup name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Backup1</p>
+             * <p>Backup 1</p>
              */
             public Builder backupName(String backupName) {
                 this.backupName = backupName;
@@ -866,7 +895,7 @@ public class CreateInstanceRequest extends Request {
             }
 
             /**
-             * <p>The ID of the source cluster.</p>
+             * <p>The source cluster ID.</p>
              * 
              * <strong>example:</strong>
              * <p>c-xxxxxxx</p>
@@ -962,7 +991,7 @@ public class CreateInstanceRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to enable the data cloud disk for QueryNode.</p>
+             * <p>Specifies whether to enable the QueryNode data cloud disk.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -973,7 +1002,7 @@ public class CreateInstanceRequest extends Request {
             }
 
             /**
-             * <p>The performance level of the ESSD. Valid values: PL0, PL1, PL2, and PL3. If StorageClass is not specified, this field is used.</p>
+             * <p>The performance level (PL) of the ESSD. Valid values: PL0, PL1, PL2, and PL3. If StorageClass is not specified, this field is parsed.</p>
              * 
              * <strong>example:</strong>
              * <p>PL1</p>
@@ -984,7 +1013,7 @@ public class CreateInstanceRequest extends Request {
             }
 
             /**
-             * <p>The capacity of the data cloud disk, in GiB.</p>
+             * <p>The size of the data cloud disk. Unit: GiB.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1143,7 +1172,7 @@ public class CreateInstanceRequest extends Request {
             }
 
             /**
-             * <p>The data cloud disk configuration for QueryNode. This parameter is supported only when type is set to query.</p>
+             * <p>The QueryNode data cloud disk configuration. This parameter is supported only when type is set to query.</p>
              */
             public Builder dataDisk(DataDisk dataDisk) {
                 this.dataDisk = dataDisk;
@@ -1151,7 +1180,7 @@ public class CreateInstanceRequest extends Request {
             }
 
             /**
-             * <p>The disk size type of the Query node. Set to Large for storage-optimized configurations and Normal for other configurations.</p>
+             * <p>The QueryNode configuration. Set to Large for storage-optimized configurations and Normal for other configurations.</p>
              * 
              * <strong>example:</strong>
              * <p>Normal</p>
@@ -1326,7 +1355,7 @@ public class CreateInstanceRequest extends Request {
             } 
 
             /**
-             * <p>The vSwitch ID configuration in a zone.</p>
+             * <p>The ID of the vSwitch in the zone.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-xxx</p>

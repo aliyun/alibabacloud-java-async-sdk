@@ -132,7 +132,7 @@ public class ChangeResourceGroupResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details about the access denial.</p>
+         * <p>AccessDeniedDetail</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -143,7 +143,7 @@ public class ChangeResourceGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data returned.</p>
+         * <p>The returned data.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

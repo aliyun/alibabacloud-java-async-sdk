@@ -145,7 +145,10 @@ public class PriceInfo extends TeaModel {
         } 
 
         /**
-         * <p>The pricing currency.</p>
+         * <p>The currency of the price.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CNY</p>
          */
         public Builder currency(String currency) {
             this.currency = currency;
@@ -154,6 +157,9 @@ public class PriceInfo extends TeaModel {
 
         /**
          * <p>The discount amount.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20.0000</p>
          */
         public Builder discountAmount(String discountAmount) {
             this.discountAmount = discountAmount;
@@ -170,6 +176,9 @@ public class PriceInfo extends TeaModel {
 
         /**
          * <p>The original amount.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100.0000</p>
          */
         public Builder originalAmount(String originalAmount) {
             this.originalAmount = originalAmount;
@@ -194,6 +203,9 @@ public class PriceInfo extends TeaModel {
 
         /**
          * <p>The tax amount.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0.0000</p>
          */
         public Builder taxAmount(String taxAmount) {
             this.taxAmount = taxAmount;
@@ -202,6 +214,9 @@ public class PriceInfo extends TeaModel {
 
         /**
          * <p>The final transaction amount.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>80.0000</p>
          */
         public Builder tradeAmount(String tradeAmount) {
             this.tradeAmount = tradeAmount;
@@ -268,6 +283,9 @@ public class PriceInfo extends TeaModel {
 
             /**
              * <p>The original amount of the module.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100.0000</p>
              */
             public Builder originalAmount(String originalAmount) {
                 this.originalAmount = originalAmount;
@@ -276,6 +294,9 @@ public class PriceInfo extends TeaModel {
 
             /**
              * <p>The type of the pricing module.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>worker</p>
              */
             public Builder type(String type) {
                 this.type = type;
@@ -355,7 +376,10 @@ public class PriceInfo extends TeaModel {
             } 
 
             /**
-             * <p>The discount amount of the rule.</p>
+             * <p>The discount amount for the rule.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>20.0000</p>
              */
             public Builder amount(String amount) {
                 this.amount = amount;
@@ -364,6 +388,9 @@ public class PriceInfo extends TeaModel {
 
             /**
              * <p>The name of the discount rule.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Sample discount rule</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -372,6 +399,9 @@ public class PriceInfo extends TeaModel {
 
             /**
              * <p>The ID of the discount rule.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100001</p>
              */
             public Builder ruleId(String ruleId) {
                 this.ruleId = ruleId;

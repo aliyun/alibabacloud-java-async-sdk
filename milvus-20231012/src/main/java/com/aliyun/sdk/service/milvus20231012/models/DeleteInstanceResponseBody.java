@@ -93,7 +93,7 @@ public class DeleteInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The unique request ID.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>ABCD-1234-5678-EFGH</p>
@@ -126,7 +126,7 @@ public class DeleteInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

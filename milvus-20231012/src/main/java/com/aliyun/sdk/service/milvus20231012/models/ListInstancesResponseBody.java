@@ -145,7 +145,7 @@ public class ListInstancesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The access denial details.</p>
+         * <p>The access denied details.</p>
          * 
          * <strong>example:</strong>
          * <p>{     &quot;PolicyType&quot;: &quot;AccountLevelIdentityBasedPolicy&quot;,     &quot;AuthPrincipalOwnerId&quot;: &quot;xxxx&quot;,     &quot;EncodedDiagnosticMessage&quot;: &quot;xxxx&quot;,     &quot;AuthPrincipalType&quot;: &quot;SubUser&quot;,     &quot;AuthPrincipalDisplayName&quot;: &quot;xxxx&quot;,     &quot;NoPermissionType&quot;: &quot;ImplicitDeny&quot;,     &quot;AuthAction&quot;: &quot;milvus:xxxx&quot; }</p>
@@ -527,7 +527,7 @@ public class ListInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The port of the Attu component.</p>
+             * <p>The Attu component port.</p>
              * 
              * <strong>example:</strong>
              * <p>3000</p>
@@ -538,7 +538,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public endpoint.</p>
+             * <p>The public network address.</p>
              * 
              * <strong>example:</strong>
              * <p>c-123xxx.milvus.aliyuncs.com</p>
@@ -549,7 +549,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The internal endpoint.</p>
+             * <p>The internal network address.</p>
              * 
              * <strong>example:</strong>
              * <p>c-123xxx-internal.milvus.aliyuncs.com</p>
@@ -1092,8 +1092,8 @@ public class ListInstancesResponseBody extends TeaModel {
              * <ul>
              * <li>creating: The instance is being created.</li>
              * <li>running: The instance is running.</li>
-             * <li>updating: The instance is being upgraded, such as cluster specification changes, configuration modifications, and public endpoint toggling.</li>
-             * <li>disable: The instance is unavailable because the cluster has expired and requires renewal.</li>
+             * <li>updating: The instance is being upgraded, such as cluster scaling, configuration changes, and enabling or disabling public network access.</li>
+             * <li>disable: The instance is unavailable. The cluster has expired and must be renewed to be activated.</li>
              * <li>deleting: The instance is being deleted.</li>
              * <li>deleted: The instance is deleted.</li>
              * </ul>
@@ -1118,7 +1118,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the public endpoint is enabled.</p>
+             * <p>Indicates whether public network access is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1131,8 +1131,8 @@ public class ListInstancesResponseBody extends TeaModel {
             /**
              * <p>The edition details. Valid values:</p>
              * <ul>
-             * <li>trial: trial edition</li>
-             * <li>standard: standard edition</li>
+             * <li>trial: Starter Edition.</li>
+             * <li>standard: Standard Edition.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1146,8 +1146,8 @@ public class ListInstancesResponseBody extends TeaModel {
             /**
              * <p>The billing method. Valid values:</p>
              * <ul>
-             * <li>0: pay-as-you-go</li>
-             * <li>1: subscription</li>
+             * <li>0: Pay-as-you-go.</li>
+             * <li>1: Subscription.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1203,7 +1203,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The running duration of the instance, in seconds.</p>
+             * <p>The runtime of the instance, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>536611</p>
@@ -1234,6 +1234,9 @@ public class ListInstancesResponseBody extends TeaModel {
 
             /**
              * <p>The software stack version.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2.4.1-1.0-0.0.1</p>
              */
             public Builder templateVersion(String templateVersion) {
                 this.templateVersion = templateVersion;
@@ -1242,6 +1245,9 @@ public class ListInstancesResponseBody extends TeaModel {
 
             /**
              * <p>The Milvus version.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2.4</p>
              */
             public Builder version(String version) {
                 this.version = version;
@@ -1271,7 +1277,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The zone.</p>
+             * <p>The zone ID.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-beijing-g</p>

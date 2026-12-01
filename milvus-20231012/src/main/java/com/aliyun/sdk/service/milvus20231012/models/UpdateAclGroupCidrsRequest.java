@@ -110,7 +110,10 @@ public class UpdateAclGroupCidrsRequest extends Request {
         }
 
         /**
-         * <p>The name of the allow list group.</p>
+         * <p>The name of the whitelist group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>acl_demo_001</p>
          */
         public Builder groupName(String groupName) {
             this.putQueryParameter("groupName", groupName);
@@ -131,7 +134,7 @@ public class UpdateAclGroupCidrsRequest extends Request {
         }
 
         /**
-         * <p>The new CIDR blocks for the allow list group. To specify multiple CIDR blocks, separate them with a comma.</p>
+         * <p>The CIDR blocks.</p>
          * 
          * <strong>example:</strong>
          * <p>140.205.11.0/24,140.205.11.2</p>

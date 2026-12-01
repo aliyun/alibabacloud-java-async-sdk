@@ -133,6 +133,9 @@ public class PromotionInfo extends TeaModel {
 
         /**
          * <p>The available discount amount.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20.0000</p>
          */
         public Builder canPromFee(String canPromFee) {
             this.canPromFee = canPromFee;
@@ -149,6 +152,9 @@ public class PromotionInfo extends TeaModel {
 
         /**
          * <p>The promotion description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Sample coupon deduction of 20 CNY</p>
          */
         public Builder promotionDesc(String promotionDesc) {
             this.promotionDesc = promotionDesc;
@@ -157,6 +163,9 @@ public class PromotionInfo extends TeaModel {
 
         /**
          * <p>The promotion name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Sample coupon</p>
          */
         public Builder promotionName(String promotionName) {
             this.promotionName = promotionName;
@@ -165,6 +174,9 @@ public class PromotionInfo extends TeaModel {
 
         /**
          * <p>The promotion option code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>youhui_quan</p>
          */
         public Builder promotionOptionCode(String promotionOptionCode) {
             this.promotionOptionCode = promotionOptionCode;
@@ -173,6 +185,9 @@ public class PromotionInfo extends TeaModel {
 
         /**
          * <p>The promotion option number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>83600000001</p>
          */
         public Builder promotionOptionNo(String promotionOptionNo) {
             this.promotionOptionNo = promotionOptionNo;
