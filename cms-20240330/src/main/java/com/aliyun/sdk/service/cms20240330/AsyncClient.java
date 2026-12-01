@@ -389,6 +389,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteDeliveryTaskResponse> deleteDeliveryTask(DeleteDeliveryTaskRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Deletes an architecture document based on the cognitive dimension and document name, and refreshes the portrait summary for the dimension.</p>
+     * 
+     * @param request the request parameters of DeleteEntityPortrait  DeleteEntityPortraitRequest
+     * @return DeleteEntityPortraitResponse
+     */
+    CompletableFuture<DeleteEntityPortraitResponse> deleteEntityPortrait(DeleteEntityPortraitRequest request);
+
+    /**
      * @param request the request parameters of DeleteEntityStore  DeleteEntityStoreRequest
      * @return DeleteEntityStoreResponse
      */
@@ -742,6 +751,33 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetDeliveryTaskResponse
      */
     CompletableFuture<GetDeliveryTaskResponse> getDeliveryTask(GetDeliveryTaskRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary by dimension. Inspection texts are not included in the profile sections.</p>
+     * 
+     * @param request the request parameters of GetEntityPortrait  GetEntityPortraitRequest
+     * @return GetEntityPortraitResponse
+     */
+    CompletableFuture<GetEntityPortraitResponse> getEntityPortrait(GetEntityPortraitRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</p>
+     * 
+     * @param request the request parameters of GetEntityPortraitGraph  GetEntityPortraitGraphRequest
+     * @return GetEntityPortraitGraphResponse
+     */
+    CompletableFuture<GetEntityPortraitGraphResponse> getEntityPortraitGraph(GetEntityPortraitGraphRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Checks whether an entity portrait has been initialized and tracks the refresh progress of facts, documents, and dimensions.</p>
+     * 
+     * @param request the request parameters of GetEntityPortraitStatus  GetEntityPortraitStatusRequest
+     * @return GetEntityPortraitStatusResponse
+     */
+    CompletableFuture<GetEntityPortraitStatusResponse> getEntityPortraitStatus(GetEntityPortraitStatusRequest request);
 
     /**
      * @param request the request parameters of GetEntityStore  GetEntityStoreRequest
@@ -1297,12 +1333,30 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example of querying the alert template list. The response shows that the list contains two alert templates: <code>ECS_Template1</code> and <code>ECS_Template2</code>.</p>
+     * <p>This topic provides an example of querying the list of alert templates. The response shows that the list contains two alert templates: <code>ECS_Template1</code> and <code>ECS_Template2</code>.</p>
      * 
      * @param request the request parameters of QueryAlertRules  QueryAlertRulesRequest
      * @return QueryAlertRulesResponse
      */
     CompletableFuture<QueryAlertRulesResponse> queryAlertRules(QueryAlertRulesRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.</p>
+     * 
+     * @param request the request parameters of QueryEntityPortrait  QueryEntityPortraitRequest
+     * @return QueryEntityPortraitResponse
+     */
+    CompletableFuture<QueryEntityPortraitResponse> queryEntityPortrait(QueryEntityPortraitRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Answers a question based on an entity portrait and returns the facts, portraits, and instructions cited in the response.</p>
+     * 
+     * @param request the request parameters of ReflectEntityPortrait  ReflectEntityPortraitRequest
+     * @return ReflectEntityPortraitResponse
+     */
+    CompletableFuture<ReflectEntityPortraitResponse> reflectEntityPortrait(ReflectEntityPortraitRequest request);
 
     /**
      * @param request the request parameters of ResendVerifyActivate  ResendVerifyActivateRequest
@@ -1569,5 +1623,14 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ViewOncallScheduleResponse
      */
     CompletableFuture<ViewOncallScheduleResponse> viewOncallSchedule(ViewOncallScheduleRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Writes inspection raw text or architecture documents to an entity profile. Fact extraction for architecture documents is completed before this call returns, and summary refresh starts immediately.</p>
+     * 
+     * @param request the request parameters of WriteEntityPortrait  WriteEntityPortraitRequest
+     * @return WriteEntityPortraitResponse
+     */
+    CompletableFuture<WriteEntityPortraitResponse> writeEntityPortrait(WriteEntityPortraitRequest request);
 
 }

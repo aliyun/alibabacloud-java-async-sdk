@@ -1086,6 +1086,27 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Deletes an architecture document based on the cognitive dimension and document name, and refreshes the portrait summary for the dimension.</p>
+     * 
+     * @param request the request parameters of DeleteEntityPortrait  DeleteEntityPortraitRequest
+     * @return DeleteEntityPortraitResponse
+     */
+    @Override
+    public CompletableFuture<DeleteEntityPortraitResponse> deleteEntityPortrait(DeleteEntityPortraitRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteEntityPortrait").setMethod(HttpMethod.DELETE).setPathRegex("/v1/workspaces/{workspace}/entities/{entityType}/{entityId}/portrait/{dimension}/{docSlug}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteEntityPortraitResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteEntityPortraitResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of DeleteEntityStore  DeleteEntityStoreRequest
      * @return DeleteEntityStoreResponse
      */
@@ -1987,6 +2008,69 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GetDeliveryTaskResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary by dimension. Inspection texts are not included in the profile sections.</p>
+     * 
+     * @param request the request parameters of GetEntityPortrait  GetEntityPortraitRequest
+     * @return GetEntityPortraitResponse
+     */
+    @Override
+    public CompletableFuture<GetEntityPortraitResponse> getEntityPortrait(GetEntityPortraitRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetEntityPortrait").setMethod(HttpMethod.GET).setPathRegex("/v1/workspaces/{workspace}/entities/{entityType}/{entityId}/portrait").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetEntityPortraitResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetEntityPortraitResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</p>
+     * 
+     * @param request the request parameters of GetEntityPortraitGraph  GetEntityPortraitGraphRequest
+     * @return GetEntityPortraitGraphResponse
+     */
+    @Override
+    public CompletableFuture<GetEntityPortraitGraphResponse> getEntityPortraitGraph(GetEntityPortraitGraphRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetEntityPortraitGraph").setMethod(HttpMethod.GET).setPathRegex("/v1/workspaces/{workspace}/entities/{entityType}/{entityId}/portrait/graph").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetEntityPortraitGraphResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetEntityPortraitGraphResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Checks whether an entity portrait has been initialized and tracks the refresh progress of facts, documents, and dimensions.</p>
+     * 
+     * @param request the request parameters of GetEntityPortraitStatus  GetEntityPortraitStatusRequest
+     * @return GetEntityPortraitStatusResponse
+     */
+    @Override
+    public CompletableFuture<GetEntityPortraitStatusResponse> getEntityPortraitStatus(GetEntityPortraitStatusRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetEntityPortraitStatus").setMethod(HttpMethod.GET).setPathRegex("/v1/workspaces/{workspace}/entities/{entityType}/{entityId}/portrait/status").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetEntityPortraitStatusResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetEntityPortraitStatusResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -3422,7 +3506,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example of querying the alert template list. The response shows that the list contains two alert templates: <code>ECS_Template1</code> and <code>ECS_Template2</code>.</p>
+     * <p>This topic provides an example of querying the list of alert templates. The response shows that the list contains two alert templates: <code>ECS_Template1</code> and <code>ECS_Template2</code>.</p>
      * 
      * @param request the request parameters of QueryAlertRules  QueryAlertRulesRequest
      * @return QueryAlertRulesResponse
@@ -3436,6 +3520,48 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<QueryAlertRulesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.</p>
+     * 
+     * @param request the request parameters of QueryEntityPortrait  QueryEntityPortraitRequest
+     * @return QueryEntityPortraitResponse
+     */
+    @Override
+    public CompletableFuture<QueryEntityPortraitResponse> queryEntityPortrait(QueryEntityPortraitRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("QueryEntityPortrait").setMethod(HttpMethod.POST).setPathRegex("/v1/workspaces/{workspace}/entities/{entityType}/{entityId}/portrait/query").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(QueryEntityPortraitResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<QueryEntityPortraitResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Answers a question based on an entity portrait and returns the facts, portraits, and instructions cited in the response.</p>
+     * 
+     * @param request the request parameters of ReflectEntityPortrait  ReflectEntityPortraitRequest
+     * @return ReflectEntityPortraitResponse
+     */
+    @Override
+    public CompletableFuture<ReflectEntityPortraitResponse> reflectEntityPortrait(ReflectEntityPortraitRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ReflectEntityPortrait").setMethod(HttpMethod.POST).setPathRegex("/v1/workspaces/{workspace}/entities/{entityType}/{entityId}/portrait/reflect").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ReflectEntityPortraitResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ReflectEntityPortraitResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -4158,6 +4284,27 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ViewOncallScheduleResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Writes inspection raw text or architecture documents to an entity profile. Fact extraction for architecture documents is completed before this call returns, and summary refresh starts immediately.</p>
+     * 
+     * @param request the request parameters of WriteEntityPortrait  WriteEntityPortraitRequest
+     * @return WriteEntityPortraitResponse
+     */
+    @Override
+    public CompletableFuture<WriteEntityPortraitResponse> writeEntityPortrait(WriteEntityPortraitRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("WriteEntityPortrait").setMethod(HttpMethod.POST).setPathRegex("/v1/workspaces/{workspace}/entities/{entityType}/{entityId}/portrait").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(WriteEntityPortraitResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<WriteEntityPortraitResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
