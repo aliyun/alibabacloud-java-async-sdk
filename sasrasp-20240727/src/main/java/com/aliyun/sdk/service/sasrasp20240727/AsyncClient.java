@@ -31,4 +31,34 @@ public interface AsyncClient extends SdkAutoCloseable {
      */
     CompletableFuture<DescribeAttacksResponse> describeAttacks(DescribeAttacksRequest request);
 
+    /**
+     * @param request the request parameters of DescribeSaeMsgByPodList  DescribeSaeMsgByPodListRequest
+     * @return DescribeSaeMsgByPodListResponse
+     */
+    CompletableFuture<DescribeSaeMsgByPodListResponse> describeSaeMsgByPodList(DescribeSaeMsgByPodListRequest request);
+
+    /**
+     * @param request the request parameters of DescribeSasApplications  DescribeSasApplicationsRequest
+     * @return DescribeSasApplicationsResponse
+     */
+    CompletableFuture<DescribeSasApplicationsResponse> describeSasApplications(DescribeSasApplicationsRequest request);
+
+    /**
+     * @param request the request parameters of DescribeSasAttachRecords  DescribeSasAttachRecordsRequest
+     * @return DescribeSasAttachRecordsResponse
+     */
+    CompletableFuture<DescribeSasAttachRecordsResponse> describeSasAttachRecords(DescribeSasAttachRecordsRequest request);
+
+    /**
+     * @param request the request parameters of DescribeSasEcsAttachMsg  DescribeSasEcsAttachMsgRequest
+     * @return DescribeSasEcsAttachMsgResponse
+     */
+    CompletableFuture<DescribeSasEcsAttachMsgResponse> describeSasEcsAttachMsg(DescribeSasEcsAttachMsgRequest request);
+
+    /**
+     * @param request the request parameters of DescribeSasInstances  DescribeSasInstancesRequest
+     * @return DescribeSasInstancesResponse
+     */
+    CompletableFuture<DescribeSasInstancesResponse> describeSasInstances(DescribeSasInstancesRequest request);
+
 }

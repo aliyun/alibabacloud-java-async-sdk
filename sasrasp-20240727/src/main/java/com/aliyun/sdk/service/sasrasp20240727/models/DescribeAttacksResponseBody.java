@@ -80,7 +80,7 @@ public class DescribeAttacksResponseBody extends TeaModel {
         } 
 
         /**
-         * Attacks.
+         * <p>The list of attack data.</p>
          */
         public Builder attacks(java.util.List<Attacks> attacks) {
             this.attacks = attacks;
@@ -88,7 +88,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4E7772EA-1AD0-5583-BA55-A4E7B65F****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -96,7 +99,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of entries.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>289</p>
          */
         public Builder totalCount(Long totalCount) {
             this.totalCount = totalCount;
@@ -175,7 +181,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             } 
 
             /**
-             * ProcessedKey.
+             * <p>The processed key.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>4E7772EA-1AD0-5583-BA55-A4****</p>
              */
             public Builder processedKey(String processedKey) {
                 this.processedKey = processedKey;
@@ -183,7 +192,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * RawKey.
+             * <p>The original key.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>4E7772EA-1AD0-5583-BA55-A4****</p>
              */
             public Builder rawKey(String rawKey) {
                 this.rawKey = rawKey;
@@ -191,7 +203,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10.101.9.189</p>
              */
             public Builder value(String value) {
                 this.value = value;
@@ -830,7 +845,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             } 
 
             /**
-             * AppDir.
+             * <p>The application directory.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>/app</p>
              */
             public Builder appDir(String appDir) {
                 this.appDir = appDir;
@@ -838,7 +856,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * AppId.
+             * <p>The application ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>661dece60bb1</p>
              */
             public Builder appId(String appId) {
                 this.appId = appId;
@@ -846,7 +867,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * AppName.
+             * <p>The application name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>zhxy</p>
              */
             public Builder appName(String appName) {
                 this.appName = appName;
@@ -854,7 +878,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Avd.
+             * <p>The virtual device.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>null</p>
              */
             public Builder avd(String avd) {
                 this.avd = avd;
@@ -862,7 +889,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Cmdline.
+             * <p>The process command line.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>jar</p>
              */
             public Builder cmdline(String cmdline) {
                 this.cmdline = cmdline;
@@ -870,7 +900,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Confidence.
+             * <p>The confidence level.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>high</p>
              */
             public Builder confidence(String confidence) {
                 this.confidence = confidence;
@@ -878,7 +911,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Content.
+             * <p>The detected content.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;Exist&quot;: &quot;false&quot;}</p>
              */
             public Builder content(String content) {
                 this.content = content;
@@ -886,7 +922,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * ContentLength.
+             * <p>The content length.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1024</p>
              */
             public Builder contentLength(Long contentLength) {
                 this.contentLength = contentLength;
@@ -894,7 +933,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Count.
+             * <p>The total number of entries.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder count(Long count) {
                 this.count = count;
@@ -902,7 +944,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Data.
+             * <p>The returned data.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;All&quot;: 12, &quot;Online&quot;: 9}</p>
              */
             public Builder data(String data) {
                 this.data = data;
@@ -910,7 +955,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * HandleStatus.
+             * <p>The alert handling status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder handleStatus(Integer handleStatus) {
                 this.handleStatus = handleStatus;
@@ -918,7 +966,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * HandleTimestamp.
+             * <p>The alert handling time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1758607200</p>
              */
             public Builder handleTimestamp(Long handleTimestamp) {
                 this.handleTimestamp = handleTimestamp;
@@ -926,7 +977,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Headers.
+             * <p>The header name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;X-Total-Count&quot;: 1}</p>
              */
             public Builder headers(String headers) {
                 this.headers = headers;
@@ -934,7 +988,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * HostId.
+             * <p>The host ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100.116.60.78</p>
              */
             public Builder hostId(String hostId) {
                 this.hostId = hostId;
@@ -942,7 +999,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Hostname.
+             * <p>The hostname.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>hostnames</p>
              */
             public Builder hostname(String hostname) {
                 this.hostname = hostname;
@@ -950,7 +1010,7 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * InputParamItemList.
+             * <p>The list of input parameter items.</p>
              */
             public Builder inputParamItemList(java.util.List<InputParamItemList> inputParamItemList) {
                 this.inputParamItemList = inputParamItemList;
@@ -958,7 +1018,15 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * InstallType.
+             * <p>The installation method. Valid values:</p>
+             * <ul>
+             * <li>1: Static installation.</li>
+             * <li>2: Dynamic installation.</li>
+             * <li>3: ACK installation.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder installType(Long installType) {
                 this.installType = installType;
@@ -966,7 +1034,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Ip.
+             * <p>The IP address information.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>47.92.92.85</p>
              */
             public Builder ip(String ip) {
                 this.ip = ip;
@@ -974,7 +1045,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Jdk.
+             * <p>The JDK version.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1.8.0_342</p>
              */
             public Builder jdk(String jdk) {
                 this.jdk = jdk;
@@ -982,7 +1056,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Language.
+             * <p>The language.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn</p>
              */
             public Builder language(String language) {
                 this.language = language;
@@ -990,7 +1067,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * LanguageVersion.
+             * <p>The language version of the application descriptor.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1.0</p>
              */
             public Builder languageVersion(String languageVersion) {
                 this.languageVersion = languageVersion;
@@ -998,7 +1078,7 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * LlmAsset.
+             * <p>Indicates whether the attack involves large language model assets.</p>
              */
             public Builder llmAsset(Boolean llmAsset) {
                 this.llmAsset = llmAsset;
@@ -1006,7 +1086,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * MaxTimestamp.
+             * <p>The timestamp of the earliest message currently stored in the topic.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1727281449756</p>
              */
             public Builder maxTimestamp(Long maxTimestamp) {
                 this.maxTimestamp = maxTimestamp;
@@ -1014,7 +1097,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Message.
+             * <p>The attack information.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Reads sensitive files through a dangerous stack</p>
              */
             public Builder message(String message) {
                 this.message = message;
@@ -1022,7 +1108,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Method.
+             * <p>The request method.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>POST</p>
              */
             public Builder method(String method) {
                 this.method = method;
@@ -1030,7 +1119,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * MiddlewareInstanceId.
+             * <p>The middleware instance ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>null</p>
              */
             public Builder middlewareInstanceId(String middlewareInstanceId) {
                 this.middlewareInstanceId = middlewareInstanceId;
@@ -1038,7 +1130,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * MinTimestamp.
+             * <p>The timestamp of the latest message currently stored in the topic.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1727281449756</p>
              */
             public Builder minTimestamp(Long minTimestamp) {
                 this.minTimestamp = minTimestamp;
@@ -1046,7 +1141,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Os.
+             * <p>The operating system type of the server.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>linux</p>
              */
             public Builder os(String os) {
                 this.os = os;
@@ -1054,7 +1152,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * OsArch.
+             * <p>The system architecture.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>linux</p>
              */
             public Builder osArch(String osArch) {
                 this.osArch = osArch;
@@ -1062,7 +1163,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * OsVersion.
+             * <p>The model name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>aliyun_V3_5.1</p>
              */
             public Builder osVersion(String osVersion) {
                 this.osVersion = osVersion;
@@ -1070,7 +1174,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Param.
+             * <p>The database information.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PUBLIC_CLOUD</p>
              */
             public Builder param(String param) {
                 this.param = param;
@@ -1078,7 +1185,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Payload.
+             * <p>The response body.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>245256</p>
              */
             public Builder payload(String payload) {
                 this.payload = payload;
@@ -1086,7 +1196,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * PayloadLength.
+             * <p>The minimum packet length.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder payloadLength(Long payloadLength) {
                 this.payloadLength = payloadLength;
@@ -1094,7 +1207,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Pid.
+             * <p>The process.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>29719</p>
              */
             public Builder pid(String pid) {
                 this.pid = pid;
@@ -1102,7 +1218,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * RaspVersion.
+             * <p>The RASP version.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>php</p>
              */
             public Builder raspVersion(String raspVersion) {
                 this.raspVersion = raspVersion;
@@ -1110,7 +1229,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Region.
+             * <p>The geographical information.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-shanghai</p>
              */
             public Builder region(String region) {
                 this.region = region;
@@ -1118,7 +1240,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Remote.
+             * <p>The IP address of the attacker.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>192.168.1.1</p>
              */
             public Builder remote(String remote) {
                 this.remote = remote;
@@ -1126,7 +1251,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Result.
+             * <p>The subject alternative name of the certificate.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[{&quot;TagKey&quot;: &quot;acs:rm:rgId&quot;, &quot;TagValue&quot;: &quot;rg-aek25bwhtt22cjq&quot;}]</p>
              */
             public Builder result(String result) {
                 this.result = result;
@@ -1134,7 +1262,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * RuleResult.
+             * <p>The defense status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder ruleResult(String ruleResult) {
                 this.ruleResult = ruleResult;
@@ -1142,7 +1273,15 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Severity.
+             * <p>The severity level of the attack. Valid values:</p>
+             * <ul>
+             * <li>low: Low.</li>
+             * <li>medium: Medium.</li>
+             * <li>high: High.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>low</p>
              */
             public Builder severity(String severity) {
                 this.severity = severity;
@@ -1150,7 +1289,7 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Stacktrace.
+             * <p>The list of stack traces.</p>
              */
             public Builder stacktrace(java.util.List<String> stacktrace) {
                 this.stacktrace = stacktrace;
@@ -1158,7 +1297,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Time.
+             * <p>The latest occurrence time. The value is a UNIX timestamp in seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1724033134746</p>
              */
             public Builder time(String time) {
                 this.time = time;
@@ -1166,7 +1308,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Timestamp.
+             * <p>The timestamp.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1712284140</p>
              */
             public Builder timestamp(Long timestamp) {
                 this.timestamp = timestamp;
@@ -1174,7 +1319,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Type.
+             * <p>The attack type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>exact</p>
              */
             public Builder type(String type) {
                 this.type = type;
@@ -1182,7 +1330,7 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>unionId。</p>
+             * <p>The union ID.</p>
              * 
              * <strong>example:</strong>
              * <p>23yaet4dg6ek3s7aj</p>
@@ -1193,7 +1341,10 @@ public class DescribeAttacksResponseBody extends TeaModel {
             }
 
             /**
-             * Url.
+             * <p>The request URL.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://other-general-huadong1.oss-cn-hangzhou.aliyuncs.com/uploadWidget/TaxiInvoice_01.jpeg">https://other-general-huadong1.oss-cn-hangzhou.aliyuncs.com/uploadWidget/TaxiInvoice_01.jpeg</a></p>
              */
             public Builder url(String url) {
                 this.url = url;

@@ -89,7 +89,10 @@ public class DescribeAttackProtectionCountRequest extends Request {
         } 
 
         /**
-         * AgentType.
+         * <p>The type of agent to query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sas</p>
          */
         public Builder agentType(String agentType) {
             this.putQueryParameter("AgentType", agentType);
@@ -98,6 +101,7 @@ public class DescribeAttackProtectionCountRequest extends Request {
         }
 
         /**
+         * <p>The end time, in milliseconds (UNIX timestamp).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -110,6 +114,7 @@ public class DescribeAttackProtectionCountRequest extends Request {
         }
 
         /**
+         * <p>The start time, in milliseconds (UNIX timestamp).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

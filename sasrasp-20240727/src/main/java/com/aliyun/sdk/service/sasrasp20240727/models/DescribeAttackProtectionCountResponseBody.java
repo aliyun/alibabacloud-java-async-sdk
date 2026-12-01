@@ -145,7 +145,10 @@ public class DescribeAttackProtectionCountResponseBody extends TeaModel {
         } 
 
         /**
-         * BlockHighCount.
+         * <p>The number of blocked high-risk alerts.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder blockHighCount(Long blockHighCount) {
             this.blockHighCount = blockHighCount;
@@ -153,7 +156,10 @@ public class DescribeAttackProtectionCountResponseBody extends TeaModel {
         }
 
         /**
-         * BlockLowCount.
+         * <p>The number of blocked low-risk alerts.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder blockLowCount(Long blockLowCount) {
             this.blockLowCount = blockLowCount;
@@ -161,7 +167,10 @@ public class DescribeAttackProtectionCountResponseBody extends TeaModel {
         }
 
         /**
-         * BlockMediumCount.
+         * <p>The number of blocked medium-risk alerts.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder blockMediumCount(Long blockMediumCount) {
             this.blockMediumCount = blockMediumCount;
@@ -169,7 +178,10 @@ public class DescribeAttackProtectionCountResponseBody extends TeaModel {
         }
 
         /**
-         * MonitorHighCount.
+         * <p>The number of monitored high-risk events.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder monitorHighCount(Long monitorHighCount) {
             this.monitorHighCount = monitorHighCount;
@@ -177,7 +189,10 @@ public class DescribeAttackProtectionCountResponseBody extends TeaModel {
         }
 
         /**
-         * MonitorLowCount.
+         * <p>The number of monitored low-risk events.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder monitorLowCount(Long monitorLowCount) {
             this.monitorLowCount = monitorLowCount;
@@ -185,7 +200,10 @@ public class DescribeAttackProtectionCountResponseBody extends TeaModel {
         }
 
         /**
-         * MonitorMediumCount.
+         * <p>The number of monitored medium-risk events.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder monitorMediumCount(Long monitorMediumCount) {
             this.monitorMediumCount = monitorMediumCount;
@@ -193,7 +211,10 @@ public class DescribeAttackProtectionCountResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>400E8C8C-ADD3-5F25-9038-BDC057841D20</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -201,7 +222,10 @@ public class DescribeAttackProtectionCountResponseBody extends TeaModel {
         }
 
         /**
-         * TotalRequestCount.
+         * <p>The total number of requests.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>61134279</p>
          */
         public Builder totalRequestCount(Long totalRequestCount) {
             this.totalRequestCount = totalRequestCount;

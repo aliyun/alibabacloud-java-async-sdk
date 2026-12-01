@@ -327,7 +327,10 @@ public class DescribeAttacksRequest extends Request {
         } 
 
         /**
-         * AgentType.
+         * <p>The type of the agent to retrieve. Only sas is supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sas</p>
          */
         public Builder agentType(String agentType) {
             this.putQueryParameter("AgentType", agentType);
@@ -336,7 +339,13 @@ public class DescribeAttacksRequest extends Request {
         }
 
         /**
-         * ApplicationId.
+         * <p>The application ID.</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeSasApplications~~">DescribeSasApplications</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>67e283ee866f097cf07d****</p>
          */
         public Builder applicationId(String applicationId) {
             this.putQueryParameter("ApplicationId", applicationId);
@@ -345,7 +354,10 @@ public class DescribeAttacksRequest extends Request {
         }
 
         /**
-         * AttackHostId.
+         * <p>The ID of the attacked host.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127.0.0.1</p>
          */
         public Builder attackHostId(String attackHostId) {
             this.putQueryParameter("AttackHostId", attackHostId);
@@ -354,7 +366,39 @@ public class DescribeAttacksRequest extends Request {
         }
 
         /**
-         * AttackType.
+         * <p>The attack type. Valid values:</p>
+         * <ul>
+         * <li>file_read: Arbitrary file read.</li>
+         * <li>sql: SQL injection.</li>
+         * <li>xxe: XML external entity (XXE) injection.</li>
+         * <li>ssrf: Malicious outbound connection.</li>
+         * <li>rce: Command execute.</li>
+         * <li>file: Malicious file read and write.</li>
+         * <li>thread_inject: Thread injection.</li>
+         * <li>file_upload: Malicious file upload.</li>
+         * <li>file_list: Folder traverse.</li>
+         * <li>memory_shell: In-memory webshell injection.</li>
+         * <li>jni: JNI injection.</li>
+         * <li>dns: Malicious DNS query.</li>
+         * <li>reflect: Malicious reflection invoke.</li>
+         * <li>file_delete: Arbitrary file deletion.</li>
+         * <li>jndi: JNDI injection.</li>
+         * <li>read_object: Deserialize sequence attack.</li>
+         * <li>dangerous_protocol: Dangerous protocol usage.</li>
+         * <li>attach: Malicious attach.</li>
+         * <li>expression: Expression injection.</li>
+         * <li>engine: DPI engine injection.</li>
+         * <li>beans: Malicious beans binding.</li>
+         * <li>classloader: Malicious class loading.</li>
+         * <li>jstl: JSTL arbitrary file inclusion.</li>
+         * <li>callable: Callback function execute.</li>
+         * <li>unserialize: Deserialize sequence.</li>
+         * <li>include: Malicious file inclusion.</li>
+         * <li>eval: Arbitrary code execute.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>sql</p>
          */
         public Builder attackType(String attackType) {
             this.putQueryParameter("AttackType", attackType);
@@ -363,7 +407,10 @@ public class DescribeAttacksRequest extends Request {
         }
 
         /**
-         * AttackUrl.
+         * <p>The request URL.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="http://aliyun.com">http://aliyun.com</a></p>
          */
         public Builder attackUrl(String attackUrl) {
             this.putQueryParameter("AttackUrl", attackUrl);
@@ -372,6 +419,7 @@ public class DescribeAttacksRequest extends Request {
         }
 
         /**
+         * <p>The end time. The value is a UNIX timestamp in milliseconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -384,7 +432,14 @@ public class DescribeAttacksRequest extends Request {
         }
 
         /**
-         * HandleStatus.
+         * <p>The handling status. Valid values:</p>
+         * <ul>
+         * <li>0: Unhandled.</li>
+         * <li>1: Handled.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder handleStatus(Integer handleStatus) {
             this.putQueryParameter("HandleStatus", handleStatus);
@@ -393,7 +448,14 @@ public class DescribeAttacksRequest extends Request {
         }
 
         /**
-         * HandlerType.
+         * <p>The handling method. Valid values:</p>
+         * <ul>
+         * <li>monitor: Monitor.</li>
+         * <li>block: Block.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>block</p>
          */
         public Builder handlerType(String handlerType) {
             this.putQueryParameter("HandlerType", handlerType);
@@ -402,7 +464,10 @@ public class DescribeAttacksRequest extends Request {
         }
 
         /**
-         * Hostname.
+         * <p>The hostname.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>lshm-sec-waf-new-38</p>
          */
         public Builder hostname(String hostname) {
             this.putQueryParameter("Hostname", hostname);
@@ -411,7 +476,10 @@ public class DescribeAttacksRequest extends Request {
         }
 
         /**
-         * Ip.
+         * <p>The IP address in the alert event.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127.0.0.1</p>
          */
         public Builder ip(String ip) {
             this.putQueryParameter("Ip", ip);
@@ -420,7 +488,14 @@ public class DescribeAttacksRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>The language type of the request and response messages. Valid values:</p>
+         * <ul>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putBodyParameter("Lang", lang);
@@ -429,7 +504,10 @@ public class DescribeAttacksRequest extends Request {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number. Default value: 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4</p>
          */
         public Builder pageNumber(Long pageNumber) {
             this.putQueryParameter("PageNumber", pageNumber);
@@ -438,7 +516,10 @@ public class DescribeAttacksRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries per page. Default value: 10.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Long pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -447,7 +528,10 @@ public class DescribeAttacksRequest extends Request {
         }
 
         /**
-         * Pid.
+         * <p>The process ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10359</p>
          */
         public Builder pid(String pid) {
             this.putQueryParameter("Pid", pid);
@@ -456,7 +540,14 @@ public class DescribeAttacksRequest extends Request {
         }
 
         /**
-         * RaspType.
+         * <p>The application language. Valid values:</p>
+         * <ul>
+         * <li>java: Java.</li>
+         * <li>php: PHP.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>java</p>
          */
         public Builder raspType(String raspType) {
             this.putQueryParameter("RaspType", raspType);
@@ -465,7 +556,10 @@ public class DescribeAttacksRequest extends Request {
         }
 
         /**
-         * Region.
+         * <p>The region. Only cn-hangzhou is supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder region(String region) {
             this.putQueryParameter("Region", region);
@@ -474,7 +568,10 @@ public class DescribeAttacksRequest extends Request {
         }
 
         /**
-         * Remote.
+         * <p>The IP address of the attacker.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127.0.0.1</p>
          */
         public Builder remote(String remote) {
             this.putQueryParameter("Remote", remote);
@@ -483,7 +580,15 @@ public class DescribeAttacksRequest extends Request {
         }
 
         /**
-         * Severity.
+         * <p>The severity level of the attack. Valid values:</p>
+         * <ul>
+         * <li>low: Low.</li>
+         * <li>medium: Medium.</li>
+         * <li>high: High.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>high</p>
          */
         public Builder severity(String severity) {
             this.putQueryParameter("Severity", severity);
@@ -492,6 +597,7 @@ public class DescribeAttacksRequest extends Request {
         }
 
         /**
+         * <p>The start time. The value is a UNIX timestamp in milliseconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -504,7 +610,10 @@ public class DescribeAttacksRequest extends Request {
         }
 
         /**
-         * UnionId.
+         * <p>The unionId (employee ID) of the creator.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2d14556b77cf1bf7c696e010aaa*****</p>
          */
         public Builder unionId(String unionId) {
             this.putQueryParameter("UnionId", unionId);
