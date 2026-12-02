@@ -591,7 +591,7 @@ public class ListDatasetFileMetasRequest extends Request {
          * <notice>To avoid conflicts, do not mix this query statement with other query parameters.</notice></p>
          * 
          * <strong>example:</strong>
-         * <p>(FileUpdateTime &gt; \&quot;2025-02-28T00:00:00Z\&quot; AND FileUpdateTime &lt; \&quot;2025-05-30T09:27:29Z\&quot;) AND FileDir:\&quot;blue_car\&quot; AND NOT FileName=&quot;toyota.jpg&quot; AND (( Tags.all=\&quot;lane line\&quot; AND Tags.all=\&quot;barrier gate\&quot;) OR NOT Tags.user=\&quot;rainy days\&quot; ) AND HAS SemanticIndexJobId AND Content:\&quot;a fallen water horse\&quot; AND TopK=100 AND SignMode=\&quot;PUBLIC\&quot;</p>
+         * <p>(FileUpdateTime &gt; &quot;2025-02-28T00:00:00Z&quot; AND FileUpdateTime &lt; &quot;2025-05-30T09:27:29Z&quot;) AND FileDir:&quot;blue_car&quot; AND NOT FileName=&quot;toyota.jpg&quot; AND (( Tags.all=&quot;lane line&quot; AND Tags.all=&quot;barrier gate&quot;) OR NOT Tags.user=&quot;rainy days&quot; ) AND HAS SemanticIndexJobId AND Content:&quot;a fallen water horse&quot; AND TopK=100 AND SignMode=&quot;PUBLIC&quot;</p>
          */
         public Builder queryExpression(String queryExpression) {
             this.putQueryParameter("QueryExpression", queryExpression);

@@ -115,7 +115,7 @@ public class ListImageLabelsRequest extends Request {
         } 
 
         /**
-         * <p>The image ID. For more information about how to obtain an image ID, see <a href="https://help.aliyun.com/document_detail/449118.html">ListImages</a>.</p>
+         * <p>The image ID. For information about how to obtain an image ID, see <a href="https://help.aliyun.com/document_detail/449118.html">ListImages</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>image-4c62******53uor</p>
@@ -127,9 +127,7 @@ public class ListImageLabelsRequest extends Request {
         }
 
         /**
-         * <p>The filter conditions for labels. Separate multiple conditions with commas.
-         * The format for a single condition is <code>key=value</code>.
-         * This parameter works independently of the LabelKeys parameter.</p>
+         * <p>The label filter conditions. Multiple conditions are separated by commas (,). The format of a single condition is <code>key=value</code>. This parameter takes effect independently of LabelKeys.</p>
          * 
          * <strong>example:</strong>
          * <p>system.framework=XGBoost 1.6.0,system.official=true</p>
@@ -141,8 +139,7 @@ public class ListImageLabelsRequest extends Request {
         }
 
         /**
-         * <p>The list of tag keys. Separate multiple keys with commas (,).
-         * System tags start with &quot;system&quot;. This parameter works independently of the LabelFilter parameter.</p>
+         * <p>The list of label keys, separated by commas (,). System labels start with system and take effect independently of LabelFilter.</p>
          * 
          * <strong>example:</strong>
          * <p>system.framework,system.official</p>
@@ -154,7 +151,7 @@ public class ListImageLabelsRequest extends Request {
         }
 
         /**
-         * <p>The region where the image resides.</p>
+         * <p>The region to which the image belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>
@@ -166,7 +163,7 @@ public class ListImageLabelsRequest extends Request {
         }
 
         /**
-         * <p>The workspace ID. For more information about how to obtain a workspace ID, see <a href="https://help.aliyun.com/document_detail/449124.html">ListWorkspaces</a>.</p>
+         * <p>The workspace ID. For information about how to obtain a workspace ID, see <a href="https://help.aliyun.com/document_detail/449124.html">ListWorkspaces</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>12345</p>

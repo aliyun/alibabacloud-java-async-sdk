@@ -80,7 +80,7 @@ public class ListFeaturesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of features.</p>
+         * <p>The list of attributes.</p>
          */
         public Builder features(java.util.List<String> features) {
             this.features = features;
@@ -99,7 +99,7 @@ public class ListFeaturesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of features.</p>
+         * <p>The total number of attributes.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>

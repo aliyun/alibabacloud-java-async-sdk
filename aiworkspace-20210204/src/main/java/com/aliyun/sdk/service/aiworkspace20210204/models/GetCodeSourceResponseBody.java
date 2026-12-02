@@ -249,7 +249,7 @@ public class GetCodeSourceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The visibility of the code source configuration.</p>
+         * <p>The visibility of the code configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>PRIVATE</p>
@@ -262,8 +262,8 @@ public class GetCodeSourceResponseBody extends TeaModel {
         /**
          * <p>The clone mode. Valid values:</p>
          * <ul>
-         * <li>0: Create a new subdirectory.</li>
-         * <li>1: Tile to the current directory.</li>
+         * <li>0: Creates a subdirectory.</li>
+         * <li>1: Tiles to the current directory.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -275,7 +275,7 @@ public class GetCodeSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The code repository branch.</p>
+         * <p>The branch of the code repository.</p>
          * 
          * <strong>example:</strong>
          * <p>master</p>
@@ -286,7 +286,7 @@ public class GetCodeSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The code commit ID.</p>
+         * <p>The commit ID of the code.</p>
          * 
          * <strong>example:</strong>
          * <p>44da10***********</p>
@@ -297,7 +297,7 @@ public class GetCodeSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The code repository URL.</p>
+         * <p>The URL of the code repository.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://code.aliyun.com/pai-dlc/examples.git">https://code.aliyun.com/pai-dlc/examples.git</a></p>
@@ -308,10 +308,10 @@ public class GetCodeSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The access code repository token.</p>
+         * <p>The access code for the code repository.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxx</p>
+         * <p>RAT01*********</p>
          */
         public Builder codeRepoAccessToken(String codeRepoAccessToken) {
             this.codeRepoAccessToken = codeRepoAccessToken;
@@ -319,7 +319,7 @@ public class GetCodeSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The username of the code repository.</p>
+         * <p>The username for the code repository.</p>
          * 
          * <strong>example:</strong>
          * <p>user1</p>
@@ -330,7 +330,7 @@ public class GetCodeSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The code source configuration ID.</p>
+         * <p>The ID of the code source configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>code-202**********</p>
@@ -341,7 +341,7 @@ public class GetCodeSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The detailed description of the code source configuration.</p>
+         * <p>The detailed description of the code configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>This is my data source 1.</p>
@@ -352,7 +352,7 @@ public class GetCodeSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The code source configuration name.</p>
+         * <p>The name of the code source configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>MyCodeSource1</p>
@@ -363,7 +363,7 @@ public class GetCodeSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The creation time of the code source configuration. The time is in ISO 8601 format.</p>
+         * <p>The time when the code configuration was created. The time is in the ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-01-12T23:36:01.123Z</p>
@@ -374,7 +374,7 @@ public class GetCodeSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The modification time of the code source configuration. The time is in ISO 8601 format.</p>
+         * <p>The time when the code configuration was updated. The time is in the ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-01-12T23:36:01.123Z</p>
@@ -396,7 +396,7 @@ public class GetCodeSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>5A14FA81-DD4E-******-6343FE44B941</p>
@@ -407,7 +407,7 @@ public class GetCodeSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The creator ID of the code source configuration.</p>
+         * <p>The ID of the user who created the code source configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>1722********</p>
@@ -418,7 +418,7 @@ public class GetCodeSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The workspace ID.</p>
+         * <p>The ID of the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>1234</p>

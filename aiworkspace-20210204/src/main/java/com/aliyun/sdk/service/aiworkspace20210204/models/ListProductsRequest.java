@@ -87,7 +87,7 @@ public class ListProductsRequest extends Request {
         } 
 
         /**
-         * <p>The product codes, separated by commas.</p>
+         * <p>The comma-separated commodity codes.</p>
          * 
          * <strong>example:</strong>
          * <p>PAI_isolate</p>
@@ -99,7 +99,7 @@ public class ListProductsRequest extends Request {
         }
 
         /**
-         * <p>The service codes, separated by commas.</p>
+         * <p>The comma-separated service codes.</p>
          * 
          * <strong>example:</strong>
          * <p>oss</p>
@@ -111,7 +111,10 @@ public class ListProductsRequest extends Request {
         }
 
         /**
-         * Verbose.
+         * <p>Specifies whether to return detailed information. Default value: false.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder verbose(Boolean verbose) {
             this.putQueryParameter("Verbose", verbose);

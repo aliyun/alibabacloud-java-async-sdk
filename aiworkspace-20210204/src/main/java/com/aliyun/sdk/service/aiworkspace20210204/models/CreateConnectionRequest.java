@@ -463,7 +463,7 @@ public class CreateConnectionRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether the model supports structured output in the OpenAI API\&quot;s JSON Schema format.</p>
+             * <p>Specifies whether the model supports structured output in the OpenAI API&quot;s JSON Schema format.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>

@@ -242,7 +242,7 @@ public class UpdateDatasetRequest extends Request {
          * <ul>
          * <li><p>To specify roles: [&quot;PAI.AlgoOperator&quot;, &quot;role-hiuwpd01ncrokkgp21&quot;]</p>
          * </li>
-         * <li><p>To specify all roles: [&quot;\*&quot;]</p>
+         * <li><p>To specify all roles: [&quot;*&quot;]</p>
          * </li>
          * <li><p>To specify only the dataset creator: []</p>
          * </li>

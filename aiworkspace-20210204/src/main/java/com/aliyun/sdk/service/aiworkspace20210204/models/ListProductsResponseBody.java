@@ -204,7 +204,7 @@ public class ListProductsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the user has permission to purchase the product.</p>
+             * <p>Whether user has permission to purchase</p>
              */
             public Builder hasPermissionToPurchase(Boolean hasPermissionToPurchase) {
                 this.hasPermissionToPurchase = hasPermissionToPurchase;
@@ -223,7 +223,7 @@ public class ListProductsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The product code.</p>
+             * <p>The commodity code.</p>
              * 
              * <strong>example:</strong>
              * <p>DataWorks_isolate</p>
@@ -234,7 +234,10 @@ public class ListProductsResponseBody extends TeaModel {
             }
 
             /**
-             * ProductId.
+             * <p>The product ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PAI_share</p>
              */
             public Builder productId(String productId) {
                 this.productId = productId;
@@ -337,6 +340,9 @@ public class ListProductsResponseBody extends TeaModel {
 
             /**
              * <p>The activation URL.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://common-buy.aliyun.com/?commodityCode=oss">https://common-buy.aliyun.com/?commodityCode=oss</a></p>
              */
             public Builder openUrl(String openUrl) {
                 this.openUrl = openUrl;

@@ -451,7 +451,7 @@ public class Connection extends TeaModel {
             } 
 
             /**
-             * <p>The model\&quot;s display name.</p>
+             * <p>The model&quot;s display name.</p>
              * 
              * <strong>example:</strong>
              * <p>BGE model deploy.</p>

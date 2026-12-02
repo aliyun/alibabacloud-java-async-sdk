@@ -140,6 +140,9 @@ public class CreateProductOrdersResponseBody extends TeaModel {
 
         /**
          * <p>The list of IDs of the successfully purchased products.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;PAI_share&quot;]</p>
          */
         public Builder productIds(java.util.List<String> productIds) {
             this.productIds = productIds;

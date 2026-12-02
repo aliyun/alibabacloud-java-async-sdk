@@ -145,7 +145,12 @@ public class GetMemberResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The account type of the member. Valid values: 1: primary account. 5: sub-account. 6: role account.</p>
+         * <p>The account type of the member. Valid values:</p>
+         * <ul>
+         * <li>1: Alibaba Cloud account.</li>
+         * <li>5: RAM user.</li>
+         * <li>6: RAM role.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -167,7 +172,7 @@ public class GetMemberResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The creation time in UTC, in ISO 8601 format.</p>
+         * <p>The creation time in UTC. The time is in ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-01-21T17:12:35.232Z</p>
@@ -211,7 +216,7 @@ public class GetMemberResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of roles.</p>
+         * <p>The roles.</p>
          */
         public Builder roles(java.util.List<String> roles) {
             this.roles = roles;

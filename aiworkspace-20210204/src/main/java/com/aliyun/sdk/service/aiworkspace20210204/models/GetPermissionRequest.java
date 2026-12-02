@@ -257,7 +257,10 @@ public class GetPermissionRequest extends Request {
         }
 
         /**
-         * CallerAccessKeyId.
+         * <p>The AccessKey ID of the caller.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>STS.7kSgAcasuEWQ5FsaoxZXiO0****gSLCA7kSgAcA6UEWQJFsAOX7xIO</p>
          */
         public Builder callerAccessKeyId(String callerAccessKeyId) {
             this.putQueryParameter("CallerAccessKeyId", callerAccessKeyId);
@@ -266,7 +269,10 @@ public class GetPermissionRequest extends Request {
         }
 
         /**
-         * CallerSecurityToken.
+         * <p>The security token of the caller.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>BN******=</p>
          */
         public Builder callerSecurityToken(String callerSecurityToken) {
             this.putQueryParameter("CallerSecurityToken", callerSecurityToken);
@@ -275,7 +281,10 @@ public class GetPermissionRequest extends Request {
         }
 
         /**
-         * CallerType.
+         * <p>The type of the caller.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sub</p>
          */
         public Builder callerType(String callerType) {
             this.putQueryParameter("CallerType", callerType);
@@ -284,7 +293,10 @@ public class GetPermissionRequest extends Request {
         }
 
         /**
-         * CallerUid.
+         * <p>The user ID of the caller.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>175820559832225071</p>
          */
         public Builder callerUid(String callerUid) {
             this.putQueryParameter("CallerUid", callerUid);
@@ -306,6 +318,9 @@ public class GetPermissionRequest extends Request {
 
         /**
          * <p>The labels.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;Key&quot;: &quot;system.chipType&quot;,&quot;Value&quot;: &quot;GPU&quot;}</p>
          */
         public Builder labels(java.util.Map<String, ?> labels) {
             String labelsShrink = shrink(labels, "Labels", "json");
@@ -317,8 +332,8 @@ public class GetPermissionRequest extends Request {
         /**
          * <p>The optional configurations. Separate multiple configurations with commas (,). Valid values:</p>
          * <ul>
-         * <li>ResourceEmpty: The resource is empty. If Resource is not specified, this value is empty.</li>
-         * <li>DisableRam: Disables RAM checks.</li>
+         * <li>ResourceEmpty: The resource is empty. If Resource is not set, it is empty.</li>
+         * <li>DisableRam: RAM checks are not performed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

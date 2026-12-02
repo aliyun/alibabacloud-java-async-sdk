@@ -431,6 +431,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetImageResponse> getImage(GetImageRequest request);
 
     /**
+     * @param request the request parameters of GetImageBuild  GetImageBuildRequest
+     * @return GetImageBuildResponse
+     */
+    CompletableFuture<GetImageBuildResponse> getImageBuild(GetImageBuildRequest request);
+
+    /**
      * <b>description</b> :
      * <p>查询异步任务（InstanceJobId）的执行状态和结果。
      * InstanceJobId 由 CreateWorkspaceRole、UpdateWorkspaceRole 等异步接口在响应字段 InstanceJobId 中返回，对应的任务类型见响应字段 Type。</p>

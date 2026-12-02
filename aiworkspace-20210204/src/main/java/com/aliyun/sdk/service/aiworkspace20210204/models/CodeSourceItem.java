@@ -236,7 +236,7 @@ public class CodeSourceItem extends TeaModel {
         } 
 
         /**
-         * <p>The visibility of the code configuration.</p>
+         * <p>The visibility of the code source configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>PUBLIC</p>
@@ -249,8 +249,8 @@ public class CodeSourceItem extends TeaModel {
         /**
          * <p>The clone mode. Valid values:</p>
          * <ul>
-         * <li>0: Create a subdirectory.</li>
-         * <li>1: Tile to the current directory.</li>
+         * <li>0: Creates a subdirectory.</li>
+         * <li>1: Tiles to the current directory.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -284,7 +284,7 @@ public class CodeSourceItem extends TeaModel {
         }
 
         /**
-         * <p>The address of the code repository.</p>
+         * <p>The URL of the code repository.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://code.aliyun.com/">https://code.aliyun.com/</a>****</p>
@@ -298,7 +298,7 @@ public class CodeSourceItem extends TeaModel {
          * <p>The token used to access code in the repository.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxx</p>
+         * <p>RAT01F**********</p>
          */
         public Builder codeRepoAccessToken(String codeRepoAccessToken) {
             this.codeRepoAccessToken = codeRepoAccessToken;
@@ -317,7 +317,7 @@ public class CodeSourceItem extends TeaModel {
         }
 
         /**
-         * <p>The code configuration ID.</p>
+         * <p>The code source configuration ID.</p>
          * 
          * <strong>example:</strong>
          * <p>code-202**********</p>
@@ -361,7 +361,7 @@ public class CodeSourceItem extends TeaModel {
         }
 
         /**
-         * <p>The modification time.</p>
+         * <p>The update time.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-01-18T12:52:15Z</p>

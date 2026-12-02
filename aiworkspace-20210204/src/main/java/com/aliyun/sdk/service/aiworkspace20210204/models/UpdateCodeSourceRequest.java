@@ -186,7 +186,7 @@ public class UpdateCodeSourceRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the code configuration. You can obtain the ID by calling the CreateCodeSource, GetCodeSource, or ListCodeSources API operation.</p>
+         * <p>The ID of the code configuration. You can obtain the ID by calling the CreateCodeSource, GetCodeSource, or ListCodeSources operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -201,8 +201,8 @@ public class UpdateCodeSourceRequest extends Request {
         /**
          * <p>The clone mode. Valid values:</p>
          * <ul>
-         * <li>0 (default): Create a subdirectory.</li>
-         * <li>1: Tile to the current directory.</li>
+         * <li>0 (default): Creates a subdirectory.</li>
+         * <li>1: Tiles to the current directory.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -239,7 +239,7 @@ public class UpdateCodeSourceRequest extends Request {
         }
 
         /**
-         * <p>The URL of the code repository.</p>
+         * <p>The address of the code repository.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://code.aliyun.com/">https://code.aliyun.com/</a>******</p>
@@ -254,7 +254,7 @@ public class UpdateCodeSourceRequest extends Request {
          * <p>The access token corresponding to the username.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>RAT01********</p>
          */
         public Builder codeRepoAccessToken(String codeRepoAccessToken) {
             this.putBodyParameter("CodeRepoAccessToken", codeRepoAccessToken);

@@ -59,7 +59,7 @@ public class ListFeaturesRequest extends Request {
         } 
 
         /**
-         * <p>Feature names, separated by commas.</p>
+         * <p>The attribute names, separated by commas.</p>
          * 
          * <strong>example:</strong>
          * <p>PaiConsole:IntegrateWithWorkspace</p>

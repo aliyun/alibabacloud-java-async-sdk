@@ -329,7 +329,7 @@ public class DatasetJob extends TeaModel {
          * <p>The job details.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;modelId\&quot;:\&quot;xxx\&quot;}</p>
+         * <p>{&quot;modelId&quot;:&quot;xxx&quot;}</p>
          */
         public Builder jobSpec(String jobSpec) {
             this.jobSpec = jobSpec;

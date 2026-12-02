@@ -215,8 +215,8 @@ public class CreateCodeSourceRequest extends Request {
         /**
          * <p>The clone mode. Valid values:</p>
          * <ul>
-         * <li>0 (default): creates a new subdirectory.</li>
-         * <li>1: tiles to the current directory.</li>
+         * <li>0: Create a subdirectory. This is the default value.</li>
+         * <li>1: Tile to the current directory.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -241,7 +241,7 @@ public class CreateCodeSourceRequest extends Request {
         }
 
         /**
-         * <p>The CommitID of the code. CodeCommit takes priority over CodeBranch. If you specify CodeCommit, CodeBranch does not take effect.</p>
+         * <p>The commit ID of the code. CodeCommit has a higher priority than CodeBranch. If you specify CodeCommit, CodeBranch does not take effect.</p>
          * 
          * <strong>example:</strong>
          * <p>171de********a9d900d</p>
@@ -265,10 +265,10 @@ public class CreateCodeSourceRequest extends Request {
         }
 
         /**
-         * <p>The access token of the code repository.</p>
+         * <p>The access token for the code repository.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>RAT01*********</p>
          */
         public Builder codeRepoAccessToken(String codeRepoAccessToken) {
             this.putBodyParameter("CodeRepoAccessToken", codeRepoAccessToken);
@@ -277,7 +277,7 @@ public class CreateCodeSourceRequest extends Request {
         }
 
         /**
-         * <p>The username of the code repository.</p>
+         * <p>The username for the code repository.</p>
          * 
          * <strong>example:</strong>
          * <p>use***</p>
@@ -289,7 +289,7 @@ public class CreateCodeSourceRequest extends Request {
         }
 
         /**
-         * <p>The description of the code configuration, which helps distinguish different code configurations.</p>
+         * <p>The description of the code configuration. This helps you distinguish between different code configurations.</p>
          * 
          * <strong>example:</strong>
          * <p>code source of dlc examples</p>
@@ -326,7 +326,7 @@ public class CreateCodeSourceRequest extends Request {
         }
 
         /**
-         * <p>The workspace ID. For information about how to obtain the workspace ID, see <a href="https://help.aliyun.com/document_detail/449124.html">ListWorkspaces</a>.</p>
+         * <p>The workspace ID. For more information about how to obtain the workspace ID, see <a href="https://help.aliyun.com/document_detail/449124.html">ListWorkspaces</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

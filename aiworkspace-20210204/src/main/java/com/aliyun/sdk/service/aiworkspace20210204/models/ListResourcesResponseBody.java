@@ -91,7 +91,7 @@ public class ListResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of resources.</p>
+         * <p>The resources.</p>
          */
         public Builder resources(java.util.List<Resources> resources) {
             this.resources = resources;
@@ -99,7 +99,7 @@ public class ListResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries that match the filter criteria.</p>
+         * <p>The number of resources that meet the filter conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -203,7 +203,7 @@ public class ListResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The encryption key.</p>
+             * <p>The encryption master key.</p>
              * 
              * <strong>example:</strong>
              * <p>DEFAULT</p>
@@ -260,7 +260,7 @@ public class ListResourcesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p><strong>Deprecated.</strong> This parameter is no longer used.</p>
+             * <p><strong>[Deprecated]</strong> This field is invalid and has been deprecated.</p>
              * 
              * <strong>example:</strong>
              * <p>110973******7793</p>
@@ -422,7 +422,7 @@ public class ListResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The specification value.</p>
+             * <p>The specification description.</p>
              * 
              * <strong>example:</strong>
              * <p>11500</p>
@@ -572,10 +572,8 @@ public class ListResourcesResponseBody extends TeaModel {
             /**
              * <p>The card type. Valid values:</p>
              * <ul>
-             * <li><p><code>CPU</code></p>
-             * </li>
-             * <li><p><code>GPU</code></p>
-             * </li>
+             * <li>CPU</li>
+             * <li>GPU</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -587,10 +585,10 @@ public class ListResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the quota.</p>
+             * <p>The alias of the resource quota.</p>
              * 
              * <strong>example:</strong>
-             * <p>默认后付费Quota</p>
+             * <p>Default pay-as-you-go quota</p>
              */
             public Builder displayName(String displayName) {
                 this.displayName = displayName;
@@ -598,7 +596,7 @@ public class ListResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The quota ID.</p>
+             * <p>The resource quota ID.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
@@ -609,12 +607,10 @@ public class ListResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The billing method. Valid values:</p>
+             * <p>The billing mode. Valid values:</p>
              * <ul>
-             * <li><p><code>isolate</code>: subscription</p>
-             * </li>
-             * <li><p><code>share</code>: pay-as-you-go</p>
-             * </li>
+             * <li>isolate: subscription</li>
+             * <li>share: pay-as-you-go</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -637,22 +633,15 @@ public class ListResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The product code. Valid values:</p>
+             * <p>The product name. Valid values:</p>
              * <ul>
-             * <li><p><code>PAI_isolate</code>: PAI subscription resource group (PAI CPU)</p>
-             * </li>
-             * <li><p><code>PAI_share</code>: PAI pay-as-you-go resource group (PAI GPU)</p>
-             * </li>
-             * <li><p><code>MaxCompute_share</code>: MaxCompute pay-as-you-go resource group</p>
-             * </li>
-             * <li><p><code>MaxCompute_isolate</code>: MaxCompute subscription resource group</p>
-             * </li>
-             * <li><p><code>DataWorks_isolate</code>: DataWorks subscription resource group</p>
-             * </li>
-             * <li><p><code>DataWorks_share</code>: DataWorks pay-as-you-go resource group</p>
-             * </li>
-             * <li><p><code>DLC_share</code>: DLC pay-as-you-go resource group</p>
-             * </li>
+             * <li>PAI_isolate: subscription resource group for PAI (PAI CPU)</li>
+             * <li>PAI_share: pay-as-you-go resource group for PAI (PAI GPU)</li>
+             * <li>MaxCompute_share: pay-as-you-go resource group for MaxCompute</li>
+             * <li>MaxCompute_isolate: subscription resource group for MaxCompute</li>
+             * <li>DataWorks_isolate: subscription resource group for DataWorks</li>
+             * <li>DataWorks_share: pay-as-you-go resource group for DataWorks</li>
+             * <li>DLC_share: pay-as-you-go resource group for DLC</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -664,14 +653,11 @@ public class ListResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The quota type. Valid values:</p>
+             * <p>The resource quota type. Valid values:</p>
              * <ul>
-             * <li><p><code>PAI</code></p>
-             * </li>
-             * <li><p><code>MaxCompute</code></p>
-             * </li>
-             * <li><p><code>DLC</code></p>
-             * </li>
+             * <li>PAI</li>
+             * <li>MaxCompute</li>
+             * <li>DLC</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -683,10 +669,10 @@ public class ListResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of specifications.</p>
+             * <p>The list of specification descriptions.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;cu\&quot;:\&quot;11500\&quot;,\&quot;minCu\&quot;:\&quot;2300\&quot;,\&quot;parentId\&quot;:\&quot;0\&quot;}</p>
+             * <p>{&quot;cu&quot;:&quot;11500&quot;,&quot;minCu&quot;:&quot;2300&quot;,&quot;parentId&quot;:&quot;0&quot;}</p>
              */
             public Builder specs(java.util.List<Specs> specs) {
                 this.specs = specs;
@@ -909,7 +895,7 @@ public class ListResourcesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The encryption details. This parameter is valid only for MaxCompute resources.</p>
+             * <p>The encryption information. This field is valid only for MaxCompute resources.</p>
              */
             public Builder encryption(Encryption encryption) {
                 this.encryption = encryption;
@@ -919,10 +905,8 @@ public class ListResourcesResponseBody extends TeaModel {
             /**
              * <p>The environment type. Valid values:</p>
              * <ul>
-             * <li><p><code>dev</code>: development environment</p>
-             * </li>
-             * <li><p><code>prod</code>: production environment</p>
-             * </li>
+             * <li>dev: development environment</li>
+             * <li>prod: production environment</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -934,7 +918,7 @@ public class ListResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>Deprecated.</strong> This parameter is no longer used.</p>
+             * <p><strong>[Deprecated]</strong> This field is invalid and has been deprecated.</p>
              */
             public Builder executor(Executor executor) {
                 this.executor = executor;
@@ -942,7 +926,7 @@ public class ListResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the resource was created. The time is displayed in UTC and is formatted in ISO 8601.</p>
+             * <p>The creation time in UTC. The time format is ISO 8601.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-01-21T17:12:35.232Z</p>
@@ -953,7 +937,7 @@ public class ListResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the resource group. The name must be unique within an Alibaba Cloud account.</p>
+             * <p>The resource group name, which is unique within the Alibaba Cloud account.</p>
              * 
              * <strong>example:</strong>
              * <p>groupName</p>
@@ -975,12 +959,10 @@ public class ListResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the resource is the default resource of its type. Each resource type has only one default resource. Valid values:</p>
+             * <p>Indicates whether the resource is the default resource. Each resource type has a default resource. Valid values:</p>
              * <ul>
-             * <li><p><code>true</code>: The resource is the default resource.</p>
-             * </li>
-             * <li><p><code>false</code>: The resource is not the default resource.</p>
-             * </li>
+             * <li>true: The resource is the default resource.</li>
+             * <li>false: The resource is not the default resource.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -992,7 +974,7 @@ public class ListResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of labels.</p>
+             * <p>The set of labels.</p>
              */
             public Builder labels(java.util.List<Labels> labels) {
                 this.labels = labels;
@@ -1011,7 +993,7 @@ public class ListResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>Deprecated.</strong> This parameter is deprecated and will be removed in a future release. Use the <code>ResourceType</code> parameter instead.</p>
+             * <p><strong>[Deprecated]</strong> This field is deprecated and will be removed. Use the ResourceType field instead.</p>
              * 
              * <strong>example:</strong>
              * <p>MaxCompute</p>
@@ -1022,7 +1004,7 @@ public class ListResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of quotas.</p>
+             * <p>The quotas.</p>
              */
             public Builder quotas(java.util.List<Quotas> quotas) {
                 this.quotas = quotas;
@@ -1030,24 +1012,16 @@ public class ListResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the resource. Valid values:</p>
+             * <p>The resource type. Valid values:</p>
              * <ul>
-             * <li><p><code>MaxCompute</code>: MaxCompute resources</p>
-             * </li>
-             * <li><p><code>ECS</code>: ECS resources</p>
-             * </li>
-             * <li><p><code>Lingjun</code>: Lingjun intelligent computing resources</p>
-             * </li>
-             * <li><p><code>ACS</code>: ACS computing resources</p>
-             * </li>
-             * <li><p><code>Flink</code>: Flink resources</p>
-             * </li>
-             * <li><p><code>SelfManagedAckPro</code>: self-managed cluster resources for AckPro</p>
-             * </li>
-             * <li><p><code>SelfManagedAckLingjun</code>: self-managed cluster resources for AckLingjun</p>
-             * </li>
-             * <li><p><code>SelfManagedASI</code>: self-managed cluster resources for ASI (third-party cloud)</p>
-             * </li>
+             * <li>MaxCompute: big data computing EPS resource</li>
+             * <li>ECS: general-purpose compute resource</li>
+             * <li>Lingjun: Lingjun AI computing resource</li>
+             * <li>ACS: ACS compute resource</li>
+             * <li>FLINK: Flink resource</li>
+             * <li>SelfManagedAckPro: ACK Pro unified management cluster resource</li>
+             * <li>SelfManagedAckLingjun: ACK Lingjun unified management cluster resource</li>
+             * <li>SelfManagedASI: ASI unified management cluster resource (third-party cloud)</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1059,7 +1033,8 @@ public class ListResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource specifications.</p>
+             * <p>The specification description.</p>
+             * <p>This example applies to MaxCompute.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;Endpoint&quot;:&quot;odps.alibaba-inc.com&quot;,&quot;Project&quot;:&quot;mignshi&quot;}</p>
@@ -1070,7 +1045,7 @@ public class ListResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the workspace to which the resource belongs.</p>
+             * <p>The ID of the workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
