@@ -36,6 +36,10 @@ public class WebSearchRequest extends Request {
     private String regionId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Reserved")
+    private java.util.Map<String, ?> reserved;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("UrlScopeDomains")
     private String urlScopeDomains;
 
@@ -49,6 +53,7 @@ public class WebSearchRequest extends Request {
         this.maxResults = builder.maxResults;
         this.query = builder.query;
         this.regionId = builder.regionId;
+        this.reserved = builder.reserved;
         this.urlScopeDomains = builder.urlScopeDomains;
         this.urlScopeMode = builder.urlScopeMode;
     }
@@ -95,6 +100,13 @@ public class WebSearchRequest extends Request {
     }
 
     /**
+     * @return reserved
+     */
+    public java.util.Map<String, ?> getReserved() {
+        return this.reserved;
+    }
+
+    /**
      * @return urlScopeDomains
      */
     public String getUrlScopeDomains() {
@@ -113,6 +125,7 @@ public class WebSearchRequest extends Request {
         private Integer maxResults; 
         private String query; 
         private String regionId; 
+        private java.util.Map<String, ?> reserved; 
         private String urlScopeDomains; 
         private String urlScopeMode; 
 
@@ -126,12 +139,13 @@ public class WebSearchRequest extends Request {
             this.maxResults = request.maxResults;
             this.query = request.query;
             this.regionId = request.regionId;
+            this.reserved = request.reserved;
             this.urlScopeDomains = request.urlScopeDomains;
             this.urlScopeMode = request.urlScopeMode;
         } 
 
         /**
-         * <p>The agent name.</p>
+         * <p>The name of the agent.</p>
          * 
          * <strong>example:</strong>
          * <p>codex</p>
@@ -155,7 +169,7 @@ public class WebSearchRequest extends Request {
         }
 
         /**
-         * <p>The search query string.</p>
+         * <p>The search query statement.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -181,7 +195,20 @@ public class WebSearchRequest extends Request {
         }
 
         /**
-         * <p>A comma-separated list of domain names. The total length cannot exceed 20,480 characters, and the list can contain up to 100 entries. Subdomains are included by default.</p>
+         * <p>This parameter is reserved and does not need to be specified.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
+         */
+        public Builder reserved(java.util.Map<String, ?> reserved) {
+            String reservedShrink = shrink(reserved, "Reserved", "json");
+            this.putQueryParameter("Reserved", reservedShrink);
+            this.reserved = reserved;
+            return this;
+        }
+
+        /**
+         * <p>A comma-separated list of domain names. The list can contain up to 100 domain names and be up to 20,480 characters in length. Subdomains are included by default.</p>
          * 
          * <strong>example:</strong>
          * <p>spring.io,docs.spring.io</p>
@@ -193,7 +220,7 @@ public class WebSearchRequest extends Request {
         }
 
         /**
-         * <p>The domain scope mode. Valid values: allowOnly and deny. This parameter must be specified together with UrlScopeDomains, or both must be omitted.</p>
+         * <p>The domain name scope mode. Valid values: allowOnly and deny. You must specify both this parameter and UrlScopeDomains or omit both.</p>
          * 
          * <strong>example:</strong>
          * <p>allowOnly</p>

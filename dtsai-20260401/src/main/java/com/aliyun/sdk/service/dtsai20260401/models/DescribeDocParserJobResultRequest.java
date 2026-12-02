@@ -115,7 +115,7 @@ public class DescribeDocParserJobResultRequest extends Request {
         }
 
         /**
-         * <p>The document parsing task ID. You can obtain this ID by calling CreateDocParserJob.</p>
+         * <p>The ID of the document parsing task. You can obtain the ID by calling the CreateDocParserJob operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

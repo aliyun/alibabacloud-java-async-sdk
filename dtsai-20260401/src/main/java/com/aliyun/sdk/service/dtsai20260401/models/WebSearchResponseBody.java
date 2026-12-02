@@ -178,7 +178,7 @@ public class WebSearchResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The search query string.</p>
+         * <p>The search query statement.</p>
          * 
          * <strong>example:</strong>
          * <p>Spring Boot</p>
@@ -208,7 +208,7 @@ public class WebSearchResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -219,7 +219,7 @@ public class WebSearchResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of results returned.</p>
+         * <p>The actual total number of returned results.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -301,7 +301,7 @@ public class WebSearchResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The snippet of the web page content.</p>
+             * <p>The summary of the web page content.</p>
              * 
              * <strong>example:</strong>
              * <p>Spring Boot makes it easy to create stand-alone, production-grade Spring based Applications.</p>

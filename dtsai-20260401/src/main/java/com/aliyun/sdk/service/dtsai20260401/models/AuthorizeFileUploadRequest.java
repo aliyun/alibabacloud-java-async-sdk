@@ -102,7 +102,7 @@ public class AuthorizeFileUploadRequest extends Request {
         } 
 
         /**
-         * <p>The source of the agent or client that initiates the call, such as codex, cursor, or openapi. The maximum length is 32 characters. This parameter is used only for statistics and does not participate in authentication, throttling, quota management, or billing.</p>
+         * <p>The source of the agent or client that initiates the call, such as codex, cursor, or openapi. The maximum length is 32 characters. This parameter is used only for statistics and does not participate in authentication, throttling, quotas, or billing.</p>
          * 
          * <strong>example:</strong>
          * <p>codex</p>
@@ -114,7 +114,7 @@ public class AuthorizeFileUploadRequest extends Request {
         }
 
         /**
-         * <p>The number of OSS PostObject direct upload authorizations returned in this request.</p>
+         * <p>The number of OSS PostObject direct upload authorizations returned in the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

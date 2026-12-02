@@ -89,7 +89,7 @@ public class DescribeDocParserJobStatusRequest extends Request {
         } 
 
         /**
-         * <p>The agent name.</p>
+         * <p>The name of the agent.</p>
          * 
          * <strong>example:</strong>
          * <p>codex</p>
@@ -101,7 +101,7 @@ public class DescribeDocParserJobStatusRequest extends Request {
         }
 
         /**
-         * <p>The ID of the document parsing task. You can obtain the ID by calling CreateDocParserJob.</p>
+         * <p>The ID of the document parsing task. You can obtain the ID by calling the CreateDocParserJob operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

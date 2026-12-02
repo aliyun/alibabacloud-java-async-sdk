@@ -253,7 +253,7 @@ public class AuthorizeFileUploadResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The Base64-encoded PostObject policy, which includes the object key and file size limits.</p>
+         * <p>The Base64-encoded PostObject policy, which includes the object key and file size limit.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJleHBpcmF0aW9uIjo...</p>
@@ -319,7 +319,7 @@ public class AuthorizeFileUploadResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The object key that must be used exactly as provided for the upload.</p>
+         * <p>The object key that must be used as-is for the upload.</p>
          * 
          * <strong>example:</strong>
          * <p>0a1b_123456_0123456789abcdef0123456789abcdef</p>
@@ -445,7 +445,7 @@ public class AuthorizeFileUploadResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The Base64-encoded PostObject policy, which includes the object key and file size limits.</p>
+             * <p>The Base64-encoded PostObject policy, which includes the object key and file size limit.</p>
              * 
              * <strong>example:</strong>
              * <p>eyJleHBpcmF0aW9uIjo...</p>
@@ -456,7 +456,7 @@ public class AuthorizeFileUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The object key that must be used exactly as provided for the upload.</p>
+             * <p>The object key that must be used as-is for the upload.</p>
              * 
              * <strong>example:</strong>
              * <p>0a1b_123456_0123456789abcdef0123456789abcdef</p>

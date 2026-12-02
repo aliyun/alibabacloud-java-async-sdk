@@ -31,6 +31,10 @@ public class WebFetchRequest extends Request {
     private String regionId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Reserved")
+    private java.util.Map<String, ?> reserved;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Url")
     @com.aliyun.core.annotation.Validation(required = true)
     private String url;
@@ -40,6 +44,7 @@ public class WebFetchRequest extends Request {
         this.agentName = builder.agentName;
         this.outputFormat = builder.outputFormat;
         this.regionId = builder.regionId;
+        this.reserved = builder.reserved;
         this.url = builder.url;
     }
 
@@ -78,6 +83,13 @@ public class WebFetchRequest extends Request {
     }
 
     /**
+     * @return reserved
+     */
+    public java.util.Map<String, ?> getReserved() {
+        return this.reserved;
+    }
+
+    /**
      * @return url
      */
     public String getUrl() {
@@ -88,6 +100,7 @@ public class WebFetchRequest extends Request {
         private String agentName; 
         private String outputFormat; 
         private String regionId; 
+        private java.util.Map<String, ?> reserved; 
         private String url; 
 
         private Builder() {
@@ -99,11 +112,12 @@ public class WebFetchRequest extends Request {
             this.agentName = request.agentName;
             this.outputFormat = request.outputFormat;
             this.regionId = request.regionId;
+            this.reserved = request.reserved;
             this.url = request.url;
         } 
 
         /**
-         * <p>The agent name.</p>
+         * <p>The name of the agent.</p>
          * 
          * <strong>example:</strong>
          * <p>codex</p>
@@ -121,7 +135,7 @@ public class WebFetchRequest extends Request {
          * </li>
          * <li><p><strong>html</strong>: HTML format.</p>
          * </li>
-         * <li><p><strong>text</strong>: plain text format.</p>
+         * <li><p><strong>text</strong>: Plain text format.</p>
          * </li>
          * </ul>
          * 
@@ -144,6 +158,19 @@ public class WebFetchRequest extends Request {
         public Builder regionId(String regionId) {
             this.putQueryParameter("RegionId", regionId);
             this.regionId = regionId;
+            return this;
+        }
+
+        /**
+         * <p>Reserved for system use. You do not need to specify this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
+         */
+        public Builder reserved(java.util.Map<String, ?> reserved) {
+            String reservedShrink = shrink(reserved, "Reserved", "json");
+            this.putQueryParameter("Reserved", reservedShrink);
+            this.reserved = reserved;
             return this;
         }
 

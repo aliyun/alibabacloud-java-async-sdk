@@ -171,7 +171,7 @@ public class WebFetchResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The web page content.</p>
+         * <p>The content of the web page.</p>
          * 
          * <strong>example:</strong>
          * <p>Spring Boot makes it easy to create stand-alone, production-grade Spring based Applications.</p>
@@ -188,7 +188,7 @@ public class WebFetchResponseBody extends TeaModel {
          * </li>
          * <li><p><strong>html</strong>: HTML format.</p>
          * </li>
-         * <li><p><strong>text</strong>: plain text format.</p>
+         * <li><p><strong>text</strong>: Plain text format.</p>
          * </li>
          * </ul>
          * 
@@ -245,7 +245,7 @@ public class WebFetchResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -256,7 +256,7 @@ public class WebFetchResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The web page title.</p>
+         * <p>The title of the web page.</p>
          * 
          * <strong>example:</strong>
          * <p>Spring Boot</p>
@@ -280,12 +280,12 @@ public class WebFetchResponseBody extends TeaModel {
         /**
          * <p>The URL classification result. Valid values:</p>
          * <ul>
-         * <li><strong>static_html</strong>: Static HTML page.</li>
-         * <li><strong>dynamic_js</strong>: Single-page application (SPA) page that requires JavaScript rendering.</li>
-         * <li><strong>audio</strong>: Audio file.</li>
-         * <li><strong>video</strong>: Video file.</li>
-         * <li><strong>document</strong>: Document file (PDF, Word, PPT, or Excel).</li>
-         * <li><strong>unknown</strong>: Unrecognizable.</li>
+         * <li><strong>static_html</strong>: Static HTML pages.</li>
+         * <li><strong>dynamic_js</strong>: Single-page application (SPA) pages that require JavaScript rendering.</li>
+         * <li><strong>audio</strong>: Audio files.</li>
+         * <li><strong>video</strong>: Video files.</li>
+         * <li><strong>document</strong>: Document files, such as PDF, Word, PPT, and Excel.</li>
+         * <li><strong>unknown</strong>: Unrecognized.</li>
          * </ul>
          * 
          * <strong>example:</strong>
