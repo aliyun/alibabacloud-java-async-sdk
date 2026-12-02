@@ -80,7 +80,7 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The token used to query the remaining export directories.</p>
+         * <p>The marker used to retrieve the remaining export directories in subsequent queries.</p>
          * 
          * <strong>example:</strong>
          * <p>aBcdeg==</p>
@@ -91,7 +91,7 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The collection of export directories of the protocol service.</p>
+         * <p>The collection of protocol service export directories.</p>
          */
         public Builder protocolMountTargets(java.util.List<ProtocolMountTargets> protocolMountTargets) {
             this.protocolMountTargets = protocolMountTargets;
@@ -99,7 +99,7 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>473469C7-AA6F-4DC5-B3DB-A3DC0****</p>
@@ -311,7 +311,7 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The permission group bound to the export directory of the protocol service.</p>
+             * <p>The permission group associated with the protocol service export directory.</p>
              * 
              * <strong>example:</strong>
              * <p>DEFAULT_VPC_GROUP_NAME</p>
@@ -322,7 +322,7 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the export directory of the protocol service was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
+             * <p>The time when the protocol service export directory was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2018-12-12T07:28:38Z</p>
@@ -333,10 +333,10 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the export directory of the protocol service.</p>
+             * <p>The description of the protocol service export directory.</p>
              * 
              * <strong>example:</strong>
-             * <p>The description of this protocol service export directory</p>
+             * <p>The description of the protocol service export directory.</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -344,7 +344,7 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the export directory of the protocol service.</p>
+             * <p>The ID of the protocol service export directory.</p>
              * 
              * <strong>example:</strong>
              * <p>exp-19abf5beab8d****</p>
@@ -355,7 +355,7 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Fileset to which the protocol service is exported.</p>
+             * <p>The fileset ID of the protocol service export directory.</p>
              * 
              * <strong>example:</strong>
              * <p>fset-1902718ea0ae****</p>
@@ -366,7 +366,7 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The directory to which the protocol service is exported.</p>
+             * <p>The exported directory of the protocol service.</p>
              * 
              * <strong>example:</strong>
              * <p>/path/</p>
@@ -377,7 +377,7 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The domain name of the export directory of the protocol service.</p>
+             * <p>The domain name of the protocol service export directory.</p>
              * 
              * <strong>example:</strong>
              * <p>cpfs-123****.cn-hangzhou.cpfs.aliyuncs.com</p>
@@ -388,7 +388,7 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the protocol service.</p>
+             * <p>The protocol service ID.</p>
              * 
              * <strong>example:</strong>
              * <p>ptc-123****</p>
@@ -410,7 +410,7 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the mount target.</p>
+             * <p>The mount target status.</p>
              * 
              * <strong>example:</strong>
              * <p>CREATING</p>
@@ -421,7 +421,7 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the vSwitch to which the protocol service is exported.</p>
+             * <p>The vSwitch ID of the protocol service export directory.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-2vc3c2lybvdllxyq4****</p>
@@ -440,7 +440,7 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the VPC to which the protocol service is exported.</p>
+             * <p>The VPC ID of the protocol service export directory.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-2vct297b8157bth9z****</p>

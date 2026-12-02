@@ -80,7 +80,7 @@ public class DescribeDataFlowTasksResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The next token. If the returned results of a request are truncated, you can use NextToken to initiate another request and obtain the remaining results.</p>
+         * <p>The token used to retrieve the next page of results when the returned results are truncated.</p>
          * 
          * <strong>example:</strong>
          * <p>TGlzdFJlc291cmNlU****mVzJjE1MTI2NjY4NzY5MTAzOTEmMiZORnI4NDhVeEtrUT0=</p>
@@ -91,7 +91,7 @@ public class DescribeDataFlowTasksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>2D69A58F-345C-4FDE-88E4-BF518948****</p>
@@ -146,6 +146,9 @@ public class DescribeDataFlowTasksResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("RemainTime")
         private Long remainTime;
 
+        @com.aliyun.core.annotation.NameInMap("ScanFinished")
+        private Boolean scanFinished;
+
         private ProgressStats(Builder builder) {
             this.actualBytes = builder.actualBytes;
             this.actualFiles = builder.actualFiles;
@@ -155,6 +158,7 @@ public class DescribeDataFlowTasksResponseBody extends TeaModel {
             this.filesDone = builder.filesDone;
             this.filesTotal = builder.filesTotal;
             this.remainTime = builder.remainTime;
+            this.scanFinished = builder.scanFinished;
         }
 
         public static Builder builder() {
@@ -221,6 +225,13 @@ public class DescribeDataFlowTasksResponseBody extends TeaModel {
             return this.remainTime;
         }
 
+        /**
+         * @return scanFinished
+         */
+        public Boolean getScanFinished() {
+            return this.scanFinished;
+        }
+
         public static final class Builder {
             private Long actualBytes; 
             private Long actualFiles; 
@@ -230,6 +241,7 @@ public class DescribeDataFlowTasksResponseBody extends TeaModel {
             private Long filesDone; 
             private Long filesTotal; 
             private Long remainTime; 
+            private Boolean scanFinished; 
 
             private Builder() {
             } 
@@ -243,6 +255,7 @@ public class DescribeDataFlowTasksResponseBody extends TeaModel {
                 this.filesDone = model.filesDone;
                 this.filesTotal = model.filesTotal;
                 this.remainTime = model.remainTime;
+                this.scanFinished = model.scanFinished;
             } 
 
             /**
@@ -306,6 +319,14 @@ public class DescribeDataFlowTasksResponseBody extends TeaModel {
              */
             public Builder remainTime(Long remainTime) {
                 this.remainTime = remainTime;
+                return this;
+            }
+
+            /**
+             * ScanFinished.
+             */
+            public Builder scanFinished(Boolean scanFinished) {
+                this.scanFinished = scanFinished;
                 return this;
             }
 
