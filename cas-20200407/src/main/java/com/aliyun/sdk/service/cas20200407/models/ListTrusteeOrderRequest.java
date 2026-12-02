@@ -101,7 +101,7 @@ public class ListTrusteeOrderRequest extends Request {
         } 
 
         /**
-         * <p>The certificate ID. You must specify either CertificateId or OrderId. Both cannot be empty at the same time.</p>
+         * <p>The certificate ID. You must specify either CertificateId or OrderId.</p>
          * 
          * <strong>example:</strong>
          * <p>23787679</p>
@@ -113,7 +113,7 @@ public class ListTrusteeOrderRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of records to return in this request.</p>
+         * <p>The maximum number of results to return.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -125,7 +125,7 @@ public class ListTrusteeOrderRequest extends Request {
         }
 
         /**
-         * <p>The token for the next query. If NextToken is empty, no more results are available.</p>
+         * <p>The pagination token for the next query. If this parameter is empty, no more results are available.</p>
          * 
          * <strong>example:</strong>
          * <p>1d2db86sca4384811e0b5e8707e68181f</p>
@@ -137,7 +137,7 @@ public class ListTrusteeOrderRequest extends Request {
         }
 
         /**
-         * <p>The order ID. You must specify either CertificateId or OrderId. Both cannot be empty at the same time.</p>
+         * <p>The order ID. You must specify either CertificateId or OrderId.</p>
          * 
          * <strong>example:</strong>
          * <p>14933279</p>

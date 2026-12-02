@@ -60,7 +60,7 @@ public class RefundInstanceRequest extends Request {
         } 
 
         /**
-         * <p>The instance ID.</p>
+         * <p>The instance ID. You must first purchase a subscription instance in the console and then call ListInstances to obtain the instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

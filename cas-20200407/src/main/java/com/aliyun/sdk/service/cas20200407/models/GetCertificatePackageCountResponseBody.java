@@ -130,7 +130,7 @@ public class GetCertificatePackageCountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The product details of certificate brands.</p>
+         * <p>The product details for certificate brands.</p>
          * 
          * <strong>example:</strong>
          * <p>[
@@ -174,7 +174,7 @@ public class GetCertificatePackageCountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of domain names bound to the certificates.</p>
+         * <p>The total number of domain names bound to certificates.</p>
          * 
          * <strong>example:</strong>
          * <p>{TotalCount=573, RemainCount=243, FreeQuota=10, UsedCount=330}</p>
@@ -185,7 +185,7 @@ public class GetCertificatePackageCountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The usage of the hosting quota.</p>
+         * <p>The usage of the managed quota.</p>
          * 
          * <strong>example:</strong>
          * <p>{TotalCount=177, ValidCount=6, RemainCount=129, UsedCount=48}</p>

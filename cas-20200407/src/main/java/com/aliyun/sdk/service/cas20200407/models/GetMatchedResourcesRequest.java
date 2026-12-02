@@ -115,7 +115,7 @@ public class GetMatchedResourcesRequest extends Request {
         }
 
         /**
-         * <p>Because of the large number of matched resources, the backend uses aggregation and does not support pagination. This parameter is reserved. By default, a maximum of 2,000 entries are returned.</p>
+         * <p>The maximum number of entries to return. Because the number of matched resources is extremely large, the backend uses aggregation and does not support pagination. This parameter is reserved. By default, a maximum of 2,000 entries are returned.</p>
          * 
          * <strong>example:</strong>
          * <p>2000</p>
@@ -127,7 +127,7 @@ public class GetMatchedResourcesRequest extends Request {
         }
 
         /**
-         * <p>Because of the large number of matched resources, the backend uses aggregation and does not support pagination. This parameter is reserved.</p>
+         * <p>The pagination token. Because the number of matched resources is extremely large, the backend uses aggregation and does not support pagination. This parameter is reserved.</p>
          * 
          * <strong>example:</strong>
          * <p>666</p>
@@ -139,10 +139,10 @@ public class GetMatchedResourcesRequest extends Request {
         }
 
         /**
-         * <p>The resource match scope. This parameter can be empty.</p>
+         * <p>The resource matching scope. This parameter can be left empty.</p>
          * 
          * <strong>example:</strong>
-         * <p>目前支持全部云产品</p>
+         * <p>All cloud services are currently supported</p>
          */
         public Builder resourceScope(String resourceScope) {
             this.putQueryParameter("ResourceScope", resourceScope);

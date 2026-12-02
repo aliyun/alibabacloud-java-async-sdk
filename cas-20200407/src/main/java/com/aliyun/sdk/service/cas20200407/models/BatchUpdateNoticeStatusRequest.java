@@ -117,7 +117,7 @@ public class BatchUpdateNoticeStatusRequest extends Request {
         } 
 
         /**
-         * <p>The list of primary key IDs to be synchronized to Certificate Service. Separate multiple IDs with commas (,).</p>
+         * <p>The list of primary key identifiers to be synchronized to Certificate Service. Separate multiple IDs with commas (,).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -146,7 +146,7 @@ public class BatchUpdateNoticeStatusRequest extends Request {
         }
 
         /**
-         * <p>The business code of the message notification. The value is fixed to ssl.</p>
+         * <p>The business code for message notifications. The value is fixed to ssl.</p>
          * 
          * <strong>example:</strong>
          * <p>ssl</p>
@@ -158,7 +158,7 @@ public class BatchUpdateNoticeStatusRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable message notification. Valid values:</p>
+         * <p>Specifies whether to enable message notifications. Valid values:</p>
          * <ul>
          * <li>--enable: Enabled.</li>
          * <li>--disable: Disabled.</li>

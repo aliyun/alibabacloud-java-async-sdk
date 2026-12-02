@@ -60,7 +60,8 @@ public class GetContactRequest extends Request {
         } 
 
         /**
-         * <p>The contact ID.</p>
+         * <p>The ID of the contact.
+         * This parameter is required. If this parameter is not specified, a MissingParameter (400) error is returned.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

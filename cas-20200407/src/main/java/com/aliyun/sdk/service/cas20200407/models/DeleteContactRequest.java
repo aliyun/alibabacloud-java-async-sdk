@@ -60,7 +60,7 @@ public class DeleteContactRequest extends Request {
         } 
 
         /**
-         * <p>The contact ID.</p>
+         * <p>The ID of the contact.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

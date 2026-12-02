@@ -253,7 +253,7 @@ public class CreateCompanyRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>91330100MA00000000</p>
          */
         public Builder companyCode(String companyCode) {
             this.putQueryParameter("CompanyCode", companyCode);

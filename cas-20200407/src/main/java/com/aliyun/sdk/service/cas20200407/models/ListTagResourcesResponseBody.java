@@ -93,7 +93,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The maximum number of entries to return on each page. Default value: 20.</p>
+         * <p>The maximum number of results to return. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -104,7 +104,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token that is used to start the next query. If the value is empty, no more results are available.</p>
+         * <p>The token for the next query. An empty value indicates that no more results are available.</p>
          * 
          * <strong>example:</strong>
          * <p>1d2db86sca4384811e0b5e8707e68181f</p>

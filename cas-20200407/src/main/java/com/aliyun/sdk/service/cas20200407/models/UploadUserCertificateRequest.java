@@ -34,6 +34,10 @@ public class UploadUserCertificateRequest extends Request {
     private String encryptPrivateKey;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("InstanceId")
+    private String instanceId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Key")
     private String key;
 
@@ -64,6 +68,7 @@ public class UploadUserCertificateRequest extends Request {
         this.clientToken = builder.clientToken;
         this.encryptCert = builder.encryptCert;
         this.encryptPrivateKey = builder.encryptPrivateKey;
+        this.instanceId = builder.instanceId;
         this.key = builder.key;
         this.name = builder.name;
         this.resourceGroupId = builder.resourceGroupId;
@@ -114,6 +119,13 @@ public class UploadUserCertificateRequest extends Request {
     }
 
     /**
+     * @return instanceId
+     */
+    public String getInstanceId() {
+        return this.instanceId;
+    }
+
+    /**
      * @return key
      */
     public String getKey() {
@@ -160,6 +172,7 @@ public class UploadUserCertificateRequest extends Request {
         private String clientToken; 
         private String encryptCert; 
         private String encryptPrivateKey; 
+        private String instanceId; 
         private String key; 
         private String name; 
         private String resourceGroupId; 
@@ -177,6 +190,7 @@ public class UploadUserCertificateRequest extends Request {
             this.clientToken = request.clientToken;
             this.encryptCert = request.encryptCert;
             this.encryptPrivateKey = request.encryptPrivateKey;
+            this.instanceId = request.instanceId;
             this.key = request.key;
             this.name = request.name;
             this.resourceGroupId = request.resourceGroupId;
@@ -186,7 +200,7 @@ public class UploadUserCertificateRequest extends Request {
         } 
 
         /**
-         * <p>The content of the non-SM certificate in PEM format.</p>
+         * <p>The content of a non-ShangMi certificate in PEM format.</p>
          * 
          * <strong>example:</strong>
          * <p>-----BEGIN CERTIFICATE----- MIIF...... -----END CERTIFICATE-----</p>
@@ -198,10 +212,10 @@ public class UploadUserCertificateRequest extends Request {
         }
 
         /**
-         * <p>The client token used to ensure the idempotence of the request.</p>
+         * <p>The client token that is used to ensure the idempotence of the request.</p>
          * 
          * <strong>example:</strong>
-         * <p>XXX</p>
+         * <p>upload-cert-20261110-9b7c4d2e</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -210,7 +224,7 @@ public class UploadUserCertificateRequest extends Request {
         }
 
         /**
-         * <p>The content of the SM encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.</p>
+         * <p>The content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.</p>
          * 
          * <strong>example:</strong>
          * <p>-----BEGIN CERTIFICATE-----
@@ -224,7 +238,7 @@ public class UploadUserCertificateRequest extends Request {
         }
 
         /**
-         * <p>The private key of the SM encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.</p>
+         * <p>The private key content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.</p>
          * 
          * <strong>example:</strong>
          * <p>-----BEGIN EC PRIVATE KEY-----
@@ -238,7 +252,19 @@ public class UploadUserCertificateRequest extends Request {
         }
 
         /**
-         * <p>The private key of the non-SM certificate in PEM format.</p>
+         * <p>The identifier of the upload instance after certificate upload hosting is enabled.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cas-upload-566ecc695fe349829e29</p>
+         */
+        public Builder instanceId(String instanceId) {
+            this.putQueryParameter("InstanceId", instanceId);
+            this.instanceId = instanceId;
+            return this;
+        }
+
+        /**
+         * <p>The private key content of a non-ShangMi certificate in PEM format.</p>
          * 
          * <strong>example:</strong>
          * <p>-----BEGIN CERTIFICATE-----
@@ -252,7 +278,7 @@ public class UploadUserCertificateRequest extends Request {
         }
 
         /**
-         * <p>The custom name of the certificate. Maximum length: 63 characters. Supports all character types, including letters, digits, and underscores.</p>
+         * <p>The custom certificate name. The maximum length is 63 characters. All character types are supported, including letters, digits, and underscores.</p>
          * <blockquote>
          * <p>Certificate names must be unique within the same account.</p>
          * </blockquote>
@@ -268,7 +294,7 @@ public class UploadUserCertificateRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-ae****vty</p>
@@ -280,7 +306,7 @@ public class UploadUserCertificateRequest extends Request {
         }
 
         /**
-         * <p>The content of the SM signing certificate in PEM format. This field is ignored if Cert and Key are not empty.</p>
+         * <p>The content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.</p>
          * 
          * <strong>example:</strong>
          * <p>-----BEGIN CERTIFICATE-----
@@ -294,7 +320,7 @@ public class UploadUserCertificateRequest extends Request {
         }
 
         /**
-         * <p>The private key of the SM signing certificate in PEM format. This field is ignored if Cert and Key are not empty.</p>
+         * <p>The private key content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.</p>
          * 
          * <strong>example:</strong>
          * <p>-----BEGIN EC PRIVATE KEY-----

@@ -140,7 +140,7 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The tag information of the resource.</p>
+         * <p>The tags of the resource.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
@@ -210,7 +210,7 @@ public class TagResourcesRequest extends Request {
             } 
 
             /**
-             * <p>The tag key. Valid values of n: 1 to 20, which specifies multiple tag keys. A maximum of 20 tag keys are supported. For example: tag.1.key, tag.2.key, ..., tag.20.key.</p>
+             * <p>The tag key. Valid values of N: 1 to 20. You can specify up to 20 tag keys. Example: tag.1.key, tag.2.key, ..., tag.20.key.</p>
              * 
              * <strong>example:</strong>
              * <p>testKey1</p>
@@ -221,7 +221,7 @@ public class TagResourcesRequest extends Request {
             }
 
             /**
-             * <p>The tag value. Valid values of n: 1 to 20.</p>
+             * <p>The tag value. Valid values of N: 1 to 20.</p>
              * 
              * <strong>example:</strong>
              * <p>testValue1</p>
