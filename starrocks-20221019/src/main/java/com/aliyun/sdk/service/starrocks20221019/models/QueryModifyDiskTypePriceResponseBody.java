@@ -143,7 +143,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Returned data.</p>
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -151,7 +151,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Error code.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidParams</p>
@@ -162,7 +162,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Error message.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>Invalid params: [Region id should be select from set [cn-beijing, cn-hangzhou]]</p>
@@ -173,7 +173,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>HTTP request status code.</p>
+         * <p>The HTTP status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -184,7 +184,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>32A44F0D-BFF6-5664-999A-218BBDE74XXX</p>
@@ -195,7 +195,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Is the request successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -290,7 +290,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Resource group ID.</p>
+             * <p>The resource group ID.</p>
              * 
              * <strong>example:</strong>
              * <p>disk_type</p>
@@ -301,7 +301,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Discount.</p>
+             * <p>The discount.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -312,7 +312,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Original price.</p>
+             * <p>The original price.</p>
              * 
              * <strong>example:</strong>
              * <p>10923</p>
@@ -323,7 +323,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Final price, which is the original price minus the discount amount.</p>
+             * <p>The final price, which is the original price minus the discount amount.</p>
              * 
              * <strong>example:</strong>
              * <p>10923</p>
@@ -419,7 +419,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Price reduction ratio.</p>
+             * <p>The price reduction ratio.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -430,7 +430,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Total official website price after reduction.</p>
+             * <p>The total official price after the price reduction.</p>
              * 
              * <strong>example:</strong>
              * <p>10923</p>
@@ -441,7 +441,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Display price reduction range.</p>
+             * <p>Indicates whether the price reduction margin is displayed.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -452,7 +452,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Original total official website price.</p>
+             * <p>The original total official price.</p>
              * 
              * <strong>example:</strong>
              * <p>10923</p>
@@ -535,7 +535,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the coupon.</p>
+             * <p>The coupon description.</p>
              * 
              * <strong>example:</strong>
              * <p>youhuiquan_desc</p>
@@ -546,7 +546,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Coupon name.</p>
+             * <p>The coupon name.</p>
              * 
              * <strong>example:</strong>
              * <p>youhuiquan_promotion_option_id_for_blank</p>
@@ -557,7 +557,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Coupon ID.</p>
+             * <p>The coupon ID.</p>
              * 
              * <strong>example:</strong>
              * <p>youhuiquan_12378dfj6</p>
@@ -640,7 +640,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Quantity.</p>
+             * <p>The purchase quantity.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -651,7 +651,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Rule name.</p>
+             * <p>The rule name.</p>
              * 
              * <strong>example:</strong>
              * <p>rule-928shy23sa</p>
@@ -662,7 +662,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Rule ID.</p>
+             * <p>The rule ID.</p>
              * 
              * <strong>example:</strong>
              * <p>7dsu230ks23</p>
@@ -836,7 +836,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Component prices.</p>
+             * <p>The component prices.</p>
              */
             public Builder componentPrices(java.util.List<ComponentPrices> componentPrices) {
                 this.componentPrices = componentPrices;
@@ -844,7 +844,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Currency.</p>
+             * <p>The currency.</p>
              * 
              * <strong>example:</strong>
              * <p>CNY</p>
@@ -855,7 +855,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Price reduction ratio.</p>
+             * <p>The price reduction ratio.</p>
              */
             public Builder depreciateInfo(DepreciateInfo depreciateInfo) {
                 this.depreciateInfo = depreciateInfo;
@@ -863,7 +863,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Discount amount = original amount - bill payable amount (including coupon deduction amount).</p>
+             * <p>The discount amount. Discount amount = Original amount - Payable amount (including coupon deduction).</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -874,7 +874,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Coupon information.</p>
+             * <p>The coupon information.</p>
              */
             public Builder optionalPromotions(java.util.List<OptionalPromotions> optionalPromotions) {
                 this.optionalPromotions = optionalPromotions;
@@ -882,7 +882,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Original price (original amount) = catalog price × usage.</p>
+             * <p>The original price. Original amount = List price × Billable usage.</p>
              * 
              * <strong>example:</strong>
              * <p>10923</p>
@@ -893,7 +893,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returned data structure.</p>
+             * <p>The returned data structure.</p>
              */
             public Builder rules(java.util.List<Rules> rules) {
                 this.rules = rules;
@@ -901,7 +901,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Discounted price based on the official website discount.</p>
+             * <p>The discount price based on the official discount.</p>
              * 
              * <strong>example:</strong>
              * <p>10923</p>
@@ -912,7 +912,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Official website discount price.</p>
+             * <p>The official discount price.</p>
              * 
              * <strong>example:</strong>
              * <p>10923</p>
@@ -923,7 +923,7 @@ public class QueryModifyDiskTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Amount.</p>
+             * <p>The transaction amount.</p>
              * 
              * <strong>example:</strong>
              * <p>10923</p>

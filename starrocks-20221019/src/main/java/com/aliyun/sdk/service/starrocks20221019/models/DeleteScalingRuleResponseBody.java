@@ -143,10 +143,10 @@ public class DeleteScalingRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The upgradable version number.</p>
+         * <p>Indicates whether the operation is successful.</p>
          * 
          * <strong>example:</strong>
-         * <p>24151320976****</p>
+         * <p>true</p>
          */
         public Builder data(Boolean data) {
             this.data = data;
@@ -187,7 +187,7 @@ public class DeleteScalingRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>32A44F0D-BFF6-5664-999A-218BBDE74XXX</p>

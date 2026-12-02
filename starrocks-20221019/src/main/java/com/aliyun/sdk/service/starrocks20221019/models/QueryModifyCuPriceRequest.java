@@ -165,7 +165,7 @@ public class QueryModifyCuPriceRequest extends Request {
         }
 
         /**
-         * <p>The target CU count.</p>
+         * <p>The target number of CUs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

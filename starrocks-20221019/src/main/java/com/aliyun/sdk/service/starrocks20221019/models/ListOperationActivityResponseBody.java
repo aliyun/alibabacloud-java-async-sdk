@@ -379,7 +379,10 @@ public class ListOperationActivityResponseBody extends TeaModel {
             }
 
             /**
-             * ConsoleRetryCount.
+             * <p>The number of times the user manually retried the activity in the console.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder consoleRetryCount(Integer consoleRetryCount) {
                 this.consoleRetryCount = consoleRetryCount;
@@ -398,10 +401,10 @@ public class ListOperationActivityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message.</p>
+             * <p>The error message of the activity.</p>
              * 
              * <strong>example:</strong>
-             * <p>Invalid params: [instance not exists].</p>
+             * <p>The operation timed out. Please try again</p>
              */
             public Builder errMessage(String errMessage) {
                 this.errMessage = errMessage;

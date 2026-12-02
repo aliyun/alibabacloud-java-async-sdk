@@ -22,6 +22,10 @@ public class QueryModifyDiskSizePriceRequest extends Request {
     private String regionId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DiskRole")
+    private String diskRole;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("InstanceId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String instanceId;
@@ -40,13 +44,20 @@ public class QueryModifyDiskSizePriceRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true, maximum = 65000, minimum = 50)
     private Integer target;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("WalTarget")
+    @com.aliyun.core.annotation.Validation(maximum = 65000, minimum = 50)
+    private Integer walTarget;
+
     private QueryModifyDiskSizePriceRequest(Builder builder) {
         super(builder);
         this.regionId = builder.regionId;
+        this.diskRole = builder.diskRole;
         this.instanceId = builder.instanceId;
         this.nodeGroupId = builder.nodeGroupId;
         this.promotionOptionNo = builder.promotionOptionNo;
         this.target = builder.target;
+        this.walTarget = builder.walTarget;
     }
 
     public static Builder builder() {
@@ -67,6 +78,13 @@ public class QueryModifyDiskSizePriceRequest extends Request {
      */
     public String getRegionId() {
         return this.regionId;
+    }
+
+    /**
+     * @return diskRole
+     */
+    public String getDiskRole() {
+        return this.diskRole;
     }
 
     /**
@@ -97,12 +115,21 @@ public class QueryModifyDiskSizePriceRequest extends Request {
         return this.target;
     }
 
+    /**
+     * @return walTarget
+     */
+    public Integer getWalTarget() {
+        return this.walTarget;
+    }
+
     public static final class Builder extends Request.Builder<QueryModifyDiskSizePriceRequest, Builder> {
         private String regionId; 
+        private String diskRole; 
         private String instanceId; 
         private String nodeGroupId; 
         private String promotionOptionNo; 
         private Integer target; 
+        private Integer walTarget; 
 
         private Builder() {
             super();
@@ -111,10 +138,12 @@ public class QueryModifyDiskSizePriceRequest extends Request {
         private Builder(QueryModifyDiskSizePriceRequest request) {
             super(request);
             this.regionId = request.regionId;
+            this.diskRole = request.diskRole;
             this.instanceId = request.instanceId;
             this.nodeGroupId = request.nodeGroupId;
             this.promotionOptionNo = request.promotionOptionNo;
             this.target = request.target;
+            this.walTarget = request.walTarget;
         } 
 
         /**
@@ -127,7 +156,19 @@ public class QueryModifyDiskSizePriceRequest extends Request {
         }
 
         /**
-         * <p>Instance ID.</p>
+         * <p>The disk role for which you want to query the price in a dual-disk KV compute group. DATA indicates the data disk, and WAL indicates the write-ahead log (WAL) disk. Omit this parameter for a single-disk compute group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DATA</p>
+         */
+        public Builder diskRole(String diskRole) {
+            this.putQueryParameter("DiskRole", diskRole);
+            this.diskRole = diskRole;
+            return this;
+        }
+
+        /**
+         * <p>The instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -140,7 +181,7 @@ public class QueryModifyDiskSizePriceRequest extends Request {
         }
 
         /**
-         * <p>Compute group ID.</p>
+         * <p>The compute group ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -153,7 +194,7 @@ public class QueryModifyDiskSizePriceRequest extends Request {
         }
 
         /**
-         * <p>Coupon ID.</p>
+         * <p>The coupon ID.</p>
          * 
          * <strong>example:</strong>
          * <p>youhuiquan_12378dfj6</p>
@@ -165,7 +206,7 @@ public class QueryModifyDiskSizePriceRequest extends Request {
         }
 
         /**
-         * <p>Target disk size. Unit: GB.</p>
+         * <p>The target disk size. Unit: GB.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -174,6 +215,18 @@ public class QueryModifyDiskSizePriceRequest extends Request {
         public Builder target(Integer target) {
             this.putQueryParameter("Target", target);
             this.target = target;
+            return this;
+        }
+
+        /**
+         * <p>The target capacity of a single WAL disk when you query the price for expanding both the data disk and the WAL disk of a dual-disk KV compute group at the same time. Unit: GiB. In this case, set DiskRole to DATA and specify Target as the target capacity of the data disk. Both target capacities must be greater than the current capacities.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
+         */
+        public Builder walTarget(Integer walTarget) {
+            this.putQueryParameter("WalTarget", walTarget);
+            this.walTarget = walTarget;
             return this;
         }
 

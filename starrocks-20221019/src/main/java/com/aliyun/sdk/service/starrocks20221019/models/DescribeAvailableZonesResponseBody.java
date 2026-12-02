@@ -173,7 +173,7 @@ public class DescribeAvailableZonesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP request status code.</p>
+         * <p>The HTTP status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -195,7 +195,7 @@ public class DescribeAvailableZonesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -264,7 +264,7 @@ public class DescribeAvailableZonesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The official version.</p>
+             * <p>The official edition.</p>
              */
             public Builder officialAvailableZones(java.util.List<String> officialAvailableZones) {
                 this.officialAvailableZones = officialAvailableZones;
@@ -272,7 +272,7 @@ public class DescribeAvailableZonesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trial version.</p>
+             * <p>The trial edition.</p>
              */
             public Builder trialAvailableZones(java.util.List<String> trialAvailableZones) {
                 this.trialAvailableZones = trialAvailableZones;

@@ -2503,6 +2503,9 @@ public class DescribeResourceConstraintsResponseBody extends TeaModel {
 
             /**
              * <p>The EED types supported by the zone.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;cn-beijing-h&quot;:[&quot;eed_standard&quot;]}</p>
              */
             public Builder zoneSupportedEedTypes(java.util.Map<String, java.util.List<String>> zoneSupportedEedTypes) {
                 this.zoneSupportedEedTypes = zoneSupportedEedTypes;
@@ -2511,6 +2514,9 @@ public class DescribeResourceConstraintsResponseBody extends TeaModel {
 
             /**
              * <p>The types supported by the zone.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;cn-beijing-g&quot;:[&quot;standard&quot;]}</p>
              */
             public Builder zoneSupportedSpecTypes(java.util.Map<String, java.util.List<String>> zoneSupportedSpecTypes) {
                 this.zoneSupportedSpecTypes = zoneSupportedSpecTypes;
@@ -2527,6 +2533,9 @@ public class DescribeResourceConstraintsResponseBody extends TeaModel {
 
             /**
              * <p>The compaction service configurations supported by each zone.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;cn-zhangjiakou&quot;:[{&quot;zoneId&quot;:&quot;cn-zhangjiakou-b&quot;,&quot;resourceLevel&quot;:&quot;MEDIUM&quot;,&quot;recommended&quot;:true}]}</p>
              */
             public Builder zoneSupportCompactionService(java.util.Map<String, java.util.List<DataZoneSupportCompactionServiceValue>> zoneSupportCompactionService) {
                 this.zoneSupportCompactionService = zoneSupportCompactionService;

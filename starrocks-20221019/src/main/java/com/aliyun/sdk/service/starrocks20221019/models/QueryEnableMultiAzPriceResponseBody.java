@@ -195,7 +195,7 @@ public class QueryEnableMultiAzPriceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -301,7 +301,7 @@ public class QueryEnableMultiAzPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The discount amount for the order.</p>
+             * <p>The discount amount of the order.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -312,7 +312,7 @@ public class QueryEnableMultiAzPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original price of the order.</p>
+             * <p>The original amount of the order.</p>
              * 
              * <strong>example:</strong>
              * <p>7641</p>
@@ -419,7 +419,7 @@ public class QueryEnableMultiAzPriceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The price reduction percentage.</p>
+             * <p>The price reduction ratio.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -430,7 +430,7 @@ public class QueryEnableMultiAzPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total official price after the price reduction.</p>
+             * <p>The total price on the official website after the price reduction.</p>
              * 
              * <strong>example:</strong>
              * <p>7641</p>
@@ -441,7 +441,7 @@ public class QueryEnableMultiAzPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether to show the price reduction.</p>
+             * <p>Indicates whether to display the price reduction margin.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -452,7 +452,7 @@ public class QueryEnableMultiAzPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original total official price.</p>
+             * <p>The original total price on the official website.</p>
              * 
              * <strong>example:</strong>
              * <p>7641</p>
@@ -548,7 +548,7 @@ public class QueryEnableMultiAzPriceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The identifier of the billing module.</p>
+             * <p>The billing module identifier.</p>
              * 
              * <strong>example:</strong>
              * <p>multi-zone</p>
@@ -570,7 +570,7 @@ public class QueryEnableMultiAzPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The discounted price.</p>
+             * <p>The discount price.</p>
              * 
              * <strong>example:</strong>
              * <p>7641</p>
@@ -988,12 +988,9 @@ public class QueryEnableMultiAzPriceResponseBody extends TeaModel {
             /**
              * <p>The currency. Valid values:</p>
              * <ul>
-             * <li><p>CNY: Chinese Yuan.</p>
-             * </li>
-             * <li><p>USD: U.S. dollar.</p>
-             * </li>
-             * <li><p>JPY: Japanese Yen.</p>
-             * </li>
+             * <li>CNY: Chinese yuan.</li>
+             * <li>USD: US dollar.</li>
+             * <li>JPY: Japanese yen.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1005,10 +1002,7 @@ public class QueryEnableMultiAzPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total official price after the price reduction.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>7641</p>
+             * <p>The total price on the official website after the price reduction.</p>
              */
             public Builder depreciateInfo(DepreciateInfo depreciateInfo) {
                 this.depreciateInfo = depreciateInfo;
@@ -1016,7 +1010,7 @@ public class QueryEnableMultiAzPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The discount amount. This is the original amount minus the bill\&quot;s payable amount, which includes coupon deductions.</p>
+             * <p>The discount amount, which equals the original amount minus the payable amount on the bill, including the coupon deduction amount.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -1043,7 +1037,7 @@ public class QueryEnableMultiAzPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original price. This is the list price multiplied by the usage.</p>
+             * <p>The original amount, which equals the list price multiplied by the billable usage.</p>
              * 
              * <strong>example:</strong>
              * <p>7641</p>
@@ -1062,7 +1056,7 @@ public class QueryEnableMultiAzPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The discounted price based on the official discount.</p>
+             * <p>The discount price based on the official website discount.</p>
              * 
              * <strong>example:</strong>
              * <p>7641</p>
@@ -1073,7 +1067,7 @@ public class QueryEnableMultiAzPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The official discounted price.</p>
+             * <p>The standard price on the official website.</p>
              * 
              * <strong>example:</strong>
              * <p>7641</p>
@@ -1084,7 +1078,7 @@ public class QueryEnableMultiAzPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount.</p>
+             * <p>The trade amount.</p>
              * 
              * <strong>example:</strong>
              * <p>7641</p>

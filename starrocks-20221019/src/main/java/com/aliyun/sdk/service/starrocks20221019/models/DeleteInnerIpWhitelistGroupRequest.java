@@ -75,11 +75,11 @@ public class DeleteInnerIpWhitelistGroupRequest extends Request {
         } 
 
         /**
-         * <p>Internal network whitelist group name.</p>
+         * <p>The name of the internal network whitelist group.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>test-g1</p>
+         * <p>t1</p>
          */
         public Builder innerIpWhitelistGroupId(String innerIpWhitelistGroupId) {
             this.putBodyParameter("InnerIpWhitelistGroupId", innerIpWhitelistGroupId);
@@ -88,7 +88,7 @@ public class DeleteInnerIpWhitelistGroupRequest extends Request {
         }
 
         /**
-         * <p>Instance ID.</p>
+         * <p>The instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

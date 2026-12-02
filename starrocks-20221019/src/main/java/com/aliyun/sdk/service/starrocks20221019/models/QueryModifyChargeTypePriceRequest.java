@@ -152,7 +152,7 @@ public class QueryModifyChargeTypePriceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable auto-renewal. This parameter is valid only when \<code>payType\\</code> is set to \<code>PrePaid\\</code>. The default value is false.</p>
+         * <p>Specifies whether to enable auto-renewal. This parameter is valid only when `payType` is set to `PrePaid`. The default value is false.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -176,7 +176,7 @@ public class QueryModifyChargeTypePriceRequest extends Request {
         }
 
         /**
-         * <p>The subscription duration. This parameter is valid only when \<code>payType\\</code> is set to \<code>PrePaid\\</code>.</p>
+         * <p>The subscription duration. This parameter is valid only when `payType` is set to `PrePaid`.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -207,7 +207,7 @@ public class QueryModifyChargeTypePriceRequest extends Request {
          * <li><p>Year</p>
          * </li>
          * </ul>
-         * <p>This parameter is valid only when \<code>payType\\</code> is set to \<code>PrePaid\\</code>.</p>
+         * <p>This parameter is valid only when `payType` is set to `PrePaid`.</p>
          * 
          * <strong>example:</strong>
          * <p>Month</p>

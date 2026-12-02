@@ -195,7 +195,7 @@ public class QueryModifyCuPriceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful.</p>
+         * <p>Indicates whether the request was successful.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -312,7 +312,7 @@ public class QueryModifyCuPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original price.</p>
+             * <p>The original amount.</p>
              * 
              * <strong>example:</strong>
              * <p>7986</p>
@@ -323,7 +323,7 @@ public class QueryModifyCuPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The final price, which is the original price minus the discount.</p>
+             * <p>The final price, which is the original amount minus the discount amount.</p>
              * 
              * <strong>example:</strong>
              * <p>7986</p>
@@ -430,7 +430,7 @@ public class QueryModifyCuPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total official website price after the price reduction.</p>
+             * <p>The total official price after the price reduction.</p>
              * 
              * <strong>example:</strong>
              * <p>7986</p>
@@ -452,7 +452,7 @@ public class QueryModifyCuPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original total official website price.</p>
+             * <p>The original total official price.</p>
              * 
              * <strong>example:</strong>
              * <p>7986</p>
@@ -640,7 +640,7 @@ public class QueryModifyCuPriceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Queries the price for bulk purchasing Elastic Computing Service servers with a specific configuration. Valid values: 1 to 1000.</p>
+             * <p>The price for batch purchasing Elastic Computing Service servers with a specific configuration. Valid values: 1 to 1000.</p>
              * <p>Default value: 1.</p>
              * 
              * <strong>example:</strong>
@@ -857,9 +857,6 @@ public class QueryModifyCuPriceResponseBody extends TeaModel {
 
             /**
              * <p>The price reduction ratio.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
              */
             public Builder depreciateInfo(DepreciateInfo depreciateInfo) {
                 this.depreciateInfo = depreciateInfo;
@@ -886,7 +883,7 @@ public class QueryModifyCuPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original price, which is calculated by multiplying the list price by the billable usage.</p>
+             * <p>The original amount, which is calculated by multiplying the list price by the billable usage.</p>
              * 
              * <strong>example:</strong>
              * <p>7986</p>
@@ -905,7 +902,7 @@ public class QueryModifyCuPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The discount price based on the official website discount.</p>
+             * <p>The discounted price based on the official discount.</p>
              * 
              * <strong>example:</strong>
              * <p>7986</p>
@@ -916,7 +913,7 @@ public class QueryModifyCuPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The official website discount price.</p>
+             * <p>The official discount price.</p>
              * 
              * <strong>example:</strong>
              * <p>7986</p>

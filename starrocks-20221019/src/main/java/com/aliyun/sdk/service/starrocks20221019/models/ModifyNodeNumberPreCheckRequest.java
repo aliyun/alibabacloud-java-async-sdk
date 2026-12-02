@@ -126,7 +126,7 @@ public class ModifyNodeNumberPreCheckRequest extends Request {
         }
 
         /**
-         * <p>The warehouse ID.</p>
+         * <p>The compute group ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -139,7 +139,7 @@ public class ModifyNodeNumberPreCheckRequest extends Request {
         }
 
         /**
-         * <p>The number of nodes to which you want to change to.</p>
+         * <p>The target number of nodes.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

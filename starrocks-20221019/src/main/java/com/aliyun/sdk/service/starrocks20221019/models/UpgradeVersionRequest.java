@@ -135,7 +135,7 @@ public class UpgradeVersionRequest extends Request {
         }
 
         /**
-         * <p>The instance ID.</p>
+         * <p>The ID of the instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -148,11 +148,10 @@ public class UpgradeVersionRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether this upgrade is a minor version upgrade. Default value: true.</p>
-         * <p>Valid values:</p>
+         * <p>Specifies whether the upgrade is a minor version upgrade. Default value: true. Valid values:</p>
          * <ul>
-         * <li>true: minor version upgrade.</li>
-         * <li>false: major engine version upgrade.</li>
+         * <li>true: minor version upgrade</li>
+         * <li>false: major engine version upgrade</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -416,7 +416,7 @@ public class DescribeBackupPoliciesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timeout period of the backup task, in seconds.</p>
+             * <p>The timeout period for the backup task, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>3600</p>

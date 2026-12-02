@@ -96,7 +96,7 @@ public class CheckInventoryRequest extends Request {
         }
 
         /**
-         * <p>Cluster information.</p>
+         * <p>The cluster information.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -128,7 +128,7 @@ public class CheckInventoryRequest extends Request {
         }
 
         /**
-         * <p>Zone.</p>
+         * <p>The zone.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou-h</p>

@@ -110,12 +110,10 @@ public class RestartNodeGroupRequest extends Request {
         }
 
         /**
-         * <p>Whether to restart in fast mode. Default value: false.</p>
+         * <p>Specifies whether to restart in fast restart mode. Default value: false. Valid values:</p>
          * <ul>
-         * <li><p>true: Restart compute nodes in fast mode. Nodes restart in batches. Within each batch, nodes restart in parallel. Between batches, restarts run sequentially.</p>
-         * </li>
-         * <li><p>false: Restart compute nodes using rolling restart.</p>
-         * </li>
+         * <li>true: Restarts compute nodes in fast restart mode. The compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute serially.</li>
+         * <li>false: Restarts compute nodes in rolling restart mode.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -128,7 +126,7 @@ public class RestartNodeGroupRequest extends Request {
         }
 
         /**
-         * <p>The ID of the instance.</p>
+         * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>c-b25e21e24388****</p>
@@ -140,7 +138,7 @@ public class RestartNodeGroupRequest extends Request {
         }
 
         /**
-         * <p>The ID of the compute group.</p>
+         * <p>The node group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>ng-3d5ce6454354****</p>

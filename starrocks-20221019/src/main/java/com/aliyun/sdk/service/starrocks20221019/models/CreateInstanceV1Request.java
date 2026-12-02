@@ -526,7 +526,7 @@ public class CreateInstanceV1Request extends Request {
         }
 
         /**
-         * <p>The password of the instance administrator.</p>
+         * <p>The administrator password of the instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -550,8 +550,8 @@ public class CreateInstanceV1Request extends Request {
         /**
          * <p>Specifies whether automatic payment is enabled for all products specified in the Products parameter. Valid values:</p>
          * <ul>
-         * <li>true: Enables automatic payment.</li>
-         * <li>false: Disables automatic payment.</li>
+         * <li>true: Automatic payment.</li>
+         * <li>false: No automatic payment.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -564,7 +564,7 @@ public class CreateInstanceV1Request extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable auto-renewal. This parameter takes effect only when PayType is set to PrePaid. Default value: false.</p>
+         * <p>Specifies whether to enable auto-renewal. This parameter is valid only when PayType is set to PrePaid. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -576,7 +576,7 @@ public class CreateInstanceV1Request extends Request {
         }
 
         /**
-         * <p>The information about the BE or CN compute groups.</p>
+         * <p>The BE or CN compute group information.</p>
          */
         public Builder backendNodeGroups(java.util.List<BackendNodeGroups> backendNodeGroups) {
             this.putBodyParameter("BackendNodeGroups", backendNodeGroups);
@@ -585,7 +585,7 @@ public class CreateInstanceV1Request extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can generate the token on your client, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>123e4567-e89b-12d3-a456-426655440000</p>
@@ -609,7 +609,7 @@ public class CreateInstanceV1Request extends Request {
         }
 
         /**
-         * <p>The type of the DLF catalog, such as paimon or iceberg.</p>
+         * <p>The type of the DLF catalog. Valid values: paimon and iceberg.</p>
          * 
          * <strong>example:</strong>
          * <p>paimon</p>
@@ -621,7 +621,7 @@ public class CreateInstanceV1Request extends Request {
         }
 
         /**
-         * <p>The subscription duration. This parameter takes effect only when PayType is set to PrePaid.</p>
+         * <p>The subscription duration. This parameter is valid only when PayType is set to PrePaid.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -663,7 +663,7 @@ public class CreateInstanceV1Request extends Request {
         }
 
         /**
-         * <p>The information about the FE node groups.</p>
+         * <p>The FE node group information.</p>
          */
         public Builder frontendNodeGroups(java.util.List<FrontendNodeGroups> frontendNodeGroups) {
             this.putBodyParameter("FrontendNodeGroups", frontendNodeGroups);
@@ -675,7 +675,7 @@ public class CreateInstanceV1Request extends Request {
          * <p>The gateway type. Generally, the value is Slb or Privatezone.</p>
          * 
          * <strong>example:</strong>
-         * <p>Traditional\&quot;\&quot;</p>
+         * <p>Traditional&quot;&quot;</p>
          */
         public Builder gatewayType(String gatewayType) {
             this.putBodyParameter("GatewayType", gatewayType);
@@ -760,7 +760,7 @@ public class CreateInstanceV1Request extends Request {
         }
 
         /**
-         * <p>The billing method of the instance. Valid values:</p>
+         * <p>The billing method. Valid values:</p>
          * <ol>
          * <li>prePaid: subscription.</li>
          * <li>postPaid: pay-as-you-go.</li>
@@ -783,7 +783,7 @@ public class CreateInstanceV1Request extends Request {
          * <li>Month</li>
          * <li>Year</li>
          * </ul>
-         * This parameter takes effect only when PayType is set to PrePaid.
+         * This parameter is valid only when PayType is set to PrePaid.
          * 
          * <strong>example:</strong>
          * <p>Month</p>
@@ -795,7 +795,7 @@ public class CreateInstanceV1Request extends Request {
         }
 
         /**
-         * <p>The RAM authentication type. A value of RS indicates a Resource Access Management (RAM) user, and a value of RR indicates a RAM role.</p>
+         * <p>The RAM authentication type. Valid values: RS for Resource Access Management (RAM) user and RR for RAM role.</p>
          * 
          * <strong>example:</strong>
          * <p>RR</p>
@@ -861,7 +861,7 @@ public class CreateInstanceV1Request extends Request {
         }
 
         /**
-         * <p>The tags of the instance.</p>
+         * <p>The instance tags.</p>
          */
         public Builder tags(java.util.List<Tags> tags) {
             this.putBodyParameter("Tags", tags);
@@ -964,7 +964,7 @@ public class CreateInstanceV1Request extends Request {
             } 
 
             /**
-             * <p>The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory.</p>
+             * <p>The number of compute units (CUs). A CU is the basic metering unit of the service. One CU equals one vCPU and 4 GiB of memory.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -997,6 +997,9 @@ public class CreateInstanceV1Request extends Request {
         @com.aliyun.core.annotation.NameInMap("localStorageInstanceType")
         private String localStorageInstanceType;
 
+        @com.aliyun.core.annotation.NameInMap("nodeGroupName")
+        private String nodeGroupName;
+
         @com.aliyun.core.annotation.NameInMap("residentNodeNumber")
         private Integer residentNodeNumber;
 
@@ -1009,6 +1012,18 @@ public class CreateInstanceV1Request extends Request {
         @com.aliyun.core.annotation.NameInMap("storageSize")
         private Integer storageSize;
 
+        @com.aliyun.core.annotation.NameInMap("walDiskNumber")
+        private Integer walDiskNumber;
+
+        @com.aliyun.core.annotation.NameInMap("walStoragePerformanceLevel")
+        private String walStoragePerformanceLevel;
+
+        @com.aliyun.core.annotation.NameInMap("walStorageSize")
+        private Integer walStorageSize;
+
+        @com.aliyun.core.annotation.NameInMap("warehouseType")
+        private String warehouseType;
+
         @com.aliyun.core.annotation.NameInMap("zoneId")
         private String zoneId;
 
@@ -1016,10 +1031,15 @@ public class CreateInstanceV1Request extends Request {
             this.cu = builder.cu;
             this.diskNumber = builder.diskNumber;
             this.localStorageInstanceType = builder.localStorageInstanceType;
+            this.nodeGroupName = builder.nodeGroupName;
             this.residentNodeNumber = builder.residentNodeNumber;
             this.specType = builder.specType;
             this.storagePerformanceLevel = builder.storagePerformanceLevel;
             this.storageSize = builder.storageSize;
+            this.walDiskNumber = builder.walDiskNumber;
+            this.walStoragePerformanceLevel = builder.walStoragePerformanceLevel;
+            this.walStorageSize = builder.walStorageSize;
+            this.warehouseType = builder.warehouseType;
             this.zoneId = builder.zoneId;
         }
 
@@ -1053,6 +1073,13 @@ public class CreateInstanceV1Request extends Request {
         }
 
         /**
+         * @return nodeGroupName
+         */
+        public String getNodeGroupName() {
+            return this.nodeGroupName;
+        }
+
+        /**
          * @return residentNodeNumber
          */
         public Integer getResidentNodeNumber() {
@@ -1081,6 +1108,34 @@ public class CreateInstanceV1Request extends Request {
         }
 
         /**
+         * @return walDiskNumber
+         */
+        public Integer getWalDiskNumber() {
+            return this.walDiskNumber;
+        }
+
+        /**
+         * @return walStoragePerformanceLevel
+         */
+        public String getWalStoragePerformanceLevel() {
+            return this.walStoragePerformanceLevel;
+        }
+
+        /**
+         * @return walStorageSize
+         */
+        public Integer getWalStorageSize() {
+            return this.walStorageSize;
+        }
+
+        /**
+         * @return warehouseType
+         */
+        public String getWarehouseType() {
+            return this.warehouseType;
+        }
+
+        /**
          * @return zoneId
          */
         public String getZoneId() {
@@ -1091,10 +1146,15 @@ public class CreateInstanceV1Request extends Request {
             private Integer cu; 
             private Integer diskNumber; 
             private String localStorageInstanceType; 
+            private String nodeGroupName; 
             private Integer residentNodeNumber; 
             private String specType; 
             private String storagePerformanceLevel; 
             private Integer storageSize; 
+            private Integer walDiskNumber; 
+            private String walStoragePerformanceLevel; 
+            private Integer walStorageSize; 
+            private String warehouseType; 
             private String zoneId; 
 
             private Builder() {
@@ -1104,15 +1164,20 @@ public class CreateInstanceV1Request extends Request {
                 this.cu = model.cu;
                 this.diskNumber = model.diskNumber;
                 this.localStorageInstanceType = model.localStorageInstanceType;
+                this.nodeGroupName = model.nodeGroupName;
                 this.residentNodeNumber = model.residentNodeNumber;
                 this.specType = model.specType;
                 this.storagePerformanceLevel = model.storagePerformanceLevel;
                 this.storageSize = model.storageSize;
+                this.walDiskNumber = model.walDiskNumber;
+                this.walStoragePerformanceLevel = model.walStoragePerformanceLevel;
+                this.walStorageSize = model.walStorageSize;
+                this.warehouseType = model.warehouseType;
                 this.zoneId = model.zoneId;
             } 
 
             /**
-             * <p>The number of CUs. A CU (Compute Unit) is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, 1 CU equals 1 vCPU and 8 GiB of memory.</p>
+             * <p>The number of compute units (CUs). A CU is the basic billing unit of the service. One CU equals one vCPU and 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, one CU equals one vCPU and 8 GiB of memory.</p>
              * 
              * <strong>example:</strong>
              * <p>8</p>
@@ -1123,7 +1188,7 @@ public class CreateInstanceV1Request extends Request {
             }
 
             /**
-             * <p>The number of disks.</p>
+             * <p>The number of cloud disks.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1134,13 +1199,24 @@ public class CreateInstanceV1Request extends Request {
             }
 
             /**
-             * <p>The local SSD instance type of the node group. This parameter is valid only when the instance is based on ECS and SpecType is set to localSSD or bigData.</p>
+             * <p>The local SSD instance type of the node group. This parameter is valid only when the instance is ECS-based and SpecType is set to localSSD or bigData.</p>
              * 
              * <strong>example:</strong>
              * <p>local_ssd_4_4xlarge</p>
              */
             public Builder localStorageInstanceType(String localStorageInstanceType) {
                 this.localStorageInstanceType = localStorageInstanceType;
+                return this;
+            }
+
+            /**
+             * <p>The name of the compute group. The name of the first compute group is fixed as default_warehouse and can be omitted. Other compute groups must have unique names.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>analytics</p>
+             */
+            public Builder nodeGroupName(String nodeGroupName) {
+                this.nodeGroupName = nodeGroupName;
                 return this;
             }
 
@@ -1156,11 +1232,11 @@ public class CreateInstanceV1Request extends Request {
             }
 
             /**
-             * <p>The instance family category of the compute group. Valid values:</p>
+             * <p>The specification type of the compute group. Valid values:</p>
              * <ul>
              * <li>standard: Standard.</li>
              * <li>localSSD: Local SSD.</li>
-             * <li>bigData: Large storage.</li>
+             * <li>bigData: Large-capacity storage.</li>
              * <li>ramEnhanced: Memory-enhanced instance family.</li>
              * <li>networkEnhanced: Network-enhanced.</li>
              * </ul>
@@ -1198,6 +1274,50 @@ public class CreateInstanceV1Request extends Request {
              */
             public Builder storageSize(Integer storageSize) {
                 this.storageSize = storageSize;
+                return this;
+            }
+
+            /**
+             * <p>The number of write-ahead log disks per node in a dual-disk KV compute group. Specify this parameter only when the target version supports dual disks.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
+             */
+            public Builder walDiskNumber(Integer walDiskNumber) {
+                this.walDiskNumber = walDiskNumber;
+                return this;
+            }
+
+            /**
+             * <p>The ESSD performance level of the write-ahead log disks in a dual-disk KV compute group.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PL1</p>
+             */
+            public Builder walStoragePerformanceLevel(String walStoragePerformanceLevel) {
+                this.walStoragePerformanceLevel = walStoragePerformanceLevel;
+                return this;
+            }
+
+            /**
+             * <p>The capacity of a single write-ahead log disk in a dual-disk KV compute group. Unit: GiB.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>50</p>
+             */
+            public Builder walStorageSize(Integer walStorageSize) {
+                this.walStorageSize = walStorageSize;
+                return this;
+            }
+
+            /**
+             * <p>The type of the initial compute group. Valid values: GENERAL, KV, OLAP_INTERNAL, OLAP_LAKE, MULTIMODAL_INTERNAL, and MULTIMODAL_LAKE. Default value: GENERAL.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>GENERAL</p>
+             */
+            public Builder warehouseType(String warehouseType) {
+                this.warehouseType = warehouseType;
                 return this;
             }
 
@@ -1350,7 +1470,7 @@ public class CreateInstanceV1Request extends Request {
             } 
 
             /**
-             * <p>The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory.</p>
+             * <p>The number of compute units (CUs). A CU is the basic metering unit of the service. One CU equals one vCPU and 4 GiB of memory.</p>
              * 
              * <strong>example:</strong>
              * <p>8</p>
@@ -1361,7 +1481,7 @@ public class CreateInstanceV1Request extends Request {
             }
 
             /**
-             * <p>The number of disks.</p>
+             * <p>The number of cloud disks.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1405,7 +1525,7 @@ public class CreateInstanceV1Request extends Request {
             }
 
             /**
-             * <p>The performance level (PL) of the cloud disk. Only pl1 is supported, where a single disk delivers up to 50,000 random read/write IOPS.</p>
+             * <p>The performance level (PL) of the cloud disk. Only pl1 is supported. A single disk delivers up to 50,000 random read/write IOPS.</p>
              * 
              * <strong>example:</strong>
              * <p>pl1</p>
@@ -1575,7 +1695,7 @@ public class CreateInstanceV1Request extends Request {
             } 
 
             /**
-             * <p>The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory.</p>
+             * <p>The number of compute units (CUs). A CU is the basic metering unit of the service. One CU equals one vCPU and 4 GiB of memory.</p>
              * 
              * <strong>example:</strong>
              * <p>8</p>
@@ -1586,7 +1706,7 @@ public class CreateInstanceV1Request extends Request {
             }
 
             /**
-             * <p>The number of disks.</p>
+             * <p>The number of cloud disks.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1597,7 +1717,7 @@ public class CreateInstanceV1Request extends Request {
             }
 
             /**
-             * <p>The instance specification for local SSDs. You do not need to specify this parameter for the Observer compute group.</p>
+             * <p>The instance type of the local SSD. You do not need to specify this parameter for the Observer compute group.</p>
              * 
              * <strong>example:</strong>
              * <p>null</p>

@@ -179,7 +179,7 @@ public class DescribeConfigHistoryRequest extends Request {
         }
 
         /**
-         * <p>The end time of the modification history. The time is a UNIX timestamp in milliseconds.</p>
+         * <p>The end time of the modification history. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1742178604000</p>
@@ -240,7 +240,7 @@ public class DescribeConfigHistoryRequest extends Request {
         }
 
         /**
-         * <p>The start time of the modification history. The time is a UNIX timestamp in milliseconds.</p>
+         * <p>The start time of the modification history. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1742178604000</p>

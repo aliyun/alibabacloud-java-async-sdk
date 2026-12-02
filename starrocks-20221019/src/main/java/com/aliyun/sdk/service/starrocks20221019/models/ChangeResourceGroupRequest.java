@@ -117,7 +117,7 @@ public class ChangeResourceGroupRequest extends Request {
         }
 
         /**
-         * <p>The ID of the destination resource group.</p>
+         * <p>The ID of the target resource group.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,7 +130,7 @@ public class ChangeResourceGroupRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region where the cluster resides.</p>
+         * <p>The ID of the region where the cluster is located.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -142,7 +142,7 @@ public class ChangeResourceGroupRequest extends Request {
         }
 
         /**
-         * <p>The resource type. Only instance is supported.</p>
+         * <p>The resource type. Currently, only instance is supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

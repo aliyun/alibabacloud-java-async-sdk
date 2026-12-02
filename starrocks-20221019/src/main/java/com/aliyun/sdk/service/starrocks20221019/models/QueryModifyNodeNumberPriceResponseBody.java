@@ -195,7 +195,7 @@ public class QueryModifyNodeNumberPriceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -301,7 +301,7 @@ public class QueryModifyNodeNumberPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The discount.</p>
+             * <p>The discount amount.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -430,7 +430,7 @@ public class QueryModifyNodeNumberPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total price on the official website after the price reduction.</p>
+             * <p>The total official website price after the price reduction.</p>
              * 
              * <strong>example:</strong>
              * <p>26710</p>
@@ -441,7 +441,7 @@ public class QueryModifyNodeNumberPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether to display the price reduction range.</p>
+             * <p>Indicates whether to display the price reduction margin.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -452,7 +452,7 @@ public class QueryModifyNodeNumberPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original total price on the official website.</p>
+             * <p>The original total official website price.</p>
              * 
              * <strong>example:</strong>
              * <p>26710</p>
@@ -640,7 +640,7 @@ public class QueryModifyNodeNumberPriceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The price for purchasing a batch of Elastic Compute Service (ECS) instances with a specific configuration. Valid values: 1 to 1000.</p>
+             * <p>Queries the price for purchasing Elastic Computing Service servers of a specific configuration in bulk. Valid values: 1 to 1000.</p>
              * <p>Default value: 1.</p>
              * 
              * <strong>example:</strong>
@@ -847,12 +847,9 @@ public class QueryModifyNodeNumberPriceResponseBody extends TeaModel {
             /**
              * <p>The currency. Valid values:</p>
              * <ul>
-             * <li><p>CNY: Chinese Yuan.</p>
-             * </li>
-             * <li><p>USD: US Dollar.</p>
-             * </li>
-             * <li><p>JPY: Japanese Yen.</p>
-             * </li>
+             * <li>CNY: Chinese yuan</li>
+             * <li>USD: US dollar</li>
+             * <li>JPY: Japanese yen</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -865,9 +862,6 @@ public class QueryModifyNodeNumberPriceResponseBody extends TeaModel {
 
             /**
              * <p>The price reduction ratio.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
              */
             public Builder depreciateInfo(DepreciateInfo depreciateInfo) {
                 this.depreciateInfo = depreciateInfo;
@@ -875,7 +869,7 @@ public class QueryModifyNodeNumberPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The discount amount is the difference between the original amount and the amount payable. The amount payable is the final cost after any coupon deductions.</p>
+             * <p>The discount amount, which is equal to the original price minus the payable amount on the bill (including the coupon deduction amount).</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -894,7 +888,7 @@ public class QueryModifyNodeNumberPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original price. This is calculated as: List Price × Billable Usage.</p>
+             * <p>The original price, which is equal to the list price multiplied by the billable usage.</p>
              * 
              * <strong>example:</strong>
              * <p>26710</p>
@@ -924,7 +918,7 @@ public class QueryModifyNodeNumberPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The official website discount price.</p>
+             * <p>The official discount price.</p>
              * 
              * <strong>example:</strong>
              * <p>26710</p>
@@ -935,7 +929,7 @@ public class QueryModifyNodeNumberPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The payable amount.</p>
+             * <p>The transaction amount.</p>
              * 
              * <strong>example:</strong>
              * <p>26710</p>

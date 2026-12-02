@@ -119,10 +119,10 @@ public class QueryUnpaidOrderResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned data.</p>
+         * <p>The returned order ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>true</p>
+         * <p>4125345****</p>
          */
         public Builder data(Long data) {
             this.data = data;
@@ -174,7 +174,7 @@ public class QueryUnpaidOrderResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

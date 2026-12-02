@@ -132,7 +132,7 @@ public class SwitchActiveStandbyZonesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Details about access denial.</p>
+         * <p>AccessDeniedDetail</p>
          * 
          * <strong>example:</strong>
          * <p>{     &quot;PolicyType&quot;: &quot;AccountLevelIdentityBasedPolicy&quot;,     &quot;AuthPrincipalOwnerId&quot;: &quot;xxx&quot;,     &quot;EncodedDiagnosticMessage&quot;: &quot;xxx&quot;,     &quot;AuthPrincipalType&quot;: &quot;xxx&quot;,     &quot;AuthPrincipalDisplayName&quot;: &quot;xxx&quot;,     &quot;NoPermissionType&quot;: &quot;ImplicitDeny&quot;,     &quot;AuthAction&quot;: &quot;sr:xxx&quot;   }</p>
@@ -143,10 +143,10 @@ public class SwitchActiveStandbyZonesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The version number of an available upgrade.</p>
+         * <p>Indicates whether the operation was successful.</p>
          * 
          * <strong>example:</strong>
-         * <p>24151320976****</p>
+         * <p>true</p>
          */
         public Builder data(Boolean data) {
             this.data = data;

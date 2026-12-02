@@ -132,7 +132,7 @@ public class QueryUpgradableVersionsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The detailed information about the failed permission verification.</p>
+         * <p>The details of the permission check failure.</p>
          * 
          * <strong>example:</strong>
          * <p>{     &quot;PolicyType&quot;: &quot;AccountLevelIdentityBasedPolicy&quot;,     &quot;AuthPrincipalOwnerId&quot;: &quot;xxx&quot;,     &quot;EncodedDiagnosticMessage&quot;: &quot;xxx&quot;,     &quot;AuthPrincipalType&quot;: &quot;xxx&quot;,     &quot;AuthPrincipalDisplayName&quot;: &quot;xxx&quot;,     &quot;NoPermissionType&quot;: &quot;ImplicitDeny&quot;,     &quot;AuthAction&quot;: &quot;sr:xxx&quot;   }</p>
@@ -143,7 +143,7 @@ public class QueryUpgradableVersionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The versions that you can upgrade to.</p>
+         * <p>The list of upgradable versions.</p>
          */
         public Builder data(java.util.List<String> data) {
             this.data = data;
@@ -195,7 +195,7 @@ public class QueryUpgradableVersionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

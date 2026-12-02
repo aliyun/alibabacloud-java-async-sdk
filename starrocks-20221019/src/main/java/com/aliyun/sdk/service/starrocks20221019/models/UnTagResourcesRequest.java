@@ -118,7 +118,7 @@ public class UnTagResourcesRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to remove all tags from the resources. This parameter is valid only when the TagKey parameter is left empty. The default value is false.</p>
+         * <p>Specifies whether to remove all tags. This parameter takes effect only when no tags are specified. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -143,7 +143,7 @@ public class UnTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>A list of resource IDs. The list can contain up to 50 resource IDs.</p>
+         * <p>The list of resource IDs. You can specify up to 50 resource IDs.</p>
          * <p>This parameter is required.</p>
          */
         public Builder resourceId(java.util.List<String> resourceId) {
@@ -167,7 +167,7 @@ public class UnTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>A list of tag keys to remove. The list can contain up to 20 tag keys.</p>
+         * <p>The list of tag keys to be removed. You can specify up to 20 tag keys.</p>
          */
         public Builder tagKey(java.util.List<String> tagKey) {
             String tagKeyShrink = shrink(tagKey, "TagKey", "json");

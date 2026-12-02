@@ -210,7 +210,7 @@ public class QueryPriceV1Request extends Request {
         }
 
         /**
-         * <p>Agent compute group.</p>
+         * <p>The agent compute group.</p>
          */
         public Builder agentNodeGroup(AgentNodeGroup agentNodeGroup) {
             this.putBodyParameter("AgentNodeGroup", agentNodeGroup);
@@ -219,7 +219,7 @@ public class QueryPriceV1Request extends Request {
         }
 
         /**
-         * <p>BE or CN compute group information.</p>
+         * <p>The backend (BE) or compute node (CN) compute groups.</p>
          */
         public Builder backendNodeGroups(java.util.List<BackendNodeGroups> backendNodeGroups) {
             this.putBodyParameter("BackendNodeGroups", backendNodeGroups);
@@ -228,7 +228,7 @@ public class QueryPriceV1Request extends Request {
         }
 
         /**
-         * <p>Subscription duration. Valid only when PayType is prePaid.</p>
+         * <p>The subscription duration. This parameter is valid only when PayType is set to prePaid.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -240,7 +240,7 @@ public class QueryPriceV1Request extends Request {
         }
 
         /**
-         * <p>FE node group information.</p>
+         * <p>The frontend (FE) node groups.</p>
          */
         public Builder frontendNodeGroups(java.util.List<FrontendNodeGroups> frontendNodeGroups) {
             this.putBodyParameter("FrontendNodeGroups", frontendNodeGroups);
@@ -249,7 +249,7 @@ public class QueryPriceV1Request extends Request {
         }
 
         /**
-         * <p>Observer compute group information.</p>
+         * <p>The Observer compute groups.</p>
          */
         public Builder observerNodeGroups(java.util.List<ObserverNodeGroups> observerNodeGroups) {
             this.putBodyParameter("ObserverNodeGroups", observerNodeGroups);
@@ -258,12 +258,10 @@ public class QueryPriceV1Request extends Request {
         }
 
         /**
-         * <p>Instance edition:</p>
+         * <p>The instance edition. Valid values:</p>
          * <ul>
-         * <li><p>Trial Edition (trial).</p>
-         * </li>
-         * <li><p>Standard Edition (official).</p>
-         * </li>
+         * <li>trial: Trial Edition.</li>
+         * <li>official: Standard Edition.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -276,12 +274,10 @@ public class QueryPriceV1Request extends Request {
         }
 
         /**
-         * <p>Payment type:</p>
+         * <p>The billing method. Valid values:</p>
          * <ol>
-         * <li><p>Subscription (prePaid).</p>
-         * </li>
-         * <li><p>Pay-as-you-go (postPaid).</p>
-         * </li>
+         * <li>prePaid: subscription.</li>
+         * <li>postPaid: pay-as-you-go.</li>
          * </ol>
          * 
          * <strong>example:</strong>
@@ -294,14 +290,12 @@ public class QueryPriceV1Request extends Request {
         }
 
         /**
-         * <p>Subscription duration unit:</p>
+         * <p>The unit of the subscription duration. Valid values:</p>
          * <ul>
-         * <li><p>Month (Month)</p>
-         * </li>
-         * <li><p>Year (Year)</p>
-         * </li>
+         * <li>Month</li>
+         * <li>Year</li>
          * </ul>
-         * <p>Valid only when PayType is prePaid.</p>
+         * This parameter is valid only when PayType is set to prePaid.
          * 
          * <strong>example:</strong>
          * <p>Month</p>
@@ -313,7 +307,7 @@ public class QueryPriceV1Request extends Request {
         }
 
         /**
-         * <p>Coupon ID.</p>
+         * <p>The ID of the coupon.</p>
          * 
          * <strong>example:</strong>
          * <p>youhuiquan_12378dfj6</p>
@@ -325,12 +319,10 @@ public class QueryPriceV1Request extends Request {
         }
 
         /**
-         * <p>Cluster run mode:</p>
+         * <p>The running mode of the cluster. Valid values:</p>
          * <ul>
-         * <li><p>Shared-nothing (shared_nothing).</p>
-         * </li>
-         * <li><p>Shared-data (shared_data).</p>
-         * </li>
+         * <li>shared_nothing: shared-nothing architecture.</li>
+         * <li>shared_data: shared-data architecture.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -389,7 +381,7 @@ public class QueryPriceV1Request extends Request {
             } 
 
             /**
-             * <p>Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory.</p>
+             * <p>The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -419,8 +411,14 @@ public class QueryPriceV1Request extends Request {
         @com.aliyun.core.annotation.NameInMap("diskNumber")
         private Integer diskNumber;
 
+        @com.aliyun.core.annotation.NameInMap("diskType")
+        private String diskType;
+
         @com.aliyun.core.annotation.NameInMap("localStorageInstanceType")
         private String localStorageInstanceType;
+
+        @com.aliyun.core.annotation.NameInMap("nodeGroupName")
+        private String nodeGroupName;
 
         @com.aliyun.core.annotation.NameInMap("residentNodeNumber")
         private Integer residentNodeNumber;
@@ -434,14 +432,32 @@ public class QueryPriceV1Request extends Request {
         @com.aliyun.core.annotation.NameInMap("storageSize")
         private Integer storageSize;
 
+        @com.aliyun.core.annotation.NameInMap("walDiskNumber")
+        private Integer walDiskNumber;
+
+        @com.aliyun.core.annotation.NameInMap("walStoragePerformanceLevel")
+        private String walStoragePerformanceLevel;
+
+        @com.aliyun.core.annotation.NameInMap("walStorageSize")
+        private Integer walStorageSize;
+
+        @com.aliyun.core.annotation.NameInMap("warehouseType")
+        private String warehouseType;
+
         private BackendNodeGroups(Builder builder) {
             this.cu = builder.cu;
             this.diskNumber = builder.diskNumber;
+            this.diskType = builder.diskType;
             this.localStorageInstanceType = builder.localStorageInstanceType;
+            this.nodeGroupName = builder.nodeGroupName;
             this.residentNodeNumber = builder.residentNodeNumber;
             this.specType = builder.specType;
             this.storagePerformanceLevel = builder.storagePerformanceLevel;
             this.storageSize = builder.storageSize;
+            this.walDiskNumber = builder.walDiskNumber;
+            this.walStoragePerformanceLevel = builder.walStoragePerformanceLevel;
+            this.walStorageSize = builder.walStorageSize;
+            this.warehouseType = builder.warehouseType;
         }
 
         public static Builder builder() {
@@ -467,10 +483,24 @@ public class QueryPriceV1Request extends Request {
         }
 
         /**
+         * @return diskType
+         */
+        public String getDiskType() {
+            return this.diskType;
+        }
+
+        /**
          * @return localStorageInstanceType
          */
         public String getLocalStorageInstanceType() {
             return this.localStorageInstanceType;
+        }
+
+        /**
+         * @return nodeGroupName
+         */
+        public String getNodeGroupName() {
+            return this.nodeGroupName;
         }
 
         /**
@@ -501,14 +531,48 @@ public class QueryPriceV1Request extends Request {
             return this.storageSize;
         }
 
+        /**
+         * @return walDiskNumber
+         */
+        public Integer getWalDiskNumber() {
+            return this.walDiskNumber;
+        }
+
+        /**
+         * @return walStoragePerformanceLevel
+         */
+        public String getWalStoragePerformanceLevel() {
+            return this.walStoragePerformanceLevel;
+        }
+
+        /**
+         * @return walStorageSize
+         */
+        public Integer getWalStorageSize() {
+            return this.walStorageSize;
+        }
+
+        /**
+         * @return warehouseType
+         */
+        public String getWarehouseType() {
+            return this.warehouseType;
+        }
+
         public static final class Builder {
             private String cu; 
             private Integer diskNumber; 
+            private String diskType; 
             private String localStorageInstanceType; 
+            private String nodeGroupName; 
             private Integer residentNodeNumber; 
             private String specType; 
             private String storagePerformanceLevel; 
             private Integer storageSize; 
+            private Integer walDiskNumber; 
+            private String walStoragePerformanceLevel; 
+            private Integer walStorageSize; 
+            private String warehouseType; 
 
             private Builder() {
             } 
@@ -516,15 +580,21 @@ public class QueryPriceV1Request extends Request {
             private Builder(BackendNodeGroups model) {
                 this.cu = model.cu;
                 this.diskNumber = model.diskNumber;
+                this.diskType = model.diskType;
                 this.localStorageInstanceType = model.localStorageInstanceType;
+                this.nodeGroupName = model.nodeGroupName;
                 this.residentNodeNumber = model.residentNodeNumber;
                 this.specType = model.specType;
                 this.storagePerformanceLevel = model.storagePerformanceLevel;
                 this.storageSize = model.storageSize;
+                this.walDiskNumber = model.walDiskNumber;
+                this.walStoragePerformanceLevel = model.walStoragePerformanceLevel;
+                this.walStorageSize = model.walStorageSize;
+                this.warehouseType = model.warehouseType;
             } 
 
             /**
-             * <p>Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory. For ramEnhanced instances, one CU equals one vCPU plus 8 GiB of memory.</p>
+             * <p>The number of CUs. A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, 1 CU = 1 vCPU + 8 GiB of memory.</p>
              * 
              * <strong>example:</strong>
              * <p>8</p>
@@ -535,7 +605,7 @@ public class QueryPriceV1Request extends Request {
             }
 
             /**
-             * <p>Number of disks.</p>
+             * <p>The number of disks.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -546,7 +616,18 @@ public class QueryPriceV1Request extends Request {
             }
 
             /**
-             * <p>Local SSD instance type for the node group. This field applies only to ECS-based instances with specType set to localSSD or bigData.</p>
+             * <p>The disk type of the compute group. Set this parameter to essd for dual-disk KV compute groups.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>essd</p>
+             */
+            public Builder diskType(String diskType) {
+                this.diskType = diskType;
+                return this;
+            }
+
+            /**
+             * <p>The instance type of the local SSD for the node group. This parameter is valid only when the instance is ECS-based and SpecType is set to localSSD or bigData.</p>
              * 
              * <strong>example:</strong>
              * <p>local_ssd_4_4xlarge</p>
@@ -557,7 +638,18 @@ public class QueryPriceV1Request extends Request {
             }
 
             /**
-             * <p>Number of nodes.</p>
+             * <p>The name of the compute group. Use default_warehouse for the first compute group, and use unique names for other compute groups.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>analytics</p>
+             */
+            public Builder nodeGroupName(String nodeGroupName) {
+                this.nodeGroupName = nodeGroupName;
+                return this;
+            }
+
+            /**
+             * <p>The number of nodes.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -568,18 +660,13 @@ public class QueryPriceV1Request extends Request {
             }
 
             /**
-             * <p>Compute group specification type. Supported types include the following:</p>
+             * <p>The specification type of the compute group. Valid values:</p>
              * <ul>
-             * <li><p>standard: Standard Edition.</p>
-             * </li>
-             * <li><p>localSSD: Local SSD.</p>
-             * </li>
-             * <li><p>bigData: Large-storage Edition.</p>
-             * </li>
-             * <li><p>ramEnhanced: Memory-enhanced instance family.</p>
-             * </li>
-             * <li><p>networkEnhanced: Network-enhanced instance family.</p>
-             * </li>
+             * <li>standard: Standard Edition.</li>
+             * <li>localSSD: local SSD.</li>
+             * <li>bigData: large-capacity storage.</li>
+             * <li>ramEnhanced: memory-enhanced instance family.</li>
+             * <li>networkEnhanced: network-enhanced.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -591,16 +678,12 @@ public class QueryPriceV1Request extends Request {
             }
 
             /**
-             * <p>Disk performance level. Supported values include the following:</p>
+             * <p>The performance level (PL) of the cloud disk. Valid values:</p>
              * <ul>
-             * <li><p>pl0: Maximum random read/write IOPS per disk is 10,000.</p>
-             * </li>
-             * <li><p>pl1: Maximum random read/write IOPS per disk is 50,000.</p>
-             * </li>
-             * <li><p>pl2: Maximum random read/write IOPS per disk is 100,000.</p>
-             * </li>
-             * <li><p>pl3: Maximum random read/write IOPS per disk is 1,000,000.</p>
-             * </li>
+             * <li>pl0: up to 10,000 random read/write IOPS per disk.</li>
+             * <li>pl1: up to 50,000 random read/write IOPS per disk.</li>
+             * <li>pl2: up to 100,000 random read/write IOPS per disk.</li>
+             * <li>pl3: up to 1,000,000 random read/write IOPS per disk.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -612,13 +695,57 @@ public class QueryPriceV1Request extends Request {
             }
 
             /**
-             * <p>Storage size in GiB.</p>
+             * <p>The storage size. Unit: GiB.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
              */
             public Builder storageSize(Integer storageSize) {
                 this.storageSize = storageSize;
+                return this;
+            }
+
+            /**
+             * <p>The number of write-ahead log (WAL) disks per node in a dual-disk KV compute group. Specify this parameter only when the target version supports dual disks.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
+             */
+            public Builder walDiskNumber(Integer walDiskNumber) {
+                this.walDiskNumber = walDiskNumber;
+                return this;
+            }
+
+            /**
+             * <p>The ESSD performance level of the WAL disks in a dual-disk KV compute group.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PL1</p>
+             */
+            public Builder walStoragePerformanceLevel(String walStoragePerformanceLevel) {
+                this.walStoragePerformanceLevel = walStoragePerformanceLevel;
+                return this;
+            }
+
+            /**
+             * <p>The capacity of a single WAL disk in a dual-disk KV compute group. Unit: GiB.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>50</p>
+             */
+            public Builder walStorageSize(Integer walStorageSize) {
+                this.walStorageSize = walStorageSize;
+                return this;
+            }
+
+            /**
+             * <p>The type of the new compute group. If this parameter is not specified, the pricing is calculated based on the GENERAL type. KV indicates a row-store compute group.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>KV</p>
+             */
+            public Builder warehouseType(String warehouseType) {
+                this.warehouseType = warehouseType;
                 return this;
             }
 
@@ -747,7 +874,7 @@ public class QueryPriceV1Request extends Request {
             } 
 
             /**
-             * <p>Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory.</p>
+             * <p>The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory.</p>
              * 
              * <strong>example:</strong>
              * <p>8</p>
@@ -758,7 +885,7 @@ public class QueryPriceV1Request extends Request {
             }
 
             /**
-             * <p>Number of disks.</p>
+             * <p>The number of disks.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -769,7 +896,7 @@ public class QueryPriceV1Request extends Request {
             }
 
             /**
-             * <p>Local SSD instance type. Do not set this field for FE compute groups.</p>
+             * <p>The instance type of the local SSD. You do not need to set this parameter for FE compute groups.</p>
              * 
              * <strong>example:</strong>
              * <p>null</p>
@@ -780,7 +907,7 @@ public class QueryPriceV1Request extends Request {
             }
 
             /**
-             * <p>Number of nodes.</p>
+             * <p>The number of nodes.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -791,7 +918,7 @@ public class QueryPriceV1Request extends Request {
             }
 
             /**
-             * <p>Compute group specification type. Only standard is supported.</p>
+             * <p>The specification type of the compute group. Only the standard type is supported.</p>
              * 
              * <strong>example:</strong>
              * <p>standard</p>
@@ -802,7 +929,7 @@ public class QueryPriceV1Request extends Request {
             }
 
             /**
-             * <p>Disk performance level. Only pl1 is supported. Maximum random read/write IOPS per disk is 50,000.</p>
+             * <p>The performance level (PL) of the cloud disk. Only pl1 is supported, which provides a maximum of 50,000 random read/write IOPS per disk.</p>
              * 
              * <strong>example:</strong>
              * <p>pl1</p>
@@ -813,7 +940,7 @@ public class QueryPriceV1Request extends Request {
             }
 
             /**
-             * <p>Storage size in GiB.</p>
+             * <p>The storage size. Unit: GiB.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -948,7 +1075,7 @@ public class QueryPriceV1Request extends Request {
             } 
 
             /**
-             * <p>Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory.</p>
+             * <p>The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory.</p>
              * 
              * <strong>example:</strong>
              * <p>8</p>
@@ -959,7 +1086,7 @@ public class QueryPriceV1Request extends Request {
             }
 
             /**
-             * <p>Number of disks.</p>
+             * <p>The number of disks.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -970,7 +1097,7 @@ public class QueryPriceV1Request extends Request {
             }
 
             /**
-             * <p>Local SSD instance type. Do not set this field for Observer compute groups.</p>
+             * <p>The instance type of the local SSD. You do not need to set this parameter for Observer compute groups.</p>
              * 
              * <strong>example:</strong>
              * <p>null</p>
@@ -981,7 +1108,7 @@ public class QueryPriceV1Request extends Request {
             }
 
             /**
-             * <p>Number of nodes.</p>
+             * <p>The number of nodes.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -992,7 +1119,7 @@ public class QueryPriceV1Request extends Request {
             }
 
             /**
-             * <p>Compute group specification type. Only standard is supported.</p>
+             * <p>The specification type of the compute group. Only the standard type is supported.</p>
              * 
              * <strong>example:</strong>
              * <p>standard</p>
@@ -1003,7 +1130,7 @@ public class QueryPriceV1Request extends Request {
             }
 
             /**
-             * <p>Disk performance level. Only pl1 is supported. Maximum random read/write IOPS per disk is 50,000.</p>
+             * <p>The performance level (PL) of the cloud disk. Only pl1 is supported, which provides a maximum of 50,000 random read/write IOPS per disk.</p>
              * 
              * <strong>example:</strong>
              * <p>pl1</p>
@@ -1014,7 +1141,7 @@ public class QueryPriceV1Request extends Request {
             }
 
             /**
-             * <p>Storage size in GiB.</p>
+             * <p>The storage size. Unit: GiB.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>

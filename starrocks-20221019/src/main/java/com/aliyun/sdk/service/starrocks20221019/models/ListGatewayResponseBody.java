@@ -401,7 +401,7 @@ public class ListGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The gateway type. Valid values are \<code>Slb\\</code> and \<code>Privatezone\\</code>.</p>
+             * <p>The gateway type. Valid values are `Slb` and `Privatezone`.</p>
              * 
              * <strong>example:</strong>
              * <p>slb</p>

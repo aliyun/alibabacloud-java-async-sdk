@@ -142,7 +142,7 @@ public class QueryModifyDiskTypePriceRequest extends Request {
         }
 
         /**
-         * <p>Instance ID.</p>
+         * <p>The instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -155,7 +155,7 @@ public class QueryModifyDiskTypePriceRequest extends Request {
         }
 
         /**
-         * <p>Compute group ID.</p>
+         * <p>The compute group ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -168,7 +168,7 @@ public class QueryModifyDiskTypePriceRequest extends Request {
         }
 
         /**
-         * <p>Coupon ID.</p>
+         * <p>The coupon ID.</p>
          * 
          * <strong>example:</strong>
          * <p>youhuiquan_12378dfj6</p>
@@ -180,7 +180,7 @@ public class QueryModifyDiskTypePriceRequest extends Request {
         }
 
         /**
-         * <p>Target disk type.</p>
+         * <p>The target disk type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -193,7 +193,7 @@ public class QueryModifyDiskTypePriceRequest extends Request {
         }
 
         /**
-         * <p>Target disk performance.</p>
+         * <p>The target disk performance level.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

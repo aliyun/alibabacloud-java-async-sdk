@@ -26,6 +26,10 @@ public class DescribeNodeGroupsRequest extends Request {
     private String clusterId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("IncludeStorageVolumeIds")
+    private Boolean includeStorageVolumeIds;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("PageNumber")
     @com.aliyun.core.annotation.Validation(maximum = 10000, minimum = 1)
     private Integer pageNumber;
@@ -63,6 +67,7 @@ public class DescribeNodeGroupsRequest extends Request {
         super(builder);
         this.regionId = builder.regionId;
         this.clusterId = builder.clusterId;
+        this.includeStorageVolumeIds = builder.includeStorageVolumeIds;
         this.pageNumber = builder.pageNumber;
         this.pageSize = builder.pageSize;
         this.componentType = builder.componentType;
@@ -98,6 +103,13 @@ public class DescribeNodeGroupsRequest extends Request {
      */
     public String getClusterId() {
         return this.clusterId;
+    }
+
+    /**
+     * @return includeStorageVolumeIds
+     */
+    public Boolean getIncludeStorageVolumeIds() {
+        return this.includeStorageVolumeIds;
     }
 
     /**
@@ -159,6 +171,7 @@ public class DescribeNodeGroupsRequest extends Request {
     public static final class Builder extends Request.Builder<DescribeNodeGroupsRequest, Builder> {
         private String regionId; 
         private String clusterId; 
+        private Boolean includeStorageVolumeIds; 
         private Integer pageNumber; 
         private Integer pageSize; 
         private String componentType; 
@@ -176,6 +189,7 @@ public class DescribeNodeGroupsRequest extends Request {
             super(request);
             this.regionId = request.regionId;
             this.clusterId = request.clusterId;
+            this.includeStorageVolumeIds = request.includeStorageVolumeIds;
             this.pageNumber = request.pageNumber;
             this.pageSize = request.pageSize;
             this.componentType = request.componentType;
@@ -208,7 +222,19 @@ public class DescribeNodeGroupsRequest extends Request {
         }
 
         /**
-         * <p>The page number for a paged query. Default value: 1.</p>
+         * <p>Specifies whether to query the IDs of storage volumes bound to a specified KV compute group. This parameter takes effect only when a single KV compute group is specified in NodeGroupIds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder includeStorageVolumeIds(Boolean includeStorageVolumeIds) {
+            this.putQueryParameter("IncludeStorageVolumeIds", includeStorageVolumeIds);
+            this.includeStorageVolumeIds = includeStorageVolumeIds;
+            return this;
+        }
+
+        /**
+         * <p>The page number for paging. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -220,7 +246,7 @@ public class DescribeNodeGroupsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page for a paged query. Default value: 10.</p>
+         * <p>The number of entries per page for paging. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -303,7 +329,7 @@ public class DescribeNodeGroupsRequest extends Request {
          * <li>UPGRADING: Upgrading.</li>
          * <li>ENABLE_PUBLIC_NETWORK: Enabling public network access.</li>
          * <li>DISABLE_PUBLIC_NETWORK: Disabling public network access.</li>
-         * <li>SWITCH_AZ: Switching the zone.</li>
+         * <li>SWITCH_AZ: Switching zones.</li>
          * <li>DISABLE: Disabled.</li>
          * <li>DELETING: Deleting.</li>
          * <li>DELETED: Deleted.</li>

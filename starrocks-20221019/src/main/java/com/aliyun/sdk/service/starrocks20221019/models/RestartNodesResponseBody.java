@@ -143,10 +143,10 @@ public class RestartNodesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Instance information.</p>
+         * <p>Indicates whether the operation is successful.</p>
          * 
          * <strong>example:</strong>
-         * <p>24151320976****</p>
+         * <p>true</p>
          */
         public Builder data(Boolean data) {
             this.data = data;
@@ -176,7 +176,7 @@ public class RestartNodesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP request status code.</p>
+         * <p>The HTTP status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -198,7 +198,7 @@ public class RestartNodesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Whether the request succeeded.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

@@ -75,7 +75,7 @@ public class GetNodeGroupFeatureGateRequest extends Request {
         } 
 
         /**
-         * <p>Instance ID.</p>
+         * <p>The instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class GetNodeGroupFeatureGateRequest extends Request {
         }
 
         /**
-         * <p>Compute group ID.</p>
+         * <p>The compute group ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

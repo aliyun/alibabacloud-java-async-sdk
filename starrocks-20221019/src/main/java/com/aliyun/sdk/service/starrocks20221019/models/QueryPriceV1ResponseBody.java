@@ -143,7 +143,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Response data.</p>
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -151,7 +151,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Error code.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidParams</p>
@@ -162,7 +162,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Error message.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>Invalid params: [instance not exists].</p>
@@ -173,7 +173,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
         }
 
         /**
-         * <p>HTTP status code.</p>
+         * <p>The HTTP status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -184,7 +184,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>32A44F0D-BFF6-5664-999A-218BBDE7****</p>
@@ -195,7 +195,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request succeeded.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -290,7 +290,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Component name.</p>
+             * <p>The component name.</p>
              * 
              * <strong>example:</strong>
              * <p>FE</p>
@@ -301,7 +301,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Order discount amount.</p>
+             * <p>The order discount amount.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -312,7 +312,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Original price.</p>
+             * <p>The original price.</p>
              * 
              * <strong>example:</strong>
              * <p>3192</p>
@@ -323,7 +323,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Final price = original price − discount amount.</p>
+             * <p>The final price, which is the original price minus the discount amount.</p>
              * 
              * <strong>example:</strong>
              * <p>3192</p>
@@ -419,7 +419,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Discount rate.</p>
+             * <p>The price reduction ratio.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -430,7 +430,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Total official price after discount.</p>
+             * <p>The total official website price after the price reduction.</p>
              * 
              * <strong>example:</strong>
              * <p>8094</p>
@@ -441,7 +441,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether to display the discount rate.</p>
+             * <p>Indicates whether the price reduction margin is displayed.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -452,7 +452,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Original total official price.</p>
+             * <p>The original total price on the official website.</p>
              * 
              * <strong>example:</strong>
              * <p>8094</p>
@@ -548,7 +548,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Pricing module code.</p>
+             * <p>The pricing module code.</p>
              * 
              * <strong>example:</strong>
              * <p>cu_num</p>
@@ -559,7 +559,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Pricing module name.</p>
+             * <p>The pricing module name.</p>
              * 
              * <strong>example:</strong>
              * <p>CU</p>
@@ -570,7 +570,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Discounted price.</p>
+             * <p>The discounted price.</p>
              * 
              * <strong>example:</strong>
              * <p>1622</p>
@@ -581,7 +581,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Product original price.</p>
+             * <p>The original price of the product.</p>
              * 
              * <strong>example:</strong>
              * <p>1622</p>
@@ -664,7 +664,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Coupon description.</p>
+             * <p>The coupon description.</p>
              * 
              * <strong>example:</strong>
              * <p>youhuiquan_desc</p>
@@ -675,7 +675,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Coupon name.</p>
+             * <p>The coupon name.</p>
              * 
              * <strong>example:</strong>
              * <p>youhuiquan_promotion_option_id_for_blank</p>
@@ -686,7 +686,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Coupon ID.</p>
+             * <p>The ID of the coupon.</p>
              * 
              * <strong>example:</strong>
              * <p>youhuiquan_12378dfj6</p>
@@ -769,7 +769,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Quantity.</p>
+             * <p>The quantity.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -780,7 +780,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Rule name.</p>
+             * <p>The rule name.</p>
              * 
              * <strong>example:</strong>
              * <p>rule_8usi12321sa</p>
@@ -791,7 +791,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Rule ID.</p>
+             * <p>The rule ID.</p>
              * 
              * <strong>example:</strong>
              * <p>7u22yshaasds</p>
@@ -978,7 +978,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Component prices.</p>
+             * <p>The component prices.</p>
              */
             public Builder componentPrices(java.util.List<ComponentPrices> componentPrices) {
                 this.componentPrices = componentPrices;
@@ -986,7 +986,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Currency.</p>
+             * <p>The currency.</p>
              * 
              * <strong>example:</strong>
              * <p>CNY</p>
@@ -997,7 +997,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Promotion information.</p>
+             * <p>The promotion information.</p>
              */
             public Builder depreciateInfo(DepreciateInfo depreciateInfo) {
                 this.depreciateInfo = depreciateInfo;
@@ -1005,7 +1005,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Discount amount = original amount − billable amount (including coupon discounts).</p>
+             * <p>The discount amount, which equals the original price minus the payable amount on the bill, including the amount deducted by coupons.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -1016,7 +1016,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Product original price.</p>
+             * <p>The original price of the product.</p>
              */
             public Builder moduleInstance(java.util.List<ModuleInstance> moduleInstance) {
                 this.moduleInstance = moduleInstance;
@@ -1024,7 +1024,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Coupon information.</p>
+             * <p>The coupon information.</p>
              */
             public Builder optionalPromotions(java.util.List<OptionalPromotions> optionalPromotions) {
                 this.optionalPromotions = optionalPromotions;
@@ -1032,7 +1032,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Original amount = list price × usage.</p>
+             * <p>The original price, which equals the list price multiplied by the billable usage.</p>
              * 
              * <strong>example:</strong>
              * <p>8094</p>
@@ -1043,7 +1043,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Response data structure.</p>
+             * <p>The returned data structure.</p>
              */
             public Builder rules(java.util.List<Rules> rules) {
                 this.rules = rules;
@@ -1051,7 +1051,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Discounted price.</p>
+             * <p>The discount price.</p>
              * 
              * <strong>example:</strong>
              * <p>8094</p>
@@ -1062,7 +1062,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Official discounted price.</p>
+             * <p>The discounted price on the official website.</p>
              * 
              * <strong>example:</strong>
              * <p>8094</p>
@@ -1073,7 +1073,7 @@ public class QueryPriceV1ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Final amount.</p>
+             * <p>The transaction amount.</p>
              * 
              * <strong>example:</strong>
              * <p>8094</p>

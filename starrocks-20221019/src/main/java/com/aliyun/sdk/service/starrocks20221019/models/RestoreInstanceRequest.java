@@ -224,7 +224,7 @@ public class RestoreInstanceRequest extends Request {
         }
 
         /**
-         * <p>Cluster administrator password.</p>
+         * <p>The cluster administrator password.</p>
          * 
          * <strong>example:</strong>
          * <p>password_example</p>
@@ -236,7 +236,7 @@ public class RestoreInstanceRequest extends Request {
         }
 
         /**
-         * <p>Enable auto-renewal. This parameter applies only when PayType is prePaid. Default: false.</p>
+         * <p>Specifies whether to enable auto-renewal. This parameter is valid only when PayType is set to PrePaid. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -248,7 +248,7 @@ public class RestoreInstanceRequest extends Request {
         }
 
         /**
-         * <p>Backup job ID.</p>
+         * <p>The backup task ID.</p>
          * 
          * <strong>example:</strong>
          * <p>bk-adskj23hd9s</p>
@@ -260,7 +260,7 @@ public class RestoreInstanceRequest extends Request {
         }
 
         /**
-         * <p>Subscription duration. This parameter applies only when PayType is prePaid.</p>
+         * <p>The subscription duration. This parameter is valid only when PayType is set to PrePaid.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -272,7 +272,7 @@ public class RestoreInstanceRequest extends Request {
         }
 
         /**
-         * <p>Instance name.</p>
+         * <p>The instance name.</p>
          * 
          * <strong>example:</strong>
          * <p>c1</p>
@@ -284,9 +284,11 @@ public class RestoreInstanceRequest extends Request {
         }
 
         /**
-         * <p>Payment type:
-         * prePaid for subscription
-         * postPaid for pay-as-you-go</p>
+         * <p>The billing method. Valid values:</p>
+         * <ul>
+         * <li>prePaid: subscription.</li>
+         * <li>postPaid: pay-as-you-go.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>prePaid</p>
@@ -298,9 +300,11 @@ public class RestoreInstanceRequest extends Request {
         }
 
         /**
-         * <p>Billing cycle unit. This parameter applies only when PayType is prePaid.
-         * Month for monthly billing
-         * Year for yearly billing</p>
+         * <p>The unit of the billing cycle. This parameter is valid only when PayType is set to PrePaid. Valid values:</p>
+         * <ul>
+         * <li>Month: month.</li>
+         * <li>Year: year.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>Month</p>
@@ -312,7 +316,7 @@ public class RestoreInstanceRequest extends Request {
         }
 
         /**
-         * <p>Resource group ID.</p>
+         * <p>The resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-aekzllkih7jqxxx</p>
@@ -324,7 +328,7 @@ public class RestoreInstanceRequest extends Request {
         }
 
         /**
-         * <p>Tag struct.</p>
+         * <p>The tag struct.</p>
          */
         public Builder tags(java.util.List<Tags> tags) {
             this.putBodyParameter("Tags", tags);
@@ -333,7 +337,7 @@ public class RestoreInstanceRequest extends Request {
         }
 
         /**
-         * <p>VSwitch and zone information.</p>
+         * <p>The vSwitch and zone information.</p>
          */
         public Builder vSwitches(java.util.List<VSwitches> vSwitches) {
             this.putBodyParameter("VSwitches", vSwitches);
@@ -342,7 +346,7 @@ public class RestoreInstanceRequest extends Request {
         }
 
         /**
-         * <p>VPC ID.</p>
+         * <p>vpc ID</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-bp1fll2mci6d7pw8m****</p>
@@ -413,7 +417,7 @@ public class RestoreInstanceRequest extends Request {
             } 
 
             /**
-             * <p>Tag key.</p>
+             * <p>The tag key.</p>
              * 
              * <strong>example:</strong>
              * <p>dukang-chengdu-sgueg</p>
@@ -424,10 +428,10 @@ public class RestoreInstanceRequest extends Request {
             }
 
             /**
-             * <p>Tag value.</p>
+             * <p>The tag value.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;reasons\&quot;: [], \&quot;patterns\&quot;: [], \&quot;aggregates\&quot;: [], \&quot;event_statistic\&quot;: {\&quot;statistic\&quot;: {}}}</p>
+             * <p>{&quot;reasons&quot;: [], &quot;patterns&quot;: [], &quot;aggregates&quot;: [], &quot;event_statistic&quot;: {&quot;statistic&quot;: {}}}</p>
              */
             public Builder value(String value) {
                 this.value = value;
@@ -494,7 +498,7 @@ public class RestoreInstanceRequest extends Request {
             } 
 
             /**
-             * <p>VSwitch ID.</p>
+             * <p>The vSwitch ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-bp19mlh98tm9teyyd****</p>
@@ -505,7 +509,7 @@ public class RestoreInstanceRequest extends Request {
             }
 
             /**
-             * <p>Zone ID of the VSwitch.</p>
+             * <p>The zone ID of the vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou-i</p>

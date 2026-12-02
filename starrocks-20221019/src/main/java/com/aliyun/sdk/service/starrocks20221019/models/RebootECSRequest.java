@@ -134,7 +134,7 @@ public class RebootECSRequest extends Request {
         }
 
         /**
-         * <p>The reboot time for the instance.</p>
+         * <p>The restart time of the instance, specified as a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1772076782</p>

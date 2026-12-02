@@ -239,7 +239,7 @@ public class DescribeInstanceConfigsRequest extends Request {
         }
 
         /**
-         * <p>The description of the configuration item\&quot;s feature.</p>
+         * <p>The description of the configuration item&quot;s feature.</p>
          * 
          * <strong>example:</strong>
          * <p>是否开启 UDF。</p>

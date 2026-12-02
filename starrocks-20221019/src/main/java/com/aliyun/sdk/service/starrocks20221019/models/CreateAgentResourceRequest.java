@@ -196,7 +196,7 @@ public class CreateAgentResourceRequest extends Request {
         }
 
         /**
-         * <p>The number of compute units (CUs). A CU is the basic metering unit of the service. One CU equals one vCPU and 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, one CU equals one vCPU and 8 GiB of memory.</p>
+         * <p>The number of compute units (CUs). A CU is the basic billing unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory. If SpecType is set to memory-enhanced instance family, 1 CU equals 1 vCPU and 8 GiB of memory.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -234,11 +234,16 @@ public class CreateAgentResourceRequest extends Request {
         }
 
         /**
-         * <p>The billing method. Valid values:<ol><li>prePaid: subscription.</li><li>postPaid: pay-as-you-go.</li></ol></p>
+         * <p>The billing method. Valid values:</p>
+         * <ol>
+         * <li>prePaid: subscription.</li>
+         * <li>postPaid: pay-as-you-go.</li>
+         * </ol>
+         * 
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>prePay</p>
+         * <p>prePaid</p>
          */
         public Builder payType(String payType) {
             this.putQueryParameter("PayType", payType);
@@ -247,7 +252,12 @@ public class CreateAgentResourceRequest extends Request {
         }
 
         /**
-         * <p>The unit of the subscription duration. Valid values:<ul><li>Month</li><li>Year</li></ul>This parameter is valid only when PayType is set to prePaid.</p>
+         * <p>The unit of the subscription duration. Valid values:</p>
+         * <ul>
+         * <li>Month</li>
+         * <li>Year</li>
+         * </ul>
+         * This parameter is valid only when PayType is set to prePaid.
          * 
          * <strong>example:</strong>
          * <p>Month</p>

@@ -110,7 +110,7 @@ public class RollbackConfigModificationRequest extends Request {
         }
 
         /**
-         * <p>The ID of the configuration modification history.</p>
+         * <p>The ID of the configuration change history record.</p>
          * 
          * <strong>example:</strong>
          * <p>187291</p>
@@ -134,12 +134,10 @@ public class RollbackConfigModificationRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to restart the instance after the configuration is changed. Valid values:</p>
+         * <p>Specifies whether to restart the instance after changing configuration items. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: Restart the instance.</p>
-         * </li>
-         * <li><p><strong>false</strong>: Do not restart the instance.</p>
-         * </li>
+         * <li><strong>true</strong>: Restarts the instance.</li>
+         * <li><strong>false</strong>: Does not restart the instance.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -132,7 +132,7 @@ public class QueryModifySpecTypePriceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Details about access denial.</p>
+         * <p>AccessDeniedDetail</p>
          * 
          * <strong>example:</strong>
          * <p>{     &quot;PolicyType&quot;: &quot;AccountLevelIdentityBasedPolicy&quot;,     &quot;AuthPrincipalOwnerId&quot;: &quot;xxx&quot;,     &quot;EncodedDiagnosticMessage&quot;: &quot;xxx&quot;,     &quot;AuthPrincipalType&quot;: &quot;xxx&quot;,     &quot;AuthPrincipalDisplayName&quot;: &quot;xxx&quot;,     &quot;NoPermissionType&quot;: &quot;ImplicitDeny&quot;,     &quot;AuthAction&quot;: &quot;sr:xxx&quot;   }</p>
@@ -195,7 +195,7 @@ public class QueryModifySpecTypePriceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -323,7 +323,7 @@ public class QueryModifySpecTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The final price. The final price is the original price minus the discount.</p>
+             * <p>The final price, which is the original price minus the discount.</p>
              * 
              * <strong>example:</strong>
              * <p>5612</p>
@@ -441,7 +441,7 @@ public class QueryModifySpecTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether to display the price reduction.</p>
+             * <p>Indicates whether to display the price reduction margin.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -855,7 +855,7 @@ public class QueryModifySpecTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the campaign.</p>
+             * <p>The promotion name.</p>
              */
             public Builder depreciateInfo(DepreciateInfo depreciateInfo) {
                 this.depreciateInfo = depreciateInfo;
@@ -863,7 +863,7 @@ public class QueryModifySpecTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The discount amount. Formula: Original amount - Payable amount on the bill. The payable amount includes the amount deducted by coupons.</p>
+             * <p>The discount amount, which equals the original price minus the payable amount on the bill (including the coupon deduction amount).</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -882,7 +882,7 @@ public class QueryModifySpecTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original price. Formula: List price × Billed usage.</p>
+             * <p>The original price, which equals the list price multiplied by the billable usage.</p>
              * 
              * <strong>example:</strong>
              * <p>5612</p>
@@ -901,7 +901,7 @@ public class QueryModifySpecTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The discounted price that is based on the official website discount.</p>
+             * <p>The discounted price based on the official website discount.</p>
              * 
              * <strong>example:</strong>
              * <p>5612</p>
@@ -923,7 +923,7 @@ public class QueryModifySpecTypePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount.</p>
+             * <p>The transaction amount.</p>
              * 
              * <strong>example:</strong>
              * <p>5612</p>

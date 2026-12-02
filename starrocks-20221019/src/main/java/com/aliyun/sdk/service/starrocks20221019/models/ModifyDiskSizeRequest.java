@@ -26,6 +26,10 @@ public class ModifyDiskSizeRequest extends Request {
     private Boolean autoPay;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DiskRole")
+    private String diskRole;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("FastMode")
     private Boolean fastMode;
 
@@ -48,15 +52,22 @@ public class ModifyDiskSizeRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true, maximum = 65000)
     private Integer target;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("WalTarget")
+    @com.aliyun.core.annotation.Validation(maximum = 65000, minimum = 50)
+    private Integer walTarget;
+
     private ModifyDiskSizeRequest(Builder builder) {
         super(builder);
         this.regionId = builder.regionId;
         this.autoPay = builder.autoPay;
+        this.diskRole = builder.diskRole;
         this.fastMode = builder.fastMode;
         this.instanceId = builder.instanceId;
         this.nodeGroupId = builder.nodeGroupId;
         this.promotionOptionNo = builder.promotionOptionNo;
         this.target = builder.target;
+        this.walTarget = builder.walTarget;
     }
 
     public static Builder builder() {
@@ -84,6 +95,13 @@ public class ModifyDiskSizeRequest extends Request {
      */
     public Boolean getAutoPay() {
         return this.autoPay;
+    }
+
+    /**
+     * @return diskRole
+     */
+    public String getDiskRole() {
+        return this.diskRole;
     }
 
     /**
@@ -121,14 +139,23 @@ public class ModifyDiskSizeRequest extends Request {
         return this.target;
     }
 
+    /**
+     * @return walTarget
+     */
+    public Integer getWalTarget() {
+        return this.walTarget;
+    }
+
     public static final class Builder extends Request.Builder<ModifyDiskSizeRequest, Builder> {
         private String regionId; 
         private Boolean autoPay; 
+        private String diskRole; 
         private Boolean fastMode; 
         private String instanceId; 
         private String nodeGroupId; 
         private String promotionOptionNo; 
         private Integer target; 
+        private Integer walTarget; 
 
         private Builder() {
             super();
@@ -138,11 +165,13 @@ public class ModifyDiskSizeRequest extends Request {
             super(request);
             this.regionId = request.regionId;
             this.autoPay = request.autoPay;
+            this.diskRole = request.diskRole;
             this.fastMode = request.fastMode;
             this.instanceId = request.instanceId;
             this.nodeGroupId = request.nodeGroupId;
             this.promotionOptionNo = request.promotionOptionNo;
             this.target = request.target;
+            this.walTarget = request.walTarget;
         } 
 
         /**
@@ -155,10 +184,10 @@ public class ModifyDiskSizeRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to automatically purchase (pay for) all products specified in the Products parameter.</p>
+         * <p>Specifies whether to automatically pay for all products specified in the Products parameter.</p>
          * <ul>
-         * <li>true: Automatic payment.</li>
-         * <li>false: No automatic payment.</li>
+         * <li>true: Enables automatic payment.</li>
+         * <li>false: Disables automatic payment.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -171,10 +200,22 @@ public class ModifyDiskSizeRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to use the fast restart mode for restart. Default value: false.</p>
+         * <p>The disk role to be adjusted for a dual-disk KV compute group. DATA indicates the data disk, and WAL indicates the write-ahead log (WAL) disk. Omit this parameter for a single-disk compute group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DATA</p>
+         */
+        public Builder diskRole(String diskRole) {
+            this.putQueryParameter("DiskRole", diskRole);
+            this.diskRole = diskRole;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to restart in fast restart mode. Default value: false.</p>
          * <ul>
-         * <li>true: Restarts compute nodes in fast restart mode. Compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute sequentially.</li>
-         * <li>false: Restarts compute nodes in rolling restart mode.</li>
+         * <li>true: Restarts the compute nodes in fast restart mode. The compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches are executed sequentially.</li>
+         * <li>false: Restarts the compute nodes in rolling restart mode.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -234,6 +275,18 @@ public class ModifyDiskSizeRequest extends Request {
         public Builder target(Integer target) {
             this.putQueryParameter("Target", target);
             this.target = target;
+            return this;
+        }
+
+        /**
+         * <p>The target capacity of a single WAL disk when you expand both the data disk and the WAL disk of a dual-disk KV compute group at the same time. Unit: GiB. In this case, set DiskRole to DATA and specify Target as the target capacity of the data disk. Both target capacities must be greater than the current capacities.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
+         */
+        public Builder walTarget(Integer walTarget) {
+            this.putQueryParameter("WalTarget", walTarget);
+            this.walTarget = walTarget;
             return this;
         }
 

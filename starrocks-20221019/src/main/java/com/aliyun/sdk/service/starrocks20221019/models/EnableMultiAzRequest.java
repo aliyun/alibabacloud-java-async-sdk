@@ -110,7 +110,7 @@ public class EnableMultiAzRequest extends Request {
         }
 
         /**
-         * <p>Instance ID.</p>
+         * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>c-238sjh237s12***</p>
@@ -122,7 +122,7 @@ public class EnableMultiAzRequest extends Request {
         }
 
         /**
-         * <p>Multi-zone information.</p>
+         * <p>The multi-zone information.</p>
          */
         public Builder observers(java.util.List<Observers> observers) {
             this.putBodyParameter("observers", observers);
@@ -131,7 +131,7 @@ public class EnableMultiAzRequest extends Request {
         }
 
         /**
-         * <p>Coupon.</p>
+         * <p>The coupon.</p>
          * 
          * <strong>example:</strong>
          * <p>youhuiquan_12378dfj6</p>
@@ -202,7 +202,7 @@ public class EnableMultiAzRequest extends Request {
             } 
 
             /**
-             * <p>vSwitch ID.</p>
+             * <p>The vSwitch ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-x1232js012</p>
@@ -213,7 +213,7 @@ public class EnableMultiAzRequest extends Request {
             }
 
             /**
-             * <p>Zone ID.</p>
+             * <p>The zone ID.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou-h</p>

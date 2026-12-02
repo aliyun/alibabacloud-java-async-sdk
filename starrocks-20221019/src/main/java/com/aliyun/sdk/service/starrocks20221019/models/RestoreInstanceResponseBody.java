@@ -143,7 +143,7 @@ public class RestoreInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Response data.</p>
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -151,7 +151,7 @@ public class RestoreInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Error code.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidParams</p>
@@ -162,7 +162,7 @@ public class RestoreInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Error message.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -173,7 +173,7 @@ public class RestoreInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>HTTP status code.</p>
+         * <p>The HTTP status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -184,7 +184,7 @@ public class RestoreInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>32A44F0D-BFF6-5664-999A-218BBDE74XXX</p>
@@ -195,7 +195,7 @@ public class RestoreInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request succeeded.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -264,7 +264,7 @@ public class RestoreInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Instance ID.</p>
+             * <p>The instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>c-b25e21e243889XXX</p>
@@ -275,7 +275,7 @@ public class RestoreInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Order ID.</p>
+             * <p>The order ID.</p>
              * 
              * <strong>example:</strong>
              * <p>241526000650XXX</p>

@@ -90,7 +90,7 @@ public class DeleteBackupRequest extends Request {
         } 
 
         /**
-         * <p>The backup task ID.</p>
+         * <p>The ID of the backup task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

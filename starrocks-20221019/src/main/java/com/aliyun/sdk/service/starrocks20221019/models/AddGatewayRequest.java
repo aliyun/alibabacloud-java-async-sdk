@@ -122,7 +122,7 @@ public class AddGatewayRequest extends Request {
         }
 
         /**
-         * <p>The alias for the private gateway.</p>
+         * <p>The alias of the private gateway.</p>
          * 
          * <strong>example:</strong>
          * <p>eas_automation_test</p>
@@ -134,7 +134,7 @@ public class AddGatewayRequest extends Request {
         }
 
         /**
-         * <p>The ID of the instance.</p>
+         * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>c-b25e21e24388****</p>

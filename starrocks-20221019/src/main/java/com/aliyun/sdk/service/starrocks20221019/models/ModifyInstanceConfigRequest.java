@@ -209,7 +209,7 @@ public class ModifyInstanceConfigRequest extends Request {
         }
 
         /**
-         * <p>[Deprecated] List of configurations to add</p>
+         * <p><strong>[Deprecated]</strong> The list of configurations to add.</p>
          * 
          * <strong>example:</strong>
          * <p>[]</p>
@@ -221,10 +221,10 @@ public class ModifyInstanceConfigRequest extends Request {
         }
 
         /**
-         * <p>Additional information</p>
+         * <p>The additional information.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;type\&quot;:\&quot;sas_analysis_online-sas-operation-log-sh-sas-event-rasp\&quot;,\&quot;configItemList\&quot;:[{\&quot;key\&quot;:\&quot;item_level\&quot;,\&quot;valueList\&quot;:[\&quot;all\&quot;]},{\&quot;key\&quot;:\&quot;alert_type\&quot;,\&quot;valueList\&quot;:[\&quot;all\&quot;]}]}]</p>
+         * <p>[{&quot;type&quot;:&quot;sas_analysis_online-sas-operation-log-sh-sas-event-rasp&quot;,&quot;configItemList&quot;:[{&quot;key&quot;:&quot;item_level&quot;,&quot;valueList&quot;:[&quot;all&quot;]},{&quot;key&quot;:&quot;alert_type&quot;,&quot;valueList&quot;:[&quot;all&quot;]}]}]</p>
          */
         public Builder configList(String configList) {
             this.putQueryParameter("ConfigList", configList);
@@ -233,7 +233,7 @@ public class ModifyInstanceConfigRequest extends Request {
         }
 
         /**
-         * <p>[Deprecated] List of configurations to delete</p>
+         * <p><strong>[Deprecated]</strong> The list of configurations to delete.</p>
          * 
          * <strong>example:</strong>
          * <p>[]</p>
@@ -245,7 +245,7 @@ public class ModifyInstanceConfigRequest extends Request {
         }
 
         /**
-         * <p>Sample ID</p>
+         * <p>The instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -258,7 +258,7 @@ public class ModifyInstanceConfigRequest extends Request {
         }
 
         /**
-         * <p>Reason for modification</p>
+         * <p>The reason for the modification.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -270,7 +270,7 @@ public class ModifyInstanceConfigRequest extends Request {
         }
 
         /**
-         * <p>Configurations to add</p>
+         * <p>The configurations to add.</p>
          */
         public Builder configsToAdd(java.util.List<InstanceConfigDto> configsToAdd) {
             this.putBodyParameter("configsToAdd", configsToAdd);
@@ -279,7 +279,7 @@ public class ModifyInstanceConfigRequest extends Request {
         }
 
         /**
-         * <p>Configurations to delete</p>
+         * <p>The configurations to delete.</p>
          */
         public Builder configsToDelete(java.util.List<InstanceConfigDto> configsToDelete) {
             this.putBodyParameter("configsToDelete", configsToDelete);
@@ -288,7 +288,7 @@ public class ModifyInstanceConfigRequest extends Request {
         }
 
         /**
-         * <p>Configurations to update</p>
+         * <p>The configurations to update.</p>
          */
         public Builder configsToUpdate(java.util.List<InstanceConfigDto> configsToUpdate) {
             this.putBodyParameter("configsToUpdate", configsToUpdate);
@@ -297,7 +297,7 @@ public class ModifyInstanceConfigRequest extends Request {
         }
 
         /**
-         * <p>Whether to restart quickly</p>
+         * <p>Specifies whether to perform a fast restart.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -309,7 +309,7 @@ public class ModifyInstanceConfigRequest extends Request {
         }
 
         /**
-         * <p>Whether to restart.</p>
+         * <p>Specifies whether to restart the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

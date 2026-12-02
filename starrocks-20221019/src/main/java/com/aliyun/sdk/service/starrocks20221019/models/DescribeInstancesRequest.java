@@ -183,13 +183,13 @@ public class DescribeInstancesRequest extends Request {
         }
 
         /**
-         * <p>The instance status. You can specify multiple statuses separated by commas. Valid values:</p>
+         * <p>The instance status used for retrieval. Separate multiple statuses with commas. Valid values:</p>
          * <ul>
-         * <li>unpaid: Unpaid.</li>
+         * <li>unpaid: Pending payment.</li>
          * <li>paid: Paid.</li>
          * <li>creating: Starting.</li>
          * <li>running: Running.</li>
-         * <li>updating: Upgrading.</li>
+         * <li>updating: Updating.</li>
          * <li>disable: Unavailable.</li>
          * <li>deleting: Releasing.</li>
          * <li>scaling_out: Scaling out.</li>
@@ -197,14 +197,14 @@ public class DescribeInstancesRequest extends Request {
          * <li>scaling_up: Scaling up.</li>
          * <li>scaling_down: Scaling down.</li>
          * <li>upgrading: Upgrading the version.</li>
-         * <li>modifying_config: Updating configurations.</li>
+         * <li>modifying_config: Updating the configuration.</li>
          * <li>enable_public_network: Enabling the public network.</li>
          * <li>disable_public_network: Disabling the public network.</li>
          * <li>convert_from_trial_to_official: Upgrading the instance edition.</li>
          * <li>restarting: Restarting the cluster.</li>
          * <li>migration_cluster_to_serverless: Migrating the cluster.</li>
          * <li>actively_disabled: Stopped.</li>
-         * <li>enabling: Recovering.</li>
+         * <li>enabling: Resuming.</li>
          * <li>agent_creating: Creating the agent.</li>
          * <li>agent_scaling_up: Scaling up the agent.</li>
          * </ul>
@@ -231,7 +231,7 @@ public class DescribeInstancesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page for paging in a paged query.</p>
+         * <p>The number of entries per page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -267,7 +267,7 @@ public class DescribeInstancesRequest extends Request {
         }
 
         /**
-         * <p>The tags.</p>
+         * <p>The list of tags.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             String tagShrink = shrink(tag, "Tag", "json");

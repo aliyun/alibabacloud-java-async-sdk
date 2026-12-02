@@ -96,7 +96,7 @@ public class DeleteBackupPolicyRequest extends Request {
         }
 
         /**
-         * <p>Instance ID.</p>
+         * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>c-0104730e9d*****</p>
@@ -108,7 +108,7 @@ public class DeleteBackupPolicyRequest extends Request {
         }
 
         /**
-         * <p>Policy ID.</p>
+         * <p>The policy ID.</p>
          * 
          * <strong>example:</strong>
          * <p>bp-298ahiu289</p>

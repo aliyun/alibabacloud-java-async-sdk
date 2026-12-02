@@ -110,11 +110,11 @@ public class TogglePublicSlbRequest extends Request {
         }
 
         /**
-         * <p>Is Internet-facing SLB enabled?</p>
+         * <p>Specifies whether to enable the Internet-facing SLB. Valid values:</p>
          * <ul>
-         * <li><p>Enable: true</p>
+         * <li><p>true: Enabled.</p>
          * </li>
-         * <li><p>Disable: false</p>
+         * <li><p>false: Disabled.</p>
          * </li>
          * </ul>
          * 
@@ -128,7 +128,7 @@ public class TogglePublicSlbRequest extends Request {
         }
 
         /**
-         * <p>Private gateway ID.</p>
+         * <p>The private gateway ID.</p>
          * 
          * <strong>example:</strong>
          * <p>gw-0002xci9buu68ongixvk</p>
@@ -140,7 +140,7 @@ public class TogglePublicSlbRequest extends Request {
         }
 
         /**
-         * <p>Instance ID.</p>
+         * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>c-b25e21e24388****</p>

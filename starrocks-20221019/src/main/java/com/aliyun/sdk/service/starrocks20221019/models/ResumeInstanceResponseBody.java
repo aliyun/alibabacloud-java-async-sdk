@@ -132,7 +132,7 @@ public class ResumeInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Details about access denial.</p>
+         * <p>AccessDeniedDetail</p>
          * 
          * <strong>example:</strong>
          * <p>{     &quot;PolicyType&quot;: &quot;AccountLevelIdentityBasedPolicy&quot;,     &quot;AuthPrincipalOwnerId&quot;: &quot;xxx&quot;,     &quot;EncodedDiagnosticMessage&quot;: &quot;xxx&quot;,     &quot;AuthPrincipalType&quot;: &quot;xxx&quot;,     &quot;AuthPrincipalDisplayName&quot;: &quot;xxx&quot;,     &quot;NoPermissionType&quot;: &quot;ImplicitDeny&quot;,     &quot;AuthAction&quot;: &quot;sr:xxx&quot;   }</p>
@@ -143,10 +143,10 @@ public class ResumeInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned data.</p>
+         * <p>Indicates whether the operation is successful.</p>
          * 
          * <strong>example:</strong>
-         * <p>24151320976****</p>
+         * <p>true</p>
          */
         public Builder data(Boolean data) {
             this.data = data;
@@ -176,7 +176,7 @@ public class ResumeInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP request status code.</p>
+         * <p>The HTTP status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -198,7 +198,7 @@ public class ResumeInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>

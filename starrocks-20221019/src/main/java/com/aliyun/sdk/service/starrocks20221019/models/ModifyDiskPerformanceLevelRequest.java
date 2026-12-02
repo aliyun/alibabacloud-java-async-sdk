@@ -141,10 +141,10 @@ public class ModifyDiskPerformanceLevelRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether automatic payment is enabled for all products specified in the Products parameter. Valid values:</p>
+         * <p>Specifies whether to automatically pay for all products specified in the Products parameter. Valid values:</p>
          * <ul>
-         * <li>true: automatic payment.</li>
-         * <li>false: no automatic payment.</li>
+         * <li>true: enables automatic payment.</li>
+         * <li>false: disables automatic payment.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -195,7 +195,7 @@ public class ModifyDiskPerformanceLevelRequest extends Request {
         }
 
         /**
-         * <p>The target disk performance level (PL).</p>
+         * <p>The target cloud disk performance level.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

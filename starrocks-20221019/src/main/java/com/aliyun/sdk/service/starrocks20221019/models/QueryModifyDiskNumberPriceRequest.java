@@ -22,6 +22,10 @@ public class QueryModifyDiskNumberPriceRequest extends Request {
     private String regionId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DiskRole")
+    private String diskRole;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("InstanceId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String instanceId;
@@ -43,6 +47,7 @@ public class QueryModifyDiskNumberPriceRequest extends Request {
     private QueryModifyDiskNumberPriceRequest(Builder builder) {
         super(builder);
         this.regionId = builder.regionId;
+        this.diskRole = builder.diskRole;
         this.instanceId = builder.instanceId;
         this.nodeGroupId = builder.nodeGroupId;
         this.promotionOptionNo = builder.promotionOptionNo;
@@ -67,6 +72,13 @@ public class QueryModifyDiskNumberPriceRequest extends Request {
      */
     public String getRegionId() {
         return this.regionId;
+    }
+
+    /**
+     * @return diskRole
+     */
+    public String getDiskRole() {
+        return this.diskRole;
     }
 
     /**
@@ -99,6 +111,7 @@ public class QueryModifyDiskNumberPriceRequest extends Request {
 
     public static final class Builder extends Request.Builder<QueryModifyDiskNumberPriceRequest, Builder> {
         private String regionId; 
+        private String diskRole; 
         private String instanceId; 
         private String nodeGroupId; 
         private String promotionOptionNo; 
@@ -111,6 +124,7 @@ public class QueryModifyDiskNumberPriceRequest extends Request {
         private Builder(QueryModifyDiskNumberPriceRequest request) {
             super(request);
             this.regionId = request.regionId;
+            this.diskRole = request.diskRole;
             this.instanceId = request.instanceId;
             this.nodeGroupId = request.nodeGroupId;
             this.promotionOptionNo = request.promotionOptionNo;
@@ -127,7 +141,19 @@ public class QueryModifyDiskNumberPriceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the instance.</p>
+         * <p>The disk role for which you want to query the price in a dual-disk KV compute group. DATA indicates a data disk, and WAL indicates a write-ahead log (WAL) disk. Omit this parameter for a single-disk compute group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DATA</p>
+         */
+        public Builder diskRole(String diskRole) {
+            this.putQueryParameter("DiskRole", diskRole);
+            this.diskRole = diskRole;
+            return this;
+        }
+
+        /**
+         * <p>The instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -140,7 +166,7 @@ public class QueryModifyDiskNumberPriceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the compute group.</p>
+         * <p>The compute group ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -153,7 +179,7 @@ public class QueryModifyDiskNumberPriceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the coupon.</p>
+         * <p>The coupon ID.</p>
          * 
          * <strong>example:</strong>
          * <p>youhuiquan_12378dfj6</p>
@@ -169,7 +195,7 @@ public class QueryModifyDiskNumberPriceRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>500</p>
+         * <p>16</p>
          */
         public Builder target(Integer target) {
             this.putQueryParameter("Target", target);

@@ -142,7 +142,7 @@ public class QueryRenewPriceRequest extends Request {
         }
 
         /**
-         * <p>List of billing instance IDs to renew. Separate multiple IDs with commas.</p>
+         * <p>The list of billing instance IDs to be renewed. Separate multiple billing instance IDs with commas.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -155,7 +155,7 @@ public class QueryRenewPriceRequest extends Request {
         }
 
         /**
-         * <p>Renewal period.</p>
+         * <p>The renewal period.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -168,7 +168,7 @@ public class QueryRenewPriceRequest extends Request {
         }
 
         /**
-         * <p>Instance ID.</p>
+         * <p>The instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -181,7 +181,7 @@ public class QueryRenewPriceRequest extends Request {
         }
 
         /**
-         * <p>Renewal unit.</p>
+         * <p>The renewal unit.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -194,7 +194,7 @@ public class QueryRenewPriceRequest extends Request {
         }
 
         /**
-         * <p>Coupon ID.</p>
+         * <p>The coupon ID.</p>
          * 
          * <strong>example:</strong>
          * <p>youhuiquan_12378dfj6</p>

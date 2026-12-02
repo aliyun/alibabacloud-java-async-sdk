@@ -82,7 +82,7 @@ public class EnableInternalSlbRequest extends Request {
         }
 
         /**
-         * <p>The instance ID of the EMR Serverless StarRocks instance.</p>
+         * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>c-b25e21e24388****</p>

@@ -108,10 +108,10 @@ public class ModifyUserPasswordRequest extends Request {
         }
 
         /**
-         * <p>The client\&quot;s new password.</p>
+         * <p>The new password for the client.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>12****</p>
          */
         public Builder password(String password) {
             this.putQueryParameter("Password", password);

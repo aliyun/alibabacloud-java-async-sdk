@@ -143,10 +143,10 @@ public class RestartNodeGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The order ID.</p>
+         * <p>Indicates whether the operation is successful.</p>
          * 
          * <strong>example:</strong>
-         * <p>24151320976****</p>
+         * <p>true</p>
          */
         public Builder data(Boolean data) {
             this.data = data;
@@ -176,7 +176,7 @@ public class RestartNodeGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code of the request.</p>
+         * <p>The HTTP status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -187,7 +187,7 @@ public class RestartNodeGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>32A44F0D-BFF6-5664-999A-218BBDE7****</p>
@@ -198,7 +198,7 @@ public class RestartNodeGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request succeeded.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

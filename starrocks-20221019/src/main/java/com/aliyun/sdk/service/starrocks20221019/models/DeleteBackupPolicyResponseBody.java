@@ -143,7 +143,7 @@ public class DeleteBackupPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Response data.</p>
+         * <p>The returned data.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -154,7 +154,7 @@ public class DeleteBackupPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Error code.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidParams</p>
@@ -165,7 +165,7 @@ public class DeleteBackupPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Error message.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -176,7 +176,7 @@ public class DeleteBackupPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>HTTP request status code.</p>
+         * <p>The HTTP status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -187,7 +187,7 @@ public class DeleteBackupPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>32A44F0D-BFF6-5664-999A-218BBDE74XXX</p>
@@ -198,7 +198,7 @@ public class DeleteBackupPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request succeeded.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
