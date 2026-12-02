@@ -173,7 +173,7 @@ public class GetWhatsappHealthStatusRequest extends Request {
         } 
 
         /**
-         * <p>The space ID of the RAM user within the independent software vendor (ISV) account or the instance ID of the customer of Alibaba Cloud.</p>
+         * <p>The space ID of the ISV sub-customer or the instance ID of the direct customer.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -199,15 +199,6 @@ public class GetWhatsappHealthStatusRequest extends Request {
 
         /**
          * <p>The node type.</p>
-         * <p>Valid values:</p>
-         * <ul>
-         * <li><p>template: message template</p>
-         * </li>
-         * <li><p>phone: phone number</p>
-         * </li>
-         * <li><p>waba: WhatsApp Business Account (WABA)</p>
-         * </li>
-         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -229,7 +220,7 @@ public class GetWhatsappHealthStatusRequest extends Request {
         }
 
         /**
-         * <p>The phone number of the enterprise.</p>
+         * <p>The merchant phone number.</p>
          * 
          * <strong>example:</strong>
          * <p>86138***</p>
@@ -271,7 +262,7 @@ public class GetWhatsappHealthStatusRequest extends Request {
         }
 
         /**
-         * <p>WabaId</p>
+         * <p>The WABA ID.</p>
          * 
          * <strong>example:</strong>
          * <p>299399****</p>

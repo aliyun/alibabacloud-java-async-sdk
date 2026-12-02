@@ -116,7 +116,7 @@ public class DeleteFlowRequest extends Request {
         } 
 
         /**
-         * <p>The SpaceId of the ISV sub-customer.</p>
+         * <p>The space ID of the ISV sub-customer.</p>
          * 
          * <strong>example:</strong>
          * <p>cams-awlkj23a09jd</p>
@@ -128,7 +128,7 @@ public class DeleteFlowRequest extends Request {
         }
 
         /**
-         * <p>The workflow ID.</p>
+         * <p>The flow ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

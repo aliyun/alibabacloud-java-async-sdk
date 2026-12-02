@@ -132,7 +132,7 @@ public class ListMessengerSubscriptionTokenResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details about the access denial.</p>
+         * <p>The details of the access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -160,7 +160,7 @@ public class ListMessengerSubscriptionTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response data object.</p>
+         * <p>The returned data object.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -179,7 +179,7 @@ public class ListMessengerSubscriptionTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The next page token. Pass this value to query the next page.</p>
+         * <p>The next page token. This parameter is required when you query the next page.</p>
          * 
          * <strong>example:</strong>
          * <p>3399***</p>
@@ -203,9 +203,9 @@ public class ListMessengerSubscriptionTokenResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the operation is successful. Valid values:</p>
          * <ul>
-         * <li><p>true: The operation is successful.</p>
+         * <li><p>true: Successful.</p>
          * </li>
-         * <li><p>false: The operation fails.</p>
+         * <li><p>false: Failed.</p>
          * </li>
          * </ul>
          * 
@@ -448,7 +448,7 @@ public class ListMessengerSubscriptionTokenResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page-scoped ID of the customer.</p>
+             * <p>The public page scope ID of the customer.</p>
              * 
              * <strong>example:</strong>
              * <p>Example</p>
@@ -459,7 +459,7 @@ public class ListMessengerSubscriptionTokenResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page ID of Messenger.</p>
+             * <p>The Page ID of Messenger.</p>
              * 
              * <strong>example:</strong>
              * <p>239***</p>
@@ -470,7 +470,7 @@ public class ListMessengerSubscriptionTokenResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The customer\&quot;s Page-scoped ID (PSID)</p>
+             * <p>The customer&quot;s Page-scoped ID (PSID)</p>
              * 
              * <strong>example:</strong>
              * <p>Example</p>
@@ -492,7 +492,7 @@ public class ListMessengerSubscriptionTokenResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The message\&quot;s title</p>
+             * <p>The message&quot;s title</p>
              * 
              * <strong>example:</strong>
              * <p>Example</p>

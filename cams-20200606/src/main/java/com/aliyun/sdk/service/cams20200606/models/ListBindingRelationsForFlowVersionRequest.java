@@ -136,7 +136,7 @@ public class ListBindingRelationsForFlowVersionRequest extends Request {
         }
 
         /**
-         * <p>The flow code. View the flow code in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Builder</a> console.</p>
+         * <p>The flow code. You can view the flow code in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -163,7 +163,10 @@ public class OfflineFlowVersionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The content of the returned data.</p>
+         * <p>The returned data.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         public Builder response(java.util.Map<String, ?> response) {
             this.response = response;
@@ -171,7 +174,7 @@ public class OfflineFlowVersionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation is successful. Valid values:</p>
+         * <p>Specifies whether the operation is successful. Valid values:</p>
          * <ul>
          * <li><p>true: Successful.</p>
          * </li>

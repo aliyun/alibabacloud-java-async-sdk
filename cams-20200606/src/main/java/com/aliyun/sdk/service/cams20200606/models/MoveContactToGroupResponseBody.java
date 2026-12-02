@@ -119,7 +119,7 @@ public class MoveContactToGroupResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details about the access denial. This field is returned only when RAM authentication fails.</p>
+         * <p>The details of the access denial. This field is returned only when RAM authentication fails.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -130,9 +130,9 @@ public class MoveContactToGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request status code.</p>
+         * <p>The status code of the request.</p>
          * <ul>
-         * <li><p>OK indicates that the request was successful.</p>
+         * <li><p>A value of OK indicates that the request is successful.</p>
          * </li>
          * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
          * </li>
@@ -148,6 +148,9 @@ public class MoveContactToGroupResponseBody extends TeaModel {
 
         /**
          * <p>The returned object.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         public Builder data(java.util.Map<String, ?> data) {
             this.data = data;
@@ -155,10 +158,10 @@ public class MoveContactToGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message returned with the result.</p>
+         * <p>The message returned in the response.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample value.</p>
+         * <p>Example value</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -166,10 +169,10 @@ public class MoveContactToGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique request ID.</p>
+         * <p>The unique ID of the request.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample value.</p>
+         * <p>Example value</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -177,9 +180,9 @@ public class MoveContactToGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful.</p>
+         * <p>Indicates whether the call is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The call was successful.</li>
+         * <li><strong>true</strong>: The call is successful.</li>
          * <li><strong>false</strong>: The call failed.</li>
          * </ul>
          * 

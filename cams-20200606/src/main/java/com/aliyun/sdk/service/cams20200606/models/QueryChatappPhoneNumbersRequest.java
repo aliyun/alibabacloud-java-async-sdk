@@ -141,7 +141,7 @@ public class QueryChatappPhoneNumbersRequest extends Request {
         }
 
         /**
-         * <p>The ISV verification code, used to verify whether a sub-account is authorized by an ISV.</p>
+         * <p>The ISV verification code used to verify whether the RAM user is authorized by the ISV.</p>
          * 
          * <strong>example:</strong>
          * <p>aksik93kdkkxmwol9****</p>

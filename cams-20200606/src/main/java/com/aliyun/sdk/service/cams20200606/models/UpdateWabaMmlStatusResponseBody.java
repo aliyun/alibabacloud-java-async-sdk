@@ -119,7 +119,7 @@ public class UpdateWabaMmlStatusResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details about the access denial.</p>
+         * <p>The detailed reason for access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -132,14 +132,14 @@ public class UpdateWabaMmlStatusResponseBody extends TeaModel {
         /**
          * <p>The request status code.</p>
          * <ul>
-         * <li><p>OK indicates that the request was successful.</p>
+         * <li><p>A value of OK indicates that the request is successful.</p>
          * </li>
          * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
          * </li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Example value</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -150,7 +150,7 @@ public class UpdateWabaMmlStatusResponseBody extends TeaModel {
          * <p>The error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>Example value</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -172,7 +172,7 @@ public class UpdateWabaMmlStatusResponseBody extends TeaModel {
          * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Example value</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -180,11 +180,11 @@ public class UpdateWabaMmlStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation was successful. Valid values:</p>
+         * <p>Specifies whether the operation is successful. Valid values:</p>
          * <ul>
-         * <li><p>true: Successful.</p>
+         * <li><p>true: The operation is successful.</p>
          * </li>
-         * <li><p>false: Failed.</p>
+         * <li><p>false: The operation fails.</p>
          * </li>
          * </ul>
          * 

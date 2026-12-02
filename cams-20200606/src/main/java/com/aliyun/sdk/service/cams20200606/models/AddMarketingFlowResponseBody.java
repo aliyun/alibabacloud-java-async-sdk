@@ -119,7 +119,7 @@ public class AddMarketingFlowResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the access denial.</p>
+         * <p>The access denial details.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -133,7 +133,7 @@ public class AddMarketingFlowResponseBody extends TeaModel {
          * <p>The status code.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Sample value</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -144,7 +144,7 @@ public class AddMarketingFlowResponseBody extends TeaModel {
          * <p>The returned data.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Sample value</p>
          */
         public Builder data(String data) {
             this.data = data;
@@ -152,10 +152,10 @@ public class AddMarketingFlowResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message returned for the result.</p>
+         * <p>The message returned in the response.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值</p>
+         * <p>Sample value</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -166,7 +166,7 @@ public class AddMarketingFlowResponseBody extends TeaModel {
          * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值</p>
+         * <p>Sample value</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

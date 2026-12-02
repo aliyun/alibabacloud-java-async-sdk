@@ -115,7 +115,7 @@ public class DeleteMarketingFlowRequest extends Request {
         } 
 
         /**
-         * <p>The activity code. You can use the system-generated code or modify it to use a custom code.</p>
+         * <p>The campaign code. You can use the system-generated code or modify it to use a custom code.</p>
          * 
          * <strong>example:</strong>
          * <p>1111</p>
@@ -127,10 +127,10 @@ public class DeleteMarketingFlowRequest extends Request {
         }
 
         /**
-         * <p>The activity ID (deprecated).</p>
+         * <p>The campaign ID. This parameter is deprecated.</p>
          * 
          * <strong>example:</strong>
-         * <p>已弃用</p>
+         * <p>Deprecated</p>
          */
         public Builder activityId(String activityId) {
             this.putQueryParameter("ActivityId", activityId);

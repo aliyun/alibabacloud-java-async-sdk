@@ -206,7 +206,7 @@ public class UpdateContactByIdRequest extends Request {
          * <p>The business code.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample value.</p>
+         * <p>Example value</p>
          */
         public Builder bizCode(String bizCode) {
             this.putQueryParameter("BizCode", bizCode);
@@ -215,7 +215,7 @@ public class UpdateContactByIdRequest extends Request {
         }
 
         /**
-         * <p>The business extension information. Default value: an empty collection.</p>
+         * <p>The extended business information. Default value: an empty set.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -232,7 +232,7 @@ public class UpdateContactByIdRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample value sample value.</p>
+         * <p>Example value</p>
          */
         public Builder contactDetails(String contactDetails) {
             this.putQueryParameter("ContactDetails", contactDetails);
@@ -245,7 +245,7 @@ public class UpdateContactByIdRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample value sample value sample value.</p>
+         * <p>Example value</p>
          */
         public Builder contactId(String contactId) {
             this.putQueryParameter("ContactId", contactId);
@@ -258,7 +258,7 @@ public class UpdateContactByIdRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample value sample value.</p>
+         * <p>Example value</p>
          */
         public Builder contactName(String contactName) {
             this.putQueryParameter("ContactName", contactName);
@@ -271,7 +271,7 @@ public class UpdateContactByIdRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample value sample value.</p>
+         * <p>Example value</p>
          */
         public Builder country(String country) {
             this.putQueryParameter("Country", country);
@@ -283,7 +283,7 @@ public class UpdateContactByIdRequest extends Request {
          * <p>The email address.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample value.</p>
+         * <p>Example value</p>
          */
         public Builder email(String email) {
             this.putQueryParameter("Email", email);

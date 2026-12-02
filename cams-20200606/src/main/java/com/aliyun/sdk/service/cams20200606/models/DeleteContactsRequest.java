@@ -208,7 +208,7 @@ public class DeleteContactsRequest extends Request {
         }
 
         /**
-         * <p>The contact name.</p>
+         * <p>The name of the contact.</p>
          * 
          * <strong>example:</strong>
          * <p>hahaha</p>

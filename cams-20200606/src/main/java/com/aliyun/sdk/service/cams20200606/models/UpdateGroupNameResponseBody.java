@@ -119,10 +119,10 @@ public class UpdateGroupNameResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details about the access denial.</p>
+         * <p>The details of the access denial.</p>
          * 
          * <strong>example:</strong>
-         * <p>None.</p>
+         * <p>None</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -131,11 +131,15 @@ public class UpdateGroupNameResponseBody extends TeaModel {
 
         /**
          * <p>The request status code. Valid values:</p>
-         * <p>OK: The request was successful.</p>
-         * <p>For other error codes, see the error code list.</p>
+         * <ul>
+         * <li><p>OK: The request is successful.</p>
+         * </li>
+         * <li><p>Other error codes: For more information, see Error codes.</p>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
-         * <p>Sample value sample value.</p>
+         * <p>Example value</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -146,7 +150,7 @@ public class UpdateGroupNameResponseBody extends TeaModel {
          * <p>The returned data object.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample value sample value.</p>
+         * <p>Example value</p>
          */
         public Builder data(String data) {
             this.data = data;
@@ -157,7 +161,7 @@ public class UpdateGroupNameResponseBody extends TeaModel {
          * <p>The error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample value sample value.</p>
+         * <p>Example value</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -168,7 +172,7 @@ public class UpdateGroupNameResponseBody extends TeaModel {
          * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample value sample value.</p>
+         * <p>Example value</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -176,7 +180,7 @@ public class UpdateGroupNameResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation was successful. Valid values:</p>
+         * <p>Indicates whether the operation is successful. Valid values:</p>
          * <ul>
          * <li><p>true: Successful.</p>
          * </li>

@@ -180,7 +180,7 @@ public class SyncMessengerSubscriptionTokenRequest extends Request {
         }
 
         /**
-         * <p>The PageId of Messenger.</p>
+         * <p>The page ID of Messenger.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

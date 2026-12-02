@@ -142,7 +142,7 @@ public class AddAddressRecoverSuspendRequest extends Request {
          * <p>The customer space ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>Example value example value example value</p>
          */
         public Builder custSpaceId(String custSpaceId) {
             this.putQueryParameter("CustSpaceId", custSpaceId);
@@ -163,7 +163,7 @@ public class AddAddressRecoverSuspendRequest extends Request {
          * <p>The request type.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值</p>
+         * <p>Example value</p>
          */
         public Builder requestType(String requestType) {
             this.putQueryParameter("RequestType", requestType);
@@ -288,10 +288,10 @@ public class AddAddressRecoverSuspendRequest extends Request {
             } 
 
             /**
-             * <p>The reason for the request.</p>
+             * <p>The reason for the application.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值示例值</p>
+             * <p>Example value example value example value</p>
              */
             public Builder applyReason(String applyReason) {
                 this.applyReason = applyReason;
@@ -299,7 +299,7 @@ public class AddAddressRecoverSuspendRequest extends Request {
             }
 
             /**
-             * <p>The list of destination countries for messages.</p>
+             * <p>The list of countries for the message destination.</p>
              */
             public Builder messageDestinationCountry(java.util.List<String> messageDestinationCountry) {
                 this.messageDestinationCountry = messageDestinationCountry;
@@ -307,7 +307,7 @@ public class AddAddressRecoverSuspendRequest extends Request {
             }
 
             /**
-             * <p>The list of international destination countries for messages.</p>
+             * <p>The list of international countries for the message destination.</p>
              */
             public Builder messageDestinationInternationalCountry(java.util.List<String> messageDestinationInternationalCountry) {
                 this.messageDestinationInternationalCountry = messageDestinationInternationalCountry;
@@ -318,7 +318,7 @@ public class AddAddressRecoverSuspendRequest extends Request {
              * <p>The recovery date in YYYY-MM-DD format.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值</p>
+             * <p>Example value example value</p>
              */
             public Builder recoveryDate(String recoveryDate) {
                 this.recoveryDate = recoveryDate;
@@ -329,7 +329,7 @@ public class AddAddressRecoverSuspendRequest extends Request {
              * <p>The suspension date in YYYY-MM-DD format.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值</p>
+             * <p>Example value example value</p>
              */
             public Builder suspensionDate(String suspensionDate) {
                 this.suspensionDate = suspensionDate;

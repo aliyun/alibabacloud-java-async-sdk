@@ -174,7 +174,7 @@ public class ListMessengerSubscriptionTokenRequest extends Request {
         } 
 
         /**
-         * <p>The SpaceId or instance ID of the ISV sub-customer, which is the channel ID. You can view it on the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a> page.</p>
+         * <p>The SpaceId or instance ID of the ISV sub-customer. This is the channel ID, which can be viewed on the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a> page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -199,7 +199,7 @@ public class ListMessengerSubscriptionTokenRequest extends Request {
         }
 
         /**
-         * <p>The number of items to query. Valid values: 1 to 1000.</p>
+         * <p>The number of entries to query. Valid values: 1 to 1000.</p>
          * 
          * <strong>example:</strong>
          * <p>67</p>
@@ -220,7 +220,7 @@ public class ListMessengerSubscriptionTokenRequest extends Request {
         }
 
         /**
-         * <p>The page ID of Messenger.</p>
+         * <p>The Page ID of Messenger.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

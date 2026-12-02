@@ -117,6 +117,9 @@ public class CheckDirectSendMessageSampleRequest extends Request {
 
         /**
          * <p>The message body of the interactive type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;type&quot;: &quot;cta_url&quot;, &quot;header&quot;: { &quot;type&quot;: &quot;text&quot;,&quot;text&quot;: &quot;Order Update&quot;}, &quot;body&quot;: { &quot;text&quot;: &quot;Your order is ready.&quot;}, &quot;action&quot;: { &quot;name&quot;: &quot;cta_url&quot;, &quot;parameters&quot;: { &quot;display_text&quot;: &quot;View Order&quot;,&quot;url&quot;: &quot;<a href="https://example.com">https://example.com</a>&quot;  } } }</p>
          */
         public Builder interactive(java.util.Map<String, ?> interactive) {
             String interactiveShrink = shrink(interactive, "Interactive", "json");

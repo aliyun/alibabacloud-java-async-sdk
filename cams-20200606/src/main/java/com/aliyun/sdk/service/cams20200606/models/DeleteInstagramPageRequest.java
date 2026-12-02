@@ -121,7 +121,7 @@ public class DeleteInstagramPageRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample value.</p>
+         * <p>Sample value</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -139,7 +139,7 @@ public class DeleteInstagramPageRequest extends Request {
         }
 
         /**
-         * <p>The PageId of the Messenger page.</p>
+         * <p>The Messenger page ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

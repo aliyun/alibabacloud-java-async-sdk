@@ -127,7 +127,7 @@ public class QueryChatappBindWabaRequest extends Request {
         }
 
         /**
-         * <p>The ISV verification code, used to verify whether the sub-account is authorized by the ISV.</p>
+         * <p>The ISV verification code used to verify whether the sub-account is authorized by the ISV.</p>
          * 
          * <strong>example:</strong>
          * <p>aksik93kdkkxmwol9****</p>

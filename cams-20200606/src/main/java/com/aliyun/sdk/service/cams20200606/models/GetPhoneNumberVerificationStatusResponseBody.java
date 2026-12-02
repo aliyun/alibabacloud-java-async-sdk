@@ -119,7 +119,7 @@ public class GetPhoneNumberVerificationStatusResponseBody extends TeaModel {
         /**
          * <p>The request status code.</p>
          * <ul>
-         * <li><p>OK: The request was successful.</p>
+         * <li><p>OK: The request is successful.</p>
          * </li>
          * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
          * </li>
@@ -262,7 +262,7 @@ public class GetPhoneNumberVerificationStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The phone number.</p>
+             * <p>The mobile phone number.</p>
              * 
              * <strong>example:</strong>
              * <p>861390000****</p>

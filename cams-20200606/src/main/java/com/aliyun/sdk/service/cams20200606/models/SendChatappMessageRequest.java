@@ -1161,6 +1161,12 @@ public class SendChatappMessageRequest extends Request {
 
         /**
          * <p>The collection of template parameters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *   &quot;param1&quot;: &quot;value1&quot;,
+         *   &quot;param2&quot;: &quot;value2&quot;
+         * }</p>
          */
         public Builder templateParams(java.util.Map<String, String> templateParams) {
             String templateParamsShrink = shrink(templateParams, "TemplateParams", "json");
@@ -1318,6 +1324,11 @@ public class SendChatappMessageRequest extends Request {
 
             /**
              * <p>The collection of Flow default parameters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{
+             *   &quot;name&quot;: &quot;name&quot;
+             * }</p>
              */
             public Builder flowActionData(java.util.Map<String, ?> flowActionData) {
                 this.flowActionData = flowActionData;

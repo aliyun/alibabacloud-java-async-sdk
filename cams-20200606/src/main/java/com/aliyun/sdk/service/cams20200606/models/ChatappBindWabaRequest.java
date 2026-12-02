@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class ChatappBindWabaRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Currency")
+    private String currency;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("OwnerId")
     private Long ownerId;
 
@@ -36,6 +40,7 @@ public class ChatappBindWabaRequest extends Request {
 
     private ChatappBindWabaRequest(Builder builder) {
         super(builder);
+        this.currency = builder.currency;
         this.ownerId = builder.ownerId;
         this.resourceOwnerAccount = builder.resourceOwnerAccount;
         this.resourceOwnerId = builder.resourceOwnerId;
@@ -53,6 +58,13 @@ public class ChatappBindWabaRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return currency
+     */
+    public String getCurrency() {
+        return this.currency;
     }
 
     /**
@@ -84,6 +96,7 @@ public class ChatappBindWabaRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<ChatappBindWabaRequest, Builder> {
+        private String currency; 
         private Long ownerId; 
         private String resourceOwnerAccount; 
         private Long resourceOwnerId; 
@@ -95,11 +108,24 @@ public class ChatappBindWabaRequest extends Request {
 
         private Builder(ChatappBindWabaRequest request) {
             super(request);
+            this.currency = request.currency;
             this.ownerId = request.ownerId;
             this.resourceOwnerAccount = request.resourceOwnerAccount;
             this.resourceOwnerId = request.resourceOwnerId;
             this.wabaId = request.wabaId;
         } 
+
+        /**
+         * <p>The currency type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Sample value</p>
+         */
+        public Builder currency(String currency) {
+            this.putQueryParameter("Currency", currency);
+            this.currency = currency;
+            return this;
+        }
 
         /**
          * OwnerId.

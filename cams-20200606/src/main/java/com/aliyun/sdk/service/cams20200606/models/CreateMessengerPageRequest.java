@@ -173,7 +173,7 @@ public class CreateMessengerPageRequest extends Request {
         }
 
         /**
-         * <p>The authorization code obtained after the embedded authorization is completed.</p>
+         * <p>The authorization code obtained after the embedding process is completed.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -186,7 +186,7 @@ public class CreateMessengerPageRequest extends Request {
         }
 
         /**
-         * <p>The Business platform ID.</p>
+         * <p>The ID of the Business platform.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -199,7 +199,7 @@ public class CreateMessengerPageRequest extends Request {
         }
 
         /**
-         * <p>The SpaceId of the ISV sub-customer or the instance ID of the direct customer.</p>
+         * <p>The space ID of the ISV sub-customer or the instance ID of the direct customer.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -221,7 +221,7 @@ public class CreateMessengerPageRequest extends Request {
         }
 
         /**
-         * <p>The PageId of the messenger.</p>
+         * <p>The Page ID of the Messenger.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -119,7 +119,7 @@ public class AddAddressRecoverSuspendResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the access denial.</p>
+         * <p>The access denial details.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -133,7 +133,7 @@ public class AddAddressRecoverSuspendResponseBody extends TeaModel {
          * <p>The status code.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Example value example value</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -144,7 +144,7 @@ public class AddAddressRecoverSuspendResponseBody extends TeaModel {
          * <p>The returned data.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值</p>
+         * <p>Example value</p>
          */
         public Builder data(java.util.Map<String, ?> data) {
             this.data = data;
@@ -152,10 +152,10 @@ public class AddAddressRecoverSuspendResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message. If the request succeeds, a success message is returned. If the request fails, the failure reason is returned.</p>
+         * <p>The returned message. If the request is successful, a success message is returned. If the request fails, the cause of the failure is returned.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Example value example value</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -166,7 +166,7 @@ public class AddAddressRecoverSuspendResponseBody extends TeaModel {
          * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>Example value example value example value</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -174,7 +174,7 @@ public class AddAddressRecoverSuspendResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation was successful. Valid values: true: The operation was successful. false: The operation failed.</p>
+         * <p>Indicates whether the operation is successful. A value of true indicates success. A value of false indicates failure.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

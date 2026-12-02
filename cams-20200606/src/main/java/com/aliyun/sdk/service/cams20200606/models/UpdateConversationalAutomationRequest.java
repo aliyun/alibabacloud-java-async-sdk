@@ -203,7 +203,7 @@ public class UpdateConversationalAutomationRequest extends Request {
         }
 
         /**
-         * <p>The business phone number.</p>
+         * <p>The merchant phone number.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -216,7 +216,7 @@ public class UpdateConversationalAutomationRequest extends Request {
         }
 
         /**
-         * <p>The list of conversation starters.</p>
+         * <p>The list of prompts.</p>
          */
         public Builder prompts(java.util.List<String> prompts) {
             String promptsShrink = shrink(prompts, "Prompts", "json");
@@ -303,7 +303,7 @@ public class UpdateConversationalAutomationRequest extends Request {
             } 
 
             /**
-             * <p>The command description.</p>
+             * <p>The description of the command.</p>
              * 
              * <strong>example:</strong>
              * <p>Command 1</p>
@@ -314,7 +314,7 @@ public class UpdateConversationalAutomationRequest extends Request {
             }
 
             /**
-             * <p>The command name.</p>
+             * <p>The name of the command.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>

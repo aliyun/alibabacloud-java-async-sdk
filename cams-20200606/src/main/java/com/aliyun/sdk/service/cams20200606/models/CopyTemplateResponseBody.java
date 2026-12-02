@@ -119,10 +119,10 @@ public class CopyTemplateResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details about the access denial.</p>
+         * <p>The access denial details.</p>
          * 
          * <strong>example:</strong>
-         * <p>无</p>
+         * <p>None</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -133,7 +133,7 @@ public class CopyTemplateResponseBody extends TeaModel {
          * <p>The status code.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Example value</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -152,7 +152,7 @@ public class CopyTemplateResponseBody extends TeaModel {
          * <p>The returned message.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值</p>
+         * <p>Example value</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -163,7 +163,7 @@ public class CopyTemplateResponseBody extends TeaModel {
          * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Example value</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -260,7 +260,7 @@ public class CopyTemplateResponseBody extends TeaModel {
              * <p>The template code.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值</p>
+             * <p>Example value</p>
              */
             public Builder sceneTemplateCode(String sceneTemplateCode) {
                 this.sceneTemplateCode = sceneTemplateCode;
@@ -271,7 +271,7 @@ public class CopyTemplateResponseBody extends TeaModel {
              * <p>The template name.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值示例值</p>
+             * <p>Example value</p>
              */
             public Builder sceneTemplateName(String sceneTemplateName) {
                 this.sceneTemplateName = sceneTemplateName;
@@ -282,7 +282,7 @@ public class CopyTemplateResponseBody extends TeaModel {
              * <p>The WhatsApp category.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值</p>
+             * <p>Example value</p>
              */
             public Builder whatsappCatagory(String whatsappCatagory) {
                 this.whatsappCatagory = whatsappCatagory;

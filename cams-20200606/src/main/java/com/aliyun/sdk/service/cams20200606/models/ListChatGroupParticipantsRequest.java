@@ -160,7 +160,7 @@ public class ListChatGroupParticipantsRequest extends Request {
         } 
 
         /**
-         * <p>The business phone number. You can view the business phone number by calling the <a href="https://help.aliyun.com/document_detail/2932629.html">ListChatGroup</a> operation.</p>
+         * <p>The business number. You can call the <a href="https://api.aliyun.com/document/cams/2020-06-06/ListChatGroup">ListChatGroup</a> operation to query the business number.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -178,7 +178,7 @@ public class ListChatGroupParticipantsRequest extends Request {
          * <li><strong>WHATSAPP</strong></li>
          * </ul>
          * <blockquote>
-         * <p>Only the WhatsApp channel type is supported.</p>
+         * <p>Only the WhatsApp channel type is currently supported.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -191,7 +191,7 @@ public class ListChatGroupParticipantsRequest extends Request {
         }
 
         /**
-         * <p>The space ID of the ISV sub-customer, which is also the instance ID. This is the channel ID, which can be viewed on the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a> page.</p>
+         * <p>The space ID or instance ID of the ISV sub-customer. This is the channel ID. You can view it on the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channels Management</a> page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -204,7 +204,7 @@ public class ListChatGroupParticipantsRequest extends Request {
         }
 
         /**
-         * <p>The group ID. You can view the group ID by calling the <a href="https://help.aliyun.com/document_detail/2932629.html">ListChatGroup</a> operation.</p>
+         * <p>The group ID. You can call the <a href="https://api.aliyun.com/document/cams/2020-06-06/ListChatGroup">ListChatGroup</a> operation to query the group ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

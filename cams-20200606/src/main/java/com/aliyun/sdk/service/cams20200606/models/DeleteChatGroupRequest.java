@@ -146,7 +146,7 @@ public class DeleteChatGroupRequest extends Request {
         } 
 
         /**
-         * <p>The business phone number.</p>
+         * <p>The business number.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -164,7 +164,7 @@ public class DeleteChatGroupRequest extends Request {
          * <li><strong>WHATSAPP</strong></li>
          * </ul>
          * <blockquote>
-         * <p>Only the WhatsApp channel type is supported.</p>
+         * <p>Currently, only WhatsApp channel messages are supported.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -177,7 +177,7 @@ public class DeleteChatGroupRequest extends Request {
         }
 
         /**
-         * <p>The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view it on the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a> page.</p>
+         * <p>The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view the channel ID on the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a> page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

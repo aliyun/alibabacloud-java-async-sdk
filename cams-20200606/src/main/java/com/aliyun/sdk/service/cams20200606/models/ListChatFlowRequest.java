@@ -267,7 +267,7 @@ public class ListChatFlowRequest extends Request {
         }
 
         /**
-         * <p>The business extension information. Default value: an empty collection.</p>
+         * <p>The business extension information. Default value: an empty set.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -283,7 +283,7 @@ public class ListChatFlowRequest extends Request {
          * <p>flowCode</p>
          * 
          * <strong>example:</strong>
-         * <p>SampleValueSampleValue</p>
+         * <p>Example value</p>
          */
         public Builder flowCode(String flowCode) {
             this.putQueryParameter("FlowCode", flowCode);
@@ -295,7 +295,7 @@ public class ListChatFlowRequest extends Request {
          * <p>The flow status.</p>
          * 
          * <strong>example:</strong>
-         * <p>SampleValueSampleValue</p>
+         * <p>Example value</p>
          */
         public Builder flowStatus(String flowStatus) {
             this.putQueryParameter("FlowStatus", flowStatus);
@@ -323,7 +323,7 @@ public class ListChatFlowRequest extends Request {
         }
 
         /**
-         * <p>The search keyword. This parameter is used for fuzzy match of flow names.</p>
+         * <p>The search keyword. This parameter is used to perform a fuzzy match on flow names.</p>
          * 
          * <strong>example:</strong>
          * <p>LLM</p>
@@ -371,7 +371,7 @@ public class ListChatFlowRequest extends Request {
          * <p>The phone number.</p>
          * 
          * <strong>example:</strong>
-         * <p>SampleValue</p>
+         * <p>Example value</p>
          */
         public Builder phoneNumber(String phoneNumber) {
             this.putQueryParameter("PhoneNumber", phoneNumber);
@@ -431,7 +431,7 @@ public class ListChatFlowRequest extends Request {
          * <p>The title.</p>
          * 
          * <strong>example:</strong>
-         * <p>SampleValueSampleValue</p>
+         * <p>Example value</p>
          */
         public Builder title(String title) {
             this.putQueryParameter("Title", title);

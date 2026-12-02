@@ -33,13 +33,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <blockquote>
-     * <p>Notice: The feature of creating IM groups through API operations is a Meta closed beta feature. Contact your account manager to apply for whitelist access.</notice></p>
-     * </blockquote>
+     * <p><notice>The feature to create an IM group by calling API operations is available only to customers with an official Meta business account (OBA).</notice></p>
      * <ul>
-     * <li>You can call this operation to create an IM group. Currently, you can only create IM groups by calling API operations.</li>
-     * <li>After the group is created, you can call the <a href="https://help.aliyun.com/document_detail/3019211.html">AddChatGroupInviteLink</a> operation to add an invitation link and invite members to the IM group.</li>
-     * <li>For groups whose channel type is WhatsApp, the maximum number of members is 8.</li>
+     * <li>You can obtain your OBA information from the <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/groups">Meta official documentation</a>.</li>
+     * <li>You can call this operation to create an IM group. Currently, you can create an IM group only by calling API operations.</li>
+     * <li>After the group is created, you can call the <a href="https://help.aliyun.com/document_detail/3019211.html">AddChatGroupInviteLink</a> operation to add an invitation link and invite members to join the IM group.</li>
+     * <li>For a group whose channel type is WhatsApp, the maximum number of members is 8.</li>
      * </ul>
      * 
      * @param request the request parameters of AddChatGroup  AddChatGroupRequest
@@ -49,12 +48,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p><notice>The feature to add an IM group invite link through the API is a Meta beta feature. Contact your account manager to request allowlist access.</notice></p>
+     * <p><notice>The feature of adding an IM group invitation link through the API is a Meta beta feature. Contact your account manager to apply for whitelist access.</notice></p>
      * <ul>
      * <li>Before calling this API operation, make sure that you have created an IM group.</li>
-     * <li>If you have not created an IM group, you can call the <a href="https://help.aliyun.com/document_detail/2998429.html">AddChatGroup</a> operation to create one.</li>
-     * <li>After calling this API operation to add an IM group invite link, you can use the link to invite members to the IM group.</li>
-     * <li>Currently, members can only join an IM group by using an invite link.</li>
+     * <li>If you do not have an IM group, you can call the <a href="https://help.aliyun.com/document_detail/2998429.html">AddChatGroup</a> API operation to create one.</li>
+     * <li>After you call this API operation to generate an IM group invitation link, you can use the link to invite members to the IM group.</li>
+     * <li>Currently, members can only join an IM group by using an invitation link.</li>
      * <li>The maximum number of members in a group with the WhatsApp channel type is 8.</li>
      * </ul>
      * 
@@ -80,7 +79,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>After you submit the users of a custom audience to Meta, Meta discards the matching data if fewer than 100 users are successfully matched. This prevents the submitted phone numbers from being compared with tokens to establish direct relationships. You can pass up to 10,000 user records in a single request.</p>
+     * <p>After the users in the added custom audience are submitted to Meta, Meta discards the matching data if the number of successfully matched users is less than 100. This prevents the submitted phone numbers from being compared with tokens to establish direct relationships. You can pass up to 10,000 user data records at a time in a single request.</p>
      * 
      * @param request the request parameters of AddCustomAudienceUser  AddCustomAudienceUserRequest
      * @return AddCustomAudienceUserResponse
@@ -131,7 +130,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The queries per second (QPS) limit for a single user is 10. If you exceed this limit, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</p>
+     * <p>The rate limit for this API operation is 10 queries per second (QPS) per user. Exceeding this limit triggers throttling, which may affect your services. Call this API operation at a reasonable frequency.</p>
      * 
      * @param request the request parameters of ChatappBindWaba  ChatappBindWabaRequest
      * @return ChatappBindWabaResponse
@@ -140,7 +139,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The queries per second (QPS) limit for this operation is 10 calls per second per user. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation at an appropriate frequency.</p>
+     * <p>The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</p>
      * 
      * @param request the request parameters of ChatappMigrationRegister  ChatappMigrationRegisterRequest
      * @return ChatappMigrationRegisterResponse
@@ -176,7 +175,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The China-specific QPS limit for this API is 10 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</p>
+     * <p>The single-user QPS limit for this API operation is 10 requests per second. If you exceed the limit, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.</p>
      * 
      * @param request the request parameters of ChatappSyncPhoneNumber  ChatappSyncPhoneNumberRequest
      * @return ChatappSyncPhoneNumberResponse
@@ -207,8 +206,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can create a flow by calling this operation or manually create a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console.</li>
-     * <li>After you create a flow, you can refer to <a href="https://help.aliyun.com/document_detail/2836818.html">Flow Editor component description</a> to orchestrate the canvas.</li>
+     * <li>You can use this operation to create a flow, or manually create a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> interface.</li>
+     * <li>After creating a flow, refer to <a href="https://help.aliyun.com/document_detail/2836818.html">Flow Editor component description</a> for canvas orchestration.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateChatFlow  CreateChatFlowRequest
@@ -219,9 +218,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to create and import a flow, or manually create and import a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow orchestration</a> console.</li>
-     * <li>Before calling this operation, make sure you have exported flow DSL data.</li>
-     * <li>If you do not have exported flow DSL data, go to the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow orchestration</a> console, click a flow name to open the canvas orchestration page, arrange canvas components, save the flow, and export it as a JSON data file.</li>
+     * <li>You can call this operation to create and import a flow, or manually create and import a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a>.</li>
+     * <li>Before calling this operation, ensure that you have the exported flow DSL data.</li>
+     * <li>If you do not have the exported flow DSL data, click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> to go to the canvas orchestration interface, orchestrate the canvas components, save the flow, and then export it as a JSON data file.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateChatFlowByImport  CreateChatFlowByImportRequest
@@ -232,10 +231,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>To update a flow log setting by using an API, you must first create a flow log setting. After the setting is created, you can call the <a href="https://help.aliyun.com/document_detail/2937212.html">ReadChatFlowLogSetting</a> operation to view the flow log setting information, and then call the <a href="https://help.aliyun.com/document_detail/2937210.html">UpdateChatFlowLogSetting</a> operation to update the flow log setting.</li>
-     * <li>If you do not need to update the flow log setting by using an API, you can manually update the flow log information in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Flow Editor</strong></a> &gt; <strong>Settings</strong> &gt; <strong>Log</strong> page.</li>
-     * <li>Before calling this operation, make sure that you have a successfully created flow.</li>
-     * <li>If you do not have a successfully created flow, you can manually create a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> page or call the <a href="https://help.aliyun.com/document_detail/2937204.html">CreateChatFlow</a> operation to create a flow.</li>
+     * <li>To update chat flow log settings by calling API operations, you must first create the log settings. After the log settings are created, you can call the <a href="https://api.aliyun.com/document/cams/2020-06-06/ReadChatFlowLogSetting">ReadChatFlowLogSetting</a> operation to query the log settings, and then call the <a href="https://help.aliyun.com/document_detail/2937210.html">UpdateChatFlowLogSetting</a> operation to update the log settings.</li>
+     * <li>If you do not need to update chat flow log settings by calling API operations, you can manually update the log settings by choosing <strong>Settings</strong> &gt; <strong>Log</strong> in <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Chat Flow Builder</strong></a>.</li>
+     * <li>Before you call this operation, make sure that a chat flow is created.</li>
+     * <li>If no chat flow is created, you can manually create a chat flow in <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Chat Flow Builder</a> or call the <a href="https://help.aliyun.com/document_detail/2937204.html">CreateChatFlow</a> operation to create a chat flow.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateChatFlowLogSetting  CreateChatFlowLogSettingRequest
@@ -255,7 +254,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <h3>QPS limit</h3>
-     * <p>The QPS limit for a single user calling this API operation is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</p>
+     * <p>The QPS limit for a single user calling this API operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</p>
      * <h3>Status changes</h3>
      * <p>You can listen for template status and quality changes by using MNS or HTTP. For more information, see <a href="https://help.aliyun.com/document_detail/421545.html">Message receipts</a>.</p>
      * 
@@ -282,9 +281,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to create a new flow version, or click a flow name on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow editor</a> page to enter the canvas orchestration page and manually copy a new flow version.</li>
-     * <li>Before calling this operation, make sure that you have a successfully created flow.</li>
-     * <li>If you do not have a successfully created flow, you can manually create a flow on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow editor</a> page or create a flow by calling the <a href="https://help.aliyun.com/document_detail/2937204.html">CreateChatFlow</a> operation.</li>
+     * <li>You can call this operation to create a new flow version. Alternatively, you can go to the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> page, click the flow name to go to the canvas orchestration page, and manually copy a new flow version.</li>
+     * <li>Before calling this operation, ensure that you have created a flow.</li>
+     * <li>If you have not created a flow, you can manually create one on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> page or call the <a href="https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlow">CreateChatFlow</a> operation.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateFlowVersion  CreateFlowVersionRequest
@@ -337,8 +336,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to delete a flow, or manually delete a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow editor</a>.</li>
-     * <li>Before deleting a flow, make sure the flow status is offline.</li>
+     * <li>You can call this operation to delete a flow, or manually delete it in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a>.</li>
+     * <li>Before deleting a flow, make sure that the flow is offline.</li>
      * <li>A deleted flow cannot be recovered. Proceed with caution.</li>
      * </ul>
      * 
@@ -349,13 +348,11 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <blockquote>
-     * <p>Notice: The API-based IM group deletion feature is a Meta beta feature. Contact your account manager to apply for access.</p>
-     * </blockquote>
+     * <p><notice>The feature to delete an IM group by calling an API operation is in the closed beta phase of Meta. Contact your account manager to apply for whitelist access.</notice></p>
      * <ul>
-     * <li>Before calling this operation, make sure that you have a successfully created IM group.</li>
-     * <li>If you do not have a successfully created IM group, call the <a href="https://help.aliyun.com/document_detail/2998429.html">AddChatGroup</a> operation to create one.</li>
-     * <li>A deleted IM group cannot be recovered. Proceed with caution.</li>
+     * <li>Before calling this operation, make sure that you have created an IM group.</li>
+     * <li>If you do not have an IM group, you can call the <a href="https://help.aliyun.com/document_detail/2998429.html">AddChatGroup</a> operation to create one.</li>
+     * <li>An IM group cannot be recovered after it is deleted. Proceed with caution.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteChatGroup  DeleteChatGroupRequest
@@ -366,12 +363,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: The ability to delete IM group invitation links through the API is a Meta beta feature. Contact your account manager to request access.</p>
+     * <p>Notice: The feature to delete an IM group invite link through the API is a Meta beta feature. Contact your account manager to apply for whitelist access.</notice></p>
      * </blockquote>
      * <ul>
-     * <li>Before calling this operation, make sure that the IM group you created already has an IM group invitation link added.</li>
-     * <li>If you do not have an existing IM group, call the <a href="https://help.aliyun.com/document_detail/2998429.html">AddChatGroup</a> and <a href="https://help.aliyun.com/document_detail/3019211.html">AddChatGroupInviteLink</a> operations to create an IM group and add an invitation link.</li>
-     * <li>After you delete an IM group invitation link, the IM group can no longer invite members to join. Proceed with caution.</li>
+     * <li>Before you call this operation, make sure that an IM group invite link has been added to the IM group you created.</li>
+     * <li>If you do not have a successfully created IM group, you can call the <a href="https://help.aliyun.com/document_detail/2998429.html">AddChatGroup</a> and <a href="https://help.aliyun.com/document_detail/3019211.html">AddChatGroupInviteLink</a> operations to create an IM group and add an invite link.</li>
+     * <li>After the IM group invite link is deleted, the IM group cannot invite members. Proceed with caution.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteChatGroupInviteLink  DeleteChatGroupInviteLinkRequest
@@ -382,13 +379,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: 
-     * This operation is a beta feature from Meta. Contact your account manager to add your account to the allowlist before use.</p>
+     * <p>Notice: The feature of removing IM group members through the API is a Meta beta feature. Contact your account manager to request whitelist access.</p>
      * </blockquote>
      * <ul>
-     * <li>This operation requires an existing IM group that members have joined via an invitation link.</li>
-     * <li>To create an IM group and add an invitation link, call the <a href="https://help.aliyun.com/document_detail/2998429.html">AddChatGroup</a> and <a href="https://help.aliyun.com/document_detail/3019211.html">AddChatGroupInviteLink</a> operations.</li>
-     * <li>Removed members no longer receive messages from the group. Use this operation with caution.</li>
+     * <li>Before calling this API operation, make sure that an IM group invite link has been added to the created IM group and members have joined the group through the link.</li>
+     * <li>If you do not have a created IM group, you can call the <a href="https://help.aliyun.com/document_detail/2998429.html">AddChatGroup</a> and <a href="https://help.aliyun.com/document_detail/3019211.html">AddChatGroupInviteLink</a> operations to create an IM group and add an invite link.</li>
+     * <li>After a member is removed from an IM group, the member no longer receives any messages from the group. Proceed with caution.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteChatGroupParticipants  DeleteChatGroupParticipantsRequest
@@ -420,7 +416,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The single-user QPS limit for this operation is 5 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation appropriately.</p>
+     * <p>The queries per second (QPS) limit per user for this API operation is 5. If you exceed this limit, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</p>
      * 
      * @param request the request parameters of DeleteFlow  DeleteFlowRequest
      * @return DeleteFlowResponse
@@ -430,10 +426,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to delete a flow version, or click a flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow editor</a> to go to the canvas orchestration page and manually delete the flow version.</li>
-     * <li>Before calling this operation, make sure that the flow version is in the offline state and that at least two flow versions exist.</li>
-     * <li>If the flow version is in the online state, click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow editor</a> to go to the canvas orchestration page and manually take the flow version offline, or call the <a href="https://help.aliyun.com/document_detail/2937198.html">OfflineFlowVersion</a> operation to take the flow version offline.</li>
-     * <li>After a flow version is deleted, the canvas flow that you orchestrated cannot be recovered. Proceed with caution.</li>
+     * <li>You can call this operation to delete a flow version, or click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> to go to the canvas orchestration page and manually delete the flow version.</li>
+     * <li>Before calling this operation, ensure that the flow version is offline and that at least two flow versions are available.</li>
+     * <li>If your flow version is online, you can click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> to go to the canvas orchestration page and manually take the flow version offline, or call the <a href="https://api.aliyun.com/document/cams/2020-06-06/OfflineFlowVersion">OfflineFlowVersion</a> operation to take the flow version offline.</li>
+     * <li>After a flow version is deleted, the orchestrated canvas flow cannot be recovered. Proceed with caution.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteFlowVersion  DeleteFlowVersionRequest
@@ -525,12 +521,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to bind a phone number or merchant account ID to a flow, or manually bind them in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Flow Builder</strong></a> &gt; <strong>Settings</strong> page.</li>
-     * <li>Before calling this operation, make sure that you have a successfully created flow and a successfully created message channel that corresponds to the flow type.</li>
-     * <li>For the WhatsApp channel type, complete <a href="https://help.aliyun.com/document_detail/172335.html">WABA registration and bindng</a> and <a href="https://help.aliyun.com/document_detail/2656131.html">add a phone number</a>.</li>
-     * <li>For the Messenger channel type, complete <a href="https://help.aliyun.com/document_detail/2837713.html">connecting a public page account</a>.</li>
-     * <li>For the Instagram channel type, complete <a href="https://help.aliyun.com/document_detail/2837720.html">connecting a professional account</a>.
-     * &lt;props=&quot;intl&quot;&gt;- For the Viber channel type, complete <a href="https://help.aliyun.com/document_detail/2807995.html">applying for a service ID</a>.</li>
+     * <li>You can call this operation to associate a phone number or business account ID with a flow. You can also manually bind them on the <strong>Settings</strong> page in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Flow Editor</strong></a>.</li>
+     * <li>Before you call this operation, ensure that you have created a flow and a message channel of the corresponding flow type.</li>
+     * <li>For the WhatsApp channel type, you must have completed <a href="https://help.aliyun.com/document_detail/172335.html">WABA registration and binding</a> and <a href="https://help.aliyun.com/document_detail/2656131.html">added a phone number</a>.</li>
+     * <li>For the Messenger channel type, you must have <a href="https://help.aliyun.com/document_detail/2837713.html">connected a Page account</a>.</li>
+     * <li>For the Instagram channel type, you must have <a href="https://help.aliyun.com/document_detail/2837720.html">connected a professional account</a>.
+     * &lt;props=&quot;intl&quot;&gt;- For the Viber channel type, you must have <a href="https://help.aliyun.com/document_detail/2807995.html">applied for a service account</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of FlowBindPhone  FlowBindPhoneRequest
@@ -541,9 +537,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Call this operation to rebind a phone number or merchant account ID to a flow that already has a binding. You can also manually rebind in <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Flow Builder</strong></a> &gt; <strong>Settings</strong>.</li>
-     * <li>Before calling this operation, make sure that your flow already has a phone number or merchant account ID bound to it.</li>
-     * <li>If you are binding a phone number or merchant account ID to a flow for the first time, use the <a href="https://help.aliyun.com/document_detail/2937190.html">FlowBindPhone</a> operation.</li>
+     * <li>You can call this operation to rebind a phone number or a merchant account ID to a bound flow. You can also manually rebind it on the <strong>Settings</strong> page in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Flow Editor</strong></a>.</li>
+     * <li>Before calling this operation, ensure that the flow you created is bound to a phone number or a merchant account ID.</li>
+     * <li>If you are binding a phone number or a merchant account ID to a flow for the first time, you can call the <a href="https://api.aliyun.com/document/cams/2020-06-06/FlowBindPhone">FlowBindPhone</a> operation.</li>
      * </ul>
      * 
      * @param request the request parameters of FlowRebindPhone  FlowRebindPhoneRequest
@@ -554,11 +550,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you call this operation, make sure that your flow is in the offline state. If your flow is in the online state, you can click the flow name on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> page to go to the canvas orchestration page and manually take it offline, or call the <a href="https://help.aliyun.com/document_detail/2937198.html">OfflineFlowVersion</a> operation to take the flow offline.</li>
+     * <li>Before you call this operation, ensure that your flow is offline. If your flow is online, click the flow name on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> page to go to the canvas orchestration page and manually take it offline, or call the <a href="https://api.aliyun.com/document/cams/2020-06-06/OfflineFlowVersion">OfflineFlowVersion</a> operation to take the flow offline.</li>
      * <li>You can call this operation to dissociate a phone number or merchant account ID from a flow, or manually dissociate it on the <strong>Settings</strong> page in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Flow Editor</strong></a>.</li>
-     * <li>Before you call this operation, make sure that a phone number or merchant account ID is associated with the flow you created.</li>
-     * <li>If no phone number or merchant account ID is associated, you can manually associate one on the <strong>Settings</strong> page in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Flow Editor</strong></a> or call the <a href="https://help.aliyun.com/document_detail/2937190.html">FlowBindPhone</a> operation to associate one.</li>
-     * <li>After a phone number or merchant account ID is dissociated from a flow, the flow cannot be taken online. You must re-associate a phone number or merchant account ID with the flow before you can take it online.</li>
+     * <li>Before you call this operation, ensure that a phone number or merchant account ID is associated with the flow you created.</li>
+     * <li>If no phone number or merchant account ID is associated, you can manually associate one on the <strong>Settings</strong> page in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Flow Editor</strong></a> or call the <a href="https://help.aliyun.com/document_detail/2937190.html">FlowBindPhone</a> operation.</li>
+     * <li>After a phone number or merchant account ID is dissociated from a flow, the flow cannot be taken online. You must associate a phone number or merchant account ID again before the flow can be taken online.</li>
      * </ul>
      * 
      * @param request the request parameters of FlowUnbindPhone  FlowUnbindPhoneRequest
@@ -587,10 +583,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before calling this operation, make sure that the flow you created is online and has been triggered.</li>
-     * <li>If your flow is not online, go to the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> page, click the flow name to enter the canvas orchestration page, and manually bring the flow online. Alternatively, call the <a href="https://help.aliyun.com/document_detail/2937203.html">OnlineFlowVersion</a> operation to bring the flow online.</li>
-     * <li>For flows with a manual trigger type, call the <a href="https://help.aliyun.com/document_detail/2859101.html">TriggerChatFlow</a> operation to trigger the flow, or go to the <a href="https://chatapp.console.aliyun.com/MarketingActivityManagement">Marketing Activity Management</a> page and trigger the flow by associating it with a marketing activity.</li>
-     * <li>For flows with a non-manual trigger type, you do not need to manually trigger the flow. The flow is triggered when a message is sent to the business account bound to the flow.</li>
+     * <li>Before calling this operation, ensure that the flow you created is online and has been triggered.</li>
+     * <li>If your flow is not online, click the flow name on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> page to go to the canvas orchestration page and manually bring the flow online, or call the <a href="https://api.aliyun.com/document/cams/2020-06-06/OnlineFlowVersion">OnlineFlowVersion</a> operation to bring the flow online.</li>
+     * <li>For flows with a manual trigger, trigger the flow by calling the <a href="https://help.aliyun.com/document_detail/2859101.html">TriggerChatFlow</a> operation or by associating a marketing campaign on the <a href="https://chatapp.console.aliyun.com/MarketingActivityManagement">Marketing Campaign Management</a> page.</li>
+     * <li>Flows with a non-manual trigger do not require manual triggering. The flow is automatically triggered after a message is sent to the merchant from the associated bound merchant account.</li>
      * </ul>
      * 
      * @param request the request parameters of GetChatFlowMetric  GetChatFlowMetricRequest
@@ -601,8 +597,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to query the details of a flow template. You can also view template details by clicking the template name on the <strong>Template View</strong> page in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Flow Editor</strong></a>.</li>
-     * <li>After you view template details by clicking the template name on the <strong>Template View</strong> page in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Flow Editor</strong></a>, you can directly use the template to create a flow.</li>
+     * <li>You can call this operation to query the details of a flow template. You can also click the template name on the <strong>View Templates</strong> page in <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Chat Flow Builder</strong></a> to view the template details.</li>
+     * <li>After you view the template details by clicking the template name on the <strong>View Templates</strong> page in <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Chat Flow Builder</strong></a>, you can directly use the template to create a flow.</li>
      * </ul>
      * 
      * @param request the request parameters of GetChatFlowTemplate  GetChatFlowTemplateRequest
@@ -640,8 +636,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h3>QPS limit</h3>
-     * <p>The queries per second (QPS) limit for a single user is 5. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API at a reasonable rate.</p>
+     * <h3>Rate limit</h3>
+     * <p>The rate limit for this API operation is 5 queries per second (QPS) per user. If you exceed the limit, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</p>
      * 
      * @param request the request parameters of GetChatappTemplateDetail  GetChatappTemplateDetailRequest
      * @return GetChatappTemplateDetailResponse
@@ -775,10 +771,22 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetGroupExistResponse> getGroupExist(GetGroupExistRequest request);
 
     /**
+     * @param request the request parameters of GetInstagramUserInfo  GetInstagramUserInfoRequest
+     * @return GetInstagramUserInfoResponse
+     */
+    CompletableFuture<GetInstagramUserInfoResponse> getInstagramUserInfo(GetInstagramUserInfoRequest request);
+
+    /**
      * @param request the request parameters of GetMessageCampaignInsights  GetMessageCampaignInsightsRequest
      * @return GetMessageCampaignInsightsResponse
      */
     CompletableFuture<GetMessageCampaignInsightsResponse> getMessageCampaignInsights(GetMessageCampaignInsightsRequest request);
+
+    /**
+     * @param request the request parameters of GetMessengerUserInfo  GetMessengerUserInfoRequest
+     * @return GetMessengerUserInfoResponse
+     */
+    CompletableFuture<GetMessengerUserInfoResponse> getMessengerUserInfo(GetMessengerUserInfoRequest request);
 
     /**
      * <b>description</b> :
@@ -801,11 +809,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before calling this operation, make sure that a phone number has been added under your WABA and has passed phone number verification.</li>
-     * <li>If no phone number has been added under your WABA, call the <a href="https://help.aliyun.com/document_detail/600746.html">GetChatappVerifyCode</a> and <a href="https://help.aliyun.com/document_detail/600770.html">ChatappVerifyAndRegister</a> operations to obtain a verification code and register the phone number.</li>
+     * <li>Before calling this operation, make sure that a phone number has been added to your WhatsApp Business Account (WABA) and has passed phone number verification.</li>
+     * <li>If no phone number has been added to your WABA, call the <a href="https://help.aliyun.com/document_detail/600746.html">GetChatappVerifyCode</a> and <a href="https://help.aliyun.com/document_detail/600770.html">ChatappVerifyAndRegister</a> operations to obtain a verification code, verify the code, and register the phone number.</li>
      * </ul>
      * <h4>QPS limit</h4>
-     * <p>The single-user QPS limit for this operation is 5 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</p>
+     * <p>The Queries Per Second (QPS) limit per user for this operation is 5. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</p>
      * 
      * @param request the request parameters of GetPhoneEncryptionPublicKey  GetPhoneEncryptionPublicKeyRequest
      * @return GetPhoneEncryptionPublicKeyResponse
@@ -815,13 +823,13 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to retrieve the verification status of a phone number. You can also view the verification status in the
+     * <li>You can call this operation to retrieve the verification status of a phone number. You can also view the verification status on the 
      * &lt;props=&quot;china&quot;&gt;<a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a>
-     * &lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList"><strong>Channel Management</strong></a>&gt; <strong>Manage</strong> &gt; <strong>WABA Management</strong> &gt; <strong>Phone Number Management</strong> page.</li>
-     * <li>This operation only queries the verification status of a phone number. If the phone number status is verified, you can directly call the registration operation to register the phone number without obtaining a new verification code.</li>
-     * <li>Before calling this operation, make sure that a phone number has been added to your WABA and that phone number verification has been submitted.</li>
-     * <li>If a phone number has been added to your WABA and needs to be registered, but the verification status is unverified or verification has expired, call <a href="https://help.aliyun.com/document_detail/600746.html">GetChatappVerifyCode</a> and <a href="https://help.aliyun.com/document_detail/600770.html">ChatappVerifyAndRegister</a> to obtain a verification code and register the phone number.
-     * The queries per second (QPS) limit for a single user on this operation is 10. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation appropriately.</li>
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList"><strong>Channel Management</strong></a> &gt; <strong>Management</strong> &gt; <strong>WABA Management</strong> &gt; <strong>Number Management</strong> page.</li>
+     * <li>This operation only queries the verification status of a phone number. If the phone number is verified, you can directly call the registration operation to register the phone number without obtaining a new verification code.</li>
+     * <li>Before calling this operation, make sure that you have added a phone number to your WABA and submitted it for verification.</li>
+     * <li>If you have a new phone number in your WABA that needs to be registered, but its verification status is unverified or the verification has expired, call the <a href="https://help.aliyun.com/document_detail/600746.html">GetChatappVerifyCode</a> and <a href="https://help.aliyun.com/document_detail/600770.html">ChatappVerifyAndRegister</a> operations to obtain a verification code, verify the phone number, and register it.
+     * The queries per second (QPS) limit per user for this operation is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation within the limit.</li>
      * </ul>
      * 
      * @param request the request parameters of GetPhoneNumberVerificationStatus  GetPhoneNumberVerificationStatusRequest
@@ -873,9 +881,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#qps-"></a>QPS limit</h3>
-     * <p>This operation allows a maximum of 5 requests per second per account. Excess requests are throttled, which may affect your business. Stay within the specified limit.
-     * This operation retrieves data directly from Meta. Meta imposes its own rate limits on the total number of calls. Stay within the specified limit.</p>
+     * <h3>QPS limits</h3>
+     * <p>The QPS limit per user is 5 calls per second. If you exceed this limit, API calls are throttled, which may affect your business. Call this API at a reasonable frequency.
+     * This API directly retrieves data from Facebook. The total number of Facebook API calls is limited. Use this API as needed.</p>
      * 
      * @param request the request parameters of GetWhatsappHealthStatus  GetWhatsappHealthStatusRequest
      * @return GetWhatsappHealthStatusResponse
@@ -918,9 +926,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to query the list of phone numbers or business account IDs bound to a flow. You can also view the list in <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Flow Builder</strong></a> &gt; <strong>Settings</strong>.</li>
-     * <li>Before calling this operation, make sure that your flow is already bound to phone numbers or business account IDs.</li>
-     * <li>If your flow is not bound to phone numbers or business account IDs, manually bind them in <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Flow Builder</strong></a> &gt; <strong>Settings</strong>, or call the <a href="https://help.aliyun.com/document_detail/2937190.html">FlowBindPhone</a> operation to bind them.</li>
+     * <li>You can call this operation to query the list of phone numbers or merchant account IDs bound to a flow. You can also view the list on the <strong>Settings</strong> page of the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Flow Editor</strong></a>.</li>
+     * <li>Before calling this operation, ensure that the flow you created is bound to a phone number or merchant account ID.</li>
+     * <li>If the flow you created is not bound to a phone number or merchant account ID, you can manually bind a phone number or merchant account ID on the <strong>Settings</strong> page of the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Flow Editor</strong></a>, or call the <a href="https://api.aliyun.com/document/cams/2020-06-06/FlowBindPhone">FlowBindPhone</a> operation to bind a phone number or merchant account ID.</li>
      * </ul>
      * 
      * @param request the request parameters of ListBindingRelationsForFlowVersion  ListBindingRelationsForFlowVersionRequest
@@ -931,10 +939,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to query flows, or manually query flows in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Builder</a> console.</li>
-     * <li>Before calling this operation, make sure that you have successfully created flows.</li>
-     * <li>If you do not have any successfully created flows, you can manually create a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Builder</a> console or create a flow by calling the <a href="https://help.aliyun.com/document_detail/2937204.html">CreateChatFlow</a> operation.</li>
-     * <li>The optional parameters in this operation are filter conditions for querying flows. If you do not specify them, all flows are queried.</li>
+     * <li>You can call this operation to query flows, or manually query flows in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console.</li>
+     * <li>Before you call this operation, make sure that you have created at least one flow.</li>
+     * <li>If you have not created any flows, you can manually create a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console or call the <a href="https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlow">CreateChatFlow</a> operation to create a flow.</li>
+     * <li>The optional parameters in this operation are used as filter conditions for querying flows. If you do not specify these parameters, all flows are queried.</li>
      * </ul>
      * 
      * @param request the request parameters of ListChatFlow  ListChatFlowRequest
@@ -945,8 +953,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to view the template list, or view the template list in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Flow Editor</strong></a> &gt; <strong>Template View</strong> page.</li>
-     * <li>The optional parameters in this operation are filter conditions for the template list. If not specified, all templates are queried.</li>
+     * <li>You can call this operation to view the template list. You can also view the template list on the <strong>View Templates</strong> page in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Flow Builder</strong></a>.</li>
+     * <li>The optional parameters in this operation are filter conditions for the template list. If you do not specify these parameters, all templates are queried.</li>
      * </ul>
      * 
      * @param request the request parameters of ListChatFlowTemplate  ListChatFlowTemplateRequest
@@ -957,12 +965,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: The feature of retrieving IM group lists through API is a Meta beta feature. Contact your account manager to apply for access.</p>
+     * <p>Notice: The feature to query the list of IM groups through the API is a Meta closed beta feature. Contact your account manager to apply for whitelist access.</notice></p>
      * </blockquote>
      * <ul>
-     * <li>Before calling this operation, make sure you have successfully created IM groups.</li>
-     * <li>If you do not have any created IM groups, you can only create IM groups through the <a href="https://help.aliyun.com/document_detail/2998429.html">AddChatGroup</a> operation.</li>
-     * <li>The optional parameters of this operation are filter conditions for the IM group list. If you do not specify them, all IM groups are returned.</li>
+     * <li>Before calling this API operation, make sure that you have created an IM group.</li>
+     * <li>If you have not created an IM group, you can only create one by calling the <a href="https://help.aliyun.com/document_detail/2998429.html">AddChatGroup</a> API operation.</li>
+     * <li>The optional parameters of this API operation are filter conditions for the IM group list. If you do not specify these parameters, all IM groups are queried.</li>
      * </ul>
      * 
      * @param request the request parameters of ListChatGroup  ListChatGroupRequest
@@ -972,12 +980,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <blockquote>
-     * <p>Notice: The feature of retrieving IM group member lists through API is a Meta beta feature. Contact your account manager to apply for access.</p>
-     * </blockquote>
+     * <p><notice>The feature to retrieve the IM group member list through the API is a Meta beta feature. Contact your account manager to apply for whitelist access.</notice></p>
      * <ul>
-     * <li>Before calling this operation, make sure that the IM group you created has an IM group invitation link added and that members have joined the IM group through the link.</li>
-     * <li>If you do not have a created IM group, use the <a href="https://help.aliyun.com/document_detail/2998429.html">AddChatGroup</a> and <a href="https://help.aliyun.com/document_detail/3019211.html">AddChatGroupInviteLink</a> operations to create an IM group and add an invitation link.</li>
+     * <li>Before you call this operation, make sure that an IM group invite link has been added to the created IM group and that members have joined the group through the link.</li>
+     * <li>If you do not have a created IM group, you can call the <a href="https://help.aliyun.com/document_detail/2998429.html">AddChatGroup</a> and <a href="https://help.aliyun.com/document_detail/3019211.html">AddChatGroupInviteLink</a> operations to create an IM group and add an invite link.</li>
      * </ul>
      * 
      * @param request the request parameters of ListChatGroupParticipants  ListChatGroupParticipantsRequest
@@ -988,9 +994,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to query the message list. You can also view the message list in the <a href="https://chatapp.console.aliyun.com/CustomerList"><strong>Channel Management</strong></a> &gt; <strong>Management</strong> &gt; <strong>Message List</strong> console.</li>
-     * <li>This API operation supports querying the message list only for WhatsApp&lt;props=&quot;intl&quot;&gt; and Viber channels.</li>
-     * <li>Before calling this operation, make sure that you have created a WhatsApp&lt;props=&quot;intl&quot;&gt; or Viber channel, bound a phone number or merchant account ID, created a template that has passed the review, and sent messages through the channel.</li>
+     * <li>You can call this operation to query the message list, or view it on the <a href="https://chatapp.console.aliyun.com/CustomerList"><strong>Channel Management</strong></a> &gt; <strong>Management</strong> &gt; <strong>Message List</strong> page.</li>
+     * <li>This operation only supports querying the message list for WhatsApp&lt;props=&quot;intl&quot;&gt; and Viber channels.</li>
+     * <li>Before you call this operation, make sure that you have created a WhatsApp&lt;props=&quot;intl&quot;&gt; or Viber channel, associated a phone number or business account ID, created and approved a template, and sent messages by using the channel.</li>
      * </ul>
      * 
      * @param request the request parameters of ListChatappMessage  ListChatappMessageRequest
@@ -1000,8 +1006,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h3>QPS limit</h3>
-     * <p>The QPS limit for this operation is 5 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable rate.</p>
+     * <h3>Rate limits</h3>
+     * <p>The rate limit for this API operation is 5 queries per second (QPS) per user. If you exceed the limit, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</p>
      * 
      * @param request the request parameters of ListChatappTemplate  ListChatappTemplateRequest
      * @return ListChatappTemplateResponse
@@ -1050,8 +1056,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to query flow component prototypes. You can also click a flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> to go to the canvas orchestration page and view flow component prototypes.</li>
-     * <li>The optional parameters in this operation are filter conditions for flow component prototypes. If you do not specify them, all flow component prototypes are queried.</li>
+     * <li>You can call this operation to query flow component prototypes. Alternatively, you can click a flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> to go to the canvas orchestration page and view the flow component prototypes.</li>
+     * <li>The optional parameters in this operation are used as filter conditions for flow component prototypes. If you do not specify these parameters, all flow component prototypes are queried.</li>
      * </ul>
      * 
      * @param request the request parameters of ListFlowNodePrototypeV2  ListFlowNodePrototypeV2Request
@@ -1062,10 +1068,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to query flow versions. You can also click a flow name on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow editor</a> page to go to the canvas orchestration page and view flow versions.</li>
-     * <li>Before calling this operation, make sure that you have a successfully created flow.</li>
-     * <li>If you do not have a successfully created flow, you can manually create a flow on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow editor</a> page or create a flow by calling the <a href="https://help.aliyun.com/document_detail/2937204.html">CreateChatFlow</a> operation.</li>
-     * <li>The optional parameters in this operation are filter conditions for querying flow versions. If you do not specify them, all flow versions are queried.</li>
+     * <li>You can call this operation to query flow versions, or click a flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> to go to the canvas orchestration page and view the flow versions.</li>
+     * <li>Before calling this operation, make sure that you have created a flow.</li>
+     * <li>If you have not created a flow, you can manually create one in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> or call the <a href="https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlow">CreateChatFlow</a> operation to create a flow.</li>
+     * <li>The optional parameters in this operation are used as filter conditions for querying flow versions. If you do not specify these parameters, all flow versions are queried.</li>
      * </ul>
      * 
      * @param request the request parameters of ListFlowVersion  ListFlowVersionRequest
@@ -1157,9 +1163,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <h3>QPS limit</h3>
-     * <p>The queries per second (QPS) limit per user for this API operation is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</p>
+     * <p>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</p>
      * <h3>Status changes</h3>
-     * <p>You can listen for template status and quality changes by using MNS or HTTP. For more information, see <a href="https://help.aliyun.com/document_detail/421545.html">Receipt messages</a>.</p>
+     * <p>You can listen for changes in template status and quality by using MNS or HTTP. For more information, see <a href="https://help.aliyun.com/document_detail/421545.html">Receipt messages</a>.</p>
      * 
      * @param request the request parameters of ModifyChatappTemplate  ModifyChatappTemplateRequest
      * @return ModifyChatappTemplateResponse
@@ -1183,7 +1189,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The China Message Service (China) API has a single-user QPS limit of 10 calls per second. If this limit is exceeded, throttling is triggered, which may affect your business. Manage your calls appropriately.</p>
+     * <p>The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API at a reasonable rate.</p>
      * 
      * @param request the request parameters of ModifyPhoneBusinessProfile  ModifyPhoneBusinessProfileRequest
      * @return ModifyPhoneBusinessProfileResponse
@@ -1201,7 +1207,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <ul>
      * <li>You can call this operation to take a flow version offline, or click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> to go to the canvas orchestration page and manually take the flow version offline.</li>
      * <li>Before calling this operation, make sure that the flow you created is online.</li>
-     * <li>If the flow you created is not online, you can click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> to go to the canvas orchestration page and manually take the flow version online, or call the <a href="https://help.aliyun.com/document_detail/2937203.html">OnlineFlowVersion</a> operation to take the flow version online.</li>
+     * <li>If the flow you created is not online, you can click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> to go to the canvas orchestration page and manually bring the flow version online, or call the <a href="https://api.aliyun.com/document/cams/2020-06-06/OnlineFlowVersion">OnlineFlowVersion</a> operation to bring the flow version online.</li>
      * <li>After a flow version is taken offline, the orchestrated flow stops running. This may affect your business. Proceed with caution.</li>
      * </ul>
      * 
@@ -1213,10 +1219,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to publish a flow version. You can also click a flow name on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> page to go to the canvas orchestration page and manually publish a flow version.</li>
-     * <li>Before calling this operation, make sure that you have a successfully created flow and that your flow is bindded to a phone number or merchant account ID.</li>
-     * <li>If you do not have a successfully created flow, you can manually create a flow and bindded it to a phone number or merchant account ID on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> page, or call the <a href="https://help.aliyun.com/document_detail/2937204.html">CreateChatFlow</a> and <a href="https://help.aliyun.com/document_detail/2937190.html">FlowBindPhone</a> operations to create a flow and bind it to a phone number or merchant account ID.</li>
-     * <li>After a flow with a non-manual trigger type is published, the flow is triggered when the bound phone number or merchant account sends a message to the merchant. If your flow contains components that incur fees for corresponding cloud services, such as message sending or function calling, make sure that you fully understand the billing methods and pricing of the related services before using this operation.</li>
+     * <li>You can call this operation to publish a flow version. You can also click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> to go to the canvas orchestration page and manually publish the flow version.</li>
+     * <li>Before you call this operation, make sure that you have created a flow and bound a phone number or merchant account ID to it.</li>
+     * <li>If you do not have a created flow, you can manually create a flow and bind a phone number or merchant account ID to it in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a>, or call the <a href="https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlow">CreateChatFlow</a> and <a href="https://help.aliyun.com/document_detail/2937190.html">FlowBindPhone</a> operations to create a flow and bind a phone number or merchant account ID to it.</li>
+     * <li>After a flow with a non-manual trigger type is published, the flow is triggered when the bound phone number or merchant account sends a message to the merchant. If your flow contains components that incur fees for corresponding cloud services, such as message sending and function calling, make sure that you fully understand the billing methods and pricing of the related services before you use this operation.</li>
      * </ul>
      * 
      * @param request the request parameters of OnlineFlowVersion  OnlineFlowVersionRequest
@@ -1252,7 +1258,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled. This may affect your business. Call this operation at a reasonable rate.</p>
+     * <p>The queries per second (QPS) limit per user for this API operation is 10. If you exceed this limit, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.</p>
      * 
      * @param request the request parameters of QueryChatappBindWaba  QueryChatappBindWabaRequest
      * @return QueryChatappBindWabaResponse
@@ -1261,7 +1267,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The throttling limit for this operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable rate.</p>
+     * <p>The queries per second (QPS) limit per user for this API operation is 10. If you exceed this limit, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</p>
      * 
      * @param request the request parameters of QueryChatappPhoneNumbers  QueryChatappPhoneNumbersRequest
      * @return QueryChatappPhoneNumbersResponse
@@ -1282,7 +1288,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The queries per second (QPS) limit per user is 10. If this limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</p>
+     * <p>The queries per second (QPS) limit per user is 10. If this limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.</p>
      * 
      * @param request the request parameters of QueryPhoneBusinessProfile  QueryPhoneBusinessProfileRequest
      * @return QueryPhoneBusinessProfileResponse
@@ -1301,9 +1307,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to retrieve flow details, or manually view flow details in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow editor</a>.</li>
-     * <li>Before calling this operation, ensure that you have a successfully created flow.</li>
-     * <li>If you do not have a successfully created flow, you can manually create a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow editor</a> or create a flow by calling the <a href="https://help.aliyun.com/document_detail/2937204.html">CreateChatFlow</a> operation.</li>
+     * <li>You can call this operation to retrieve flow details or manually view the flow details in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a>.</li>
+     * <li>Before calling this operation, ensure that you have successfully created a flow.</li>
+     * <li>If you do not have a successfully created flow, you can manually create a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> or call the <a href="https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlow">CreateChatFlow</a> operation to create one.</li>
      * </ul>
      * 
      * @param request the request parameters of ReadChatFlow  ReadChatFlowRequest
@@ -1314,9 +1320,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before calling this operation, make sure that flow log settings have been created for your flow.</li>
-     * <li>If flow log settings have not been created for your flow, first create them by calling the <a href="https://help.aliyun.com/document_detail/2937211.html">CreateChatFlowLogSetting</a> operation.</li>
-     * <li>You can use the unique ID returned by this operation to call the <a href="https://help.aliyun.com/document_detail/2937210.html">UpdateChatFlowLogSetting</a> operation to update the flow log settings.</li>
+     * <li>Before calling this operation, make sure that flow log settings are created for your flow.</li>
+     * <li>If flow log settings are not created for your flow, call the <a href="https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlowLogSetting">CreateChatFlowLogSetting</a> operation to create flow log settings first.</li>
+     * <li>You can use the unique ID of the settings returned by this operation to call the <a href="https://help.aliyun.com/document_detail/2937210.html">UpdateChatFlowLogSetting</a> operation to update the flow log settings.</li>
      * </ul>
      * 
      * @param request the request parameters of ReadChatFlowLogSetting  ReadChatFlowLogSettingRequest
@@ -1327,9 +1333,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to query a flow version. You can also click a flow name on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow editor</a> page to go to the canvas orchestration page and view the flow version.</li>
-     * <li>Before calling this operation, make sure that you have successfully created a flow.</li>
-     * <li>If you do not have a successfully created flow, you can manually create a flow on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow editor</a> page or create a flow by calling <a href="https://help.aliyun.com/document_detail/2937204.html">CreateChatFlow</a>.</li>
+     * <li>You can call this operation to query the flow version, or click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> to go to the canvas orchestration page and view the flow version.</li>
+     * <li>Before calling this operation, make sure that you have created a flow.</li>
+     * <li>If you do not have a created flow, you can manually create a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> or call the <a href="https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlow">CreateChatFlow</a> operation to create a flow.</li>
      * </ul>
      * 
      * @param request the request parameters of ReadFlowVersion  ReadFlowVersionRequest
@@ -1345,7 +1351,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The China-specific QPS limit for a single user of this API operation is 100 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.</p>
+     * <p>The queries per second (QPS) limit per user is 100. If this limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.</p>
      * 
      * @param request the request parameters of RequestWhatsappConversionApi  RequestWhatsappConversionApiRequest
      * @return RequestWhatsappConversionApiResponse
@@ -1404,8 +1410,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before calling this operation, configure the webhooks for messages and receipts by using <a href="https://help.aliyun.com/document_detail/600763.html">UpdatePhoneWebhook</a> and <a href="https://help.aliyun.com/document_detail/600765.html">UpdateAccountWebhook</a>. Otherwise, the webhook address cannot be found during historical message synchronization, which causes the synchronization to fail.</li>
-     * <li>This operation takes effect only once. After the first call, subsequent calls do not trigger historical message pushes.</li>
+     * <li>Before calling this operation, configure webhooks for messages and receipts by using <a href="https://help.aliyun.com/document_detail/600763.html">UpdatePhoneWebhook</a> and <a href="https://help.aliyun.com/document_detail/600765.html">UpdateAccountWebhook</a>. Otherwise, the system cannot find the configured webhook URLs during history message synchronization, which causes the synchronization to fail.</li>
+     * <li>This operation takes effect only once. Subsequent calls do not push history messages again.</li>
      * </ul>
      * 
      * @param request the request parameters of SyncBusinessAppHistory  SyncBusinessAppHistoryRequest
@@ -1434,10 +1440,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to trigger a published version of a flow that has a manual trigger. You can also trigger the flow from the <a href="https://chatapp.console.aliyun.com/MarketingActivityManagement">Marketing Campaign Management</a> page if the flow is associated with a marketing campaign.</li>
-     * <li>Before you call this operation, make sure that the flow has a manual trigger and is published.</li>
-     * <li>If a flow with a manual trigger does not have a published version, you must publish it. In <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Chat Flow</a>, you can click the flow name to open the canvas and publish the version. Alternatively, you can call the <a href="https://help.aliyun.com/document_detail/2937203.html">OnlineFlowVersion</a> API to publish the version.</li>
-     * <li>If your flow contains components that incur costs, such as message sending or function invocations, make sure that you understand the billing methods and pricing for these products before you trigger the flow.</li>
+     * <li>You can call this operation to trigger an online flow version whose trigger type is manual. You can also trigger the flow in the <a href="https://chatapp.console.aliyun.com/MarketingActivityManagement">Marketing Activity Management</a> console by using a flow with a manual trigger that is associated with a marketing activity.</li>
+     * <li>Before calling this operation, ensure that the flow you created has a manual trigger and is online.</li>
+     * <li>If the flow with a manual trigger that you created does not have an online version, you can click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console to go to the canvas orchestration page and manually bring the flow version online, or call the <a href="https://api.aliyun.com/document/cams/2020-06-06/OnlineFlowVersion">OnlineFlowVersion</a> operation to bring the flow version online.</li>
+     * <li>After you trigger an online flow, if the flow contains components that incur fees for corresponding cloud services, such as message sending and function calling, ensure that you fully understand the billing methods and pricing of the related services before you use this operation.</li>
      * </ul>
      * 
      * @param request the request parameters of TriggerChatFlow  TriggerChatFlowRequest
@@ -1469,9 +1475,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to update the basic information of a flow, or manually update it in <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Flow Builder</strong></a> &gt; <strong>Settings</strong> &gt; <strong>Basic Information</strong>.</li>
-     * <li>Before calling this operation, make sure you have a successfully created flow.</li>
-     * <li>If you do not have a successfully created flow, click <strong>Create Flow</strong> in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Flow Builder</strong></a> to manually create one.</li>
+     * <li>You can call this operation to update the basic information of a flow, or manually update it on the <strong>Basic Information</strong> page by choosing <strong>Settings</strong> &gt; <strong>Basic Information</strong> in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Flow Editor</strong></a>.</li>
+     * <li>Before calling this operation, ensure that you have created a flow.</li>
+     * <li>If you do not have a created flow, you can click <strong>Create Flow</strong> in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Flow Editor</strong></a> to manually create one.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateChatFlow  UpdateChatFlowRequest
@@ -1482,10 +1488,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to update flow log settings, or manually update them in <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Flow Builder</strong></a> &gt; <strong>Settings</strong> &gt; <strong>Log</strong>.</li>
-     * <li>Before calling this operation, make sure that you have activated <a href="https://sls.console.aliyun.com/lognext/open">Simple Log Service</a> and created flow log settings.</li>
-     * <li>If you have not created flow log settings for the flow, first create them by calling the <a href="https://help.aliyun.com/document_detail/2937211.html">CreateChatFlowLogSetting</a> operation.</li>
-     * <li>Updating flow log settings may affect your business. Proceed with caution.</li>
+     * <li>You can call this operation to update the flow log settings, or manually update them on the <strong>Logs</strong> tab of the <strong>Settings</strong> page in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder"><strong>Flow Editor</strong></a>.</li>
+     * <li>Before you call this operation, make sure that you have activated <a href="https://sls.console.aliyun.com/lognext/open">Simple Log Service</a> and created flow log settings.</li>
+     * <li>If you have not created flow log settings for the flow, call the <a href="https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlowLogSetting">CreateChatFlowLogSetting</a> operation to create flow log settings first.</li>
+     * <li>Updating the flow log settings may affect your business. Proceed with caution.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateChatFlowLogSetting  UpdateChatFlowLogSettingRequest
@@ -1495,13 +1501,11 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <blockquote>
-     * <p>Notice: Modifying IM group information through API is a Meta beta feature. Contact your account manager to request allowlisting.</p>
-     * </blockquote>
+     * <p><notice>The feature to modify IM groups through the API is in the Meta closed beta. Contact your account manager to apply for whitelist access.</notice></p>
      * <ul>
-     * <li>Creating WhatsApp groups through API is a Meta beta feature. Contact your account manager to request allowlisting.</li>
-     * <li>Before calling this operation, make sure that you have an IM group that has been created.</li>
-     * <li>If you do not have a created IM group, create one by calling the <a href="https://help.aliyun.com/document_detail/2998429.html">AddChatGroup</a> operation.</li>
+     * <li>The feature to create WhatsApp groups through the API is in the Meta closed beta. Contact your account manager to apply for whitelist access.</li>
+     * <li>Before you call this operation, make sure that you have created an IM group.</li>
+     * <li>If you do not have an IM group, you can call the <a href="https://help.aliyun.com/document_detail/2998429.html">AddChatGroup</a> operation to create one.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateChatGroup  UpdateChatGroupRequest
@@ -1526,9 +1530,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h3>QPS limit</h3>
-     * <p>The single-user QPS limit for this API is 5 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this API appropriately.
-     * This API directly retrieves data from Facebook. Facebook imposes a limit on the total number of API calls. Use this API appropriately.</p>
+     * <h3>QPS limits</h3>
+     * <p>The QPS limit per user is 5 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+     * This operation directly pulls data from Facebook. The total number of Facebook API calls is limited. Use this operation reasonably.</p>
      * 
      * @param request the request parameters of UpdateConversationalAutomation  UpdateConversationalAutomationRequest
      * @return UpdateConversationalAutomationResponse
@@ -1547,9 +1551,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to update the DSL data of a flow version, or click a flow name on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow editor</a> page to go to the canvas orchestration page and update the DSL data of the flow version.</li>
-     * <li>Before calling this operation, make sure that you have created a flow and the flow status is offline.</li>
-     * <li>If you have not created a flow, you can manually create a flow on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow editor</a> page or create a flow by calling the <a href="https://help.aliyun.com/document_detail/2937204.html">CreateChatFlow</a> operation.</li>
+     * <li>You can call this operation to update the DSL data of a flow version. Alternatively, you can click the flow name on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> page to go to the canvas orchestration page and update the DSL data of the flow version.</li>
+     * <li>Before calling this operation, ensure that you have created a flow and the flow is offline.</li>
+     * <li>If you have not created a flow, you can manually create one on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> page or call the <a href="https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlow">CreateChatFlow</a> operation to create a flow.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateFlowVersion  UpdateFlowVersionRequest
@@ -1578,11 +1582,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before calling this operation, make sure that a phone number has been added under your WABA and has passed phone number verification.</li>
-     * <li>If no phone number has been added under your WABA, call the <a href="https://help.aliyun.com/document_detail/600746.html">GetChatappVerifyCode</a> and <a href="https://help.aliyun.com/document_detail/600770.html">ChatappVerifyAndRegister</a> operations to obtain a verification code and register a phone number.</li>
+     * <li>Before you call this operation, make sure that a phone number has been added to your WhatsApp Business Account (WABA) and has passed phone number verification.</li>
+     * <li>If no phone number has been added to your WABA, call the <a href="https://help.aliyun.com/document_detail/600746.html">GetChatappVerifyCode</a> and <a href="https://help.aliyun.com/document_detail/600770.html">ChatappVerifyAndRegister</a> operations to obtain a verification code, verify the code, and register the phone number.</li>
      * </ul>
      * <h4>QPS limit</h4>
-     * <p>The single-user QPS limit for this operation is 5 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation as appropriate.</p>
+     * <p>The queries per second (QPS) limit per user is 5. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</p>
      * 
      * @param request the request parameters of UpdatePhoneEncryptionPublicKey  UpdatePhoneEncryptionPublicKeyRequest
      * @return UpdatePhoneEncryptionPublicKeyResponse

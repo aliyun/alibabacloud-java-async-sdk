@@ -93,7 +93,7 @@ public class DeleteFlowResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the permission verification failure.</p>
+         * <p>The details of the permission check failure.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -104,7 +104,7 @@ public class DeleteFlowResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The result. OK indicates success.</p>
+         * <p>The result code. A value of OK indicates a successful response.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -115,10 +115,10 @@ public class DeleteFlowResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error description.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>无</p>
+         * <p>None</p>
          */
         public Builder message(String message) {
             this.message = message;

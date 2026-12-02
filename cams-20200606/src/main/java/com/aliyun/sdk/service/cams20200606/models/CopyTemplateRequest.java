@@ -148,7 +148,7 @@ public class CopyTemplateRequest extends Request {
          * <p>The space ID of the ISV sub-customer.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>Example value</p>
          */
         public Builder custSpaceId(String custSpaceId) {
             this.putQueryParameter("CustSpaceId", custSpaceId);
@@ -160,7 +160,7 @@ public class CopyTemplateRequest extends Request {
          * <p>The language.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>Example value</p>
          */
         public Builder language(String language) {
             this.putQueryParameter("Language", language);
@@ -213,7 +213,7 @@ public class CopyTemplateRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值</p>
+         * <p>Example value</p>
          */
         public Builder sceneTemplateName(String sceneTemplateName) {
             this.putQueryParameter("SceneTemplateName", sceneTemplateName);

@@ -141,7 +141,7 @@ public class DeleteChatFlowRequest extends Request {
         }
 
         /**
-         * <p>The business extension information. Default value: an empty collection.</p>
+         * <p>The business extension information. Default value: an empty set.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -154,7 +154,7 @@ public class DeleteChatFlowRequest extends Request {
         }
 
         /**
-         * <p>The flow code. You can view the flow code in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow editor</a>.</p>
+         * <p>The flow code. You can view the flow code in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>9ccc41**************************</p>

@@ -145,7 +145,7 @@ public class QueryChatappPhoneNumbersResponseBody extends TeaModel {
         /**
          * <p>The request status code.</p>
          * <ul>
-         * <li><p>OK indicates that the request was successful.</p>
+         * <li><p>A return value of OK indicates that the request is successful.</p>
          * </li>
          * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
          * </li>
@@ -163,7 +163,7 @@ public class QueryChatappPhoneNumbersResponseBody extends TeaModel {
          * <p>The returned data.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值</p>
+         * <p>Sample value</p>
          */
         public Builder data(String data) {
             this.data = data;
@@ -201,10 +201,10 @@ public class QueryChatappPhoneNumbersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful:</p>
+         * <p>Indicates whether the call is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The call was successful.</li>
-         * <li><strong>false</strong>: The call failed.</li>
+         * <li><strong>true</strong>: The call is successful.</li>
+         * <li><strong>false</strong>: The call fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -287,7 +287,7 @@ public class QueryChatappPhoneNumbersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The date in YYYY-MM-DD format.</p>
+             * <p>The date in the YYYY-MM-DD format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-01-01</p>
@@ -298,7 +298,7 @@ public class QueryChatappPhoneNumbersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time in HHmm format.</p>
+             * <p>The end time in the HHmm format.</p>
              * 
              * <strong>example:</strong>
              * <p>2359</p>
@@ -309,7 +309,7 @@ public class QueryChatappPhoneNumbersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time in HHmm format.</p>
+             * <p>The start time in the HHmm format.</p>
              * 
              * <strong>example:</strong>
              * <p>0000</p>
@@ -392,7 +392,7 @@ public class QueryChatappPhoneNumbersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The closing time in HHmm format.</p>
+             * <p>The closing time in the HHmm format.</p>
              * 
              * <strong>example:</strong>
              * <p>2359</p>
@@ -406,7 +406,7 @@ public class QueryChatappPhoneNumbersResponseBody extends TeaModel {
              * <p>The day of the week.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值示例值</p>
+             * <p>Sample value sample value sample value</p>
              */
             public Builder dayOfWeek(String dayOfWeek) {
                 this.dayOfWeek = dayOfWeek;
@@ -414,7 +414,7 @@ public class QueryChatappPhoneNumbersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The opening time in HHmm format.</p>
+             * <p>The opening time in the HHmm format.</p>
              * 
              * <strong>example:</strong>
              * <p>0000</p>
@@ -536,7 +536,7 @@ public class QueryChatappPhoneNumbersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The visibility of the call icon.</p>
+             * <p>The call icon visibility.</p>
              * 
              * <strong>example:</strong>
              * <p>DEFAULT</p>
@@ -558,7 +558,7 @@ public class QueryChatappPhoneNumbersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The holiday call hours schedule.</p>
+             * <p>The holiday calling schedule.</p>
              */
             public Builder holidaySchedule(java.util.List<HolidaySchedule> holidaySchedule) {
                 this.holidaySchedule = holidaySchedule;
@@ -566,7 +566,7 @@ public class QueryChatappPhoneNumbersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the call hours configuration.</p>
+             * <p>The calling hours configuration status.</p>
              * 
              * <strong>example:</strong>
              * <p>ENABLED</p>
@@ -655,7 +655,7 @@ public class QueryChatappPhoneNumbersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The call hours configuration.</p>
+             * <p>The calling hours configuration.</p>
              */
             public Builder callHours(CallHours callHours) {
                 this.callHours = callHours;
@@ -663,7 +663,7 @@ public class QueryChatappPhoneNumbersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the calling feature.</p>
+             * <p>The calling feature status.</p>
              * 
              * <strong>example:</strong>
              * <p>ENABLED</p>
@@ -754,7 +754,7 @@ public class QueryChatappPhoneNumbersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The callback URL for calls.</p>
+             * <p>The calling callback URL.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://aliyun.com">https://aliyun.com</a></p>
@@ -765,7 +765,7 @@ public class QueryChatappPhoneNumbersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum call duration.</p>
+             * <p>The maximum talk time.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -999,7 +999,7 @@ public class QueryChatappPhoneNumbersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The verification status of the phone number.</p>
+             * <p>The code verification status of the phone number.</p>
              * 
              * <strong>example:</strong>
              * <p>VERIFIED</p>
@@ -1021,7 +1021,7 @@ public class QueryChatappPhoneNumbersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The messaging volume limit tier of the phone number.</p>
+             * <p>The messaging limit tier of the phone number.</p>
              * 
              * <strong>example:</strong>
              * <p>TIER_10K</p>
@@ -1120,7 +1120,7 @@ public class QueryChatappPhoneNumbersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The queue for inbound message notifications.</p>
+             * <p>The inbound message notification queue.</p>
              * 
              * <strong>example:</strong>
              * <p>Alicom-Queue-****-ChatAppInbound</p>
@@ -1131,7 +1131,7 @@ public class QueryChatappPhoneNumbersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The application name.</p>
+             * <p>The applied name.</p>
              * 
              * <strong>example:</strong>
              * <p>Alibaba</p>

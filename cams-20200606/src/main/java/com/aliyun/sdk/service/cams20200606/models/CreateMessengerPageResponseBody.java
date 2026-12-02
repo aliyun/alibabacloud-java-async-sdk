@@ -106,10 +106,10 @@ public class CreateMessengerPageResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details about the access denial. This field is returned only when RAM authentication fails.</p>
+         * <p>The details of the access denial. This field is returned only when RAM authentication fails.</p>
          * 
          * <strong>example:</strong>
-         * <p>None.</p>
+         * <p>None</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -117,9 +117,9 @@ public class CreateMessengerPageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request status code.</p>
+         * <p>The status code of the request.</p>
          * <ul>
-         * <li><p>OK indicates that the request was successful.</p>
+         * <li><p>A value of OK indicates that the request is successful.</p>
          * </li>
          * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
          * </li>
@@ -137,7 +137,7 @@ public class CreateMessengerPageResponseBody extends TeaModel {
          * <p>The error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>None.</p>
+         * <p>None</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -145,7 +145,7 @@ public class CreateMessengerPageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique request ID.</p>
+         * <p>The unique ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>39***</p>
@@ -156,7 +156,7 @@ public class CreateMessengerPageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation was successful. Valid values:</p>
+         * <p>Indicates whether the operation is successful. Valid values:</p>
          * <ul>
          * <li><p>true: Successful.</p>
          * </li>

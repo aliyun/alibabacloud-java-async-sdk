@@ -139,7 +139,7 @@ public class ChatappMigrationRegisterRequest extends Request {
         }
 
         /**
-         * <p>The phone number.</p>
+         * <p>The mobile phone number.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

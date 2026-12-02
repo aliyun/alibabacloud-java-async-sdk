@@ -190,7 +190,7 @@ public class CreateMessageCampaignRequest extends Request {
         }
 
         /**
-         * <p>The budget, in cents.</p>
+         * <p>The budget amount in cents.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -216,7 +216,7 @@ public class CreateMessageCampaignRequest extends Request {
         }
 
         /**
-         * <p>The space ID of an Independent Software Vendor (ISV) sub-customer or the instance ID of a direct customer.</p>
+         * <p>The space ID of the ISV sub-customer or the instance ID of the direct customer.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -251,7 +251,7 @@ public class CreateMessageCampaignRequest extends Request {
         }
 
         /**
-         * <p>The Messenger Page ID.</p>
+         * <p>The page ID of Messenger.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

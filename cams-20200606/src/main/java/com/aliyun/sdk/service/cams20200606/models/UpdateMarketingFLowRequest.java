@@ -270,7 +270,7 @@ public class UpdateMarketingFLowRequest extends Request {
         } 
 
         /**
-         * <p>The code of the campaign to modify.</p>
+         * <p>The code of the campaign to be updated.</p>
          * 
          * <strong>example:</strong>
          * <p>115311507XXXX49888</p>
@@ -294,7 +294,7 @@ public class UpdateMarketingFLowRequest extends Request {
         }
 
         /**
-         * <p>The ID of the campaign to modify.</p>
+         * <p>The ID of the campaign to be updated.</p>
          * 
          * <strong>example:</strong>
          * <p>674574575658675XX</p>
@@ -339,7 +339,7 @@ public class UpdateMarketingFLowRequest extends Request {
         }
 
         /**
-         * <p>The execution method. Set this parameter to 1 (cron).</p>
+         * <p>The execution method. Set the value to 1, which indicates cron.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -373,7 +373,7 @@ public class UpdateMarketingFLowRequest extends Request {
         }
 
         /**
-         * <p>The custom parameters to pass.</p>
+         * <p>The custom parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;testEmail&quot;:&quot;wy****<a href="mailto:999@alibaba-inc.com">999@alibaba-inc.com</a>&quot;}</p>

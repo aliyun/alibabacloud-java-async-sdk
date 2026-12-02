@@ -211,7 +211,7 @@ public class GetDownloadExcelListRequest extends Request {
         }
 
         /**
-         * <p>The business extension information. Default value: &quot;{}&quot;.</p>
+         * <p>The business extension information. Default value: {}.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -224,7 +224,7 @@ public class GetDownloadExcelListRequest extends Request {
         }
 
         /**
-         * <p>The query condition.</p>
+         * <p>The query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>aa</p>
@@ -236,7 +236,7 @@ public class GetDownloadExcelListRequest extends Request {
         }
 
         /**
-         * <p>The country name.</p>
+         * <p>The country names.</p>
          */
         public Builder countryNames(java.util.List<String> countryNames) {
             String countryNamesShrink = shrink(countryNames, "CountryNames", "json");
@@ -246,7 +246,7 @@ public class GetDownloadExcelListRequest extends Request {
         }
 
         /**
-         * <p>The end date. Format: YYYY-MM-DD.</p>
+         * <p>The end time in the YYYY-MM-DD format.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-12-01</p>
@@ -270,7 +270,7 @@ public class GetDownloadExcelListRequest extends Request {
         }
 
         /**
-         * <p>The contact group ID.</p>
+         * <p>The contact group IDs.</p>
          */
         public Builder groupIds(java.util.List<String> groupIds) {
             String groupIdsShrink = shrink(groupIds, "GroupIds", "json");
@@ -307,7 +307,7 @@ public class GetDownloadExcelListRequest extends Request {
         }
 
         /**
-         * <p>The start date. Format: YYYY-MM-DD.</p>
+         * <p>The start time in the YYYY-MM-DD format.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-11-01</p>

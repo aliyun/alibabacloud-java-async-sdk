@@ -101,7 +101,7 @@ public class CreateChatFlowLogSettingRequest extends Request {
         } 
 
         /**
-         * <p>The flow code. You can view the flow code in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> page.</p>
+         * <p>The flow code. You can view the flow code in <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Chat Flow Builder</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>9ccc41**************************</p>

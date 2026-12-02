@@ -117,7 +117,7 @@ public class GetFbMessengerPagesRequest extends Request {
         } 
 
         /**
-         * <p>The token of the Meta public page.</p>
+         * <p>The token for the Meta public page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

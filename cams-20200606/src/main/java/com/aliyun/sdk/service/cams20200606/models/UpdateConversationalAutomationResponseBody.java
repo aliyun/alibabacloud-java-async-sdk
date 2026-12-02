@@ -106,10 +106,10 @@ public class UpdateConversationalAutomationResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details about the access denial.</p>
+         * <p>The details of the access denial.</p>
          * 
          * <strong>example:</strong>
-         * <p>无</p>
+         * <p>None</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -117,9 +117,9 @@ public class UpdateConversationalAutomationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response code.</p>
+         * <p>The status code of the request.</p>
          * <ul>
-         * <li><p>OK indicates that the request was successful.</p>
+         * <li><p>A value of OK indicates that the request is successful.</p>
          * </li>
          * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
          * </li>
@@ -137,7 +137,7 @@ public class UpdateConversationalAutomationResponseBody extends TeaModel {
          * <p>The prompt message. This parameter is returned when an exception occurs.</p>
          * 
          * <strong>example:</strong>
-         * <p>无</p>
+         * <p>None</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -156,7 +156,7 @@ public class UpdateConversationalAutomationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful. Valid values:</p>
+         * <p>Indicates whether the call is successful. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: The call was successful.</li>
          * <li><strong>false</strong>: The call failed.</li>

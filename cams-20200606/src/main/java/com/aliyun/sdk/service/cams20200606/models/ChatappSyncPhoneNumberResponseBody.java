@@ -122,7 +122,7 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
          * <p>The details about the access denial.</p>
          * 
          * <strong>example:</strong>
-         * <p>无</p>
+         * <p>None</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -130,7 +130,7 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response code.</p>
+         * <p>The request status code.</p>
          * <ul>
          * <li><p>A value of OK indicates that the request is successful.</p>
          * </li>
@@ -150,7 +150,7 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
          * <p>The error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>无</p>
+         * <p>None</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -177,10 +177,10 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call is successful. Valid values:</p>
+         * <p>Specifies whether the call is successful.</p>
          * <ul>
          * <li><strong>true</strong>: The call is successful.</li>
-         * <li><strong>false</strong>: The call failed.</li>
+         * <li><strong>false</strong>: The call fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -263,7 +263,10 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
             } 
 
             /**
-             * Date.
+             * <p>The date in the YYYY-MM-DD format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-01-01</p>
              */
             public Builder date(String date) {
                 this.date = date;
@@ -271,7 +274,10 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
             }
 
             /**
-             * EndTime.
+             * <p>The end time in the HHmm format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2359</p>
              */
             public Builder endTime(String endTime) {
                 this.endTime = endTime;
@@ -279,7 +285,10 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
             }
 
             /**
-             * StartTime.
+             * <p>The start time in the HHmm format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0000</p>
              */
             public Builder startTime(String startTime) {
                 this.startTime = startTime;
@@ -359,7 +368,10 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
             } 
 
             /**
-             * CloseTime.
+             * <p>The closing time in the HHmm format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2359</p>
              */
             public Builder closeTime(String closeTime) {
                 this.closeTime = closeTime;
@@ -367,7 +379,10 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
             }
 
             /**
-             * DayOfWeek.
+             * <p>The day of the week.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MONDAY</p>
              */
             public Builder dayOfWeek(String dayOfWeek) {
                 this.dayOfWeek = dayOfWeek;
@@ -375,7 +390,10 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
             }
 
             /**
-             * OpenTime.
+             * <p>The opening time in the HHmm format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0000</p>
              */
             public Builder openTime(String openTime) {
                 this.openTime = openTime;
@@ -468,7 +486,7 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
             } 
 
             /**
-             * HolidaySchedule.
+             * <p>The calling schedule for holidays.</p>
              */
             public Builder holidaySchedule(java.util.List<HolidaySchedule> holidaySchedule) {
                 this.holidaySchedule = holidaySchedule;
@@ -476,7 +494,10 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The status of the calling hours configuration.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ENABLED</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -484,7 +505,10 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
             }
 
             /**
-             * TimezoneId.
+             * <p>The time zone ID, such as Asia/Shanghai.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Asia/Shanghai</p>
              */
             public Builder timezoneId(String timezoneId) {
                 this.timezoneId = timezoneId;
@@ -492,7 +516,7 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
             }
 
             /**
-             * WeeklyOperatingHours.
+             * <p>The weekly operating hours schedule.</p>
              */
             public Builder weeklyOperatingHours(java.util.List<WeeklyOperatingHours> weeklyOperatingHours) {
                 this.weeklyOperatingHours = weeklyOperatingHours;
@@ -585,7 +609,7 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
             } 
 
             /**
-             * CallHours.
+             * <p>The calling hours configuration.</p>
              */
             public Builder callHours(CallHours callHours) {
                 this.callHours = callHours;
@@ -593,7 +617,10 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
             }
 
             /**
-             * CallIconVisibility.
+             * <p>The visibility of the call icon.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DEFAULT</p>
              */
             public Builder callIconVisibility(String callIconVisibility) {
                 this.callIconVisibility = callIconVisibility;
@@ -601,7 +628,10 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
             }
 
             /**
-             * CallbackPermissionStatus.
+             * <p>The callback permission status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Sample value sample value sample value</p>
              */
             public Builder callbackPermissionStatus(String callbackPermissionStatus) {
                 this.callbackPermissionStatus = callbackPermissionStatus;
@@ -609,7 +639,10 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The status of the calling feature.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ENABLED</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -689,7 +722,7 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
             } 
 
             /**
-             * Calling.
+             * <p>The calling feature configuration.</p>
              */
             public Builder calling(Calling calling) {
                 this.calling = calling;
@@ -697,7 +730,10 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
             }
 
             /**
-             * CallingCallbackUrl.
+             * <p>The calling callback URL.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="http://aliyun.com">http://aliyun.com</a></p>
              */
             public Builder callingCallbackUrl(String callingCallbackUrl) {
                 this.callingCallbackUrl = callingCallbackUrl;
@@ -705,7 +741,10 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
             }
 
             /**
-             * MaxTalkTime.
+             * <p>The maximum talk time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder maxTalkTime(Long maxTalkTime) {
                 this.maxTalkTime = maxTalkTime;
@@ -928,7 +967,7 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
             } 
 
             /**
-             * CallingConfigure.
+             * <p>The calling configuration.</p>
              */
             public Builder callingConfigure(CallingConfigure callingConfigure) {
                 this.callingConfigure = callingConfigure;
@@ -936,13 +975,7 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The verification status. Valid values:</p>
-             * <ul>
-             * <li>REVOKED: The verification request is revoked.</li>
-             * <li>MORE_INFORMATION_REQUESTED: More information is required.</li>
-             * <li>VERIFIED: The verification is passed.</li>
-             * <li>REJECTED: The verification is rejected.</li>
-             * </ul>
+             * <p>The verification status.</p>
              * 
              * <strong>example:</strong>
              * <p>VERIFIED</p>
@@ -953,7 +986,7 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the phone number is OBA-certified.</p>
+             * <p>Specifies whether the phone number is OBA certified.</p>
              * 
              * <strong>example:</strong>
              * <p>N</p>
@@ -975,7 +1008,7 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name review status.</p>
+             * <p>The review status of the name.</p>
              * 
              * <strong>example:</strong>
              * <p>Approval</p>
@@ -1030,7 +1063,7 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The callback URL for status reports.</p>
+             * <p>The URL for status report notifications.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://www.alibaba.com/status">https://www.alibaba.com/status</a></p>
@@ -1052,7 +1085,7 @@ public class ChatappSyncPhoneNumberResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The callback URL for upstream messages.</p>
+             * <p>The URL for upstream message notifications.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://www.alibaba.com/inbound">https://www.alibaba.com/inbound</a></p>

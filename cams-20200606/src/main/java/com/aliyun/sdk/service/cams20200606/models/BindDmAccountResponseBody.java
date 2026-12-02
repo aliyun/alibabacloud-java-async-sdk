@@ -119,7 +119,7 @@ public class BindDmAccountResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The access denial details.</p>
+         * <p>The details of the access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -130,9 +130,9 @@ public class BindDmAccountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status code of the request.</p>
+         * <p>The request status code.</p>
          * <ul>
-         * <li><p>A value of OK indicates that the request is successful.</p>
+         * <li><p>A value of OK indicates that the request succeeded.</p>
          * </li>
          * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
          * </li>

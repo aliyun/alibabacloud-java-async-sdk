@@ -119,7 +119,7 @@ public class GetChatFlowMetricResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details about the access denial.</p>
+         * <p>The access denial details.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -142,6 +142,9 @@ public class GetChatFlowMetricResponseBody extends TeaModel {
 
         /**
          * <p>The returned data object.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         public Builder data(java.util.Map<String, ?> data) {
             this.data = data;
@@ -160,7 +163,7 @@ public class GetChatFlowMetricResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>90E63D28-E31D-1EB2-8939-A94866411B2O</p>
@@ -171,11 +174,11 @@ public class GetChatFlowMetricResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation was successful. Valid values:</p>
+         * <p>Indicates whether the operation is successful. Valid values:</p>
          * <ul>
-         * <li><p>true: successful.</p>
+         * <li><p>true: successful</p>
          * </li>
-         * <li><p>false: failed.</p>
+         * <li><p>false: failed</p>
          * </li>
          * </ul>
          * 

@@ -117,8 +117,7 @@ public class GetFbInstagramPagesRequest extends Request {
         } 
 
         /**
-         * <p>The personal access token.
-         * This field is not required if you use Alibaba Cloud AccessKey pair (AK+SK) or STS temporary authorization.</p>
+         * <p>The personal access token. This parameter is not required if you use an Alibaba Cloud AccessKey pair or Security Token Service (STS) for temporary authorization.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,7 +130,7 @@ public class GetFbInstagramPagesRequest extends Request {
         }
 
         /**
-         * <p>The instance ID. The unique identifier of the instance.</p>
+         * <p>The instance ID, which is the unique identity of the instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

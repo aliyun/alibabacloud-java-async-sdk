@@ -119,7 +119,7 @@ public class UpdateChatFlowResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The access denied details.</p>
+         * <p>The details of the access denied error.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -163,7 +163,10 @@ public class UpdateChatFlowResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response content.</p>
+         * <p>The content of the returned data.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         public Builder response(java.util.Map<String, ?> response) {
             this.response = response;
@@ -171,11 +174,11 @@ public class UpdateChatFlowResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation was successful. Valid values:</p>
+         * <p>Specifies whether the operation is successful. Valid values:</p>
          * <ul>
-         * <li><p>true: Successful.</p>
+         * <li><p>true: The operation is successful.</p>
          * </li>
-         * <li><p>false: Failed.</p>
+         * <li><p>false: The operation fails.</p>
          * </li>
          * </ul>
          * 

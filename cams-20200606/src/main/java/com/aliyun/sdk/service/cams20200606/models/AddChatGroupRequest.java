@@ -173,7 +173,7 @@ public class AddChatGroupRequest extends Request {
         } 
 
         /**
-         * <p>The phone number.</p>
+         * <p>The mobile phone number.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -188,7 +188,7 @@ public class AddChatGroupRequest extends Request {
         /**
          * <p>The channel type. Valid values:</p>
          * <ul>
-         * <li><strong>WHATSAPP</strong>.</li>
+         * <li><strong>WHATSAPP</strong></li>
          * </ul>
          * <blockquote>
          * <p>Currently, only WhatsApp channel messages are supported.</p>
@@ -204,7 +204,7 @@ public class AddChatGroupRequest extends Request {
         }
 
         /**
-         * <p>The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view the channel ID on the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channels Management</a> page.</p>
+         * <p>The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view the channel ID on the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a> page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

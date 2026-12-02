@@ -53,6 +53,10 @@ public class ListChatappMessageRequest extends Request {
     private String groupMessageId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("MessageItem")
+    private String messageItem;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("MessageStatus")
     private String messageStatus;
 
@@ -99,6 +103,7 @@ public class ListChatappMessageRequest extends Request {
         this.endTimeStr = builder.endTimeStr;
         this.eventAction = builder.eventAction;
         this.groupMessageId = builder.groupMessageId;
+        this.messageItem = builder.messageItem;
         this.messageStatus = builder.messageStatus;
         this.ownerId = builder.ownerId;
         this.page = builder.page;
@@ -180,6 +185,13 @@ public class ListChatappMessageRequest extends Request {
     }
 
     /**
+     * @return messageItem
+     */
+    public String getMessageItem() {
+        return this.messageItem;
+    }
+
+    /**
      * @return messageStatus
      */
     public String getMessageStatus() {
@@ -251,6 +263,7 @@ public class ListChatappMessageRequest extends Request {
         private String endTimeStr; 
         private String eventAction; 
         private String groupMessageId; 
+        private String messageItem; 
         private String messageStatus; 
         private Long ownerId; 
         private Page page; 
@@ -275,6 +288,7 @@ public class ListChatappMessageRequest extends Request {
             this.endTimeStr = request.endTimeStr;
             this.eventAction = request.eventAction;
             this.groupMessageId = request.groupMessageId;
+            this.messageItem = request.messageItem;
             this.messageStatus = request.messageStatus;
             this.ownerId = request.ownerId;
             this.page = request.page;
@@ -287,11 +301,11 @@ public class ListChatappMessageRequest extends Request {
         } 
 
         /**
-         * <p>The business phone number.</p>
+         * <p>The business number.</p>
          * <ul>
-         * <li>For WhatsApp channels, view the business phone number in the <a href="https://chatapp.console.aliyun.com/CustomerList"><strong>Channel Management</strong></a> &gt; <strong>Management</strong> &gt; <strong>WABA Management</strong> &gt; <strong>Phone Number Management</strong> console.</li>
+         * <li>For a WhatsApp channel, you can view the business number on the <a href="https://chatapp.console.aliyun.com/CustomerList"><strong>Channel Management</strong></a> &gt; <strong>Management</strong> &gt; <strong>WABA Management</strong> &gt; <strong>Number Management</strong> page.</li>
          * </ul>
-         * <p>&lt;props=&quot;intl&quot;&gt;- For Viber channels, view the Service ID in the <a href="https://chatapp.console.aliyun.com/CustomerList"><strong>Channel Management</strong></a> &gt; <strong>Management</strong> &gt; <strong>Service Account Management</strong> console.</p>
+         * <p>&lt;props=&quot;intl&quot;&gt;- For a Viber channel, you can view the Service ID on the <a href="https://chatapp.console.aliyun.com/CustomerList"><strong>Channel Management</strong></a> &gt; <strong>Management</strong> &gt; <strong>Service Account Management</strong> page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -306,9 +320,9 @@ public class ListChatappMessageRequest extends Request {
         /**
          * <p>The channel type. Valid values:</p>
          * <ul>
-         * <li><p><strong>whatsapp</strong>.</p>
+         * <li><p><strong>whatsapp</strong></p>
          * </li>
-         * <li><p><strong>viber</strong>.</p>
+         * <li><p><strong>viber</strong></p>
          * </li>
          * </ul>
          * <p>This parameter is required.</p>
@@ -323,7 +337,7 @@ public class ListChatappMessageRequest extends Request {
         }
 
         /**
-         * <p>The message acceptance status of the user.</p>
+         * <p>The user reception status.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -335,7 +349,7 @@ public class ListChatappMessageRequest extends Request {
         }
 
         /**
-         * <p>The space ID of the ISV sub-customer or the instance ID of the direct customer. View the Space ID in the <a href="https://chatapp.console.aliyun.com/CustomerList">Channel Management</a> console.</p>
+         * <p>The space ID of the ISV sub-customer or the instance ID of the direct customer. You can view the space ID on the <a href="https://chatapp.console.aliyun.com/CustomerList">Channel Management</a> page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -348,7 +362,7 @@ public class ListChatappMessageRequest extends Request {
         }
 
         /**
-         * <p>The end time. This value is a UNIX timestamp. Unit: milliseconds.</p>
+         * <p>The end time. The value is a timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1727057232686</p>
@@ -360,7 +374,7 @@ public class ListChatappMessageRequest extends Request {
         }
 
         /**
-         * <p>The end time in the format of YYYY-MM-DD HH:mm:ss.</p>
+         * <p>The end time. Format: YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-01-30 00:00:00</p>
@@ -388,7 +402,7 @@ public class ListChatappMessageRequest extends Request {
         }
 
         /**
-         * <p>The batch message ID. View the batch message ID in the <a href="https://chatapp.console.alibabacloud.com/CustomerList"><strong>Channel Management</strong></a> &gt; <strong>Management</strong> &gt; <strong>Message List</strong> &gt; <strong>Batch Sending List</strong> console.</p>
+         * <p>The batch message ID. You can view the batch message ID on the <a href="https://chatapp.console.alibabacloud.com/CustomerList"><strong>Channel Management</strong></a> &gt; <strong>Management</strong> &gt; <strong>Message List</strong> &gt; <strong>Batch Sending List</strong> page.</p>
          * 
          * <strong>example:</strong>
          * <p>9292****</p>
@@ -396,6 +410,15 @@ public class ListChatappMessageRequest extends Request {
         public Builder groupMessageId(String groupMessageId) {
             this.putQueryParameter("GroupMessageId", groupMessageId);
             this.groupMessageId = groupMessageId;
+            return this;
+        }
+
+        /**
+         * MessageItem.
+         */
+        public Builder messageItem(String messageItem) {
+            this.putQueryParameter("MessageItem", messageItem);
+            this.messageItem = messageItem;
             return this;
         }
 
@@ -421,7 +444,7 @@ public class ListChatappMessageRequest extends Request {
         }
 
         /**
-         * <p>The pagination object.</p>
+         * <p>The pagination parameter object.</p>
          * <p>This parameter is required.</p>
          */
         public Builder page(Page page) {
@@ -450,7 +473,7 @@ public class ListChatappMessageRequest extends Request {
         }
 
         /**
-         * <p>The start time. This value is a UNIX timestamp. Unit: milliseconds.</p>
+         * <p>The start time. The value is a timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1727057232686</p>
@@ -462,7 +485,7 @@ public class ListChatappMessageRequest extends Request {
         }
 
         /**
-         * <p>The start time in the format of YYYY-MM-DD HH:mm:ss.</p>
+         * <p>The start time. Format: YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-01-01 00:00:00</p>
@@ -474,7 +497,7 @@ public class ListChatappMessageRequest extends Request {
         }
 
         /**
-         * <p>The template code. View the template code in the <a href="https://chatapp.console.aliyun.com/CustomerList"><strong>Channel Management</strong></a> &gt; <strong>Management</strong> &gt; <strong>Template Design</strong> console.</p>
+         * <p>The template code. You can view the template code on the <a href="https://chatapp.console.aliyun.com/CustomerList"><strong>Channel Management</strong></a> &gt; <strong>Management</strong> &gt; <strong>Template Design</strong> page.</p>
          * 
          * <strong>example:</strong>
          * <p>9938***</p>
@@ -486,7 +509,7 @@ public class ListChatappMessageRequest extends Request {
         }
 
         /**
-         * <p>The user phone number. This is the user phone number that you imported when sending messages in the <a href="https://chatapp.console.aliyun.com/CustomerList"><strong>Channel Management</strong></a> &gt; <strong>Management</strong> &gt; <strong>Message Sending</strong> console.</p>
+         * <p>The user phone number. This refers to the user phone number that you imported when sending messages on the <a href="https://chatapp.console.aliyun.com/CustomerList"><strong>Channel Management</strong></a> &gt; <strong>Management</strong> &gt; <strong>Message Sending</strong> page.</p>
          * 
          * <strong>example:</strong>
          * <p>86138***</p>

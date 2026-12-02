@@ -239,10 +239,10 @@ public class CreateChatFlowRequest extends Request {
         }
 
         /**
-         * <p>The source flowCode for creation.</p>
+         * <p>The source flow code.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample value</p>
+         * <p>Example value</p>
          */
         public Builder createFromFlowCode(String createFromFlowCode) {
             this.putQueryParameter("CreateFromFlowCode", createFromFlowCode);
@@ -251,10 +251,10 @@ public class CreateChatFlowRequest extends Request {
         }
 
         /**
-         * <p>The source flowVersion for creation.</p>
+         * <p>The source flow version.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample value sample value sample value</p>
+         * <p>Example value example value example value</p>
          */
         public Builder createFromFlowVersion(String createFromFlowVersion) {
             this.putQueryParameter("CreateFromFlowVersion", createFromFlowVersion);
@@ -263,7 +263,7 @@ public class CreateChatFlowRequest extends Request {
         }
 
         /**
-         * <p>The trigger type of the flow. Valid values:</p>
+         * <p>The flow trigger type. Valid values:</p>
          * <ul>
          * <li>TriggeredManually</li>
          * <li>TriggeredByWhatsApp</li>
@@ -311,10 +311,10 @@ public class CreateChatFlowRequest extends Request {
         }
 
         /**
-         * <p>The remarks for the flow.</p>
+         * <p>The flow remark.</p>
          * 
          * <strong>example:</strong>
-         * <p>Trigger verification template delivery via API</p>
+         * <p>Trigger and deliver a verification template through the API</p>
          */
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
@@ -341,10 +341,10 @@ public class CreateChatFlowRequest extends Request {
         }
 
         /**
-         * <p>The title of the flow.</p>
+         * <p>The flow title.</p>
          * 
          * <strong>example:</strong>
-         * <p>WhatsApp Auto-Reply</p>
+         * <p>WhatsApp auto-reply</p>
          */
         public Builder title(String title) {
             this.putQueryParameter("Title", title);

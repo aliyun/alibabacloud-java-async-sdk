@@ -199,7 +199,7 @@ public class FlowUnbindPhoneRequest extends Request {
         }
 
         /**
-         * <p>The list of phone numbers, PageIds, AccountIds&lt;props=&quot;intl&quot;&gt;, and ServiceIds under the channel instance.</p>
+         * <p>The list of phone numbers, PageIds, AccountIds&lt;props=&quot;intl&quot;&gt;, or ServiceIds under the channel instance.</p>
          */
         public Builder phoneNumbers(java.util.List<String> phoneNumbers) {
             String phoneNumbersShrink = shrink(phoneNumbers, "PhoneNumbers", "json");

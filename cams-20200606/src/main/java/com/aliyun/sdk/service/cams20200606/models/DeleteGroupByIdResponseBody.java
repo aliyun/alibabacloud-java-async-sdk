@@ -119,7 +119,7 @@ public class DeleteGroupByIdResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details about the access denial.</p>
+         * <p>The details of the access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -132,7 +132,7 @@ public class DeleteGroupByIdResponseBody extends TeaModel {
         /**
          * <p>The request status code.</p>
          * <ul>
-         * <li><p>OK indicates that the request was successful.</p>
+         * <li><p>A return value of OK indicates that the request is successful.</p>
          * </li>
          * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
          * </li>
@@ -150,7 +150,7 @@ public class DeleteGroupByIdResponseBody extends TeaModel {
          * <p>The returned data.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample value sample value sample value.</p>
+         * <p>Sample value sample value sample value</p>
          */
         public Builder data(String data) {
             this.data = data;
@@ -161,7 +161,7 @@ public class DeleteGroupByIdResponseBody extends TeaModel {
          * <p>The error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample value sample value sample value.</p>
+         * <p>Sample value sample value sample value</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -180,10 +180,10 @@ public class DeleteGroupByIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful:</p>
+         * <p>Indicates whether the call is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The call was successful.</li>
-         * <li><strong>false</strong>: The call failed.</li>
+         * <li><strong>true</strong>: The call is successful.</li>
+         * <li><strong>false</strong>: The call fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -119,7 +119,7 @@ public class QueryChatappBindWabaResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details about the access denial.</p>
+         * <p>The details of the access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -132,7 +132,7 @@ public class QueryChatappBindWabaResponseBody extends TeaModel {
         /**
          * <p>The request status code.</p>
          * <ul>
-         * <li><p>A return value of OK indicates that the request was successful.</p>
+         * <li><p>A value of OK indicates that the request is successful.</p>
          * </li>
          * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
          * </li>
@@ -147,7 +147,7 @@ public class QueryChatappBindWabaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response data.</p>
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -177,10 +177,10 @@ public class QueryChatappBindWabaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful. Valid values:</p>
+         * <p>Indicates whether the call is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The call succeeded.</li>
-         * <li><strong>false</strong>: The call failed.</li>
+         * <li><strong>true</strong>: The call is successful.</li>
+         * <li><strong>false</strong>: The call fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -216,6 +216,9 @@ public class QueryChatappBindWabaResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("BusinessName")
         private String businessName;
 
+        @com.aliyun.core.annotation.NameInMap("CanSyncTemplate")
+        private Boolean canSyncTemplate;
+
         @com.aliyun.core.annotation.NameInMap("Currency")
         private String currency;
 
@@ -242,6 +245,7 @@ public class QueryChatappBindWabaResponseBody extends TeaModel {
             this.authInternationalRateEligibility = builder.authInternationalRateEligibility;
             this.businessId = builder.businessId;
             this.businessName = builder.businessName;
+            this.canSyncTemplate = builder.canSyncTemplate;
             this.currency = builder.currency;
             this.id = builder.id;
             this.isOnBizApp = builder.isOnBizApp;
@@ -285,6 +289,13 @@ public class QueryChatappBindWabaResponseBody extends TeaModel {
          */
         public String getBusinessName() {
             return this.businessName;
+        }
+
+        /**
+         * @return canSyncTemplate
+         */
+        public Boolean getCanSyncTemplate() {
+            return this.canSyncTemplate;
         }
 
         /**
@@ -341,6 +352,7 @@ public class QueryChatappBindWabaResponseBody extends TeaModel {
             private java.util.Map<String, ?> authInternationalRateEligibility; 
             private String businessId; 
             private String businessName; 
+            private Boolean canSyncTemplate; 
             private String currency; 
             private String id; 
             private String isOnBizApp; 
@@ -357,6 +369,7 @@ public class QueryChatappBindWabaResponseBody extends TeaModel {
                 this.authInternationalRateEligibility = model.authInternationalRateEligibility;
                 this.businessId = model.businessId;
                 this.businessName = model.businessName;
+                this.canSyncTemplate = model.canSyncTemplate;
                 this.currency = model.currency;
                 this.id = model.id;
                 this.isOnBizApp = model.isOnBizApp;
@@ -367,11 +380,11 @@ public class QueryChatappBindWabaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The review status of the WABA. Valid values:</p>
+             * <p>The WABA review status. Valid values:</p>
              * <ul>
              * <li>PENDING: Pending review.</li>
-             * <li>APPROVED: Review approved.</li>
-             * <li>REJECTED: Review rejected.</li>
+             * <li>APPROVED: Approved.</li>
+             * <li>REJECTED: Rejected.</li>
              * <li>DISABLED: Disabled.</li>
              * </ul>
              * 
@@ -385,6 +398,9 @@ public class QueryChatappBindWabaResponseBody extends TeaModel {
 
             /**
              * <p>The WABA-related information.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;exception_countries&quot;:[{&quot;country_code&quot;:&quot;ID&quot;,&quot;start_time&quot;:1721952000}]}</p>
              */
             public Builder authInternationalRateEligibility(java.util.Map<String, ?> authInternationalRateEligibility) {
                 this.authInternationalRateEligibility = authInternationalRateEligibility;
@@ -414,6 +430,17 @@ public class QueryChatappBindWabaResponseBody extends TeaModel {
             }
 
             /**
+             * <p>Indicates whether templates can be synchronized.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder canSyncTemplate(Boolean canSyncTemplate) {
+                this.canSyncTemplate = canSyncTemplate;
+                return this;
+            }
+
+            /**
              * <p>The currency.</p>
              * 
              * <strong>example:</strong>
@@ -436,7 +463,7 @@ public class QueryChatappBindWabaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the phone number is in use in the WhatsApp Business app.</p>
+             * <p>Indicates whether the phone number is being used in the WhatsApp Business app.</p>
              * 
              * <strong>example:</strong>
              * <p>N</p>
@@ -480,7 +507,7 @@ public class QueryChatappBindWabaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The international rate eligibility.</p>
+             * <p>The international rate capability eligibility.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;start_time&quot;:1721952000</p>

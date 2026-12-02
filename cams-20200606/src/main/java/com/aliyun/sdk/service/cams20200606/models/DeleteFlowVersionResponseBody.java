@@ -119,7 +119,7 @@ public class DeleteFlowVersionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The detailed reason why access was denied.</p>
+         * <p>The details about the access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -163,7 +163,7 @@ public class DeleteFlowVersionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response content.</p>
+         * <p>The response data.</p>
          * 
          * <strong>example:</strong>
          * <p>434991</p>
@@ -174,7 +174,7 @@ public class DeleteFlowVersionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation was successful. Valid values:</p>
+         * <p>Specifies whether the operation is successful. Valid values:</p>
          * <ul>
          * <li><p>true: Successful.</p>
          * </li>

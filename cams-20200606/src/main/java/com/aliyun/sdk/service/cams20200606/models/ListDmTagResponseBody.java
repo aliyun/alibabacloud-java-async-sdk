@@ -132,7 +132,7 @@ public class ListDmTagResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The access denial details.</p>
+         * <p>The details about the access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -143,9 +143,9 @@ public class ListDmTagResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request status code.</p>
+         * <p>The status code of the request.</p>
          * <ul>
-         * <li><p>A value of OK indicates that the request succeeded.</p>
+         * <li><p>OK indicates that the request succeeded.</p>
          * </li>
          * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
          * </li>
@@ -192,9 +192,9 @@ public class ListDmTagResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the operation was successful. Valid values:</p>
          * <ul>
-         * <li><p>true: The operation was successful.</p>
+         * <li><p>true: Successful.</p>
          * </li>
-         * <li><p>false: The operation failed.</p>
+         * <li><p>false: Failed.</p>
          * </li>
          * </ul>
          * 
@@ -207,7 +207,7 @@ public class ListDmTagResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of records.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>42</p>
@@ -292,7 +292,7 @@ public class ListDmTagResponseBody extends TeaModel {
              * <p>The tag description.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>Used to tag technical documentation</p>
              */
             public Builder tagDescription(String tagDescription) {
                 this.tagDescription = tagDescription;
@@ -314,7 +314,7 @@ public class ListDmTagResponseBody extends TeaModel {
              * <p>The tag name.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>Technical documentation</p>
              */
             public Builder tagName(String tagName) {
                 this.tagName = tagName;

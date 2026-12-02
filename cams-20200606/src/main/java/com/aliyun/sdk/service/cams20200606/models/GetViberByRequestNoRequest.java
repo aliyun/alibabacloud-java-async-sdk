@@ -116,7 +116,7 @@ public class GetViberByRequestNoRequest extends Request {
         } 
 
         /**
-         * <p>The space ID of an ISV sub-customer or the instance ID of a direct customer.</p>
+         * <p>The space ID of the ISV sub-customer or the instance ID of the direct customer.</p>
          * 
          * <strong>example:</strong>
          * <p>28251486512358****</p>
@@ -137,7 +137,7 @@ public class GetViberByRequestNoRequest extends Request {
         }
 
         /**
-         * <p>The request number of the application form.</p>
+         * <p>The request number.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

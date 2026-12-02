@@ -119,7 +119,7 @@ public class AddChatGroupInviteLinkResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the access denial.</p>
+         * <p>The details about the access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -130,7 +130,7 @@ public class AddChatGroupInviteLinkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request status code. Valid values:</p>
+         * <p>The status code of the request. Valid values:</p>
          * <ul>
          * <li><p>OK: The request is successful.</p>
          * </li>
@@ -147,7 +147,7 @@ public class AddChatGroupInviteLinkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The invite link.</p>
+         * <p>The invitation link.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://chat.whatsapp.com/">https://chat.whatsapp.com/</a>****</p>
@@ -180,10 +180,10 @@ public class AddChatGroupInviteLinkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call is successful. Valid values:</p>
+         * <p>Indicates whether the call was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The call is successful.</li>
-         * <li><strong>false</strong>: The call fails.</li>
+         * <li><strong>true</strong>: The call was successful.</li>
+         * <li><strong>false</strong>: The call failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

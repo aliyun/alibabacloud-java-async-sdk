@@ -146,7 +146,7 @@ public class AddChatGroupInviteLinkRequest extends Request {
         } 
 
         /**
-         * <p>The business phone number. You can call the <a href="https://help.aliyun.com/document_detail/2932629.html">ListChatGroup</a> operation to view the business phone number.</p>
+         * <p>The business phone number. You can call the <a href="https://api.aliyun.com/document/cams/2020-06-06/ListChatGroup">ListChatGroup</a> API operation to query the business phone number.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -161,7 +161,7 @@ public class AddChatGroupInviteLinkRequest extends Request {
         /**
          * <p>The channel type. Valid values:</p>
          * <ul>
-         * <li><strong>WHATSAPP</strong>.</li>
+         * <li><strong>WHATSAPP</strong></li>
          * </ul>
          * <blockquote>
          * <p>Currently, only the WhatsApp channel type is supported.</p>
@@ -177,7 +177,7 @@ public class AddChatGroupInviteLinkRequest extends Request {
         }
 
         /**
-         * <p>The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view it on the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a> page.</p>
+         * <p>The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view the channel ID on the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channels Management</a> page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -190,7 +190,7 @@ public class AddChatGroupInviteLinkRequest extends Request {
         }
 
         /**
-         * <p>The group ID. You can call the <a href="https://help.aliyun.com/document_detail/2932629.html">ListChatGroup</a> operation to view the group ID.</p>
+         * <p>The group ID. You can call the <a href="https://api.aliyun.com/document/cams/2020-06-06/ListChatGroup">ListChatGroup</a> API operation to query the group ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

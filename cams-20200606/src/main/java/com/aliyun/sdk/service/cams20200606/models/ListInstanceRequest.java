@@ -209,6 +209,9 @@ public class ListInstanceRequest extends Request {
 
         /**
          * <p>The binding ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10001</p>
          */
         public Builder bindId(String bindId) {
             this.putQueryParameter("BindId", bindId);
@@ -238,7 +241,7 @@ public class ListInstanceRequest extends Request {
         }
 
         /**
-         * <p>The filter condition.</p>
+         * <p>The filter conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>aa</p>
@@ -274,7 +277,7 @@ public class ListInstanceRequest extends Request {
         }
 
         /**
-         * <p>Indicates whether the instance is bound.</p>
+         * <p>Specifies whether the instance is bound.</p>
          */
         public Builder isBind(Boolean isBind) {
             this.putQueryParameter("IsBind", isBind);
@@ -295,7 +298,7 @@ public class ListInstanceRequest extends Request {
         }
 
         /**
-         * <p>The number of records per page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>87</p>
@@ -307,7 +310,7 @@ public class ListInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the enterprise resource group to which the instance belongs.</p>
+         * <p>The ID of the resource group to which the instance belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>11</p>
@@ -319,7 +322,7 @@ public class ListInstanceRequest extends Request {
         }
 
         /**
-         * <p>The submit time in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The submission time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-12-12 00:00:00</p>

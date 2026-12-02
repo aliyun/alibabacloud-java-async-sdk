@@ -121,7 +121,7 @@ public class UpdateGroupNameRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample value sample value sample value.</p>
+         * <p>Example value</p>
          */
         public Builder groupId(String groupId) {
             this.putQueryParameter("GroupId", groupId);
@@ -134,7 +134,7 @@ public class UpdateGroupNameRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample value sample value.</p>
+         * <p>Example value</p>
          */
         public Builder groupName(String groupName) {
             this.putQueryParameter("GroupName", groupName);

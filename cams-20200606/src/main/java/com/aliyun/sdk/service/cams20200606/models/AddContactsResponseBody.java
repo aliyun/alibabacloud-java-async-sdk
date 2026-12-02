@@ -133,7 +133,7 @@ public class AddContactsResponseBody extends TeaModel {
          * <p>The status code.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample value</p>
+         * <p>Example value</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -155,7 +155,7 @@ public class AddContactsResponseBody extends TeaModel {
          * <p>The error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample value</p>
+         * <p>Example value</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -166,7 +166,7 @@ public class AddContactsResponseBody extends TeaModel {
          * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample value</p>
+         * <p>Example value</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

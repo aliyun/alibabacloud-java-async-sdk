@@ -106,10 +106,10 @@ public class ModifyPhoneBusinessProfileResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details about the access denial.</p>
+         * <p>The details of the access denied error.</p>
          * 
          * <strong>example:</strong>
-         * <p>无</p>
+         * <p>None</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -117,9 +117,9 @@ public class ModifyPhoneBusinessProfileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request status code.</p>
+         * <p>The status code of the request.</p>
          * <ul>
-         * <li><p>OK indicates that the request was successful.</p>
+         * <li><p>A value of OK indicates that the request is successful.</p>
          * </li>
          * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
          * </li>
@@ -134,7 +134,7 @@ public class ModifyPhoneBusinessProfileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The prompt message. A value is returned when an exception occurs.</p>
+         * <p>The message. This parameter has a value when an exception is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -156,9 +156,9 @@ public class ModifyPhoneBusinessProfileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful. Valid values:</p>
+         * <p>Indicates whether the call is successful.</p>
          * <ul>
-         * <li><strong>true</strong>: The call was successful.</li>
+         * <li><strong>true</strong>: The call is successful.</li>
          * <li><strong>false</strong>: The call failed.</li>
          * </ul>
          * 

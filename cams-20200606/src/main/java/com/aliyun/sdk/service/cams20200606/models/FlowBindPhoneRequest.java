@@ -187,7 +187,7 @@ public class FlowBindPhoneRequest extends Request {
         } 
 
         /**
-         * <p>The message channel code, which is the channel ID. View the channel ID in the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a> page.</p>
+         * <p>The message channel code, which is the channel ID. You can view the channel ID on the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a> page.</p>
          * 
          * <strong>example:</strong>
          * <p>cams-8c8*********</p>
@@ -218,7 +218,7 @@ public class FlowBindPhoneRequest extends Request {
         }
 
         /**
-         * <p>The flow code. View the flow code in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Builder</a> page.</p>
+         * <p>The flow code. You can view the flow code in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -231,7 +231,7 @@ public class FlowBindPhoneRequest extends Request {
         }
 
         /**
-         * <p>The flow version. Click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Builder</a> page to enter the flow builder canvas and view the flow version.</p>
+         * <p>The flow version. To view the flow version, click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> to go to the canvas page.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -243,7 +243,7 @@ public class FlowBindPhoneRequest extends Request {
         }
 
         /**
-         * <p>The multi-WABA binding configuration.</p>
+         * <p>The multi-WABA binding.</p>
          */
         public Builder multiWabaPhoneNumbers(java.util.List<MultiWabaPhoneNumbers> multiWabaPhoneNumbers) {
             String multiWabaPhoneNumbersShrink = shrink(multiWabaPhoneNumbers, "MultiWabaPhoneNumbers", "json");
@@ -262,7 +262,7 @@ public class FlowBindPhoneRequest extends Request {
         }
 
         /**
-         * <p>The list of phone numbers, PageIds, or AccountIds&lt;props=&quot;intl&quot;&gt;, or ServiceIds under the channel instance.</p>
+         * <p>The list of phone numbers, Page IDs, or account IDs&lt;props=&quot;intl&quot;&gt;, or service IDs under the channel instance.</p>
          */
         public Builder phoneNumbers(java.util.List<String> phoneNumbers) {
             String phoneNumbersShrink = shrink(phoneNumbers, "PhoneNumbers", "json");
@@ -290,11 +290,11 @@ public class FlowBindPhoneRequest extends Request {
         }
 
         /**
-         * <p>The WABA account ID, PageId, or AccountId&lt;props=&quot;intl&quot;&gt;, or ServiceId.</p>
+         * <p>The WABA account ID, Page ID, or account ID&lt;props=&quot;intl&quot;&gt;, or service ID.</p>
          * <ul>
-         * <li><p>If the ChannelType parameter is set to WHATSAPP, specify the WABA account ID. View the WABA account ID in <a href="https://chatapp.console.aliyun.com/ChannelsManagement"><strong>Channel Management</strong></a> &gt; <strong>Manage</strong> &gt; <strong>WABA Management</strong>.</p>
+         * <li><p>If the ChannelType parameter is set to WHATSAPP, specify the WABA account ID. You can view the WABA account ID by choosing <a href="https://chatapp.console.aliyun.com/ChannelsManagement"><strong>Channel Management</strong></a> &gt; <strong>Management</strong> &gt; <strong>WABA Management</strong>.</p>
          * </li>
-         * <li><p>If the ChannelType parameter is not set to WHATSAPP, specify the PageId for MESSENGER, the AccountId for INSTAGRAM&lt;props=&quot;intl&quot;&gt;, or the ServiceId for VIBER.</p>
+         * <li><p>If the ChannelType parameter is not set to WHATSAPP, specify the Page ID for MESSENGER, the account ID for INSTAGRAM&lt;props=&quot;intl&quot;&gt;, or the service ID for VIBER.</p>
          * </li>
          * </ul>
          * 
@@ -383,7 +383,7 @@ public class FlowBindPhoneRequest extends Request {
              * <p>The channel code.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值</p>
+             * <p>Sample value Sample value</p>
              */
             public Builder channelCode(String channelCode) {
                 this.channelCode = channelCode;
@@ -391,7 +391,7 @@ public class FlowBindPhoneRequest extends Request {
             }
 
             /**
-             * <p>The list of phone numbers.</p>
+             * <p>The phone number list.</p>
              */
             public Builder phoneNumbers(java.util.List<String> phoneNumbers) {
                 this.phoneNumbers = phoneNumbers;
@@ -402,7 +402,7 @@ public class FlowBindPhoneRequest extends Request {
              * <p>wabaId</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值</p>
+             * <p>Sample value Sample value</p>
              */
             public Builder wabaId(String wabaId) {
                 this.wabaId = wabaId;

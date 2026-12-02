@@ -101,7 +101,7 @@ public class QueryMMLActiveRequest extends Request {
         } 
 
         /**
-         * <p>The SpaceId of the ISV sub-customer.</p>
+         * <p>The space ID of the ISV sub-customer.</p>
          * 
          * <strong>example:</strong>
          * <p>erer-retreerew**</p>

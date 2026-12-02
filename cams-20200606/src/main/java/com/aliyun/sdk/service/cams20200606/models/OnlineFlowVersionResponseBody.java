@@ -119,7 +119,7 @@ public class OnlineFlowVersionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The access denied details.</p>
+         * <p>The details about the access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -163,7 +163,10 @@ public class OnlineFlowVersionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response content.</p>
+         * <p>The content of the returned data.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         public Builder response(java.util.Map<String, ?> response) {
             this.response = response;
@@ -171,7 +174,7 @@ public class OnlineFlowVersionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation was successful. Valid values:</p>
+         * <p>Indicates whether the operation is successful. Valid values:</p>
          * <ul>
          * <li><p>true: Successful.</p>
          * </li>

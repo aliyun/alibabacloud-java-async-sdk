@@ -102,11 +102,11 @@ public class DeleteContactsByIdsRequest extends Request {
         } 
 
         /**
-         * <p>The list of contact codes, separated by commas (,).</p>
+         * <p>The list of contact codes, separated by commas.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>Example value example value example value</p>
          */
         public Builder contacts(String contacts) {
             this.putQueryParameter("Contacts", contacts);

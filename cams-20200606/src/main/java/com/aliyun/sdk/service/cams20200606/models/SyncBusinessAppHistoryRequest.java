@@ -139,7 +139,7 @@ public class SyncBusinessAppHistoryRequest extends Request {
         }
 
         /**
-         * <p>The phone number of the business.</p>
+         * <p>The phone number of the merchant.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

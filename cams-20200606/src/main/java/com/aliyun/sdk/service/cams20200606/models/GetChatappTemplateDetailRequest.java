@@ -160,7 +160,7 @@ public class GetChatappTemplateDetailRequest extends Request {
         /**
          * <p>The WabaId of the ISV customer.</p>
          * <blockquote>
-         * <p><strong>[Deprecated]</strong> Use CustSpaceId.</p>
+         * <p>This parameter is deprecated. Use CustSpaceId instead.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -173,7 +173,7 @@ public class GetChatappTemplateDetailRequest extends Request {
         }
 
         /**
-         * <p>The ISV verification code used to verify whether the RAM user is authorized by the ISV.</p>
+         * <p>The ISV verification code, which is used to verify whether the RAM user is authorized by the ISV.</p>
          * 
          * <strong>example:</strong>
          * <p>skdi3kksloslikdkkdk</p>
@@ -185,7 +185,7 @@ public class GetChatappTemplateDetailRequest extends Request {
         }
 
         /**
-         * <p>The template language. For more information about language codes, see <a href="https://help.aliyun.com/document_detail/463420.html">Language codes</a>.</p>
+         * <p>The language of the template. For more information about language codes, see <a href="https://help.aliyun.com/document_detail/463420.html">Language codes</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -210,7 +210,7 @@ public class GetChatappTemplateDetailRequest extends Request {
         }
 
         /**
-         * <p>The template name.</p>
+         * <p>The name of the template.</p>
          * 
          * <strong>example:</strong>
          * <p>test_name</p>
@@ -229,7 +229,6 @@ public class GetChatappTemplateDetailRequest extends Request {
          * <li><p><strong>VIBER</strong></p>
          * </li>
          * </ul>
-         * <p>Default value: WHATSAPP.</p>
          * 
          * <strong>example:</strong>
          * <p>WHATSAPP</p>

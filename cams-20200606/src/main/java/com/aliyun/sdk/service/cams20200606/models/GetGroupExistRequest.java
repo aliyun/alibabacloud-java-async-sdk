@@ -142,7 +142,7 @@ public class GetGroupExistRequest extends Request {
         }
 
         /**
-         * <p>The business extension information. Default value: &quot;{}&quot;.</p>
+         * <p>The business extension information. Default value: {}.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>

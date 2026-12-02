@@ -152,7 +152,7 @@ public class AddAuditViberOpenRequest extends Request {
         }
 
         /**
-         * <p>The SpaceId of the ISV sub-customer.</p>
+         * <p>The space ID of the ISV sub-customer.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -775,7 +775,7 @@ public class AddAuditViberOpenRequest extends Request {
             }
 
             /**
-             * <p>The business account name.</p>
+             * <p>The name of the business account.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -786,7 +786,7 @@ public class AddAuditViberOpenRequest extends Request {
             }
 
             /**
-             * <p>The business license registration number.</p>
+             * <p>The registration number of the business license.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -934,7 +934,7 @@ public class AddAuditViberOpenRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable auto-reply.</p>
+             * <p>Specifies whether auto-reply is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -1002,7 +1002,7 @@ public class AddAuditViberOpenRequest extends Request {
             }
 
             /**
-             * <p>The introduction of the message dialog box.</p>
+             * <p>The introduction to the message dialog box.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -1013,7 +1013,7 @@ public class AddAuditViberOpenRequest extends Request {
             }
 
             /**
-             * <p>The date when messaging is enabled, in the YYYY-MM-DD format.</p>
+             * <p>The message activation date in the YYYY-MM-DD format.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -1024,7 +1024,7 @@ public class AddAuditViberOpenRequest extends Request {
             }
 
             /**
-             * <p>The message session name.</p>
+             * <p>The name of the message session.</p>
              * 
              * <strong>example:</strong>
              * <p>nPHK8uaRo</p>

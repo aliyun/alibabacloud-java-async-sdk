@@ -119,7 +119,7 @@ public class BindInstagramPageResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details about the access denial.</p>
+         * <p>The details of the access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -292,7 +292,7 @@ public class BindInstagramPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current page.</p>
+             * <p>The page ID.</p>
              * 
              * <strong>example:</strong>
              * <p>1234322333</p>

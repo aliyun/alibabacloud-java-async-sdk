@@ -274,7 +274,7 @@ public class AddMarketingFlowRequest extends Request {
          * <p>The description of the campaign.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Sample value</p>
          */
         public Builder activityDesc(String activityDesc) {
             this.putQueryParameter("ActivityDesc", activityDesc);
@@ -287,7 +287,7 @@ public class AddMarketingFlowRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Sample value</p>
          */
         public Builder activityName(String activityName) {
             this.putQueryParameter("ActivityName", activityName);
@@ -299,7 +299,7 @@ public class AddMarketingFlowRequest extends Request {
          * <p>The business code.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值</p>
+         * <p>Sample value</p>
          */
         public Builder bizCode(String bizCode) {
             this.putQueryParameter("BizCode", bizCode);
@@ -308,7 +308,7 @@ public class AddMarketingFlowRequest extends Request {
         }
 
         /**
-         * <p>The business extension information. Default value: an empty collection.</p>
+         * <p>The business extension information. Default value: an empty set.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -324,7 +324,7 @@ public class AddMarketingFlowRequest extends Request {
          * <p>The cron expression.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>Sample value</p>
          */
         public Builder cronExpression(String cronExpression) {
             this.putQueryParameter("CronExpression", cronExpression);
@@ -333,10 +333,10 @@ public class AddMarketingFlowRequest extends Request {
         }
 
         /**
-         * <p>The end time in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The end time. Format: YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>Sample value</p>
          */
         public Builder endDate(String endDate) {
             this.putQueryParameter("EndDate", endDate);
@@ -345,15 +345,15 @@ public class AddMarketingFlowRequest extends Request {
         }
 
         /**
-         * <p>The trigger method of the baseline scan. Valid values:</p>
+         * <p>The trigger method for baseline scans. Valid values:</p>
          * <ul>
-         * <li><strong>Schedule</strong>: Triggered by a periodic configuration task.</li>
+         * <li><strong>Schedule</strong>: Triggered by a scheduled task.</li>
          * <li><strong>Manual</strong>: Manually triggered.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值</p>
+         * <p>Sample value</p>
          */
         public Builder executionType(String executionType) {
             this.putQueryParameter("ExecutionType", executionType);
@@ -374,7 +374,7 @@ public class AddMarketingFlowRequest extends Request {
          * <p>The parameter flag.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值</p>
+         * <p>Sample value</p>
          */
         public Builder paramFlag(String paramFlag) {
             this.putQueryParameter("ParamFlag", paramFlag);
@@ -399,7 +399,7 @@ public class AddMarketingFlowRequest extends Request {
          * <p>The code of the associated flow.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值</p>
+         * <p>Sample value</p>
          */
         public Builder relatedFlowCode(String relatedFlowCode) {
             this.putQueryParameter("RelatedFlowCode", relatedFlowCode);
@@ -411,7 +411,7 @@ public class AddMarketingFlowRequest extends Request {
          * <p>The name of the associated flow.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值</p>
+         * <p>Sample value</p>
          */
         public Builder relatedFlowName(String relatedFlowName) {
             this.putQueryParameter("RelatedFlowName", relatedFlowName);
@@ -450,10 +450,10 @@ public class AddMarketingFlowRequest extends Request {
         }
 
         /**
-         * <p>The start time in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The start time. Format: YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值</p>
+         * <p>Sample value</p>
          */
         public Builder startDate(String startDate) {
             this.putQueryParameter("StartDate", startDate);

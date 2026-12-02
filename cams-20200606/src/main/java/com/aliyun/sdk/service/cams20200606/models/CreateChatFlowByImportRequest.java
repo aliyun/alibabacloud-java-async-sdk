@@ -182,7 +182,7 @@ public class CreateChatFlowByImportRequest extends Request {
         }
 
         /**
-         * <p>The imported flow DSL data, which is a JSON-formatted string. You can arrange flow components on the canvas in the flow orchestration console in advance, save the flow, and then click <strong>Settings</strong> &gt; <strong>Export</strong> in the upper-right corner of the canvas to export a JSON data file for viewing.</p>
+         * <p>The imported flow DSL data, which is a JSON-formatted string. You can orchestrate the flow components on the canvas in the Flow Editor in advance, save the flow, and then click <strong>Settings</strong> &gt; <strong>Export</strong> in the upper-right corner of the canvas to export and view it as a JSON data file.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -213,10 +213,10 @@ public class CreateChatFlowByImportRequest extends Request {
         }
 
         /**
-         * <p>The flow remarks.</p>
+         * <p>The remark of the flow.</p>
          * 
          * <strong>example:</strong>
-         * <p>Trigger Subscription.</p>
+         * <p>Trigger subscription</p>
          */
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
@@ -243,10 +243,10 @@ public class CreateChatFlowByImportRequest extends Request {
         }
 
         /**
-         * <p>The flow title.</p>
+         * <p>The title of the flow.</p>
          * 
          * <strong>example:</strong>
-         * <p>WhatsApp Trigger Subscription.</p>
+         * <p>WhatsApp trigger subscription</p>
          */
         public Builder title(String title) {
             this.putQueryParameter("Title", title);
