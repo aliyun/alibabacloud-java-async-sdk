@@ -188,9 +188,9 @@ public class ListRecordsRequest extends Request {
         /**
          * <p>The business scenario for record acceleration. This parameter is used as a filter condition for the query. Valid values:</p>
          * <ul>
-         * <li><strong>image_video</strong>: images and videos</li>
-         * <li><strong>api</strong>: APIs</li>
-         * <li><strong>web</strong>: web pages</li>
+         * <li><strong>image_video</strong>: video and image</li>
+         * <li><strong>api</strong>: API</li>
+         * <li><strong>web</strong>: web page</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -203,10 +203,10 @@ public class ListRecordsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether a custom port is enabled for the record. Valid values:</p>
+         * <p>Specifies whether custom ports are enabled for the record. Valid values:</p>
          * <ul>
-         * <li>on: enabled</li>
-         * <li>off: disabled</li>
+         * <li><strong>on</strong>: Custom ports are enabled.</li>
+         * <li><strong>off</strong>: Custom ports are disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -259,7 +259,7 @@ public class ListRecordsRequest extends Request {
         }
 
         /**
-         * <p>The search match mode for the record name. Default value: exact. Valid values:</p>
+         * <p>The search match mode for the record name. Default value: <strong>exact</strong>. Valid values:</p>
          * <ul>
          * <li><strong>prefix</strong>: prefix match</li>
          * <li><strong>suffix</strong>: suffix match</li>
@@ -307,8 +307,9 @@ public class ListRecordsRequest extends Request {
          * <li><strong>OSS</strong>: OSS origin server</li>
          * <li><strong>S3</strong>: S3 origin server</li>
          * <li><strong>LB</strong>: load balancing origin server</li>
-         * <li><strong>OP</strong>: IPAM pool origin server</li>
-         * <li><strong>Domain</strong>: regular domain name origin server</li>
+         * <li><strong>OP</strong>: origin IPAM pool</li>
+         * <li><strong>Domain</strong>: common domain name origin server</li>
+         * <li><strong>tunnel_route</strong>: tunnel routing origin server</li>
          * </ul>
          * 
          * <strong>example:</strong>

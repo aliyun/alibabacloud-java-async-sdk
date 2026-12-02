@@ -50,6 +50,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ApplyCertificateResponse> applyCertificate(ApplyCertificateRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Reapplies for a free certificate for a SaaS domain name.
+     * Before you invoke this operation, confirm that the current certificate status (CertStatus) of the domain name is ApplyFailed, Expiring, or Expired, and the certificate type (CertType) is free. You can perform a Field-specific search to confirm the CertStatus and CertType fields returned by the ListCustomHostnames operation.</p>
+     * 
      * @param request the request parameters of ApplyCustomHostnameCertificate  ApplyCustomHostnameCertificateRequest
      * @return ApplyCustomHostnameCertificateResponse
      */
@@ -57,8 +61,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported.
-     * Successful and failed record operations are listed separately in the response, so that you can understand which records are processed successfully and which records fail and the reasons for the failures.</p>
+     * <p>This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported. Successful and failed record operations are listed separately in the response, allowing you to identify which records were processed successfully and which failed, along with the reasons for failure.</p>
      * 
      * @param request the request parameters of BatchCreateRecords  BatchCreateRecordsRequest
      * @return BatchCreateRecordsResponse
@@ -198,6 +201,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateEdgeContainerAppImageSecretResponse> createEdgeContainerAppImageSecret(CreateEdgeContainerAppImageSecretRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+     * Before calling this operation, you must activate the Edge Container service and create an edge container application. You can obtain the AppId by calling CreateEdgeContainerApp to create an application, or by calling ListEdgeContainerApps to query existing applications.</p>
+     * 
      * @param request the request parameters of CreateEdgeContainerAppRecord  CreateEdgeContainerAppRecordRequest
      * @return CreateEdgeContainerAppRecordResponse
      */
@@ -210,6 +217,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateEdgeContainerAppVersionResponse> createEdgeContainerAppVersion(CreateEdgeContainerAppVersionRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Creates a new site environment.
+     * Before calling this operation, enable version management for the site by calling ActivateVersionManagement. If version management is not enabled for the site, the operation returns SiteEnvironment.NotExist.</p>
+     * 
      * @param request the request parameters of CreateEnvironment  CreateEnvironmentRequest
      * @return CreateEnvironmentResponse
      */
@@ -253,7 +264,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>A site supports only one global configuration (without Rule-related parameters). To exceed this limit, you must provide the RuleName, Rule, and RuleEnable parameters to create a rule-based configuration.</p>
+     * <p>A site supports only one global configuration without Rule-related parameters. To create additional rule configurations, you must provide the RuleName, Rule, and RuleEnable parameters at the same time.</p>
      * 
      * @param request the request parameters of CreateHttpsBasicConfiguration  CreateHttpsBasicConfigurationRequest
      * @return CreateHttpsBasicConfigurationResponse
@@ -290,7 +301,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The site plan must be Standard Edition or higher to use the WebSocket feature. In addition, when you call this API operation, you must specify at least one feature configuration parameter. Specifying only SiteId returns an error.</p>
+     * <p>The site plan must be Standard Edition or higher to use the WebSocket feature. Additionally, when you call this API operation, you must provide at least one feature configuration parameter. Providing only SiteId returns an error.
+     * Each site allows only one global configuration per feature (without passing RuleName, Rule, and RuleEnable). Repeatedly creating a global configuration returns ConfExceedLimit.</p>
      * 
      * @param request the request parameters of CreateNetworkOptimization  CreateNetworkOptimizationRequest
      * @return CreateNetworkOptimizationResponse
@@ -299,7 +311,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can add multiple origins to an origin pool, such as a domain name, IP, OSS, or S3. Back-to-origin authentication is available for OSS and S3 origins.</p>
+     * <p>You can add multiple origin servers to an origin pool. Origin servers of domain name, IP address, OSS, and S3 types are supported. Back-to-origin authentication is supported for OSS and S3 origin servers.</p>
      * 
      * @param request the request parameters of CreateOriginPool  CreateOriginPoolRequest
      * @return CreateOriginPoolResponse
@@ -325,6 +337,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreatePageResponse> createPage(CreatePageRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Creates a DNS record for a site. When the origin server type is tunnel_route, the record points to an existing tunnel route, and Edge Security Acceleration (ESA) routes back-to-origin traffic to cloud resources in a VPC.</p>
+     * 
      * @param request the request parameters of CreateRecord  CreateRecordRequest
      * @return CreateRecordResponse
      */
@@ -406,9 +421,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you create a site, you must have an available plan instance.</li>
-     * <li>If the acceleration region is set to the Chinese mainland or global, the domain name of the site must have an ICP filing.</li>
-     * <li>Each user can call this API operation up to 100 times per hour.</li>
+     * <li>You must have an available plan instance before you create a site.</li>
+     * <li>If the acceleration region is set to the Chinese mainland or global, the site domain name must have an ICP filing.</li>
+     * <li>You can call this operation up to 100 times per hour.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateSite  CreateSiteRequest
@@ -458,6 +473,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return CreateTransportLayerApplicationResponse
      */
     CompletableFuture<CreateTransportLayerApplicationResponse> createTransportLayerApplication(CreateTransportLayerApplicationRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. After the request is accepted, the route is in the init status and changes to active after the configuration is complete.</p>
+     * 
+     * @param request the request parameters of CreateTunnelRoute  CreateTunnelRouteRequest
+     * @return CreateTunnelRouteResponse
+     */
+    CompletableFuture<CreateTunnelRouteResponse> createTunnelRoute(CreateTunnelRouteRequest request);
 
     /**
      * @param request the request parameters of CreateUrlObservation  CreateUrlObservationRequest
@@ -510,6 +534,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return CreateVideoProcessingResponse
      */
     CompletableFuture<CreateVideoProcessingResponse> createVideoProcessing(CreateVideoProcessingRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>A VPC tunnel is used for ESA back-to-origin access to cloud resources in your VPC. Specific cloud resources are specified by tunnel routes under the tunnel. You can pass 1 to 20 routes at a time during creation. After the API accepts the request, the tunnel is in the init status and changes to active after the configuration is complete.</p>
+     * 
+     * @param request the request parameters of CreateVpcTunnel  CreateVpcTunnelRequest
+     * @return CreateVpcTunnelResponse
+     */
+    CompletableFuture<CreateVpcTunnelResponse> createVpcTunnel(CreateVpcTunnelRequest request);
 
     /**
      * @param request the request parameters of CreateWafRule  CreateWafRuleRequest
@@ -803,8 +836,8 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>When you create a deployment for a routine code version, the <code>Env</code> parameter only supports <code>staging</code> for the staging environment and <code>production</code> for the production environment.</li>
-     * <li>The <code>CodeVersions</code> parameter supports canary releases for up to two versions, and the sum of the traffic ratios for these versions must equal 100%.</li>
+     * <li>When you deploy a routine code version, the <code>Env</code> parameter only supports the test environment <code>staging</code> or the production environment <code>production</code>.</li>
+     * <li>The <code>CodeVersions</code> parameter supports canary releases for up to two versions, and the sum of the traffic weights for these versions must equal 100%.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteRoutineEnvironmentVariables  DeleteRoutineEnvironmentVariablesRequest
@@ -867,6 +900,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteTransportLayerApplicationResponse> deleteTransportLayerApplication(DeleteTransportLayerApplicationRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Deletes a tunnel route in a VPC tunnel. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.</p>
+     * 
+     * @param request the request parameters of DeleteTunnelRoute  DeleteTunnelRouteRequest
+     * @return DeleteTunnelRouteResponse
+     */
+    CompletableFuture<DeleteTunnelRouteResponse> deleteTunnelRoute(DeleteTunnelRouteRequest request);
+
+    /**
      * @param request the request parameters of DeleteUrlObservation  DeleteUrlObservationRequest
      * @return DeleteUrlObservationResponse
      */
@@ -910,6 +952,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DeleteVideoProcessingResponse
      */
     CompletableFuture<DeleteVideoProcessingResponse> deleteVideoProcessing(DeleteVideoProcessingRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes a VPC tunnel and all its tunnel routes. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.</p>
+     * 
+     * @param request the request parameters of DeleteVpcTunnel  DeleteVpcTunnelRequest
+     * @return DeleteVpcTunnelResponse
+     */
+    CompletableFuture<DeleteVpcTunnelResponse> deleteVpcTunnel(DeleteVpcTunnelRequest request);
 
     /**
      * @param request the request parameters of DeleteWafRule  DeleteWafRuleRequest
@@ -1084,7 +1135,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The purchase period is measured in months.</p>
+     * <p>The subscription period is measured in months.</p>
      * 
      * @param request the request parameters of DescribeRatePlanPrice  DescribeRatePlanPriceRequest
      * @return DescribeRatePlanPriceResponse
@@ -1093,7 +1144,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The plan name and plan code can be obtained from the <a href="~~DescribeRatePlanPrice~~">DescribeRatePlanPrice</a> operation.</p>
+     * <p>You can obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.</p>
      * 
      * @param request the request parameters of DescribeRatePlanPriceGap  DescribeRatePlanPriceGapRequest
      * @return DescribeRatePlanPriceGapResponse
@@ -1155,16 +1206,16 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If you do not specify StartTime and EndTime, this operation returns data from the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.</li>
-     * <li>The time granularity of the returned data varies based on the time span between StartTime and EndTime.<ul>
-     * <li>Less than or equal to 3 hours: returns data at 1-minute granularity.</li>
-     * <li>Greater than 3 hours and less than or equal to 12 hours: returns data at 5-minute granularity.</li>
-     * <li>Greater than 12 hours and less than or equal to 1 day: returns data at 15-minute granularity.</li>
-     * <li>Greater than 1 day and less than or equal to 10 days: returns data at 1-hour granularity.</li>
-     * <li>Greater than 10 days and less than or equal to 31 days: returns data at 1-day granularity.</li>
+     * <li>If you do not specify StartTime and EndTime, this operation returns data for the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.</li>
+     * <li>Returns data with different time granularities based on the time span between StartTime and EndTime.<ul>
+     * <li>If the span is less than or equal to 3 hours, data with a 1-minute time granularity is returned.</li>
+     * <li>If the span is greater than 3 hours and less than or equal to 12 hours, data with a 5-minute time granularity is returned.</li>
+     * <li>If the span is greater than 12 hours and less than or equal to 1 day, data with a 15-minute time granularity is returned.</li>
+     * <li>If the span is greater than 1 day and less than or equal to 10 days, data with a 1-hour time granularity is returned.</li>
+     * <li>If the span is greater than 10 days and less than or equal to 31 days, data with a 1-day time granularity is returned.</li>
      * </ul>
      * </li>
-     * <li>Because the number of access requests during the query period may be large, the data analytics results may be based on sampling.</li>
+     * <li>Because the number of accesses in the queried time range is large, data analytics may involve sampling.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeSiteWafTimeSeriesData  DescribeSiteWafTimeSeriesDataRequest
@@ -1175,8 +1226,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If you do not specify StartTime or EndTime, this operation returns data from the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.</li>
-     * <li>Because of the high number of access requests during the query time range, data analytics may involve sampling.</li>
+     * <li>If you do not specify StartTime and EndTime, this operation returns data for the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.</li>
+     * <li>Due to the high volume of access requests in the queried time range, data analytics may involve sampling.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeSiteWafTopData  DescribeSiteWafTopDataRequest
@@ -1185,9 +1236,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeSiteWafTopDataResponse> describeSiteWafTopData(DescribeSiteWafTopDataRequest request);
 
     /**
+     * @param request the request parameters of DescribeStaticIPPrice  DescribeStaticIPPriceRequest
+     * @return DescribeStaticIPPriceResponse
+     */
+    CompletableFuture<DescribeStaticIPPriceResponse> describeStaticIPPrice(DescribeStaticIPPriceRequest request);
+
+    /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: Make sure that you have activated the Layer 4 acceleration service before calling this operation.1. Call GenerateTraceDiagnose to obtain a diagnostic link. 2. Open the link in a browser to complete client diagnostics. 3. Call ListTraceTasks to obtain the TaskId/TraceId. 4. Call this operation to retrieve the report.</p>
+     * <p>Notice: Make sure that the Layer 4 acceleration service is enabled before you call this operation.1. Call GenerateTraceDiagnose to obtain the diagnostic link. 2. Open the link in a browser to complete the client-side diagnosis. 3. Call ListTraceTasks to obtain the TaskId or TraceId. 4. Call this operation to retrieve the report.</p>
      * </blockquote>
      * 
      * @param request the request parameters of DescribeTraceDiagnoseReport  DescribeTraceDiagnoseReportRequest
@@ -1212,11 +1269,11 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Maximum storage duration: 93 days.</p>
+     * <p>Maximum data storage duration: 93 days</p>
      * <ul>
-     * <li>Maximum query time range: 31 days.</li>
-     * <li>Default time range: 24 hours.
-     * All times are expressed in UTC+0.</li>
+     * <li>Maximum allowed query time span: 31 days</li>
+     * <li>Default time span: 24 hours
+     * All times are expressed in UTC.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeWafUsageData  DescribeWafUsageDataRequest
@@ -1574,7 +1631,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Used with the Edge Routine (ER) feature to automatically match an active site.</p>
+     * <p>Used with the Edge Routine (ER) feature to automatically match an active site.
+     * This operation only matches sites in the active state. A site enters the active state only after DNS provisioning is completed and the site passes verification through VerifySite. You can call ListSites or GetSite to query the site status.</p>
      * 
      * @param request the request parameters of GetMatchSite  GetMatchSiteRequest
      * @return GetMatchSiteResponse
@@ -1606,6 +1664,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetOriginClientCertificateHostnamesResponse> getOriginClientCertificateHostnames(GetOriginClientCertificateHostnamesRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Queries the configuration of a single origin address pool, including all its origin servers and back-to-origin authentication information.</p>
+     * 
      * @param request the request parameters of GetOriginPool  GetOriginPoolRequest
      * @return GetOriginPoolResponse
      */
@@ -1654,6 +1715,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetRealtimeDeliveryFieldResponse> getRealtimeDeliveryField(GetRealtimeDeliveryFieldRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Queries the detailed configuration of a single DNS record, including information such as the record value, TTL, proxy acceleration, and origin server type.</p>
+     * 
      * @param request the request parameters of GetRecord  GetRecordRequest
      * @return GetRecordResponse
      */
@@ -1709,8 +1773,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>By calling this API operation, you can retrieve detailed information about a specific code version of a Routine, including but not limited to the version status, creation time, and whether the version contains Assets resource files. You must specify the Routine name and the code version number as request parameters.</p>
+     * <h2>Request description</h2>
+     * <p>Invoke this API to obtain detailed information about a specific code version of a routine, including but not limited to the version status, creation time, and whether it contains asset files. You must provide the routine name and the specific code version number as parameters in the request.</p>
      * 
      * @param request the request parameters of GetRoutineCodeVersionInfo  GetRoutineCodeVersionInfoRequest
      * @return GetRoutineCodeVersionInfoResponse
@@ -1858,6 +1922,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetTransportLayerApplicationResponse> getTransportLayerApplication(GetTransportLayerApplicationRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Queries the details of a single tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.</p>
+     * 
+     * @param request the request parameters of GetTunnelRoute  GetTunnelRouteRequest
+     * @return GetTunnelRouteResponse
+     */
+    CompletableFuture<GetTunnelRouteResponse> getTunnelRoute(GetTunnelRouteRequest request);
+
+    /**
      * @param request the request parameters of GetUploadTask  GetUploadTaskRequest
      * @return GetUploadTaskResponse
      */
@@ -1908,6 +1981,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetVideoProcessingResponse
      */
     CompletableFuture<GetVideoProcessingResponse> getVideoProcessing(GetVideoProcessingRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the details of a single VPC tunnel, including all undeleted tunnel routes under the tunnel and the references to each route by DNS records and origin pools.</p>
+     * 
+     * @param request the request parameters of GetVpcTunnel  GetVpcTunnelRequest
+     * @return GetVpcTunnelResponse
+     */
+    CompletableFuture<GetVpcTunnelResponse> getVpcTunnel(GetVpcTunnelRequest request);
 
     /**
      * @param request the request parameters of GetWafBotAppKey  GetWafBotAppKeyRequest
@@ -2183,12 +2265,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Query the status of origins under load balancers. You can pass multiple load balancer IDs at once, separated by commas. This is for load balancers that have monitors configured. It will probe the origins in the source address pools used by the load balancers and record the current status of each origin.</p>
+     * <p>Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs separated by commas in a single request. This operation applies to load balancing instances configured with a monitor. It probes each origin server in the origin IPAM pools used by the load balancing instances and records the current status of each origin server.</p>
      * <ul>
-     * <li>Healthy(healthy): The probe result is available.</li>
-     * <li>Unhealthy(unhealthy): The probe result is unavailable.</li>
-     * <li>Unknown(unknown): Unknown, the monitor has not yet probed.</li>
-     * <li>Undetected(undetected): The load balancer to which the origin belongs is not bound to a monitor.</li>
+     * <li>healthy: The probe result indicates that the origin server is active.</li>
+     * <li>unhealthy: The probe result indicates that the origin server is unavailable.</li>
+     * <li>unknown: The status is unknown because the monitor has not probed the origin server yet.</li>
+     * <li>undetected: The load balancing instance to which the origin server belongs is not bound to a monitor.<blockquote>
+     * <p>Before you invoke this operation, invoke CreateOriginPool to create an origin IPAM pool, and then invoke CreateLoadBalancer to create a load balancing instance. You can invoke ListLoadBalancers to query LoadBalancerIds.</p>
+     * </blockquote>
+     * </li>
      * </ul>
      * 
      * @param request the request parameters of ListLoadBalancerOriginStatus  ListLoadBalancerOriginStatusRequest
@@ -2236,6 +2321,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListOriginClientCertificatesResponse> listOriginClientCertificates(ListOriginClientCertificatesRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Performs a paging query of origin address pools under a site. This operation supports name matching, and the response includes the origins in each origin address pool.</p>
+     * 
      * @param request the request parameters of ListOriginPools  ListOriginPoolsRequest
      * @return ListOriginPoolsResponse
      */
@@ -2255,7 +2343,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the pay-as-you-go plan instances under your account. You can filter and sort the instances based on various conditions.</p>
+     * <p>This operation queries the list of pay-as-you-go plan instances under a user account. It supports filtering and sorting by various conditions.</p>
      * 
      * @param request the request parameters of ListPostpaidRatePlanInstances  ListPostpaidRatePlanInstancesRequest
      * @return ListPostpaidRatePlanInstancesResponse
@@ -2264,7 +2352,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>By specifying the AliUid of a user and the service region (China site or international site), the API returns all pay-as-you-go site plans applicable to the user, including plan names, billing methods, and pricing information.</p>
+     * <p>This operation returns all pay-as-you-go site plans applicable to a user based on the specified AliUid and service region (Chinese site or International site). The response includes details such as the plan name, billing method, and pricing.</p>
      * 
      * @param request the request parameters of ListPostpaidSitePlans  ListPostpaidSitePlansRequest
      * @return ListPostpaidSitePlansResponse
@@ -2279,7 +2367,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DNS records associated with edge containers, Edge Routines, and Layer 4 acceleration are not returned by this API operation.</p>
+     * <p>DNS records for edge containers, edge functions, and Layer 4 acceleration are not returned by this API operation.</p>
      * 
      * @param request the request parameters of ListRecords  ListRecordsRequest
      * @return ListRecordsResponse
@@ -2328,7 +2416,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation allows you to perform a paged query of all Edge Routines (Routines) created under your account, and provides the Routine quota and usage for your current plan. You can specify the paging parameters <code>PageNumber</code> and <code>PageSize</code> to control the number of returned results, and use <code>SearchKeyWord</code> to perform a fuzzy search to filter specific Routine names.</p>
+     * <p>This operation allows you to perform a paged query to list all Edge Routines created under your account and provides the quota and usage of Edge Routines for the current plan. You can specify the paging parameters <code>PageNumber</code> and <code>PageSize</code> to control the number of returned results, and use <code>SearchKeyWord</code> to perform a fuzzy search to filter specific Edge Routine names.</p>
      * 
      * @param request the request parameters of ListRoutineEnvironmentVariables  ListRoutineEnvironmentVariablesRequest
      * @return ListRoutineEnvironmentVariablesResponse
@@ -2417,6 +2505,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListTransportLayerApplicationsResponse> listTransportLayerApplications(ListTransportLayerApplicationsRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.</p>
+     * 
+     * @param request the request parameters of ListTunnelRoutes  ListTunnelRoutesRequest
+     * @return ListTunnelRoutesResponse
+     */
+    CompletableFuture<ListTunnelRoutesResponse> listTunnelRoutes(ListTunnelRoutesRequest request);
+
+    /**
      * @param request the request parameters of ListUploadTasks  ListUploadTasksRequest
      * @return ListUploadTasksResponse
      */
@@ -2476,6 +2573,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListVideoProcessingsResponse
      */
     CompletableFuture<ListVideoProcessingsResponse> listVideoProcessings(ListVideoProcessingsRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Performs a paged query of the VPC tunnels under the current account. Supports paging, fuzzy matching by name, and filtering by status. The response includes the undeleted routing under each tunnel.</p>
+     * 
+     * @param request the request parameters of ListVpcTunnels  ListVpcTunnelsRequest
+     * @return ListVpcTunnelsResponse
+     */
+    CompletableFuture<ListVpcTunnelsResponse> listVpcTunnels(ListVpcTunnelsRequest request);
 
     /**
      * @param request the request parameters of ListWafManagedRules  ListWafManagedRulesRequest
@@ -2606,14 +2712,20 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>You can obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.</li>
-     * <li>If the acceleration region is not set to overseas, the site must have a valid Internet Content Provider (ICP) filing.</li>
+     * <li>Obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.</li>
+     * <li>If the acceleration region is not overseas, the site must have a valid ICP filing.</li>
      * </ol>
      * 
      * @param request the request parameters of PurchaseRatePlan  PurchaseRatePlanRequest
      * @return PurchaseRatePlanResponse
      */
     CompletableFuture<PurchaseRatePlanResponse> purchaseRatePlan(PurchaseRatePlanRequest request);
+
+    /**
+     * @param request the request parameters of PurchaseStaticIPInstance  PurchaseStaticIPInstanceRequest
+     * @return PurchaseStaticIPInstanceResponse
+     */
+    CompletableFuture<PurchaseStaticIPInstanceResponse> purchaseStaticIPInstance(PurchaseStaticIPInstanceRequest request);
 
     /**
      * @param request the request parameters of PurgeCaches  PurgeCachesRequest
@@ -2670,6 +2782,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<RollbackEdgeContainerAppVersionResponse> rollbackEdgeContainerAppVersion(RollbackEdgeContainerAppVersionRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>回滚环境的部署版本。
+     * 调用前环境需存在可回滚的历史版本，不存在时接口返回 SiteVersion.NotExist；可先通过 ListVersions 查询站点版本，并通过 UpdateEnvironmentVersion 为环境分配版本后再回滚。</p>
+     * 
      * @param request the request parameters of RollbackEnvironmentVersion  RollbackEnvironmentVersionRequest
      * @return RollbackEnvironmentVersionResponse
      */
@@ -2706,6 +2822,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<SetDdosMaxBurstGbpsResponse> setDdosMaxBurstGbps(SetDdosMaxBurstGbpsRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>该接口用于设置HTTP DDoS深度学习和防护配置信息。
+     * 调用前需确认站点所属套餐为企业版且已通过 DDoS 版本校验，否则接口返回 403 SiteIdDDoSVersionCheckFailed（站点对应 DDoS 版本检查失败）或 400 ErrSiteIdNoteEnterprise（当前站点非企业版套餐，无法使用该功能，请升级站点为企业版套餐）。</p>
+     * 
      * @param request the request parameters of SetHttpDDoSAttackIntelligentProtection  SetHttpDDoSAttackIntelligentProtectionRequest
      * @return SetHttpDDoSAttackIntelligentProtectionResponse
      */
@@ -2724,6 +2844,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<SetHttpDDoSAttackRuleActionResponse> setHttpDDoSAttackRuleAction(SetHttpDDoSAttackRuleActionRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention. Before you invoke this operation, confirm that the site uses the Enterprise Edition plan and has passed the DDoS version check. Otherwise, the API returns the 403 SiteIdDDoSVersionCheckFailed error (DDoS version check failed for the site) or the 400 ErrSiteIdNoteEnterprise error (the site does not use the Enterprise Edition plan and cannot use this feature. Upgrade the site to the Enterprise Edition plan).</p>
+     * 
      * @param request the request parameters of SetHttpDDoSAttackRuleStatus  SetHttpDDoSAttackRuleStatusRequest
      * @return SetHttpDDoSAttackRuleStatusResponse
      */
@@ -2797,9 +2920,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <blockquote>
-     * <p>Notice: Before you use this operation, make sure that the site is connected to the ESA platform and enabled.</p>
-     * </blockquote>
+     * <p><notice>Make sure that the site is connected to and enabled on the ESA platform before you call this operation.</notice></p>
      * 
      * @param request the request parameters of TraceSite  TraceSiteRequest
      * @return TraceSiteResponse
@@ -2856,7 +2977,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can only modify the priority of a rule configuration. You cannot modify global configurations.</p>
+     * <p>You can only modify the priority of a rule configuration, not global configurations.</p>
      * 
      * @param request the request parameters of UpdateConfigSequence  UpdateConfigSequenceRequest
      * @return UpdateConfigSequenceResponse
@@ -2893,11 +3014,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Call <code>PurchaseDDoSInstance</code> to purchase a DDoS instance. A newly purchased DDoS instance can only be associated with a pay-as-you-go plan instance.</li>
-     * <li>Call <code>ListDDoSInstances</code> to query the list of DDoS instances.</li>
-     * <li>Specification changes are not allowed within 31 days of purchase.</li>
-     * <li>You can change specifications once per calendar month (from the 1st to the 31st of each month).</li>
-     * <li>After a successful specification change, billing starts immediately on the same day based on the new instance specifications.</li>
+     * <li>Use <code>PurchaseDDoSInstance</code> to purchase a DDoS instance. Newly purchased DDoS instances can only be associated with pay-as-you-go plan instances.</li>
+     * <li>Use <code>ListDDoSInstances</code> to query the list of DDoS instances.</li>
+     * <li>You cannot modify the specifications within 31 days of the initial purchase.</li>
+     * <li>You can modify the specifications once per calendar month (from the 1st to the 31st).</li>
+     * <li>After the specifications are modified, billing is based on the new instance specifications starting from the same day.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateDDoSSpec  UpdateDDoSSpecRequest
@@ -2997,7 +3118,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation allows you to modify multiple configurations of a load balancing instance, including but not limited to the load balancing instance name, acceleration status, session persistence policy, and various advanced settings related to traffic routing.&gt;Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.</p>
+     * <p>This API allows you to modify multiple configurations of a load balancer, including but not limited to the name of the load balancer, session persistence policy, and various advanced settings related to traffic routing.&gt;Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+     * If ListLoadBalancers returns an empty list, you must use CreateLoadBalancer to create a load balancer before using this API to modify its configurations.
+     * Only the Enterprise Edition plan supports the load balancer service. To use this service, contact Alibaba Cloud sales to apply for the Enterprise Edition plan.</p>
      * 
      * @param request the request parameters of UpdateLoadBalancer  UpdateLoadBalancerRequest
      * @return UpdateLoadBalancerResponse
@@ -3017,6 +3140,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateNetworkOptimizationResponse> updateNetworkOptimization(UpdateNetworkOptimizationRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Modifies the enabled status and the list of origin servers for an origin address pool.</p>
+     * 
      * @param request the request parameters of UpdateOriginPool  UpdateOriginPoolRequest
      * @return UpdateOriginPoolResponse
      */
@@ -3060,7 +3186,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, this API operation also supports configuring origin server authentication information to ensure secure access.</p>
+     * <p>This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, the API also supports configuring origin authentication information to ensure secure access.</p>
      * <h3>Precautions</h3>
      * <ul>
      * <li>The record value must match the record type. For example, a CNAME record must correspond to the target domain name.</li>
@@ -3177,7 +3303,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The custom NS feature is available only for sites on the Enterprise edition plan.</p>
+     * <p>The custom name server feature is available only for sites on the Enterprise plan.</p>
      * 
      * @param request the request parameters of UpdateSiteVanityNS  UpdateSiteVanityNSRequest
      * @return UpdateSiteVanityNSResponse
@@ -3207,6 +3333,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateTransportLayerApplicationResponse> updateTransportLayerApplication(UpdateTransportLayerApplicationRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Modifies only the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.</p>
+     * 
+     * @param request the request parameters of UpdateTunnelRoute  UpdateTunnelRouteRequest
+     * @return UpdateTunnelRouteResponse
+     */
+    CompletableFuture<UpdateTunnelRouteResponse> updateTunnelRoute(UpdateTunnelRouteRequest request);
+
+    /**
      * @param request the request parameters of UpdateUrlObservation  UpdateUrlObservationRequest
      * @return UpdateUrlObservationResponse
      */
@@ -3223,7 +3358,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation enables or disables the data delivery feature of a task based on the task name and method. The method must be specified as online or offline. The response returns the latest status of the task and the operation result details.</p>
+     * <p>This operation enables or disables the data delivery feature of a task based on the task name (TaskName) and the operation method (Method). The operation method must be specified as online or offline. The response returns the latest status of the task and the operation result details.</p>
+     * <blockquote>
+     * <p>TaskName must be the name of an existing task created by using CreateUserDeliveryTask. If the task does not exist, the operation returns an InvalidParameter (400) error.</p>
+     * </blockquote>
      * 
      * @param request the request parameters of UpdateUserDeliveryTaskStatus  UpdateUserDeliveryTaskStatusRequest
      * @return UpdateUserDeliveryTaskStatusResponse
@@ -3255,6 +3393,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpdateVideoProcessingResponse
      */
     CompletableFuture<UpdateVideoProcessingResponse> updateVideoProcessing(UpdateVideoProcessingRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Modifies only the description of a VPC tunnel without changing the tunnel name or the routes under the tunnel.</p>
+     * 
+     * @param request the request parameters of UpdateVpcTunnel  UpdateVpcTunnelRequest
+     * @return UpdateVpcTunnelResponse
+     */
+    CompletableFuture<UpdateVpcTunnelResponse> updateVpcTunnel(UpdateVpcTunnelRequest request);
 
     /**
      * @param request the request parameters of UpdateWafRule  UpdateWafRuleRequest
@@ -3290,6 +3437,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateWaitingRoomRuleResponse> updateWaitingRoomRule(UpdateWaitingRoomRuleRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Upgrades the deployment version of an environment.
+     * Before calling this operation, you must create an environment by calling CreateEnvironment, clone a version by calling CloneVersion, and assign the version to the environment by calling UpdateEnvironmentVersion.</p>
+     * 
      * @param request the request parameters of UpgradeEnvironmentVersion  UpgradeEnvironmentVersionRequest
      * @return UpgradeEnvironmentVersionResponse
      */

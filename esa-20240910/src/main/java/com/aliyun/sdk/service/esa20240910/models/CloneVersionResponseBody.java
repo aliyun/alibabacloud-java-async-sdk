@@ -91,7 +91,7 @@ public class CloneVersionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The version number that was cloned.</p>
+         * <p>The version number of the source version.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

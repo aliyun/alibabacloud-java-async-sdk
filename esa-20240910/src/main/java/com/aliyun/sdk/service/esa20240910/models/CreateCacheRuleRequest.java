@@ -559,7 +559,7 @@ public class CreateCacheRuleRequest extends Request {
         /**
          * <p>Specifies the cookies to check for presence when generating a cache key. If a specified cookie is present in the request, its name (case-insensitive) is included in the cache key. To specify multiple cookies, separate their names with spaces. The cookie names can contain the following characters:</p>
          * <ul>
-         * <li><p>Symbols: ! # $ % &amp; \&quot; \* + - . ^ _ | \~</p>
+         * <li><p>Symbols: ! # $ % &amp; &quot; * + - . ^ _ | ~</p>
          * </li>
          * <li><p>Digits: 0-9</p>
          * </li>
@@ -579,7 +579,7 @@ public class CreateCacheRuleRequest extends Request {
         /**
          * <p>Specifies the headers to check for presence when generating a cache key. If a specified header is present in the request, its name (case-insensitive) is included in the cache key. To specify multiple headers, separate their names with spaces. The header names can contain the following characters:</p>
          * <ul>
-         * <li><p>Symbols: ! # $ % &amp; \&quot; \* + - . ^ _ | \~</p>
+         * <li><p>Symbols: ! # $ % &amp; &quot; * + - . ^ _ | ~</p>
          * </li>
          * <li><p>Digits: 0-9</p>
          * </li>
@@ -655,7 +655,7 @@ public class CreateCacheRuleRequest extends Request {
         /**
          * <p>The cookies to include in the cache key. Both the cookie names (case-insensitive) and their values are included. Separate multiple cookie names with spaces. The cookie names can contain the following characters:</p>
          * <ul>
-         * <li><p>Symbols: ! # $ % &amp; \&quot; \* + - . ^ _ | \~</p>
+         * <li><p>Symbols: ! # $ % &amp; &quot; * + - . ^ _ | ~</p>
          * </li>
          * <li><p>Digits: 0-9</p>
          * </li>
@@ -675,7 +675,7 @@ public class CreateCacheRuleRequest extends Request {
         /**
          * <p>The headers to include in the cache key. Both the header names (case-insensitive) and their values are included. Separate multiple header names with spaces. The header names can contain the following characters:</p>
          * <ul>
-         * <li><p>Symbols: ! # $ % &amp; \&quot; \* + - . ^ _ | \~</p>
+         * <li><p>Symbols: ! # $ % &amp; &quot; * + - . ^ _ | ~</p>
          * </li>
          * <li><p>Digits: 0-9</p>
          * </li>
@@ -778,7 +778,7 @@ public class CreateCacheRuleRequest extends Request {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+         * <p>(http.host eq &quot;video.example.com&quot;)</p>
          */
         public Builder rule(String rule) {
             this.putQueryParameter("Rule", rule);
@@ -908,7 +908,7 @@ public class CreateCacheRuleRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to include the client\&quot;s geographic location in the cache key. Valid values:</p>
+         * <p>Specifies whether to include the client&quot;s geographic location in the cache key. Valid values:</p>
          * <ul>
          * <li><p><code>on</code>: Includes the geographic location.</p>
          * </li>
@@ -926,7 +926,7 @@ public class CreateCacheRuleRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to include the client\&quot;s language in the cache key. Valid values:</p>
+         * <p>Specifies whether to include the client&quot;s language in the cache key. Valid values:</p>
          * <ul>
          * <li><p><code>on</code>: Includes the language.</p>
          * </li>

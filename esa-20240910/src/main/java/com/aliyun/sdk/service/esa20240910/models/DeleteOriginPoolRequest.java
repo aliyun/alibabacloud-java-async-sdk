@@ -75,7 +75,7 @@ public class DeleteOriginPoolRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the origin address pool, which can be obtained by calling the <a href="https://help.aliyun.com/document_detail/2863947.html">ListOriginPools</a> API.</p>
+         * <p>The ID of the origin pool. You can call the <a href="~~ListOriginPools~~">ListOriginPools</a> operation to obtain the ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class DeleteOriginPoolRequest extends Request {
         }
 
         /**
-         * <p>The site ID, which can be obtained by calling the <a href="~~ListSites~~">ListSites</a> API.</p>
+         * <p>The ID of the site. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

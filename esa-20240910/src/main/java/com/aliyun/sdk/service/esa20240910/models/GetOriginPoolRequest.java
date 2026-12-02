@@ -75,7 +75,7 @@ public class GetOriginPoolRequest extends Request {
         } 
 
         /**
-         * <p>The origin pool ID. To get it, call <a href="https://help.aliyun.com/document_detail/2863947.html">ListOriginPools</a>.</p>
+         * <p>The origin address pool ID. You can call the <a href="https://help.aliyun.com/document_detail/2863947.html">ListOriginPools</a> operation to obtain the ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class GetOriginPoolRequest extends Request {
         }
 
         /**
-         * <p>The site ID. To get it, call <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a>.</p>
+         * <p>The site ID. You can call the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation to obtain the ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

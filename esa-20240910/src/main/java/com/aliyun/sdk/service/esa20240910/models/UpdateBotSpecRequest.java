@@ -75,7 +75,7 @@ public class UpdateBotSpecRequest extends Request {
         } 
 
         /**
-         * <p>The bot instance specifications.</p>
+         * <p>The specifications of the bot instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

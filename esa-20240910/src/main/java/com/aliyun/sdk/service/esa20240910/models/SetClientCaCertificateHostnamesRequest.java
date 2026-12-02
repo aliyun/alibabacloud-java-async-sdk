@@ -89,7 +89,7 @@ public class SetClientCaCertificateHostnamesRequest extends Request {
         } 
 
         /**
-         * <p>A list of hostnames.</p>
+         * <p>The domain names.</p>
          * <p>This parameter is required.</p>
          */
         public Builder hostnames(java.util.List<String> hostnames) {

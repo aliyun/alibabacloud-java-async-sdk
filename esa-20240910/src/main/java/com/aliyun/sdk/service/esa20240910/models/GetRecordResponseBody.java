@@ -183,7 +183,7 @@ public class GetRecordResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The AccessKey of the account to which the origin server belongs.</p>
+             * <p>The AccessKey of the account to which the origin server belongs. You must configure this parameter when the origin server type is OSS or S3 and the origin server authentication type is private.</p>
              * 
              * <strong>example:</strong>
              * <p>VIxuvJSA2S03f******kp208dy5w7</p>
@@ -222,7 +222,7 @@ public class GetRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The AccessKey of the account to which the origin server belongs.</p>
+             * <p>The secret key of the account to which the origin server belongs. You must configure this parameter when the origin server type is OSS or S3 and the origin server authentication type is private.</p>
              * 
              * <strong>example:</strong>
              * <p>u0Nkg5gBK*******QF5wvKMM504JUHt</p>
@@ -238,7 +238,7 @@ public class GetRecordResponseBody extends TeaModel {
              * <li><strong>v2</strong></li>
              * <li><strong>v4</strong></li>
              * </ul>
-             * <p>If this parameter is not specified, the default value is <strong>v4</strong>.</p>
+             * <p>If this parameter is not specified, the default value is v4.</p>
              * 
              * <strong>example:</strong>
              * <p>v2</p>
@@ -268,6 +268,9 @@ public class GetRecordResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Certificate")
         private String certificate;
 
+        @com.aliyun.core.annotation.NameInMap("Endpoint")
+        private String endpoint;
+
         @com.aliyun.core.annotation.NameInMap("Fingerprint")
         private String fingerprint;
 
@@ -295,6 +298,9 @@ public class GetRecordResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Tags")
         private java.util.Map<String, ?> tags;
 
+        @com.aliyun.core.annotation.NameInMap("TunnelRouteId")
+        private Long tunnelRouteId;
+
         @com.aliyun.core.annotation.NameInMap("Type")
         private Integer type;
 
@@ -304,12 +310,16 @@ public class GetRecordResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Value")
         private String value;
 
+        @com.aliyun.core.annotation.NameInMap("VpcTunnelId")
+        private Long vpcTunnelId;
+
         @com.aliyun.core.annotation.NameInMap("Weight")
         private Integer weight;
 
         private Data(Builder builder) {
             this.algorithm = builder.algorithm;
             this.certificate = builder.certificate;
+            this.endpoint = builder.endpoint;
             this.fingerprint = builder.fingerprint;
             this.flag = builder.flag;
             this.keyTag = builder.keyTag;
@@ -319,9 +329,11 @@ public class GetRecordResponseBody extends TeaModel {
             this.selector = builder.selector;
             this.tag = builder.tag;
             this.tags = builder.tags;
+            this.tunnelRouteId = builder.tunnelRouteId;
             this.type = builder.type;
             this.usage = builder.usage;
             this.value = builder.value;
+            this.vpcTunnelId = builder.vpcTunnelId;
             this.weight = builder.weight;
         }
 
@@ -345,6 +357,13 @@ public class GetRecordResponseBody extends TeaModel {
          */
         public String getCertificate() {
             return this.certificate;
+        }
+
+        /**
+         * @return endpoint
+         */
+        public String getEndpoint() {
+            return this.endpoint;
         }
 
         /**
@@ -411,6 +430,13 @@ public class GetRecordResponseBody extends TeaModel {
         }
 
         /**
+         * @return tunnelRouteId
+         */
+        public Long getTunnelRouteId() {
+            return this.tunnelRouteId;
+        }
+
+        /**
          * @return type
          */
         public Integer getType() {
@@ -432,6 +458,13 @@ public class GetRecordResponseBody extends TeaModel {
         }
 
         /**
+         * @return vpcTunnelId
+         */
+        public Long getVpcTunnelId() {
+            return this.vpcTunnelId;
+        }
+
+        /**
          * @return weight
          */
         public Integer getWeight() {
@@ -441,6 +474,7 @@ public class GetRecordResponseBody extends TeaModel {
         public static final class Builder {
             private Integer algorithm; 
             private String certificate; 
+            private String endpoint; 
             private String fingerprint; 
             private Integer flag; 
             private Integer keyTag; 
@@ -450,9 +484,11 @@ public class GetRecordResponseBody extends TeaModel {
             private Integer selector; 
             private String tag; 
             private java.util.Map<String, ?> tags; 
+            private Long tunnelRouteId; 
             private Integer type; 
             private Integer usage; 
             private String value; 
+            private Long vpcTunnelId; 
             private Integer weight; 
 
             private Builder() {
@@ -461,6 +497,7 @@ public class GetRecordResponseBody extends TeaModel {
             private Builder(Data model) {
                 this.algorithm = model.algorithm;
                 this.certificate = model.certificate;
+                this.endpoint = model.endpoint;
                 this.fingerprint = model.fingerprint;
                 this.flag = model.flag;
                 this.keyTag = model.keyTag;
@@ -470,9 +507,11 @@ public class GetRecordResponseBody extends TeaModel {
                 this.selector = model.selector;
                 this.tag = model.tag;
                 this.tags = model.tags;
+                this.tunnelRouteId = model.tunnelRouteId;
                 this.type = model.type;
                 this.usage = model.usage;
                 this.value = model.value;
+                this.vpcTunnelId = model.vpcTunnelId;
                 this.weight = model.weight;
             } 
 
@@ -495,6 +534,17 @@ public class GetRecordResponseBody extends TeaModel {
              */
             public Builder certificate(String certificate) {
                 this.certificate = certificate;
+                return this;
+            }
+
+            /**
+             * <p>The identifier of the cloud resource referenced by the tunnel route, such as the instance ID, bucket name, IP address, or domain name. This field is populated by the server and is returned only for records whose origin server type is tunnel_route.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>i-bp1xxxxxxxx</p>
+             */
+            public Builder endpoint(String endpoint) {
+                this.endpoint = endpoint;
                 return this;
             }
 
@@ -590,10 +640,21 @@ public class GetRecordResponseBody extends TeaModel {
              * <p>The tags of the record.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;test\&quot;: \&quot;test val1\&quot;}</p>
+             * <p>{&quot;test&quot;:&quot;test val1&quot;}</p>
              */
             public Builder tags(java.util.Map<String, ?> tags) {
                 this.tags = tags;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the referenced tunnel route. This field is returned only for records whose origin server type is tunnel_route.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567891</p>
+             */
+            public Builder tunnelRouteId(Long tunnelRouteId) {
+                this.tunnelRouteId = tunnelRouteId;
                 return this;
             }
 
@@ -620,16 +681,16 @@ public class GetRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The record value or partial content. This field indicates different meanings for different record types:</p>
+             * <p>The record value or partial content. This field has different meanings for different record types:</p>
              * <ul>
-             * <li><strong>A/AAAA</strong>: The destination IP address. If multiple IP addresses are specified, separate them with commas (,). At least one IPv4 address is required.</li>
+             * <li><strong>A/AAAA</strong>: The destination IP address. If multiple IP addresses are specified, separate them with the comma character (,). At least one IPv4 address is required.</li>
              * <li><strong>CNAME</strong>: The destination domain name.</li>
              * <li><strong>NS</strong>: The name server of the domain name.</li>
-             * <li><strong>MX</strong>: The domain name of the destination mail server.</li>
-             * <li><strong>TXT</strong>: The text string.</li>
-             * <li><strong>CAA</strong>: The domain name of the certification authority (CA).</li>
-             * <li><strong>SRV</strong>: The domain name of the destination host.</li>
-             * <li><strong>URI</strong>: The URI string.</li>
+             * <li><strong>MX</strong>: The domain name of a valid destination mail server.</li>
+             * <li><strong>TXT</strong>: A valid text character string.</li>
+             * <li><strong>CAA</strong>: The domain name of a valid certification authority that issues certificates.</li>
+             * <li><strong>SRV</strong>: The domain name of a valid destination host.</li>
+             * <li><strong>URI</strong>: A valid URI character string.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -637,6 +698,17 @@ public class GetRecordResponseBody extends TeaModel {
              */
             public Builder value(String value) {
                 this.value = value;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the parent VPC tunnel of the referenced tunnel route. This field is populated by the server and is returned only for records whose origin server type is tunnel_route.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567890</p>
+             */
+            public Builder vpcTunnelId(Long vpcTunnelId) {
+                this.vpcTunnelId = vpcTunnelId;
                 return this;
             }
 
@@ -978,10 +1050,10 @@ public class GetRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether a custom port is enabled for the record. Valid values:</p>
+             * <p>Specifies whether a custom port is enabled for the record. Valid values:</p>
              * <ul>
-             * <li><strong>on</strong>: Enabled.</li>
-             * <li><strong>off</strong>: Disabled.</li>
+             * <li>on: Enabled.</li>
+             * <li>off: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1041,7 +1113,7 @@ public class GetRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether proxy acceleration is enabled for the record. Only CNAME, A, and AAAA records support proxy acceleration. Valid values:</p>
+             * <p>Specifies whether proxy acceleration is enabled for the record. Only CNAME, A, and AAAA records support proxy acceleration. Valid values:</p>
              * <ul>
              * <li><strong>true</strong>: Proxy acceleration is enabled.</li>
              * <li><strong>false</strong>: Proxy acceleration is disabled.</li>
@@ -1067,7 +1139,7 @@ public class GetRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the record.</p>
+             * <p>The record ID.</p>
              * 
              * <strong>example:</strong>
              * <p>1234567890123</p>
@@ -1078,7 +1150,7 @@ public class GetRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the record.</p>
+             * <p>The record name.</p>
              * 
              * <strong>example:</strong>
              * <p>a.example.com</p>
@@ -1091,13 +1163,14 @@ public class GetRecordResponseBody extends TeaModel {
             /**
              * <p>The origin server type of the CNAME record. Valid values:</p>
              * <ul>
-             * <li><strong>OSS</strong>: An OSS origin server.</li>
-             * <li><strong>S3</strong>: An S3 origin server.</li>
-             * <li><strong>LB</strong>: A load balancing origin server.</li>
-             * <li><strong>OP</strong>: An IPAM pool origin server.</li>
-             * <li><strong>Domain</strong>: A common domain name origin server.</li>
+             * <li><strong>OSS</strong>: OSS origin server.</li>
+             * <li><strong>S3</strong>: S3 origin server.</li>
+             * <li><strong>LB</strong>: Load balancing origin server.</li>
+             * <li><strong>OP</strong>: IPAM pool origin server.</li>
+             * <li><strong>Domain</strong>: Common domain name origin server.</li>
+             * <li><strong>tunnel_route</strong>: Tunnel routing origin server.</li>
              * </ul>
-             * <p>If this parameter is not specified or is left empty, the default value is <strong>Domain</strong>, which indicates a common domain name origin server.</p>
+             * <p>If this parameter is not specified or is left empty, the default value is Domain, which indicates a common domain name origin server.</p>
              * 
              * <strong>example:</strong>
              * <p>OSS</p>
@@ -1119,7 +1192,7 @@ public class GetRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the site.</p>
+             * <p>The site ID.</p>
              * 
              * <strong>example:</strong>
              * <p>1234567890123</p>
@@ -1130,7 +1203,7 @@ public class GetRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the site.</p>
+             * <p>The site name.</p>
              * 
              * <strong>example:</strong>
              * <p>example.com</p>
@@ -1141,7 +1214,7 @@ public class GetRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time-to-live (TTL) of the record, in seconds. A value of 1 indicates that the TTL is automatic.</p>
+             * <p>The TTL of the record, in seconds. A value of 1 indicates that the TTL is automatically determined.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>

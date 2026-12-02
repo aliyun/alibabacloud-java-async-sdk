@@ -119,7 +119,7 @@ public class ListBotInstancesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The instances that meet the query conditions for the user.</p>
+         * <p>The instances that meet the specified conditions.</p>
          */
         public Builder instanceInfo(java.util.List<InstanceInfo> instanceInfo) {
             this.instanceInfo = instanceInfo;
@@ -292,7 +292,7 @@ public class ListBotInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The bot protection edition. If this parameter is empty, no bot protection instance is purchased in the plan. If a value is returned, a bot protection instance is purchased in the plan. Valid values:</p>
+             * <p>The Bot management instance level. If this parameter is empty, no Bot management instance is purchased in the plan. If a value is returned, a Bot management instance is purchased in the plan. Valid values:</p>
              * <ul>
              * <li><p>enterprise_bot: Web edition.</p>
              * </li>
@@ -309,7 +309,7 @@ public class ListBotInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time of the instance. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
+             * <p>The creation time of the instance. The time is displayed in UTC and formatted as yyyy-MM-ddTHH:mm:ssZ in accordance with ISO 8601.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-04-12T05:41:51Z</p>
@@ -331,7 +331,7 @@ public class ListBotInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scheduled release time. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
+             * <p>The scheduled release time. The time is displayed in UTC and formatted as yyyy-MM-ddTHH:mm:ssZ in accordance with ISO 8601.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-03-25T16:00:00Z</p>

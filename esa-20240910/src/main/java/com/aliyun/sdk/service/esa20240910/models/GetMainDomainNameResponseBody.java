@@ -93,7 +93,7 @@ public class GetMainDomainNameResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The level of the input domain name.</p>
+         * <p>The level of the specified domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>

@@ -175,7 +175,7 @@ public class ListSiteFunctionsRequest extends Request {
          * <li>global: Queries global configurations.</li>
          * <li>rule: Queries rule configurations.</li>
          * </ul>
-         * <p>This parameter is optional. If you do not specify this parameter, global and rule configurations are not distinguished. This parameter takes effect only when the FunctionName parameter is specified.</p>
+         * <p>This parameter is optional. If you do not specify this parameter, the system does not distinguish between global and rule configurations. This parameter takes effect only when the FunctionName parameter is specified.</p>
          * 
          * <strong>example:</strong>
          * <p>rule</p>
@@ -187,7 +187,7 @@ public class ListSiteFunctionsRequest extends Request {
         }
 
         /**
-         * <p>The name of the feature function.</p>
+         * <p>The name of the function.</p>
          * 
          * <strong>example:</strong>
          * <p>CacheRules</p>
@@ -235,7 +235,7 @@ public class ListSiteFunctionsRequest extends Request {
         }
 
         /**
-         * <p>The site ID. You can obtain the site ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</p>
+         * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -560,7 +560,7 @@ public class UpdateCacheRuleRequest extends Request {
         /**
          * <p>The cookies to check for. If a specified cookie is present in the request, its name (case-insensitive) is added to the cache key. Separate multiple cookies with spaces. Cookie names can contain the following characters:</p>
          * <ul>
-         * <li><p>Symbols: ! # $ % &amp; \&quot; \* + - . ^ _ | \~</p>
+         * <li><p>Symbols: ! # $ % &amp; &quot; * + - . ^ _ | ~</p>
          * </li>
          * <li><p>Digits: 0-9</p>
          * </li>
@@ -580,7 +580,7 @@ public class UpdateCacheRuleRequest extends Request {
         /**
          * <p>The headers to check for. If a specified header is present in the request, its name (case-insensitive) is added to the cache key. Separate multiple headers with spaces. Header names can contain the following characters:</p>
          * <ul>
-         * <li><p>Symbols: ! # $ % &amp; \&quot; \* + - . ^ _ | \~</p>
+         * <li><p>Symbols: ! # $ % &amp; &quot; * + - . ^ _ | ~</p>
          * </li>
          * <li><p>Digits: 0-9</p>
          * </li>
@@ -613,7 +613,7 @@ public class UpdateCacheRuleRequest extends Request {
         /**
          * <p>The cache mode for the edge node. Valid values:</p>
          * <ul>
-         * <li><p><code>follow_origin</code>: Follows the origin server\&quot;s caching policy. If the origin server has no policy, the default policy is used.</p>
+         * <li><p><code>follow_origin</code>: Follows the origin server&quot;s caching policy. If the origin server has no policy, the default policy is used.</p>
          * </li>
          * <li><p><code>no_cache</code>: Does not cache content.</p>
          * </li>
@@ -669,7 +669,7 @@ public class UpdateCacheRuleRequest extends Request {
         /**
          * <p>The cookies to include in the cache key. Both the cookie names (case-insensitive) and their values are used. Separate multiple cookies with spaces. Cookie names can contain the following characters:</p>
          * <ul>
-         * <li><p>Symbols: ! # $ % &amp; \&quot; \* + - . ^ _ | \~</p>
+         * <li><p>Symbols: ! # $ % &amp; &quot; * + - . ^ _ | ~</p>
          * </li>
          * <li><p>Digits: 0-9</p>
          * </li>
@@ -689,7 +689,7 @@ public class UpdateCacheRuleRequest extends Request {
         /**
          * <p>The headers to include in the cache key. Both the header names (case-insensitive) and their values are used. Separate multiple headers with spaces. Header names can contain the following characters:</p>
          * <ul>
-         * <li><p>Symbols: ! # $ % &amp; \&quot; \* + - . ^ _ | \~</p>
+         * <li><p>Symbols: ! # $ % &amp; &quot; * + - . ^ _ | ~</p>
          * </li>
          * <li><p>Digits: 0-9</p>
          * </li>
@@ -792,7 +792,7 @@ public class UpdateCacheRuleRequest extends Request {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+         * <p>(http.host eq &quot;video.example.com&quot;)</p>
          */
         public Builder rule(String rule) {
             this.putQueryParameter("Rule", rule);
@@ -910,7 +910,7 @@ public class UpdateCacheRuleRequest extends Request {
         }
 
         /**
-         * <p>Controls whether to include the client\&quot;s geographic location in the cache key. Valid values:</p>
+         * <p>Controls whether to include the client&quot;s geographic location in the cache key. Valid values:</p>
          * <ul>
          * <li><p><code>on</code>: Enables this feature.</p>
          * </li>
@@ -928,7 +928,7 @@ public class UpdateCacheRuleRequest extends Request {
         }
 
         /**
-         * <p>Controls whether to include the client\&quot;s language in the cache key. Valid values:</p>
+         * <p>Controls whether to include the client&quot;s language in the cache key. Valid values:</p>
          * <ul>
          * <li><p><code>on</code>: Enables this feature.</p>
          * </li>

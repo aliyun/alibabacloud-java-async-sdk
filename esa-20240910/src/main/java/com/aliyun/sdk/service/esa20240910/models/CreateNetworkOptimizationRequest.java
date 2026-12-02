@@ -216,7 +216,7 @@ public class CreateNetworkOptimizationRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable HTTP/2 back-to-origin. Default value: off. Valid values:</p>
+         * <p>Specifies whether to enable HTTP/2 back-to-origin routing. Default value: off. Valid values:</p>
          * <ul>
          * <li>on: Enabled.</li>
          * <li>off: Disabled.</li>
@@ -232,14 +232,14 @@ public class CreateNetworkOptimizationRequest extends Request {
         }
 
         /**
-         * <p>The content of the rule. It uses a conditional expression to match user requests. You do not need to specify this parameter when you add a global configuration. Two scenarios are supported:</p>
+         * <p>The content of the rule, which uses a conditional expression to match user requests. You do not need to set this parameter when you add a global configuration. Two scenarios are supported:</p>
          * <ul>
          * <li>Match all incoming requests: Set the value to true.</li>
-         * <li>Match specific requests: Set the value to a custom expression, such as (http.host eq &quot;video.example.com&quot;).</li>
+         * <li>Match specified requests: Set the value to a custom expression, such as (http.host eq &quot;video.example.com&quot;).</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+         * <p>(http.host eq &quot;video.example.com&quot;)</p>
          */
         public Builder rule(String rule) {
             this.putQueryParameter("Rule", rule);
@@ -248,7 +248,7 @@ public class CreateNetworkOptimizationRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the rule. You do not need to specify this parameter when you add a global configuration. Valid values:</p>
+         * <p>Specifies whether to enable the rule. You do not need to set this parameter when you add a global configuration. Valid values:</p>
          * <ul>
          * <li>on: Enabled.</li>
          * <li>off: Disabled.</li>
@@ -264,7 +264,10 @@ public class CreateNetworkOptimizationRequest extends Request {
         }
 
         /**
-         * <p>The name of the rule. You do not need to specify this parameter when you add a global configuration.</p>
+         * <p>The name of the rule. You do not need to set this parameter when you add a global configuration.</p>
+         * <blockquote>
+         * <p>When you create a rule configuration, you must provide the RuleName, Rule, and RuleEnable parameters at the same time. When you create a global configuration, you do not need to provide these three parameters.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>rule_example</p>
@@ -288,7 +291,7 @@ public class CreateNetworkOptimizationRequest extends Request {
         }
 
         /**
-         * <p>The site ID. You can obtain the site ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</p>
+         * <p>The ID of the site. You can call the <a href="~~ListSites~~">ListSites</a> operation to query the site ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

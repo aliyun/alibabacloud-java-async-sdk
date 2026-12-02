@@ -67,7 +67,7 @@ public class GetRealtimeDeliveryFieldResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The fields returned.</p>
+         * <p>The list of response fields.</p>
          */
         public Builder fieldContent(java.util.Map<String, FieldContentValue> fieldContent) {
             this.fieldContent = fieldContent;

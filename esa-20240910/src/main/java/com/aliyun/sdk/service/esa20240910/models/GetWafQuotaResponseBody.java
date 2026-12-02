@@ -152,7 +152,7 @@ public class GetWafQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total quantity quota for CAPTCHA rules.</p>
+             * <p>The total quantity quota of allowed CAPTCHA rules.</p>
              */
             public Builder numberTotal(WafQuotaInteger numberTotal) {
                 this.numberTotal = numberTotal;
@@ -266,7 +266,7 @@ public class GetWafQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The object that contains quota information for each item type in custom lists.</p>
+             * <p>The object that contains the quota information for each item type in custom lists.</p>
              */
             public Builder items(java.util.Map<String, QuotaListItemsValue> items) {
                 this.items = items;
@@ -274,7 +274,7 @@ public class GetWafQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The quantity quota for items in each custom list.</p>
+             * <p>The quantity quota of allowed items in each custom list.</p>
              */
             public Builder numberItemsPerList(WafQuotaInteger numberItemsPerList) {
                 this.numberItemsPerList = numberItemsPerList;
@@ -282,7 +282,7 @@ public class GetWafQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total quantity quota for items across all custom lists.</p>
+             * <p>The total quantity quota of allowed items across all custom lists.</p>
              */
             public Builder numberItemsTotal(WafQuotaInteger numberItemsTotal) {
                 this.numberItemsTotal = numberItemsTotal;
@@ -290,7 +290,7 @@ public class GetWafQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total quantity quota for custom lists.</p>
+             * <p>The total quantity quota of allowed custom lists.</p>
              */
             public Builder numberTotal(WafQuotaInteger numberTotal) {
                 this.numberTotal = numberTotal;
@@ -365,7 +365,7 @@ public class GetWafQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total quantity quota for WAF managed rule groups.</p>
+             * <p>The total quantity quota of allowed WAF managed rule groups.</p>
              */
             public Builder numberTotal(WafQuotaInteger numberTotal) {
                 this.numberTotal = numberTotal;
@@ -445,7 +445,7 @@ public class GetWafQuotaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The object that contains quota information for each Content-Type in custom response pages.</p>
+             * <p>The object that contains the quota information for each Content-Type in custom response pages.</p>
              */
             public Builder contentTypes(java.util.Map<String, QuotaPageContentTypesValue> contentTypes) {
                 this.contentTypes = contentTypes;
@@ -461,7 +461,7 @@ public class GetWafQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total quantity quota for custom response pages.</p>
+             * <p>The total quantity quota of allowed custom response pages.</p>
              */
             public Builder numberTotal(WafQuotaInteger numberTotal) {
                 this.numberTotal = numberTotal;
@@ -536,7 +536,7 @@ public class GetWafQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total quantity quota for scenario-specific protection rules.</p>
+             * <p>The total quantity quota of allowed scenario-specific protection rules.</p>
              */
             public Builder numberTotal(WafQuotaInteger numberTotal) {
                 this.numberTotal = numberTotal;
@@ -603,7 +603,7 @@ public class GetWafQuotaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether slider CAPTCHA pages are enabled.</p>
+             * <p>The switch for slider CAPTCHA pages.</p>
              */
             public Builder enable(Boolean enable) {
                 this.enable = enable;
@@ -762,7 +762,7 @@ public class GetWafQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The quota information for scenario-specific protection rules.</p>
+             * <p>The quota information for scenario-specific protection.</p>
              */
             public Builder scenePolicy(ScenePolicy scenePolicy) {
                 this.scenePolicy = scenePolicy;

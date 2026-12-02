@@ -90,9 +90,9 @@ public class SetHttpDDoSAttackRuleStatusRequest extends Request {
         } 
 
         /**
-         * <p>The list of rule IDs to be operated on. Separate multiple IDs with commas (,).</p>
+         * <p>The IDs of the rules to be managed. Separate multiple IDs with commas (,).</p>
          * <blockquote>
-         * <p>You can obtain this parameter by calling the <a href="~~DescribeHttpDDoSAttackRules~~">DescribeHttpDDoSAttackRules</a> operation.</p>
+         * <p>You can call the <a href="~~DescribeHttpDDoSAttackRules~~">DescribeHttpDDoSAttackRules</a> operation to obtain the rule IDs.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -106,7 +106,10 @@ public class SetHttpDDoSAttackRuleStatusRequest extends Request {
         }
 
         /**
-         * <p>The site ID. You can obtain the site ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
+         * <p>The ID of the site. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
+         * <blockquote>
+         * <p>The site must use the Enterprise Edition plan and pass the DDoS version check. Otherwise, the API returns the 403 SiteIdDDoSVersionCheckFailed error (DDoS version check failed for the site) or the 400 ErrSiteIdNoteEnterprise error (the site does not use the Enterprise Edition plan and cannot use this feature. Upgrade the site to the Enterprise Edition plan).</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -119,7 +122,7 @@ public class SetHttpDDoSAttackRuleStatusRequest extends Request {
         }
 
         /**
-         * <p>The rule status. Valid values:</p>
+         * <p>The status of the rule. Valid values:</p>
          * <ul>
          * <li><strong>on</strong>: Enabled.</li>
          * <li><strong>off</strong>: Disabled.</li>

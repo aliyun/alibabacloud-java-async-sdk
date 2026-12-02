@@ -189,7 +189,7 @@ public class ListPostpaidRatePlanInstancesRequest extends Request {
         }
 
         /**
-         * <p>The instance ID, which is used to precisely query a single instance.</p>
+         * <p>The instance ID, used to precisely query a single instance.</p>
          * 
          * <strong>example:</strong>
          * <p>sp-dps-xxxxxx</p>
@@ -201,7 +201,7 @@ public class ListPostpaidRatePlanInstancesRequest extends Request {
         }
 
         /**
-         * <p>The page number for paging. The value must be greater than or equal to 1.</p>
+         * <p>The page number for a paged query. The value must be greater than or equal to 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -213,7 +213,7 @@ public class ListPostpaidRatePlanInstancesRequest extends Request {
         }
 
         /**
-         * <p>The page size for paging. Valid values: 1 to 500.</p>
+         * <p>The number of entries per page for a paged query. Valid values: 1 to 500.</p>
          * 
          * <strong>example:</strong>
          * <p>12</p>
@@ -225,7 +225,10 @@ public class ListPostpaidRatePlanInstancesRequest extends Request {
         }
 
         /**
-         * ResourceOwner.
+         * <p>The UID of the site plan owner. This parameter is not required by default and is only required when a cross-account shared site plan is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>122********801267</p>
          */
         public Builder resourceOwner(Long resourceOwner) {
             this.putQueryParameter("ResourceOwner", resourceOwner);
@@ -234,7 +237,7 @@ public class ListPostpaidRatePlanInstancesRequest extends Request {
         }
 
         /**
-         * <p>The field by which to sort the results. Valid values:</p>
+         * <p>Specifies the field by which to sort the results. Valid values:</p>
          * <ul>
          * <li>CreateTime: Sorts by creation time.</li>
          * </ul>
@@ -287,7 +290,7 @@ public class ListPostpaidRatePlanInstancesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the instance has the Bot Management or Anti-DDoS add-on.</p>
+         * <p>Specifies whether Bot or DDoS protection is added to the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>bot</p>

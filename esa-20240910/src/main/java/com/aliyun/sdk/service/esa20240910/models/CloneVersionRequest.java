@@ -75,7 +75,7 @@ public class CloneVersionRequest extends Request {
         } 
 
         /**
-         * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
+         * <p>The ID of the site. You can obtain the ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class CloneVersionRequest extends Request {
         }
 
         /**
-         * <p>The site version number to be cloned.</p>
+         * <p>The version number of the source site version.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

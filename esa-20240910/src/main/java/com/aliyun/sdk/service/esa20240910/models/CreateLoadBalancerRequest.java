@@ -262,9 +262,6 @@ public class CreateLoadBalancerRequest extends Request {
 
         /**
          * <p>The back-to-origin configuration across origin address pools.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
          */
         public Builder adaptiveRouting(AdaptiveRouting adaptiveRouting) {
             String adaptiveRoutingShrink = shrink(adaptiveRouting, "AdaptiveRouting", "json");
@@ -276,9 +273,6 @@ public class CreateLoadBalancerRequest extends Request {
         /**
          * <p>The list of default address pools.</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>123</p>
          */
         public Builder defaultPools(java.util.List<Long> defaultPools) {
             String defaultPoolsShrink = shrink(defaultPools, "DefaultPools", "json");
@@ -331,9 +325,6 @@ public class CreateLoadBalancerRequest extends Request {
         /**
          * <p>The monitor configuration for health checks.</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>order</p>
          */
         public Builder monitor(Monitor monitor) {
             String monitorShrink = shrink(monitor, "Monitor", "json");
@@ -357,9 +348,6 @@ public class CreateLoadBalancerRequest extends Request {
 
         /**
          * <p>The weighted round-robin configuration used to control the traffic distribution weights of different address pools.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>123</p>
          */
         public Builder randomSteering(RandomSteering randomSteering) {
             String randomSteeringShrink = shrink(randomSteering, "RandomSteering", "json");
@@ -390,17 +378,6 @@ public class CreateLoadBalancerRequest extends Request {
 
         /**
          * <p>The rule information.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{
-         *   &quot;ENAM&quot;: [
-         *     12345678****
-         *   ],
-         *   &quot;WNAM&quot;: [
-         *     23456789****,
-         *     23456789****
-         *   ]
-         * }</p>
          */
         public Builder rules(java.util.List<Rules> rules) {
             String rulesShrink = shrink(rules, "Rules", "json");

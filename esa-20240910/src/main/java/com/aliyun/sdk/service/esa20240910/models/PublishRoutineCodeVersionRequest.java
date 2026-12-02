@@ -101,7 +101,7 @@ public class PublishRoutineCodeVersionRequest extends Request {
         }
 
         /**
-         * <p>The environment name.</p>
+         * <p>The name of the environment.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

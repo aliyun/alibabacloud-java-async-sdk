@@ -147,7 +147,7 @@ public class DescribeRuleMetadataResponseBody extends TeaModel {
              * <p>The human-readable content.</p>
              * 
              * <strong>example:</strong>
-             * <p>北京市</p>
+             * <p>Beijing</p>
              */
             public Builder text(String text) {
                 this.text = text;
@@ -249,7 +249,7 @@ public class DescribeRuleMetadataResponseBody extends TeaModel {
              * <p>The human-readable content.</p>
              * 
              * <strong>example:</strong>
-             * <p>中国</p>
+             * <p>China</p>
              */
             public Builder text(String text) {
                 this.text = text;

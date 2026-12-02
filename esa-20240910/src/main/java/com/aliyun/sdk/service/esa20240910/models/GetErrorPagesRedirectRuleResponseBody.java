@@ -158,7 +158,7 @@ public class GetErrorPagesRedirectRuleResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the configuration. You can call the <a href="https://help.aliyun.com/document_detail/2867498.html">ListCompressionRules</a> operation to obtain the configuration ID.</p>
+         * <p>The configuration ID. You can obtain the configuration ID by calling the <a href="https://help.aliyun.com/document_detail/2867498.html">ListCompressionRules</a> operation.</p>
          * 
          * <strong>example:</strong>
          * <p>352816096987136</p>
@@ -171,8 +171,8 @@ public class GetErrorPagesRedirectRuleResponseBody extends TeaModel {
         /**
          * <p>The configuration type. You can use this parameter to query global configurations or rule configurations. Valid values:</p>
          * <ul>
-         * <li>global: queries global configurations</li>
-         * <li>rule: queries rule configurations</li>
+         * <li>global: Queries global configurations.</li>
+         * <li>rule: Queries rule configurations.</li>
          * </ul>
          * <p>This parameter is optional. If you do not specify this parameter, global and rule configurations are not distinguished. This parameter takes effect only when the functionName parameter is specified.</p>
          * 
@@ -193,7 +193,7 @@ public class GetErrorPagesRedirectRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>CB1A380B-09F0-41BB-280B-72F8FD6DA2FE</p>
@@ -204,14 +204,14 @@ public class GetErrorPagesRedirectRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The rule content, which uses conditional expressions to match user requests. You do not need to set this parameter when adding a global configuration. Two scenarios are supported:</p>
+         * <p>The rule content. A conditional expression is used to match user requests. You do not need to set this parameter when adding a global configuration. Two scenarios are available:</p>
          * <ul>
          * <li>Match all incoming requests: Set the value to true.</li>
-         * <li>Match specific requests: Set the value to a custom expression, such as (http.host eq \&quot;video.example.com\&quot;).</li>
+         * <li>Match specified requests: Set the value to a custom expression, such as (http.host eq &quot;video.example.com&quot;).</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+         * <p>(http.host eq &quot;video.example.com&quot;)</p>
          */
         public Builder rule(String rule) {
             this.rule = rule;
@@ -221,8 +221,8 @@ public class GetErrorPagesRedirectRuleResponseBody extends TeaModel {
         /**
          * <p>The rule switch. You do not need to set this parameter when adding a global configuration. Valid values:</p>
          * <ul>
-         * <li>on: enables the rule</li>
-         * <li>off: disables the rule</li>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -234,7 +234,7 @@ public class GetErrorPagesRedirectRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the rule. You do not need to set this parameter when adding a global configuration.</p>
+         * <p>The rule name. You do not need to set this parameter when adding a global configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>rule_example</p>
@@ -245,7 +245,7 @@ public class GetErrorPagesRedirectRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The execution sequence of the rule. A smaller value indicates a higher priority.</p>
+         * <p>The execution order of the rule. A smaller value indicates a higher priority.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -325,7 +325,7 @@ public class GetErrorPagesRedirectRuleResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The response status code used by the node when responding to the client with a redirect address. Valid values:</p>
+             * <p>The response status code used when the node responds to the client with a redirect address. Valid values:</p>
              * <ul>
              * <li>400</li>
              * <li>403</li>
@@ -349,7 +349,7 @@ public class GetErrorPagesRedirectRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The target URL after the redirect.</p>
+             * <p>The target URL address after redirection.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://example.com/test">http://example.com/test</a></p>

@@ -425,8 +425,8 @@ public class ListErrorPagesRedirectRulesResponseBody extends TeaModel {
             /**
              * <p>The configuration type. Valid values:</p>
              * <ul>
-             * <li>global: global configuration.</li>
-             * <li>rule: rule configuration.</li>
+             * <li>global: Global configuration.</li>
+             * <li>rule: Rule configuration.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -446,14 +446,14 @@ public class ListErrorPagesRedirectRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The rule content. A conditional expression is used to match user requests. You do not need to set this parameter when adding a global configuration. Two scenarios are supported:</p>
+             * <p>The rule content, which uses a conditional expression to match user requests. You do not need to set this parameter when adding a global configuration. Two usage scenarios are available:</p>
              * <ul>
              * <li>Match all incoming requests: Set the value to true.</li>
              * <li>Match specific requests: Set the value to a custom expression, such as (http.host eq &quot;video.example.com&quot;).</li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+             * <p>(http.host eq &quot;video.example.com&quot;)</p>
              */
             public Builder rule(String rule) {
                 this.rule = rule;
@@ -463,8 +463,8 @@ public class ListErrorPagesRedirectRulesResponseBody extends TeaModel {
             /**
              * <p>The rule switch. You do not need to set this parameter when adding a global configuration. Valid values:</p>
              * <ul>
-             * <li>on: enables the rule.</li>
-             * <li>off: disables the rule.</li>
+             * <li>on: Enabled.</li>
+             * <li>off: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -487,7 +487,7 @@ public class ListErrorPagesRedirectRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution sequence of the rule. A smaller value indicates a higher priority.</p>
+             * <p>The execution order of the rule. A smaller value indicates a higher priority.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

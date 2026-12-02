@@ -119,7 +119,7 @@ public class ListUserRatePlanInstancesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The plan instances that meet the conditions under the user.</p>
+         * <p>The plan instances that meet the query conditions under the user.</p>
          */
         public Builder instanceInfo(java.util.List<InstanceInfo> instanceInfo) {
             this.instanceInfo = instanceInfo;
@@ -280,7 +280,7 @@ public class ListUserRatePlanInstancesResponseBody extends TeaModel {
              * <li><strong>pending</strong>: The site is pending configuration.</li>
              * <li><strong>active</strong>: The site is activated.</li>
              * <li><strong>offline</strong>: The site is offline.</li>
-             * <li><strong>moved</strong>: The site has been replaced.</li>
+             * <li><strong>moved</strong>: The site is replaced.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -730,7 +730,7 @@ public class ListUserRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>If this parameter is empty, no bot protection instance is purchased for the plan. If a value is returned, a bot protection instance is purchased for the plan. Valid values:</p>
+             * <p>The level of the bot protection instance. If this parameter is empty, no bot protection instance is purchased for the plan. If a value is returned, a bot protection instance is purchased for the plan. Valid values:</p>
              * <ul>
              * <li>enterprise_bot: Web edition.</li>
              * <li>enterprise_bot_with_app: App edition.</li>
@@ -745,7 +745,7 @@ public class ListUserRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The prepaid number of bot requests in the plan. Unit: 10,000 requests.</p>
+             * <p>The prepaid bot requests in the plan. Unit: 10,000 requests.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -756,11 +756,11 @@ public class ListUserRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The acceleration regions where the site can be bound. Multiple regions are separated by commas (,). Valid values:</p>
+             * <p>The acceleration areas where sites can be attached to this plan instance. Multiple areas are separated by commas (,). Valid values:</p>
              * <ul>
-             * <li><strong>domestic</strong>: The Chinese mainland.</li>
-             * <li><strong>overseas</strong>: Global (excluding the Chinese mainland).</li>
-             * <li><strong>global</strong>: Global (including the Chinese mainland).</li>
+             * <li><strong>domestic</strong>: China or the Chinese mainland.</li>
+             * <li><strong>overseas</strong>: Global (excluding China or the Chinese mainland).</li>
+             * <li><strong>global</strong>: Global (including China or the Chinese mainland).</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -772,7 +772,7 @@ public class ListUserRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time of the plan instance. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
+             * <p>The creation time of the plan instance. The time is displayed in ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-04-19T11:15:20Z</p>
@@ -794,7 +794,7 @@ public class ListUserRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The specifications of the Anti-DDoS instance in the Chinese mainland for the plan.</p>
+             * <p>The burstable protection specifications of the Anti-DDoS instance in the Chinese mainland for the plan.</p>
              * 
              * <strong>example:</strong>
              * <p>cn_300</p>
@@ -805,7 +805,7 @@ public class ListUserRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The specifications of the Anti-DDoS instance outside the Chinese mainland for the plan.</p>
+             * <p>The burstable protection specifications of the Anti-DDoS instance outside the Chinese mainland for the plan.</p>
              * 
              * <strong>example:</strong>
              * <p>overseas_300</p>
@@ -816,7 +816,7 @@ public class ListUserRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>If this parameter is empty, no Anti-DDoS instance is purchased for the plan. If a value is returned, an Anti-DDoS instance is purchased for the plan, and the value is <code>esa_ddos_instance</code>.</p>
+             * <p>The level of the Anti-DDoS instance. If this parameter is empty, no Anti-DDoS instance is purchased for the plan. If a value is returned, an Anti-DDoS instance is purchased for the plan, and the value is <code>esa_ddos_instance</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>esa_ddos_instance</p>
@@ -838,7 +838,7 @@ public class ListUserRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The prepaid number of Edge Routine (ER) requests in the plan. Unit: 10,000 requests.</p>
+             * <p>The prepaid Edge Routine (ER) requests in the plan. Unit: 10,000 requests.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -849,7 +849,7 @@ public class ListUserRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The prepaid number of WAF requests in the plan. Unit: 10,000 requests.</p>
+             * <p>The prepaid WAF requests in the plan. Unit: 10,000 requests.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -860,7 +860,7 @@ public class ListUserRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time of the plan instance. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
+             * <p>The expiration time of the plan instance. The time is displayed in ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-04-19T11:15:20Z</p>
@@ -871,7 +871,7 @@ public class ListUserRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID of the plan.</p>
+             * <p>The instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>sp-xcdn-96wblslz****</p>
@@ -904,7 +904,10 @@ public class ListUserRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * OwnerId.
+             * <p>The ID of the resource ownership.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567890123456</p>
              */
             public Builder ownerId(String ownerId) {
                 this.ownerId = ownerId;
@@ -976,7 +979,10 @@ public class ListUserRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceOwner.
+             * <p>The account ID of the owner of the site plan. If the plan instance is shared by another account to the current account, the account ID of the sharing party is returned. Otherwise, this parameter is empty.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>122********801267</p>
              */
             public Builder resourceOwner(Long resourceOwner) {
                 this.resourceOwner = resourceOwner;
@@ -984,7 +990,15 @@ public class ListUserRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * ShareType.
+             * <p>The sharing type. Valid values:</p>
+             * <ul>
+             * <li><code>sharing</code>: The current account has shared the plan instance with other accounts.</li>
+             * <li><code>shared</code>: Another account has shared the plan instance with the current account.</li>
+             * <li>Empty: No sharing relationship.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>sharing</p>
              */
             public Builder shareType(String shareType) {
                 this.shareType = shareType;
@@ -992,7 +1006,7 @@ public class ListUserRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The site quota under the plan instance.</p>
+             * <p>The site quota of the plan instance.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1011,7 +1025,7 @@ public class ListUserRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The prepaid number of smart routing requests in the plan. Unit: 10,000 requests.</p>
+             * <p>The prepaid smart routing requests in the plan. Unit: 10,000 requests.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1022,7 +1036,7 @@ public class ListUserRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The prepaid number of HTTP requests in the plan. Unit: 10,000 requests.</p>
+             * <p>The prepaid HTTP requests in the plan. Unit: 10,000 requests.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1033,11 +1047,11 @@ public class ListUserRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance status of the plan. Valid values:</p>
+             * <p>The instance status. Valid values:</p>
              * <ul>
-             * <li><strong>online</strong>: The normal service status.</li>
-             * <li><strong>offline</strong>: The instance has expired but not overdue, and is in an inactive state.</li>
-             * <li><strong>disable</strong>: The released status.</li>
+             * <li><strong>online</strong>: The instance is in normal service.</li>
+             * <li><strong>offline</strong>: The instance is expired but not overdue and is inactive.</li>
+             * <li><strong>disable</strong>: The instance is released.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1051,12 +1065,12 @@ public class ListUserRatePlanInstancesResponseBody extends TeaModel {
             /**
              * <p>The subscription type of the plan. Valid values:</p>
              * <ul>
-             * <li>entranceplan: Free Edition (Chinese mainland).</li>
-             * <li>entranceplan_intl: Free Edition (International).</li>
-             * <li>basicplan: Basic Edition.</li>
-             * <li>standardplan: Standard Edition.</li>
-             * <li>advancedplan: Advanced Edition.</li>
-             * <li>enterpriseplan: Enterprise Edition.</li>
+             * <li>entranceplan: Free Edition (Chinese mainland)</li>
+             * <li>entranceplan_intl: Free Edition (International)</li>
+             * <li>basicplan: Basic Edition</li>
+             * <li>standardplan: Standard Edition</li>
+             * <li>advancedplan: Advanced Edition</li>
+             * <li>enterpriseplan: Enterprise Edition</li>
              * </ul>
              * 
              * <strong>example:</strong>

@@ -131,7 +131,7 @@ public class PurchaseDDoSInstanceRequest extends Request {
         }
 
         /**
-         * <p>The instance specifications for outside China.</p>
+         * <p>The instance specifications for regions outside China.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -110,7 +110,7 @@ public class GetUserMaxPlanQuotaResponseBody extends TeaModel {
          * <li>Free Edition: entranceplan</li>
          * <li>Basic Edition: basic</li>
          * <li>Standard Edition: medium</li>
-         * <li>Advanced Edition: high</li>
+         * <li>Pro Edition: high</li>
          * </ul>
          * <p>&lt;props=&quot;intl&quot;&gt;</p>
          * <ul>

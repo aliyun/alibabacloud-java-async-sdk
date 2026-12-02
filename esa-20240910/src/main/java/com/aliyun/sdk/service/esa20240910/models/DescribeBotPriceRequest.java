@@ -60,7 +60,7 @@ public class DescribeBotPriceRequest extends Request {
         } 
 
         /**
-         * <p>The bot instance type.</p>
+         * <p>The bot instance specifications.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

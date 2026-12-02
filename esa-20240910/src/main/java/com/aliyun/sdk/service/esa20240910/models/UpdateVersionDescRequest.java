@@ -94,7 +94,7 @@ public class UpdateVersionDescRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>更新版本。</p>
+         * <p>Update version</p>
          */
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
@@ -103,7 +103,7 @@ public class UpdateVersionDescRequest extends Request {
         }
 
         /**
-         * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
+         * <p>The ID of the site. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

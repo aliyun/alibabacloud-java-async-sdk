@@ -330,7 +330,7 @@ public class DescribeHttpDDoSAttackRulesResponseBody extends TeaModel {
              * <p>The rule description.</p>
              * 
              * <strong>example:</strong>
-             * <p>The HTTP request\&quot;s Accept header contains invalid features#1</p>
+             * <p>The HTTP request&quot;s Accept header contains invalid features#1</p>
              */
             public Builder ruleDesc(String ruleDesc) {
                 this.ruleDesc = ruleDesc;

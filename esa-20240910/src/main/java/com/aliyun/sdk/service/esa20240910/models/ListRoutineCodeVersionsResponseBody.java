@@ -434,7 +434,7 @@ public class ListRoutineCodeVersionsResponseBody extends TeaModel {
              * <p>The additional information about the code version.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;approver\&quot;:[\&quot;348678\&quot;,\&quot;111133\&quot;,\&quot;411544\&quot;]}</p>
+             * <p>{&quot;approver&quot;:[&quot;348678&quot;,&quot;111133&quot;,&quot;411544&quot;]}</p>
              */
             public Builder extraInfo(String extraInfo) {
                 this.extraInfo = extraInfo;

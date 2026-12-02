@@ -106,7 +106,7 @@ public class SetClientCaCertificateHostnamesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>A list of bound hostnames.</p>
+         * <p>The domain names.</p>
          */
         public Builder hostnames(java.util.List<String> hostnames) {
             this.hostnames = hostnames;
@@ -136,7 +136,7 @@ public class SetClientCaCertificateHostnamesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The site ID. You can obtain the ID by calling the <a href="~~ListSites~~">ListSites</a> API.</p>
+         * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
          * 
          * <strong>example:</strong>
          * <p>123456****</p>

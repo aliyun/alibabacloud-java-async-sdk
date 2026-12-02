@@ -130,8 +130,8 @@ public class DescribeSiteWafTopDataRequest extends Request {
         } 
 
         /**
-         * <p>The end of the time range to query.</p>
-         * <p>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.</p>
+         * <p>The end time of the data to retrieve.</p>
+         * <p>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
          * <blockquote>
          * <p>The end time must be later than the start time.</p>
          * </blockquote>
@@ -157,7 +157,7 @@ public class DescribeSiteWafTopDataRequest extends Request {
         }
 
         /**
-         * <p>The time granularity for querying data. Unit: seconds.</p>
+         * <p>The time granularity of the queried data, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -182,7 +182,7 @@ public class DescribeSiteWafTopDataRequest extends Request {
 
         /**
          * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
-         * <p>If this parameter is left empty, user-level data is queried.</p>
+         * <p>If this parameter is empty, user-level data is queried.</p>
          * 
          * <strong>example:</strong>
          * <p>1150376036*****</p>
@@ -194,8 +194,8 @@ public class DescribeSiteWafTopDataRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query.</p>
-         * <p>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.</p>
+         * <p>The start time of the data to retrieve.</p>
+         * <p>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-04-08T16:00:00Z</p>
@@ -274,9 +274,9 @@ public class DescribeSiteWafTopDataRequest extends Request {
             }
 
             /**
-             * <p>The query metric value.</p>
+             * <p>The name of the query metric.</p>
              * <blockquote>
-             * <p>For specific dimensions, see <a href="https://help.aliyun.com/document_detail/2878520.html">Data analytics field description</a>.</p>
+             * <p>For more information about specific dimensions, see <a href="https://help.aliyun.com/document_detail/2878520.html">Data analytics field descriptions</a>.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>

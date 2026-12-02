@@ -91,7 +91,7 @@ public class GetCacheReserveResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The switch status. Valid values:</p>
+         * <p>Specifies whether the cache reserve feature is enabled. Valid values:</p>
          * <ul>
          * <li><strong>on</strong>: Enabled.</li>
          * <li><strong>off</strong>: Disabled.</li>

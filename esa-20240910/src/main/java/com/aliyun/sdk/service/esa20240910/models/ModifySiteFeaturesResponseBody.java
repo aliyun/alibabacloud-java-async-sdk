@@ -67,7 +67,7 @@ public class ModifySiteFeaturesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The site feature information that failed to be cleared.</p>
+         * <p>The information about the site features that failed to be cleared.</p>
          * 
          * <strong>example:</strong>
          * <p>loadbalance</p>

@@ -157,7 +157,7 @@ public class ListRoutineBuildConfigurationsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The creation time, in ISO 8601 format (UTC), formatted as yyyy-MM-ddTHH:mm:ssZ.</p>
+             * <p>The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-03-10T02:18:55Z</p>
@@ -168,7 +168,7 @@ public class ListRoutineBuildConfigurationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ER routine name.</p>
+             * <p>The ER name.</p>
              * 
              * <strong>example:</strong>
              * <p>rwa-test</p>
@@ -181,12 +181,12 @@ public class ListRoutineBuildConfigurationsResponseBody extends TeaModel {
             /**
              * <p>The status of the build task. Valid values:</p>
              * <ul>
-             * <li>int: Init.</li>
-             * <li>pending: Pending.</li>
-             * <li>building: Building.</li>
-             * <li>succeed: Succeeded.</li>
-             * <li>failed: Failed.</li>
-             * <li>canceled: Canceled.</li>
+             * <li>int: initialized</li>
+             * <li>pending: preparing</li>
+             * <li>building: building</li>
+             * <li>succeed: succeeded</li>
+             * <li>failed: failed</li>
+             * <li>canceled: canceled</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -340,7 +340,7 @@ public class ListRoutineBuildConfigurationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ER routine name.</p>
+             * <p>The ER name.</p>
              * 
              * <strong>example:</strong>
              * <p>rwa-test</p>
@@ -410,7 +410,7 @@ public class ListRoutineBuildConfigurationsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The latest ER build task information.</p>
+             * <p>The ER build task information.</p>
              */
             public Builder latestRoutineBuildTask(LatestRoutineBuildTask latestRoutineBuildTask) {
                 this.latestRoutineBuildTask = latestRoutineBuildTask;

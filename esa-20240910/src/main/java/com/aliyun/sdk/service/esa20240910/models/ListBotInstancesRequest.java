@@ -129,7 +129,7 @@ public class ListBotInstancesRequest extends Request {
         } 
 
         /**
-         * <p>The instance ID. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
+         * <p>The instance ID. You can call the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation to obtain the instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>sp-xcdn-96wblslz****</p>
@@ -165,7 +165,7 @@ public class ListBotInstancesRequest extends Request {
         }
 
         /**
-         * <p>The sort field. By default, instances are sorted by creation time. Valid values:</p>
+         * <p>The field used for sorting. By default, instances are sorted by creation time. Valid values:</p>
          * <ul>
          * <li><strong>CreateTime</strong>: creation time.</li>
          * <li><strong>ExpireTime</strong>: expiration time.</li>

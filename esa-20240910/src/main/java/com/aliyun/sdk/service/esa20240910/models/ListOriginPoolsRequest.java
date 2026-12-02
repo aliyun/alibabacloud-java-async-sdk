@@ -130,11 +130,10 @@ public class ListOriginPoolsRequest extends Request {
         } 
 
         /**
-         * <p>The match type for name-based queries. Valid values:</p>
+         * <p>The match type for name-based queries. Default value: exact. Valid values:</p>
          * <ul>
-         * <li>fuzzy: fuzzy search.</li>
-         * <li>exact: exact search.
-         * Default value: exact.</li>
+         * <li>fuzzy: Fuzzy search.</li>
+         * <li>exact: Exact search.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -159,10 +158,10 @@ public class ListOriginPoolsRequest extends Request {
         }
 
         /**
-         * <p>The sort order. Supports ascending or descending order by ID. The ID is positively correlated with the creation time. Default value: descending order by ID. Valid values:</p>
+         * <p>The sort order. Supports ascending or descending order by ID. Default value: descending order by ID. The ID is positively correlated with the creation time. Valid values:</p>
          * <ul>
-         * <li>id: descending order by ID.</li>
-         * <li>id: ascending order by ID.</li>
+         * <li>id: Descending order by ID.</li>
+         * <li>id: Ascending order by ID.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -199,7 +198,7 @@ public class ListOriginPoolsRequest extends Request {
         }
 
         /**
-         * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
+         * <p>The site ID. You can obtain the site ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

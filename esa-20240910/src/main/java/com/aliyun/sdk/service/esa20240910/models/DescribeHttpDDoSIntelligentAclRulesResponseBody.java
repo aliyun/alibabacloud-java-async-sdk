@@ -281,7 +281,7 @@ public class DescribeHttpDDoSIntelligentAclRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The mitigation action.</p>
+             * <p>The protection action.</p>
              * 
              * <strong>example:</strong>
              * <p>deny</p>
@@ -292,7 +292,7 @@ public class DescribeHttpDDoSIntelligentAclRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trigger condition of the rule.</p>
+             * <p>The rule trigger condition.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;$and&quot;:[{&quot;key&quot;:&quot;URI&quot;,&quot;opValue&quot;:&quot;prefix-match&quot;,&quot;values&quot;:&quot;/&quot;}]}</p>
@@ -303,7 +303,7 @@ public class DescribeHttpDDoSIntelligentAclRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the mitigation rule used for log records.</p>
+             * <p>The protection rule ID used for log records.</p>
              * 
              * <strong>example:</strong>
              * <p>1000030</p>
@@ -314,7 +314,7 @@ public class DescribeHttpDDoSIntelligentAclRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The punishment duration. Unit: seconds.</p>
+             * <p>The block duration. Unit: seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1800</p>
@@ -325,7 +325,7 @@ public class DescribeHttpDDoSIntelligentAclRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the record.</p>
+             * <p>The record name.</p>
              * 
              * <strong>example:</strong>
              * <p>test.example.com</p>
@@ -336,7 +336,7 @@ public class DescribeHttpDDoSIntelligentAclRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the rule.</p>
+             * <p>The rule ID.</p>
              * 
              * <strong>example:</strong>
              * <p>20569929</p>
@@ -347,7 +347,7 @@ public class DescribeHttpDDoSIntelligentAclRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the rule.</p>
+             * <p>The rule name.</p>
              * 
              * <strong>example:</strong>
              * <p>smart_cc_***</p>

@@ -115,7 +115,7 @@ public class TraceSiteResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -361,7 +361,7 @@ public class TraceSiteResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The action to perform.</p>
+             * <p>The action performed.</p>
              * 
              * <strong>example:</strong>
              * <p>deny</p>
@@ -383,7 +383,7 @@ public class TraceSiteResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mitigation capability (China).</p>
+             * <p>The mitigation capability in the Chinese mainland.</p>
              * 
              * <strong>example:</strong>
              * <p>cn300</p>
@@ -394,7 +394,7 @@ public class TraceSiteResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mitigation capability (global, excluding China).</p>
+             * <p>The mitigation capability outside the Chinese mainland.</p>
              * 
              * <strong>example:</strong>
              * <p>unlimit</p>
@@ -419,7 +419,7 @@ public class TraceSiteResponseBody extends TeaModel {
              * <p>The rule expression.</p>
              * 
              * <strong>example:</strong>
-             * <p>(ip.geoip.country eq \&quot;CN\&quot;)</p>
+             * <p>(ip.geoip.country eq &quot;CN&quot;)</p>
              */
             public Builder expression(String expression) {
                 this.expression = expression;
@@ -504,7 +504,7 @@ public class TraceSiteResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security-related rule type.</p>
+             * <p>The type of the security-related rule.</p>
              * 
              * <strong>example:</strong>
              * <p>l4_ddos</p>
@@ -515,7 +515,7 @@ public class TraceSiteResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value specified in the IP access rule.</p>
+             * <p>The value configured for the IP access rule.</p>
              * 
              * <strong>example:</strong>
              * <p>1.1.1.1</p>
@@ -598,7 +598,7 @@ public class TraceSiteResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the module is matched. Valid values: true and false.</p>
+             * <p>Indicates whether the module is matched.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -620,7 +620,7 @@ public class TraceSiteResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The matching results of rules in the feature module.</p>
+             * <p>The matching result of rules in the feature module.</p>
              */
             public Builder trace(java.util.List<TraceTrace> trace) {
                 this.trace = trace;

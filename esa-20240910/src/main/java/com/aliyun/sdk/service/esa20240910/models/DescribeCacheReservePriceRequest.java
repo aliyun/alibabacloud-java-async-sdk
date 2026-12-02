@@ -87,11 +87,11 @@ public class DescribeCacheReservePriceRequest extends Request {
         } 
 
         /**
-         * <p>The cache reserve region.</p>
+         * <p>The cache reservation region. Valid values:</p>
          * <ul>
          * <li><p>HK: Hong Kong (China)</p>
          * </li>
-         * <li><p>CN: the Chinese mainland.</p>
+         * <li><p>CN: the Chinese mainland</p>
          * </li>
          * </ul>
          * 
@@ -105,7 +105,7 @@ public class DescribeCacheReservePriceRequest extends Request {
         }
 
         /**
-         * <p>The purchase period. Unit: months.</p>
+         * <p>The subscription period. Unit: months.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -117,7 +117,7 @@ public class DescribeCacheReservePriceRequest extends Request {
         }
 
         /**
-         * <p>The cache reserve specification. Unit: GB.</p>
+         * <p>The cache reservation capacity. Unit: GB.</p>
          * 
          * <strong>example:</strong>
          * <p>512000</p>

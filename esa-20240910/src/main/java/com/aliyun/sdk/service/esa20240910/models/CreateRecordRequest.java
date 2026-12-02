@@ -242,11 +242,11 @@ public class CreateRecordRequest extends Request {
         }
 
         /**
-         * <p>The business scenario used to tag the DNS record. This parameter is required when proxy acceleration is enabled for the DNS record. That is, the Proxied parameter is set to true. This parameter is not required when proxy acceleration is disabled. That is, the Proxied parameter is set to false. Valid values:</p>
+         * <p>The business scenario used to tag the DNS record. This parameter is required when proxy acceleration is enabled for the DNS record, which means the Proxied parameter is set to true. This parameter is not required when proxy acceleration is disabled, which means the Proxied parameter is set to false. Valid values:</p>
          * <ul>
-         * <li><strong>image_video</strong>: Images and videos.</li>
-         * <li><strong>api</strong>: API operations.</li>
-         * <li><strong>web</strong>: Web pages.</li>
+         * <li><strong>image_video</strong>: video and image</li>
+         * <li><strong>api</strong>: API</li>
+         * <li><strong>web</strong>: web page</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -271,9 +271,8 @@ public class CreateRecordRequest extends Request {
         }
 
         /**
-         * <p>The DNS information of the record. The required content for this field varies based on the record type. For more information, see
-         * &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/2708761.html">Documentation</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/doc-detail/2708761.html">Documentation</a>
-         * .</p>
+         * <p>The DNS information of the record. The required content for this field varies based on the record type. For more information, see 
+         * &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/2708761.html">Documentation</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/doc-detail/2708761.html">Documentation</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -289,10 +288,10 @@ public class CreateRecordRequest extends Request {
         }
 
         /**
-         * <p>The back-to-origin host policy. This parameter takes effect when the record type is CNAME. Settings for the host policy in back-to-origin requests. Two patterns are available:</p>
+         * <p>The back-to-origin host policy. This policy takes effect when the record type is CNAME. Settings for the host header included in back-to-origin requests. There are two patterns:</p>
          * <ul>
-         * <li><strong>follow_hostname</strong>: Follows the request host.</li>
-         * <li><strong>follow_origin_domain</strong>: Follows the Origin Domain Name.</li>
+         * <li><strong>follow_hostname</strong>: follows the host header of the request.</li>
+         * <li><strong>follow_origin_domain</strong>: follows the Origin Domain Name.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -329,7 +328,7 @@ public class CreateRecordRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable proxy acceleration for the record. Proxy acceleration can be enabled only for CNAME, A, or AAAA records. That is, the Type parameter is set to CNAME, A, or AAAA. Valid values:</p>
+         * <p>Specifies whether to enable proxy acceleration for the record. You can enable proxy acceleration only for CNAME, A, or AAAA records. This means the Type parameter must be set to CNAME, A, or AAAA. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: Enables proxy acceleration.</li>
          * <li><strong>false</strong>: Disables proxy acceleration.</li>
@@ -345,7 +344,7 @@ public class CreateRecordRequest extends Request {
         }
 
         /**
-         * <p>The record name.</p>
+         * <p>The name of the record.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -371,15 +370,16 @@ public class CreateRecordRequest extends Request {
         }
 
         /**
-         * <p>The origin server type for a CNAME record. This parameter is required when you add a CNAME record. That is, the Type parameter is set to CNAME. Valid values:</p>
+         * <p>The origin server type for a CNAME record. This parameter is required when you add a CNAME record, which means the Type parameter is set to CNAME. Valid values:</p>
          * <ul>
-         * <li><strong>OSS</strong>: OSS origin server.</li>
-         * <li><strong>S3</strong>: S3 origin server.</li>
-         * <li><strong>LB</strong>: Load balancing origin server.</li>
-         * <li><strong>OP</strong>: IPAM pool origin server.</li>
-         * <li><strong>Domain</strong>: Common domain name origin server.</li>
+         * <li><strong>OSS</strong>: OSS origin server</li>
+         * <li><strong>S3</strong>: S3 origin server</li>
+         * <li><strong>LB</strong>: load balancing origin server</li>
+         * <li><strong>OP</strong>: source IPAM pool origin server</li>
+         * <li><strong>Domain</strong>: regular domain name origin server</li>
+         * <li><strong>tunnel_route</strong>: tunnel routing origin server. In this case, the Type parameter must be set to CNAME, the Proxied parameter must be set to true, and you must specify an existing tunnel routing by using the Data.TunnelRouteId parameter.</li>
          * </ul>
-         * <p>If this parameter is not specified or is left empty, the default value is Domain, which indicates a common domain name origin server.</p>
+         * <p>If this parameter is not specified or is left empty, the default value is Domain, which indicates a regular domain name origin server.</p>
          * 
          * <strong>example:</strong>
          * <p>OSS</p>
@@ -391,7 +391,7 @@ public class CreateRecordRequest extends Request {
         }
 
         /**
-         * <p>The time-to-live (TTL) of the record, in seconds. A value of 1 indicates that the TTL is automatically determined.</p>
+         * <p>The time-to-live (TTL) of the record, in seconds. A value of 1 indicates that the TTL is automatic.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -526,12 +526,12 @@ public class CreateRecordRequest extends Request {
             }
 
             /**
-             * <p>The origin server authentication type. Different origin server types support different authentication types. The origin server type is specified by the SourceType parameter. This parameter is required when the origin server type is OSS or S3. Valid values:</p>
+             * <p>The origin server authentication type. Different origin server types support different authentication types. The origin server type refers to the SourceType parameter in this operation. This parameter is required when the origin server type is OSS or S3. Valid values:</p>
              * <ul>
-             * <li><strong>public</strong>: Public read. Select this value when the origin server type is OSS or S3 and the origin server allows public read access.</li>
-             * <li><strong>private</strong>: Private read. Select this value when the origin server type is S3 and the origin server allows private read access.</li>
-             * <li><strong>private_same_account</strong>: Private read within the same account. Select this value when the origin server type is OSS, the origin server belongs to the same Alibaba Cloud account, and the origin server allows private read access.</li>
-             * <li><strong>private_cross_account</strong>: Private read across accounts. Select this value when the origin server type is OSS, the origin server belongs to a different Alibaba Cloud account, and the origin server allows private read access.</li>
+             * <li><strong>public</strong>: public read. Select this value when the origin server type is OSS or S3 and the origin server allows public read access.</li>
+             * <li><strong>private</strong>: private read. Select this value when the origin server type is S3 and the origin server allows private read access.</li>
+             * <li><strong>private_same_account</strong>: private read within the same account. Select this value when the origin server type is OSS, the origin server belongs to the same Alibaba Cloud account, and the origin server allows private read access.</li>
+             * <li><strong>private_cross_account</strong>: private read across accounts. Select this value when the origin server type is OSS, the origin server belongs to a different Alibaba Cloud account, and the origin server allows private read access.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -624,6 +624,9 @@ public class CreateRecordRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("Tag")
         private String tag;
 
+        @com.aliyun.core.annotation.NameInMap("TunnelRouteId")
+        private Long tunnelRouteId;
+
         @com.aliyun.core.annotation.NameInMap("Type")
         private Integer type;
 
@@ -647,6 +650,7 @@ public class CreateRecordRequest extends Request {
             this.priority = builder.priority;
             this.selector = builder.selector;
             this.tag = builder.tag;
+            this.tunnelRouteId = builder.tunnelRouteId;
             this.type = builder.type;
             this.usage = builder.usage;
             this.value = builder.value;
@@ -732,6 +736,13 @@ public class CreateRecordRequest extends Request {
         }
 
         /**
+         * @return tunnelRouteId
+         */
+        public Long getTunnelRouteId() {
+            return this.tunnelRouteId;
+        }
+
+        /**
          * @return type
          */
         public Integer getType() {
@@ -770,6 +781,7 @@ public class CreateRecordRequest extends Request {
             private Integer priority; 
             private Integer selector; 
             private String tag; 
+            private Long tunnelRouteId; 
             private Integer type; 
             private Integer usage; 
             private String value; 
@@ -789,6 +801,7 @@ public class CreateRecordRequest extends Request {
                 this.priority = model.priority;
                 this.selector = model.selector;
                 this.tag = model.tag;
+                this.tunnelRouteId = model.tunnelRouteId;
                 this.type = model.type;
                 this.usage = model.usage;
                 this.value = model.value;
@@ -840,7 +853,7 @@ public class CreateRecordRequest extends Request {
             }
 
             /**
-             * <p>The public key tag of the record. Valid values: <strong>0</strong> to <strong>65535</strong>. This parameter is required when you add a CERT record.</p>
+             * <p>The key tag of the record. Valid values: <strong>0</strong> to <strong>65535</strong>. This parameter is required when you add a CERT record.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -851,7 +864,7 @@ public class CreateRecordRequest extends Request {
             }
 
             /**
-             * <p>The algorithm policy used by the record to match or verify the certificate. Valid values: <strong>0</strong> to <strong>255</strong>. This parameter is required when you add an SMIMEA or TLSA record.</p>
+             * <p>The algorithm policy used to match or verify the certificate for the record. Valid values: <strong>0</strong> to <strong>255</strong>. This parameter is required when you add an SMIMEA or TLSA record.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -897,9 +910,9 @@ public class CreateRecordRequest extends Request {
             /**
              * <p>The tag of the record. For a CAA record, the tag indicates its specific type and purpose. This parameter is required when you add a CAA record. Valid values:</p>
              * <ul>
-             * <li><strong>issue</strong>: Authorizes a specific CA to issue certificates for the domain name. This is typically followed by the domain name of the CA.</li>
-             * <li><strong>issuewild</strong>: Authorizes a specific CA to issue wildcard certificates for the domain name, such as *.example.com.</li>
-             * <li><strong>iodef</strong>: Specifies a URI to receive reports about CAA record violations.</li>
+             * <li><strong>issue</strong>: authorizes a specific CA to issue certificates for the domain name. This is typically followed by the domain name of the CA.</li>
+             * <li><strong>issuewild</strong>: authorizes a specific CA to issue wildcard certificates for the domain name, such as *.example.com.</li>
+             * <li><strong>iodef</strong>: specifies a URI to receive reports about CAA record violations.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -907,6 +920,17 @@ public class CreateRecordRequest extends Request {
              */
             public Builder tag(String tag) {
                 this.tag = tag;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the referenced tunnel route. This parameter is required when the SourceType parameter is set to tunnel_route. In this case, the Type parameter must be set to CNAME and the Proxied parameter must be set to true.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567891</p>
+             */
+            public Builder tunnelRouteId(Long tunnelRouteId) {
+                this.tunnelRouteId = tunnelRouteId;
                 return this;
             }
 
@@ -933,17 +957,18 @@ public class CreateRecordRequest extends Request {
             }
 
             /**
-             * <p>The record value or partial content. This parameter is required when the record type is A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, or URI. This parameter has different meanings for different record types:</p>
+             * <p>The value or partial content of the record. This parameter is required when the record type is A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, or URI. This parameter has different meanings for different record types:</p>
              * <ul>
-             * <li><strong>A/AAAA</strong>: The destination IP address. Separate multiple IP addresses with commas (,). At least one IPv4 address is required.</li>
-             * <li><strong>CNAME</strong>: The destination domain name.</li>
-             * <li><strong>NS</strong>: The name server of the domain name.</li>
-             * <li><strong>MX</strong>: The domain name of the destination mail server.</li>
-             * <li><strong>TXT</strong>: A valid text string.</li>
-             * <li><strong>CAA</strong>: The domain name of the certification authority (CA).</li>
-             * <li><strong>SRV</strong>: The domain name of the destination host.</li>
-             * <li><strong>URI</strong>: A valid URI string.</li>
+             * <li><strong>A/AAAA</strong>: the destination IP address. If multiple IP addresses are specified, separate them with commas (,). At least one IPv4 address is required.</li>
+             * <li><strong>CNAME</strong>: the destination domain name.</li>
+             * <li><strong>NS</strong>: the name server of the specified domain name.</li>
+             * <li><strong>MX</strong>: the valid domain name of the destination mail server.</li>
+             * <li><strong>TXT</strong>: a valid text string.</li>
+             * <li><strong>CAA</strong>: the valid domain name of the certification authority (CA).</li>
+             * <li><strong>SRV</strong>: the valid domain name of the destination host.</li>
+             * <li><strong>URI</strong>: a valid URI string.</li>
              * </ul>
+             * <p>This parameter is not required when the SourceType parameter is set to tunnel_route. The server automatically populates this parameter with the CNAME of the referenced VPC tunnel.</p>
              * 
              * <strong>example:</strong>
              * <p>example.com</p>

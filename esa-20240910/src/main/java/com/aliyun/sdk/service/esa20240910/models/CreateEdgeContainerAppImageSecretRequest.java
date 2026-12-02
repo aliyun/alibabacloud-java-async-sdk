@@ -105,7 +105,7 @@ public class CreateEdgeContainerAppImageSecretRequest extends Request {
         } 
 
         /**
-         * <p>The application ID. You can call the <a href="~~ListEdgeContainerApps~~">ListEdgeContainerApps</a> operation to retrieve the application ID.</p>
+         * <p>The application ID. You can call the <a href="~~ListEdgeContainerApps~~">ListEdgeContainerApps</a> operation to obtain the application ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -122,7 +122,7 @@ public class CreateEdgeContainerAppImageSecretRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>password***</p>
          */
         public Builder password(String password) {
             this.putQueryParameter("Password", password);
@@ -131,7 +131,7 @@ public class CreateEdgeContainerAppImageSecretRequest extends Request {
         }
 
         /**
-         * <p>The address of the image registry.</p>
+         * <p>The image registry address.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

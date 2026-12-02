@@ -141,12 +141,7 @@ public class ApplyCertificateRequest extends Request {
         }
 
         /**
-         * <p>The certificate type. Valid values:</p>
-         * <ul>
-         * <li>lets_encrypt: Let\&quot;s Encrypt certificate</li>
-         * <li>digicert_single: DigiCert single-domain certificate</li>
-         * <li>digicert_wildcard: DigiCert wildcard certificate</li>
-         * </ul>
+         * <p>The certificate type. Valid values: lets_encrypt: Let&quot;s Encrypt certificate. digicert_single: DigiCert single-domain certificate. digicert_wildcard: DigiCert wildcard certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>lets_encrypt</p>

@@ -140,8 +140,8 @@ public class DescribeSiteWafTimeSeriesDataResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The end of the time range for the returned data.</p>
-         * <p>The time is in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC+0.</p>
+         * <p>The end time of the data to retrieve.</p>
+         * <p>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-04-09T16:00:00Z</p>
@@ -152,7 +152,7 @@ public class DescribeSiteWafTimeSeriesDataResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data granularity. Unit: seconds.</p>
+         * <p>The data granularity, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -174,7 +174,7 @@ public class DescribeSiteWafTimeSeriesDataResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The sampling rate. Unit: %.</p>
+         * <p>The sampling rate, in percentage.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -185,8 +185,8 @@ public class DescribeSiteWafTimeSeriesDataResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The beginning of the time range to query.</p>
-         * <p>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.</p>
+         * <p>The start time of the data to retrieve.</p>
+         * <p>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-04-08T16:00:00Z</p>
@@ -197,7 +197,7 @@ public class DescribeSiteWafTimeSeriesDataResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The summarized data.</p>
+         * <p>The queried summary data.</p>
          */
         public Builder summarizedData(java.util.List<SummarizedData> summarizedData) {
             this.summarizedData = summarizedData;
@@ -264,7 +264,7 @@ public class DescribeSiteWafTimeSeriesDataResponseBody extends TeaModel {
 
             /**
              * <p>The start time of the time slice.</p>
-             * <p>The time is in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC+0.</p>
+             * <p>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-04-08T16:00:00Z</p>
@@ -379,7 +379,7 @@ public class DescribeSiteWafTimeSeriesDataResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The query dimensions.</p>
+             * <p>The query dimension.</p>
              * 
              * <strong>example:</strong>
              * <p>ALL</p>
@@ -390,7 +390,7 @@ public class DescribeSiteWafTimeSeriesDataResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The dimension value.</p>
+             * <p>The value of the query dimension.</p>
              * 
              * <strong>example:</strong>
              * <p>ALL</p>
@@ -401,7 +401,7 @@ public class DescribeSiteWafTimeSeriesDataResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The metric name.</p>
+             * <p>The value of the query metric.</p>
              * 
              * <strong>example:</strong>
              * <p>Requests</p>
@@ -521,7 +521,7 @@ public class DescribeSiteWafTimeSeriesDataResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The summarized dimension name.</p>
+             * <p>The queried summary dimension.</p>
              * 
              * <strong>example:</strong>
              * <p>ALL</p>
@@ -532,7 +532,7 @@ public class DescribeSiteWafTimeSeriesDataResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The summarized dimension value.</p>
+             * <p>The value of the queried summary dimension.</p>
              * 
              * <strong>example:</strong>
              * <p>ALL</p>
@@ -543,7 +543,7 @@ public class DescribeSiteWafTimeSeriesDataResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The summarized metric name.</p>
+             * <p>The value of the queried summary metric.</p>
              * 
              * <strong>example:</strong>
              * <p>Requests</p>

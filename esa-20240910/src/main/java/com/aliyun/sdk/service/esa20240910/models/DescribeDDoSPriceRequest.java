@@ -103,7 +103,7 @@ public class DescribeDDoSPriceRequest extends Request {
         }
 
         /**
-         * <p>The specification of the instance in the Chinese mainland.</p>
+         * <p>The instance specifications in the Chinese mainland.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class DescribeDDoSPriceRequest extends Request {
         }
 
         /**
-         * <p>The specification of the instance outside the Chinese mainland.</p>
+         * <p>The instance specifications outside the Chinese mainland.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -168,14 +168,14 @@ public class UpdateErrorPagesRedirectRuleRequest extends Request {
         }
 
         /**
-         * <p>The content of the rule, which uses a conditional expression to match user requests. You do not need to specify this parameter when you add a global configuration. This parameter applies to the following scenarios:</p>
+         * <p>The rule content, which uses a conditional expression to match user requests. You do not need to specify this parameter when adding a global configuration. This parameter applies to the following scenarios:</p>
          * <ul>
          * <li>Match all incoming requests: Set the value to true.</li>
-         * <li>Match specific requests: Set the value to a custom expression, such as (http.host eq \&quot;video.example.com\&quot;).</li>
+         * <li>Match specific requests: Set the value to a custom expression, such as (http.host eq &quot;video.example.com&quot;).</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+         * <p>(http.host eq &quot;video.example.com&quot;)</p>
          */
         public Builder rule(String rule) {
             this.putQueryParameter("Rule", rule);
@@ -184,7 +184,7 @@ public class UpdateErrorPagesRedirectRuleRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the rule. You do not need to specify this parameter when you add a global configuration. Valid values:</p>
+         * <p>Specifies whether to enable the rule. You do not need to specify this parameter when adding a global configuration. Valid values:</p>
          * <ul>
          * <li>on: Enabled.</li>
          * <li>off: Disabled.</li>
@@ -200,7 +200,7 @@ public class UpdateErrorPagesRedirectRuleRequest extends Request {
         }
 
         /**
-         * <p>The name of the rule. You do not need to specify this parameter when you add a global configuration.</p>
+         * <p>The rule name. You do not need to specify this parameter when adding a global configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>rule_example</p>
@@ -224,7 +224,7 @@ public class UpdateErrorPagesRedirectRuleRequest extends Request {
         }
 
         /**
-         * <p>The ID of the site. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
+         * <p>The site ID. You can obtain the site ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -298,7 +298,7 @@ public class UpdateErrorPagesRedirectRuleRequest extends Request {
             } 
 
             /**
-             * <p>The HTTP status code used by the node when responding to the client with a redirect address. Valid values:</p>
+             * <p>The response status code used by the node when responding to the client with a redirect address. Valid values:</p>
              * <ul>
              * <li>400</li>
              * <li>403</li>
@@ -323,7 +323,7 @@ public class UpdateErrorPagesRedirectRuleRequest extends Request {
             }
 
             /**
-             * <p>The destination URL after the redirect.</p>
+             * <p>The target URL after the redirect.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

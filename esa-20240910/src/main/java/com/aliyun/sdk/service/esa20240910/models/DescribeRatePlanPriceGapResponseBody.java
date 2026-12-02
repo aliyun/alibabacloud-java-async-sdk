@@ -67,7 +67,7 @@ public class DescribeRatePlanPriceGapResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The price information.</p>
+         * <p>The pricing information.</p>
          */
         public Builder priceModel(PriceModel priceModel) {
             this.priceModel = priceModel;
@@ -340,9 +340,9 @@ public class DescribeRatePlanPriceGapResponseBody extends TeaModel {
             /**
              * <p>The currency. Valid values:</p>
              * <ul>
-             * <li>JPY: Japanese Yen.</li>
-             * <li>USD: US Dollar.</li>
-             * <li>CNY: Chinese Yuan.</li>
+             * <li>JPY: Japanese yen.</li>
+             * <li>USD: US dollar.</li>
+             * <li>CNY: Chinese yuan.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -376,7 +376,7 @@ public class DescribeRatePlanPriceGapResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The final order price, which is the actual transaction price.</p>
+             * <p>The final price of the order, which is the actual transaction price.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -395,7 +395,7 @@ public class DescribeRatePlanPriceGapResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The target plan code.</p>
+             * <p>The code of the target plan.</p>
              * 
              * <strong>example:</strong>
              * <p>entranceplan</p>
@@ -406,7 +406,7 @@ public class DescribeRatePlanPriceGapResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original order price. Original order price = actual transaction price + discount amount.</p>
+             * <p>The original price of the order, which is the sum of the actual transaction price and the discount amount.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>

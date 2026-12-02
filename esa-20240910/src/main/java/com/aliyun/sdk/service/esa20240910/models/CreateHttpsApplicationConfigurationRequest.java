@@ -541,7 +541,7 @@ public class CreateHttpsApplicationConfigurationRequest extends Request {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+         * <p>(http.host eq &quot;video.example.com&quot;)</p>
          */
         public Builder rule(String rule) {
             this.putQueryParameter("Rule", rule);
@@ -605,7 +605,7 @@ public class CreateHttpsApplicationConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The Site\&quot;s configuration Version. For Sites with version management enabled, this parameter specifies the Version to which the configuration applies. The default is 0.</p>
+         * <p>The Site&quot;s configuration Version. For Sites with version management enabled, this parameter specifies the Version to which the configuration applies. The default is 0.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

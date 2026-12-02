@@ -215,7 +215,7 @@ public class UpdateRecordRequest extends Request {
         } 
 
         /**
-         * <p>The origin server authentication information for a CNAME record.</p>
+         * <p>The origin authentication information of the CNAME record.</p>
          */
         public Builder authConf(AuthConf authConf) {
             String authConfShrink = shrink(authConf, "AuthConf", "json");
@@ -225,11 +225,11 @@ public class UpdateRecordRequest extends Request {
         }
 
         /**
-         * <p>The business scenario when record acceleration is enabled. This parameter is not required for records without acceleration enabled. Valid values:</p>
+         * <p>The business scenario when record acceleration is enabled. This parameter is not required for records that do not have acceleration enabled. Valid values:</p>
          * <ul>
-         * <li><strong>video_image</strong>: Video and image.</li>
-         * <li><strong>api</strong>: API.</li>
-         * <li><strong>web</strong>: Web page.</li>
+         * <li><strong>video_image</strong>: videos and images.</li>
+         * <li><strong>api</strong>: API operations.</li>
+         * <li><strong>web</strong>: web pages.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -270,10 +270,10 @@ public class UpdateRecordRequest extends Request {
         }
 
         /**
-         * <p>The back-to-origin host policy. This parameter takes effect when the record type is CNAME and specifies the host header policy for back-to-origin requests. Valid values:</p>
+         * <p>The back-to-origin host policy. This parameter takes effect when the record type is CNAME. It specifies the host policy for back-to-origin requests. Valid values:</p>
          * <ul>
-         * <li><strong>follow_hostname</strong>: Follows the host record.</li>
-         * <li><strong>follow_origin_domain</strong>: Follows the origin domain name.</li>
+         * <li><strong>follow_hostname</strong>: follows the host record.</li>
+         * <li><strong>follow_origin_domain</strong>: follows the origin domain name.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -312,8 +312,8 @@ public class UpdateRecordRequest extends Request {
         /**
          * <p>Specifies whether to enable proxy acceleration for the record. Only CNAME, A, and AAAA records support proxy acceleration. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Enables proxy acceleration.</li>
-         * <li><strong>false</strong>: Disables proxy acceleration.</li>
+         * <li><strong>true</strong>: enables proxy acceleration.</li>
+         * <li><strong>false</strong>: disables proxy acceleration.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -339,15 +339,16 @@ public class UpdateRecordRequest extends Request {
         }
 
         /**
-         * <p>The origin server type for a CNAME record. This parameter is required when you add a CNAME record. Valid values:</p>
+         * <p>The origin server type of the CNAME record. This parameter is required when you add a CNAME record. Valid values:</p>
          * <ul>
-         * <li><strong>OSS</strong>: OSS origin server.</li>
-         * <li><strong>S3</strong>: S3 origin server.</li>
-         * <li><strong>LB</strong>: Load balancer origin server.</li>
-         * <li><strong>OP</strong>: Origin address pool origin server.</li>
-         * <li><strong>Domain</strong>: Common domain name origin server.</li>
+         * <li><strong>OSS</strong>: an OSS origin server.</li>
+         * <li><strong>S3</strong>: an S3 origin server.</li>
+         * <li><strong>LB</strong>: a load balancing origin server.</li>
+         * <li><strong>OP</strong>: an IPAM pool origin server.</li>
+         * <li><strong>Domain</strong>: a regular domain name origin server.</li>
+         * <li><strong>tunnel_route</strong>: a tunnel routing origin server. In this case, Type must be set to CNAME, Proxied must be set to true, and an existing tunnel routing must be specified by using Data.TunnelRouteId.</li>
          * </ul>
-         * <p>If this parameter is not specified or is left empty, the default value is <strong>Domain</strong>, which indicates a common domain name origin server.</p>
+         * <p>If this parameter is not passed or is left empty, the default value is Domain, which indicates a regular domain name origin server.</p>
          * 
          * <strong>example:</strong>
          * <p>OSS</p>
@@ -359,7 +360,7 @@ public class UpdateRecordRequest extends Request {
         }
 
         /**
-         * <p>The time-to-live (TTL) of the record, in seconds. Valid values: <strong>30</strong> to <strong>86400</strong>, or <strong>1</strong>. A value of 1 indicates that the TTL is automatic.</p>
+         * <p>The time-to-live (TTL) of the record, in seconds. Valid values: <strong>30</strong> to <strong>86400</strong>, or <strong>1</strong>. A value of 1 indicates that the TTL is automatically determined.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -371,7 +372,7 @@ public class UpdateRecordRequest extends Request {
         }
 
         /**
-         * <p>The DNS record type. Examples include A, AAAA, CNAME, and TXT.</p>
+         * <p>The DNS record type. Examples: A, AAAA, CNAME, and TXT.</p>
          * 
          * <strong>example:</strong>
          * <p>A/AAAA</p>
@@ -481,7 +482,7 @@ public class UpdateRecordRequest extends Request {
             } 
 
             /**
-             * <p>The AccessKey of the account to which the origin server belongs. This parameter is required when the origin server type is OSS and the authentication type is private cross-account read, or when the origin server type is S3 and the authentication type is private read.</p>
+             * <p>The AccessKey of the account to which the origin server belongs. This parameter is required when the origin server type is OSS and the origin authentication type is private cross-account read, or when the origin server type is S3 and the origin authentication type is private read.</p>
              * 
              * <strong>example:</strong>
              * <p>VIxuvJSA2S03f******kp208dy5w7</p>
@@ -492,11 +493,11 @@ public class UpdateRecordRequest extends Request {
             }
 
             /**
-             * <p>The origin server authentication type. Supported authentication types vary based on the origin server type, which is specified by the SourceType parameter in this operation. This parameter is required when the origin server type is OSS or S3. Valid values:</p>
+             * <p>The origin authentication type. Different origin server types support different authentication types. The origin server type refers to the SourceType parameter in this API operation. When the origin server type is OSS or S3, you must specify the origin authentication type. Valid values:</p>
              * <ul>
-             * <li><strong>public</strong>: Public read. Select this value when the origin server type is OSS or S3 and the origin server allows public read access.</li>
-             * <li><strong>private</strong>: Private read. Select this value when the origin server type is S3 and the origin server allows private read access.</li>
-             * <li><strong>private_same_account</strong>: Private read within the same account. Select this value when the origin server type is OSS, the origin server and the current resource belong to the same Alibaba Cloud account, and the origin server allows private read access.</li>
+             * <li><strong>public</strong>: public read. Select this value when the origin server type is OSS or S3, and the origin server allows public read access.</li>
+             * <li><strong>private</strong>: private read. Select this value when the origin server type is S3, and the origin server allows private read access.</li>
+             * <li><strong>private_same_account</strong>: private read within the same account. Select this value when the origin server type is OSS, the origin server and the current resource belong to the same Alibaba Cloud account, and the origin server allows private read access.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -508,14 +509,7 @@ public class UpdateRecordRequest extends Request {
             }
 
             /**
-             * <p>The signature algorithm version. This parameter is required when the origin server type is S3 and the authentication type is private read. Valid values:</p>
-             * <ul>
-             * <li><p><strong>v2</strong></p>
-             * </li>
-             * <li><p><strong>v4</strong></p>
-             * </li>
-             * </ul>
-             * <p>If this parameter is not specified, the default value is <strong>v4</strong>.</p>
+             * <p>The region to which the origin server belongs. This parameter is required when the origin server type is S3. You can obtain the region of the origin server from the official website of S3.</p>
              * 
              * <strong>example:</strong>
              * <p>v2</p>
@@ -526,7 +520,7 @@ public class UpdateRecordRequest extends Request {
             }
 
             /**
-             * <p>The secret key of the account to which the origin server belongs. This parameter is required when the origin server type is OSS and the authentication type is private cross-account read, or when the origin server type is S3 and the authentication type is private read.</p>
+             * <p>The SecretKey of the account to which the origin server belongs. This parameter is required when the origin server type is OSS and the origin authentication type is private cross-account read, or when the origin server type is S3 and the origin authentication type is private read.</p>
              * 
              * <strong>example:</strong>
              * <p>u0Nkg5gBK*******QF5wvKMM504JUHt</p>
@@ -537,7 +531,14 @@ public class UpdateRecordRequest extends Request {
             }
 
             /**
-             * <p>The region to which the origin server belongs. This parameter is required when the origin server type is S3. You can obtain the region of the origin server from the official website of S3.</p>
+             * <p>The version of the signature algorithm. This parameter is required when the origin server type is S3 and the origin authentication type is private read. Valid values:</p>
+             * <ul>
+             * <li><p><strong>v2</strong></p>
+             * </li>
+             * <li><p><strong>v4</strong></p>
+             * </li>
+             * </ul>
+             * <p>If this parameter is not passed, the default value is v4.</p>
              * 
              * <strong>example:</strong>
              * <p>us-east-1</p>
@@ -591,6 +592,9 @@ public class UpdateRecordRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("Tag")
         private String tag;
 
+        @com.aliyun.core.annotation.NameInMap("TunnelRouteId")
+        private Long tunnelRouteId;
+
         @com.aliyun.core.annotation.NameInMap("Type")
         private Integer type;
 
@@ -614,6 +618,7 @@ public class UpdateRecordRequest extends Request {
             this.priority = builder.priority;
             this.selector = builder.selector;
             this.tag = builder.tag;
+            this.tunnelRouteId = builder.tunnelRouteId;
             this.type = builder.type;
             this.usage = builder.usage;
             this.value = builder.value;
@@ -699,6 +704,13 @@ public class UpdateRecordRequest extends Request {
         }
 
         /**
+         * @return tunnelRouteId
+         */
+        public Long getTunnelRouteId() {
+            return this.tunnelRouteId;
+        }
+
+        /**
          * @return type
          */
         public Integer getType() {
@@ -737,6 +749,7 @@ public class UpdateRecordRequest extends Request {
             private Integer priority; 
             private Integer selector; 
             private String tag; 
+            private Long tunnelRouteId; 
             private Integer type; 
             private Integer usage; 
             private String value; 
@@ -756,6 +769,7 @@ public class UpdateRecordRequest extends Request {
                 this.priority = model.priority;
                 this.selector = model.selector;
                 this.tag = model.tag;
+                this.tunnelRouteId = model.tunnelRouteId;
                 this.type = model.type;
                 this.usage = model.usage;
                 this.value = model.value;
@@ -785,7 +799,7 @@ public class UpdateRecordRequest extends Request {
             }
 
             /**
-             * <p>The public key fingerprint of the record. This parameter is required when you add an SSHFP record.</p>
+             * <p>The public key fingerprint value of the record. This parameter is required when you add an SSHFP record.</p>
              * 
              * <strong>example:</strong>
              * <p>abcdef1234567890</p>
@@ -818,7 +832,7 @@ public class UpdateRecordRequest extends Request {
             }
 
             /**
-             * <p>The algorithm policy used to match or verify the certificate. Valid values: <strong>0</strong> to <strong>255</strong>. This parameter is required when you add SMIMEA or TLSA records.</p>
+             * <p>The algorithm policy used by the record to match or verify the certificate. Valid values: <strong>0</strong> to <strong>255</strong>. This parameter is required when you add SMIMEA or TLSA records.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -873,7 +887,18 @@ public class UpdateRecordRequest extends Request {
             }
 
             /**
-             * <p>The certificate type for a CERT record, or the public key type for an SSHFP record. This parameter is required when you add CERT or SSHFP records.</p>
+             * <p>The ID of the referenced tunnel route. This parameter is required when SourceType is set to tunnel_route. In this case, Type must be set to CNAME, and Proxied must be set to true.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567891</p>
+             */
+            public Builder tunnelRouteId(Long tunnelRouteId) {
+                this.tunnelRouteId = tunnelRouteId;
+                return this;
+            }
+
+            /**
+             * <p>The certificate type in a CERT record, or the public key type in an SSHFP record. This parameter is required when you add CERT or SSHFP records.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -895,17 +920,18 @@ public class UpdateRecordRequest extends Request {
             }
 
             /**
-             * <p>The record value or partial content. This parameter is required when you add A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, or URI records. The meaning of this parameter varies based on the record type:</p>
+             * <p>The record value or partial content. This parameter is required when you add A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, or URI records. It has different meanings for different record types:</p>
              * <ul>
-             * <li><strong>A/AAAA</strong>: The destination IP address. Separate multiple IP addresses with commas (,). At least one IPv4 address is required.</li>
-             * <li><strong>CNAME</strong>: The target domain name.</li>
-             * <li><strong>NS</strong>: The name server of the specified domain name.</li>
-             * <li><strong>MX</strong>: The valid domain name of the target mail server.</li>
-             * <li><strong>TXT</strong>: A valid text string.</li>
-             * <li><strong>CAA</strong>: The valid domain name of the certificate issuing authority.</li>
-             * <li><strong>SRV</strong>: The valid domain name of the target host.</li>
-             * <li><strong>URI</strong>: A valid URI string.</li>
+             * <li><strong>A/AAAA</strong>: the destination IP address. Separate multiple IP addresses with commas (,). At least one IPv4 address is required.</li>
+             * <li><strong>CNAME</strong>: the target domain name.</li>
+             * <li><strong>NS</strong>: the name server of the specified domain name.</li>
+             * <li><strong>MX</strong>: the valid domain name of the target mail server.</li>
+             * <li><strong>TXT</strong>: a valid character string.</li>
+             * <li><strong>CAA</strong>: the valid domain name of the certificate issuing authority.</li>
+             * <li><strong>SRV</strong>: the valid domain name of the target host.</li>
+             * <li><strong>URI</strong>: a valid URI string.</li>
              * </ul>
+             * <p>This parameter is not required when SourceType is set to tunnel_route. The server uses the CNAME of the referenced VPC tunnel as padding.</p>
              * 
              * <strong>example:</strong>
              * <p>example.com</p>

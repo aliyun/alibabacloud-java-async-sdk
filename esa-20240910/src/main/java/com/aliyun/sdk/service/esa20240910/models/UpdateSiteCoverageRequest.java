@@ -77,11 +77,11 @@ public class UpdateSiteCoverageRequest extends Request {
         /**
          * <p>The target acceleration region. Valid values:</p>
          * <ul>
-         * <li><strong>domestic</strong>: the Chinese mainland.</li>
-         * <li><strong>global</strong>: global.</li>
-         * <li><strong>overseas</strong>: global (excluding the Chinese mainland).</li>
+         * <li><strong>domestic</strong>: the Chinese mainland</li>
+         * <li><strong>global</strong>: global</li>
+         * <li><strong>overseas</strong>: global (excluding the Chinese mainland)</li>
          * </ul>
-         * <p>&lt;props=&quot;china&quot;&gt;If you set this parameter to domestic or global, the site specified by SiteId must have an ICP filing.</p>
+         * <p>&lt;props=&quot;china&quot;&gt;If you set this parameter to domestic or global, the site specified by SiteId must have completed the ICP filing.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -94,7 +94,7 @@ public class UpdateSiteCoverageRequest extends Request {
         }
 
         /**
-         * <p>The ID of the site. You can call the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation to query the site ID.</p>
+         * <p>The ID of the site. You can call the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation to query the ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

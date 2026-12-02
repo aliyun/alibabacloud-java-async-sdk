@@ -67,7 +67,7 @@ public class DescribeBotPriceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The price information.</p>
+         * <p>The pricing information.</p>
          */
         public Builder priceModel(PriceModel priceModel) {
             this.priceModel = priceModel;
@@ -314,11 +314,11 @@ public class DescribeBotPriceResponseBody extends TeaModel {
             /**
              * <p>The currency. Valid values:</p>
              * <ul>
-             * <li><p>JPY: Japanese Yen.</p>
+             * <li><p>JPY: Japanese yen.</p>
              * </li>
-             * <li><p>USD: US Dollar.</p>
+             * <li><p>USD: US dollar.</p>
              * </li>
-             * <li><p>CNY: Chinese Yuan.</p>
+             * <li><p>CNY: Chinese yuan.</p>
              * </li>
              * </ul>
              * 
@@ -331,7 +331,7 @@ public class DescribeBotPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The discount amount of the order.</p>
+             * <p>The discount amount for the order.</p>
              * 
              * <strong>example:</strong>
              * <p>50</p>
@@ -342,7 +342,7 @@ public class DescribeBotPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The final price of the order, which is the actual transaction price.</p>
+             * <p>The final order price, which is the actual transaction price.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -361,7 +361,7 @@ public class DescribeBotPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original price of the order. Original price = actual transaction price + discount amount.</p>
+             * <p>The original order price, which equals the actual transaction price plus the discount amount.</p>
              * 
              * <strong>example:</strong>
              * <p>150</p>

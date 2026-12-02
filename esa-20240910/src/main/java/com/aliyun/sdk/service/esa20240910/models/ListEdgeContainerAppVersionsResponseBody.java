@@ -369,7 +369,7 @@ public class ListEdgeContainerAppVersionsResponseBody extends TeaModel {
              * <p>The request headers carried in the container health check.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;Content-Type\&quot;:\&quot;application/json\&quot;}</p>
+             * <p>{&quot;Content-Type&quot;:&quot;application/json&quot;}</p>
              */
             public Builder httpHeaders(String httpHeaders) {
                 this.httpHeaders = httpHeaders;
@@ -631,7 +631,7 @@ public class ListEdgeContainerAppVersionsResponseBody extends TeaModel {
              * <p>The container startup command.</p>
              * 
              * <strong>example:</strong>
-             * <p>openresty -g \&quot;daemon off;\&quot;</p>
+             * <p>openresty -g &quot;daemon off;&quot;</p>
              */
             public Builder command(String command) {
                 this.command = command;

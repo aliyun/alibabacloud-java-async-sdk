@@ -67,7 +67,7 @@ public class DescribeCacheReservePriceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The price information.</p>
+         * <p>The pricing information.</p>
          */
         public Builder priceModel(PriceModel priceModel) {
             this.priceModel = priceModel;
@@ -314,11 +314,11 @@ public class DescribeCacheReservePriceResponseBody extends TeaModel {
             /**
              * <p>The currency. Valid values:</p>
              * <ul>
-             * <li><p>JPY: Japanese Yen.</p>
+             * <li><p>JPY: Japanese yen</p>
              * </li>
-             * <li><p>USD: US Dollar.</p>
+             * <li><p>USD: US dollar</p>
              * </li>
-             * <li><p>CNY: Chinese Yuan.</p>
+             * <li><p>CNY: Chinese yuan</p>
              * </li>
              * </ul>
              * 
@@ -331,7 +331,7 @@ public class DescribeCacheReservePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The discount amount of the order.</p>
+             * <p>The order discount amount.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -361,7 +361,7 @@ public class DescribeCacheReservePriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original order price. Original order price = actual transaction price + discount amount.</p>
+             * <p>The original order price, which equals the actual transaction price plus the discount amount.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>

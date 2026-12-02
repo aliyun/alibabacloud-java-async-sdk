@@ -693,7 +693,7 @@ public class ListCacheRulesResponseBody extends TeaModel {
             /**
              * <p>Specifies whether to check the presence of specified cookies when generating a cache key. If a specified cookie exists, its name is added to the cache key. Cookie names are not case-sensitive. You can specify multiple cookie names separated by spaces. Cookie names support the following characters:</p>
              * <ul>
-             * <li>Symbols: ! # $ % &amp; \&quot; * + - . ^ _ ` | ~</li>
+             * <li>Symbols: ! # $ % &amp; &quot; * + - . ^ _ ` | ~</li>
              * <li>Digits: 0-9</li>
              * <li>Letters: lowercase letters a-z</li>
              * </ul>
@@ -709,7 +709,7 @@ public class ListCacheRulesResponseBody extends TeaModel {
             /**
              * <p>Specifies whether to check the presence of specified headers when generating a cache key. If a specified header exists, its name is added to the cache key. Header names are not case-sensitive. You can specify multiple header names separated by spaces. Header names support the following characters:</p>
              * <ul>
-             * <li>Symbols: ! # $ % &amp; \&quot; * + - . ^ _ ` | ~</li>
+             * <li>Symbols: ! # $ % &amp; &quot; * + - . ^ _ ` | ~</li>
              * <li>Digits: 0-9</li>
              * <li>Letters: lowercase letters a-z</li>
              * </ul>
@@ -796,7 +796,7 @@ public class ListCacheRulesResponseBody extends TeaModel {
             /**
              * <p>The cookie names and their values to be included when generating a cache key. Cookie names are not case-sensitive. Separate multiple values with spaces. Cookie names support the following characters:</p>
              * <ul>
-             * <li>Symbols: ! # $ % &amp; \&quot; * + - . ^ _ ` | ~</li>
+             * <li>Symbols: ! # $ % &amp; &quot; * + - . ^ _ ` | ~</li>
              * <li>Digits: 0-9</li>
              * <li>Letters: lowercase letters a-z</li>
              * </ul>
@@ -812,7 +812,7 @@ public class ListCacheRulesResponseBody extends TeaModel {
             /**
              * <p>The header names and their values to be included when generating a cache key. Header names are not case-sensitive. You can specify multiple values separated by spaces. Header names support the following characters:</p>
              * <ul>
-             * <li>Symbols: ! # $ % &amp; \&quot; * + - . ^ _ ` | ~</li>
+             * <li>Symbols: ! # $ % &amp; &quot; * + - . ^ _ ` | ~</li>
              * <li>Digits: 0-9</li>
              * <li>Letters: lowercase letters a-z</li>
              * </ul>
@@ -898,7 +898,7 @@ public class ListCacheRulesResponseBody extends TeaModel {
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+             * <p>(http.host eq &quot;video.example.com&quot;)</p>
              */
             public Builder rule(String rule) {
                 this.rule = rule;

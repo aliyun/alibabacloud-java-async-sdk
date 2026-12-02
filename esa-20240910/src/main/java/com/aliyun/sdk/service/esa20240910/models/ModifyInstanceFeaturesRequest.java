@@ -75,7 +75,7 @@ public class ModifyInstanceFeaturesRequest extends Request {
         } 
 
         /**
-         * <p>The plan instance ID. You can call the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation to obtain the ID.</p>
+         * <p>Instance ID of the plan instance. You can obtain instance ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class ModifyInstanceFeaturesRequest extends Request {
         }
 
         /**
-         * <p>The list of site feature configurations.</p>
+         * <p>The list of site features.</p>
          * <p>This parameter is required.</p>
          */
         public Builder siteFeatures(java.util.List<SiteFeatures> siteFeatures) {
@@ -158,7 +158,7 @@ public class ModifyInstanceFeaturesRequest extends Request {
             } 
 
             /**
-             * <p>The site feature configurations to modify.</p>
+             * <p>The site features to modify.</p>
              * 
              * <strong>example:</strong>
              * <p>network_optimization|smart_routing,loadbalance</p>
@@ -169,7 +169,10 @@ public class ModifyInstanceFeaturesRequest extends Request {
             }
 
             /**
-             * <p>The site ID. You can call the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation to obtain the ID.</p>
+             * <p>The ID of the site. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
+             * <blockquote>
+             * <p>You must specify SiteId when you call this operation. If you do not specify SiteId, the operation returns a 404 SiteNotFound error.</p>
+             * </blockquote>
              * 
              * <strong>example:</strong>
              * <p>151097616427232</p>

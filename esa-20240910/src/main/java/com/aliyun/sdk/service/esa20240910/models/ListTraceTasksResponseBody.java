@@ -106,7 +106,7 @@ public class ListTraceTasksResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of pages.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -136,7 +136,7 @@ public class ListTraceTasksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: any integer from 1 to 1000.</p>
+         * <p>The number of entries per page. Valid values: an integer from 1 to 1000.</p>
          * 
          * <strong>example:</strong>
          * <p>6</p>
@@ -405,7 +405,7 @@ public class ListTraceTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the report was created. Format: yyyy-MM-dd HH:mm:ss. Time zone: UTC+8.</p>
+             * <p>The time when the report was created. Format: yyyy-MM-dd HH:mm:ss. Time zone: +08:00.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-12-10 15:11:47</p>
@@ -416,7 +416,7 @@ public class ListTraceTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The diagnose ID.</p>
+             * <p>The diagnostic ID.</p>
              * 
              * <strong>example:</strong>
              * <p>f2a18ad5</p>
@@ -427,7 +427,7 @@ public class ListTraceTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The diagnose URL.</p>
+             * <p>The diagnostic URL.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://cdn.dns-detect.alicdn.com/diagnose/xxxxxx">http://cdn.dns-detect.alicdn.com/diagnose/xxxxxx</a></p>
@@ -449,7 +449,7 @@ public class ListTraceTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time. The value is a UNIX timestamp. Unit: seconds.</p>
+             * <p>The expiration time. The value is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1669285111</p>
@@ -460,7 +460,7 @@ public class ListTraceTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remaining number of available diagnostic attempts.</p>
+             * <p>The remaining diagnostic quota.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -477,7 +477,7 @@ public class ListTraceTasksResponseBody extends TeaModel {
              * <li>1: Failed.</li>
              * <li>2: Timed out.</li>
              * <li>3: Running.</li>
-             * <li>4: Waiting.</li>
+             * <li>4: Pending.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -489,10 +489,10 @@ public class ListTraceTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the diagnose URL. Valid values:</p>
+             * <p>The status of the diagnostic URL. Valid values:</p>
              * <ul>
              * <li>1: Active.</li>
-             * <li>0: Expired.</li>
+             * <li>0: Invalid.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -515,7 +515,7 @@ public class ListTraceTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time consumed to generate the report.</p>
+             * <p>The report generation duration.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -526,7 +526,7 @@ public class ListTraceTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trace ID of the diagnostic task.</p>
+             * <p>The diagnostic trace ID.</p>
              * 
              * <strong>example:</strong>
              * <p>000000xxxxxxxxxxxxxxxxxxxxxx25941e</p>

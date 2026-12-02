@@ -67,11 +67,10 @@ public class EnvironmentVariablesValue extends TeaModel {
         } 
 
         /**
-         * <p>The environment variable type.</p>
-         * <p>Valid values:</p>
+         * <p>The type of the environment variable. Valid values:</p>
          * <ul>
-         * <li><code>plain_text</code>: plain text</li>
-         * <li><code>secret_text</code>: encrypted text</li>
+         * <li><code>plain_text</code>: Plain text.</li>
+         * <li><code>secret_text</code>: Encrypted text.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -83,7 +82,7 @@ public class EnvironmentVariablesValue extends TeaModel {
         }
 
         /**
-         * <p>The environment variable value.</p>
+         * <p>The value of the environment variable.</p>
          * 
          * <strong>example:</strong>
          * <p>value</p>

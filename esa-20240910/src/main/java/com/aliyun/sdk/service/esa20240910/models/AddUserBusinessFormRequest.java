@@ -200,10 +200,10 @@ public class AddUserBusinessFormRequest extends Request {
         }
 
         /**
-         * <p>Additional remarks.</p>
+         * <p>The additional remarks.</p>
          * 
          * <strong>example:</strong>
-         * <p>Please contact us as soon as possible</p>
+         * <p>Contact us as soon as possible</p>
          */
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);

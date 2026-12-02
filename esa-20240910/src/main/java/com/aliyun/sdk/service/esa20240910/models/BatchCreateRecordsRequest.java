@@ -208,12 +208,12 @@ public class BatchCreateRecordsRequest extends Request {
             }
 
             /**
-             * <p>The origin server authentication type. Different origin server types support different authentication types. The origin server type refers to the SourceType parameter in this operation. When the origin server type is OSS or S3, this parameter is required. Valid values:</p>
+             * <p>The origin server authentication type. Different origin server types support different authentication types. The origin server type refers to the SourceType parameter in this operation. This parameter is required when the origin server type is OSS or S3. Valid values:</p>
              * <ul>
-             * <li><strong>public</strong>: public read. Select this value when the origin server type is OSS or S3 and the origin server is publicly readable.</li>
-             * <li><strong>private</strong>: private read. Select this value when the origin server type is S3 and the origin server is privately readable.</li>
-             * <li><strong>private_same_account</strong>: private same-account read. Select this value when the origin server type is OSS, the origin server is under the same Alibaba Cloud account, and the origin server is privately readable.</li>
-             * <li><strong>private_cross_account</strong>: private cross-account read. Select this value when the origin server type is OSS, the origin server is under a different Alibaba Cloud account, and the origin server is privately readable.</li>
+             * <li><strong>public</strong>: public read. Select this value when the origin server type is OSS or S3 and the origin server allows public read access.</li>
+             * <li><strong>private</strong>: private read. Select this value when the origin server type is S3 and the origin server allows private read access.</li>
+             * <li><strong>private_same_account</strong>: private read within the same account. Select this value when the origin server type is OSS, the origin server and the current resource belong to the same Alibaba Cloud account, and the origin server allows private read access.</li>
+             * <li><strong>private_cross_account</strong>: private read across accounts. Select this value when the origin server type is OSS, the origin server and the current resource belong to different Alibaba Cloud accounts, and the origin server allows private read access.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -225,7 +225,7 @@ public class BatchCreateRecordsRequest extends Request {
             }
 
             /**
-             * <p>The region to which the origin server belongs. This parameter is required when the origin server type is S3. You can obtain the region of the origin server from the official website of S3.</p>
+             * <p>The region to which the origin server belongs. This parameter is required when the origin server type is S3. You can obtain the region from the official website of S3.</p>
              * 
              * <strong>example:</strong>
              * <p>us-east-1</p>
@@ -247,7 +247,7 @@ public class BatchCreateRecordsRequest extends Request {
             }
 
             /**
-             * <p>The signature algorithm version. This parameter is available when the origin server type is S3 and the origin server authentication type is private read. Valid values:</p>
+             * <p>The version of the signature algorithm. This parameter is available when the origin server type is S3 and the origin server authentication type is private read. Valid values:</p>
              * <ul>
              * <li><strong>v2</strong></li>
              * <li><strong>v4</strong></li>
@@ -306,6 +306,9 @@ public class BatchCreateRecordsRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("Tag")
         private String tag;
 
+        @com.aliyun.core.annotation.NameInMap("TunnelRouteId")
+        private Long tunnelRouteId;
+
         @com.aliyun.core.annotation.NameInMap("Type")
         private Integer type;
 
@@ -329,6 +332,7 @@ public class BatchCreateRecordsRequest extends Request {
             this.priority = builder.priority;
             this.selector = builder.selector;
             this.tag = builder.tag;
+            this.tunnelRouteId = builder.tunnelRouteId;
             this.type = builder.type;
             this.usage = builder.usage;
             this.value = builder.value;
@@ -414,6 +418,13 @@ public class BatchCreateRecordsRequest extends Request {
         }
 
         /**
+         * @return tunnelRouteId
+         */
+        public Long getTunnelRouteId() {
+            return this.tunnelRouteId;
+        }
+
+        /**
          * @return type
          */
         public Integer getType() {
@@ -452,6 +463,7 @@ public class BatchCreateRecordsRequest extends Request {
             private Integer priority; 
             private Integer selector; 
             private String tag; 
+            private Long tunnelRouteId; 
             private Integer type; 
             private Integer usage; 
             private String value; 
@@ -471,6 +483,7 @@ public class BatchCreateRecordsRequest extends Request {
                 this.priority = model.priority;
                 this.selector = model.selector;
                 this.tag = model.tag;
+                this.tunnelRouteId = model.tunnelRouteId;
                 this.type = model.type;
                 this.usage = model.usage;
                 this.value = model.value;
@@ -511,7 +524,7 @@ public class BatchCreateRecordsRequest extends Request {
             }
 
             /**
-             * <p>The flag of the CAA record, which indicates its priority and processing method. Valid values: <strong>0</strong> to <strong>255</strong>.</p>
+             * <p>The flag of a CAA record, which indicates its priority and processing method. Valid values: <strong>0</strong> to <strong>255</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>128</p>
@@ -533,7 +546,7 @@ public class BatchCreateRecordsRequest extends Request {
             }
 
             /**
-             * <p>The algorithm policy used by the record to match or verify the certificate. Valid values: <strong>0</strong> to <strong>255</strong>. This parameter applies to SMIMEA and TLSA records.</p>
+             * <p>The algorithm policy used by the record to match or verify certificates. Valid values: <strong>0</strong> to <strong>255</strong>. This parameter applies to SMIMEA and TLSA records.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -577,7 +590,7 @@ public class BatchCreateRecordsRequest extends Request {
             }
 
             /**
-             * <p>The tag of the CAA record, which indicates its specific type and usage, such as issue, issuewild, and iodef.</p>
+             * <p>The tag of a CAA record, which indicates its specific type and usage, such as issue, issuewild, and iodef.</p>
              * 
              * <strong>example:</strong>
              * <p>issue</p>
@@ -588,7 +601,18 @@ public class BatchCreateRecordsRequest extends Request {
             }
 
             /**
-             * <p>The certificate type for CERT records or the public key type for SSHFP records.</p>
+             * <p>The ID of the referenced tunnel route. This parameter is required when SourceType is set to tunnel_route. In this case, Type must be set to CNAME and Proxied must be set to true.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567891</p>
+             */
+            public Builder tunnelRouteId(Long tunnelRouteId) {
+                this.tunnelRouteId = tunnelRouteId;
+                return this;
+            }
+
+            /**
+             * <p>The certificate type for a CERT record or the public key type for an SSHFP record.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -612,14 +636,15 @@ public class BatchCreateRecordsRequest extends Request {
             /**
              * <p>The record value or partial content.</p>
              * <ul>
-             * <li><strong>A/AAAA</strong>: the IP address.</li>
+             * <li><strong>A/AAAA</strong>: an IP address.</li>
              * <li><strong>CNAME</strong>: the target domain name.</li>
-             * <li><strong>MX</strong>: the valid target mail server domain name.</li>
-             * <li><strong>TXT</strong>: the valid character string.</li>
-             * <li><strong>CAA</strong>: the valid domain name of the certification authority to issue certificates.</li>
-             * <li><strong>SRV</strong>: the valid target host domain name.</li>
-             * <li><strong>URI</strong>: the valid URI string.</li>
+             * <li><strong>MX</strong>: a valid target mail server domain name.</li>
+             * <li><strong>TXT</strong>: a valid text character string.</li>
+             * <li><strong>CAA</strong>: a valid certification authority domain name to issue certificates.</li>
+             * <li><strong>SRV</strong>: a valid target host domain name.</li>
+             * <li><strong>URI</strong>: a valid URI string.</li>
              * </ul>
+             * <p>This parameter is not required when SourceType is set to tunnel_route. The server uses the CNAME of the referenced VPC tunnel for padding.</p>
              * 
              * <strong>example:</strong>
              * <p>example.com</p>
@@ -671,7 +696,6 @@ public class BatchCreateRecordsRequest extends Request {
         private String httpsPorts;
 
         @com.aliyun.core.annotation.NameInMap("Proxied")
-        @com.aliyun.core.annotation.Validation(required = true)
         private Boolean proxied;
 
         @com.aliyun.core.annotation.NameInMap("RecordName")
@@ -809,7 +833,7 @@ public class BatchCreateRecordsRequest extends Request {
             } 
 
             /**
-             * <p>The origin server authentication information for the CNAME record.</p>
+             * <p>The origin server authentication information for a CNAME record.</p>
              */
             public Builder authConf(AuthConf authConf) {
                 this.authConf = authConf;
@@ -819,7 +843,7 @@ public class BatchCreateRecordsRequest extends Request {
             /**
              * <p>The business scenario for record acceleration. Valid values:</p>
              * <ul>
-             * <li><strong>image_video</strong>: images and videos.</li>
+             * <li><strong>image_video</strong>: videos and images.</li>
              * <li><strong>api</strong>: API operations.</li>
              * <li><strong>web</strong>: web pages.</li>
              * </ul>
@@ -869,12 +893,11 @@ public class BatchCreateRecordsRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable proxy acceleration for the record. Only CNAME and A/AAAA records can enable proxy acceleration. Valid values:</p>
+             * <p>Specifies whether to enable proxy acceleration for the record. Only CNAME and A/AAAA records support proxy acceleration. Valid values:</p>
              * <ul>
              * <li><strong>true</strong>: enables proxy acceleration.</li>
              * <li><strong>false</strong>: disables proxy acceleration.</li>
              * </ul>
-             * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -885,7 +908,7 @@ public class BatchCreateRecordsRequest extends Request {
             }
 
             /**
-             * <p>The record name.</p>
+             * <p>The name of the record.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -897,15 +920,16 @@ public class BatchCreateRecordsRequest extends Request {
             }
 
             /**
-             * <p>The origin server type for the CNAME record. This parameter is required when you add a CNAME record. Valid values:</p>
+             * <p>The origin server type for a CNAME record. This parameter is required when you add a CNAME record. Valid values:</p>
              * <ul>
              * <li><strong>OSS</strong>: an OSS origin server.</li>
              * <li><strong>S3</strong>: an S3 origin server.</li>
              * <li><strong>LB</strong>: a load balancing origin server.</li>
-             * <li><strong>OP</strong>: an IPAM pool origin server.</li>
+             * <li><strong>OP</strong>: an origin IPAM pool origin server.</li>
              * <li><strong>Domain</strong>: a common domain name origin server.</li>
+             * <li><strong>tunnel_route</strong>: a tunnel routing origin server. In this case, Type must be set to CNAME, Proxied must be set to true, and an existing tunnel routing must be specified by using Data.TunnelRouteId.</li>
              * </ul>
-             * <p>If this parameter is not specified or is left empty, the default value is Domain, which indicates a common domain name origin server type.</p>
+             * <p>If this parameter is not specified or is left empty, the default value is Domain, which indicates a common domain name origin server.</p>
              * 
              * <strong>example:</strong>
              * <p>OSS</p>
@@ -928,7 +952,7 @@ public class BatchCreateRecordsRequest extends Request {
             }
 
             /**
-             * <p>The DNS record type.</p>
+             * <p>The DNS type of the record.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

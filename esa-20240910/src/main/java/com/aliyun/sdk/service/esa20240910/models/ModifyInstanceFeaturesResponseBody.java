@@ -67,7 +67,7 @@ public class ModifyInstanceFeaturesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The site feature configurations that failed to be modified.</p>
+         * <p>The site features that failed to be modified.</p>
          * 
          * <strong>example:</strong>
          * <p>loadbalance</p>

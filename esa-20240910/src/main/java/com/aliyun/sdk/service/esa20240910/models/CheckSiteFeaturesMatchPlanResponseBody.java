@@ -91,7 +91,7 @@ public class CheckSiteFeaturesMatchPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>65705631-908C-5D24-997C-17E0397721C8</p>
@@ -102,7 +102,7 @@ public class CheckSiteFeaturesMatchPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about site quotas that do not meet the requirements.</p>
+         * <p>The site quota information for incompatible quotas.</p>
          */
         public Builder unPassedSiteQuotas(java.util.List<UnPassedSiteQuotas> unPassedSiteQuotas) {
             this.unPassedSiteQuotas = unPassedSiteQuotas;

@@ -157,8 +157,8 @@ public class GetSiteTrafficSequenceResponseBody extends TeaModel {
             /**
              * <p>The configuration type. Valid values:</p>
              * <ul>
-             * <li>global: global configuration.</li>
-             * <li>rule: rule configuration.</li>
+             * <li>global: global configuration</li>
+             * <li>rule: rule configuration</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -243,7 +243,7 @@ public class GetSiteTrafficSequenceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of configurations for the site feature associated with the traffic sequence.</p>
+             * <p>The list of configurations for the site feature corresponding to the traffic sequence.</p>
              * <p>This parameter is required.</p>
              */
             public Builder configs(java.util.List<Configs> configs) {
@@ -252,7 +252,7 @@ public class GetSiteTrafficSequenceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The feature name.</p>
+             * <p>The name of the feature.</p>
              * 
              * <strong>example:</strong>
              * <p>redirect_rules</p>
@@ -263,10 +263,10 @@ public class GetSiteTrafficSequenceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the site has a corresponding configuration. Valid values:</p>
+             * <p>Specifies whether the site has the corresponding configuration. Valid values:</p>
              * <ul>
-             * <li>true: The site has a corresponding configuration.</li>
-             * <li>false: The site does not have a corresponding configuration.</li>
+             * <li>true: The site has the corresponding configuration.</li>
+             * <li>false: The site does not have the corresponding configuration.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -376,7 +376,7 @@ public class GetSiteTrafficSequenceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of site features associated with the traffic sequence.</p>
+             * <p>The list of site features corresponding to the traffic sequence.</p>
              */
             public Builder functionList(java.util.List<FunctionList> functionList) {
                 this.functionList = functionList;
@@ -384,7 +384,7 @@ public class GetSiteTrafficSequenceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The order of the current sequence in the entire traffic sequence.</p>
+             * <p>The order of the current sequence among all traffic sequences.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -395,7 +395,7 @@ public class GetSiteTrafficSequenceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The traffic sequence routing.</p>
+             * <p>The route of the traffic sequence.</p>
              * 
              * <strong>example:</strong>
              * <p>/safe/ddos/basic</p>
@@ -417,7 +417,7 @@ public class GetSiteTrafficSequenceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sequence name.</p>
+             * <p>The name of the sequence.</p>
              * 
              * <strong>example:</strong>
              * <p>DDOS</p>

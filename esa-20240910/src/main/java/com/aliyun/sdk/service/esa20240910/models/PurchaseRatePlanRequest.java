@@ -226,7 +226,7 @@ public class PurchaseRatePlanRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable automatic payment. Set this parameter to true when you directly call this operation.</p>
+         * <p>Specifies whether to enable automatic payment. Set this parameter to true when you directly call the operation.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -240,8 +240,8 @@ public class PurchaseRatePlanRequest extends Request {
         /**
          * <p>Specifies whether to enable auto-renewal. Valid values:</p>
          * <ul>
-         * <li>true: Auto-renewal is enabled.</li>
-         * <li>false: Auto-renewal is disabled.</li>
+         * <li>true: Enables auto-renewal.</li>
+         * <li>false: Disables auto-renewal.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -268,10 +268,10 @@ public class PurchaseRatePlanRequest extends Request {
         /**
          * <p>The billing method. Valid values:</p>
          * <ul>
-         * <li>PREPAY: subscription.</li>
-         * <li>POSTPAY: pay-as-you-go.</li>
+         * <li>PREPAY: Subscription.</li>
+         * <li>POSTPAY: Pay-as-you-go.
+         * Set this parameter to PREPAY when you directly call the operation.</li>
          * </ul>
-         * <p>Set this parameter to PREPAY when you directly call this operation.</p>
          * 
          * <strong>example:</strong>
          * <p>PREPAY</p>
@@ -285,9 +285,9 @@ public class PurchaseRatePlanRequest extends Request {
         /**
          * <p>The acceleration region. Valid values:</p>
          * <ul>
-         * <li>domestic: the Chinese mainland only.</li>
-         * <li>global: global.</li>
-         * <li>overseas: global (excluding the Chinese mainland).</li>
+         * <li>domestic: The Chinese mainland only.</li>
+         * <li>global: Global.</li>
+         * <li>overseas: Global, excluding the Chinese mainland.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -312,7 +312,7 @@ public class PurchaseRatePlanRequest extends Request {
         }
 
         /**
-         * <p>The purchase period, in months. This parameter is required when you directly call this operation.</p>
+         * <p>The subscription period. Unit: months. This parameter is required when you directly call the operation.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -324,13 +324,13 @@ public class PurchaseRatePlanRequest extends Request {
         }
 
         /**
-         * <p>The plan code.</p>
+         * <p>The code of the plan.</p>
          * <p>China site</p>
          * <ul>
          * <li>Free Edition: entranceplan</li>
-         * <li>Basic: basicplan</li>
-         * <li>Standard: standardplan</li>
-         * <li>Advanced: advancedplan</li>
+         * <li>Basic Edition: basicplan</li>
+         * <li>Standard Edition: standardplan</li>
+         * <li>Advanced Edition: advancedplan</li>
          * </ul>
          * <p>International site</p>
          * <ul>
@@ -349,13 +349,13 @@ public class PurchaseRatePlanRequest extends Request {
         }
 
         /**
-         * <p>The plan name.</p>
+         * <p>The name of the plan.</p>
          * <p>China site</p>
          * <ul>
          * <li>Free Edition: entranceplan</li>
-         * <li>Basic: basic</li>
-         * <li>Standard: medium</li>
-         * <li>Advanced: high</li>
+         * <li>Basic Edition: basic</li>
+         * <li>Standard Edition: medium</li>
+         * <li>Advanced Edition: high</li>
          * </ul>
          * <p>International site</p>
          * <ul>
@@ -363,7 +363,7 @@ public class PurchaseRatePlanRequest extends Request {
          * <li>Pro: basicplan_intl</li>
          * <li>Premium: vipplan_intl</li>
          * </ul>
-         * <p>Note: For Enterprise Edition plans, the plan name is provided after backend configuration.</p>
+         * <p>Note: For Enterprise Edition plans, the plan name must be configured in the backend and then provided to the customer.</p>
          * 
          * <strong>example:</strong>
          * <p>basic</p>
@@ -375,7 +375,7 @@ public class PurchaseRatePlanRequest extends Request {
         }
 
         /**
-         * <p>The site name.</p>
+         * <p>The name of the site.</p>
          * 
          * <strong>example:</strong>
          * <p>test.com</p>

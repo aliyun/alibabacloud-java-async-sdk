@@ -507,7 +507,7 @@ public class ListRoutineRoutesResponseBody extends TeaModel {
              * <p>The rule content.</p>
              * 
              * <strong>example:</strong>
-             * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+             * <p>(http.host eq &quot;video.example.com&quot;)</p>
              */
             public Builder rule(String rule) {
                 this.rule = rule;

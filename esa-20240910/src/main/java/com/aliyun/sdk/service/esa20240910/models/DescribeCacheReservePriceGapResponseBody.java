@@ -327,9 +327,9 @@ public class DescribeCacheReservePriceGapResponseBody extends TeaModel {
             /**
              * <p>The currency. Valid values:</p>
              * <ul>
-             * <li>JPY: Japanese Yen.</li>
-             * <li>USD: US Dollar.</li>
-             * <li>CNY: Chinese Yuan.</li>
+             * <li>JPY: Japanese yen.</li>
+             * <li>USD: US dollar.</li>
+             * <li>CNY: Chinese yuan.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -341,7 +341,7 @@ public class DescribeCacheReservePriceGapResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The discount amount of the order.</p>
+             * <p>The order discount amount.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -382,7 +382,7 @@ public class DescribeCacheReservePriceGapResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original order price. Original order price = actual transaction price + discount amount.</p>
+             * <p>The original order price, which equals the actual transaction price plus the discount amount.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>

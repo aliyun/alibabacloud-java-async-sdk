@@ -420,7 +420,7 @@ public class GetEdgeContainerAppStatusResponseBody extends TeaModel {
              * <p>The expected publishing percentage of the application.</p>
              * 
              * <strong>example:</strong>
-             * <p>50%</p>
+             * <p>50</p>
              */
             public Builder expectPercentage(Integer expectPercentage) {
                 this.expectPercentage = expectPercentage;
@@ -457,7 +457,7 @@ public class GetEdgeContainerAppStatusResponseBody extends TeaModel {
              * <p>The publishing percentage of the application.</p>
              * 
              * <strong>example:</strong>
-             * <p>50%</p>
+             * <p>50</p>
              */
             public Builder publishPercentage(Integer publishPercentage) {
                 this.publishPercentage = publishPercentage;

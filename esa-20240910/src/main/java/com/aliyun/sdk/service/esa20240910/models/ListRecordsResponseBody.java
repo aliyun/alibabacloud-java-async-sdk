@@ -106,7 +106,7 @@ public class ListRecordsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The current page number. The value is the same as the PageNumber request parameter.</p>
+         * <p>The current page number, which is the same as the PageNumber request parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -255,7 +255,7 @@ public class ListRecordsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The AccessKey ID of the account to which the origin server belongs. This parameter is returned when the origin server type is OSS and the origin server authentication type is private read across accounts, or when the origin server type is S3 and the origin server authentication type is private read.</p>
+             * <p>The AccessKey of the account to which the origin server belongs. This parameter is returned when the origin server type is OSS and the origin server authentication type is private read across accounts, or when the origin server type is S3 and the origin server authentication type is private read.</p>
              * 
              * <strong>example:</strong>
              * <p>u0Nkg5gBK***QF5wvKMM504JUHt</p>
@@ -270,8 +270,8 @@ public class ListRecordsResponseBody extends TeaModel {
              * <ul>
              * <li><strong>public</strong>: Public read. This value is used when the origin server type is OSS or S3 and the origin server allows public read access.</li>
              * <li><strong>private</strong>: Private read. This value is used when the origin server type is S3 and the origin server allows private read access.</li>
-             * <li><strong>private_same_account</strong>: Private read within the same account. This value is used when the origin server type is OSS, the origin server and the current service are within the same Alibaba Cloud account, and the origin server allows private read access.</li>
-             * <li><strong>private_cross_account</strong>: Private read across accounts. This value is used when the origin server type is OSS, the origin server and the current service are within different Alibaba Cloud accounts, and the origin server allows private read access.</li>
+             * <li><strong>private_same_account</strong>: Private read within the same account. This value is used when the origin server type is OSS, the origin server and the current resource belong to the same Alibaba Cloud account, and the origin server allows private read access.</li>
+             * <li><strong>private_cross_account</strong>: Private read across accounts. This value is used when the origin server type is OSS, the origin server and the current resource belong to different Alibaba Cloud accounts, and the origin server allows private read access.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -283,7 +283,7 @@ public class ListRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region to which the origin server belongs. This parameter is returned when the origin server type is S3. You can obtain the region information from the official website of S3.</p>
+             * <p>The region to which the origin server belongs. This parameter is returned when the origin server type is S3. You can obtain the region of the origin server from the official website of S3.</p>
              * 
              * <strong>example:</strong>
              * <p>us-east-1</p>
@@ -340,6 +340,9 @@ public class ListRecordsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Certificate")
         private String certificate;
 
+        @com.aliyun.core.annotation.NameInMap("Endpoint")
+        private String endpoint;
+
         @com.aliyun.core.annotation.NameInMap("Fingerprint")
         private String fingerprint;
 
@@ -367,6 +370,9 @@ public class ListRecordsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Tags")
         private java.util.Map<String, ?> tags;
 
+        @com.aliyun.core.annotation.NameInMap("TunnelRouteId")
+        private Long tunnelRouteId;
+
         @com.aliyun.core.annotation.NameInMap("Type")
         private Integer type;
 
@@ -376,12 +382,16 @@ public class ListRecordsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Value")
         private String value;
 
+        @com.aliyun.core.annotation.NameInMap("VpcTunnelId")
+        private Long vpcTunnelId;
+
         @com.aliyun.core.annotation.NameInMap("Weight")
         private Integer weight;
 
         private Data(Builder builder) {
             this.algorithm = builder.algorithm;
             this.certificate = builder.certificate;
+            this.endpoint = builder.endpoint;
             this.fingerprint = builder.fingerprint;
             this.flag = builder.flag;
             this.keyTag = builder.keyTag;
@@ -391,9 +401,11 @@ public class ListRecordsResponseBody extends TeaModel {
             this.selector = builder.selector;
             this.tag = builder.tag;
             this.tags = builder.tags;
+            this.tunnelRouteId = builder.tunnelRouteId;
             this.type = builder.type;
             this.usage = builder.usage;
             this.value = builder.value;
+            this.vpcTunnelId = builder.vpcTunnelId;
             this.weight = builder.weight;
         }
 
@@ -417,6 +429,13 @@ public class ListRecordsResponseBody extends TeaModel {
          */
         public String getCertificate() {
             return this.certificate;
+        }
+
+        /**
+         * @return endpoint
+         */
+        public String getEndpoint() {
+            return this.endpoint;
         }
 
         /**
@@ -483,6 +502,13 @@ public class ListRecordsResponseBody extends TeaModel {
         }
 
         /**
+         * @return tunnelRouteId
+         */
+        public Long getTunnelRouteId() {
+            return this.tunnelRouteId;
+        }
+
+        /**
          * @return type
          */
         public Integer getType() {
@@ -504,6 +530,13 @@ public class ListRecordsResponseBody extends TeaModel {
         }
 
         /**
+         * @return vpcTunnelId
+         */
+        public Long getVpcTunnelId() {
+            return this.vpcTunnelId;
+        }
+
+        /**
          * @return weight
          */
         public Integer getWeight() {
@@ -513,6 +546,7 @@ public class ListRecordsResponseBody extends TeaModel {
         public static final class Builder {
             private Integer algorithm; 
             private String certificate; 
+            private String endpoint; 
             private String fingerprint; 
             private Integer flag; 
             private Integer keyTag; 
@@ -522,9 +556,11 @@ public class ListRecordsResponseBody extends TeaModel {
             private Integer selector; 
             private String tag; 
             private java.util.Map<String, ?> tags; 
+            private Long tunnelRouteId; 
             private Integer type; 
             private Integer usage; 
             private String value; 
+            private Long vpcTunnelId; 
             private Integer weight; 
 
             private Builder() {
@@ -533,6 +569,7 @@ public class ListRecordsResponseBody extends TeaModel {
             private Builder(Data model) {
                 this.algorithm = model.algorithm;
                 this.certificate = model.certificate;
+                this.endpoint = model.endpoint;
                 this.fingerprint = model.fingerprint;
                 this.flag = model.flag;
                 this.keyTag = model.keyTag;
@@ -542,14 +579,16 @@ public class ListRecordsResponseBody extends TeaModel {
                 this.selector = model.selector;
                 this.tag = model.tag;
                 this.tags = model.tags;
+                this.tunnelRouteId = model.tunnelRouteId;
                 this.type = model.type;
                 this.usage = model.usage;
                 this.value = model.value;
+                this.vpcTunnelId = model.vpcTunnelId;
                 this.weight = model.weight;
             } 
 
             /**
-             * <p>The encryption algorithm used by the record. Valid values: <strong>0</strong> to <strong>255</strong>. This parameter is exclusive to CERT and SSHFP records.</p>
+             * <p>The encryption algorithm used by the record. Valid values: <strong>0</strong> to <strong>255</strong>. This parameter is specific to CERT and SSHFP records.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -560,7 +599,7 @@ public class ListRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public key certificate information of the record. This parameter is exclusive to CERT, SMIMEA, and TLSA records.</p>
+             * <p>The public key certificate information of the record. This parameter is specific to CERT, SMIMEA, and TLSA records.</p>
              * 
              * <strong>example:</strong>
              * <p>dGVzdGFkYWxrcw==</p>
@@ -571,7 +610,18 @@ public class ListRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public key fingerprint value of the record. This parameter is exclusive to SSHFP records.</p>
+             * <p>The cloud resource identifier of the referenced tunnel route, such as the instance ID, bucket name, IP address, or domain name. This field is populated by the server and is returned only for records whose origin server type is tunnel_route.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>i-bp1xxxxxxxx</p>
+             */
+            public Builder endpoint(String endpoint) {
+                this.endpoint = endpoint;
+                return this;
+            }
+
+            /**
+             * <p>The public key fingerprint value of the record. This parameter is specific to SSHFP records.</p>
              * 
              * <strong>example:</strong>
              * <p>abcdef1234567890</p>
@@ -582,7 +632,7 @@ public class ListRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The flag of the record. For CAA records, the flag indicates the priority and processing method. Valid values: <strong>0</strong> to <strong>255</strong>. This parameter is exclusive to CAA records.</p>
+             * <p>The flag of the record. For CAA records, the flag indicates the priority and processing method. Valid values: <strong>0</strong> to <strong>255</strong>. This parameter is specific to CAA records.</p>
              * 
              * <strong>example:</strong>
              * <p>128</p>
@@ -593,7 +643,7 @@ public class ListRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public key tag of the record. Valid values: <strong>0</strong> to <strong>65535</strong>. This parameter is exclusive to CERT records.</p>
+             * <p>The public key tag of the record. Valid values: <strong>0</strong> to <strong>65535</strong>. This parameter is specific to CERT records.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -604,7 +654,7 @@ public class ListRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The algorithm policy used by the record to match or verify the certificate. Valid values: <strong>0</strong> to <strong>255</strong>. This parameter is exclusive to SMIMEA and TLSA records.</p>
+             * <p>The algorithm policy used by the record to match or verify the certificate. Valid values: <strong>0</strong> to <strong>255</strong>. This parameter is specific to SMIMEA and TLSA records.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -615,7 +665,7 @@ public class ListRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port of the record. Valid values: <strong>0</strong> to <strong>65535</strong>. This parameter is exclusive to SRV records.</p>
+             * <p>The port of the record. Valid values: <strong>0</strong> to <strong>65535</strong>. This parameter is specific to SRV records.</p>
              * 
              * <strong>example:</strong>
              * <p>80</p>
@@ -626,7 +676,7 @@ public class ListRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The priority of the record. Valid values: <strong>0</strong> to <strong>65535</strong>. A smaller value indicates a higher priority. This parameter is exclusive to MX, SRV, and URI records.</p>
+             * <p>The priority of the record. Valid values: <strong>0</strong> to <strong>65535</strong>. A smaller value indicates a higher priority. This parameter is specific to MX, SRV, and URI records.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -637,7 +687,7 @@ public class ListRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the certificate or public key used by the record. Valid values: <strong>0</strong> to <strong>255</strong>. This parameter is exclusive to SMIMEA and TLSA records.</p>
+             * <p>The type of the certificate or public key used by the record. Valid values: <strong>0</strong> to <strong>255</strong>. This parameter is specific to SMIMEA and TLSA records.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -648,7 +698,7 @@ public class ListRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag of the record. For CAA records, the tag indicates the specific type and usage. This parameter is exclusive to CAA records.</p>
+             * <p>The tag of the record. For CAA records, the tag indicates the specific type and usage. This parameter is specific to CAA records.</p>
              * 
              * <strong>example:</strong>
              * <p>issue</p>
@@ -662,10 +712,21 @@ public class ListRecordsResponseBody extends TeaModel {
              * <p>The tags of the record.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;Name\&quot;:\&quot;PARAMETER\&quot;}</p>
+             * <p>{&quot;Name&quot;:&quot;PARAMETER&quot;}</p>
              */
             public Builder tags(java.util.Map<String, ?> tags) {
                 this.tags = tags;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the referenced tunnel route. This field is returned only for records whose origin server type is tunnel_route.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567891</p>
+             */
+            public Builder tunnelRouteId(Long tunnelRouteId) {
+                this.tunnelRouteId = tunnelRouteId;
                 return this;
             }
 
@@ -681,7 +742,7 @@ public class ListRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The usage identifier of the record. Valid values: <strong>0</strong> to <strong>255</strong>. This parameter is exclusive to SMIMEA and TLSA records.</p>
+             * <p>The usage identifier of the record. Valid values: <strong>0</strong> to <strong>255</strong>. This parameter is specific to SMIMEA and TLSA records.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -692,11 +753,11 @@ public class ListRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The record value or partial content. This parameter is included in A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It indicates different meanings in different types of records:</p>
+             * <p>The record value or partial content. This parameter is included in A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It has different meanings in different types of records:</p>
              * <ul>
              * <li><strong>A/AAAA</strong>: The destination IP address. If multiple IP addresses are specified, separate them with commas (,). At least one IPv4 address is required.</li>
              * <li><strong>CNAME</strong>: The destination domain name.</li>
-             * <li><strong>NS</strong>: The name server of the specified domain name.</li>
+             * <li><strong>NS</strong>: The name server of the domain name.</li>
              * <li><strong>MX</strong>: The valid destination mail server domain name.</li>
              * <li><strong>TXT</strong>: The valid text string.</li>
              * <li><strong>CAA</strong>: The valid certification authority domain name.</li>
@@ -713,7 +774,18 @@ public class ListRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The weight of the record. Valid values: <strong>0</strong> to <strong>65535</strong>. This parameter is exclusive to SRV and URI records.</p>
+             * <p>The parent VPC tunnel ID of the referenced tunnel route. This field is populated by the server and is returned only for records whose origin server type is tunnel_route.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567890</p>
+             */
+            public Builder vpcTunnelId(Long vpcTunnelId) {
+                this.vpcTunnelId = vpcTunnelId;
+                return this;
+            }
+
+            /**
+             * <p>The weight of the record. Valid values: <strong>0</strong> to <strong>65535</strong>. This parameter is specific to SRV and URI records.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -1014,9 +1086,9 @@ public class ListRecordsResponseBody extends TeaModel {
             /**
              * <p>The business scenario for record acceleration. Valid values:</p>
              * <ul>
-             * <li><strong>image_video</strong>: images and videos</li>
-             * <li><strong>api</strong>: APIs</li>
-             * <li><strong>web</strong>: web pages</li>
+             * <li><strong>image_video</strong>: video and image</li>
+             * <li><strong>api</strong>: API</li>
+             * <li><strong>web</strong>: web page</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1028,7 +1100,7 @@ public class ListRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the record.</p>
+             * <p>The comment of the record.</p>
              * 
              * <strong>example:</strong>
              * <p>this is a remark.</p>
@@ -1039,7 +1111,7 @@ public class ListRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time of the record. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
+             * <p>The time when the record was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-12-24T02:01:11Z</p>
@@ -1050,10 +1122,10 @@ public class ListRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether a custom port is enabled for the record. Valid values:</p>
+             * <p>Specifies whether custom ports are enabled for the record. Valid values:</p>
              * <ul>
-             * <li>on: enabled</li>
-             * <li>off: disabled</li>
+             * <li><strong>on</strong>: Custom ports are enabled.</li>
+             * <li><strong>off</strong>: Custom ports are disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1076,10 +1148,10 @@ public class ListRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The back-to-origin host policy. This policy takes effect when the record type is CNAME. Settings for the host policy in back-to-origin requests include two patterns:</p>
+             * <p>The back-to-origin host policy. This parameter takes effect when the record type is CNAME. It specifies the Settings for the host header in back-to-origin requests. Valid pattern values:</p>
              * <ul>
-             * <li><strong>follow_hostname</strong>: follow the request host</li>
-             * <li><strong>follow_origin_domain</strong>: follow the Origin Domain Name</li>
+             * <li><strong>follow_hostname</strong>: Follow the request host.</li>
+             * <li><strong>follow_origin_domain</strong>: Follow the Origin Domain Name.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1128,7 +1200,7 @@ public class ListRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The CNAME of the record. If the site is onboarded by using CNAME access, you must configure this CNAME value for the record.</p>
+             * <p>The CNAME of the record. When the site is accessed by using CNAME access, you must configure the CNAME value for the record.</p>
              * 
              * <strong>example:</strong>
              * <p>a.example.com.cnamezone.com</p>
@@ -1166,10 +1238,11 @@ public class ListRecordsResponseBody extends TeaModel {
              * <li><strong>OSS</strong>: OSS origin server</li>
              * <li><strong>S3</strong>: S3 origin server</li>
              * <li><strong>LB</strong>: load balancing origin server</li>
-             * <li><strong>OP</strong>: IPAM pool origin server</li>
-             * <li><strong>Domain</strong>: regular domain name origin server</li>
+             * <li><strong>OP</strong>: origin IPAM pool</li>
+             * <li><strong>Domain</strong>: common domain name origin server</li>
+             * <li><strong>tunnel_route</strong>: tunnel routing origin server</li>
              * </ul>
-             * <p>If this parameter is not specified or is left empty, the default value is Domain, which indicates a regular domain name origin server.</p>
+             * <p>If this parameter is not specified or is left empty, the default value is Domain, which indicates a common domain name origin server.</p>
              * 
              * <strong>example:</strong>
              * <p>OSS</p>
@@ -1180,7 +1253,7 @@ public class ListRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DNS type of the record, such as <strong>A/AAAA</strong>, <strong>CNAME</strong>, or <strong>TXT</strong>.</p>
+             * <p>The DNS type of the record, such as <strong>A</strong>, <strong>AAAA</strong>, <strong>CNAME</strong>, or <strong>TXT</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>A/AAAA</p>
@@ -1224,7 +1297,7 @@ public class ListRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update time of the record. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
+             * <p>The time when the record was updated. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-06-07T10:02:59Z</p>

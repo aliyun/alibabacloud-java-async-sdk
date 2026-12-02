@@ -160,7 +160,7 @@ public class ListPostpaidRatePlanInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries.</p>
+         * <p>The total number of records.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -280,7 +280,7 @@ public class ListPostpaidRatePlanInstancesResponseBody extends TeaModel {
              * <li>pending: The site is pending configuration.</li>
              * <li>active: The site is activated.</li>
              * <li>offline: The site is offline.</li>
-             * <li>moved: The site is replaced.</li>
+             * <li>moved: The site has been replaced.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -509,7 +509,7 @@ public class ListPostpaidRatePlanInstancesResponseBody extends TeaModel {
             /**
              * <p>The billing method. Valid values:</p>
              * <ul>
-             * <li>dps_month95: Monthly 95th percentile billing.</li>
+             * <li>dps_month95: Monthly 95th Percentile.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -535,7 +535,7 @@ public class ListPostpaidRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The acceleration regions for sites that can be bound to the instance. Multiple values are separated by commas (,). Valid values:</p>
+             * <p>The acceleration regions for sites that can be bound to the instance. Separate multiple values with commas (,). Valid values:</p>
              * <ul>
              * <li>domestic: The Chinese mainland.</li>
              * <li>overseas: Global (excluding the Chinese mainland).</li>
@@ -551,7 +551,7 @@ public class ListPostpaidRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance was created. The time is displayed in UTC and formatted as yyyy-MM-ddTHH:mm:ssZ in accordance with the ISO 8601 standard.</p>
+             * <p>The time when the instance was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-04-19T11:15:20Z</p>
@@ -562,7 +562,7 @@ public class ListPostpaidRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scheduled time for the specification change. The time is displayed in UTC and formatted as yyyy-MM-ddTHH:mm:ssZ in accordance with the ISO 8601 standard.</p>
+             * <p>The scheduled time for specification changes. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-04-19T11:15:20Z</p>
@@ -584,7 +584,10 @@ public class ListPostpaidRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * OwnerId.
+             * <p>The resource ownership owner ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567890123456</p>
              */
             public Builder ownerId(String ownerId) {
                 this.ownerId = ownerId;
@@ -614,9 +617,9 @@ public class ListPostpaidRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The plan type of the instance. Valid values:</p>
+             * <p>The plan type corresponding to the plan instance. Valid values:</p>
              * <ul>
-             * <li>normal: Standard plan.</li>
+             * <li>normal: Fixed plan.</li>
              * <li>enterprise: Enterprise plan.</li>
              * </ul>
              * 
@@ -629,7 +632,15 @@ public class ListPostpaidRatePlanInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * ShareType.
+             * <p>The sharing type. Valid values:</p>
+             * <ul>
+             * <li>sharing: The current account has shared the plan instance with other accounts.</li>
+             * <li>shared: Another account has shared the plan instance with the current account.</li>
+             * <li>Empty: No sharing relationship.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>sharing</p>
              */
             public Builder shareType(String shareType) {
                 this.shareType = shareType;

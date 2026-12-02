@@ -78,7 +78,7 @@ public class ListVersionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of versions for the site.</p>
+         * <p>The list of site versions.</p>
          */
         public Builder siteVersionList(java.util.List<SiteVersionList> siteVersionList) {
             this.siteVersionList = siteVersionList;
@@ -222,7 +222,7 @@ public class ListVersionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The creation time. The time follows the ISO 8601 standard and includes a time zone offset. Example: 2024-06-15T17:41:27+08:00.</p>
+             * <p>The creation time in ISO 8601 format, including the time zone offset. Example: 2024-06-15T17:41:27+08:00.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-06-15T17:41:27+08:00</p>
@@ -244,7 +244,7 @@ public class ListVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of environments for the site version. No environment is configured, or one or more environments are configured, such as the default environment and Environment 2.</p>
+             * <p>The list of environments for the site version. The list can be empty or contain one or more environments, such as the default environment and Environment 2.</p>
              */
             public Builder environmentNameList(java.util.List<String> environmentNameList) {
                 this.environmentNameList = environmentNameList;
@@ -304,7 +304,7 @@ public class ListVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update time. The time follows the ISO 8601 standard and includes a time zone offset. Example: 2024-06-15T17:41:27+08:00.</p>
+             * <p>The update time in ISO 8601 format, including the time zone offset. Example: 2024-06-15T17:41:27+08:00.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-06-15T17:41:27+08:00</p>

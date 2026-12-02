@@ -292,10 +292,10 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             /**
              * <p>The authentication type. Valid values:</p>
              * <ul>
-             * <li>public: public read/write. Used when the origin server is an OSS or S3 origin server with public read/write permissions.</li>
-             * <li>private_same_account: private within the same account. Used when the origin server is an OSS origin server and the authentication type is private authentication within the same account.</li>
-             * <li>private_cross_account: private across accounts. Used when the origin server is an OSS origin server and the authentication type is private authentication across accounts.</li>
-             * <li>private: private. Used when the origin server is an S3 origin server and the authentication type is private.</li>
+             * <li>public: Public read/write. Used when the origin is an OSS or S3 origin with public read/write permissions.</li>
+             * <li>private_same_account: Private same-account. Used when the origin is an OSS origin and the authentication type is same-account private authentication.</li>
+             * <li>private_cross_account: Private cross-account. Used when the origin is an OSS origin and the authentication type is cross-account private authentication.</li>
+             * <li>private: Private. Used when the origin is an S3 origin and the authentication type is private.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -307,7 +307,7 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region of the origin server required when the origin server is an AWS S3 origin server.</p>
+             * <p>The region of the origin required when the origin is an AWS S3 origin.</p>
              * 
              * <strong>example:</strong>
              * <p>us-east-1</p>
@@ -329,7 +329,7 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The signature version required when the origin server is an AWS S3 origin server.</p>
+             * <p>The signature version required when the origin is an AWS S3 origin.</p>
              * 
              * <strong>example:</strong>
              * <p>v2</p>
@@ -341,6 +341,204 @@ public class ListOriginPoolsResponseBody extends TeaModel {
 
             public AuthConf build() {
                 return new AuthConf(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ListOriginPoolsResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListOriginPoolsResponseBody</p>
+     */
+    public static class SourceInfo extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Endpoint")
+        private String endpoint;
+
+        @com.aliyun.core.annotation.NameInMap("Region")
+        private String region;
+
+        @com.aliyun.core.annotation.NameInMap("TunnelRouteId")
+        private Long tunnelRouteId;
+
+        @com.aliyun.core.annotation.NameInMap("Type")
+        private String type;
+
+        @com.aliyun.core.annotation.NameInMap("VSwitchIds")
+        private java.util.List<String> vSwitchIds;
+
+        @com.aliyun.core.annotation.NameInMap("VpcId")
+        private String vpcId;
+
+        @com.aliyun.core.annotation.NameInMap("VpcTunnelId")
+        private Long vpcTunnelId;
+
+        private SourceInfo(Builder builder) {
+            this.endpoint = builder.endpoint;
+            this.region = builder.region;
+            this.tunnelRouteId = builder.tunnelRouteId;
+            this.type = builder.type;
+            this.vSwitchIds = builder.vSwitchIds;
+            this.vpcId = builder.vpcId;
+            this.vpcTunnelId = builder.vpcTunnelId;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static SourceInfo create() {
+            return builder().build();
+        }
+
+        /**
+         * @return endpoint
+         */
+        public String getEndpoint() {
+            return this.endpoint;
+        }
+
+        /**
+         * @return region
+         */
+        public String getRegion() {
+            return this.region;
+        }
+
+        /**
+         * @return tunnelRouteId
+         */
+        public Long getTunnelRouteId() {
+            return this.tunnelRouteId;
+        }
+
+        /**
+         * @return type
+         */
+        public String getType() {
+            return this.type;
+        }
+
+        /**
+         * @return vSwitchIds
+         */
+        public java.util.List<String> getVSwitchIds() {
+            return this.vSwitchIds;
+        }
+
+        /**
+         * @return vpcId
+         */
+        public String getVpcId() {
+            return this.vpcId;
+        }
+
+        /**
+         * @return vpcTunnelId
+         */
+        public Long getVpcTunnelId() {
+            return this.vpcTunnelId;
+        }
+
+        public static final class Builder {
+            private String endpoint; 
+            private String region; 
+            private Long tunnelRouteId; 
+            private String type; 
+            private java.util.List<String> vSwitchIds; 
+            private String vpcId; 
+            private Long vpcTunnelId; 
+
+            private Builder() {
+            } 
+
+            private Builder(SourceInfo model) {
+                this.endpoint = model.endpoint;
+                this.region = model.region;
+                this.tunnelRouteId = model.tunnelRouteId;
+                this.type = model.type;
+                this.vSwitchIds = model.vSwitchIds;
+                this.vpcId = model.vpcId;
+                this.vpcTunnelId = model.vpcTunnelId;
+            } 
+
+            /**
+             * <p>The identifier of the cloud resource for the tunnel route, such as the instance ID, bucket name, IP address, or domain name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>i-bp1xxxxxxxx</p>
+             */
+            public Builder endpoint(String endpoint) {
+                this.endpoint = endpoint;
+                return this;
+            }
+
+            /**
+             * <p>The region where the cloud resource of the tunnel route is located.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou</p>
+             */
+            public Builder region(String region) {
+                this.region = region;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the referenced tunnel route.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567891</p>
+             */
+            public Builder tunnelRouteId(Long tunnelRouteId) {
+                this.tunnelRouteId = tunnelRouteId;
+                return this;
+            }
+
+            /**
+             * <p>The cloud resource type of the tunnel route, such as ECS or NLB. This value is different from the tunnel_route value of the origin Type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ECS</p>
+             */
+            public Builder type(String type) {
+                this.type = type;
+                return this;
+            }
+
+            /**
+             * <p>The list of vSwitch IDs specified for the tunnel route. This field is empty if no vSwitch is specified.</p>
+             */
+            public Builder vSwitchIds(java.util.List<String> vSwitchIds) {
+                this.vSwitchIds = vSwitchIds;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the VPC instance specified for the tunnel route. This parameter is empty if no VPC instance is specified.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vpc-bp1xxxxxxxx</p>
+             */
+            public Builder vpcId(String vpcId) {
+                this.vpcId = vpcId;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the VPC tunnel to which the tunnel route belongs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567890</p>
+             */
+            public Builder vpcTunnelId(Long vpcTunnelId) {
+                this.vpcTunnelId = vpcTunnelId;
+                return this;
+            }
+
+            public SourceInfo build() {
+                return new SourceInfo(this);
             } 
 
         } 
@@ -368,11 +566,17 @@ public class ListOriginPoolsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Id")
         private Long id;
 
+        @com.aliyun.core.annotation.NameInMap("InnerType")
+        private String innerType;
+
         @com.aliyun.core.annotation.NameInMap("IpVersionPolicy")
         private String ipVersionPolicy;
 
         @com.aliyun.core.annotation.NameInMap("Name")
         private String name;
+
+        @com.aliyun.core.annotation.NameInMap("SourceInfo")
+        private SourceInfo sourceInfo;
 
         @com.aliyun.core.annotation.NameInMap("Type")
         private String type;
@@ -386,8 +590,10 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             this.enabled = builder.enabled;
             this.header = builder.header;
             this.id = builder.id;
+            this.innerType = builder.innerType;
             this.ipVersionPolicy = builder.ipVersionPolicy;
             this.name = builder.name;
+            this.sourceInfo = builder.sourceInfo;
             this.type = builder.type;
             this.weight = builder.weight;
         }
@@ -436,6 +642,13 @@ public class ListOriginPoolsResponseBody extends TeaModel {
         }
 
         /**
+         * @return innerType
+         */
+        public String getInnerType() {
+            return this.innerType;
+        }
+
+        /**
          * @return ipVersionPolicy
          */
         public String getIpVersionPolicy() {
@@ -447,6 +660,13 @@ public class ListOriginPoolsResponseBody extends TeaModel {
          */
         public String getName() {
             return this.name;
+        }
+
+        /**
+         * @return sourceInfo
+         */
+        public SourceInfo getSourceInfo() {
+            return this.sourceInfo;
         }
 
         /**
@@ -469,8 +689,10 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             private Boolean enabled; 
             private Object header; 
             private Long id; 
+            private String innerType; 
             private String ipVersionPolicy; 
             private String name; 
+            private SourceInfo sourceInfo; 
             private String type; 
             private Integer weight; 
 
@@ -483,14 +705,16 @@ public class ListOriginPoolsResponseBody extends TeaModel {
                 this.enabled = model.enabled;
                 this.header = model.header;
                 this.id = model.id;
+                this.innerType = model.innerType;
                 this.ipVersionPolicy = model.ipVersionPolicy;
                 this.name = model.name;
+                this.sourceInfo = model.sourceInfo;
                 this.type = model.type;
                 this.weight = model.weight;
             } 
 
             /**
-             * <p>The addresses of the origin server, such as <a href="http://www.example.com">www.example.com</a>.</p>
+             * <p>The address of the origin server, such as <a href="http://www.example.com">www.example.com</a>. If Type is set to tunnel_route, this parameter indicates the ID of the referenced tunnel route.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://www.example.com">www.example.com</a></p>
@@ -501,7 +725,7 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The authentication information. If the origin server is an OSS or S3 origin server that requires authentication, you must provide the authentication configuration information.</p>
+             * <p>The authentication information. If the origin is an OSS or S3 origin that requires authentication, you must provide the authentication configuration.</p>
              */
             public Builder authConf(AuthConf authConf) {
                 this.authConf = authConf;
@@ -509,10 +733,10 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the origin server is enabled. Valid values:</p>
+             * <p>Indicates whether the origin is enabled. Valid values:</p>
              * <ul>
-             * <li>true: enabled.</li>
-             * <li>false: disabled.</li>
+             * <li>true: Enabled.</li>
+             * <li>false: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -539,7 +763,7 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The origin server ID.</p>
+             * <p>The ID of the origin.</p>
              * 
              * <strong>example:</strong>
              * <p>997502094872132</p>
@@ -550,12 +774,23 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The internal type of the origin. This field is read-only and generated by the server. If Type is set to tunnel_route, tunnel_route is returned.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>tunnel_route</p>
+             */
+            public Builder innerType(String innerType) {
+                this.innerType = innerType;
+                return this;
+            }
+
+            /**
              * <p>The IP protocol version used for back-to-origin requests. Valid values:</p>
              * <ul>
-             * <li>round_robin: the default policy. Randomly polls IPv4 or IPv6 origin servers.</li>
-             * <li>ipv4_first: prioritizes IPv4 origin servers.</li>
-             * <li>ipv6_first: prioritizes IPv6 origin servers.</li>
-             * <li>follow: prioritizes the IP version used by the client.</li>
+             * <li>round_robin: The default policy. Randomly polls IPv4 or IPv6 origins.</li>
+             * <li>ipv4_first: Prioritizes IPv4 origins.</li>
+             * <li>ipv6_first: Prioritizes IPv6 origins.</li>
+             * <li>follow: Prioritizes the IP version used by the client.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -567,7 +802,7 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The origin server name.</p>
+             * <p>The name of the origin.</p>
              * 
              * <strong>example:</strong>
              * <p>origin1</p>
@@ -578,11 +813,20 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The origin server type. Valid values:</p>
+             * <p>The source information of the origin. This field is read-only. If Type is set to tunnel_route, the server queries and populates this field based on the tunnel route ID in Address. You do not need to specify this field when creating or updating an origin.</p>
+             */
+            public Builder sourceInfo(SourceInfo sourceInfo) {
+                this.sourceInfo = sourceInfo;
+                return this;
+            }
+
+            /**
+             * <p>The type of the origin. Valid values:</p>
              * <ul>
-             * <li>ip_domain: an origin server that uses an IP address or a domain name.</li>
-             * <li>OSS: an OSS origin server.</li>
-             * <li>S3: an AWS S3 origin server.</li>
+             * <li>ip_domain: An origin that uses an IP address or a domain name.</li>
+             * <li>OSS: An OSS origin.</li>
+             * <li>S3: An AWS S3 origin.</li>
+             * <li>tunnel_route: A tunnel route origin. For the actual cloud resource type, see SourceInfo.Type.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -664,7 +908,7 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The record ID.</p>
+             * <p>The ID of the record.</p>
              * 
              * <strong>example:</strong>
              * <p>1042852886352704</p>
@@ -675,7 +919,7 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The record name.</p>
+             * <p>The name of the record.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://www.example.com">www.example.com</a></p>
@@ -745,7 +989,7 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The record ID.</p>
+             * <p>The ID of the record.</p>
              * 
              * <strong>example:</strong>
              * <p>1042852886352704</p>
@@ -756,7 +1000,7 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The record name.</p>
+             * <p>The name of the record.</p>
              * 
              * <strong>example:</strong>
              * <p>ipa.example.com</p>
@@ -826,7 +1070,7 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The load balancing instance ID.</p>
+             * <p>The ID of the load balancer.</p>
              * 
              * <strong>example:</strong>
              * <p>998740660522624</p>
@@ -837,7 +1081,7 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the load balancing instance.</p>
+             * <p>The name of the load balancer.</p>
              * 
              * <strong>example:</strong>
              * <p>lb1.example.com</p>
@@ -920,7 +1164,7 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of Layer 7 records that use this origin address pool as the origin server.</p>
+             * <p>The list of Layer 7 records that use this origin address pool as the origin.</p>
              */
             public Builder dnsRecords(java.util.List<DnsRecords> dnsRecords) {
                 this.dnsRecords = dnsRecords;
@@ -928,7 +1172,7 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of Layer 4 records that use this origin address pool as the origin server.</p>
+             * <p>The list of Layer 4 records that use this origin address pool as the origin.</p>
              */
             public Builder IPARecords(java.util.List<IPARecords> IPARecords) {
                 this.IPARecords = IPARecords;
@@ -936,7 +1180,7 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of load balancing instances that use this origin IPAM pool.</p>
+             * <p>The list of load balancers that use this origin address pool.</p>
              */
             public Builder loadBalancers(java.util.List<LoadBalancers> loadBalancers) {
                 this.loadBalancers = loadBalancers;
@@ -1083,8 +1327,8 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             /**
              * <p>Indicates whether the origin address pool is enabled. Valid values:</p>
              * <ul>
-             * <li>true: enabled.</li>
-             * <li>false: disabled.</li>
+             * <li>true: Enabled.</li>
+             * <li>false: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1096,7 +1340,7 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The origin address pool ID.</p>
+             * <p>The ID of the origin address pool.</p>
              * 
              * <strong>example:</strong>
              * <p>1038520525196928</p>
@@ -1118,7 +1362,7 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The origin server information added to the origin address pool.</p>
+             * <p>The information about the origins added to the origin address pool.</p>
              */
             public Builder origins(java.util.List<Origins> origins) {
                 this.origins = origins;
@@ -1126,7 +1370,7 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The domain name allocated to the origin IPAM pool. It can be used as the addresses of the origin server for records under the site.</p>
+             * <p>The domain name allocated to the origin address pool. This domain name can be used as the origin address for records under the site.</p>
              * 
              * <strong>example:</strong>
              * <p>pool1.example.com</p>
@@ -1137,7 +1381,7 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of load balancing instances that reference this origin IPAM pool.</p>
+             * <p>The number of load balancers that reference the origin address pool.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -1148,7 +1392,7 @@ public class ListOriginPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reference information of the origin IPAM pool. An origin IPAM pool is considered referenced when it is configured for load balancing or configured as an origin server in a record.</p>
+             * <p>The reference information of the origin address pool. An origin address pool is considered referenced when it is configured in a load balancer or configured as an origin for a record.</p>
              */
             public Builder references(References references) {
                 this.references = references;

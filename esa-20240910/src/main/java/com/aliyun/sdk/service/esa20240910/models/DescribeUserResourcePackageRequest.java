@@ -167,7 +167,7 @@ public class DescribeUserResourcePackageRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Default value: 20.</p>
+         * <p>The number of entries to return on each page. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -190,11 +190,11 @@ public class DescribeUserResourcePackageRequest extends Request {
         /**
          * <p>The sorting field. Valid values:</p>
          * <ul>
-         * <li>startTime: the effective period of the instance.</li>
-         * <li>endTime: the expiration time of the instance.</li>
-         * <li>StartTime: the effective period of the instance.</li>
-         * <li>EndTime: the expiration time of the instance.</li>
-         * <li>default: no sorting field.</li>
+         * <li>startTime: the effective period of the instance</li>
+         * <li>endTime: the expiration time of the instance</li>
+         * <li>StartTime: the effective period of the instance</li>
+         * <li>EndTime: the expiration time of the instance</li>
+         * <li>default: no sorting field</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -207,7 +207,7 @@ public class DescribeUserResourcePackageRequest extends Request {
         }
 
         /**
-         * <p>The sorting rule. Default value: desc. Valid values:</p>
+         * <p>The sorting collation. Default value: desc. Valid values:</p>
          * <ul>
          * <li>asc</li>
          * <li>desc</li>

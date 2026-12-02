@@ -87,10 +87,10 @@ public class SubmitUploadTaskRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to purge resources in the corresponding directory when the back-to-origin content is inconsistent with the origin server resources. Default value: false. This parameter is valid only for purge tasks.</p>
+         * <p>Specifies whether to refresh the resources in the corresponding directory when the back-to-origin content is inconsistent with the origin server resources. Default value: false. This parameter is valid only for refresh tasks. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Purges all resources in the corresponding directory.</li>
-         * <li><strong>false</strong>: Purges only the changed resources in the corresponding directory.</li>
+         * <li><strong>true</strong>: Refreshes all resources in the corresponding directory.</li>
+         * <li><strong>false</strong>: Refreshes only the changed resources in the corresponding directory.</li>
          * </ul>
          */
         public Builder force(Boolean force) {
@@ -112,7 +112,7 @@ public class SubmitUploadTaskRequest extends Request {
         }
 
         /**
-         * <p>The file upload task ID, which is generated when you call the <a href="~~UploadTask~~">UploadTask</a> operation.</p>
+         * <p>The file upload task ID. This ID is generated when you call the <a href="~~UploadFile~~">UploadFile</a> operation.</p>
          * 
          * <strong>example:</strong>
          * <p>1593805857882113</p>

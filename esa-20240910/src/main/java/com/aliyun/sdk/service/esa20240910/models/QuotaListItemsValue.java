@@ -67,7 +67,7 @@ public class QuotaListItemsValue extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether the corresponding custom list item type is enabled.</p>
+         * <p>The switch for the corresponding custom list item type.</p>
          */
         public Builder enable(Boolean enable) {
             this.enable = enable;
@@ -75,7 +75,7 @@ public class QuotaListItemsValue extends TeaModel {
         }
 
         /**
-         * <p>The format restriction for the corresponding item type in custom lists.</p>
+         * <p>The format limits for the corresponding custom list item type.</p>
          */
         public Builder value(WafQuotaString value) {
             this.value = value;

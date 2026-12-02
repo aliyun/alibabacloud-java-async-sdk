@@ -128,6 +128,9 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Tag")
         private String tag;
 
+        @com.aliyun.core.annotation.NameInMap("TunnelRouteId")
+        private Long tunnelRouteId;
+
         @com.aliyun.core.annotation.NameInMap("Type")
         private Integer type;
 
@@ -136,6 +139,9 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("Value")
         private String value;
+
+        @com.aliyun.core.annotation.NameInMap("VpcTunnelId")
+        private Long vpcTunnelId;
 
         @com.aliyun.core.annotation.NameInMap("Weight")
         private Integer weight;
@@ -151,9 +157,11 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             this.priority = builder.priority;
             this.selector = builder.selector;
             this.tag = builder.tag;
+            this.tunnelRouteId = builder.tunnelRouteId;
             this.type = builder.type;
             this.usage = builder.usage;
             this.value = builder.value;
+            this.vpcTunnelId = builder.vpcTunnelId;
             this.weight = builder.weight;
         }
 
@@ -236,6 +244,13 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
         }
 
         /**
+         * @return tunnelRouteId
+         */
+        public Long getTunnelRouteId() {
+            return this.tunnelRouteId;
+        }
+
+        /**
          * @return type
          */
         public Integer getType() {
@@ -257,6 +272,13 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
         }
 
         /**
+         * @return vpcTunnelId
+         */
+        public Long getVpcTunnelId() {
+            return this.vpcTunnelId;
+        }
+
+        /**
          * @return weight
          */
         public Integer getWeight() {
@@ -274,9 +296,11 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             private Integer priority; 
             private Integer selector; 
             private String tag; 
+            private Long tunnelRouteId; 
             private Integer type; 
             private Integer usage; 
             private String value; 
+            private Long vpcTunnelId; 
             private Integer weight; 
 
             private Builder() {
@@ -293,9 +317,11 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
                 this.priority = model.priority;
                 this.selector = model.selector;
                 this.tag = model.tag;
+                this.tunnelRouteId = model.tunnelRouteId;
                 this.type = model.type;
                 this.usage = model.usage;
                 this.value = model.value;
+                this.vpcTunnelId = model.vpcTunnelId;
                 this.weight = model.weight;
             } 
 
@@ -333,7 +359,7 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The flag of the record. Indicates the priority and processing method. This parameter applies to CAA records.</p>
+             * <p>The flag of the record. It indicates the priority and processing method, and applies to CAA records.</p>
              * 
              * <strong>example:</strong>
              * <p>128</p>
@@ -355,7 +381,7 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The algorithm policy used by the record to match or verify the certificate. Valid values: <strong>0</strong> to <strong>255</strong>. This parameter applies to SMIMEA and TLSA records.</p>
+             * <p>The algorithm policy used by the record to match or verify certificates. Valid values: <strong>0</strong> to <strong>255</strong>. This parameter applies to SMIMEA and TLSA records.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -366,7 +392,7 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port number of the record. This parameter is associated with SRV records and applies only to SRV records.</p>
+             * <p>The port number of the record, which is associated with SRV records. This parameter applies only to SRV records.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -377,7 +403,7 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The priority of the record. Valid values: <strong>0</strong> to <strong>65535</strong>. A smaller value indicates a higher priority. This parameter applies to MX, SRV, and URI records.</p>
+             * <p>The priority of the record. Valid values: <strong>0 to 65535</strong>. A smaller value indicates a higher priority. This parameter applies to MX, SRV, and URI records.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -399,7 +425,7 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag of the CAA record. Indicates the specific type and purpose, such as issue, issuewild, or iodef.</p>
+             * <p>The tag of the CAA record, which indicates its specific type and purpose, such as issue, issuewild, or iodef.</p>
              * 
              * <strong>example:</strong>
              * <p>issue</p>
@@ -410,7 +436,18 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The certificate type for CERT records or the public key type for SSHFP records.</p>
+             * <p>The ID of the referenced tunnel route. This parameter is returned only for records whose origin server type is tunnel_route.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567891</p>
+             */
+            public Builder tunnelRouteId(Long tunnelRouteId) {
+                this.tunnelRouteId = tunnelRouteId;
+                return this;
+            }
+
+            /**
+             * <p>The certificate type for a CERT record or the public key type for an SSHFP record.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -432,15 +469,15 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The record value or partial content. This parameter is included in A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It indicates different meanings in different record types:</p>
+             * <p>The record value or partial content. This parameter is included in A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It has different meanings in different record types:</p>
              * <ul>
-             * <li><strong>A/AAAA</strong>: The target IP address. Separate multiple IP addresses with half-width commas (,). At least one IPv4 address is required.</li>
+             * <li><strong>A/AAAA</strong>: The target IP address. If multiple IP addresses are specified, separate them with commas (,). At least one IPv4 address is required.</li>
              * <li><strong>CNAME</strong>: The target domain name.</li>
              * <li><strong>NS</strong>: The name server of the specified domain name.</li>
-             * <li><strong>MX</strong>: The valid domain name of the target mail server.</li>
+             * <li><strong>MX</strong>: The domain name of the valid target mail server.</li>
              * <li><strong>TXT</strong>: The valid text character string.</li>
-             * <li><strong>CAA</strong>: The valid domain name of the certificate issuing authority.</li>
-             * <li><strong>SRV</strong>: The valid domain name of the target host.</li>
+             * <li><strong>CAA</strong>: The domain name of the valid certificate issuing authority.</li>
+             * <li><strong>SRV</strong>: The domain name of the valid target host.</li>
              * <li><strong>URI</strong>: The valid URI string.</li>
              * </ul>
              * 
@@ -449,6 +486,17 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
              */
             public Builder value(String value) {
                 this.value = value;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the parent VPC tunnel for the referenced tunnel route. This parameter is populated by the server and returned only for records whose origin server type is tunnel_route.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567890</p>
+             */
+            public Builder vpcTunnelId(Long vpcTunnelId) {
+                this.vpcTunnelId = vpcTunnelId;
                 return this;
             }
 
@@ -642,7 +690,7 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             /**
              * <p>The business scenario for record acceleration. Valid values:</p>
              * <ul>
-             * <li><strong>image_video</strong>: images and videos.</li>
+             * <li><strong>image_video</strong>: videos and images.</li>
              * <li><strong>api</strong>: API operations.</li>
              * <li><strong>web</strong>: web pages.</li>
              * </ul>
@@ -702,8 +750,8 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             /**
              * <p>Specifies whether proxy acceleration is enabled for the record. Only CNAME and A/AAAA records support proxy acceleration. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: Enabled.</li>
-             * <li><strong>false</strong>: Disabled.</li>
+             * <li><strong>true</strong>: Proxy acceleration is enabled.</li>
+             * <li><strong>false</strong>: Proxy acceleration is disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -726,7 +774,7 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The record name.</p>
+             * <p>The name of the record.</p>
              * 
              * <strong>example:</strong>
              * <p>a.example.com</p>
@@ -737,7 +785,7 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DNS record type, such as <strong>A/AAAA</strong>, <strong>CNAME</strong>, or <strong>TXT</strong>.</p>
+             * <p>The DNS record type, such as <strong>A/AAAA, CNAME, or TXT</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>A/AAAA</p>
@@ -755,6 +803,7 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
              * <li><strong>LB</strong>: Load balancing origin server.</li>
              * <li><strong>OP</strong>: Source IPAM pool origin server.</li>
              * <li><strong>Domain</strong>: Common domain name origin server.</li>
+             * <li><strong>tunnel_route</strong>: Tunnel routing origin server.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -820,6 +869,9 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Tag")
         private String tag;
 
+        @com.aliyun.core.annotation.NameInMap("TunnelRouteId")
+        private Long tunnelRouteId;
+
         @com.aliyun.core.annotation.NameInMap("Type")
         private Integer type;
 
@@ -828,6 +880,9 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("Value")
         private String value;
+
+        @com.aliyun.core.annotation.NameInMap("VpcTunnelId")
+        private Long vpcTunnelId;
 
         @com.aliyun.core.annotation.NameInMap("Weight")
         private Integer weight;
@@ -843,9 +898,11 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             this.priority = builder.priority;
             this.selector = builder.selector;
             this.tag = builder.tag;
+            this.tunnelRouteId = builder.tunnelRouteId;
             this.type = builder.type;
             this.usage = builder.usage;
             this.value = builder.value;
+            this.vpcTunnelId = builder.vpcTunnelId;
             this.weight = builder.weight;
         }
 
@@ -928,6 +985,13 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
         }
 
         /**
+         * @return tunnelRouteId
+         */
+        public Long getTunnelRouteId() {
+            return this.tunnelRouteId;
+        }
+
+        /**
          * @return type
          */
         public Integer getType() {
@@ -949,6 +1013,13 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
         }
 
         /**
+         * @return vpcTunnelId
+         */
+        public Long getVpcTunnelId() {
+            return this.vpcTunnelId;
+        }
+
+        /**
          * @return weight
          */
         public Integer getWeight() {
@@ -966,9 +1037,11 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             private Integer priority; 
             private Integer selector; 
             private String tag; 
+            private Long tunnelRouteId; 
             private Integer type; 
             private Integer usage; 
             private String value; 
+            private Long vpcTunnelId; 
             private Integer weight; 
 
             private Builder() {
@@ -985,9 +1058,11 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
                 this.priority = model.priority;
                 this.selector = model.selector;
                 this.tag = model.tag;
+                this.tunnelRouteId = model.tunnelRouteId;
                 this.type = model.type;
                 this.usage = model.usage;
                 this.value = model.value;
+                this.vpcTunnelId = model.vpcTunnelId;
                 this.weight = model.weight;
             } 
 
@@ -1025,7 +1100,7 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The flag of the record. Indicates the priority and processing method. This parameter applies to CAA records.</p>
+             * <p>The flag of the record. It indicates the priority and processing method, and applies to CAA records.</p>
              * 
              * <strong>example:</strong>
              * <p>128</p>
@@ -1047,7 +1122,7 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The algorithm policy used by the record to match or verify the certificate. Valid values: <strong>0</strong> to <strong>255</strong>. This parameter applies to SMIMEA and TLSA records.</p>
+             * <p>The algorithm policy used by the record to match or verify certificates. Valid values: <strong>0</strong> to <strong>255</strong>. This parameter applies to SMIMEA and TLSA records.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -1069,7 +1144,7 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The priority of the record. Valid values: <strong>0</strong> to <strong>65535</strong>. A smaller value indicates a higher priority. This parameter applies to MX, SRV, and URI records.</p>
+             * <p>The priority of the record. Valid values: <strong>0 to 65535</strong>. A smaller value indicates a higher priority. This parameter applies to MX, SRV, and URI records.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -1091,7 +1166,7 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag of the CAA record. Indicates the specific type and purpose, such as issue, issuewild, or iodef.</p>
+             * <p>The tag of the CAA record, which indicates its specific type and purpose, such as issue, issuewild, or iodef.</p>
              * 
              * <strong>example:</strong>
              * <p>issue</p>
@@ -1102,7 +1177,18 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The certificate type for CERT records or the public key type for SSHFP records.</p>
+             * <p>The ID of the referenced tunnel route. This parameter is returned only for records whose origin server type is tunnel_route.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567891</p>
+             */
+            public Builder tunnelRouteId(Long tunnelRouteId) {
+                this.tunnelRouteId = tunnelRouteId;
+                return this;
+            }
+
+            /**
+             * <p>The certificate type for a CERT record or the public key type for an SSHFP record.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -1124,15 +1210,15 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The record value or partial content. This parameter is included in A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It indicates different meanings in different record types:</p>
+             * <p>The record value or partial content. This parameter is included in A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It has different meanings in different record types:</p>
              * <ul>
-             * <li><strong>A/AAAA</strong>: The IP address. Separate multiple IP addresses with commas (,). At least one IPv4 address is required.</li>
+             * <li><strong>A/AAAA</strong>: The IP address. If multiple IP addresses are specified, separate them with commas (,). At least one IPv4 address is required.</li>
              * <li><strong>CNAME</strong>: The target domain name.</li>
              * <li><strong>NS</strong>: The name server of the specified domain name.</li>
-             * <li><strong>MX</strong>: The valid domain name of the target mail server.</li>
+             * <li><strong>MX</strong>: The domain name of the valid target mail server.</li>
              * <li><strong>TXT</strong>: The valid text character string.</li>
-             * <li><strong>CAA</strong>: The valid domain name of the certificate issuing authority.</li>
-             * <li><strong>SRV</strong>: The valid domain name of the target host.</li>
+             * <li><strong>CAA</strong>: The domain name of the valid certificate issuing authority.</li>
+             * <li><strong>SRV</strong>: The domain name of the valid target host.</li>
              * <li><strong>URI</strong>: The valid URI string.</li>
              * </ul>
              * 
@@ -1141,6 +1227,17 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
              */
             public Builder value(String value) {
                 this.value = value;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the parent VPC tunnel for the referenced tunnel route. This parameter is populated by the server and returned only for records whose origin server type is tunnel_route.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567890</p>
+             */
+            public Builder vpcTunnelId(Long vpcTunnelId) {
+                this.vpcTunnelId = vpcTunnelId;
                 return this;
             }
 
@@ -1334,7 +1431,7 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             /**
              * <p>The business scenario for record acceleration. Valid values:</p>
              * <ul>
-             * <li><strong>image_video</strong>: images and videos.</li>
+             * <li><strong>image_video</strong>: videos and images.</li>
              * <li><strong>api</strong>: API operations.</li>
              * <li><strong>web</strong>: web pages.</li>
              * </ul>
@@ -1392,7 +1489,7 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable proxy acceleration for the record. Only CNAME and A/AAAA records can enable proxy acceleration. Valid values:</p>
+             * <p>Specifies whether to enable proxy acceleration for the record. Only CNAME and A/AAAA records support proxy acceleration. Valid values:</p>
              * <ul>
              * <li><strong>true</strong>: enables proxy acceleration.</li>
              * <li><strong>false</strong>: disables proxy acceleration.</li>
@@ -1418,7 +1515,7 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The record name.</p>
+             * <p>The name of the record.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://www.example.com">www.example.com</a></p>
@@ -1429,7 +1526,7 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DNS record type, such as <strong>A/AAAA</strong>, <strong>CNAME</strong>, or <strong>TXT</strong>.</p>
+             * <p>The DNS record type, such as <strong>A/AAAA, CNAME, or TXT</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>A/AAAA</p>
@@ -1447,6 +1544,7 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
              * <li><strong>LB</strong>: Load balancing origin server.</li>
              * <li><strong>OP</strong>: Source IPAM pool origin server.</li>
              * <li><strong>Domain</strong>: Common domain name origin server.</li>
+             * <li><strong>tunnel_route</strong>: Tunnel routing origin server.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1541,7 +1639,7 @@ public class BatchCreateRecordsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of failed records.</p>
+             * <p>The list of records that failed to be created. If the validation of the tunnel route origin server fails, the Description element returns VpcTunnel.FeatureNotEnabled, Record.TunnelRouteNotFound, Record.TunnelRouteStatusInvalid, or Record.TunnelRouteRegionUnmapped.</p>
              */
             public Builder failed(java.util.List<Failed> failed) {
                 this.failed = failed;

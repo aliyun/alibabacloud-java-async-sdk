@@ -156,10 +156,10 @@ public class ListErrorPagesRedirectRulesRequest extends Request {
         }
 
         /**
-         * <p>The configuration type. You can use this parameter to query global configurations or rule configurations. Valid values:</p>
+         * <p>The configuration type. You can use this parameter to query global or rule configurations. Valid values:</p>
          * <ul>
-         * <li>global: queries global configurations.</li>
-         * <li>rule: queries rule configurations.</li>
+         * <li>global: Queries global configurations.</li>
+         * <li>rule: Queries rule configurations.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -208,7 +208,7 @@ public class ListErrorPagesRedirectRulesRequest extends Request {
         }
 
         /**
-         * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
+         * <p>The site ID. You can obtain the site ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

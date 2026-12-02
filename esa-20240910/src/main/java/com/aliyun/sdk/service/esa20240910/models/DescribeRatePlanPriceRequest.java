@@ -100,7 +100,7 @@ public class DescribeRatePlanPriceRequest extends Request {
         }
 
         /**
-         * <p>The purchase duration, in months.</p>
+         * <p>The subscription period, in months.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -112,7 +112,7 @@ public class DescribeRatePlanPriceRequest extends Request {
         }
 
         /**
-         * <p>The plan name.</p>
+         * <p>The name of the plan.</p>
          * 
          * <strong>example:</strong>
          * <p>basic</p>

@@ -129,7 +129,7 @@ public class ListRoutineBuildsRequest extends Request {
         } 
 
         /**
-         * <p>The page number Settings for paging in a paged query. The value must be greater than or equal to 1.</p>
+         * <p>The page number Settings for paging. Minimum value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -141,7 +141,7 @@ public class ListRoutineBuildsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page for paging in a paged query. Valid values: 1 to 500.</p>
+         * <p>The number of entries to return on each page for paging. Valid values: 1 to 500.</p>
          * 
          * <strong>example:</strong>
          * <p>500</p>
@@ -153,7 +153,7 @@ public class ListRoutineBuildsRequest extends Request {
         }
 
         /**
-         * <p>The name of the Edge Routine (ER).</p>
+         * <p>The name of the ER.</p>
          * 
          * <strong>example:</strong>
          * <p>test-routine</p>

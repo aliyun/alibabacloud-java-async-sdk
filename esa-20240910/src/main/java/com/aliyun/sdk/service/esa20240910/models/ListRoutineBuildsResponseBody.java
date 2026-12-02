@@ -215,6 +215,9 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("EnvironmentVariables")
         private java.util.Map<String, String> environmentVariables;
 
+        @com.aliyun.core.annotation.NameInMap("FileName")
+        private String fileName;
+
         @com.aliyun.core.annotation.NameInMap("GitAccountId")
         private Long gitAccountId;
 
@@ -274,6 +277,7 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
             this.commitMessage = builder.commitMessage;
             this.createTime = builder.createTime;
             this.environmentVariables = builder.environmentVariables;
+            this.fileName = builder.fileName;
             this.gitAccountId = builder.gitAccountId;
             this.gitAccountName = builder.gitAccountName;
             this.installCommand = builder.installCommand;
@@ -348,6 +352,13 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
          */
         public java.util.Map<String, String> getEnvironmentVariables() {
             return this.environmentVariables;
+        }
+
+        /**
+         * @return fileName
+         */
+        public String getFileName() {
+            return this.fileName;
         }
 
         /**
@@ -477,6 +488,7 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
             private String commitMessage; 
             private String createTime; 
             private java.util.Map<String, String> environmentVariables; 
+            private String fileName; 
             private Long gitAccountId; 
             private String gitAccountName; 
             private String installCommand; 
@@ -506,6 +518,7 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
                 this.commitMessage = model.commitMessage;
                 this.createTime = model.createTime;
                 this.environmentVariables = model.environmentVariables;
+                this.fileName = model.fileName;
                 this.gitAccountId = model.gitAccountId;
                 this.gitAccountName = model.gitAccountName;
                 this.installCommand = model.installCommand;
@@ -526,7 +539,7 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The directory of static resources.</p>
+             * <p>The static resource directory.</p>
              * 
              * <strong>example:</strong>
              * <p>/root/usr</p>
@@ -537,7 +550,7 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The branch used for the build.</p>
+             * <p>The build branch.</p>
              * 
              * <strong>example:</strong>
              * <p>dev</p>
@@ -593,6 +606,9 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
 
             /**
              * <p>The environment variables.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;NODE_ENV&quot;:&quot;development&quot;}</p>
              */
             public Builder environmentVariables(java.util.Map<String, String> environmentVariables) {
                 this.environmentVariables = environmentVariables;
@@ -600,7 +616,18 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Git account.</p>
+             * <p>The name of the file uploaded for the build task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>index.html</p>
+             */
+            public Builder fileName(String fileName) {
+                this.fileName = fileName;
+                return this;
+            }
+
+            /**
+             * <p>The Git account ID.</p>
              * 
              * <strong>example:</strong>
              * <p>162124764031208</p>
@@ -611,7 +638,7 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the Git account.</p>
+             * <p>The Git account name.</p>
              * 
              * <strong>example:</strong>
              * <p>rwa</p>
@@ -622,7 +649,7 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The installation command.</p>
+             * <p>The install command.</p>
              * 
              * <strong>example:</strong>
              * <p>npm install</p>
@@ -788,7 +815,7 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user.</p>
+             * <p>The user ID.</p>
              * 
              * <strong>example:</strong>
              * <p>1427812834792318</p>

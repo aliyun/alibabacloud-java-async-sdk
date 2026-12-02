@@ -188,7 +188,7 @@ public class CreateErrorPagesRedirectRuleRequest extends Request {
         }
 
         /**
-         * <p>The name of the rule. You do not need to set this parameter when adding a global configuration.</p>
+         * <p>The rule name. You do not need to set this parameter when adding a global configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>rule_example</p>
@@ -212,7 +212,7 @@ public class CreateErrorPagesRedirectRuleRequest extends Request {
         }
 
         /**
-         * <p>The site ID. You can call the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation to obtain the site ID.</p>
+         * <p>The site ID. You can obtain the site ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -298,7 +298,7 @@ public class CreateErrorPagesRedirectRuleRequest extends Request {
             } 
 
             /**
-             * <p>The response status code used by the node when responding to the client with a redirect address. Valid values:</p>
+             * <p>The response status code used when the node responds to the client with a redirection address. Valid values:</p>
              * <ul>
              * <li>400</li>
              * <li>403</li>

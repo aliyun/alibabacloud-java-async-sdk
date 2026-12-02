@@ -75,7 +75,7 @@ public class UpdateUserDeliveryTaskStatusRequest extends Request {
         } 
 
         /**
-         * <p>The method. Valid values: online and offline.</p>
+         * <p>The operation method. Only the Method parameter can be modified. Valid values: online and offline.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -130,7 +130,7 @@ public class ListRoutineEnvironmentVariablesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The environment variable dictionary.</p>
+         * <p>The dictionary of environment variables.</p>
          */
         public Builder environmentVariables(java.util.Map<String, EnvironmentVariablesValue> environmentVariables) {
             this.environmentVariables = environmentVariables;
@@ -149,7 +149,7 @@ public class ListRoutineEnvironmentVariablesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page size.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

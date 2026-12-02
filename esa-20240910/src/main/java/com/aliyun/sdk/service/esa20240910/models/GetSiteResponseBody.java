@@ -553,7 +553,7 @@ public class GetSiteResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Each key is a custom name server, and its value is a comma-separated list of the server\&quot;s IP addresses.</p>
+             * <p>Each key is a custom name server, and its value is a comma-separated list of the server&quot;s IP addresses.</p>
              */
             public Builder vanityNSList(java.util.Map<String, String> vanityNSList) {
                 this.vanityNSList = vanityNSList;

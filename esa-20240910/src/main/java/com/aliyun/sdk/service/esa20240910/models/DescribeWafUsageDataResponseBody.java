@@ -93,7 +93,7 @@ public class DescribeWafUsageDataResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The end of the time range for the returned data. The time is in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC+0.</p>
+         * <p>The end time of the retrieved data. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-10T23:59:59Z</p>
@@ -104,7 +104,7 @@ public class DescribeWafUsageDataResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>C370DAF1-C838-4288-A1A0-9A87633D2***</p>
@@ -115,7 +115,7 @@ public class DescribeWafUsageDataResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.</p>
+         * <p>The start time of the data to retrieve. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-10T00:00:00Z</p>
@@ -231,7 +231,7 @@ public class DescribeWafUsageDataResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of requests with normal access.</p>
+             * <p>The number of normal access requests.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
@@ -264,7 +264,7 @@ public class DescribeWafUsageDataResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The domain record name.</p>
+             * <p>The name of the domain name record.</p>
              * 
              * <strong>example:</strong>
              * <p>test.example.com</p>
@@ -275,8 +275,8 @@ public class DescribeWafUsageDataResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The beginning of the time interval.</p>
-             * <p>The time is in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC+0.</p>
+             * <p>The start time of the time slice.</p>
+             * <p>The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-08-10T00:00:00Z</p>

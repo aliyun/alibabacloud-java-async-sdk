@@ -257,7 +257,10 @@ public class UpdateLoadBalancerRequest extends Request {
         } 
 
         /**
-         * <p>The cross-pool back-to-origin configuration.</p>
+         * <p>The back-to-origin configuration across origin address pools.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;FailoverAcrossPools&quot;:false,&quot;OriginLevelRetry&quot;:false}</p>
          */
         public Builder adaptiveRouting(AdaptiveRouting adaptiveRouting) {
             String adaptiveRoutingShrink = shrink(adaptiveRouting, "AdaptiveRouting", "json");
@@ -267,7 +270,10 @@ public class UpdateLoadBalancerRequest extends Request {
         }
 
         /**
-         * <p>The list of default pool IDs.</p>
+         * <p>The list of default address pool IDs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[3663464047454144,3663468184021312]</p>
          */
         public Builder defaultPools(java.util.List<Long> defaultPools) {
             String defaultPoolsShrink = shrink(defaultPools, "DefaultPools", "json");
@@ -277,10 +283,10 @@ public class UpdateLoadBalancerRequest extends Request {
         }
 
         /**
-         * <p>The detailed description of the load balancing instance. This description facilitates management and identification.</p>
+         * <p>The detailed description of the load balancer, which facilitates management and identification.</p>
          * 
          * <strong>example:</strong>
-         * <p>Load balancer description</p>
+         * <p>Load Balancer Description</p>
          */
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
@@ -289,7 +295,7 @@ public class UpdateLoadBalancerRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the load balancing instance is enabled.</p>
+         * <p>Specifies whether the load balancer is enabled. Valid values:</p>
          * <ul>
          * <li>true: Enabled.</li>
          * <li>false: Disabled.</li>
@@ -305,7 +311,7 @@ public class UpdateLoadBalancerRequest extends Request {
         }
 
         /**
-         * <p>The fallback pool ID. Traffic is routed to this pool when all other pools are unavailable.</p>
+         * <p>The fallback address pool ID. Traffic is routed to this pool when all other pools are unavailable.</p>
          * 
          * <strong>example:</strong>
          * <p>96228666776****</p>
@@ -317,7 +323,7 @@ public class UpdateLoadBalancerRequest extends Request {
         }
 
         /**
-         * <p>The load balancing instance ID. You can invoke the <a href="https://help.aliyun.com/document_detail/2868897.html">ListLoadBalancers</a> operation to obtain the load balancing instance ID.</p>
+         * <p>The load balancer ID. You can invoke the <a href="https://help.aliyun.com/document_detail/2868897.html">ListLoadBalancers</a> operation to obtain the load balancer ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -330,7 +336,7 @@ public class UpdateLoadBalancerRequest extends Request {
         }
 
         /**
-         * <p>The monitor configuration for health checks.</p>
+         * <p>The monitor configuration, which is used for health checks.</p>
          */
         public Builder monitor(Monitor monitor) {
             String monitorShrink = shrink(monitor, "Monitor", "json");
@@ -340,7 +346,10 @@ public class UpdateLoadBalancerRequest extends Request {
         }
 
         /**
-         * <p>The weighted round-robin configuration. This configuration controls the traffic distribution weights for different pools.</p>
+         * <p>The weighted round-robin configuration, which is used to control the traffic distribution weights of different address pools.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;PoolWeights&quot;:{},&quot;DefaultWeight&quot;:50}</p>
          */
         public Builder randomSteering(RandomSteering randomSteering) {
             String randomSteeringShrink = shrink(randomSteering, "RandomSteering", "json");
@@ -350,7 +359,7 @@ public class UpdateLoadBalancerRequest extends Request {
         }
 
         /**
-         * <p>The pools that correspond to the primary regions.</p>
+         * <p>The address pools corresponding to the primary regions.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -370,7 +379,7 @@ public class UpdateLoadBalancerRequest extends Request {
         }
 
         /**
-         * <p>The list of rule configurations. This list is used to define behavior overrides under specific conditions.</p>
+         * <p>The list of rule configurations, which is used to define behavior overrides under specific conditions.</p>
          */
         public Builder rules(java.util.List<Rules> rules) {
             String rulesShrink = shrink(rules, "Rules", "json");
@@ -380,11 +389,12 @@ public class UpdateLoadBalancerRequest extends Request {
         }
 
         /**
-         * <p>The session persistence policy. Valid values:</p>
+         * <p>The session persistence configuration. Valid values:</p>
          * <ul>
          * <li>off: Disabled.</li>
          * <li>ip: Session persistence based on IP address.</li>
          * <li>cookie: Session persistence based on cookie.</li>
+         * <li>http_header: Session persistence based on HTTP header.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -410,7 +420,12 @@ public class UpdateLoadBalancerRequest extends Request {
         }
 
         /**
-         * <p>The load balancing policy.</p>
+         * <p>The load balancing policy. Valid values:</p>
+         * <ul>
+         * <li>geo: Geographic routing policy.</li>
+         * <li>random: Weighted round-robin policy.</li>
+         * <li>order: Active/standby policy.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>order</p>
@@ -422,7 +437,7 @@ public class UpdateLoadBalancerRequest extends Request {
         }
 
         /**
-         * <p>The pools that correspond to the secondary regions. When multiple secondary regions share the same set of pools, you can concatenate multiple secondary regions with commas (,) to use as the key.</p>
+         * <p>The address pools corresponding to the secondary regions. When multiple secondary regions share the same set of address pools, you can concatenate multiple secondary regions with commas to use as the key.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;AL,MO&quot;: [92298024898****],&quot;CN-SH,CN-SX,CN-SC&quot;:[92304347804****,92843536908****]}</p>
@@ -505,7 +520,7 @@ public class UpdateLoadBalancerRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to enable cross-pool back-to-origin routing.</p>
+             * <p>Specifies whether to route back-to-origin traffic across origin pools. Valid values:</p>
              * <ul>
              * <li>true: Yes.</li>
              * <li>false: No.</li>
@@ -520,7 +535,10 @@ public class UpdateLoadBalancerRequest extends Request {
             }
 
             /**
-             * OriginLevelRetry.
+             * <p>Specifies whether to retry the next IP address if a back-to-origin request fails, the origin server is a domain name, and the domain name resolves to multiple IP addresses.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder originLevelRetry(Boolean originLevelRetry) {
                 this.originLevelRetry = originLevelRetry;
@@ -717,7 +735,7 @@ public class UpdateLoadBalancerRequest extends Request {
             } 
 
             /**
-             * <p>The number of consecutive failed probes required to consider the target unhealthy, such as 5.</p>
+             * <p>The number of consecutive failed probes required to determine a failed health check, such as 5.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -728,7 +746,7 @@ public class UpdateLoadBalancerRequest extends Request {
             }
 
             /**
-             * <p>The number of consecutive successful probes required to consider the target healthy, such as 3.</p>
+             * <p>The number of consecutive successful probes required to determine a successful health check, such as 3.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -739,7 +757,7 @@ public class UpdateLoadBalancerRequest extends Request {
             }
 
             /**
-             * <p>The expected status codes for a successful HTTP response, such as 200 and 202.</p>
+             * <p>The expected status codes, such as 200 and 202, which indicate successful HTTP responses.</p>
              * 
              * <strong>example:</strong>
              * <p>200,202</p>
@@ -750,7 +768,7 @@ public class UpdateLoadBalancerRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to follow redirects.</p>
+             * <p>Specifies whether to follow redirects. Valid values:</p>
              * <ul>
              * <li>true: Yes.</li>
              * <li>false: No.</li>
@@ -781,7 +799,7 @@ public class UpdateLoadBalancerRequest extends Request {
             }
 
             /**
-             * <p>The monitor interval, such as 60 seconds. This parameter specifies the check frequency.</p>
+             * <p>The monitor interval, such as 60 seconds, which specifies the check frequency.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -792,7 +810,7 @@ public class UpdateLoadBalancerRequest extends Request {
             }
 
             /**
-             * <p>The monitor request method, such as GET in the HTTP protocol.</p>
+             * <p>The monitor request method, such as GET, which is an HTTP method.</p>
              * 
              * <strong>example:</strong>
              * <p>GET</p>
@@ -819,7 +837,7 @@ public class UpdateLoadBalancerRequest extends Request {
             }
 
             /**
-             * <p>The health check path of the monitor, such as /healthcheck, which is the URI of the request.</p>
+             * <p>The monitor health check path, such as /healthcheck, which is the URI of the request.</p>
              * 
              * <strong>example:</strong>
              * <p>/health</p>
@@ -852,7 +870,16 @@ public class UpdateLoadBalancerRequest extends Request {
             }
 
             /**
-             * <p>The monitor protocol type for health checks, such as HTTP. A value of off indicates that health checks are disabled.</p>
+             * <p>The monitor protocol type, such as HTTP, which is used for health checks. A value of off indicates that health checks are disabled. Valid values:</p>
+             * <ul>
+             * <li>TCP</li>
+             * <li>UDP</li>
+             * <li>SMTP</li>
+             * <li>HTTPS</li>
+             * <li>HTTP</li>
+             * <li>ICMP Ping</li>
+             * <li>off</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>HTTP</p>
@@ -922,7 +949,7 @@ public class UpdateLoadBalancerRequest extends Request {
             } 
 
             /**
-             * <p>The default round-robin weight for all pools that do not have a specific weight configured. Valid values: integers from 0 to 100.</p>
+             * <p>The default round-robin weight for all address pools that do not have a separately specified weight. Valid values: integers from 0 to 100.</p>
              * 
              * <strong>example:</strong>
              * <p>50</p>
@@ -1194,7 +1221,7 @@ public class UpdateLoadBalancerRequest extends Request {
             } 
 
             /**
-             * <p>The specified content to return in the response after a rule is matched.</p>
+             * <p>The specified content to be returned in the response after a rule is matched.</p>
              */
             public Builder fixedResponse(FixedResponse fixedResponse) {
                 this.fixedResponse = fixedResponse;
@@ -1202,7 +1229,7 @@ public class UpdateLoadBalancerRequest extends Request {
             }
 
             /**
-             * <p>The load balancing configuration to modify for request rewriting after a rule is matched. The configured fields overwrite the corresponding fields in the load balancing instance configuration.</p>
+             * <p>The load balancing configuration modified for the corresponding request rewrite after a rule is matched. The configured fields override the corresponding fields in the load balancer configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -1254,10 +1281,10 @@ public class UpdateLoadBalancerRequest extends Request {
             }
 
             /**
-             * <p>The rule content. This parameter uses conditional expressions to match user requests. This parameter is not required when you add a global configuration. Two scenarios are supported:</p>
+             * <p>The rule content, which uses a conditional expression to match user requests. This parameter is not required when you add a global configuration. This parameter applies to the following two scenarios:</p>
              * <ul>
              * <li>Match all incoming requests: Set the value to true.</li>
-             * <li>Match specific requests: Set the value to a custom expression, such as (http.host eq \&quot;video.example.com\&quot;).</li>
+             * <li>Match specific requests: Set the value to a custom expression, such as (http.host eq &quot;video.example.com&quot;).</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1295,7 +1322,7 @@ public class UpdateLoadBalancerRequest extends Request {
             }
 
             /**
-             * <p>The rule execution sequence. This parameter is optional. If you do not specify this parameter, rules are executed in the order they appear in the list. If you specify this parameter, the value must be an integer greater than 0. A larger value indicates a higher execution priority.</p>
+             * <p>The rule execution sequence. This parameter is optional. If you do not specify this parameter, rules are executed in the order they are listed. If you specify this parameter, the value must be an integer greater than 0. A larger value indicates a higher execution priority.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1306,7 +1333,7 @@ public class UpdateLoadBalancerRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to stop executing subsequent rules.</p>
+             * <p>Specifies whether to stop executing subsequent rules. Valid values:</p>
              * <ul>
              * <li>true: Yes.</li>
              * <li>false: No. This is the default value.</li>

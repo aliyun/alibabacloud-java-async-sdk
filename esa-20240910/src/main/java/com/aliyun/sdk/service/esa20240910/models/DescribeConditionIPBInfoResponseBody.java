@@ -131,7 +131,7 @@ public class DescribeConditionIPBInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The returned data details, including the name of the country, ISP, or region, and its corresponding identifier.</p>
+             * <p>The returned data details, including the name of the country, ISP, or region, and its corresponding identifier code.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;text&quot;:&quot;Anhui&quot;,&quot;value&quot;:&quot;340000&quot;},{&quot;text&quot;:&quot;Beijing&quot;,&quot;value&quot;:&quot;110000&quot;},{&quot;text&quot;:&quot;Chongqing&quot;,&quot;value&quot;:&quot;500000&quot;}]</p>

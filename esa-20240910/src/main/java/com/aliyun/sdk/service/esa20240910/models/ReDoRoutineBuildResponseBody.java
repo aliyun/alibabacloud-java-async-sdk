@@ -26,10 +26,14 @@ public class ReDoRoutineBuildResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("RoutineBuildId")
     private Long routineBuildId;
 
+    @com.aliyun.core.annotation.NameInMap("Status")
+    private String status;
+
     private ReDoRoutineBuildResponseBody(Builder builder) {
         this.pipeLineRunId = builder.pipeLineRunId;
         this.requestId = builder.requestId;
         this.routineBuildId = builder.routineBuildId;
+        this.status = builder.status;
     }
 
     public static Builder builder() {
@@ -65,10 +69,18 @@ public class ReDoRoutineBuildResponseBody extends TeaModel {
         return this.routineBuildId;
     }
 
+    /**
+     * @return status
+     */
+    public String getStatus() {
+        return this.status;
+    }
+
     public static final class Builder {
         private Long pipeLineRunId; 
         private String requestId; 
         private Long routineBuildId; 
+        private String status; 
 
         private Builder() {
         } 
@@ -77,6 +89,7 @@ public class ReDoRoutineBuildResponseBody extends TeaModel {
             this.pipeLineRunId = model.pipeLineRunId;
             this.requestId = model.requestId;
             this.routineBuildId = model.routineBuildId;
+            this.status = model.status;
         } 
 
         /**
@@ -109,6 +122,17 @@ public class ReDoRoutineBuildResponseBody extends TeaModel {
          */
         public Builder routineBuildId(Long routineBuildId) {
             this.routineBuildId = routineBuildId;
+            return this;
+        }
+
+        /**
+         * <p>The status of the build task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>pending</p>
+         */
+        public Builder status(String status) {
+            this.status = status;
             return this;
         }
 

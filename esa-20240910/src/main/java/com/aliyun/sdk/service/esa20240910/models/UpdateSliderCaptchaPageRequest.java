@@ -189,7 +189,7 @@ public class UpdateSliderCaptchaPageRequest extends Request {
         }
 
         /**
-         * <p>The list of bound site IDs.</p>
+         * <p>The IDs of the bound sites.</p>
          */
         public Builder siteIds(java.util.List<Long> siteIds) {
             String siteIdsShrink = shrink(siteIds, "SiteIds", "json");
@@ -312,7 +312,7 @@ public class UpdateSliderCaptchaPageRequest extends Request {
             }
 
             /**
-             * <p>The color of the slider.</p>
+             * <p>The slider color.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -449,7 +449,7 @@ public class UpdateSliderCaptchaPageRequest extends Request {
             }
 
             /**
-             * <p>The color of the slider.</p>
+             * <p>The slider color.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

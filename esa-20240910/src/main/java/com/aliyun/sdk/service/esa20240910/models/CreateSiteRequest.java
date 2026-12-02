@@ -135,8 +135,8 @@ public class CreateSiteRequest extends Request {
         /**
          * <p>The access type of the site. Valid values:</p>
          * <ul>
-         * <li><strong>NS</strong>: hosted NS access</li>
-         * <li><strong>CNAME</strong>: CNAME access</li>
+         * <li><strong>NS</strong>: Access by using managed name servers.</li>
+         * <li><strong>CNAME</strong>: Access by configuring a CNAME record.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -152,9 +152,9 @@ public class CreateSiteRequest extends Request {
         /**
          * <p>The acceleration region. Valid values:</p>
          * <ul>
-         * <li><strong>domestic</strong>: the Chinese mainland</li>
-         * <li><strong>global</strong>: global</li>
-         * <li><strong>overseas</strong>: global (excluding the Chinese mainland)</li>
+         * <li><strong>domestic</strong>: The Chinese mainland.</li>
+         * <li><strong>global</strong>: Global.</li>
+         * <li><strong>overseas</strong>: Global (excluding the Chinese mainland).</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -168,7 +168,7 @@ public class CreateSiteRequest extends Request {
         }
 
         /**
-         * <p>The instance ID. You can call the <a href="https://help.aliyun.com/document_detail/2852398.html">ListUserRatePlanInstances</a> operation to obtain the instance ID. You must specify at least one of the instance ID and the site ID. If both are specified, the instance ID takes precedence.</p>
+         * <p>The instance ID. You can obtain the instance ID by calling the <a href="https://help.aliyun.com/document_detail/2852398.html">ListUserRatePlanInstances</a> operation. Specify at least one of the instance ID and the site ID. If both are specified, the instance ID takes precedence.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -181,7 +181,7 @@ public class CreateSiteRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID. If you do not specify this parameter, the system automatically uses the ID of the default resource group.</p>
+         * <p>The resource group ID. If you do not specify this parameter, the system automatically uses the default resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmw4znnok****</p>
@@ -193,7 +193,7 @@ public class CreateSiteRequest extends Request {
         }
 
         /**
-         * <p>The UID of the owner of the site plan associated with the site. By default, you do not need to specify this parameter. You only need to specify this parameter when you use a site plan shared across accounts.</p>
+         * <p>The UID of the owner of the site plan associated with the site. By default, you do not need to specify this parameter. Specify this parameter only when you use a cross-account shared site plan.</p>
          * 
          * <strong>example:</strong>
          * <p>122********801267</p>
@@ -205,7 +205,7 @@ public class CreateSiteRequest extends Request {
         }
 
         /**
-         * <p>The name of the site.</p>
+         * <p>The site name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -129,7 +129,7 @@ public class CreateWaitingRoomRuleRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>(http.request.uri.path.file_name eq \&quot;jpg\&quot;)</p>
+         * <p>(http.request.uri.path.file_name eq &quot;jpg&quot;)</p>
          */
         public Builder rule(String rule) {
             this.putQueryParameter("Rule", rule);

@@ -74,10 +74,7 @@ public class CheckSiteProjectNameRequest extends Request {
         } 
 
         /**
-         * <p>The name of the real-time log project.</p>
-         * <blockquote>
-         * <p>Allowed character set (hyphens only, no underscores), length limits, and naming convention examples (such as \&quot;ali-dcdn-log-56\&quot;).</p>
-         * </blockquote>
+         * <p>The project name of the real-time log task. The name can contain only hyphens and cannot contain underscores. For the length range and naming rules, see examples such as &quot;ali-dcdn-log-56&quot;.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -90,7 +87,7 @@ public class CheckSiteProjectNameRequest extends Request {
         }
 
         /**
-         * <p>The site ID. You can obtain the site ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
+         * <p>The site ID. You can obtain the site ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation. You must specify this parameter when checking the project name of a real-time log task. If this parameter is not specified, the API returns an InvalidParameter(400) error.</p>
          * 
          * <strong>example:</strong>
          * <p>12312312213212</p>

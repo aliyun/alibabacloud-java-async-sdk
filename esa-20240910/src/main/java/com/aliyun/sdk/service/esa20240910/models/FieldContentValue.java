@@ -67,7 +67,7 @@ public class FieldContentValue extends TeaModel {
         } 
 
         /**
-         * <p>The sequence number of the fields.</p>
+         * <p>The sort order of the fields.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -78,7 +78,7 @@ public class FieldContentValue extends TeaModel {
         }
 
         /**
-         * <p>The fields.</p>
+         * <p>The list of fields.</p>
          */
         public Builder fieldList(java.util.List<FieldList> fieldList) {
             this.fieldList = fieldList;
@@ -119,6 +119,9 @@ public class FieldContentValue extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("IsDefault")
         private Boolean isDefault;
 
+        @com.aliyun.core.annotation.NameInMap("IsSupported")
+        private Boolean isSupported;
+
         private FieldList(Builder builder) {
             this.fieldName = builder.fieldName;
             this.description = builder.description;
@@ -127,6 +130,7 @@ public class FieldContentValue extends TeaModel {
             this.dataType = builder.dataType;
             this.sortOrder = builder.sortOrder;
             this.isDefault = builder.isDefault;
+            this.isSupported = builder.isSupported;
         }
 
         public static Builder builder() {
@@ -186,6 +190,13 @@ public class FieldContentValue extends TeaModel {
             return this.isDefault;
         }
 
+        /**
+         * @return isSupported
+         */
+        public Boolean getIsSupported() {
+            return this.isSupported;
+        }
+
         public static final class Builder {
             private String fieldName; 
             private String description; 
@@ -194,6 +205,7 @@ public class FieldContentValue extends TeaModel {
             private String dataType; 
             private Long sortOrder; 
             private Boolean isDefault; 
+            private Boolean isSupported; 
 
             private Builder() {
             } 
@@ -206,6 +218,7 @@ public class FieldContentValue extends TeaModel {
                 this.dataType = model.dataType;
                 this.sortOrder = model.sortOrder;
                 this.isDefault = model.isDefault;
+                this.isSupported = model.isSupported;
             } 
 
             /**
@@ -220,7 +233,7 @@ public class FieldContentValue extends TeaModel {
             }
 
             /**
-             * <p>The description of the field in English.</p>
+             * <p>The English description of the field.</p>
              * 
              * <strong>example:</strong>
              * <p>IP address of the client.</p>
@@ -231,7 +244,7 @@ public class FieldContentValue extends TeaModel {
             }
 
             /**
-             * <p>The description of the field in Chinese.</p>
+             * <p>The Chinese description of the field.</p>
              * 
              * <strong>example:</strong>
              * <p>IP</p>
@@ -242,7 +255,7 @@ public class FieldContentValue extends TeaModel {
             }
 
             /**
-             * <p>The category of the field.</p>
+             * <p>The category to which the field belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>Client</p>
@@ -264,7 +277,7 @@ public class FieldContentValue extends TeaModel {
             }
 
             /**
-             * <p>The sequence number of the field.</p>
+             * <p>The sort order of the field in the response.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -275,13 +288,24 @@ public class FieldContentValue extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the field is available by default.</p>
+             * <p>Specifies whether the field is provided by default.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
              */
             public Builder isDefault(Boolean isDefault) {
                 this.isDefault = isDefault;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether the user plan supports the field.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
+             */
+            public Builder isSupported(Boolean isSupported) {
+                this.isSupported = isSupported;
                 return this;
             }
 

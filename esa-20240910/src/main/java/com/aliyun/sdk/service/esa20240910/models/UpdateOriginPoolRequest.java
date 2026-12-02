@@ -106,7 +106,7 @@ public class UpdateOriginPoolRequest extends Request {
          * <p>Specifies whether the origin address pool is enabled. Valid values:</p>
          * <ul>
          * <li>true: Enabled.</li>
-         * <li>false: Not enabled.</li>
+         * <li>false: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -119,7 +119,7 @@ public class UpdateOriginPoolRequest extends Request {
         }
 
         /**
-         * <p>The origin address pool ID. You can call the <a href="~~ListOriginPools~~">ListOriginPools</a> operation to obtain the ID.</p>
+         * <p>The ID of the origin address pool. You can obtain the ID by calling the <a href="~~ListOriginPools~~">ListOriginPools</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -132,7 +132,7 @@ public class UpdateOriginPoolRequest extends Request {
         }
 
         /**
-         * <p>The origin server information added to the origin address pool. Use an array to pass multiple origin servers.</p>
+         * <p>The information about the origin servers added to the origin address pool. Pass multiple origin servers as an array.</p>
          */
         public Builder origins(java.util.List<Origins> origins) {
             String originsShrink = shrink(origins, "Origins", "json");
@@ -142,7 +142,7 @@ public class UpdateOriginPoolRequest extends Request {
         }
 
         /**
-         * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the ID.</p>
+         * <p>The ID of the site. You can obtain the ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -266,10 +266,10 @@ public class UpdateOriginPoolRequest extends Request {
             /**
              * <p>The authentication type. Valid values:</p>
              * <ul>
-             * <li>public: public read/write. Use this value when the origin server is OSS or S3 with public read/write access.</li>
-             * <li>private_same_account: private same-account. Use this value when the origin server is OSS with same-account private authentication.</li>
-             * <li>private_cross_account: private cross-account. Use this value when the origin server is OSS with cross-account private authentication.</li>
-             * <li>private: Use this value when the origin server is S3 with private authentication.</li>
+             * <li>public: public read/write. Used when the origin server is an OSS or S3 origin server with public read/write access.</li>
+             * <li>private_same_account: private same-account. Used when the origin server is an OSS origin server and the authentication type is same-account private authentication.</li>
+             * <li>private_cross_account: private cross-account. Used when the origin server is an OSS origin server and the authentication type is cross-account private authentication.</li>
+             * <li>private: private. Used when the origin server is an S3 origin server and the authentication type is private.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -451,7 +451,7 @@ public class UpdateOriginPoolRequest extends Request {
             } 
 
             /**
-             * <p>The addresses of the origin server, such as <a href="http://www.example.com">www.example.com</a>.</p>
+             * <p>The addresses of the origin server, such as <a href="http://www.example.com">www.example.com</a>. If Type is set to tunnel_route, enter the decimal character string of an existing tunnel routing ID.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://www.example.com">www.example.com</a></p>
@@ -462,7 +462,7 @@ public class UpdateOriginPoolRequest extends Request {
             }
 
             /**
-             * <p>The authentication information. This parameter is required when the origin server is OSS, S3, or another origin server that requires authentication.</p>
+             * <p>The authentication information. If the origin server is an OSS or S3 origin server that requires authentication, you must specify the authentication configuration.</p>
              */
             public Builder authConf(AuthConf authConf) {
                 this.authConf = authConf;
@@ -473,7 +473,7 @@ public class UpdateOriginPoolRequest extends Request {
              * <p>Specifies whether the origin server is enabled. Valid values:</p>
              * <ul>
              * <li>true: Enabled.</li>
-             * <li>false: Not enabled.</li>
+             * <li>false: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -502,10 +502,10 @@ public class UpdateOriginPoolRequest extends Request {
             /**
              * <p>The IP protocol version used for back-to-origin requests. Valid values:</p>
              * <ul>
-             * <li>round_robin: default policy. Randomly polls IPv4 or IPv6 origin servers.</li>
-             * <li>ipv4_first: preferentially uses IPv4 origin servers.</li>
-             * <li>ipv6_first: preferentially uses IPv6 origin servers.</li>
-             * <li>follow: preferentially follows the IP version used by the client.</li>
+             * <li>round_robin: the default policy. Randomly polls IPv4 or IPv6 origin servers.</li>
+             * <li>ipv4_first: prioritizes IPv4 origin servers.</li>
+             * <li>ipv6_first: prioritizes IPv6 origin servers.</li>
+             * <li>follow: follows the IP version used by the client.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -517,7 +517,7 @@ public class UpdateOriginPoolRequest extends Request {
             }
 
             /**
-             * <p>The origin server name. The name must be unique within an origin address pool.</p>
+             * <p>The name of the origin server. The name must be unique within an origin address pool.</p>
              * 
              * <strong>example:</strong>
              * <p>origin1</p>
@@ -528,11 +528,12 @@ public class UpdateOriginPoolRequest extends Request {
             }
 
             /**
-             * <p>The origin server type. Valid values:</p>
+             * <p>The type of the origin server. Valid values:</p>
              * <ul>
-             * <li>ip_domain: an IP address or domain name-based origin server.</li>
-             * <li>OSS: an OSS address-based origin server.</li>
-             * <li>S3: an AWS S3 origin server.</li>
+             * <li>ip_domain: IP address or domain name origin server.</li>
+             * <li>OSS: OSS origin server.</li>
+             * <li>S3: AWS S3 origin server.</li>
+             * <li>tunnel_route: tunnel route origin server. Set Address to an existing tunnel route ID. You do not need to specify InnerType or SourceInfo.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -544,7 +545,7 @@ public class UpdateOriginPoolRequest extends Request {
             }
 
             /**
-             * <p>The weight. The value is an integer from 0 to 100.</p>
+             * <p>The weight. Valid values: integers from 0 to 100.</p>
              * 
              * <strong>example:</strong>
              * <p>50</p>

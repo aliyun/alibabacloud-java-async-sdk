@@ -94,7 +94,7 @@ public class UpdateEnvironmentVersionRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>默认环境</p>
+         * <p>Default environment</p>
          */
         public Builder environmentName(String environmentName) {
             this.putQueryParameter("EnvironmentName", environmentName);
@@ -103,7 +103,7 @@ public class UpdateEnvironmentVersionRequest extends Request {
         }
 
         /**
-         * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
+         * <p>The site ID. You can obtain the ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class UpdateEnvironmentVersionRequest extends Request {
         }
 
         /**
-         * <p>The new site version number.</p>
+         * <p>The updated site version number.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

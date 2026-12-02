@@ -60,7 +60,7 @@ public class GetDcvDelegationRequest extends Request {
         } 
 
         /**
-         * <p>The site ID. You can obtain the site ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
+         * <p>The site ID. You can obtain it by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> API operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

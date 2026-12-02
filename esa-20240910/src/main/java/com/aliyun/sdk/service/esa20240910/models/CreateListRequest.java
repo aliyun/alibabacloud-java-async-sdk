@@ -140,7 +140,7 @@ public class CreateListRequest extends Request {
 
         /**
          * <p>The name of the custom list.</p>
-         * <p><strong>Naming rules</strong>: Only letters, digits, and underscores are supported. The value must match the regular expression <code>^\\w{1,64}$</code> and be 1 to 64 characters in length.</p>
+         * <p><strong>Naming rules</strong>: Only letters, digits, and underscores are supported. The value must match the regular expression <code>^\w{1,64}$</code> and be 1 to 64 characters in length.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

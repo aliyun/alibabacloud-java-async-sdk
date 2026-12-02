@@ -87,7 +87,10 @@ public class UpdateSiteVanityNSRequest extends Request {
         }
 
         /**
-         * <p>The list of custom NS names. You can specify 2 to 5 custom NS names. Separate multiple names with commas (,).</p>
+         * <p>The list of custom name server names. You can specify 2 to 5 custom name server names. Separate multiple names with commas (,).</p>
+         * <blockquote>
+         * <p>Each name must be a fully qualified domain name that ends with a period, such as ns1.example.com.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>ns1.example.com,ns2.example.com</p>

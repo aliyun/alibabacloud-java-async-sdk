@@ -106,7 +106,7 @@ public class DescribeDDoSBpsMaxResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The end of the time range that was queried. The time is in ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC+0.</p>
+         * <p>The end time of the retrieved data. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-04-07T02:34:00Z</p>
@@ -128,7 +128,7 @@ public class DescribeDDoSBpsMaxResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The peak attack PPS. Unit: pps.</p>
+         * <p>The peak attack packet rate. Unit: pps.</p>
          * 
          * <strong>example:</strong>
          * <p>100000000</p>
@@ -150,7 +150,7 @@ public class DescribeDDoSBpsMaxResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The beginning of the time range to query. Specify the time in ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.</p>
+         * <p>The start time of the data to retrieve. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-02-14T17:00:00Z</p>

@@ -235,7 +235,7 @@ public class ListEnvironmentsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the environment was created. The time follows the ISO 8601 standard and is in UTC. Example: 2024-08-15T08:15:30Z.</p>
+             * <p>The creation time. The time is displayed in UTC and follows the ISO 8601 standard. Example: 2024-08-15T08:15:30Z.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-08-15T08:15:30Z</p>
@@ -246,7 +246,7 @@ public class ListEnvironmentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the environment.</p>
+             * <p>The environment name.</p>
              * 
              * <strong>example:</strong>
              * <p>yichao-test-yctest</p>
@@ -312,7 +312,7 @@ public class ListEnvironmentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version number of the site.</p>
+             * <p>The site version number.</p>
              * 
              * <strong>example:</strong>
              * <p>8</p>
@@ -323,7 +323,7 @@ public class ListEnvironmentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the environment was updated. The time follows the ISO 8601 standard and is in UTC. Example: 2023-09-15T08:16:04Z.</p>
+             * <p>The update time. The time is displayed in UTC and follows the ISO 8601 standard. Example: 2023-09-15T08:16:04Z.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-09-15T08:16:04Z</p>

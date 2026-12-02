@@ -95,8 +95,8 @@ public class CheckSiteProjectNameResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the project name can be added. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The name can be added.</li>
-         * <li><strong>false</strong>: The name cannot be added.</li>
+         * <li><strong>true</strong>: The project name can be added.</li>
+         * <li><strong>false</strong>: The project name cannot be added.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -119,7 +119,7 @@ public class CheckSiteProjectNameResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the real-time log project.</p>
+         * <p>The project name of the real-time log task.</p>
          * 
          * <strong>example:</strong>
          * <p>dcdn_waf_userAccount_log</p>

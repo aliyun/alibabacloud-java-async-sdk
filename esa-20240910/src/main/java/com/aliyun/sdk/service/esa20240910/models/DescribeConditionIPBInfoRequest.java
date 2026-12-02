@@ -62,17 +62,19 @@ public class DescribeConditionIPBInfoRequest extends Request {
         /**
          * <p>The configuration ID. Valid values:</p>
          * <ul>
-         * <li>condition_region_config_cn: Provides a mapping list of Chinese region names and their corresponding codes.</li>
-         * <li>condition_region_config_en: Provides a mapping list of English region names and their corresponding codes.</li>
-         * <li>condition_isp_config_cn: Provides a mapping list of Chinese ISP names and their corresponding codes.</li>
-         * <li>condition_isp_config_en: Provides a mapping list of English ISP names and their corresponding codes.</li>
-         * <li>condition_country_config_cn: Provides a mapping list of Chinese country names and their corresponding codes.</li>
-         * <li>condition_country_config_en: Provides a mapping list of English country names and their corresponding codes.</li>
+         * <li>condition_country_config_cn: a mapping list of Chinese country names and their corresponding codes</li>
+         * <li>condition_country_config_en: a mapping list of English country names and their corresponding codes</li>
+         * <li>esa_condition_subdivision_1_config_cn: a mapping list of Chinese region (first-level administrative division) names and their corresponding codes</li>
+         * <li>esa_condition_subdivision_1_config_en: a mapping list of English region (first-level administrative division) names and their corresponding codes</li>
+         * <li>esa_condition_isp_config_cn: a mapping list of Chinese ISP names and their corresponding codes</li>
+         * <li>esa_condition_isp_config_en: a mapping list of English ISP names and their corresponding codes</li>
+         * <li>esa_condition_lb_region_config_cn: a mapping list of Chinese load balancing region names and their corresponding codes</li>
+         * <li>esa_condition_lb_region_config_en: a mapping list of English load balancing region names and their corresponding codes</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>condition_region_config_cn</p>
+         * <p>condition_country_config_cn</p>
          */
         public Builder dataId(String dataId) {
             this.putQueryParameter("DataId", dataId);

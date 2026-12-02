@@ -545,7 +545,7 @@ public class GetCacheRuleResponseBody extends TeaModel {
         /**
          * <p>Specifies cookies whose presence is checked when generating a cache key. If a specified cookie exists in the request, its name (case-insensitive) is added to the cache key. Separate multiple cookie names with spaces. Cookie names can contain the following characters:</p>
          * <ul>
-         * <li><p>Symbols: ! # $ % &amp; \&quot; \* + - . ^ _ | \~</p>
+         * <li><p>Symbols: ! # $ % &amp; &quot; * + - . ^ _ | ~</p>
          * </li>
          * <li><p>Digits: 0-9</p>
          * </li>
@@ -564,7 +564,7 @@ public class GetCacheRuleResponseBody extends TeaModel {
         /**
          * <p>Specifies headers whose presence is checked when generating a cache key. If a specified header exists in the request, its name (case-insensitive) is added to the cache key. Separate multiple header names with spaces. Header names can contain the following characters:</p>
          * <ul>
-         * <li><p>Symbols: ! # $ % &amp; \&quot; \* + - . ^ _ | \~</p>
+         * <li><p>Symbols: ! # $ % &amp; &quot; * + - . ^ _ | ~</p>
          * </li>
          * <li><p>Digits: 0-9</p>
          * </li>
@@ -611,15 +611,15 @@ public class GetCacheRuleResponseBody extends TeaModel {
         /**
          * <p>The edge cache mode. Valid values:</p>
          * <ul>
-         * <li><p><code>follow_origin</code>: Uses the origin server\&quot;s cache policy. If none is provided, the default policy applies.</p>
+         * <li><p><code>follow_origin</code>: Uses the origin server&quot;s cache policy. If none is provided, the default policy applies.</p>
          * </li>
          * <li><p><code>no_cache</code>: Does not cache content.</p>
          * </li>
          * <li><p><code>override_origin</code>: Overrides the origin cache policy.</p>
          * </li>
-         * <li><p><code>follow_origin_bypass</code>: Uses the origin server\&quot;s cache policy. If none is provided, content is not cached.</p>
+         * <li><p><code>follow_origin_bypass</code>: Uses the origin server&quot;s cache policy. If none is provided, content is not cached.</p>
          * </li>
-         * <li><p><code>follow_origin_override</code>: Uses the origin server\&quot;s cache policy. If none is provided, a custom cache TTL applies.</p>
+         * <li><p><code>follow_origin_override</code>: Uses the origin server&quot;s cache policy. If none is provided, a custom cache TTL applies.</p>
          * </li>
          * </ul>
          * 
@@ -664,7 +664,7 @@ public class GetCacheRuleResponseBody extends TeaModel {
         /**
          * <p>Specifies the cookies to include in the cache key. Both the cookie names (case-insensitive) and their values are added to the key. Separate multiple cookie names with spaces. Cookie names can contain the following characters:</p>
          * <ul>
-         * <li><p>Symbols: ! # $ % &amp; \&quot; \* + - . ^ _ | \~</p>
+         * <li><p>Symbols: ! # $ % &amp; &quot; * + - . ^ _ | ~</p>
          * </li>
          * <li><p>Digits: 0-9</p>
          * </li>
@@ -683,7 +683,7 @@ public class GetCacheRuleResponseBody extends TeaModel {
         /**
          * <p>Specifies the headers to include in the cache key. Both the header names (case-insensitive) and their values are added to the key. Separate multiple header names with spaces. Header names can contain the following characters:</p>
          * <ul>
-         * <li><p>Symbols: ! # $ % &amp; \&quot; \* + - . ^ _ | \~</p>
+         * <li><p>Symbols: ! # $ % &amp; &quot; * + - . ^ _ | ~</p>
          * </li>
          * <li><p>Digits: 0-9</p>
          * </li>
@@ -791,7 +791,7 @@ public class GetCacheRuleResponseBody extends TeaModel {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+         * <p>(http.host eq &quot;video.example.com&quot;)</p>
          */
         public Builder rule(String rule) {
             this.rule = rule;
@@ -883,7 +883,7 @@ public class GetCacheRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to include the client\&quot;s device type in the cache key. Valid values:</p>
+         * <p>Specifies whether to include the client&quot;s device type in the cache key. Valid values:</p>
          * <ul>
          * <li><p><code>on</code>: Enabled.</p>
          * </li>
@@ -900,7 +900,7 @@ public class GetCacheRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to include the client\&quot;s geographic location in the cache key. Valid values:</p>
+         * <p>Specifies whether to include the client&quot;s geographic location in the cache key. Valid values:</p>
          * <ul>
          * <li><p><code>on</code>: Enabled.</p>
          * </li>
@@ -917,7 +917,7 @@ public class GetCacheRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to include the client\&quot;s language in the cache key. Valid values:</p>
+         * <p>Specifies whether to include the client&quot;s language in the cache key. Valid values:</p>
          * <ul>
          * <li><p><code>on</code>: Enabled.</p>
          * </li>

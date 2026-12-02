@@ -102,7 +102,7 @@ public class UpdateSiteInstanceRequest extends Request {
         }
 
         /**
-         * <p>The UID of the Alibaba Cloud account that owns the new plan instance.</p>
+         * <p>The UID of the Alibaba Cloud account that owns the resources of the new plan instance.</p>
          * 
          * <strong>example:</strong>
          * <p>1700594193617909</p>
@@ -114,7 +114,7 @@ public class UpdateSiteInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the site. You can call the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation to obtain the ID.</p>
+         * <p>The site ID. You can call the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation to query the site ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
