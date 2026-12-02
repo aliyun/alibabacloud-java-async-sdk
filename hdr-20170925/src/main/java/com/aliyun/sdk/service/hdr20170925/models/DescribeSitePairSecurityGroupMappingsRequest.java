@@ -74,7 +74,7 @@ public class DescribeSitePairSecurityGroupMappingsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the site pair.</p>
+         * <p>The site pair ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,7 +87,13 @@ public class DescribeSitePairSecurityGroupMappingsRequest extends Request {
         }
 
         /**
-         * <p>PRODUCT: non-cloud to aliyun, DR: product site on aliyun, also disaster site, DRILL</p>
+         * <p>The resource mapping type. Valid values:</p>
+         * <ul>
+         * <li>DR: production to disaster recovery</li>
+         * <li>DRILL: production to drill</li>
+         * <li>PRODUCT: non-cloud to Alibaba Cloud
+         * Default value: DR.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>DR</p>

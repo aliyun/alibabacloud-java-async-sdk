@@ -90,7 +90,7 @@ public class UpdateDrSitePairRequest extends Request {
         } 
 
         /**
-         * <p>The name of the primary site.</p>
+         * <p>The primary site name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -103,7 +103,7 @@ public class UpdateDrSitePairRequest extends Request {
         }
 
         /**
-         * <p>The name of the secondary site.</p>
+         * <p>The secondary site name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

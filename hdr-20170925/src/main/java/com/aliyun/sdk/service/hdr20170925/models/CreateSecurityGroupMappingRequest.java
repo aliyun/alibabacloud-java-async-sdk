@@ -187,7 +187,7 @@ public class CreateSecurityGroupMappingRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to create the security group for the disaster recovery site by copying the security group from the production site.</p>
+         * <p>Specifies whether to create a secondary site security group by copying the primary site security group.</p>
          */
         public Builder autoCreateSecurityGroup(Boolean autoCreateSecurityGroup) {
             this.putBodyParameter("AutoCreateSecurityGroup", autoCreateSecurityGroup);
@@ -196,7 +196,7 @@ public class CreateSecurityGroupMappingRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to automatically synchronize security group rules. If set to true, changes to the rules at the production site are automatically synchronized to the disaster recovery site. Only synchronization from the production site to the disaster recovery site is supported.</p>
+         * <p>Specifies whether to automatically synchronize security group rules. If set to true, changes to the primary site rules are automatically synchronized to the secondary site. Only synchronization from the primary site to the secondary site is supported.</p>
          */
         public Builder autoSyncRule(Boolean autoSyncRule) {
             this.putBodyParameter("AutoSyncRule", autoSyncRule);
@@ -205,7 +205,7 @@ public class CreateSecurityGroupMappingRequest extends Request {
         }
 
         /**
-         * <p>The name specified during the automatic creation of the security group for the disaster recovery site. If not specified, the name of the production site security group is used.</p>
+         * <p>The name specified for automatic creation of the secondary site security group. If not specified, the name of the primary site security group is used.</p>
          * 
          * <strong>example:</strong>
          * <p>newSG</p>
@@ -217,7 +217,7 @@ public class CreateSecurityGroupMappingRequest extends Request {
         }
 
         /**
-         * <p>The infrastructure ID of the production site. Used for non-cloud disaster recovery.</p>
+         * <p>The ID of the primary site infrastructure. Used for non-cloud disaster recovery.</p>
          * 
          * <strong>example:</strong>
          * <p>is-000ycsaug4umgcaacgmu</p>
@@ -229,7 +229,7 @@ public class CreateSecurityGroupMappingRequest extends Request {
         }
 
         /**
-         * <p>The security group ID of the production site.</p>
+         * <p>The ID of the primary site security group.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -242,7 +242,7 @@ public class CreateSecurityGroupMappingRequest extends Request {
         }
 
         /**
-         * <p>The infrastructure ID of the disaster recovery site. Used for non-cloud disaster recovery.</p>
+         * <p>The ID of the secondary site infrastructure. Used for non-cloud disaster recovery.</p>
          * 
          * <strong>example:</strong>
          * <p>is-0005jzh1nb1tnjhhjnt1</p>
@@ -254,7 +254,7 @@ public class CreateSecurityGroupMappingRequest extends Request {
         }
 
         /**
-         * <p>The security group ID of the disaster recovery site.</p>
+         * <p>The ID of the secondary site security group.</p>
          * 
          * <strong>example:</strong>
          * <p>sg-j6ccwmiks6qgcem0ka</p>
@@ -279,7 +279,7 @@ public class CreateSecurityGroupMappingRequest extends Request {
         }
 
         /**
-         * <p>PRODUCT: non-cloud to aliyun, DR: product site on aliyun, also disaster site, DRILL</p>
+         * <p>The resource mapping type. Valid values: DR for primary to secondary, DRILL for primary to drill, and PRODUCT for non-cloud to Alibaba Cloud. Default value: DR.</p>
          * 
          * <strong>example:</strong>
          * <p>DR</p>

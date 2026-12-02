@@ -93,7 +93,7 @@ public class DeleteZoneMappingResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.</p>
+         * <p>The return code. The value is 200 for a successful call, or a numeric string corresponding to the error code for a failed call.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -104,7 +104,7 @@ public class DeleteZoneMappingResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The return message. The value is successful if the call is successful, or the error description if the call fails.</p>
+         * <p>The return message. The value is successful for a successful call, or the error description for a failed call.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>

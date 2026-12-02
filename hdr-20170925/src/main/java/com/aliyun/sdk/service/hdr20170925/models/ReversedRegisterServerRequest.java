@@ -241,7 +241,7 @@ public class ReversedRegisterServerRequest extends Request {
         } 
 
         /**
-         * <p>The client version.</p>
+         * <p>The agent version.</p>
          * 
          * <strong>example:</strong>
          * <p>3.7.3</p>

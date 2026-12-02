@@ -366,7 +366,7 @@ public class DescribeZoneMappingsResponseBody extends TeaModel {
              * <p>The zone name of the production site.</p>
              * 
              * <strong>example:</strong>
-             * <p>China (Zhangjiakou) Zone A</p>
+             * <p>China North 3 Zone A</p>
              */
             public Builder primaryZoneName(String primaryZoneName) {
                 this.primaryZoneName = primaryZoneName;
@@ -410,7 +410,7 @@ public class DescribeZoneMappingsResponseBody extends TeaModel {
              * <p>The zone name of the disaster recovery site.</p>
              * 
              * <strong>example:</strong>
-             * <p>China (Hong Kong) Zone B</p>
+             * <p>Hong Kong Zone B</p>
              */
             public Builder secondaryZoneName(String secondaryZoneName) {
                 this.secondaryZoneName = secondaryZoneName;

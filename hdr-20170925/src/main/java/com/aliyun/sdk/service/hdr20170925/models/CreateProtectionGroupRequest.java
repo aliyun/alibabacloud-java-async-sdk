@@ -189,7 +189,7 @@ public class CreateProtectionGroupRequest extends Request {
         } 
 
         /**
-         * <p>The storage set ID of the production site.</p>
+         * <p>The storage set ID of the disaster recovery site.</p>
          * 
          * <strong>example:</strong>
          * <p>ss-000000000002</p>
@@ -214,7 +214,7 @@ public class CreateProtectionGroupRequest extends Request {
         }
 
         /**
-         * <p>The infrastructure ID of the production site. This parameter is used for non-cloud disaster recovery.</p>
+         * <p>The infrastructure ID of the production site. Used for non-cloud disaster recovery.</p>
          * 
          * <strong>example:</strong>
          * <p>is-000ycsaug4umgcaacgmu</p>
@@ -263,7 +263,7 @@ public class CreateProtectionGroupRequest extends Request {
         }
 
         /**
-         * <p>The expected recovery point objective (RPO) of the protection group, in seconds. Valid values: 120 to 604800. Default value: 900.</p>
+         * <p>The desired Recovery Point Objective (RPO) of the protection group, in seconds. Valid values: 120 to 604800. Default value: 900.</p>
          * 
          * <strong>example:</strong>
          * <p>900</p>
@@ -275,7 +275,7 @@ public class CreateProtectionGroupRequest extends Request {
         }
 
         /**
-         * <p>The infrastructure ID of the disaster recovery site. This parameter is used for non-cloud disaster recovery.</p>
+         * <p>The infrastructure ID of the disaster recovery site. Used for non-cloud disaster recovery.</p>
          * 
          * <strong>example:</strong>
          * <p>is-0005jzh1nb1tnjhhjnt1</p>

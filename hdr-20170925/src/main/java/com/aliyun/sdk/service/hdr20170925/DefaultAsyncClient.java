@@ -40,6 +40,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of AddProtectionEntitiesIntoGroup  AddProtectionEntitiesIntoGroupRequest
+     * @return AddProtectionEntitiesIntoGroupResponse
+     */
+    @Override
+    public CompletableFuture<AddProtectionEntitiesIntoGroupResponse> addProtectionEntitiesIntoGroup(AddProtectionEntitiesIntoGroupRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("AddProtectionEntitiesIntoGroup").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(AddProtectionEntitiesIntoGroupResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<AddProtectionEntitiesIntoGroupResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of ChangeRecoveryPoint  ChangeRecoveryPointRequest
      * @return ChangeRecoveryPointResponse
      */
@@ -76,9 +94,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The disaster recovery site type.</p>
-     * 
      * @param request the request parameters of CreateDrSitePair  CreateDrSitePairRequest
      * @return CreateDrSitePairResponse
      */
@@ -97,9 +112,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</p>
-     * 
      * @param request the request parameters of CreateNetworkMapping  CreateNetworkMappingRequest
      * @return CreateNetworkMappingResponse
      */
@@ -154,15 +166,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values:</p>
-     * <ul>
-     * <li>DR: production to disaster recovery</li>
-     * <li>DRILL: production to drill</li>
-     * <li>PRODUCT: non-cloud to Alibaba Cloud
-     * Default value: DR.</li>
-     * </ul>
-     * 
      * @param request the request parameters of CreateSecurityGroupMapping  CreateSecurityGroupMappingRequest
      * @return CreateSecurityGroupMappingResponse
      */
@@ -199,9 +202,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The zone ID of the production site.</p>
-     * 
      * @param request the request parameters of CreateZoneMapping  CreateZoneMappingRequest
      * @return CreateZoneMappingResponse
      */
@@ -238,9 +238,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</p>
-     * 
      * @param request the request parameters of DeleteNetworkMapping  DeleteNetworkMappingRequest
      * @return DeleteNetworkMappingResponse
      */
@@ -295,9 +292,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values: DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</p>
-     * 
      * @param request the request parameters of DeleteSecurityGroupMapping  DeleteSecurityGroupMappingRequest
      * @return DeleteSecurityGroupMappingResponse
      */
@@ -370,9 +364,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The replication technology type. hdr_ebs: cloud disk asynchronous replication-based disaster recovery. hdr_cdp: continuous replication-based disaster recovery.</p>
-     * 
      * @param request the request parameters of DescribeDrSitePairs  DescribeDrSitePairsRequest
      * @return DescribeDrSitePairsResponse
      */
@@ -409,9 +400,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The mapping consistency status. Valid values: compliant: Consistent. notcompliant: Inconsistent. creating: Creating.</p>
-     * 
      * @param request the request parameters of DescribeNetworkMappings  DescribeNetworkMappingsRequest
      * @return DescribeNetworkMappingsResponse
      */
@@ -430,9 +418,25 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The event level. Valid values: CRITICAL: critical; WARNING: warning; INFO: information.</p>
-     * 
+     * @deprecated OpenAPI DescribeProtectionEntities is deprecated, please use hdr::2017-09-25::DescribeProtectionInstances instead.  * @param request  the request parameters of DescribeProtectionEntities  DescribeProtectionEntitiesRequest
+     * @return DescribeProtectionEntitiesResponse
+     */
+    @Deprecated
+    @Override
+    public CompletableFuture<DescribeProtectionEntitiesResponse> describeProtectionEntities(DescribeProtectionEntitiesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeProtectionEntities").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeProtectionEntitiesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DescribeProtectionEntitiesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of DescribeProtectionGroups  DescribeProtectionGroupsRequest
      * @return DescribeProtectionGroupsResponse
      */
@@ -577,15 +581,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values:</p>
-     * <ul>
-     * <li>DR: Production to disaster recovery.</li>
-     * <li>DRILL: Production to drill.</li>
-     * <li>PRODUCT: Non-cloud to Alibaba Cloud.
-     * Default value: DR.</li>
-     * </ul>
-     * 
      * @param request the request parameters of DescribeSitePairSecurityGroupMappings  DescribeSitePairSecurityGroupMappingsRequest
      * @return DescribeSitePairSecurityGroupMappingsResponse
      */
@@ -802,6 +797,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of RemoveProtectionEntitiesFromGroup  RemoveProtectionEntitiesFromGroupRequest
+     * @return RemoveProtectionEntitiesFromGroupResponse
+     */
+    @Override
+    public CompletableFuture<RemoveProtectionEntitiesFromGroupResponse> removeProtectionEntitiesFromGroup(RemoveProtectionEntitiesFromGroupRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("RemoveProtectionEntitiesFromGroup").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(RemoveProtectionEntitiesFromGroupResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<RemoveProtectionEntitiesFromGroupResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of ReversedDisableReplication  ReversedDisableReplicationRequest
      * @return ReversedDisableReplicationResponse
      */
@@ -946,15 +959,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values:</p>
-     * <ul>
-     * <li>DR: production to disaster recovery</li>
-     * <li>DRILL: production to drill</li>
-     * <li>PRODUCT: non-cloud to Alibaba Cloud
-     * Default value: DR.</li>
-     * </ul>
-     * 
      * @param request the request parameters of UpdateNetworkMapping  UpdateNetworkMappingRequest
      * @return UpdateNetworkMappingResponse
      */
@@ -1009,9 +1013,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</p>
-     * 
      * @param request the request parameters of UpdateSecurityGroupMapping  UpdateSecurityGroupMappingRequest
      * @return UpdateSecurityGroupMappingResponse
      */

@@ -20,6 +20,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     }
 
     /**
+     * @param request the request parameters of AddProtectionEntitiesIntoGroup  AddProtectionEntitiesIntoGroupRequest
+     * @return AddProtectionEntitiesIntoGroupResponse
+     */
+    CompletableFuture<AddProtectionEntitiesIntoGroupResponse> addProtectionEntitiesIntoGroup(AddProtectionEntitiesIntoGroupRequest request);
+
+    /**
      * @param request the request parameters of ChangeRecoveryPoint  ChangeRecoveryPointRequest
      * @return ChangeRecoveryPointResponse
      */
@@ -32,18 +38,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CommitFailoverResponse> commitFailover(CommitFailoverRequest request);
 
     /**
-     * <b>description</b> :
-     * <p>The disaster recovery site type.</p>
-     * 
      * @param request the request parameters of CreateDrSitePair  CreateDrSitePairRequest
      * @return CreateDrSitePairResponse
      */
     CompletableFuture<CreateDrSitePairResponse> createDrSitePair(CreateDrSitePairRequest request);
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</p>
-     * 
      * @param request the request parameters of CreateNetworkMapping  CreateNetworkMappingRequest
      * @return CreateNetworkMappingResponse
      */
@@ -62,15 +62,6 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateRecoveryPlanResponse> createRecoveryPlan(CreateRecoveryPlanRequest request);
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values:</p>
-     * <ul>
-     * <li>DR: production to disaster recovery</li>
-     * <li>DRILL: production to drill</li>
-     * <li>PRODUCT: non-cloud to Alibaba Cloud
-     * Default value: DR.</li>
-     * </ul>
-     * 
      * @param request the request parameters of CreateSecurityGroupMapping  CreateSecurityGroupMappingRequest
      * @return CreateSecurityGroupMappingResponse
      */
@@ -83,9 +74,6 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateSitePairResponse> createSitePair(CreateSitePairRequest request);
 
     /**
-     * <b>description</b> :
-     * <p>The zone ID of the production site.</p>
-     * 
      * @param request the request parameters of CreateZoneMapping  CreateZoneMappingRequest
      * @return CreateZoneMappingResponse
      */
@@ -98,9 +86,6 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteDrSitePairResponse> deleteDrSitePair(DeleteDrSitePairRequest request);
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</p>
-     * 
      * @param request the request parameters of DeleteNetworkMapping  DeleteNetworkMappingRequest
      * @return DeleteNetworkMappingResponse
      */
@@ -119,9 +104,6 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteRecoveryPlanResponse> deleteRecoveryPlan(DeleteRecoveryPlanRequest request);
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values: DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</p>
-     * 
      * @param request the request parameters of DeleteSecurityGroupMapping  DeleteSecurityGroupMappingRequest
      * @return DeleteSecurityGroupMappingResponse
      */
@@ -146,9 +128,6 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeAvailableInstanceTypesResponse> describeAvailableInstanceTypes(DescribeAvailableInstanceTypesRequest request);
 
     /**
-     * <b>description</b> :
-     * <p>The replication technology type. hdr_ebs: cloud disk asynchronous replication-based disaster recovery. hdr_cdp: continuous replication-based disaster recovery.</p>
-     * 
      * @param request the request parameters of DescribeDrSitePairs  DescribeDrSitePairsRequest
      * @return DescribeDrSitePairsResponse
      */
@@ -161,18 +140,19 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeInfrastructuresResponse> describeInfrastructures(DescribeInfrastructuresRequest request);
 
     /**
-     * <b>description</b> :
-     * <p>The mapping consistency status. Valid values: compliant: Consistent. notcompliant: Inconsistent. creating: Creating.</p>
-     * 
      * @param request the request parameters of DescribeNetworkMappings  DescribeNetworkMappingsRequest
      * @return DescribeNetworkMappingsResponse
      */
     CompletableFuture<DescribeNetworkMappingsResponse> describeNetworkMappings(DescribeNetworkMappingsRequest request);
 
     /**
-     * <b>description</b> :
-     * <p>The event level. Valid values: CRITICAL: critical; WARNING: warning; INFO: information.</p>
-     * 
+     * @deprecated OpenAPI DescribeProtectionEntities is deprecated, please use hdr::2017-09-25::DescribeProtectionInstances instead.  * @param request  the request parameters of DescribeProtectionEntities  DescribeProtectionEntitiesRequest
+     * @return DescribeProtectionEntitiesResponse
+     */
+    @Deprecated
+    CompletableFuture<DescribeProtectionEntitiesResponse> describeProtectionEntities(DescribeProtectionEntitiesRequest request);
+
+    /**
      * @param request the request parameters of DescribeProtectionGroups  DescribeProtectionGroupsRequest
      * @return DescribeProtectionGroupsResponse
      */
@@ -221,15 +201,6 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeSitePairResponse> describeSitePair(DescribeSitePairRequest request);
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values:</p>
-     * <ul>
-     * <li>DR: Production to disaster recovery.</li>
-     * <li>DRILL: Production to drill.</li>
-     * <li>PRODUCT: Non-cloud to Alibaba Cloud.
-     * Default value: DR.</li>
-     * </ul>
-     * 
      * @param request the request parameters of DescribeSitePairSecurityGroupMappings  DescribeSitePairSecurityGroupMappingsRequest
      * @return DescribeSitePairSecurityGroupMappingsResponse
      */
@@ -302,6 +273,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<RegisterServersResponse> registerServers(RegisterServersRequest request);
 
     /**
+     * @param request the request parameters of RemoveProtectionEntitiesFromGroup  RemoveProtectionEntitiesFromGroupRequest
+     * @return RemoveProtectionEntitiesFromGroupResponse
+     */
+    CompletableFuture<RemoveProtectionEntitiesFromGroupResponse> removeProtectionEntitiesFromGroup(RemoveProtectionEntitiesFromGroupRequest request);
+
+    /**
      * @param request the request parameters of ReversedDisableReplication  ReversedDisableReplicationRequest
      * @return ReversedDisableReplicationResponse
      */
@@ -350,15 +327,6 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateDrSitePairResponse> updateDrSitePair(UpdateDrSitePairRequest request);
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values:</p>
-     * <ul>
-     * <li>DR: production to disaster recovery</li>
-     * <li>DRILL: production to drill</li>
-     * <li>PRODUCT: non-cloud to Alibaba Cloud
-     * Default value: DR.</li>
-     * </ul>
-     * 
      * @param request the request parameters of UpdateNetworkMapping  UpdateNetworkMappingRequest
      * @return UpdateNetworkMappingResponse
      */
@@ -377,9 +345,6 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateRecoveryPlanResponse> updateRecoveryPlan(UpdateRecoveryPlanRequest request);
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</p>
-     * 
      * @param request the request parameters of UpdateSecurityGroupMapping  UpdateSecurityGroupMappingRequest
      * @return UpdateSecurityGroupMappingResponse
      */

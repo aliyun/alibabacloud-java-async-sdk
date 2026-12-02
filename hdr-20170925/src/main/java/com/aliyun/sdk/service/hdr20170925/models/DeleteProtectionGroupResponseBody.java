@@ -115,7 +115,7 @@ public class DeleteProtectionGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. The ID is generated and passed through by the POP gateway for troubleshooting.</p>
+         * <p>The request ID. This ID is generated and passed through by the POP gateway for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>01A20C92-85F8-8883-9741-74FFCEA51C9B</p>
@@ -126,7 +126,7 @@ public class DeleteProtectionGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.</p>
+         * <p>Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

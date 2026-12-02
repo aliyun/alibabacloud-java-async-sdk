@@ -147,7 +147,7 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message.</p>
+         * <p>Indicates whether the call was successful. If the value is false, the gateway maps the Code and Message to an API error.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -356,7 +356,7 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error code returned when the mapping is inconsistent. The value is an i18n error code key. This field is not returned by the current query operation.</p>
+             * <p>The error code for inconsistent mappings, in the form of an i18n error code key. This field is not returned by the current query operation.</p>
              * 
              * <strong>example:</strong>
              * <p>hdr.networkMapping.primaryNetworkNotExist</p>
@@ -367,7 +367,7 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The parameters attached to the error code in JSON string format, which are used to fill placeholders in the error message. This field is not returned by the current query operation.</p>
+             * <p>The parameters associated with the error code, in JSON string format, used to populate placeholders in the error message. This field is not returned by the current query operation.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;primaryNetworkName&quot;:&quot;vsw-A&quot;}</p>
@@ -389,7 +389,7 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The infrastructure ID of the production site. Used for non-cloud disaster recovery.</p>
+             * <p>The infrastructure ID of the primary site. Used for non-cloud disaster recovery.</p>
              * 
              * <strong>example:</strong>
              * <p>is-000ycsaug4umgcaacgmu</p>
@@ -400,7 +400,7 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch details of the production site.</p>
+             * <p>The vSwitch details of the primary site.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;name&quot;:&quot;abc&quot;}</p>
@@ -411,7 +411,7 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch ID of the production site.</p>
+             * <p>The vSwitch ID of the primary site.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-bp1fzplnv9tjfhp3nd9</p>
@@ -422,7 +422,7 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch name of the production site.</p>
+             * <p>The vSwitch name of the primary site.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-A</p>
@@ -433,7 +433,7 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The infrastructure ID of the disaster recovery site. Used for non-cloud disaster recovery.</p>
+             * <p>The infrastructure ID of the secondary site. Used for non-cloud disaster recovery.</p>
              * 
              * <strong>example:</strong>
              * <p>is-0005jzh1nb1tnjhhjnt1</p>
@@ -444,7 +444,7 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch details of the disaster recovery site.</p>
+             * <p>The vSwitch details of the secondary site.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;name&quot;:&quot;abc&quot;}</p>
@@ -455,7 +455,7 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch ID of the disaster recovery site.</p>
+             * <p>The vSwitch ID of the secondary site.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-j6cqa0wy6k4uqs0eyok</p>
@@ -466,7 +466,7 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch name of the disaster recovery site.</p>
+             * <p>The vSwitch name of the secondary site.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-B</p>
@@ -488,7 +488,12 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>compliant, notcompliant, creating</p>
+             * <p>The mapping consistency status. Valid values:</p>
+             * <ul>
+             * <li>compliant: Consistent.</li>
+             * <li>notcompliant: Inconsistent.</li>
+             * <li>creating: Creating.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>compliant</p>

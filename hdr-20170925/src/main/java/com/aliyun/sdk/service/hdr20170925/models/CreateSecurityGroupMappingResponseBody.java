@@ -106,7 +106,7 @@ public class CreateSecurityGroupMappingResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The return code. The value is 200 for a successful call, or a numeric string representing the error code for a failed call.</p>
+         * <p>The return code. The value is 200 for a successful call, or a numeric string corresponding to the error code for a failed call.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class CreateSecurityGroupMappingResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The return message. The value is successful for a successful call, or an error description for a failed call.</p>
+         * <p>The return message. The value is successful for a successful call, or the error description for a failed call.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -150,7 +150,7 @@ public class CreateSecurityGroupMappingResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on Code and Message.</p>
+         * <p>Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

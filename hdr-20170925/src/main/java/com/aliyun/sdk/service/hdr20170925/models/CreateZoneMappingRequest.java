@@ -89,7 +89,7 @@ public class CreateZoneMappingRequest extends Request {
         } 
 
         /**
-         * <p>idc_2_cloud may not have id yet.</p>
+         * <p>The zone ID of the production site. In non-cloud-to-Alibaba Cloud (onpremise2cloud) scenarios, the production site may not have a zone ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hongkong-d</p>
@@ -114,7 +114,7 @@ public class CreateZoneMappingRequest extends Request {
         }
 
         /**
-         * <p>The site pair ID.</p>
+         * <p>The ID of the site pair.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
