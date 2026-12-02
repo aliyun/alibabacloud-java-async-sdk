@@ -127,7 +127,7 @@ public class ListStackConfigsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of records to return for the current query. Default value: 20. Maximum value: 200.</p>
+         * <p>The maximum number of records to return in a single request. Default value: 20. Maximum value: 200.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -139,7 +139,7 @@ public class ListStackConfigsRequest extends Request {
         }
 
         /**
-         * <p>The token that specifies the starting position for the query. If this parameter is left empty, the query starts from the beginning.</p>
+         * <p>The token that specifies the position from which the query starts. If this parameter is left empty, the query starts from the beginning.</p>
          * 
          * <strong>example:</strong>
          * <p>s8UVlnE23gZvjCvCwkoZ7Z4dD+2BRJj42DLT6GrZysw=</p>
@@ -197,7 +197,7 @@ public class ListStackConfigsRequest extends Request {
          * </tr>
          * <tr>
          * <td>DetectTriggered</td>
-         * <td>Drift detection triggered successfully</td>
+         * <td>Drift detection triggered</td>
          * </tr>
          * </tbody></table>
          * 
@@ -211,7 +211,7 @@ public class ListStackConfigsRequest extends Request {
         }
 
         /**
-         * <p>The version number of the stack configuration, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration is changed.</p>
+         * <p>The version number of the stack configuration, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration changes.</p>
          * 
          * <strong>example:</strong>
          * <p>v4</p>

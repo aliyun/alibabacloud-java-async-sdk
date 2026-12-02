@@ -104,7 +104,7 @@ public class ExecuteRegistryModuleRequest extends Request {
         } 
 
         /**
-         * <p>The workspace to which the module belongs. The current workspaces for official registry modules are alibaba, alibabacloud-automation, aliyun, and terraform-alicloud-modules.</p>
+         * <p>The workspace to which the module belongs. Valid workspaces for official registry modules: alibaba, alibabacloud-automation, aliyun, and terraform-alicloud-modules.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -117,7 +117,7 @@ public class ExecuteRegistryModuleRequest extends Request {
         }
 
         /**
-         * <p>The name of the template. You can call the ListExplorerRegistryModules operation to query the template name.</p>
+         * <p>The name of the template. You can query it by calling the ListExplorerRegistryModules operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -143,10 +143,10 @@ public class ExecuteRegistryModuleRequest extends Request {
         }
 
         /**
-         * <p>The set of parameters used by the template.</p>
+         * <p>The parameter set used by the template.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;region\&quot;: \&quot;cn-hangzhou\&quot;, \&quot;vpcId\&quot;: \&quot;vpc-bp145sc90s26q0qbkfb6i\&quot;, \&quot;functionName\&quot;: \&quot;filemgr-cn-hangzhou-063fd4aead\&quot;, \&quot;mountPointsServerAddr\&quot;: \&quot;063fd4aead-dex50.cn-hangzhou.nas.aliyuncs.com\&quot;}</p>
+         * <p>{&quot;region&quot;:&quot;cn-hangzhou&quot;,&quot;vpcId&quot;:&quot;vpc-bp145sc90s26q0qbkfb6i&quot;,&quot;functionName&quot;:&quot;filemgr-cn-hangzhou-063fd4aead&quot;,&quot;mountPointsServerAddr&quot;:&quot;063fd4aead-dex50.cn-hangzhou.nas.aliyuncs.com&quot;}</p>
          */
         public Builder parameters(java.util.Map<String, ?> parameters) {
             this.putBodyParameter("parameters", parameters);

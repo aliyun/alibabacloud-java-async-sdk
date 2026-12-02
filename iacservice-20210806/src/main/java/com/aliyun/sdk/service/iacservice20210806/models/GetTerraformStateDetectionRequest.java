@@ -59,7 +59,7 @@ public class GetTerraformStateDetectionRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the detection task.</p>
+         * <p>The ID of the detection job.</p>
          * 
          * <strong>example:</strong>
          * <p>job-ascxxxxx</p>

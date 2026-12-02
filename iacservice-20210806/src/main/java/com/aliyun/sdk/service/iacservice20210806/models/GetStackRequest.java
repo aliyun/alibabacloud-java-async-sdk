@@ -60,7 +60,7 @@ public class GetStackRequest extends Request {
         } 
 
         /**
-         * <p>The unique identifier of the stack after creation.</p>
+         * <p>The unique identifier of the stack.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

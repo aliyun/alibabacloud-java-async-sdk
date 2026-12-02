@@ -103,7 +103,7 @@ public class CreateParameterSetRequest extends Request {
         } 
 
         /**
-         * <p>The idempotency token. Format: [0-9a-zA-Z-]{1,64}. We recommend that you use a UUID.</p>
+         * <p>The client token used to ensure request idempotence. Format: [0-9a-zA-Z-]{1,64}. We recommend that you use a UUID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class CreateParameterSetRequest extends Request {
         }
 
         /**
-         * <p>The description of the parameter set. Maximum length: 1,024 characters.</p>
+         * <p>The description of the parameter set. The description can be up to 1,024 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>This is parameterSet</p>
@@ -128,7 +128,7 @@ public class CreateParameterSetRequest extends Request {
         }
 
         /**
-         * <p>The name of the parameter set. Maximum length: 128 characters.</p>
+         * <p>The name of the parameter set. The name can be up to 128 characters in length and can contain letters, digits, hyphens (-), and underscores (_). The name cannot start with aliyun, acs, alibaba, alicloud, or oos.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -163,6 +163,9 @@ public class CreateParameterSetRequest extends Request {
      * <p>CreateParameterSetRequest</p>
      */
     public static class Parameters extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("description")
+        private String description;
+
         @com.aliyun.core.annotation.NameInMap("name")
         private String name;
 
@@ -179,6 +182,7 @@ public class CreateParameterSetRequest extends Request {
         private String value;
 
         private Parameters(Builder builder) {
+            this.description = builder.description;
             this.name = builder.name;
             this.secret = builder.secret;
             this.status = builder.status;
@@ -192,6 +196,13 @@ public class CreateParameterSetRequest extends Request {
 
         public static Parameters create() {
             return builder().build();
+        }
+
+        /**
+         * @return description
+         */
+        public String getDescription() {
+            return this.description;
         }
 
         /**
@@ -230,6 +241,7 @@ public class CreateParameterSetRequest extends Request {
         }
 
         public static final class Builder {
+            private String description; 
             private String name; 
             private Boolean secret; 
             private String status; 
@@ -240,6 +252,7 @@ public class CreateParameterSetRequest extends Request {
             } 
 
             private Builder(Parameters model) {
+                this.description = model.description;
                 this.name = model.name;
                 this.secret = model.secret;
                 this.status = model.status;
@@ -248,7 +261,18 @@ public class CreateParameterSetRequest extends Request {
             } 
 
             /**
-             * <p>The parameter name.</p>
+             * <p>The description of the parameter.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>preprod OpenPI Paimon training; CPU head + A10 worker; official workerType CPU with gpuSpec</p>
+             */
+            public Builder description(String description) {
+                this.description = description;
+                return this;
+            }
+
+            /**
+             * <p>The name of the parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>region</p>
@@ -259,7 +283,7 @@ public class CreateParameterSetRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether the parameter is a secret parameter. Secret parameters are hidden in API responses and on the console, and are stored with encryption.</p>
+             * <p>Specifies whether the parameter is confidential. Confidential parameters are hidden in API responses and the console, and are encrypted for storage.</p>
              */
             public Builder secret(Boolean secret) {
                 this.secret = secret;
@@ -267,9 +291,9 @@ public class CreateParameterSetRequest extends Request {
             }
 
             /**
-             * <p>The parameter status. Valid values:</p>
-             * <p>HAS_VALUE (default): Defines a specific value.</p>
-             * <p>EXPLICIT_NULL: Explicitly sets the value to null.</p>
+             * <p>The status of the parameter. Valid values:</p>
+             * <p>HAS_VALUE: A specific value is defined. This is the default value.</p>
+             * <p>EXPLICIT_NULL: The value is explicitly set to null.</p>
              * 
              * <strong>example:</strong>
              * <p>HAS_VALUE</p>
@@ -280,7 +304,7 @@ public class CreateParameterSetRequest extends Request {
             }
 
             /**
-             * <p>The parameter type (string/number/bool/map(string)/list(string)).</p>
+             * <p>The type of the parameter. Valid values: string, number, bool, map(string), and list(string).</p>
              * 
              * <strong>example:</strong>
              * <p>string</p>
@@ -291,7 +315,7 @@ public class CreateParameterSetRequest extends Request {
             }
 
             /**
-             * <p>The parameter value. Use JSON for complex types.</p>
+             * <p>The value of the parameter. For nested lists or maps, submit the value as a JSON string.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>

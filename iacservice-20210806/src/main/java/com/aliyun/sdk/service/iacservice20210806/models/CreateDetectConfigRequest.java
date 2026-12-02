@@ -145,7 +145,7 @@ public class CreateDetectConfigRequest extends Request {
         } 
 
         /**
-         * <p>List of alerting addresses</p>
+         * <p>The list of alert addresses.</p>
          */
         public Builder alarmConfigs(java.util.List<AlarmConfigs> alarmConfigs) {
             this.putBodyParameter("alarmConfigs", alarmConfigs);
@@ -154,7 +154,7 @@ public class CreateDetectConfigRequest extends Request {
         }
 
         /**
-         * <p>Idempotence token, format: <code>[0-9a-zA-Z-]{1,64}</code>. It is recommended to use a UUID.</p>
+         * <p>The idempotency token. Format: <code>[0-9a-zA-Z-]{1,64}</code>. Use a UUID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -167,7 +167,7 @@ public class CreateDetectConfigRequest extends Request {
         }
 
         /**
-         * <p>Cron expression (UTC+8). Required when trigger type is <code>Cron</code>.</p>
+         * <p>The cron expression (UTC+8). Required when the trigger type is Cron.</p>
          * 
          * <strong>example:</strong>
          * <p>0 0 0 ? * 1</p>
@@ -179,7 +179,7 @@ public class CreateDetectConfigRequest extends Request {
         }
 
         /**
-         * <p>Description, up to 256 characters in length.</p>
+         * <p>The description. The value cannot exceed 256 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -191,7 +191,7 @@ public class CreateDetectConfigRequest extends Request {
         }
 
         /**
-         * <p>Detection configuration Name</p>
+         * <p>The name of the detection configuration.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -204,7 +204,7 @@ public class CreateDetectConfigRequest extends Request {
         }
 
         /**
-         * <p>Whether the Detection feature is Enabled. The default value is <code>true</code>.</p>
+         * <p>Specifies whether to enable the detection feature. Default value: true.</p>
          */
         public Builder enabled(Boolean enabled) {
             this.putBodyParameter("enabled", enabled);
@@ -213,10 +213,10 @@ public class CreateDetectConfigRequest extends Request {
         }
 
         /**
-         * <p>Trigger type  </p>
+         * <p>The trigger type. Valid values:</p>
          * <ul>
-         * <li>Manual: Execute manually  </li>
-         * <li>Cron: Trigger on a schedule</li>
+         * <li>Manual: manual execution</li>
+         * <li>Cron: scheduled trigger</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -288,7 +288,7 @@ public class CreateDetectConfigRequest extends Request {
             } 
 
             /**
-             * <p>Alerting address.</p>
+             * <p>The alert address.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://metrichub-cms-cn-hangzhou.aliyuncs.com/event/notify?xxxxx">https://metrichub-cms-cn-hangzhou.aliyuncs.com/event/notify?xxxxx</a></p>
@@ -299,7 +299,7 @@ public class CreateDetectConfigRequest extends Request {
             }
 
             /**
-             * <p>Alerting method. Currently only <code>cms</code> is supported.</p>
+             * <p>The alert channel. Only cms is supported.</p>
              * 
              * <strong>example:</strong>
              * <p>cms</p>

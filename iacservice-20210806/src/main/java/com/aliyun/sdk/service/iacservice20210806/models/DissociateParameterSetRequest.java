@@ -90,7 +90,7 @@ public class DissociateParameterSetRequest extends Request {
         } 
 
         /**
-         * <p>The list of parameter set IDs to be associated with the resource. Maximum length: 5.</p>
+         * <p>The list of parameter set IDs to associate with the resource. Maximum length: 5.</p>
          * <p>This parameter is required.</p>
          */
         public Builder parameterSetIds(java.util.List<String> parameterSetIds) {
@@ -115,10 +115,10 @@ public class DissociateParameterSetRequest extends Request {
         /**
          * <p>The resource type. Valid values:</p>
          * <ul>
-         * <li>Module: template</li>
-         * <li>ModuleVersion: template version</li>
-         * <li>Task: task</li>
-         * <li>Stack: stack</li>
+         * <li>Module: template.</li>
+         * <li>ModuleVersion: template version.</li>
+         * <li>Task: task.</li>
+         * <li>Stack: stack.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

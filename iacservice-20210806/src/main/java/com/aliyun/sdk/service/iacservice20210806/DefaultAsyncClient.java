@@ -103,8 +103,8 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <p>After you create a parameter set, you must associate it with a resource. Valid values for the resource type:</p>
      * <ul>
-     * <li>Module: template</li>
-     * <li>ModuleVersion: template version</li>
+     * <li>Module: template.</li>
+     * <li>ModuleVersion: template version.</li>
      * <li>Task: task.</li>
      * </ul>
      * 
@@ -148,12 +148,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h2>Request Description</h2>
+     * <h2>Request notes</h2>
      * <ul>
-     * <li>When <code>triggerType</code> is set to <code>Cron</code>, a valid <code>cronExpression</code> must be provided.  </li>
-     * <li>Each element in the <code>alarmConfigs</code> list must specify the alerting method <code>type</code> and the corresponding alerting address <code>address</code>.  </li>
-     * <li>If the <code>enabled</code> parameter is not explicitly set, its default value is <code>true</code>, meaning newly created detection configurations are enabled by default.  </li>
-     * <li>It is recommended to use a UUID as the value of <code>clientToken</code> to ensure request idempotence.</li>
+     * <li>If triggerType is set to Cron, a valid cronExpression must be provided.</li>
+     * <li>Each element in the alarmConfigs list must specify the alert channel type and the corresponding alert address.</li>
+     * <li>If the enabled parameter is not explicitly set, the default value is true, which means the newly created detection configuration is enabled by default.</li>
+     * <li>Use a UUID as the value of clientToken to ensure the idempotence of the request.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateDetectConfig  CreateDetectConfigRequest
@@ -262,10 +262,10 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>Operation description</h2>
      * <ul>
-     * <li>This operation creates a new parameter set.</li>
+     * <li>This operation creates a parameter set.</li>
      * <li>The <code>name</code> field is required and can be up to 128 characters in length.</li>
      * <li>Each element in the <code>parameters</code> array must contain the <code>name</code> field. Other fields are optional.</li>
-     * <li>Use the <code>clientToken</code> field to ensure idempotence of the request.</li>
+     * <li>You can use the <code>clientToken</code> field to ensure the idempotence of the request.</li>
      * <li>The request header must contain authentication information to ensure secure access.</li>
      * </ul>
      * 
@@ -725,7 +725,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all necessary authentication information is correctly configured and that the Terraform code for the module meets the expected functional requirements.</p>
+     * <p>This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all required authentication information is properly configured and the Terraform code for the module meets the expected functional requirements.</p>
      * 
      * @param request the request parameters of ExecuteRegistryModule  ExecuteRegistryModuleRequest
      * @return ExecuteRegistryModuleResponse
@@ -925,7 +925,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Rate limit per user: 100 calls per second.</p>
+     * <p>The rate limit per user is 100 calls per second.</p>
      * 
      * @param request the request parameters of GetJob  GetJobRequest
      * @return GetJobResponse
@@ -969,7 +969,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This operation retrieves the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.</p>
+     * <p>You can call this operation to retrieve the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.</p>
      * 
      * @param request the request parameters of GetModuleVersion  GetModuleVersionRequest
      * @return GetModuleVersionResponse
@@ -989,10 +989,28 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of GetModuleVersionCode  GetModuleVersionCodeRequest
+     * @return GetModuleVersionCodeResponse
+     */
+    @Override
+    public CompletableFuture<GetModuleVersionCodeResponse> getModuleVersionCode(GetModuleVersionCodeRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetModuleVersionCode").setMethod(HttpMethod.GET).setPathRegex("/modules/{moduleId}/versions/{moduleVersion}/code").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetModuleVersionCodeResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetModuleVersionCodeResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation retrieves detailed parameter set information by specifying a <code>parameterSetId</code>.</li>
+     * <li>This operation retrieves detailed parameter set information by using the specified <code>parameterSetId</code>.</li>
      * <li>Authentication is required to access this operation.</li>
      * <li>If the request is successful, detailed data including the parameter set name, description, and parameter list is returned.</li>
      * </ul>
@@ -1235,7 +1253,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the detection results of state files for resource orchestration tasks and stack tasks on the automated service desk.</p>
+     * <p>This operation retrieves the detection results of state files for resource orchestration jobs and resource stack jobs on the automation service desk.</p>
      * 
      * @param request the request parameters of GetTerraformStateDetection  GetTerraformStateDetectionRequest
      * @return GetTerraformStateDetectionResponse
@@ -1408,7 +1426,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Single-user call frequency: 100 calls per second.</p>
+     * <p>The rate limit per user is 100 calls per second.</p>
      * 
      * @param request the request parameters of ListJobs  ListJobsRequest
      * @return ListJobsResponse
@@ -1498,12 +1516,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This operation queries all parameter sets in the system and supports filtering by keyword and paginated results. Authentication information is required in the request.</p>
-     * <h3>Notes</h3>
+     * <h2>Request description</h2>
+     * <p>This operation queries all parameter sets in the system and supports filtering by keyword and paginating the results. Authentication information is required for the request.</p>
+     * <h3>Special notes</h3>
      * <ul>
      * <li>The <code>keyword</code> parameter can be used to fuzzy match parameter sets by name or description.</li>
-     * <li>Pagination is controlled by <code>pageNumber</code> and <code>pageSize</code>. By default, results start from the first page. The page size is customizable but should be set to a reasonable value to avoid performance issues.</li>
+     * <li>Pagination is controlled by <code>pageNumber</code> and <code>pageSize</code>. By default, the query starts from the first page. You can customize the number of entries per page, but set it to a reasonable value to avoid performance issues.</li>
      * </ul>
      * 
      * @param request the request parameters of ListParameterSets  ListParameterSetsRequest
@@ -1675,8 +1693,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This API allows you to perform a conditional query for a list of resource types based on conditions such as product code, Terraform Provider version, child class, status, and keyword. The results contain detailed information about resources, including product code, status, status effective version, child class, Terraform Provider version, and resource type code. Paging is supported for handling large amounts of data.</p>
+     * <h2>Request description</h2>
+     * <p>This API allows you to perform a conditional query for a list of resource types based on conditions such as the product code, Terraform Provider version, child class, status, and keywords. The results include detailed information about the resources, such as the product code, status, effective version of the status, child class, Terraform Provider version, and resource type code. Paging is supported to return results, which facilitates the processing of large amounts of data.</p>
      * 
      * @param request the request parameters of ListResourceTypes  ListResourceTypesRequest
      * @return ListResourceTypesResponse
@@ -1790,8 +1808,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automated service desk.
-     * Before you use this API, ensure that all required authentication information is correctly configured and that the Terraform code meets the expected functional requirements.</p>
+     * <p>This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automation service desk.
+     * Before calling this API, ensure that all necessary authentication information is correctly configured and that the Terraform code meets the expected functional requirements.</p>
      * 
      * @param request the request parameters of ManageTerraformState  ManageTerraformStateRequest
      * @return ManageTerraformStateResponse
@@ -2007,10 +2025,10 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <h2>Operation description</h2>
      * <ul>
      * <li>This operation allows you to modify the basic information of an existing parameter set, including the name and description.</li>
-     * <li>If the request includes the <code>parameters</code> field, the parameter list in the parameter set is updated.</li>
-     * <li>The <code>clientToken</code> field can be used to ensure the idempotence of the request.</li>
+     * <li>If the request contains the <code>parameters</code> field, the parameter list in the parameter set is updated.</li>
+     * <li>You can use the <code>clientToken</code> field to ensure the idempotence of the request.</li>
      * <li>The update operation requires a valid <code>parameterSetId</code> as a path parameter.</li>
-     * <li>The request must include authentication information to pass identity verification.</li>
+     * <li>The request must carry authentication information to pass identity verification.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateParameterSetAttribute  UpdateParameterSetAttributeRequest

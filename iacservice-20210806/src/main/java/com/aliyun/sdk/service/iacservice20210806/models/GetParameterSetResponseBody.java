@@ -68,6 +68,9 @@ public class GetParameterSetResponseBody extends TeaModel {
 
         /**
          * <p>The parameter set details.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;relationList&quot;: [], &quot;parameters&quot;: [{&quot;type&quot;: &quot;string&quot;, &quot;name&quot;: &quot;name&quot;, &quot;value&quot;: &quot;name2&quot;}], &quot;createTime&quot;: &quot;2025-12-12T02:01:36Z&quot;, &quot;parameterSetId&quot;: &quot;pts-al121ol89j10unjl18d0ajt&quot;, &quot;name&quot;: &quot;FPbXlolxz&quot;}</p>
          */
         public Builder parameterSet(ParameterSet parameterSet) {
             this.parameterSet = parameterSet;
@@ -98,6 +101,9 @@ public class GetParameterSetResponseBody extends TeaModel {
      * <p>GetParameterSetResponseBody</p>
      */
     public static class Parameters extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("description")
+        private String description;
+
         @com.aliyun.core.annotation.NameInMap("name")
         private String name;
 
@@ -114,6 +120,7 @@ public class GetParameterSetResponseBody extends TeaModel {
         private Object value;
 
         private Parameters(Builder builder) {
+            this.description = builder.description;
             this.name = builder.name;
             this.secret = builder.secret;
             this.status = builder.status;
@@ -127,6 +134,13 @@ public class GetParameterSetResponseBody extends TeaModel {
 
         public static Parameters create() {
             return builder().build();
+        }
+
+        /**
+         * @return description
+         */
+        public String getDescription() {
+            return this.description;
         }
 
         /**
@@ -165,6 +179,7 @@ public class GetParameterSetResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private String description; 
             private String name; 
             private Boolean secret; 
             private String status; 
@@ -175,6 +190,7 @@ public class GetParameterSetResponseBody extends TeaModel {
             } 
 
             private Builder(Parameters model) {
+                this.description = model.description;
                 this.name = model.name;
                 this.secret = model.secret;
                 this.status = model.status;
@@ -183,7 +199,18 @@ public class GetParameterSetResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the parameter.</p>
+             * <p>The parameter description.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Auto created by CAP deployment.</p>
+             */
+            public Builder description(String description) {
+                this.description = description;
+                return this;
+            }
+
+            /**
+             * <p>The parameter name.</p>
              * 
              * <strong>example:</strong>
              * <p>region</p>
@@ -194,7 +221,10 @@ public class GetParameterSetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the parameter is secret. Secret parameters are hidden in API responses and console displays, and are stored with encryption.</p>
+             * <p>Specifies whether the parameter is a secret parameter. Secret parameters are hidden in API responses and the console, and are stored in an encrypted format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder secret(Boolean secret) {
                 this.secret = secret;
@@ -202,10 +232,12 @@ public class GetParameterSetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The parameter set status. Valid values:</p>
+             * <p>The parameter status. Valid values:</p>
              * <ul>
-             * <li>HAS_VALUE (default): A specific value is defined.</li>
-             * <li>EXPLICIT_NULL: Explicitly set to null.</li>
+             * <li><p>HAS_VALUE (default): A specific value is defined.</p>
+             * </li>
+             * <li><p>EXPLICIT_NULL: Explicitly set to null.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -217,7 +249,7 @@ public class GetParameterSetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the parameter (string/number/bool/map(string)/list(string)).</p>
+             * <p>The parameter type, such as string, number, bool, map(string), or list(string).</p>
              * 
              * <strong>example:</strong>
              * <p>string</p>
@@ -228,7 +260,7 @@ public class GetParameterSetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the parameter.</p>
+             * <p>The parameter value.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -311,7 +343,7 @@ public class GetParameterSetResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The creation time in UTC, in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.</p>
+             * <p>The creation time, in UTC. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-04-24T22:58:50Z</p>
@@ -322,7 +354,7 @@ public class GetParameterSetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource ID. When the resource type is ModuleVersion, the ID is composed of <moduleId>-<moduleversion>, such as mod-34535345df123fr-v3.</p>
+             * <p>The resource ID. If the resource type is ModuleVersion, the ID is a combination of <moduleId> and <moduleversion> separated by a hyphen, such as mod-34535345df123fr-v3.</p>
              * 
              * <strong>example:</strong>
              * <p>mod-433aead756057101546eb5d50c1</p>
@@ -335,9 +367,9 @@ public class GetParameterSetResponseBody extends TeaModel {
             /**
              * <p>The resource type. Valid values:</p>
              * <ul>
-             * <li>Module: template.</li>
-             * <li>ModuleVersion: template version.</li>
-             * <li>Task: task.</li>
+             * <li>Module: Template.</li>
+             * <li>ModuleVersion: Template version.</li>
+             * <li>Task: Node.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -460,7 +492,7 @@ public class GetParameterSetResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The creation time in UTC, in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.</p>
+             * <p>The creation time, in UTC. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-01-30T02:14:16Z</p>
@@ -471,7 +503,7 @@ public class GetParameterSetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the parameter set.</p>
+             * <p>The parameter set description.</p>
              * 
              * <strong>example:</strong>
              * <p>This is parameterSet</p>
@@ -482,7 +514,7 @@ public class GetParameterSetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the parameter set.</p>
+             * <p>The parameter set name.</p>
              * 
              * <strong>example:</strong>
              * <p>demo</p>
@@ -504,7 +536,10 @@ public class GetParameterSetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The parameters in the parameter set.</p>
+             * <p>The parameter set content.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[]</p>
              */
             public Builder parameters(java.util.List<Parameters> parameters) {
                 this.parameters = parameters;
@@ -513,6 +548,9 @@ public class GetParameterSetResponseBody extends TeaModel {
 
             /**
              * <p>The association relationships.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[]</p>
              */
             public Builder relationList(java.util.List<RelationList> relationList) {
                 this.relationList = relationList;

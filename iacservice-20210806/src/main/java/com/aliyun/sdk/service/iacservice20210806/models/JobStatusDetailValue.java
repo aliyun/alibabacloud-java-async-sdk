@@ -93,10 +93,10 @@ public class JobStatusDetailValue extends TeaModel {
         } 
 
         /**
-         * <p>The remarks.</p>
+         * <p>The comment.</p>
          * 
          * <strong>example:</strong>
-         * <p>Remarks</p>
+         * <p>Comment</p>
          */
         public Builder comment(String comment) {
             this.comment = comment;

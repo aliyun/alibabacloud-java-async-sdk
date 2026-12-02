@@ -101,7 +101,7 @@ public class GetResourceTypeRequest extends Request {
         } 
 
         /**
-         * <p>The resource code used to retrieve detailed information about a specified resource type.</p>
+         * <p>The resource code used to retrieve the detailed information of a specified resource type.</p>
          * 
          * <strong>example:</strong>
          * <p>alicloud_vpc</p>
@@ -113,7 +113,7 @@ public class GetResourceTypeRequest extends Request {
         }
 
         /**
-         * <p>The language of the response. Valid values:</p>
+         * <p>The language in which the response is returned. Valid values:</p>
          * <ul>
          * <li>zh-CN: Chinese.</li>
          * <li>en-US: English.</li>

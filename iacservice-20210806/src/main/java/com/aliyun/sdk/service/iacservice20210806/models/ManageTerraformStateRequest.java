@@ -134,7 +134,7 @@ public class ManageTerraformStateRequest extends Request {
         } 
 
         /**
-         * <p>The modification action for the state file. Valid values:</p>
+         * <p>The action to modify the state file. Valid values:</p>
          * <ul>
          * <li>Import</li>
          * <li>StateRemove</li>
@@ -164,7 +164,7 @@ public class ManageTerraformStateRequest extends Request {
         }
 
         /**
-         * <p>The task identifier. For stack tasks, the format is &lt;$stackId&gt;:&lt;$deploymentName&gt;. For regular tasks, the format is &lt;$TaskId&gt;.</p>
+         * <p>The task identifier. For Stack tasks, the value is &lt;$stackId&gt;:&lt;$deploymentName&gt;. For Task tasks, the value is &lt;$TaskId&gt;.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -189,7 +189,7 @@ public class ManageTerraformStateRequest extends Request {
         }
 
         /**
-         * <p>The identifier of the resource in the Terraform template. For stack tasks, the format is &lt;$componetName&gt;:&lt;$resourceName&gt;. For regular tasks, the format is &lt;$resourceName&gt;.</p>
+         * <p>The identifier of the resource in the Terraform template. For Stack tasks, the value is &lt;$componetName&gt;:&lt;$resourceName&gt;. For Task tasks, the value is &lt;$resourceName&gt;.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -162,6 +162,9 @@ public class GenerateModuleRequest extends Request {
 
         /**
          * <p>The parameter set. Pass parameters in the key:value format, such as {&quot;vpc_name&quot;:&quot;vpc-test&quot;}.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;vpc_name&quot;:&quot;vpc-test&quot;}</p>
          */
         public Builder parameters(java.util.Map<String, ?> parameters) {
             this.putBodyParameter("parameters", parameters);
@@ -182,9 +185,9 @@ public class GenerateModuleRequest extends Request {
         }
 
         /**
-         * <p>The syntax. Valid values:</p>
+         * <p>The syntax.</p>
          * <ul>
-         * <li>hcl: Default value.</li>
+         * <li>hcl (default)</li>
          * </ul>
          * 
          * <strong>example:</strong>

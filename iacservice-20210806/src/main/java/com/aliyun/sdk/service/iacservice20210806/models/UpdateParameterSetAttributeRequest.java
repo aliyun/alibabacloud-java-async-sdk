@@ -103,7 +103,7 @@ public class UpdateParameterSetAttributeRequest extends Request {
         } 
 
         /**
-         * <p>The parameter set ID.</p>
+         * <p>The ID of the parameter set.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class UpdateParameterSetAttributeRequest extends Request {
         }
 
         /**
-         * <p>The description of the parameter set. Maximum length: 1024 characters.</p>
+         * <p>The description of the parameter set. The maximum length is 1,024 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>This is parameterSet</p>
@@ -128,7 +128,7 @@ public class UpdateParameterSetAttributeRequest extends Request {
         }
 
         /**
-         * <p>The name of the parameter set. Maximum length: 128 characters.</p>
+         * <p>The name of the parameter set. The maximum length is 128 characters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -141,7 +141,10 @@ public class UpdateParameterSetAttributeRequest extends Request {
         }
 
         /**
-         * <p>The parameter list.</p>
+         * <p>The list of parameters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;region&quot;:&quot;cn-hangzhou&quot;,&quot;vpcId&quot;:&quot;vpc-bp145sc90s26q0qbkfb6i&quot;,&quot;functionName&quot;:&quot;filemgr-cn-hangzhou-063fd4aead&quot;,&quot;mountPointsServerAddr&quot;:&quot;063fd4aead-dex50.cn-hangzhou.nas.aliyuncs.com&quot;}</p>
          */
         public Builder parameters(java.util.List<Parameters> parameters) {
             this.putBodyParameter("parameters", parameters);
@@ -163,6 +166,9 @@ public class UpdateParameterSetAttributeRequest extends Request {
      * <p>UpdateParameterSetAttributeRequest</p>
      */
     public static class Parameters extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("description")
+        private String description;
+
         @com.aliyun.core.annotation.NameInMap("name")
         private String name;
 
@@ -179,6 +185,7 @@ public class UpdateParameterSetAttributeRequest extends Request {
         private String value;
 
         private Parameters(Builder builder) {
+            this.description = builder.description;
             this.name = builder.name;
             this.secret = builder.secret;
             this.status = builder.status;
@@ -192,6 +199,13 @@ public class UpdateParameterSetAttributeRequest extends Request {
 
         public static Parameters create() {
             return builder().build();
+        }
+
+        /**
+         * @return description
+         */
+        public String getDescription() {
+            return this.description;
         }
 
         /**
@@ -230,6 +244,7 @@ public class UpdateParameterSetAttributeRequest extends Request {
         }
 
         public static final class Builder {
+            private String description; 
             private String name; 
             private Boolean secret; 
             private String status; 
@@ -240,6 +255,7 @@ public class UpdateParameterSetAttributeRequest extends Request {
             } 
 
             private Builder(Parameters model) {
+                this.description = model.description;
                 this.name = model.name;
                 this.secret = model.secret;
                 this.status = model.status;
@@ -248,7 +264,18 @@ public class UpdateParameterSetAttributeRequest extends Request {
             } 
 
             /**
-             * <p>The parameter name.</p>
+             * <p>The description of the parameter.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>workspace api monitor update test</p>
+             */
+            public Builder description(String description) {
+                this.description = description;
+                return this;
+            }
+
+            /**
+             * <p>The name of the parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>region</p>
@@ -259,7 +286,7 @@ public class UpdateParameterSetAttributeRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether the parameter is a secret parameter. Secret parameters are hidden in API responses and console displays, and are stored with encryption.</p>
+             * <p>Specifies whether the parameter is a secret parameter. Secret parameters are hidden in API responses and the console, and are stored in an encrypted manner.</p>
              */
             public Builder secret(Boolean secret) {
                 this.secret = secret;
@@ -267,9 +294,11 @@ public class UpdateParameterSetAttributeRequest extends Request {
             }
 
             /**
-             * <p>The parameter set status. Valid values: </p>
-             * <p>HAS_VALUE (default): Defines a specific value. </p>
-             * <p>EXPLICIT_NULL: Explicitly set to null.</p>
+             * <p>The status of the parameter. Valid values:</p>
+             * <ul>
+             * <li>HAS_VALUE: A specific value is defined. This is the default value.</li>
+             * <li>EXPLICIT_NULL: The value is explicitly set to null.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>HAS_VALUE</p>
@@ -280,7 +309,7 @@ public class UpdateParameterSetAttributeRequest extends Request {
             }
 
             /**
-             * <p>The parameter type (string/number/bool/map(string)/list(string)).</p>
+             * <p>The type of the parameter. Valid values: string, number, bool, map(string), and list(string).</p>
              * 
              * <strong>example:</strong>
              * <p>string</p>
@@ -291,7 +320,7 @@ public class UpdateParameterSetAttributeRequest extends Request {
             }
 
             /**
-             * <p>The parameter value. Use JSON for complex types.</p>
+             * <p>The value of the parameter. For complex types, use a JSON string.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-zhangjiakou</p>

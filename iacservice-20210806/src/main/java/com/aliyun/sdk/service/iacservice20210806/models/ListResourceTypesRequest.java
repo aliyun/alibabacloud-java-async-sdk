@@ -200,7 +200,7 @@ public class ListResourceTypesRequest extends Request {
         } 
 
         /**
-         * <p>The language of the response. Valid values:</p>
+         * <p>The language in which results are returned. Valid values:</p>
          * <ul>
          * <li>zh-CN: Chinese.</li>
          * <li>en-US: English.</li>
@@ -217,7 +217,7 @@ public class ListResourceTypesRequest extends Request {
         }
 
         /**
-         * <p>The keyword for searching resource code or name. Fuzzy match is supported.</p>
+         * <p>The keyword used to search for resource codes or names. Fuzzy match is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc</p>
@@ -267,8 +267,8 @@ public class ListResourceTypesRequest extends Request {
         /**
          * <p>The order in which resource types are returned. Valid values:</p>
          * <ul>
-         * <li>Normal (default): returned in normal order.</li>
-         * <li>Top: returned in order of popular access.</li>
+         * <li>Normal: Returns resource types in the default order.</li>
+         * <li>Top: Returns resource types sorted by access popularity.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -281,10 +281,10 @@ public class ListResourceTypesRequest extends Request {
         }
 
         /**
-         * <p>The status list for filtering. Valid values:</p>
+         * <p>The list of statuses used to filter resources. Valid values:</p>
          * <ul>
-         * <li>Available</li>
-         * <li>Deprecated</li>
+         * <li>Available: Available.</li>
+         * <li>Deprecated: Deprecated.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -297,7 +297,7 @@ public class ListResourceTypesRequest extends Request {
         }
 
         /**
-         * <p>The product subcategory in Terraform.</p>
+         * <p>The subcategory of the product in Terraform.</p>
          * 
          * <strong>example:</strong>
          * <p>compute</p>

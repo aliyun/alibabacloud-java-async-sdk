@@ -1,3 +1,6 @@
+2026-12-02 Version: 2.0.23
+- Generated java-async 2021-08-06 for IaCService.
+
 2026-11-10 Version: 2.0.22
 - Generated java-async 2021-08-06 for IaCService.
 

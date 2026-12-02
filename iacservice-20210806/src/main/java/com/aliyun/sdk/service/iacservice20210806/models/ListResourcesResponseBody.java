@@ -125,7 +125,7 @@ public class ListResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.</p>
+         * <p>The number of entries to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -579,7 +579,7 @@ public class ListResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ARN of the resource.</p>
+             * <p>The resource ARN.</p>
              * 
              * <strong>example:</strong>
              * <p>acs:vpc:cn-hangzhou:12345:test</p>

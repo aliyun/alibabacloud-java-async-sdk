@@ -67,7 +67,7 @@ public class CreateDetectConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Drift detection configuration ID</p>
+         * <p>The ID of the drift detection configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>dc-xxxx</p>
@@ -78,7 +78,7 @@ public class CreateDetectConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>request ID</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>String</p>

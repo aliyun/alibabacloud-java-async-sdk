@@ -131,7 +131,7 @@ public class ListResourcesRequest extends Request {
         }
 
         /**
-         * <p>The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.</p>
+         * <p>The number of entries to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -147,7 +147,7 @@ public class ListResourcesRequest extends Request {
          * <ul>
          * <li><p>ExportTaskId: The resource export ID.</p>
          * </li>
-         * <li><p>TaskId: The ID of the module execution task.</p>
+         * <li><p>TaskId: The module execution task ID.</p>
          * </li>
          * <li><p>StatePath: The OSS address where the resource state is stored.</p>
          * </li>

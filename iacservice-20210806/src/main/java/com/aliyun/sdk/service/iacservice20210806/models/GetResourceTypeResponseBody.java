@@ -78,7 +78,7 @@ public class GetResourceTypeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The detailed information about the resource type.</p>
+         * <p>The detailed information of the resource type.</p>
          */
         public Builder resourceType(ResourceType resourceType) {
             this.resourceType = resourceType;
@@ -192,7 +192,7 @@ public class GetResourceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operation type. Valid values: Write, Read.</p>
+             * <p>The operation type. Valid values: Write and Read.</p>
              * 
              * <strong>example:</strong>
              * <p>Write</p>
@@ -488,7 +488,7 @@ public class GetResourceTypeResponseBody extends TeaModel {
              * <p>The product name.</p>
              * 
              * <strong>example:</strong>
-             * <p>专有网络VPC</p>
+             * <p>Virtual Private Cloud (VPC)</p>
              */
             public Builder productName(String productName) {
                 this.productName = productName;
@@ -540,7 +540,7 @@ public class GetResourceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud resource type, in the format of ALIYUN::<cloud service>::<resource type>.</p>
+             * <p>The Alibaba Cloud resource type, in the format of ALIYUN::<Cloud product>::<Resource type>.</p>
              * 
              * <strong>example:</strong>
              * <p>ALIYUN::VPC::VPC</p>
@@ -584,7 +584,7 @@ public class GetResourceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether export is supported.</p>
+             * <p>Specifies whether export is supported.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -620,7 +620,7 @@ public class GetResourceTypeResponseBody extends TeaModel {
              * <p>The title.</p>
              * 
              * <strong>example:</strong>
-             * <p>路由表</p>
+             * <p>Route table</p>
              */
             public Builder title(String title) {
                 this.title = title;

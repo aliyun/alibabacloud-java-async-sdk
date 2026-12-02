@@ -80,7 +80,7 @@ public class ListDetectConfigRelationsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>List of associations</p>
+         * <p>The list of associations.</p>
          */
         public Builder detectConfigRelations(java.util.List<DetectConfigRelations> detectConfigRelations) {
             this.detectConfigRelations = detectConfigRelations;
@@ -88,7 +88,7 @@ public class ListDetectConfigRelationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>ID of the request</p>
+         * <p>Id of the request</p>
          * 
          * <strong>example:</strong>
          * <p>0D797DC3-FF04-5C21-81EB-XXXXXXXXX</p>
@@ -99,7 +99,7 @@ public class ListDetectConfigRelationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Total number of records.</p>
+         * <p>The total number of records.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -220,7 +220,7 @@ public class ListDetectConfigRelationsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Association time</p>
+             * <p>The time when the association was created. The time follows the ISO 8601 standard and includes a UTC time zone offset. The format is YYYY-MM-DDTHH:mm:ss.SSS+00:00.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-04-08T08:53:07.000+00:00</p>
@@ -231,7 +231,7 @@ public class ListDetectConfigRelationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Drift detection configuration ID</p>
+             * <p>The ID of the drift detection configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>dc-xxxx</p>
@@ -242,7 +242,7 @@ public class ListDetectConfigRelationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Whether enabled</p>
+             * <p>Indicates whether the association is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -253,7 +253,7 @@ public class ListDetectConfigRelationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Target ID. StackId or TaskId</p>
+             * <p>The ID of the associated target. The value is a stack ID or a task ID.</p>
              * 
              * <strong>example:</strong>
              * <p>stack-xxxx</p>
@@ -264,7 +264,7 @@ public class ListDetectConfigRelationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Target name</p>
+             * <p>The name of the associated target.</p>
              * 
              * <strong>example:</strong>
              * <p>stack-name-xxx</p>
@@ -275,9 +275,9 @@ public class ListDetectConfigRelationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Target type  </p>
+             * <p>The type of the associated target. Valid values:</p>
              * <ul>
-             * <li>Task: orchestration job  </li>
+             * <li>Task: orchestration task</li>
              * <li>Stack: resource stack</li>
              * </ul>
              * 
