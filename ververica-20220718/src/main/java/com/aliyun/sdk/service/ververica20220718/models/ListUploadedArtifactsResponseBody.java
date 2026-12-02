@@ -127,7 +127,7 @@ public class ListUploadedArtifactsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The business error code. This field is not empty when success is false and is empty when success is true.</p>
+         * <p>The error code. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.</p>
          * 
          * <strong>example:</strong>
          * <p>990301</p>
@@ -138,10 +138,10 @@ public class ListUploadedArtifactsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The business error message. This field is not empty when success is false and is empty when success is true.</p>
+         * <p>The error message. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.</p>
          * 
          * <strong>example:</strong>
-         * <p>File not found</p>
+         * <p>The file does not exist</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -149,7 +149,7 @@ public class ListUploadedArtifactsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The business status code, which is always 200. Use the success field to determine whether the request is successful.</p>
+         * <p>The business status code, which is always 200. The success parameter indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>

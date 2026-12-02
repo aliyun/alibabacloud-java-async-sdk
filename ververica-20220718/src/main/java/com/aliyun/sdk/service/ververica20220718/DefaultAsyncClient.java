@@ -127,6 +127,30 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Creates a custom role in a specified project workspace and specifies the directly granted and denied permissions.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * @param request the request parameters of CreateCustomRole  CreateCustomRoleRequest
+     * @return CreateCustomRoleResponse
+     */
+    @Override
+    public CompletableFuture<CreateCustomRoleResponse> createCustomRole(CreateCustomRoleRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateCustomRole").setMethod(HttpMethod.POST).setPathRegex("/gateway/v2/namespaces/{namespace}/rbac/custom-role/full").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateCustomRoleResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateCustomRoleResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Creates a deployed job.</p>
      * <blockquote>
      * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend installing and using the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official platform skill</a>. If you integrate the OpenAPI client to make direct calls, append the <code>AlibabaCloud-Agent-Skills/custom</code> identifier to the <code>User-Agent</code> request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
@@ -424,6 +448,30 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Deletes a specified custom role.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * @param request the request parameters of DeleteCustomRole  DeleteCustomRoleRequest
+     * @return DeleteCustomRoleResponse
+     */
+    @Override
+    public CompletableFuture<DeleteCustomRoleResponse> deleteCustomRole(DeleteCustomRoleRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteCustomRole").setMethod(HttpMethod.DELETE).setPathRegex("/gateway/v2/namespaces/{namespace}/rbac/custom-role/{roleId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteCustomRoleResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteCustomRoleResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Deletes a deployed job by job ID.</p>
      * <blockquote>
      * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the API directly, include the <code>AlibabaCloud-Agent-Skills/custom</code> identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.</p>
@@ -559,6 +607,30 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<DeleteJobResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>You can call DeleteLatestJob to delete the information about the most recently started non-running job instance of a deployment.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent invocation scenarios.</p>
+     * </blockquote>
+     * 
+     * @param request the request parameters of DeleteLatestJob  DeleteLatestJobRequest
+     * @return DeleteLatestJobResponse
+     */
+    @Override
+    public CompletableFuture<DeleteLatestJobResponse> deleteLatestJob(DeleteLatestJobRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteLatestJob").setMethod(HttpMethod.DELETE).setPathRegex("/api/v2/namespaces/{namespace}/deployments/{deploymentId}/latest-job").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteLatestJobResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteLatestJobResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -773,6 +845,30 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Queries the details of a specified custom role, including the effective permission view.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * @param request the request parameters of DescribeCustomRole  DescribeCustomRoleRequest
+     * @return DescribeCustomRoleResponse
+     */
+    @Override
+    public CompletableFuture<DescribeCustomRoleResponse> describeCustomRole(DescribeCustomRoleRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DescribeCustomRole").setMethod(HttpMethod.GET).setPathRegex("/gateway/v2/namespaces/{namespace}/rbac/custom-role/{roleId}/full").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeCustomRoleResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DescribeCustomRoleResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Executes metadata-related SQL statements. Only DDL and DML statements are supported. DQL statements are not supported.</p>
      * <blockquote>
      * <p><strong>AI/Agent invocation guidelines</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the API directly, include the <code>AlibabaCloud-Agent-Skills/custom</code> identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
@@ -790,6 +886,30 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ExecuteSqlStatementResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Fetches the latest data from a remote Git repository to the local repository without merging changes, and returns whether the remote repository has updates and its latest commit ID.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or code agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.</p>
+     * </blockquote>
+     * 
+     * @param request the request parameters of FetchGit  FetchGitRequest
+     * @return FetchGitResponse
+     */
+    @Override
+    public CompletableFuture<FetchGitResponse> fetchGit(FetchGitRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("FetchGit").setMethod(HttpMethod.POST).setPathRegex("/api/v2/namespaces/{namespace}/git-operations/fetch").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(FetchGitResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<FetchGitResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -878,6 +998,27 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GenerateResourcePlanWithFlinkConfAsyncResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>查询指定 AI Function 任务的执行状态和结果。success 表示本次查询是否成功，函数是否执行成功以 data.status 为准。</p>
+     * 
+     * @param request the request parameters of GetAiFunctionResult  GetAiFunctionResultRequest
+     * @return GetAiFunctionResultResponse
+     */
+    @Override
+    public CompletableFuture<GetAiFunctionResultResponse> getAiFunctionResult(GetAiFunctionResultRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetAiFunctionResult").setMethod(HttpMethod.GET).setPathRegex("/api/v2/namespaces/{namespace}/aifunction/{functionName}/results/{requestId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAiFunctionResultResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAiFunctionResultResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1209,6 +1350,54 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Queries the differences between the local draft of a project workspace and the remote Git repository asynchronously. Returns an asynchronous ticket ID. You can call GetGitStatusResult to query the differences.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
+     * </blockquote>
+     * 
+     * @param request the request parameters of GetGitStatusAsync  GetGitStatusAsyncRequest
+     * @return GetGitStatusAsyncResponse
+     */
+    @Override
+    public CompletableFuture<GetGitStatusAsyncResponse> getGitStatusAsync(GetGitStatusAsyncRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetGitStatusAsync").setMethod(HttpMethod.POST).setPathRegex("/api/v2/namespaces/{namespace}/git-operations/async-status").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetGitStatusAsyncResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetGitStatusAsyncResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the repository diff status by asynchronous ticket ID and returns the ticket status, query success status, and file diff details grouped by diff type (ADD, MODIFY, DELETE, RENAME, or COPY).</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this API operation in automated scenarios such as AI assistants or code agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official platform-encapsulated skill</a>. If you integrate the OpenAPI client to call the operation directly, include the <code>AlibabaCloud-Agent-Skills/custom</code> identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
+     * </blockquote>
+     * 
+     * @param request the request parameters of GetGitStatusResult  GetGitStatusResultRequest
+     * @return GetGitStatusResultResponse
+     */
+    @Override
+    public CompletableFuture<GetGitStatusResultResponse> getGitStatusResult(GetGitStatusResultRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetGitStatusResult").setMethod(HttpMethod.GET).setPathRegex("/api/v2/namespaces/{namespace}/git-operations/async-status/tickets/{ticketId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetGitStatusResultResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetGitStatusResultResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Retrieves the result of a dynamic update for a job.</p>
      * <blockquote>
      * <p><strong>AI/Agent invocation guidelines</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official platform-encapsulated skill</a>. If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.</p>
@@ -1274,6 +1463,31 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GetJobDiagnosisResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves the details of the most recently started job instance for a deployment.
+     * You only need to pass the deployment ID (deploymentId) to locate the target instance. Each time a deployment is started, a new instance ID (jobId) is generated while the deployment ID remains unchanged. The instance operated by this API is the most recently started instance of the deployment at the time of the request. If the deployment has not started any instance, a business error indicating that the instance does not exist is returned.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">officially packaged skill of the platform</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent of the request header. This helps the platform continuously improve support for AI/Agent invocation scenarios.</p>
+     * </blockquote>
+     * 
+     * @param request the request parameters of GetLatestJob  GetLatestJobRequest
+     * @return GetLatestJobResponse
+     */
+    @Override
+    public CompletableFuture<GetLatestJobResponse> getLatestJob(GetLatestJobRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetLatestJob").setMethod(HttpMethod.GET).setPathRegex("/api/v2/namespaces/{namespace}/deployments/{deploymentId}/latest-job").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetLatestJobResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetLatestJobResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1400,6 +1614,26 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>After you call this operation to obtain the preSignedUrl (a one-time upload URL with temporary authentication) and the jarUrl (the storage path of the uploaded file for references in job definitions), use an HTTP PUT request to directly upload a local file to the preSignedUrl. The request does not require an AccessKey.
+     * Core Java SDK example (you can use any HTTP client for the upload. Apache HttpClient is used in this example):</p>
+     * <pre><code class="language-java">// Step 1: Obtain the pre-signed upload URL and the file storage path.
+     * GetPreSignedUrlForPutObjectResponse response = client.getPreSignedUrlForPutObjectWithOptions(
+     *     &quot;&lt;namespace&gt;&quot;,
+     *     new GetPreSignedUrlForPutObjectRequest().setFileName(&quot;&lt;fileName&gt;&quot;),
+     *     new GetPreSignedUrlForPutObjectHeaders().setWorkspace(&quot;&lt;workspace&gt;&quot;),
+     *     new RuntimeOptions());
+     * String preSignedUrl = response.getBody().getData().getPreSignedUrl();
+     * String jarUrl = response.getBody().getData().getJarUrl();
+     * // Step 2: Directly upload the local file to the pre-signed URL.
+     * try (CloseableHttpClient httpClient = HttpClients.createDefault()) {
+     *     HttpPut putRequest = new HttpPut(preSignedUrl);
+     *     putRequest.setEntity(new FileEntity(new File(&quot;&lt;localFilePath&gt;&quot;)));
+     *     httpClient.execute(putRequest);
+     * }
+     * // After the upload is complete, use the jarUrl to reference the file.
+     * </code></pre>
+     * 
      * @param request the request parameters of GetPreSignedUrlForPutObject  GetPreSignedUrlForPutObjectRequest
      * @return GetPreSignedUrlForPutObjectResponse
      */
@@ -1412,6 +1646,78 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GetPreSignedUrlForPutObjectResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the result of a pull operation by asynchronous ticket ID. The response includes the ticket status, pull success status, list of conflicting files, latest repository commit ID, and fault information encountered when applying changes to the draft.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invoke guide</strong>: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official platform encapsulation skill</a>. If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
+     * </blockquote>
+     * 
+     * @param request the request parameters of GetPullGitResult  GetPullGitResultRequest
+     * @return GetPullGitResultResponse
+     */
+    @Override
+    public CompletableFuture<GetPullGitResultResponse> getPullGitResult(GetPullGitResultRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetPullGitResult").setMethod(HttpMethod.GET).setPathRegex("/api/v2/namespaces/{namespace}/git-operations/async-pull/tickets/{ticketId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetPullGitResultResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetPullGitResultResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the result of a push operation by using an asynchronous ticket ID, and returns the ticket status, whether the push is successful, the operation information, and the latest commit ID after the push is completed.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * @param request the request parameters of GetPushGitResult  GetPushGitResultRequest
+     * @return GetPushGitResultResponse
+     */
+    @Override
+    public CompletableFuture<GetPushGitResultResponse> getPushGitResult(GetPushGitResultRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetPushGitResult").setMethod(HttpMethod.GET).setPathRegex("/api/v2/namespaces/{namespace}/git-operations/async-push/tickets/{ticketId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetPushGitResultResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetPushGitResultResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the result of a conflict resolution operation by using an asynchronous ticket ID, and returns the ticket status, whether the resolution is successful, operation information, and the fault messages when applying changes to the draft.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invoke guide</strong>: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill encapsulation provided by the platform</a>. If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
+     * </blockquote>
+     * 
+     * @param request the request parameters of GetResolveGitConflictResult  GetResolveGitConflictResultRequest
+     * @return GetResolveGitConflictResultResponse
+     */
+    @Override
+    public CompletableFuture<GetResolveGitConflictResultResponse> getResolveGitConflictResult(GetResolveGitConflictResultRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetResolveGitConflictResult").setMethod(HttpMethod.GET).setPathRegex("/api/v2/namespaces/{namespace}/git-operations/async-resolve-conflict/tickets/{ticketId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetResolveGitConflictResultResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetResolveGitConflictResultResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1580,6 +1886,27 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>每次提交创建一个新请求，重试不幂等。错误码 023708 表示提交结果未知，可使用返回的 data.requestId 与 data.dt 轮询查询；立即查询不到不代表写入失败。</p>
+     * 
+     * @param request the request parameters of InvokeAiFunctionAsync  InvokeAiFunctionAsyncRequest
+     * @return InvokeAiFunctionAsyncResponse
+     */
+    @Override
+    public CompletableFuture<InvokeAiFunctionAsyncResponse> invokeAiFunctionAsync(InvokeAiFunctionAsyncRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("InvokeAiFunctionAsync").setMethod(HttpMethod.POST).setPathRegex("/api/v2/namespaces/{namespace}/aifunction/{functionName}/async-invoke").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(InvokeAiFunctionAsyncResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<InvokeAiFunctionAsyncResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of ListAutopilotTuningHistories  ListAutopilotTuningHistoriesRequest
      * @return ListAutopilotTuningHistoriesResponse
      */
@@ -1616,6 +1943,30 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ListCustomConnectorsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves a list of custom roles in the specified project, excluding permission information.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this API in automated scenarios such as AI assistants or code agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
+     * </blockquote>
+     * 
+     * @param request the request parameters of ListCustomRoles  ListCustomRolesRequest
+     * @return ListCustomRolesResponse
+     */
+    @Override
+    public CompletableFuture<ListCustomRolesResponse> listCustomRoles(ListCustomRolesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListCustomRoles").setMethod(HttpMethod.GET).setPathRegex("/gateway/v2/namespaces/{namespace}/rbac/custom-role").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListCustomRolesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListCustomRolesResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1809,6 +2160,30 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Retrieves the list of all active access policy items in the current workspace.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invoke guide</strong>: If you invoke this API in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill encapsulation provided by the platform</a>. If you integrate the OpenAPI client and invoke the API directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * @param request the request parameters of ListPolicies  ListPoliciesRequest
+     * @return ListPoliciesResponse
+     */
+    @Override
+    public CompletableFuture<ListPoliciesResponse> listPolicies(ListPoliciesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListPolicies").setMethod(HttpMethod.GET).setPathRegex("/gateway/v2/rbac/policies").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListPoliciesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListPoliciesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Retrieves a list of job snapshots.</p>
      * <blockquote>
      * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">officially encapsulated skill of the platform</a>. If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.</p>
@@ -1892,6 +2267,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of ListSqlFiles  ListSqlFilesRequest
+     * @return ListSqlFilesResponse
+     */
+    @Override
+    public CompletableFuture<ListSqlFilesResponse> listSqlFiles(ListSqlFilesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListSqlFiles").setMethod(HttpMethod.GET).setPathRegex("/api/v2/namespaces/{namespace}/sql-file").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListSqlFilesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListSqlFilesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of ListUploadedArtifacts  ListUploadedArtifactsRequest
      * @return ListUploadedArtifactsResponse
      */
@@ -1928,6 +2321,54 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ListVariablesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Pulls the latest changes from a remote Git repository asynchronously and merges them with local draft changes. Returns an asynchronous ticket ID. You can call GetPullGitResult to query the pull result.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * @param request the request parameters of PullGitAsync  PullGitAsyncRequest
+     * @return PullGitAsyncResponse
+     */
+    @Override
+    public CompletableFuture<PullGitAsyncResponse> pullGitAsync(PullGitAsyncRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("PullGitAsync").setMethod(HttpMethod.POST).setPathRegex("/api/v2/namespaces/{namespace}/git-operations/async-pull").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(PullGitAsyncResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<PullGitAsyncResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Pushes local draft changes of a project workspace to a remote Git repository asynchronously with a specified commit message, and returns an asynchronous ticket ID. You can call GetPushGitResult to query the push result.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
+     * </blockquote>
+     * 
+     * @param request the request parameters of PushGitAsync  PushGitAsyncRequest
+     * @return PushGitAsyncResponse
+     */
+    @Override
+    public CompletableFuture<PushGitAsyncResponse> pushGitAsync(PushGitAsyncRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("PushGitAsync").setMethod(HttpMethod.POST).setPathRegex("/api/v2/namespaces/{namespace}/git-operations/async-push").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(PushGitAsyncResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<PushGitAsyncResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1976,6 +2417,30 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<RegisterUdfFunctionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Submits the resolved content of conflicting files and asynchronously pulls remote changes. Returns an asynchronous ticket ID that can be used to query the result by calling GetResolveGitConflictResult.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official platform-encapsulated skill</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * @param request the request parameters of ResolveGitConflictAsync  ResolveGitConflictAsyncRequest
+     * @return ResolveGitConflictAsyncResponse
+     */
+    @Override
+    public CompletableFuture<ResolveGitConflictAsyncResponse> resolveGitConflictAsync(ResolveGitConflictAsyncRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ResolveGitConflictAsync").setMethod(HttpMethod.POST).setPathRegex("/api/v2/namespaces/{namespace}/git-operations/async-resolve-conflict").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ResolveGitConflictAsyncResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ResolveGitConflictAsyncResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -2110,6 +2575,31 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Stops the most recently started job instance of a deployment.
+     * You only need to pass the deployment ID (deploymentId) to locate the target instance. Each time a deployment is started, a new instance ID (jobId) is generated, while the deployment ID remains unchanged. The instance operated by this API is the most recently started instance of the deployment at the time of the request. The stop behavior is exactly the same as calling StopJob with the instance ID (jobId).</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official platform skill</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent invocation scenarios.</p>
+     * </blockquote>
+     * 
+     * @param request the request parameters of StopLatestJob  StopLatestJobRequest
+     * @return StopLatestJobResponse
+     */
+    @Override
+    public CompletableFuture<StopLatestJobResponse> stopLatestJob(StopLatestJobRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("StopLatestJob").setMethod(HttpMethod.POST).setPathRegex("/api/v2/namespaces/{namespace}/deployments/{deploymentId}/latest-job/stop").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(StopLatestJobResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<StopLatestJobResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Stops a session cluster.</p>
      * <blockquote>
      * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill encapsulated by the platform</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
@@ -2205,6 +2695,30 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<UpdateAutopilotPolicyResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Updates the description of a specified custom role and its directly granted and denied permissions.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official platform-encapsulated skill</a>. If you integrate the OpenAPI client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * @param request the request parameters of UpdateCustomRole  UpdateCustomRoleRequest
+     * @return UpdateCustomRoleResponse
+     */
+    @Override
+    public CompletableFuture<UpdateCustomRoleResponse> updateCustomRole(UpdateCustomRoleRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateCustomRole").setMethod(HttpMethod.PUT).setPathRegex("/gateway/v2/namespaces/{namespace}/rbac/custom-role/{roleId}/full").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateCustomRoleResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateCustomRoleResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

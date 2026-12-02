@@ -90,7 +90,7 @@ public class GetPreSignedUrlForPutObjectRequest extends Request {
         } 
 
         /**
-         * <p>The namespace name.</p>
+         * <p>The name of the namespace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

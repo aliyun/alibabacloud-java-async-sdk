@@ -119,7 +119,7 @@ public class GetPreSignedUrlForPutObjectResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The file upload URL.</p>
+         * <p>The information about the file upload URL.</p>
          */
         public Builder data(GetPreSignedUrlForObjectResult data) {
             this.data = data;
@@ -127,7 +127,7 @@ public class GetPreSignedUrlForPutObjectResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The business error code. This parameter is not empty when success is false, and is empty when success is true.</p>
+         * <p>The error code. This parameter is not empty if success is false, and is empty if success is true.</p>
          * 
          * <strong>example:</strong>
          * <p>990301</p>
@@ -138,7 +138,7 @@ public class GetPreSignedUrlForPutObjectResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The business error message. This parameter is not empty when success is false, and is empty when success is true.</p>
+         * <p>The error message. This parameter is not empty if success is false, and is empty if success is true.</p>
          * 
          * <strong>example:</strong>
          * <p>The file does not exist</p>
@@ -149,7 +149,7 @@ public class GetPreSignedUrlForPutObjectResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The business status code, which is always 200. The success parameter indicates whether the request is successful.</p>
+         * <p>The HTTP status code. The value is always 200. Use the success parameter to check whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
