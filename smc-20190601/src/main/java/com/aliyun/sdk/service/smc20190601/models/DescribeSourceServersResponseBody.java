@@ -106,7 +106,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The page number.</p>
+         * <p>The page number of the migration source list.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -117,7 +117,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries returned on each page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -139,7 +139,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the migration source.</p>
+         * SourceServers.
          */
         public Builder sourceServers(SourceServers sourceServers) {
             this.sourceServers = sourceServers;
@@ -147,7 +147,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of migration sources returned.</p>
+         * <p>The total number of migration sources.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -255,10 +255,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether block replication is enabled for the data disk partition.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * CanBlock.
              */
             public Builder canBlock(Boolean canBlock) {
                 this.canBlock = canBlock;
@@ -266,10 +263,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The device ID of the data disk partition.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1_0</p>
+             * Device.
              */
             public Builder device(String device) {
                 this.device = device;
@@ -277,10 +271,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the data disk partition must be selected.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * Need.
              */
             public Builder need(Boolean need) {
                 this.need = need;
@@ -288,10 +279,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The path of the data disk partition.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>/home/data</p>
+             * Path.
              */
             public Builder path(String path) {
                 this.path = path;
@@ -299,10 +287,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the data disk partition. Unit: bytes.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>21474836480</p>
+             * SizeBytes.
              */
             public Builder sizeBytes(Long sizeBytes) {
                 this.sizeBytes = sizeBytes;
@@ -449,10 +434,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The index number of the data disk.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * Index.
              */
             public Builder index(Integer index) {
                 this.index = index;
@@ -460,7 +442,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the data disk partition.</p>
+             * Parts.
              */
             public Builder parts(Parts parts) {
                 this.parts = parts;
@@ -468,10 +450,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The path of data disk N.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>/home/data</p>
+             * Path.
              */
             public Builder path(String path) {
                 this.path = path;
@@ -479,10 +458,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of data disk N. Unit: GiB.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>20</p>
+             * Size.
              */
             public Builder size(Integer size) {
                 this.size = size;
@@ -629,14 +605,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Whether block replication is enabled for the data disk partition. Valid values:</p>
-             * <ul>
-             * <li>true: Block replication is enabled for the data disk partition.</li>
-             * <li>false: Block replication is disabled for the data disk partition.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * CanBlock.
              */
             public Builder canBlock(Boolean canBlock) {
                 this.canBlock = canBlock;
@@ -644,10 +613,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The path of the data disk partition.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>/home/data</p>
+             * Path.
              */
             public Builder path(String path) {
                 this.path = path;
@@ -655,10 +621,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the data disk partition. Unit: bytes.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>21474836480</p>
+             * SizeBytes.
              */
             public Builder sizeBytes(Long sizeBytes) {
                 this.sizeBytes = sizeBytes;
@@ -666,15 +629,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the data disk partition. Valid values:</p>
-             * <ul>
-             * <li>Normal: normal partition.</li>
-             * <li>System: system partition.</li>
-             * <li>Boot: boot partition.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Normal</p>
+             * Type.
              */
             public Builder type(String type) {
                 this.type = type;
@@ -808,10 +763,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The start offset of the first partition of the data disk. Unit: bytes.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1024</p>
+             * Offset.
              */
             public Builder offset(Long offset) {
                 this.offset = offset;
@@ -819,7 +771,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the data disk partition.</p>
+             * Parts.
              */
             public Builder parts(DataParts parts) {
                 this.parts = parts;
@@ -827,10 +779,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data disk size of the migration source. Unit: GiB.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>80</p>
+             * Size.
              */
             public Builder size(Integer size) {
                 this.size = size;
@@ -977,14 +926,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether block replication is enabled for the system disk partition. Valid values:</p>
-             * <ul>
-             * <li>true: Block replication is enabled for the system disk partition.</li>
-             * <li>false: Block replication is disabled for the system disk partition.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * CanBlock.
              */
             public Builder canBlock(Boolean canBlock) {
                 this.canBlock = canBlock;
@@ -992,10 +934,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The path of the system disk partition.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>/home/data</p>
+             * Path.
              */
             public Builder path(String path) {
                 this.path = path;
@@ -1003,10 +942,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the system disk partition. Unit: bytes.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>21474836480</p>
+             * SizeBytes.
              */
             public Builder sizeBytes(Long sizeBytes) {
                 this.sizeBytes = sizeBytes;
@@ -1014,15 +950,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the system disk partition. Valid values:</p>
-             * <ul>
-             * <li>Normal: normal partition.</li>
-             * <li>System: system partition.</li>
-             * <li>Boot: boot partition.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Normal</p>
+             * Type.
              */
             public Builder type(String type) {
                 this.type = type;
@@ -1156,10 +1084,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The start offset of the first partition of the system disk. Unit: bytes.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1024</p>
+             * Offset.
              */
             public Builder offset(Long offset) {
                 this.offset = offset;
@@ -1167,7 +1092,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the system disk partition.</p>
+             * Parts.
              */
             public Builder parts(SystemParts parts) {
                 this.parts = parts;
@@ -1175,13 +1100,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the source system disk. Unit: GiB. Valid values: 20 to 32768.</p>
-             * <blockquote>
-             * <p> The parameter value must be greater than the actual used space of the data disk on the source server. For example, if the size of the source disk is 500 GiB but the actual used space is 100 GiB, you must set this parameter to a value greater than 100 GiB.</p>
-             * </blockquote>
-             * 
-             * <strong>example:</strong>
-             * <p>100</p>
+             * Size.
              */
             public Builder size(Integer size) {
                 this.size = size;
@@ -1248,7 +1167,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of data disk information.</p>
+             * Data.
              */
             public Builder data(DisksData data) {
                 this.data = data;
@@ -1256,7 +1175,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the system disk.</p>
+             * System.
              */
             public Builder system(System system) {
                 this.system = system;
@@ -1362,10 +1281,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether block replication is enabled for the system disk partition.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * CanBlock.
              */
             public Builder canBlock(Boolean canBlock) {
                 this.canBlock = canBlock;
@@ -1373,10 +1289,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The device ID of the system disk partition.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0_0</p>
+             * Device.
              */
             public Builder device(String device) {
                 this.device = device;
@@ -1384,10 +1297,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the system disk partition must be selected.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * Need.
              */
             public Builder need(Boolean need) {
                 this.need = need;
@@ -1395,10 +1305,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The path of the system disk partition.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>/boot</p>
+             * Path.
              */
             public Builder path(String path) {
                 this.path = path;
@@ -1406,10 +1313,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the system disk partition. Unit: bytes.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>254803968</p>
+             * SizeBytes.
              */
             public Builder sizeBytes(Long sizeBytes) {
                 this.sizeBytes = sizeBytes;
@@ -1530,11 +1434,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The key of tag N that is attached to the SMC resource. Valid values of N: 1 to 20.</p>
-             * <p>You cannot specify an empty string as a tag key. The tag key can be up to 64 characters in length and cannot contain http:// or https://. The tag key cannot start with acs: or aliyun.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>TestKey</p>
+             * Key.
              */
             public Builder key(String key) {
                 this.key = key;
@@ -1542,11 +1442,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of tag N that is attached to the SMC resource. Valid values of N: 1 to 20.</p>
-             * <p>The tag key can be an empty string. The tag value can be up to 64 characters in length and cannot contain http:// or https://.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>TestValue</p>
+             * Value.
              */
             public Builder value(String value) {
                 this.value = value;
@@ -1927,10 +1823,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The version number of the SMC client.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1.5.2.3</p>
+             * AgentVersion.
              */
             public Builder agentVersion(String agentVersion) {
                 this.agentVersion = agentVersion;
@@ -1938,10 +1831,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The system architecture of the migration source.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>x86_64</p>
+             * Architecture.
              */
             public Builder architecture(String architecture) {
                 this.architecture = architecture;
@@ -1949,10 +1839,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the migration source was created.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2019-06-27T02:58:09Z</p>
+             * CreationTime.
              */
             public Builder creationTime(String creationTime) {
                 this.creationTime = creationTime;
@@ -1960,7 +1847,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data disks on the migration source.</p>
+             * DataDisks.
              */
             public Builder dataDisks(DataDisks dataDisks) {
                 this.dataDisks = dataDisks;
@@ -1968,10 +1855,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the migration source.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Server Source Imported By GotoAliyun.</p>
+             * Description.
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1979,7 +1863,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the disk.</p>
+             * Disks.
              */
             public Builder disks(Disks disks) {
                 this.disks = disks;
@@ -1987,10 +1871,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error code of the migration source.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>SourceServer.Offline</p>
+             * ErrorCode.
              */
             public Builder errorCode(String errorCode) {
                 this.errorCode = errorCode;
@@ -1998,10 +1879,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The interval at which heartbeats are sent from the SMC client. Unit: seconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>30</p>
+             * HeartbeatRate.
              */
             public Builder heartbeatRate(Integer heartbeatRate) {
                 this.heartbeatRate = heartbeatRate;
@@ -2009,10 +1887,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the last migration job.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>j-bp19vlwm0tyigbmj****</p>
+             * JobId.
              */
             public Builder jobId(String jobId) {
                 this.jobId = jobId;
@@ -2020,10 +1895,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The kernel level of the migration source.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * KernelLevel.
              */
             public Builder kernelLevel(Integer kernelLevel) {
                 this.kernelLevel = kernelLevel;
@@ -2031,10 +1903,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the migration source.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>SourceServerName</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -2042,10 +1911,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operating system of the migration source.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>OpenSUSE</p>
+             * Platform.
              */
             public Builder platform(String platform) {
                 this.platform = platform;
@@ -2053,10 +1919,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The replication driver used for migration. Default value: SMT.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>SMT</p>
+             * ReplicationDriver.
              */
             public Builder replicationDriver(String replicationDriver) {
                 this.replicationDriver = replicationDriver;
@@ -2064,10 +1927,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource group ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>rg-acfmw3ty5y7****</p>
+             * ResourceGroupId.
              */
             public Builder resourceGroupId(String resourceGroupId) {
                 this.resourceGroupId = resourceGroupId;
@@ -2075,10 +1935,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the migration source.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>s-bp1e2fsl57knvuug****</p>
+             * SourceId.
              */
             public Builder sourceId(String sourceId) {
                 this.sourceId = sourceId;
@@ -2086,10 +1943,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The state of the migration source.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>InUse</p>
+             * State.
              */
             public Builder state(String state) {
                 this.state = state;
@@ -2097,13 +1951,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status information of the migration source. This parameter is returned if the migration source is in the Unavailable state. The value of this parameter consists of key-value pairs in the JSON format. Sample keys:</p>
-             * <pre><code>error_code: The error code.
-             * error_msg: the error message.
-             * </code></pre>
-             * 
-             * <strong>example:</strong>
-             * <p>{&quot;error_code&quot;: &quot;S1&quot;, &quot;error_msg&quot;: &quot;Rsync not found. Please install rsync.&quot;}</p>
+             * StatusInfo.
              */
             public Builder statusInfo(String statusInfo) {
                 this.statusInfo = statusInfo;
@@ -2111,7 +1959,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the system disk partition.</p>
+             * SystemDiskParts.
              */
             public Builder systemDiskParts(SystemDiskParts systemDiskParts) {
                 this.systemDiskParts = systemDiskParts;
@@ -2119,10 +1967,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The system disk size of the migration source. Unit: GiB</p>
-             * 
-             * <strong>example:</strong>
-             * <p>40</p>
+             * SystemDiskSize.
              */
             public Builder systemDiskSize(Integer systemDiskSize) {
                 this.systemDiskSize = systemDiskSize;
@@ -2130,21 +1975,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The system information of the migration source. The parameter must be specified as key-value pairs in the JSON format. The key-value pairs are extensible and have fixed keys. Maximum value: 1 KB. Example:</p>
-             * <pre><code>agent_mode: the running mode.
-             * agent_type: the type of the run.
-             * client_type: the type of the client.
-             * hostname : the hostname.
-             * ipv4:IPv4 address
-             * ipv6: IPv6 address
-             * cores: the number of CPU cores.
-             * cpu_usage: the CPU utilization.
-             * memory: the memory size.
-             * memory_usage: the memory usage.
-             * </code></pre>
-             * 
-             * <strong>example:</strong>
-             * <p>{&quot;agent_mode&quot;:&quot;daemon&quot;,&quot;agent_type&quot;:&quot;aliyun&quot;,&quot;client_type&quot;:&quot;&quot;,&quot;cores&quot;:&quot;2&quot;,&quot;cpu_usage&quot;:&quot;0.00&quot;,&quot;hostname&quot;:&quot;ixxxxxxxxxx&quot;,&quot;ipv4&quot;:&quot;10.0.0.1&quot;,&quot;memory&quot;:&quot;8.00&quot;,&quot;memory_usage&quot;:&quot;3.61&quot;}</p>
+             * SystemInfo.
              */
             public Builder systemInfo(String systemInfo) {
                 this.systemInfo = systemInfo;
@@ -2152,7 +1983,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag details.</p>
+             * Tags.
              */
             public Builder tags(Tags tags) {
                 this.tags = tags;
@@ -2160,10 +1991,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The workgroup ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>w-bp1ja22kdqphehlj****</p>
+             * WorkgroupId.
              */
             public Builder workgroupId(String workgroupId) {
                 this.workgroupId = workgroupId;

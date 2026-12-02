@@ -133,10 +133,12 @@ public class CutOverReplicationJobRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to migrate full data for the last time. Valid Values:</p>
+         * <p>Specifies whether to perform a final full data migration. Valid values:</p>
          * <ul>
-         * <li>true: migrates full data for the last time.</li>
-         * <li>false: does not migrate full data for the last time.</li>
+         * <li><p>true: Performs a final full data migration.</p>
+         * </li>
+         * <li><p>false: Does not perform a final full data migration.</p>
+         * </li>
          * </ul>
          * <p>Default value: false.</p>
          * 

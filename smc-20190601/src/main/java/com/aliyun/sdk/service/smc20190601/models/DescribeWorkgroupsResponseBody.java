@@ -106,7 +106,7 @@ public class DescribeWorkgroupsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The page number.</p>
+         * <p>The page number of the workgroup list.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -117,7 +117,7 @@ public class DescribeWorkgroupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: 1 to 50. Default value: 10.</p>
+         * <p>The number of entries per page for a paged query. Maximum value: 50. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -150,7 +150,7 @@ public class DescribeWorkgroupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the workgroup.</p>
+         * Workgroups.
          */
         public Builder workgroups(Workgroups workgroups) {
             this.workgroups = workgroups;
@@ -216,10 +216,7 @@ public class DescribeWorkgroupsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The tag key of the workgroup.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>TestKey</p>
+             * Key.
              */
             public Builder key(String key) {
                 this.key = key;
@@ -227,10 +224,7 @@ public class DescribeWorkgroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag value of the workgroup.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>TestValue</p>
+             * Value.
              */
             public Builder value(String value) {
                 this.value = value;
@@ -405,7 +399,7 @@ public class DescribeWorkgroupsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The migration sources for which alerts are generated.</p>
+             * SourceIds.
              */
             public Builder sourceIds(SourceIds sourceIds) {
                 this.sourceIds = sourceIds;
@@ -413,15 +407,7 @@ public class DescribeWorkgroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the alert. Valid values:</p>
-             * <ul>
-             * <li>InError: A migration job failed.</li>
-             * <li>UnRelated: No migration job is created for a migration source.</li>
-             * <li>NotPassed: A migration job failed to pass the migration test.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>InError</p>
+             * WarningType.
              */
             public Builder warningType(String warningType) {
                 this.warningType = warningType;
@@ -594,10 +580,7 @@ public class DescribeWorkgroupsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the workgroup.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * Description.
              */
             public Builder description(String description) {
                 this.description = description;
@@ -605,10 +588,7 @@ public class DescribeWorkgroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the workgroup.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>testWorkgroupName</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -616,16 +596,7 @@ public class DescribeWorkgroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The state of the workgroup. Valid values:</p>
-             * <ul>
-             * <li>NotStarted</li>
-             * <li>InProgress</li>
-             * <li>Cutover</li>
-             * <li>Completed</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>InProgress</p>
+             * Status.
              */
             public Builder status(String status) {
                 this.status = status;
@@ -633,7 +604,7 @@ public class DescribeWorkgroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag information of the workgroup.</p>
+             * Tags.
              */
             public Builder tags(Tags tags) {
                 this.tags = tags;
@@ -641,7 +612,7 @@ public class DescribeWorkgroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The alert information of the workgroup, which can contain multiple types of alerts.</p>
+             * Warnings.
              */
             public Builder warnings(Warnings warnings) {
                 this.warnings = warnings;
@@ -649,10 +620,7 @@ public class DescribeWorkgroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the workgroup.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>w-***</p>
+             * WorkgroupId.
              */
             public Builder workgroupId(String workgroupId) {
                 this.workgroupId = workgroupId;

@@ -67,7 +67,7 @@ public class CreateCrossZoneMigrationJobResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the migration job.</p>
+         * <p>The migration job ID.</p>
          * 
          * <strong>example:</strong>
          * <p>j-bp17bclvg344jlyt****</p>

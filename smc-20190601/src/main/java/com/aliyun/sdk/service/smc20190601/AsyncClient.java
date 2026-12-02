@@ -30,7 +30,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>If you want to import the information of migration sources by using an activation code, you can call this operation to create one.</p>
+     * <p>If you need an activation code to import a migration source, call this operation to create one.</p>
      * 
      * @param request the request parameters of CreateAccessToken  CreateAccessTokenRequest
      * @return CreateAccessTokenResponse
@@ -39,7 +39,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For more information about the limits and impacts of cross-zone migration, see <a href="https://help.aliyun.com/document_detail/476797.html">Cross-zone ECS instance migration</a>.</p>
+     * <p>For more information about the limits and effects of cross-zone migration, see <a href="https://help.aliyun.com/document_detail/476797.html">Cross-zone migration</a>.</p>
      * 
      * @param request the request parameters of CreateCrossZoneMigrationJob  CreateCrossZoneMigrationJobRequest
      * @return CreateCrossZoneMigrationJobResponse
@@ -48,14 +48,14 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>You can create migration jobs only for source servers that are in the Available state.</li>
-     * <li>Each source server can be associated with only one migration job that is in the Ready, Running, Stopped, Waiting, InError, or Expired state.</li>
-     * <li>You can create a maximum of 1,000 migration jobs within each Alibaba Cloud account.</li>
-     * <li>If you migrate a source server to an image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.</li>
-     * <li>If you use a virtual private cloud (VPC) to migrate data, the VSwitchId parameter is required and the VpcId parameter is optional.</li>
-     * <li>Server Migration Center (SMC) allows you to migrate source servers to Docker container images. This allows you to migrate containerized applications in a cost-effective way.</li>
+     * <li>You can only create a migration task for a migration source that is in the Available state.</li>
+     * <li>Each migration source can be associated with only one migration task that is not in the Finished state. Unfinished states include Ready, Running, Stopped, Waiting, InError, and Expired.</li>
+     * <li>Each Alibaba Cloud account can create up to 1,000 migration tasks.</li>
+     * <li>If the migration target type is Image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.</li>
+     * <li>If you migrate data over a VPC internal network, the VSwitchId parameter is required and the VpcId parameter is optional.</li>
+     * <li>The migration target of a migration source can be a Docker container image, which enables low-cost migration of containerized applications.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateReplicationJob  CreateReplicationJobRequest
@@ -65,9 +65,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  You can create up to 50 workgroups within an Alibaba Cloud account.</p>
      * <ul>
-     * <li>A workgroup can be associated with a maximum of 50 migration sources.</li>
+     * <li>Each Alibaba Cloud account can create up to 50 workgroups.</li>
+     * <li>A workgroup can be associated with up to 50 migration sources.</li>
      * <li>A migration source can be associated with only one workgroup.</li>
      * </ul>
      * 
@@ -78,10 +78,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
+     * <h2>Description</h2>
      * <ul>
      * <li>The incremental migration job must be in the Waiting state.</li>
-     * <li>After you call this operation, the incremental migration job no longer periodically runs. In the meantime, Server Migration Center (SMC) determines whether to perform a full data migration for the last time based on the value of the <code>SyncData</code> parameter. If you set the SyncData parameter to <code>false</code>, SMC releases intermediate resources without data migration before the migration job is complete. If you set the SyncData parameter to <code>true</code>, SMC performs a full data migration and releases intermediate resources before the migration job is complete.</li>
+     * <li>When you call this operation, the incremental migration job stops running periodically. The SyncData parameter determines the next action. If SyncData is <code>false</code>, no more data is migrated. If <code>SyncData</code> is <code>true</code>, a final full data migration is performed. The job is then completed after the intermediate resources are automatically released.</li>
      * </ul>
      * 
      * @param request the request parameters of CutOverReplicationJob  CutOverReplicationJobRequest
@@ -91,7 +91,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to delete an activation code if you no longer need to import the information about migration sources by using the activation code or if the activation code has expired.</p>
+     * <p>You can delete an activation code when it is no longer needed for importing migration sources or has expired.</p>
      * 
      * @param request the request parameters of DeleteAccessToken  DeleteAccessTokenRequest
      * @return DeleteAccessTokenResponse
@@ -100,10 +100,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>Deleted migration jobs cannot be restored.</li>
-     * <li>After a migration job is deleted, associated resources, such as the intermediate instance, are automatically released.</li>
+     * <li>Deleted migration nodes cannot be recovered.</li>
+     * <li>After a migration node is deleted, automatic release of created related resources, such as intermediate instances, is triggered.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteReplicationJob  DeleteReplicationJobRequest
@@ -113,10 +113,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>If a migration job is created for the migration source and the migration job is in the Running state, the migration source cannot be deleted.</li>
-     * <li>If a migration job is created for the migration source but the migration job is not in the Running state, you can set the <code>Force</code> parameter to true to delete the migration source.</li>
+     * <li>You cannot delete a migration source if it is associated with a migration task in the Running state.</li>
+     * <li>If a migration source is associated with a migration task in a state other than Running, you must set <code>Force=true</code> to delete the migration source.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteSourceServer  DeleteSourceServerRequest
@@ -126,7 +126,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>To delete a workgroup, you must delete or dissociate the migration source that is associated with the workgroup. For more information, see <a href="https://help.aliyun.com/document_detail/2402124.html">DeleteSourceServer</a>.</p>
+     * <p>Before deleting a workgroup, you must delete or dissociate the migration sources in the workgroup. Otherwise, the workgroup cannot be deleted. For more information, see <a href="https://help.aliyun.com/document_detail/2402124.html">Delete a migration source</a>.</p>
      * 
      * @param request the request parameters of DeleteWorkgroup  DeleteWorkgroupRequest
      * @return DeleteWorkgroupResponse
@@ -135,10 +135,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>You can specify multiple request parameters to be queried. Specified parameters are evaluated by using the AND operator. Only the specified parameters are used as filter conditions.</li>
-     * <li>Server Migration Center (SMC) allows you to migrate source servers to Docker container images. You can use SMC to migrate containerized applications in a cost-effective way. For more information, see <a href="https://help.aliyun.com/document_detail/60744.html">Terms</a>.</li>
+     * <li>Request parameters act as filters and are connected by logical AND operators. If a parameter is left empty, the filter does not take effect.</li>
+     * <li>The migration destination of a migration source can be a Docker container image, which enables low-cost migration of containerized applications. For more information about Docker container images, see <a href="https://help.aliyun.com/document_detail/60744.html">Container Registry</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeReplicationJobs  DescribeReplicationJobsRequest
@@ -148,8 +148,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Usage notes</h2>
-     * <p>You can specify multiple request parameters to filter instances. Specified parameters have logical AND relations. Only the specified parameters are used as filter conditions.</p>
+     * <h2>Operation description</h2>
+     * <p>Request parameters act as filters and are connected by the logical AND operator. If a parameter is left empty, the filter does not take effect.</p>
      * 
      * @param request the request parameters of DescribeSourceServers  DescribeSourceServersRequest
      * @return DescribeSourceServersResponse
@@ -164,7 +164,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>To prevent an activation code from being leaked, you can call this operation to disable the activation code. Disabled activation codes can no longer be used to import the information about migration sources. However, migration sources whose information has been imported are not affected.</p>
+     * <p>If you suspect that an activation code is compromised, call this operation to disable it. A disabled activation code cannot be used to register new migration sources. Existing migration sources are not affected.</p>
      * 
      * @param request the request parameters of DisableAccessToken  DisableAccessTokenRequest
      * @return DisableAccessTokenResponse
@@ -179,7 +179,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query activation codes and the usage details of the activation codes. An activation code can be in the activated, unactivated, or expired state.</p>
+     * <p>Queries the created activation codes and their usage.
+     * The status of an activation code can be activated, unactivated, or expired.</p>
      * 
      * @param request the request parameters of ListAccessTokens  ListAccessTokensRequest
      * @return ListAccessTokensResponse
@@ -194,12 +195,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
-     * <p>Before you modify the parameters of a migration job, take note of the following information:</p>
+     * <h2>Operation description</h2>
+     * <p>Before you modify a migration task, read the following precautions:</p>
      * <ul>
-     * <li>The <code>Name</code> and <code>Description</code> parameters can be modified during the lifecycle of the migration job.</li>
-     * <li>The <code>Frequency</code> and <code>MaxNumberOfImageToKeep</code> parameters can be modified only before the migration job is executed or when the migration job is in the <code>Waiting</code> state.</li>
-     * <li>Other parameters can be modified only before the migration job is executed.</li>
+     * <li>You can modify the <code>Name</code> and <code>Description</code> parameters throughout the lifecycle of the migration task.</li>
+     * <li>You can modify the <code>Frequency</code> and <code>MaxNumberOfImageToKeep</code> parameters only before the migration task is executed or when the task is in the <code>Waiting</code> state.</li>
+     * <li>You can modify other parameters only before the migration task is executed.</li>
      * </ul>
      * 
      * @param request the request parameters of ModifyReplicationJobAttribute  ModifyReplicationJobAttributeRequest
@@ -209,8 +210,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
-     * <p>You can call this operation regardless of the status of the migration source.</p>
+     * <h2>Description</h2>
+     * <p>You can modify the name and description of a migration source regardless of its status.</p>
      * 
      * @param request the request parameters of ModifySourceServerAttribute  ModifySourceServerAttributeRequest
      * @return ModifySourceServerAttributeResponse
@@ -225,8 +226,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
-     * <p>This operation can only be used to start the migration jobs that are in the Ready, Stopped, or InError state.</p>
+     * <h2>Operation description</h2>
+     * <p>You can call this API operation to start a migration task only when the task is in the <strong>Ready</strong>, <strong>Stopped</strong>, or <strong>InError</strong> state.</p>
      * 
      * @param request the request parameters of StartReplicationJob  StartReplicationJobRequest
      * @return StartReplicationJobResponse
@@ -235,8 +236,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
-     * <p>You can call this operation to pause only a migration job whose primary status is Running and business status is Syncing.</p>
+     * <h2>Operation description</h2>
+     * <p>You can use this API operation to stop a migration task only when it is in the Running and Syncing state.</p>
      * 
      * @param request the request parameters of StopReplicationJob  StopReplicationJobRequest
      * @return StopReplicationJobResponse
@@ -245,9 +246,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
-     * <p>Up to 20 tags can be added to each SMC resource.
-     * Before you add tags to an SMC resource, Alibaba Cloud checks the number of the tags that have been added to the resource. If the maximum number is reached, an error message is returned.</p>
+     * <h2>Operation description</h2>
+     * <p>You can attach up to 20 tags to each SMC resource.
+     * Before attaching tags, Alibaba Cloud checks the number of existing tags on the resource. If the limit is exceeded, an error message is returned.</p>
      * 
      * @param request the request parameters of TagResources  TagResourcesRequest
      * @return TagResourcesResponse
@@ -256,7 +257,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to remove tags that are added to one or more SMC resources and delete the tags if the tags are no longer used.</p>
+     * <p>If tags are no longer in use, you can use this operation to detach and delete tags from migration sources and migration tasks.</p>
      * 
      * @param request the request parameters of UntagResources  UntagResourcesRequest
      * @return UntagResourcesResponse

@@ -127,7 +127,7 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The IDs of N SMC resources. SMC resources include migration sources and jobs. Valid values of N: 1 to 50.</p>
+         * <p>The ID of the SMC resource. SMC resources include migration sources and migration tasks. Valid values of N: 1 to 50.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -149,10 +149,12 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The type of the SMC resource. Valid values:</p>
+         * <p>The SMC resource type. Valid values:</p>
          * <ul>
-         * <li>sourceserver: migration source.</li>
-         * <li>replicationjob: migration job.</li>
+         * <li><p>sourceserver: migration source</p>
+         * </li>
+         * <li><p>replicationjob: migration task</p>
+         * </li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -166,7 +168,7 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The tags.</p>
+         * <p>The list of tags.</p>
          * <p>This parameter is required.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
@@ -235,8 +237,8 @@ public class TagResourcesRequest extends Request {
             } 
 
             /**
-             * <p>The key of tag N to be added to the SMC resource. Valid values of N: 1 to 20.</p>
-             * <p>The tag key cannot be an empty string. It can be up to 64 characters in length and cannot start with acs: or aliyun. It cannot contain http:// or https://.</p>
+             * <p>The tag key specified for the SMC resource. Valid values of N: 1 to 20.</p>
+             * <p>If this parameter is specified, it cannot be an empty string. The tag key can be up to 64 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
              * 
              * <strong>example:</strong>
              * <p>TestKey</p>
@@ -247,8 +249,8 @@ public class TagResourcesRequest extends Request {
             }
 
             /**
-             * <p>The value of tag N to be added to the SMC resource. Valid values of N: 1 to 20.</p>
-             * <p>The tag value can be an empty string. It can be up to 64 characters in length and cannot contain http:// or https://.</p>
+             * <p>The tag value specified for the SMC resource. Valid values of N: 1 to 20.</p>
+             * <p>If this parameter is specified, it can be an empty string. The tag value can be up to 64 characters in length and cannot contain http:// or https://.</p>
              * 
              * <strong>example:</strong>
              * <p>TestValue</p>

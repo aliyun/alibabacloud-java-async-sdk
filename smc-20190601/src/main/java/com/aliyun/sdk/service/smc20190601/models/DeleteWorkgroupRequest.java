@@ -110,7 +110,7 @@ public class DeleteWorkgroupRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>w-***</p>
+         * <p>w-bp10geepnj916e3d****</p>
          */
         public Builder workgroupId(String workgroupId) {
             this.putQueryParameter("WorkgroupId", workgroupId);

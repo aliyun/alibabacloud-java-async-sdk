@@ -121,7 +121,7 @@ public class AssociateSourceServersRequest extends Request {
         }
 
         /**
-         * <p>The ID of the migration source. A workgroup can be associated with a maximum of 50 migration sources.</p>
+         * <p>The migration source ID. A workgroup can be associated with up to 50 migration sources.</p>
          * <p>This parameter is required.</p>
          */
         public Builder sourceId(java.util.List<String> sourceId) {
@@ -131,11 +131,11 @@ public class AssociateSourceServersRequest extends Request {
         }
 
         /**
-         * <p>The ID of the workgroup.</p>
+         * <p>The workgroup ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>w-***</p>
+         * <p>w-bp10geepnj916e3d****</p>
          */
         public Builder workgroupId(String workgroupId) {
             this.putQueryParameter("WorkgroupId", workgroupId);

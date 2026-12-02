@@ -242,12 +242,12 @@ public class DescribeReplicationJobsRequest extends Request {
         } 
 
         /**
-         * <p>The business status of the migration job. Valid values:</p>
+         * <p>The business status of the migration task. Valid values:</p>
          * <ul>
-         * <li>Preparing: The migration is being prepared.</li>
-         * <li>Syncing: Data is being synchronized.</li>
-         * <li>Processing: The migration is in progress.</li>
-         * <li>Cleaning: Intermediate resources are being released.</li>
+         * <li>Preparing: Preparing.</li>
+         * <li>Syncing: Synchronizing.</li>
+         * <li>Processing: Processing.</li>
+         * <li>Cleaning: Cleaning.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -260,7 +260,7 @@ public class DescribeReplicationJobsRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the destination Elastic Compute Service (ECS) instances.</p>
+         * <p>The instance IDs.</p>
          */
         public Builder instanceId(java.util.List<String> instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -269,10 +269,10 @@ public class DescribeReplicationJobsRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the migration jobs. You can specify a maximum of 50 IDs.</p>
+         * <p>The IDs of the migration tasks. Maximum value of N: 50.</p>
          * 
          * <strong>example:</strong>
-         * <p>j-bp19vlwm0tyigbmj****</p>
+         * <p>[&quot;j-bp19vlwm0tyigbmj****&quot;]</p>
          */
         public Builder jobId(java.util.List<String> jobId) {
             this.putQueryParameter("JobId", jobId);
@@ -281,12 +281,12 @@ public class DescribeReplicationJobsRequest extends Request {
         }
 
         /**
-         * <p>The type of the migration job. Valid values:</p>
+         * <p>The type of the migration task. Valid values:</p>
          * <ul>
-         * <li>0: server migration.</li>
-         * <li>1: operating system migration.</li>
-         * <li>2: cross-zone migration.</li>
-         * <li>3: agentless migration for a VMware VM.</li>
+         * <li>0: Server migration.</li>
+         * <li>1: Operating system migration.</li>
+         * <li>2: Cross-zone migration.</li>
+         * <li>3: VMware agentless migration.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -299,7 +299,7 @@ public class DescribeReplicationJobsRequest extends Request {
         }
 
         /**
-         * <p>The name of the migration job.</p>
+         * <p>The name of the migration task.</p>
          * 
          * <strong>example:</strong>
          * <p>testMigrationTaskName</p>
@@ -320,7 +320,7 @@ public class DescribeReplicationJobsRequest extends Request {
         }
 
         /**
-         * <p>The page number. Minimum value: 1.</p>
+         * <p>The page number of the migration task list in the returned result. Pages start from 1.</p>
          * <p>Default value: 1.</p>
          * 
          * <strong>example:</strong>
@@ -333,7 +333,7 @@ public class DescribeReplicationJobsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: 1 to 50.</p>
+         * <p>The paging settings for the number of entries per page in a paged query. Maximum value: 50.</p>
          * <p>Default value: 10.</p>
          * 
          * <strong>example:</strong>
@@ -346,8 +346,8 @@ public class DescribeReplicationJobsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Alibaba Cloud region to which you want to migrate the source server.</p>
-         * <p>For example, if you want to migrate a source server to the China (Hangzhou) region, set this parameter to <code>cn-hangzhou</code>. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the latest regions.</p>
+         * <p>The ID of the destination Alibaba Cloud region to which the migration source is migrated.</p>
+         * <p>For example, if you want to migrate a source server to the China (Hangzhou) region, set RegionId to <code>cn-hangzhou</code>. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -380,10 +380,10 @@ public class DescribeReplicationJobsRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the source servers. You can specify a maximum of 50 IDs.</p>
+         * <p>The IDs of the migration sources. Maximum value of N: 50.</p>
          * 
          * <strong>example:</strong>
-         * <p>s-bp1e2fsl57knvuug****</p>
+         * <p>[&quot;s-bp1e2fsl57knvuug****&quot;]</p>
          */
         public Builder sourceId(java.util.List<String> sourceId) {
             this.putQueryParameter("SourceId", sourceId);
@@ -392,16 +392,16 @@ public class DescribeReplicationJobsRequest extends Request {
         }
 
         /**
-         * <p>The status of the migration job. Valid values:</p>
+         * <p>The main status of the migration task. Valid values:</p>
          * <ul>
-         * <li>Ready: The migration job is not started.</li>
-         * <li>Running: The migration job is running.</li>
-         * <li>Stopped: The migration job is paused.</li>
-         * <li>InError: An error occurs in the migration job.</li>
-         * <li>Finished: The migration job is complete.</li>
-         * <li>Waiting: The migration job is waiting to run.</li>
-         * <li>Expired: The migration job has expired.</li>
-         * <li>Deleting: The migration job is being deleted.</li>
+         * <li>Ready: Not started.</li>
+         * <li>Running: Running.</li>
+         * <li>Stopped: Paused.</li>
+         * <li>InError: Error.</li>
+         * <li>Finished: Completed.</li>
+         * <li>Waiting: Waiting.</li>
+         * <li>Expired: Expired.</li>
+         * <li>Deleting: Deleting.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -414,7 +414,7 @@ public class DescribeReplicationJobsRequest extends Request {
         }
 
         /**
-         * <p>The information about tags that are attached to the SMC resource.</p>
+         * <p>The tags that are added to Server Migration Center (SMC) resources.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
@@ -482,8 +482,8 @@ public class DescribeReplicationJobsRequest extends Request {
             } 
 
             /**
-             * <p>The key of the tag N that is added to the SMC resource. Valid values of N: 1 to 20.</p>
-             * <p>The tag key can be an empty string. It can be up to 64 characters in length and cannot contain http:// or https://.</p>
+             * <p>The key of the tag that is added to an SMC resource. Valid values of N: 1 to 20.</p>
+             * <p>The tag key can be an empty string. The tag key can be up to 64 characters in length and cannot contain http:// or https://.</p>
              * 
              * <strong>example:</strong>
              * <p>TestKey</p>
@@ -494,8 +494,8 @@ public class DescribeReplicationJobsRequest extends Request {
             }
 
             /**
-             * <p>The value of tag N that is added to the SMC resource. Valid values of N: 1 to 20.</p>
-             * <p>The tag value can be an empty string. It can be up to 64 characters in length and cannot contain http:// or https://.<a href="http://https://%E3%80%82"></a></p>
+             * <p>The value of the tag that is added to an SMC resource. Valid values of N: 1 to 20.</p>
+             * <p>The tag value can be an empty string. The tag value can be up to 64 characters in length and cannot contain http:// or https://.</p>
              * 
              * <strong>example:</strong>
              * <p>TestValue</p>

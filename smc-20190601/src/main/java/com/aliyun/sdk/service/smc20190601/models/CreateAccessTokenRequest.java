@@ -129,7 +129,7 @@ public class CreateAccessTokenRequest extends Request {
         } 
 
         /**
-         * <p>The maximum number of times that the activation code can be used to import the information of migration sources. Valid values: 1 to 1000.</p>
+         * <p>The maximum number of times that the activation code can be used to register migration sources. Valid values: 1 to 1000.</p>
          * <p>Default value: 100.</p>
          * 
          * <strong>example:</strong>
@@ -145,7 +145,7 @@ public class CreateAccessTokenRequest extends Request {
          * <p>The description of the activation code.</p>
          * 
          * <strong>example:</strong>
-         * <p>The description of the activation code.</p>
+         * <p>这是导入迁移源激活码</p>
          */
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
@@ -154,7 +154,7 @@ public class CreateAccessTokenRequest extends Request {
         }
 
         /**
-         * <p>The name of the activation code. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
+         * <p>The name of the activation code. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. The name can contain digits, colons (:), underscores (_), and hyphens (-).</p>
          * 
          * <strong>example:</strong>
          * <p>test_name</p>
@@ -184,7 +184,7 @@ public class CreateAccessTokenRequest extends Request {
         }
 
         /**
-         * <p>The validity period of the activation code. The activation code can no longer be used to import the information of migration sources after the code expires. Unit: day. Valid values: 1 to 90.</p>
+         * <p>The validity period of the activation code, in days. The activation code cannot be used to register new instances after it expires. Valid values: 1 to 90.</p>
          * <p>Default value: 30.</p>
          * 
          * <strong>example:</strong>

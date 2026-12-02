@@ -106,7 +106,7 @@ public class ListAccessTokensResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The activation codes returned.</p>
+         * AccessTokens.
          */
         public Builder accessTokens(AccessTokens accessTokens) {
             this.accessTokens = accessTokens;
@@ -131,7 +131,7 @@ public class ListAccessTokensResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number.</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -153,7 +153,7 @@ public class ListAccessTokensResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of migration sources returned.</p>
+         * <p>The total number of migration sources.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -300,10 +300,7 @@ public class ListAccessTokensResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the activation code.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>at-bp1akz2zp67r0k6r****</p>
+             * AccessTokenId.
              */
             public Builder accessTokenId(String accessTokenId) {
                 this.accessTokenId = accessTokenId;
@@ -311,11 +308,7 @@ public class ListAccessTokensResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of times that the activation code can be used. Valid values: 1 to 1000.</p>
-             * <p>Default value: 100.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>100</p>
+             * Count.
              */
             public Builder count(String count) {
                 this.count = count;
@@ -323,10 +316,7 @@ public class ListAccessTokensResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the activation code was created. The time follows the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2022-09-09T02:35:44Z</p>
+             * CreationTime.
              */
             public Builder creationTime(String creationTime) {
                 this.creationTime = creationTime;
@@ -334,10 +324,7 @@ public class ListAccessTokensResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the activation code.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>This is an activation code</p>
+             * Description.
              */
             public Builder description(String description) {
                 this.description = description;
@@ -345,10 +332,7 @@ public class ListAccessTokensResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the activation code.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test_name</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -356,10 +340,7 @@ public class ListAccessTokensResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of migration sources whose information has been imported to Server Migration Center (SMC) by using the activation code.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>5</p>
+             * RegisteredCount.
              */
             public Builder registeredCount(String registeredCount) {
                 this.registeredCount = registeredCount;
@@ -367,15 +348,7 @@ public class ListAccessTokensResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the activation code. Valid values:</p>
-             * <ul>
-             * <li>activated</li>
-             * <li>unactivated</li>
-             * <li>expired</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>activated</p>
+             * Status.
              */
             public Builder status(String status) {
                 this.status = status;
@@ -383,10 +356,7 @@ public class ListAccessTokensResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The validity period of the activation code. Unit: day. Valid values: 1 to 90. Default value: 30.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>30</p>
+             * TimeToLiveInDays.
              */
             public Builder timeToLiveInDays(String timeToLiveInDays) {
                 this.timeToLiveInDays = timeToLiveInDays;

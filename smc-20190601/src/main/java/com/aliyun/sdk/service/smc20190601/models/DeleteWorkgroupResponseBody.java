@@ -54,7 +54,7 @@ public class DeleteWorkgroupResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>410E6073-66D0-45D3-AB3E-4DC3F5E4****</p>

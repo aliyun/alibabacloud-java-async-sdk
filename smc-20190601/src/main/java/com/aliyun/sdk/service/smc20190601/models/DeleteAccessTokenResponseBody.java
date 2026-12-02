@@ -54,7 +54,7 @@ public class DeleteAccessTokenResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>DB4A7EA2-6FDA-5655-B067-854532FB****</p>
