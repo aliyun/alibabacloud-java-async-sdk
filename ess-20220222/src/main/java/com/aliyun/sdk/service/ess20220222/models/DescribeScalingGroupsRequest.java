@@ -304,9 +304,9 @@ public class DescribeScalingGroupsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group to which the scaling groups to query belong.</p>
+         * <p>The ID of the resource group to which the scaling groups belong.</p>
          * <blockquote>
-         * <p>If no scaling group belongs to the specified resource group, an empty result is returned and no error is returned.</p>
+         * <p>If no scaling group belongs to the specified resource group, an empty result is returned and no error is reported.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -337,8 +337,8 @@ public class DescribeScalingGroupsRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the scaling groups to query.</p>
-         * <p>Invalid scaling group IDs are ignored in the response and no error is returned.</p>
+         * <p>The IDs of the scaling groups to be queried.</p>
+         * <p>Invalid scaling group IDs are ignored and no error is returned.</p>
          */
         public Builder scalingGroupIds(java.util.List<String> scalingGroupIds) {
             this.putQueryParameter("ScalingGroupIds", scalingGroupIds);
@@ -359,8 +359,8 @@ public class DescribeScalingGroupsRequest extends Request {
         }
 
         /**
-         * <p>The names of the scaling groups to query.</p>
-         * <p>Invalid scaling group names are ignored in the response and no error is returned.</p>
+         * <p>The names of the scaling groups to be queried.</p>
+         * <p>Invalid scaling group names are ignored and no error is returned.</p>
          */
         public Builder scalingGroupNames(java.util.List<String> scalingGroupNames) {
             this.putQueryParameter("ScalingGroupNames", scalingGroupNames);
@@ -369,7 +369,7 @@ public class DescribeScalingGroupsRequest extends Request {
         }
 
         /**
-         * <p>The tags of the scaling group.</p>
+         * <p>The tags of the scaling groups.</p>
          */
         public Builder tags(java.util.List<Tags> tags) {
             this.putQueryParameter("Tags", tags);

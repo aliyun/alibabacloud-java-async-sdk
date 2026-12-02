@@ -4610,7 +4610,7 @@ public class DescribeEciScalingConfigurationsResponseBody extends TeaModel {
              * <p>The hostname.</p>
              * 
              * <strong>example:</strong>
-             * <p>[\&quot;hehe.com\&quot;, \&quot;haha.com\&quot;]</p>
+             * <p>[&quot;hehe.com&quot;, &quot;haha.com&quot;]</p>
              */
             public Builder hostName(String hostName) {
                 this.hostName = hostName;

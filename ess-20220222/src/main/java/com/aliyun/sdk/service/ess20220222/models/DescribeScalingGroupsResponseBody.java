@@ -139,7 +139,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The scaling groups.</p>
+         * <p>The collection of scaling group information.</p>
          */
         public Builder scalingGroups(java.util.List<ScalingGroups> scalingGroups) {
             this.scalingGroups = scalingGroups;
@@ -360,7 +360,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances when the MultiAZPolicy parameter is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price or inventory reasons. Valid values:</p>
+             * <p>Specifies whether to automatically attempt to create pay-as-you-go instances to meet the required number of ECS instances when the MultiAZPolicy parameter is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price or inventory reasons. Valid values:</p>
              * <ul>
              * <li>true: Allowed.</li>
              * <li>false: Not allowed.</li>
@@ -375,7 +375,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum number of pay-as-you-go instances required in the scaling group. If the number of pay-as-you-go instances in the scaling group is less than this value, the system preferentially creates pay-as-you-go instances. Valid values: 0 to 1000.</p>
+             * <p>The minimum number of pay-as-you-go instances required in the scaling group. When the number of pay-as-you-go instances in the scaling group is less than this value, the system preferentially creates pay-as-you-go instances. Valid values: 0 to 1000.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -386,7 +386,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The percentage of pay-as-you-go instances among the excess instances after the scaling group meets the minimum number of pay-as-you-go instances specified by OnDemandBaseCapacity. Valid values: 0 to 100.</p>
+             * <p>The percentage of pay-as-you-go instances in the excess instances after the scaling group meets the minimum number of pay-as-you-go instances specified by OnDemandBaseCapacity. Valid values: 0 to 100.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -397,13 +397,10 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The price comparison mode of the cost optimization strategy for the scaling group. Valid values:</p>
+             * <p>The price comparison mode of the cost optimization policy for the scaling group. Valid values:</p>
              * <ul>
-             * <li><p>PricePerUnit: Compares prices based on the price per unit of capacity.</p>
-             * <p>The capacity of an instance in the scaling group is equal to the weight set for the instance type. The default weight is 1, which means one ECS instance occupies one unit of capacity.</p>
-             * </li>
-             * <li><p>PricePerVCpu: Compares prices based on the price per vCPU.</p>
-             * </li>
+             * <li>PricePerUnit: Compares prices based on the price per unit of capacity. The capacity of an instance in the scaling group is equal to the weight set for the instance type. The default weight is 1, which means one ECS instance occupies one unit of capacity.</li>
+             * <li>PricePerVCpu: Compares prices based on the price per vCPU.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -415,7 +412,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to use spot instances to replace pay-as-you-go capacity when CompensateWithOnDemand is enabled and the percentage of pay-as-you-go instances exceeds the value of OnDemandPercentageAboveBaseCapacity. In common scenarios where CompensateWithOnDemand downgrades spot instances to pay-as-you-go instances due to spot inventory or price reasons, this feature attempts to use spot instances to replace the excess pay-as-you-go capacity to avoid long-term retention of pay-as-you-go instances. Valid values:</p>
+             * <p>Specifies whether to attempt to use spot instances to replace pay-as-you-go capacity when CompensateWithOnDemand is enabled and the percentage of pay-as-you-go instances exceeds the OnDemandPercentageAboveBaseCapacity value. In common scenarios where CompensateWithOnDemand downgrades spot instances to pay-as-you-go instances due to spot inventory or price reasons, this feature attempts to use spot instances to replace the excess pay-as-you-go capacity to avoid long-term retention of pay-as-you-go instances. Valid values:</p>
              * <ul>
              * <li>true: Allowed.</li>
              * <li>false: Not allowed.</li>
@@ -521,7 +518,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the database. Valid values:</p>
+             * <p>The database type. Valid values:</p>
              * <ul>
              * <li>RDS</li>
              * <li>Redis</li>
@@ -620,7 +617,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum hourly price for the instance type specified in the launch template override (namely LaunchTemplateOverride.InstanceType).</p>
+             * <p>The maximum spot price for the instance type specified by LaunchTemplateOverride.InstanceType that overrides the launch template.</p>
              * <blockquote>
              * <p>This parameter takes effect only when the LaunchTemplateId parameter is specified.</p>
              * </blockquote>
@@ -634,7 +631,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The weight of the specified instance type, which indicates the capacity of a single instance of this type in the scaling group. A higher weight indicates that fewer instances of this type are required to meet the expected capacity.</p>
+             * <p>The weight of the specified instance type, which indicates the capacity of a single instance of this type in the scaling group. A greater weight indicates that fewer instances of this type are required to meet the expected capacity.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -704,7 +701,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the Classic Load Balancer (CLB) instance for load balancing.</p>
+             * <p>The ID of the load balancing CLB (formerly SLB) instance.</p>
              * 
              * <strong>example:</strong>
              * <p>lb-2zep8alpq5zq1a2xwyxxx</p>
@@ -835,9 +832,9 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             /**
              * <p>The type of the server group. Valid values:</p>
              * <ul>
-             * <li>ALB: Application Load Balancer (ALB).</li>
-             * <li>NLB: Network Load Balancer (NLB).</li>
-             * <li>GWLB: Gateway Load Balancer (GWLB).</li>
+             * <li>ALB: Application Load Balancer (ALB), which provides load balancing.</li>
+             * <li>NLB: Network Load Balancer (NLB), which provides load balancing.</li>
+             * <li>GWLB: Gateway Load Balancer (GWLB), which provides load balancing.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -932,12 +929,12 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether the tag is propagated. Valid values:</p>
+             * <p>Indicates whether the tag is a propagated tag. Valid values:</p>
              * <ul>
-             * <li>true: Tags on the scaling group are propagated only to newly created instances, but not to existing instances in the scaling group.</li>
-             * <li>false: Tags on the scaling group are not propagated to instances.</li>
+             * <li>true: Tags on the scaling group are propagated only to newly created instances, but not to instances that are already running in the scaling group.</li>
+             * <li>false: Tags on the scaling group are not propagated to instances.
+             * Default value: false.</li>
              * </ul>
-             * <p>Default value: false.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1053,7 +1050,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The attributes of the backend server group.</p>
+             * <p>The property of the backend server group.</p>
              * 
              * <strong>example:</strong>
              * <p>rsp-bp12bjrny****</p>
@@ -1145,7 +1142,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The attributes of the backend server group.</p>
+             * <p>The property of the backend server group.</p>
              */
             public Builder vServerGroupAttributes(java.util.List<VServerGroupAttributes> vServerGroupAttributes) {
                 this.vServerGroupAttributes = vServerGroupAttributes;
@@ -1212,7 +1209,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The expected number of pre-warmed instances to cover. The system maintains the sum of the current number of instances in the scaling group and the number of instances in the warm pool at this value.</p>
+             * <p>The expected number of instances covered by warming. The system maintains the sum of the current number of instances in the scaling group and the number of instances in the warm pool at this value.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -1223,7 +1220,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum number of instances in the warm pool. The system always retains no less than this number of pre-warmed instances in the warm pool to ensure rapid scale-out from the warm pool at any time.</p>
+             * <p>The minimum number of instances in the warm pool. The system always retains no less than this number of warmed instances in the warm pool to ensure rapid scale-out from the warm pool at any time.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -1280,7 +1277,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether instances are returned to the warm pool when the scaling group scales in.</p>
+             * <p>Specifies whether to add instances back to the warm pool during scale-in.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1394,10 +1391,8 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             /**
              * <p>The state of instances in the warm pool. Valid values:</p>
              * <ul>
-             * <li><p>Running: The instances are in the running state. Scale-out is faster, but you are charged for the full cost of the instances.</p>
-             * </li>
-             * <li><p>Stopped: The instances are in the economical mode. You are charged only for resources such as cloud disks, elastic IP addresses (EIPs), and snapshots of the instances. However, instance startup may fail during scale-out due to insufficient inventory.</p>
-             * </li>
+             * <li>Running: The instances are running. This state enables faster scale-out, but you are charged for the full cost of the instances.</li>
+             * <li>Stopped: The instances are in economical mode. You are charged only for resources such as cloud disks, elastic IP addresses (EIPs), and snapshots of the instances. However, instance startup may fail due to insufficient inventory during scale-out.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1411,10 +1406,8 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             /**
              * <p>The status of the warm pool. Valid values:</p>
              * <ul>
-             * <li><p>Active: Active.</p>
-             * </li>
-             * <li><p>Deleting: Deleting.</p>
-             * </li>
+             * <li>Active: The warm pool is active.</li>
+             * <li>Deleting: The warm pool is being deleted.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1498,7 +1491,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The health check behavior in impaired zones. Valid values: </p>
+             * <p>The health check behavior in impaired zones. Valid values:</p>
              * <ul>
              * <li>ReplaceUnhealthy: Unhealthy instances in all zones are replaced normally.</li>
              * <li>IgnoreUnhealthy: Unhealthy instances in impaired zones are not replaced. Healthy zones are not affected.</li>
@@ -1513,15 +1506,12 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Blocks scale-in triggered by specified types of scaling rules. The blocking scope covers all zones under the scaling group, not just the impaired zones. This prevents false scale-in caused by seemingly improved monitoring metrics due to unreachable instances in impaired zones. Valid values: </p>
+             * <p>Blocks scale-in activities triggered by specified types of scaling rules. The blocking scope applies to all zones under the scaling group, not just the impaired zones. This prevents false scale-in activities caused by seemingly improved monitoring metrics due to unreachable instances in impaired zones. Valid values:</p>
              * <ul>
-             * <li>StepScalingRule: Blocks scale-in triggered by step scaling rules. </li>
-             * <li>TargetTrackingScalingRule: Blocks scale-in triggered by target tracking scaling rules. </li>
-             * <li>None: No blocking.</li>
+             * <li>StepScalingRule: Blocks scale-in activities triggered by step scaling rules.</li>
+             * <li>TargetTrackingScalingRule: Blocks scale-in activities triggered by target tracking scaling rules.</li>
+             * <li>None: Does not block any scale-in activities.</li>
              * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>StepScalingRule</p>
              */
             public Builder scaleInBlockedRuleTypes(java.util.List<String> scaleInBlockedRuleTypes) {
                 this.scaleInBlockedRuleTypes = scaleInBlockedRuleTypes;
@@ -1529,10 +1519,10 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether scale-out creates instances only in healthy zones during the shift. Valid values: </p>
+             * <p>Specifies whether to create instances only in healthy zones during scale-out when the shift is in effect. Valid values:</p>
              * <ul>
-             * <li>true: Scale-out creates instances only in healthy zones and skips impaired zones. </li>
-             * <li>false: Scale-out is not restricted by zone and can create instances in any zone under the scaling group.</li>
+             * <li>true: Instances are created only in healthy zones during scale-out. Impaired zones are skipped.</li>
+             * <li>false: Zones are not restricted. Instances can be created in any zone under the scaling group during scale-out.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1628,9 +1618,6 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
 
             /**
              * <p>The list of impaired zone IDs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>cn-hangzhou-g</p>
              */
             public Builder impairedZoneIds(java.util.List<String> impairedZoneIds) {
                 this.impairedZoneIds = impairedZoneIds;
@@ -1724,6 +1711,9 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("InitCapacity")
         private Integer initCapacity;
+
+        @com.aliyun.core.annotation.NameInMap("InstanceStartFailurePolicy")
+        private String instanceStartFailurePolicy;
 
         @com.aliyun.core.annotation.NameInMap("IsElasticStrengthInAlarm")
         private Boolean isElasticStrengthInAlarm;
@@ -1886,6 +1876,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             this.healthCheckType = builder.healthCheckType;
             this.healthCheckTypes = builder.healthCheckTypes;
             this.initCapacity = builder.initCapacity;
+            this.instanceStartFailurePolicy = builder.instanceStartFailurePolicy;
             this.isElasticStrengthInAlarm = builder.isElasticStrengthInAlarm;
             this.launchTemplateId = builder.launchTemplateId;
             this.launchTemplateOverrides = builder.launchTemplateOverrides;
@@ -2094,6 +2085,13 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
          */
         public Integer getInitCapacity() {
             return this.initCapacity;
+        }
+
+        /**
+         * @return instanceStartFailurePolicy
+         */
+        public String getInstanceStartFailurePolicy() {
+            return this.instanceStartFailurePolicy;
         }
 
         /**
@@ -2441,6 +2439,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             private String healthCheckType; 
             private java.util.List<String> healthCheckTypes; 
             private Integer initCapacity; 
+            private String instanceStartFailurePolicy; 
             private Boolean isElasticStrengthInAlarm; 
             private String launchTemplateId; 
             private java.util.List<LaunchTemplateOverrides> launchTemplateOverrides; 
@@ -2514,6 +2513,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
                 this.healthCheckType = model.healthCheckType;
                 this.healthCheckTypes = model.healthCheckTypes;
                 this.initCapacity = model.initCapacity;
+                this.instanceStartFailurePolicy = model.instanceStartFailurePolicy;
                 this.isElasticStrengthInAlarm = model.isElasticStrengthInAlarm;
                 this.launchTemplateId = model.launchTemplateId;
                 this.launchTemplateOverrides = model.launchTemplateOverrides;
@@ -2563,7 +2563,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of ECS instances that have been added to the scaling group and are running normally.</p>
+             * <p>The number of ECS instances that have been added to the scaling group and are running properly.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -2593,7 +2593,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The capacity allocation strategy, which determines how the scaling group selects available instance types to meet the capacity requirements. The capacity distribution strategy applies to both pay-as-you-go and spot capacity. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:</p>
+             * <p>The capacity allocation policy, which determines how the scaling group selects available instance types to meet the capacity requirements. The capacity distribution policy applies to both pay-as-you-go and spot capacities. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:</p>
              * <ul>
              * <li>priority: Creates instances based on the order of the configured instance types.</li>
              * <li>lowestPrice: Creates instances based on the unit vCPU price of the instance types in ascending order.</li>
@@ -2608,10 +2608,10 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable automatic balancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for the zone balance scaling group. Valid values:</p>
+             * <p>Indicates whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for zone balancing. Valid values:</p>
              * <ul>
-             * <li>false: Automatic balancing for the scaling group is disabled.</li>
-             * <li>true: Automatic balancing for the scaling group is enabled. The scaling group automatically detects the capacity across zones. If the capacity is unbalanced, the scaling group proactively scales in or out to rebalance the capacity across zones.</li>
+             * <li>false: Automatic rebalancing is disabled.</li>
+             * <li>true: Automatic rebalancing is enabled. The scaling group automatically detects the capacity across zones. When the capacity is unbalanced, the scaling group proactively scales out or in to rebalance the capacity across zones.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2623,7 +2623,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the capacity of the scaling group is evenly distributed across multiple zones. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:</p>
+             * <p>Indicates whether the capacity of the scaling group is evenly distributed across multiple zones. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:</p>
              * <ul>
              * <li>true: The capacity of the scaling group is evenly distributed across multiple zones.</li>
              * <li>false: The capacity of the scaling group is not evenly distributed across multiple zones.</li>
@@ -2638,12 +2638,10 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The zone balance mode. This parameter takes effect only when the zone balance mode is enabled. Valid values:</p>
+             * <p>The zone balancing mode. This parameter takes effect only when the zone balancing mode is enabled. Valid values:</p>
              * <ul>
-             * <li><p>BalancedBestEffort: If resource creation fails in a zone, the system falls back to other zones to ensure best-effort delivery of resources.</p>
-             * </li>
-             * <li><p>BalancedOnly: If resource creation fails in a zone, the system does not fall back to other zones. The scale-out activity partially succeeds to avoid excessive imbalance of resources across different zones.</p>
-             * </li>
+             * <li>BalancedBestEffort: When resource creation fails in a zone, the system falls back to other zones to ensure best-effort delivery of resources.</li>
+             * <li>BalancedOnly: When resource creation fails in a zone, the system does not fall back to other zones. The scale-out activity partially succeeds to avoid excessive imbalance of resources across different zones.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2663,7 +2661,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to automatically create pay-as-you-go instances to meet the requirement for the number of ECS instances when the MultiAZPolicy parameter is set to COST_OPTIMIZED and spot instances cannot be created due to price or inventory issues. Valid values:</p>
+             * <p>Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the MultiAZPolicy parameter is set to COST_OPTIMIZED and the required number of spot instances cannot be created due to insufficient resources or price limits. Valid values:</p>
              * <ul>
              * <li>true: Allowed.</li>
              * <li>false: Not allowed.</li>
@@ -2702,7 +2700,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud Resource Name (ARN) of the Function Compute function for the custom scale-in policy. This parameter takes effect only when the first removal policy in RemovalPolicies is set to CustomPolicy.</p>
+             * <p>The Alibaba Cloud Resource Name (ARN) of the Function Compute function for the custom scale-in policy. This parameter takes effect only when the first removal policy configured in RemovalPolicies is CustomPolicy.</p>
              * 
              * <strong>example:</strong>
              * <p>acs:fc:cn-zhangjiakou:16145688****:services/ess_custom_terminate_policy.LATEST/functions/ess_custom_terminate_policy_name</p>
@@ -2729,7 +2727,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The default cooldown time of the scaling group. During the cooldown time, the scaling group does not execute any other scaling activity. This parameter takes effect only for a scaling activity triggered by <a href="https://help.aliyun.com/document_detail/35170.html">CloudMonitor</a> event-triggered tasks.</p>
+             * <p>The default cooldown time of the scaling group. During the cooldown time, the scaling group does not execute any other scaling activity. This parameter applies only to a scaling activity triggered by CloudMonitor event-triggered tasks.</p>
              * 
              * <strong>example:</strong>
              * <p>60</p>
@@ -2740,7 +2738,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expected number of ECS instances in the scaling group. The scaling group automatically maintains the number of ECS instances at the expected number of instances.</p>
+             * <p>The expected number of instances in the scaling group. The scaling group automatically maintains the number of ECS instances at the expected number of instances.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -2751,10 +2749,10 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the expected number of instances feature is enabled. Valid values:</p>
+             * <p>Indicates whether the expected number of instances feature is enabled. Valid values:</p>
              * <ul>
              * <li>true: The expected number of instances feature is enabled.</li>
-             * <li>false: The expected number of instances feature is disabled.</li>
+             * <li>false: The expected number of instances feature is not enabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2766,7 +2764,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether deletion protection is enabled for the scaling group. Valid values:</p>
+             * <p>Specifies whether deletion protection is enabled for the scaling group. Valid values:</p>
              * <ul>
              * <li>true: Deletion protection is enabled. The scaling group cannot be deleted.</li>
              * <li>false: Deletion protection is disabled.</li>
@@ -2795,8 +2793,8 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
              * <p>The health check mode of the scaling group. Valid values:</p>
              * <ul>
              * <li>NONE: No health check is performed.</li>
-             * <li>ECS: Health checks are performed on instances in the scaling group. This value is used to enable instance health checks for both ECS and ECI scaling groups.</li>
-             * <li>LOAD_BALANCER: The health status of instances is determined based on the health check results of load balancing (CLB load balancing is not supported).</li>
+             * <li>ECS: Health checks are performed on instances in the scaling group. This value applies to both ECS and ECI scaling groups.</li>
+             * <li>LOAD_BALANCER: The health status of instances is determined based on the load balancing health check results (the CLB load balancing type is not currently supported).</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2812,7 +2810,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
              * <ul>
              * <li>NONE: No health check is performed.</li>
              * <li>ECS: Health checks are performed on instances in the scaling group. This value is used to enable instance health checks for both ECS and ECI scaling groups.</li>
-             * <li>LOAD_BALANCER: The health status of instances is determined based on the load balancing health check results (the CLB load balancing type is not currently supported).</li>
+             * <li>LOAD_BALANCER: The health status of instances is determined based on the health check results of load balancing. The CLB load balancing type is not supported.</li>
              * </ul>
              */
             public Builder healthCheckTypes(java.util.List<String> healthCheckTypes) {
@@ -2828,6 +2826,21 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
              */
             public Builder initCapacity(Integer initCapacity) {
                 this.initCapacity = initCapacity;
+                return this;
+            }
+
+            /**
+             * <p>The handling policy for an instance when it fails to start during scale-out. Valid values:</p>
+             * <ul>
+             * <li>release: Releases the instance that failed to start.</li>
+             * <li>retain: Retains the instance that failed to start in the stopped state in the scaling group. The system will continue to attempt to start the instance during the next scale-out activity. Note: Stopped instances are counted towards the MaxSize of the scaling group. If the capacity of stopped instances reaches MaxSize, scale-out will not create new instances and will only attempt to start instances from the stopped state, which may cause continuous scale-out failures.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>release</p>
+             */
+            public Builder instanceStartFailurePolicy(String instanceStartFailurePolicy) {
+                this.instanceStartFailurePolicy = instanceStartFailurePolicy;
                 return this;
             }
 
@@ -2856,7 +2869,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance type information that extends the launch template.</p>
+             * <p>The extended instance type information of the launch template.</p>
              */
             public Builder launchTemplateOverrides(java.util.List<LaunchTemplateOverrides> launchTemplateOverrides) {
                 this.launchTemplateOverrides = launchTemplateOverrides;
@@ -2877,9 +2890,12 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             /**
              * <p>The lifecycle state of the scaling group. Valid values:</p>
              * <ul>
-             * <li>Active: The scaling group is active. Only active scaling groups can accept requests to execute scaling rules and trigger a scaling activity.</li>
-             * <li>Inactive: The scaling group is inactive. Inactive scaling groups do not receive any requests to execute scaling rules.</li>
-             * <li>Deleting: The scaling group is being deleted. Scaling groups in the deleting state do not receive any requests to execute scaling rules, and their parameters cannot be modified.</li>
+             * <li><p>Active: The scaling group is active. Only active scaling groups can accept requests to execute scaling rules and trigger a scaling activity.</p>
+             * </li>
+             * <li><p>Inactive: The scaling group is inactive. Inactive scaling groups do not accept any requests to execute scaling rules.</p>
+             * </li>
+             * <li><p>Deleting: The scaling group is being deleted. Scaling groups in the Deleting state do not accept any requests to execute scaling rules, and their parameters cannot be modified.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2891,7 +2907,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of load balancing configurations.</p>
+             * <p>The load balancing configurations.</p>
              */
             public Builder loadBalancerConfigs(java.util.List<LoadBalancerConfigs> loadBalancerConfigs) {
                 this.loadBalancerConfigs = loadBalancerConfigs;
@@ -2907,11 +2923,11 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum lifetime of an instance in the scaling group. Unit: seconds.</p>
-             * <p>Valid values: 0 or [86400, Integer.maxValue]. A value of 0 indicates that the configured value of MaxInstanceLifetime is cleared, which means MaxInstanceLifetime is not configured.</p>
-             * <p>Default value: null.</p>
+             * <p>The maximum lifetime of an instance in the scaling group. Unit: seconds.
+             * Valid values: 0 or [86400, Integer.maxValue]. A value of 0 indicates that the configured value of MaxInstanceLifetime is cleared, which means MaxInstanceLifetime is not configured.
+             * Default value: null.</p>
              * <blockquote>
-             * <p>This parameter is not supported for scaling groups of the Elastic Container Instance (ECI) type or scaling groups that have the No Fees for Stopped Instances feature enabled.</p>
+             * <p>This parameter is not supported for scaling groups of the Elastic Container Instance (ECI) type or scaling groups that have the no fees for stopped instances feature enabled.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2969,12 +2985,15 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             /**
              * <p>The scale-out and scale-in policy for ECS instances in a multi-zone scaling group. Valid values:</p>
              * <ul>
-             * <li>PRIORITY: Scales out and scales in instances based on the vSwitches defined in VSwitchIds. If ECS instances cannot be created in the active zone of the vSwitch with the highest priority, the system automatically uses the vSwitch with the next highest priority to create ECS instances.</li>
-             * <li>COST_OPTIMIZED: Attempts to create instances based on the unit price of vCPUs from low to high. When the scaling configuration specifies multiple instance types with the spot billing method, the system preferentially creates spot instances. You can use the CompensateWithOnDemand parameter to specify whether to automatically attempt to create pay-as-you-go instances when spot instances cannot be created due to inventory issues.<blockquote>
-             * <p>COST_OPTIMIZED takes effect only when the scaling configuration specifies multiple instance types or uses spot instances.</p>
+             * <li><p>PRIORITY: Scales instances based on the defined vSwitches (VSwitchIds). If ECS instances cannot be created in the zone of the vSwitch with the highest priority, the system automatically uses the vSwitch with the next highest priority to create ECS instances.</p>
+             * </li>
+             * <li><p>COST_OPTIMIZED: Attempts to create instances based on the unit price of vCPUs from low to high. If the scaling configuration specifies multiple instance types that use the preemptible billing method, the system preferentially creates spot instances. You can use the CompensateWithOnDemand parameter to specify whether to automatically create pay-as-you-go instances when spot instances cannot be created due to insufficient resources.</p>
+             * <blockquote>
+             * <p>The COST_OPTIMIZED value takes effect only when the scaling configuration specifies multiple instance types or uses spot instances.</p>
              * </blockquote>
              * </li>
-             * <li>BALANCE: Evenly allocates ECS instances across the active zones specified for the scaling group. If the distribution becomes unbalanced due to insufficient inventory, you can call the RebalanceInstance operation to balance the resources.</li>
+             * <li><p>BALANCE: Evenly allocates ECS instances across the zones specified by the scaling group. If instances are unevenly distributed across zones due to insufficient resources, you can call the RebalanceInstance operation to balance the resources.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2997,7 +3016,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The percentage of pay-as-you-go instances to be created when the scaling group exceeds the minimum number of pay-as-you-go instances specified by OnDemandBaseCapacity. Valid values: 0 to 100.</p>
+             * <p>The percentage of pay-as-you-go instances to be created when the number of instances exceeds the value of OnDemandBaseCapacity. Valid values: 0 to 100.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -3008,7 +3027,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of ECS instances that are being added to the scaling group but have not completed the related configurations.</p>
+             * <p>The number of ECS instances that are being added to the scaling group but have not been configured.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -3019,7 +3038,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of ECS instances that are in the pending wait state in the scaling group.</p>
+             * <p>The number of ECS instances that are in the Pending and Wait state in the scaling group.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -3030,7 +3049,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of ECS instances that are in the protected state in the scaling group.</p>
+             * <p>The number of ECS instances that are in the Protected state in the scaling group.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -3055,8 +3074,8 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
              * <p>The collection of policies for removing ECS instances from the scaling group. Valid values:</p>
              * <ul>
              * <li>OldestInstance: Removes the ECS instance that was created earliest.</li>
-             * <li>NewestInstance: Removes the ECS instance that was created latest.</li>
-             * <li>OldestScalingConfiguration: Removes the ECS instance that was created earliest based on the scaling configuration.</li>
+             * <li>NewestInstance: Removes the ECS instance that was created most recently.</li>
+             * <li>OldestScalingConfiguration: Removes the ECS instance that was created earliest by using the scaling configuration.</li>
              * </ul>
              */
             public Builder removalPolicies(java.util.List<String> removalPolicies) {
@@ -3076,7 +3095,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of ECS instances that are in the removing wait state in the scaling group.</p>
+             * <p>The number of ECS instances that are in the Removing and Wait state in the scaling group.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -3122,11 +3141,11 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             /**
              * <p>The reclaim mode of the scaling group. Valid values:</p>
              * <ul>
-             * <li>recycle: The scaling group uses the shutdown and reclaim mode.</li>
+             * <li>recycle: The scaling group uses the shutdown reclaim mode.</li>
              * <li>release: The scaling group uses the release mode.</li>
-             * <li>forcerelease: The scaling group uses the force release mode.
-             * For more information about the actions on removed instances, see <a href="https://help.aliyun.com/document_detail/25955.html">RemoveInstances</a>.</li>
+             * <li>forcerelease: The scaling group uses the force release mode.</li>
              * </ul>
+             * <p>For more information about the actions on removed instances, see <a href="https://help.aliyun.com/document_detail/25955.html">RemoveInstances</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>recycle</p>
@@ -3139,7 +3158,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             /**
              * <p>The collection of information about load balancing server groups.</p>
              * <blockquote>
-             * <p>You can use this parameter to obtain the collection of information about ALB service groups, NLB server groups, and GWLB service groups associated with the scaling group.</p>
+             * <p>You can use this parameter to obtain the information about ALB service groups, NLB server groups, and GWLB service groups associated with the scaling group.</p>
              * </blockquote>
              */
             public Builder serverGroups(java.util.List<ServerGroups> serverGroups) {
@@ -3148,12 +3167,12 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The spot capacity distribution strategy. You can use this parameter to separately specify the distribution strategy for spot capacity. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:</p>
+             * <p>The spot capacity distribution policy. You can use this parameter to separately specify the distribution policy for spot capacity. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:</p>
              * <ul>
              * <li>priority: Creates instances based on the order of the configured instance types.</li>
-             * <li>lowestPrice: Creates instances based on the unit vCPU price of the instance types in ascending order.</li>
+             * <li>lowestPrice: Creates instances based on the unit vCPU price of the instance types in ascending order.
+             * Default value: priority.</li>
              * </ul>
-             * <p>Default value: priority.</p>
              * 
              * <strong>example:</strong>
              * <p>lowestPrice</p>
@@ -3175,7 +3194,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of available instance types specified. The scaling group evenly creates spot instances based on the most cost-effective instance types. Valid values: 0 to 10.</p>
+             * <p>The number of available instance types specified. The scaling group creates spot instances evenly across the specified instance types with the lowest cost. Valid values: 0 to 10.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -3186,7 +3205,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the spot instance replacement feature is enabled. After this feature is enabled, when the scaling group receives a system message indicating that a spot instance will be reclaimed, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed.</p>
+             * <p>Specifies whether to enable the spot instance replenishment feature. After this feature is enabled, when the scaling group receives a system message indicating that a spot instance will be reclaimed, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -3197,7 +3216,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of instances that are in the standby state in the scaling group.</p>
+             * <p>The number of instances that are in the Standby state in the scaling group.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -3245,10 +3264,12 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether Auto Scaling stops executing any scaling activity in the scaling group. Valid values:</p>
+             * <p>Specifies whether Auto Scaling stops executing any scaling activity in the scaling group. Valid values:</p>
              * <ul>
-             * <li>true: Auto Scaling stops executing any scaling activity in the scaling group. This indicates that the scaling group has failed to execute scale-out or scale-in for more than seven consecutive days. You must modify the scaling group or scaling configuration to resume the execution of the scaling activity.</li>
-             * <li>false: Auto Scaling executes the scaling activity in the scaling group.</li>
+             * <li><p>true: Auto Scaling stops executing any scaling activity in the scaling group. This indicates that the scaling group has failed to execute scale-out or scale-in for more than seven consecutive days. You must modify the scaling group or scaling configuration to recover the execution of the scaling activity.</p>
+             * </li>
+             * <li><p>false: Auto Scaling executes the scaling activity in the scaling group.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -3260,7 +3281,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tags of the scaling group.</p>
+             * <p>The tags of the scaling groups.</p>
              */
             public Builder tags(java.util.List<Tags> tags) {
                 this.tags = tags;
@@ -3309,7 +3330,7 @@ public class DescribeScalingGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The collection of IDs of the vSwitches associated with the scaling group. If you use the VSwitchIds parameter, the VSwitchId parameter is ignored.</p>
+             * <p>The collection of IDs of the vSwitches associated with the scaling group. If you specify the VSwitchIds parameter, the VSwitchId parameter is ignored.</p>
              */
             public Builder vSwitchIds(java.util.List<String> vSwitchIds) {
                 this.vSwitchIds = vSwitchIds;

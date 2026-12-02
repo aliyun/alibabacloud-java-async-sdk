@@ -791,7 +791,7 @@ public class DescribeScalingActivitiesResponseBody extends TeaModel {
              * <p>The metadata of the scaling activity.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;goatscaler.io/managed\&quot;:\&quot;true\&quot;}</p>
+             * <p>{&quot;goatscaler.io/managed&quot;:&quot;true&quot;}</p>
              */
             public Builder activityMetadata(String activityMetadata) {
                 this.activityMetadata = activityMetadata;
@@ -824,7 +824,7 @@ public class DescribeScalingActivitiesResponseBody extends TeaModel {
              * <p>The cause that triggered the scaling activity.</p>
              * 
              * <strong>example:</strong>
-             * <p>A user requests to execute scaling rule \&quot;asr-bp12tcnol686y1ik****\&quot;, changing the Total Capacity from \&quot;1\&quot; to \&quot;2\&quot;.</p>
+             * <p>A user requests to execute scaling rule &quot;asr-bp12tcnol686y1ik****&quot;, changing the Total Capacity from &quot;1&quot; to &quot;2&quot;.</p>
              */
             public Builder cause(String cause) {
                 this.cause = cause;
@@ -854,7 +854,7 @@ public class DescribeScalingActivitiesResponseBody extends TeaModel {
              * <p>The description of the scaling activity.</p>
              * 
              * <strong>example:</strong>
-             * <p>Add \&quot;1\&quot; ECS instance</p>
+             * <p>Add &quot;1&quot; ECS instance</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1052,7 +1052,7 @@ public class DescribeScalingActivitiesResponseBody extends TeaModel {
              * <p>The status message of the scaling activity.</p>
              * 
              * <strong>example:</strong>
-             * <p>\&quot;1\&quot; ECS instances are added</p>
+             * <p>&quot;1&quot; ECS instances are added</p>
              */
             public Builder statusMessage(String statusMessage) {
                 this.statusMessage = statusMessage;
