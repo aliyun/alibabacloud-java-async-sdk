@@ -75,6 +75,7 @@ public class DeleteRecordFileRequest extends Request {
         } 
 
         /**
+         * <p>The list of screen recording file names to delete.</p>
          * <p>This parameter is required.</p>
          */
         public Builder fileNames(java.util.List<String> fileNames) {
@@ -84,6 +85,7 @@ public class DeleteRecordFileRequest extends Request {
         }
 
         /**
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

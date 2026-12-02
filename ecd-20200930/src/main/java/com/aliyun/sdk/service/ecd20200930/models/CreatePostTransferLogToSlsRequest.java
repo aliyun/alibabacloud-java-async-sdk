@@ -101,7 +101,10 @@ public class CreatePostTransferLogToSlsRequest extends Request {
         } 
 
         /**
-         * ExistedProjectName.
+         * <p>The name of the existing Simple Log Service project referenced in the configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ali-test-project</p>
          */
         public Builder existedProjectName(String existedProjectName) {
             this.putQueryParameter("ExistedProjectName", existedProjectName);
@@ -110,7 +113,10 @@ public class CreatePostTransferLogToSlsRequest extends Request {
         }
 
         /**
-         * ProjectName.
+         * <p>The name of the Simple Log Service project specified in the file transfer log delivery configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ali-test-project</p>
          */
         public Builder projectName(String projectName) {
             this.putQueryParameter("ProjectName", projectName);
@@ -119,7 +125,10 @@ public class CreatePostTransferLogToSlsRequest extends Request {
         }
 
         /**
-         * SlsRegionId.
+         * <p>The region ID of the Simple Log Service project that receives file transfer logs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder slsRegionId(String slsRegionId) {
             this.putQueryParameter("SlsRegionId", slsRegionId);
@@ -128,7 +137,10 @@ public class CreatePostTransferLogToSlsRequest extends Request {
         }
 
         /**
-         * Ttl.
+         * <p>The retention period of file transfer logs in Simple Log Service, in days.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>30</p>
          */
         public Builder ttl(Integer ttl) {
             this.putQueryParameter("Ttl", ttl);

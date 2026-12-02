@@ -75,6 +75,7 @@ public class DescribeUserSlsProjectRequest extends Request {
         } 
 
         /**
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,6 +88,7 @@ public class DescribeUserSlsProjectRequest extends Request {
         }
 
         /**
+         * <p>The ID of the Simple Log Service (SLS) region where the project to query is located.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

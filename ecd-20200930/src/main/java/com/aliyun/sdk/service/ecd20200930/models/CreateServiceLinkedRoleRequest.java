@@ -60,6 +60,7 @@ public class CreateServiceLinkedRoleRequest extends Request {
         } 
 
         /**
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

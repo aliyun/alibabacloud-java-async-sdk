@@ -67,7 +67,7 @@ public class DescribeUserSlsProjectResponseBody extends TeaModel {
         } 
 
         /**
-         * ProjectName.
+         * <p>The list of Simple Log Service project names that match the conditions.</p>
          */
         public Builder projectName(java.util.List<String> projectName) {
             this.projectName = projectName;
@@ -75,7 +75,10 @@ public class DescribeUserSlsProjectResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>A87DBB05-653A-5E4B-B72B-5F4A1E07****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

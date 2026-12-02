@@ -75,6 +75,7 @@ public class DeleteUserTagsRequest extends Request {
         } 
 
         /**
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,6 +88,7 @@ public class DeleteUserTagsRequest extends Request {
         }
 
         /**
+         * <p>The list of user tags to delete.</p>
          * <p>This parameter is required.</p>
          */
         public Builder tags(java.util.List<String> tags) {

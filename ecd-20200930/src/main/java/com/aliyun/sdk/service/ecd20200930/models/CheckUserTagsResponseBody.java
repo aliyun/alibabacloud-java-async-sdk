@@ -67,7 +67,7 @@ public class CheckUserTagsResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>Indicates whether user instances have the specified tags.</p>
          */
         public Builder data(Boolean data) {
             this.data = data;
@@ -75,10 +75,10 @@ public class CheckUserTagsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>93214CBA-D297-5420-A4C0-34895CD8B6E4</p>
+         * <p>1CBAFFAB-B697-4049-A9B1-67E1FC5F****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

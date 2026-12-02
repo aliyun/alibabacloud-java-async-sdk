@@ -625,6 +625,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateTemplateResponse> createTemplate(CreateTemplateRequest request);
 
     /**
+     * @param request the request parameters of CreateUserTags  CreateUserTagsRequest
+     * @return CreateUserTagsResponse
+     */
+    CompletableFuture<CreateUserTagsResponse> createUserTags(CreateUserTagsRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Deleting an MFA device dissociates the MFA device, which is equivalent to resetting or disabling the MFA device. The corresponding AD user must bind a new MFA device when logging on to a Cloud Desktop.</p>
      * 

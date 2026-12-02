@@ -80,7 +80,7 @@ public class DescribeEndUserApplyCoordinateResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The end users of cloud desktops who apply for coordination.</p>
+         * <p>The list of remote assistance requests from desktop users.</p>
          */
         public Builder desktopApplyCoordinateModels(java.util.List<DesktopApplyCoordinateModels> desktopApplyCoordinateModels) {
             this.desktopApplyCoordinateModels = desktopApplyCoordinateModels;
@@ -88,7 +88,7 @@ public class DescribeEndUserApplyCoordinateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The end users of cloud desktop groups who apply for coordination.</p>
+         * <p>The list of remote assistance requests from desktop group users.</p>
          */
         public Builder desktopGroupApplyCoordinateModels(java.util.List<DesktopGroupApplyCoordinateModels> desktopGroupApplyCoordinateModels) {
             this.desktopGroupApplyCoordinateModels = desktopGroupApplyCoordinateModels;
@@ -96,7 +96,7 @@ public class DescribeEndUserApplyCoordinateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>062B1439-709A-580E-85DF-CE97A1560565</p>
@@ -178,7 +178,7 @@ public class DescribeEndUserApplyCoordinateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when end users of cloud desktops apply for coordination</p>
+             * <p>The time when the desktop user requested administrator assistance.</p>
              * 
              * <strong>example:</strong>
              * <p>1678794261000</p>
@@ -283,7 +283,7 @@ public class DescribeEndUserApplyCoordinateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when end users of cloud desktop groups apply for coordination</p>
+             * <p>The time when the desktop group user requested administrator assistance.</p>
              * 
              * <strong>example:</strong>
              * <p>1678794261000</p>

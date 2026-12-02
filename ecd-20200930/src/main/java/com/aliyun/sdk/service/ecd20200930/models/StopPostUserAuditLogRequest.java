@@ -60,6 +60,7 @@ public class StopPostUserAuditLogRequest extends Request {
         } 
 
         /**
+         * <p>The region ID of Simple Log Service (SLS) used for user audit log delivery.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -73,7 +73,10 @@ public class StopDesktopsInGroupRequest extends Request {
         } 
 
         /**
-         * DesktopGroupId.
+         * <p>The ID of the cloud computer pool.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dg-2i8qxpv6t1a03****</p>
          */
         public Builder desktopGroupId(String desktopGroupId) {
             this.putQueryParameter("DesktopGroupId", desktopGroupId);
@@ -82,7 +85,10 @@ public class StopDesktopsInGroupRequest extends Request {
         }
 
         /**
-         * RegionId.
+         * <p>The region ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.putQueryParameter("RegionId", regionId);
