@@ -50,6 +50,18 @@ public class MedicalModelInferenceRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String xRequestId;
 
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("communication")
+    private Communication communication;
+
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("data")
+    private Data data;
+
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("params")
+    private Params params;
+
     private MedicalModelInferenceRequest(Builder builder) {
         super(builder);
         this.xDashScopeSSE = builder.xDashScopeSSE;
@@ -59,6 +71,9 @@ public class MedicalModelInferenceRequest extends Request {
         this.xGWSignature = builder.xGWSignature;
         this.xGWTimestamp = builder.xGWTimestamp;
         this.xRequestId = builder.xRequestId;
+        this.communication = builder.communication;
+        this.data = builder.data;
+        this.params = builder.params;
     }
 
     public static Builder builder() {
@@ -123,6 +138,27 @@ public class MedicalModelInferenceRequest extends Request {
         return this.xRequestId;
     }
 
+    /**
+     * @return communication
+     */
+    public Communication getCommunication() {
+        return this.communication;
+    }
+
+    /**
+     * @return data
+     */
+    public Data getData() {
+        return this.data;
+    }
+
+    /**
+     * @return params
+     */
+    public Params getParams() {
+        return this.params;
+    }
+
     public static final class Builder extends Request.Builder<MedicalModelInferenceRequest, Builder> {
         private String xDashScopeSSE; 
         private String xGWAccess; 
@@ -131,6 +167,9 @@ public class MedicalModelInferenceRequest extends Request {
         private String xGWSignature; 
         private String xGWTimestamp; 
         private String xRequestId; 
+        private Communication communication; 
+        private Data data; 
+        private Params params; 
 
         private Builder() {
             super();
@@ -145,6 +184,9 @@ public class MedicalModelInferenceRequest extends Request {
             this.xGWSignature = request.xGWSignature;
             this.xGWTimestamp = request.xGWTimestamp;
             this.xRequestId = request.xRequestId;
+            this.communication = request.communication;
+            this.data = request.data;
+            this.params = request.params;
         } 
 
         /**
@@ -236,6 +278,33 @@ public class MedicalModelInferenceRequest extends Request {
             return this;
         }
 
+        /**
+         * <p>必填对象，承载业务请求号、客户会话和历史归属；业务应用/用户身份按凭据规则提供。</p>
+         */
+        public Builder communication(Communication communication) {
+            this.putBodyParameter("communication", communication);
+            this.communication = communication;
+            return this;
+        }
+
+        /**
+         * <p>必填对象，仅接受 messages。</p>
+         */
+        public Builder data(Data data) {
+            this.putBodyParameter("data", data);
+            this.data = data;
+            return this;
+        }
+
+        /**
+         * <p>必填对象，须显式包含布尔值 responseStreaming（false 返回完整 JSON，true 返回 SSE）；扩展参数按已开通服务约定填写。</p>
+         */
+        public Builder params(Params params) {
+            this.putBodyParameter("params", params);
+            this.params = params;
+            return this;
+        }
+
         @Override
         public MedicalModelInferenceRequest build() {
             return new MedicalModelInferenceRequest(this);
@@ -243,4 +312,545 @@ public class MedicalModelInferenceRequest extends Request {
 
     } 
 
+    /**
+     * 
+     * {@link MedicalModelInferenceRequest} extends {@link TeaModel}
+     *
+     * <p>MedicalModelInferenceRequest</p>
+     */
+    public static class UserInfo extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("deviceId")
+        @com.aliyun.core.annotation.Validation(maxLength = 256)
+        private String deviceId;
+
+        @com.aliyun.core.annotation.NameInMap("userId")
+        private String userId;
+
+        @com.aliyun.core.annotation.NameInMap("userIp")
+        private String userIp;
+
+        @com.aliyun.core.annotation.NameInMap("userName")
+        private String userName;
+
+        private UserInfo(Builder builder) {
+            this.deviceId = builder.deviceId;
+            this.userId = builder.userId;
+            this.userIp = builder.userIp;
+            this.userName = builder.userName;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static UserInfo create() {
+            return builder().build();
+        }
+
+        /**
+         * @return deviceId
+         */
+        public String getDeviceId() {
+            return this.deviceId;
+        }
+
+        /**
+         * @return userId
+         */
+        public String getUserId() {
+            return this.userId;
+        }
+
+        /**
+         * @return userIp
+         */
+        public String getUserIp() {
+            return this.userIp;
+        }
+
+        /**
+         * @return userName
+         */
+        public String getUserName() {
+            return this.userName;
+        }
+
+        public static final class Builder {
+            private String deviceId; 
+            private String userId; 
+            private String userIp; 
+            private String userName; 
+
+            private Builder() {
+            } 
+
+            private Builder(UserInfo model) {
+                this.deviceId = model.deviceId;
+                this.userId = model.userId;
+                this.userIp = model.userIp;
+                this.userName = model.userName;
+            } 
+
+            /**
+             * <p>可选字符串，最多 256 个 UTF-16 代码单元；媒体请求实际填写时须非空白且不含控制字符。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>device-001</p>
+             */
+            public Builder deviceId(String deviceId) {
+                this.deviceId = deviceId;
+                return this;
+            }
+
+            /**
+             * <p>可选，非空且最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>user-001</p>
+             */
+            public Builder userId(String userId) {
+                this.userId = userId;
+                return this;
+            }
+
+            /**
+             * <p>可选字符串，省略不补值。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>192.0.2.10</p>
+             */
+            public Builder userIp(String userIp) {
+                this.userIp = userIp;
+                return this;
+            }
+
+            /**
+             * <p>可选字符串，省略不补值。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>示例用户</p>
+             */
+            public Builder userName(String userName) {
+                this.userName = userName;
+                return this;
+            }
+
+            public UserInfo build() {
+                return new UserInfo(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link MedicalModelInferenceRequest} extends {@link TeaModel}
+     *
+     * <p>MedicalModelInferenceRequest</p>
+     */
+    public static class Communication extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("appId")
+        private String appId;
+
+        @com.aliyun.core.annotation.NameInMap("appScene")
+        private String appScene;
+
+        @com.aliyun.core.annotation.NameInMap("historyOwner")
+        private String historyOwner;
+
+        @com.aliyun.core.annotation.NameInMap("requestId")
+        private String requestId;
+
+        @com.aliyun.core.annotation.NameInMap("sessionId")
+        private String sessionId;
+
+        @com.aliyun.core.annotation.NameInMap("userInfo")
+        private UserInfo userInfo;
+
+        private Communication(Builder builder) {
+            this.appId = builder.appId;
+            this.appScene = builder.appScene;
+            this.historyOwner = builder.historyOwner;
+            this.requestId = builder.requestId;
+            this.sessionId = builder.sessionId;
+            this.userInfo = builder.userInfo;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Communication create() {
+            return builder().build();
+        }
+
+        /**
+         * @return appId
+         */
+        public String getAppId() {
+            return this.appId;
+        }
+
+        /**
+         * @return appScene
+         */
+        public String getAppScene() {
+            return this.appScene;
+        }
+
+        /**
+         * @return historyOwner
+         */
+        public String getHistoryOwner() {
+            return this.historyOwner;
+        }
+
+        /**
+         * @return requestId
+         */
+        public String getRequestId() {
+            return this.requestId;
+        }
+
+        /**
+         * @return sessionId
+         */
+        public String getSessionId() {
+            return this.sessionId;
+        }
+
+        /**
+         * @return userInfo
+         */
+        public UserInfo getUserInfo() {
+            return this.userInfo;
+        }
+
+        public static final class Builder {
+            private String appId; 
+            private String appScene; 
+            private String historyOwner; 
+            private String requestId; 
+            private String sessionId; 
+            private UserInfo userInfo; 
+
+            private Builder() {
+            } 
+
+            private Builder(Communication model) {
+                this.appId = model.appId;
+                this.appScene = model.appScene;
+                this.historyOwner = model.historyOwner;
+                this.requestId = model.requestId;
+                this.sessionId = model.sessionId;
+                this.userInfo = model.userInfo;
+            } 
+
+            /**
+             * <p>未绑定固定应用的凭据必填，传入您自定义的非空应用标识（如 my-app）；已配置固定应用绑定的凭据可省略，显式传入时须与绑定值一致。最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>my-app</p>
+             */
+            public Builder appId(String appId) {
+                this.appId = appId;
+                return this;
+            }
+
+            /**
+             * <p>可选字符串，省略不补值，原样传递；不作为鉴权身份。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>medical-qa</p>
+             */
+            public Builder appScene(String appScene) {
+                this.appScene = appScene;
+                return this;
+            }
+
+            /**
+             * <p>每轮必填 GATEWAY 或 CLIENT，区分大小写。GATEWAY 仅传本轮 user；CLIENT 按 user/assistant 成对携带历史并追加本轮 user。同一会话不可中途切换。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>GATEWAY</p>
+             */
+            public Builder historyOwner(String historyOwner) {
+                this.historyOwner = historyOwner;
+                return this;
+            }
+
+            /**
+             * <p>必填，与请求头 X-Request-Id 完全一致；允许 1 至 128 位字母、数字或 . _ : -，不得使用保留前缀 gw-ingress-。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>med-model-001</p>
+             */
+            public Builder requestId(String requestId) {
+                this.requestId = requestId;
+                return this;
+            }
+
+            /**
+             * <p>必填，客户创建的会话 ID，匹配 [A-Za-z0-9._:-]{1,512}。同一会话续聊复用并保持相同身份与 historyOwner。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>med-model-session-001</p>
+             */
+            public Builder sessionId(String sessionId) {
+                this.sessionId = sessionId;
+                return this;
+            }
+
+            /**
+             * <p>可选对象，省略用户身份保持匿名；显式提供时按凭据规则校验。</p>
+             */
+            public Builder userInfo(UserInfo userInfo) {
+                this.userInfo = userInfo;
+                return this;
+            }
+
+            public Communication build() {
+                return new Communication(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link MedicalModelInferenceRequest} extends {@link TeaModel}
+     *
+     * <p>MedicalModelInferenceRequest</p>
+     */
+    public static class Messages extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("content")
+        private Object content;
+
+        @com.aliyun.core.annotation.NameInMap("role")
+        private String role;
+
+        private Messages(Builder builder) {
+            this.content = builder.content;
+            this.role = builder.role;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Messages create() {
+            return builder().build();
+        }
+
+        /**
+         * @return content
+         */
+        public Object getContent() {
+            return this.content;
+        }
+
+        /**
+         * @return role
+         */
+        public String getRole() {
+            return this.role;
+        }
+
+        public static final class Builder {
+            private Object content; 
+            private String role; 
+
+            private Builder() {
+            } 
+
+            private Builder(Messages model) {
+                this.content = model.content;
+                this.role = model.role;
+            } 
+
+            /**
+             * <p>必填。文本可直接传字符串，也可使用 type=text 与 type=image_url 内容块数组（支持 HTTPS 图片 URL 或完整 Base64 Data URL）。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>体检报告中的血红蛋白这一项是什么意思？</p>
+             */
+            public Builder content(Object content) {
+                this.content = content;
+                return this;
+            }
+
+            /**
+             * <p>必填，仅 user 或 assistant，区分大小写；最后一条须为本轮 user，assistant 仅支持文本。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>user</p>
+             */
+            public Builder role(String role) {
+                this.role = role;
+                return this;
+            }
+
+            public Messages build() {
+                return new Messages(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link MedicalModelInferenceRequest} extends {@link TeaModel}
+     *
+     * <p>MedicalModelInferenceRequest</p>
+     */
+    public static class Data extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("messages")
+        private java.util.List<Messages> messages;
+
+        private Data(Builder builder) {
+            this.messages = builder.messages;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Data create() {
+            return builder().build();
+        }
+
+        /**
+         * @return messages
+         */
+        public java.util.List<Messages> getMessages() {
+            return this.messages;
+        }
+
+        public static final class Builder {
+            private java.util.List<Messages> messages; 
+
+            private Builder() {
+            } 
+
+            private Builder(Data model) {
+                this.messages = model.messages;
+            } 
+
+            /**
+             * <p>必填非空数组。GATEWAY 仅传本轮一条 user；CLIENT 按 user/assistant 成对提供历史并追加本轮 user。</p>
+             */
+            public Builder messages(java.util.List<Messages> messages) {
+                this.messages = messages;
+                return this;
+            }
+
+            public Data build() {
+                return new Data(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link MedicalModelInferenceRequest} extends {@link TeaModel}
+     *
+     * <p>MedicalModelInferenceRequest</p>
+     */
+    public static class Params extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("modelName")
+        private String modelName;
+
+        @com.aliyun.core.annotation.NameInMap("outputAudio")
+        private Boolean outputAudio;
+
+        @com.aliyun.core.annotation.NameInMap("responseStreaming")
+        private Boolean responseStreaming;
+
+        private Params(Builder builder) {
+            this.modelName = builder.modelName;
+            this.outputAudio = builder.outputAudio;
+            this.responseStreaming = builder.responseStreaming;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Params create() {
+            return builder().build();
+        }
+
+        /**
+         * @return modelName
+         */
+        public String getModelName() {
+            return this.modelName;
+        }
+
+        /**
+         * @return outputAudio
+         */
+        public Boolean getOutputAudio() {
+            return this.outputAudio;
+        }
+
+        /**
+         * @return responseStreaming
+         */
+        public Boolean getResponseStreaming() {
+            return this.responseStreaming;
+        }
+
+        public static final class Builder {
+            private String modelName; 
+            private Boolean outputAudio; 
+            private Boolean responseStreaming; 
+
+            private Builder() {
+            } 
+
+            private Builder(Params model) {
+                this.modelName = model.modelName;
+                this.outputAudio = model.outputAudio;
+                this.responseStreaming = model.responseStreaming;
+            } 
+
+            /**
+             * <p>必填字符串，选择已开通的医疗模型，区分大小写且首尾无空白；例如 med_qwen4-vl-125，具体可用模型名称以已开通授权为准。本接口不接受 params.directAgent。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>med_qwen4-vl-125</p>
+             */
+            public Builder modelName(String modelName) {
+                this.modelName = modelName;
+                return this;
+            }
+
+            /**
+             * <p>可选 JSON 布尔值。业务已开通 HTTP 音频输出时，true 请求合成音频，false 或省略不主动请求。</p>
+             */
+            public Builder outputAudio(Boolean outputAudio) {
+                this.outputAudio = outputAudio;
+                return this;
+            }
+
+            /**
+             * <p>必填 JSON 布尔值：false 返回一次完整 JSON，true 返回 SSE 流式响应。即使设置了 Accept 或 X-DashScope-SSE，也必须显式传入本字段。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
+             */
+            public Builder responseStreaming(Boolean responseStreaming) {
+                this.responseStreaming = responseStreaming;
+                return this;
+            }
+
+            public Params build() {
+                return new Params(this);
+            } 
+
+        } 
+
+    }
 }
