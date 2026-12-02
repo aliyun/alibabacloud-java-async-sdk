@@ -140,7 +140,7 @@ public class SearchAgenticDatabaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code. This parameter is returned when a request exception occurs.</p>
+         * <p>The error code. This parameter is returned when an exception occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -162,7 +162,7 @@ public class SearchAgenticDatabaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries returned per page in the current query.</p>
+         * <p>The maximum number of entries returned per page in this query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -195,10 +195,10 @@ public class SearchAgenticDatabaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request was successful.</li>
-         * <li><strong>false</strong>: The request failed.</li>
+         * <li><strong>true</strong>: The request is successful.</li>
+         * <li><strong>false</strong>: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -132,7 +132,7 @@ public class AgenticTableIndex extends TeaModel {
         } 
 
         /**
-         * ColumnNames.
+         * <p>The list of fields included in the index. Fields with a specified prefix length include a length expression, such as name(10).</p>
          */
         public Builder columnNames(java.util.List<String> columnNames) {
             this.columnNames = columnNames;
@@ -140,7 +140,10 @@ public class AgenticTableIndex extends TeaModel {
         }
 
         /**
-         * Description.
+         * <p>The index description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Index on user_id</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -148,7 +151,10 @@ public class AgenticTableIndex extends TeaModel {
         }
 
         /**
-         * IndexName.
+         * <p>The index name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>idx_user_id</p>
          */
         public Builder indexName(String indexName) {
             this.indexName = indexName;
@@ -156,7 +162,17 @@ public class AgenticTableIndex extends TeaModel {
         }
 
         /**
-         * IndexType.
+         * <p>The index type. Valid values:</p>
+         * <ul>
+         * <li><strong>Primary</strong>: primary key index</li>
+         * <li><strong>Unique</strong>: unique index</li>
+         * <li><strong>Normal</strong>: normal index</li>
+         * <li><strong>FullText</strong>: full-text index</li>
+         * <li><strong>Spatial</strong>: spatial index</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Normal</p>
          */
         public Builder indexType(String indexType) {
             this.indexType = indexType;
@@ -164,7 +180,10 @@ public class AgenticTableIndex extends TeaModel {
         }
 
         /**
-         * Primary.
+         * <p>Specifies whether the index is a primary key index.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder primary(Boolean primary) {
             this.primary = primary;
@@ -172,7 +191,7 @@ public class AgenticTableIndex extends TeaModel {
         }
 
         /**
-         * RealColumnNames.
+         * <p>The list of actual field names referenced by the index, with prefix length expressions removed from ColumnNames.</p>
          */
         public Builder realColumnNames(java.util.List<String> realColumnNames) {
             this.realColumnNames = realColumnNames;
@@ -180,7 +199,10 @@ public class AgenticTableIndex extends TeaModel {
         }
 
         /**
-         * Unique.
+         * <p>Specifies whether the index is a unique index.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder unique(Boolean unique) {
             this.unique = unique;

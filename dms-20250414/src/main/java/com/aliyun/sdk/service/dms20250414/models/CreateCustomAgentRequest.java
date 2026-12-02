@@ -825,6 +825,9 @@ public class CreateCustomAgentRequest extends Request {
      * <p>CreateCustomAgentRequest</p>
      */
     public static class ExecutionConfig extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("ClarificationTendency")
+        private Double clarificationTendency;
+
         @com.aliyun.core.annotation.NameInMap("ForbiddenAppendDataSource")
         private Boolean forbiddenAppendDataSource;
 
@@ -841,6 +844,7 @@ public class CreateCustomAgentRequest extends Request {
         private Boolean skipWebReportConfirm;
 
         private ExecutionConfig(Builder builder) {
+            this.clarificationTendency = builder.clarificationTendency;
             this.forbiddenAppendDataSource = builder.forbiddenAppendDataSource;
             this.skipAskHuman = builder.skipAskHuman;
             this.skipPlan = builder.skipPlan;
@@ -854,6 +858,13 @@ public class CreateCustomAgentRequest extends Request {
 
         public static ExecutionConfig create() {
             return builder().build();
+        }
+
+        /**
+         * @return clarificationTendency
+         */
+        public Double getClarificationTendency() {
+            return this.clarificationTendency;
         }
 
         /**
@@ -892,6 +903,7 @@ public class CreateCustomAgentRequest extends Request {
         }
 
         public static final class Builder {
+            private Double clarificationTendency; 
             private Boolean forbiddenAppendDataSource; 
             private Boolean skipAskHuman; 
             private Boolean skipPlan; 
@@ -902,12 +914,32 @@ public class CreateCustomAgentRequest extends Request {
             } 
 
             private Builder(ExecutionConfig model) {
+                this.clarificationTendency = model.clarificationTendency;
                 this.forbiddenAppendDataSource = model.forbiddenAppendDataSource;
                 this.skipAskHuman = model.skipAskHuman;
                 this.skipPlan = model.skipPlan;
                 this.skipSqlConfirm = model.skipSqlConfirm;
                 this.skipWebReportConfirm = model.skipWebReportConfirm;
             } 
+
+            /**
+             * <p>The tendency of the agent to ask follow-up questions to clarify requirements. <strong>This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false</strong>. Valid values: [0, 1].</p>
+             * <p>The following are descriptions of some tendency values:</p>
+             * <ul>
+             * <li>0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.</li>
+             * <li>0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.</li>
+             * <li>0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.</li>
+             * <li>0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance criteria.</li>
+             * <li>1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1.0</p>
+             */
+            public Builder clarificationTendency(Double clarificationTendency) {
+                this.clarificationTendency = clarificationTendency;
+                return this;
+            }
 
             /**
              * <p>Specifies whether to prohibit appending data sources in the session.</p>

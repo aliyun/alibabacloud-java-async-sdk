@@ -153,7 +153,7 @@ public class ListAgenticDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the catalog to which the database belongs. You can obtain the UUID by calling ListAgenticCatalog or SearchAgenticCatalog.</p>
+         * <p>The UUID of the catalog to which the database belongs. You can obtain the UUID by calling the ListAgenticCatalog or SearchAgenticCatalog operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -178,7 +178,7 @@ public class ListAgenticDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The token for the next query. You do not need to specify this parameter for the first query. When you query the next page, set this parameter to the NextToken value returned in the previous response.</p>
+         * <p>The token for the next query. You do not need to specify this parameter for the first query. When you query the next page, set this parameter to the value of NextToken returned from the previous query.</p>
          * 
          * <strong>example:</strong>
          * <p>f056501ada12****</p>
@@ -190,7 +190,7 @@ public class ListAgenticDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The search keyword used to match the database name or the prefix of the fully qualified name.</p>
+         * <p>The search keyword. The system matches the keyword against the database name or the prefix of the fully qualified name.</p>
          * 
          * <strong>example:</strong>
          * <p>order</p>
@@ -202,12 +202,12 @@ public class ListAgenticDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The field used for sorting. This parameter is case-sensitive. Valid values:</p>
+         * <p>The field by which to sort the results. This parameter is case-sensitive. Valid values:</p>
          * <ul>
-         * <li><strong>name</strong>: Sorts by database name.</li>
-         * <li><strong>qualifiedName</strong>: Sorts by the fully qualified name of the database.</li>
+         * <li><strong>name</strong>: Sorts the results by database name.</li>
+         * <li><strong>qualifiedName</strong>: Sorts the results by the fully qualified name of the database.</li>
          * </ul>
-         * <p>If you specify other values, the request fails. If you do not specify this parameter, the results are returned in the default order, and the SortOrder parameter does not take effect.</p>
+         * <p>If you specify another value, the request fails. If you do not specify this parameter, the results are returned in the default order, and the SortOrder parameter does not take effect.</p>
          * 
          * <strong>example:</strong>
          * <p>name</p>
@@ -219,12 +219,12 @@ public class ListAgenticDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The sort order. This parameter takes effect only when SortFieldName is specified. This parameter is case-insensitive. Valid values:</p>
+         * <p>The sort order. This parameter takes effect only when SortFieldName is specified. This parameter is not case-sensitive. Valid values:</p>
          * <ul>
          * <li><strong>ASC</strong> (default): Ascending order.</li>
          * <li><strong>DESC</strong>: Descending order.</li>
          * </ul>
-         * <p>If you specify other values, the request fails.</p>
+         * <p>If you specify another value, the request fails.</p>
          * 
          * <strong>example:</strong>
          * <p>ASC</p>

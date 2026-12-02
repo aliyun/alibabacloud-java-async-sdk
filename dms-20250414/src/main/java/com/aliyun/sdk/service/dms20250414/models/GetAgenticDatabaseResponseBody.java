@@ -106,7 +106,7 @@ public class GetAgenticDatabaseResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The database details.</p>
+         * <p>The details of the database.</p>
          */
         public Builder data(AgenticDatabase data) {
             this.data = data;
@@ -114,7 +114,7 @@ public class GetAgenticDatabaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code returned when an exception occurs during the request.</p>
+         * <p>The error code returned when an exception occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -125,7 +125,7 @@ public class GetAgenticDatabaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned when the API call fails.</p>
+         * <p>The error message returned when the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -136,7 +136,7 @@ public class GetAgenticDatabaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>67E910F2-4B62-5B0C-ACA3-7547695C****</p>
@@ -147,9 +147,9 @@ public class GetAgenticDatabaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>true</strong>: The request is successful.</li>
          * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 

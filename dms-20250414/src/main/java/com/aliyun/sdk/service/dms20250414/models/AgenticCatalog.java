@@ -184,15 +184,18 @@ public class AgenticCatalog extends TeaModel {
         } 
 
         /**
-         * <p>The business attributes of the catalog, returned as key-value pairs. The following keys may be included:</p>
+         * <p>The business property of the catalog, returned as key-value pairs. The following keys may be included:</p>
          * <ul>
-         * <li><strong>ALIAS</strong>: the alias of the data source</li>
-         * <li><strong>HOST</strong>: the endpoint of the data source</li>
-         * <li><strong>PORT</strong>: the connection port of the data source</li>
-         * <li><strong>ENV_TYPE</strong>: the environment type of the data source</li>
-         * <li><strong>VERSION</strong>: the database version of the data source</li>
-         * <li><strong>SYNC_ALIAS</strong>: whether automatic synchronization of instance aliases is enabled</li>
+         * <li><strong>ALIAS</strong>: The alias of the data source.</li>
+         * <li><strong>HOST</strong>: The endpoint of the data source.</li>
+         * <li><strong>PORT</strong>: The connection port of the data source.</li>
+         * <li><strong>ENV_TYPE</strong>: The environment type of the data source.</li>
+         * <li><strong>VERSION</strong>: The database version of the data source.</li>
+         * <li><strong>SYNC_ALIAS</strong>: Specifies whether automatic synchronization of the instance alias is enabled.</li>
          * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;ALIAS&quot;:&quot;prod&quot;,&quot;SYNC_ALIAS&quot;:1}</p>
          */
         public Builder catalogBizAttrs(java.util.Map<String, ?> catalogBizAttrs) {
             this.catalogBizAttrs = catalogBizAttrs;
@@ -200,7 +203,7 @@ public class AgenticCatalog extends TeaModel {
         }
 
         /**
-         * <p>The type of the catalog. Valid values:</p>
+         * <p>The catalog type. Valid values:</p>
          * <ul>
          * <li><strong>JDBC</strong>: relational database catalog</li>
          * <li><strong>DataLake</strong>: data lake catalog</li>
@@ -272,6 +275,9 @@ public class AgenticCatalog extends TeaModel {
 
         /**
          * <p>The extended properties of the catalog, returned as key-value pairs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;env&quot;:&quot;prod&quot;}</p>
          */
         public Builder properties(java.util.Map<String, ?> properties) {
             this.properties = properties;
@@ -290,12 +296,12 @@ public class AgenticCatalog extends TeaModel {
         }
 
         /**
-         * <p>The status of the catalog. Valid values:</p>
+         * <p>The catalog state. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: Normal. This value is set when the data source is created.</li>
          * <li><strong>-1</strong>: Deleted. This value is set when the data source is deleted.</li>
          * </ul>
-         * <p>Disabling a data source does not change the status of the catalog.</p>
+         * <p>Disabling the data source does not change the catalog state.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
