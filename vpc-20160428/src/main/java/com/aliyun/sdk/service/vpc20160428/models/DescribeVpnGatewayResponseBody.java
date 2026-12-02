@@ -582,7 +582,7 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether IPsec-VPN is enabled. Valid values:</p>
+         * <p>Indicates whether the IPsec-VPN feature is enabled. Valid values:</p>
          * <ul>
          * <li><p><strong>enable</strong>: enabled.</p>
          * </li>
@@ -699,7 +699,7 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
 
         /**
          * <p>The IP address for SSL-VPN connections.</p>
-         * <p>This parameter is returned only when the SSL-VPN feature is enabled on a VPN gateway instance that has a public network type and supports creating dual-tunnel IPsec-VPN connections.</p>
+         * <p>This parameter is returned only when the SSL-VPN feature is enabled on a VPN gateway instance with a public network type that supports creating dual-tunnel IPsec-VPN connections.</p>
          * 
          * <strong>example:</strong>
          * <p>47.74.XX.XX</p>
@@ -740,7 +740,7 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
          * <li><strong>false</strong>: not supported.</li>
          * </ul>
          * </li>
-         * <li><strong>VisuallySsl</strong>: indicates whether the VPN gateway supports viewing SSL client connection information.<ul>
+         * <li><strong>VisuallySsl</strong>: indicates whether the VPN gateway supports viewing connection information of SSL clients.<ul>
          * <li><strong>true</strong>: supported.</li>
          * <li><strong>false</strong>: not supported.</li>
          * </ul>
@@ -1101,7 +1101,7 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
              * <ul>
              * <li><p><strong>1</strong>: the renewal or renewal with specification change order has not taken effect.</p>
              * </li>
-             * <li><p><strong>2</strong>: the temporary upgrade order has taken effect. After the restoration time is reached, the system restores the VPN gateway to the specification before the temporary upgrade. In this case, <strong>ReservationIpsec</strong>, <strong>ReservationMaxConnections</strong>, <strong>ReservationSpec</strong>, and <strong>ReservationSsl</strong> indicate the specifications before the temporary upgrade.</p>
+             * <li><p><strong>2</strong>: the temporary upgrade order has taken effect. After the restoration time is reached, the system restores the VPN gateway to the specification before the temporary upgrade. In this case, <strong>ReservationIpsec</strong>, <strong>ReservationMaxConnections</strong>, <strong>ReservationSpec</strong>, and <strong>ReservationSsl</strong> indicate the specification before the temporary upgrade.</p>
              * </li>
              * </ul>
              * 
@@ -1242,7 +1242,7 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
              * <li><strong>false</strong>: not supported.</li>
              * </ul>
              * </li>
-             * <li><strong>VisuallySsl</strong>: indicates whether the VPN gateway supports viewing SSL client connection information.<ul>
+             * <li><strong>VisuallySsl</strong>: indicates whether the VPN gateway supports viewing connection information of SSL clients.<ul>
              * <li><strong>true</strong>: supported.</li>
              * <li><strong>false</strong>: not supported.</li>
              * </ul>

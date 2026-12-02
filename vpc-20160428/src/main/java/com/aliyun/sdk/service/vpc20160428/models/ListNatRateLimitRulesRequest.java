@@ -171,8 +171,7 @@ public class ListNatRateLimitRulesRequest extends Request {
         } 
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request.</p>
-         * <p>You can use the client to generate the value, and you must ensure that the value is unique among different requests. The client token can contain only ASCII characters.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.</p>
          * <blockquote>
          * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request may be different.</p>
          * </blockquote>
@@ -215,7 +214,7 @@ public class ListNatRateLimitRulesRequest extends Request {
          * <ul>
          * <li><p>If this is your first query or no next query is to be sent, ignore this parameter.</p>
          * </li>
-         * <li><p>If a next query is to be sent, set the value to the <strong>NextToken</strong> value returned from the last call.</p>
+         * <li><p>If a next query is to be sent, set the value to the <strong>NextToken</strong> value returned from the last API call.</p>
          * </li>
          * </ul>
          * 
@@ -239,7 +238,7 @@ public class ListNatRateLimitRulesRequest extends Request {
 
         /**
          * <p>The region ID of the NAT gateway.</p>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to obtain the region ID.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the most recent region list.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -251,7 +250,7 @@ public class ListNatRateLimitRulesRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the rate limiting rules.</p>
+         * <p>The IDs of the rate limiting rules to be queried.</p>
          */
         public Builder ruleIds(java.util.List<String> ruleIds) {
             this.putQueryParameter("RuleIds", ruleIds);
@@ -272,7 +271,7 @@ public class ListNatRateLimitRulesRequest extends Request {
         }
 
         /**
-         * <p>The source IP address CIDR block of the rate limiting rule.</p>
+         * <p>The source IP address range of the rate limiting rule to be queried.</p>
          * 
          * <strong>example:</strong>
          * <p>10.1.1.0/24</p>

@@ -80,7 +80,7 @@ public class CreateRouterInterfaceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The order ID. This parameter is returned when the subscription billing method is selected.</p>
+         * <p>The order ID. This parameter is returned only when the billing method is set to subscription.</p>
          * 
          * <strong>example:</strong>
          * <p>20210101123456</p>

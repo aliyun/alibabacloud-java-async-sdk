@@ -276,8 +276,8 @@ public class DescribeVpnGatewaysRequest extends Request {
         /**
          * <p>The type of the VPN gateway. Valid values:</p>
          * <ul>
-         * <li>Traditional: a traditional VPN gateway that supports both IPsec-VPN and SSL-VPN features.</li>
-         * <li>Enhanced.SiteToSite: an enhanced site-to-cloud VPN gateway that supports only the IPsec-VPN feature.</li>
+         * <li>Traditional: traditional VPN gateway that covers IPsec and SSL features.</li>
+         * <li>Enhanced.SiteToSite: enhanced site-to-cloud VPN that covers only IPsec features.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -338,7 +338,7 @@ public class DescribeVpnGatewaysRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page in a paged query. Valid values: <strong>1</strong> to <strong>50</strong>. Default value: <strong>10</strong>.</p>
+         * <p>The number of entries per page for paging queries. Valid values: <strong>1</strong> to <strong>50</strong>. Default value: <strong>10</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

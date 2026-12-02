@@ -80,7 +80,7 @@ public class CalculateNatGatewayCapacityUnitsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the calculated equivalent reserved CUs.</p>
+         * <p>The details of the calculated equivalent resource reservation CUs.</p>
          */
         public Builder natGatewayCapacity(NatGatewayCapacity natGatewayCapacity) {
             this.natGatewayCapacity = natGatewayCapacity;
