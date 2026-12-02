@@ -191,7 +191,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of entries displayed on the current page.</p>
+             * <p>The number of entries returned on the current page.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -202,7 +202,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number of the current page returned during paging in a paged query.</p>
+             * <p>The page number of the current page returned for a paged query during paging.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -580,7 +580,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The check item ID of the current real-time task. This field is populated only for real-time check records.</p>
+             * <p>The ID of the check item for the current real-time check.</p>
              * 
              * <strong>example:</strong>
              * <p>133</p>
@@ -591,7 +591,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the check item. If the name cannot be obtained, the check item ID is used as a fallback. This field is populated only for real-time check records.</p>
+             * <p>The name of the check item for the current real-time check.</p>
              * 
              * <strong>example:</strong>
              * <p>Sample check item</p>
@@ -602,14 +602,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The final result of the current check. Valid values:</p>
-             * <ul>
-             * <li>3: passed (no risk)</li>
-             * <li>5: failed (risk detected)</li>
-             * <li>6: actual check execution timed out</li>
-             * <li>7: detection failed
-             * This field can be empty if the actual final state has not been reached, the task is skipped, or the query times out before completion is confirmed. Intermediate states such as waiting, checking, and pre-checking are not returned as final results.</li>
-             * </ul>
+             * <p>The final check result of the current check. Valid values: 3 (passed), 5 (failed), 6 (execution timed out), and 7 (detection failed). If the final state is not reached, this value is empty.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -675,7 +668,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether a risk exists in the current check. The value is true when CheckResult is 5, and false when CheckResult is 3. This field is empty when the check times out, fails, or has no valid risk conclusion. An unknown status is not considered as no risk.</p>
+             * <p>Indicates whether risks exist in the current check. A value of true indicates that risks exist. A value of false indicates that no risks exist. An empty value indicates that no valid risk conclusion is available.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -686,7 +679,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original instance ID of the asset corresponding to the current real-time task. This field is populated only for real-time check records.</p>
+             * <p>The Asset instance ID for the current real-time check.</p>
              * 
              * <strong>example:</strong>
              * <p>i-example001</p>
@@ -697,15 +690,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The snapshot of the most recent final result for the same asset and check item before the current check, including the final states of periodic, manual, and real-time checks. Valid values:</p>
-             * <ul>
-             * <li>3: passed</li>
-             * <li>5: failed</li>
-             * <li>6: actual check execution timed out</li>
-             * <li>7: detection failed</li>
-             * <li>0: confirmed no historical results
-             * An empty value indicates that the history is unknown. Intermediate states such as waiting, checking, and pre-checking do not overwrite this value. This value does not change with new check results after the current task.</li>
-             * </ul>
+             * <p>The previous final state for the same asset and check item. Valid values: 3 (passed), 5 (failed), 6 (execution timed out), and 7 (detection failed). A value of 0 indicates no history. An empty value indicates unknown. Intermediate states are not overwritten.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -716,32 +701,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end reason code of the real-time task, which is different from the OpenAPI call error code. This field is empty if the reason is missing. Valid values:</p>
-             * <ul>
-             * <li>policy-disabled: the global switch for real-time detection is turned off</li>
-             * <li>account-disabled: the real-time detection switch for the account is turned off</li>
-             * <li>source-missing: the trigger source is missing</li>
-             * <li>invalid-task: the task parameters are invalid</li>
-             * <li>asset-not-found: the asset does not exist or is no longer visible</li>
-             * <li>region-denied: checks are not allowed in the region of the asset</li>
-             * <li>unsupported-sale-mode: the current edition does not support real-time checks</li>
-             * <li>asset-unbound: the billable asset is not bound to an authorization</li>
-             * <li>check-filtered: the check item is not in the current allowed scope</li>
-             * <li>runtime-init-failed: the initialization of the check result record failed</li>
-             * <li>asset-blocked: checks are prohibited for the account or asset category</li>
-             * <li>send-failed: the delivery of the check task failed</li>
-             * <li>dependency-failed: an exception occurred when calling the check dependency</li>
-             * <li>no-authority: the access authorization for the cloud account is missing</li>
-             * <li>concurrent-check: a check is already being executed for the same asset and check item</li>
-             * <li>whitelist: the check item or asset is added to the whitelist</li>
-             * <li>script-missing: the check script does not exist</li>
-             * <li>sale-rejected: the original detection sales verification failed</li>
-             * <li>script-failed: the check execution failed</li>
-             * <li>result-send-failed: the delivery of the check result notification failed</li>
-             * <li>retry-send-failed: the delivery of the original detection retry task failed</li>
-             * <li>no-result: the current check did not generate a valid conclusion</li>
-             * <li>timeout: the check timed out and completion has not been confirmed</li>
-             * </ul>
+             * <p>The reason code for the termination of the real-time task. For specific values and meanings, refer to the detailed description.</p>
              * 
              * <strong>example:</strong>
              * <p>asset-not-found</p>
@@ -752,7 +712,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display text for the end reason of the real-time task, which corresponds to ReasonCode and does not include exception stacks. This field is empty if the reason is missing.</p>
+             * <p>The reason message for the termination of the real-time task, which corresponds to ReasonCode.</p>
              * 
              * <strong>example:</strong>
              * <p>The asset does not exist or is no longer visible</p>
@@ -763,14 +723,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The change type between the two final results. Valid values:</p>
-             * <ul>
-             * <li>CHANGED: the final results are different</li>
-             * <li>UNCHANGED: the final results are the same</li>
-             * <li>NO_HISTORY: the current check has a final result and it is confirmed that there are no historical results</li>
-             * <li>UNKNOWN: the final state of the current check is not obtained, the history is unknown, or the results cannot be compared
-             * The comparison scope includes 3 (passed), 5 (failed), 6 (actual execution timed out), and 7 (detection failed). Intermediate states such as waiting, checking, and pre-checking are not compared.</li>
-             * </ul>
+             * <p>The final result change type. Valid values: CHANGED (changed), UNCHANGED (unchanged), NO_HISTORY (no history), and UNKNOWN (cannot be compared). Only final states are compared.</p>
              * 
              * <strong>example:</strong>
              * <p>CHANGED</p>
@@ -781,7 +734,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the final result of the current check has changed compared with the previous one. When both results are within 3 (passed), 5 (failed), 6 (actual execution timed out), and 7 (detection failed), the value is true if they are different, and false if they are the same. This field is empty if there is no history or either final result is unknown. Failures and timeouts are included in the comparison, while intermediate states are not.</p>
+             * <p>Indicates whether the final result has changed compared with the previous check. A value of true indicates that the final result has changed. A value of false indicates that the final result remains unchanged. An empty value indicates that the final results cannot be compared. Failures and timeouts are included in the comparison.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -792,14 +745,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The change type between the two risk conclusions. Valid values:</p>
-             * <ul>
-             * <li>NEW_RISK: changed from 3 to 5 (from no risk to risk detected)</li>
-             * <li>RESOLVED: changed from 5 to 3 (from risk detected to no risk)</li>
-             * <li>UNCHANGED: remained 3 to 3 or 5 to 5</li>
-             * <li>NO_HISTORY: the current check has a risk conclusion but it is confirmed that there are no historical results</li>
-             * <li>UNKNOWN: the current or historical risk conclusion is unknown, failed, timed out, or otherwise incomparable</li>
-             * </ul>
+             * <p>The risk change type. Valid values: NEW_RISK (new risk), RESOLVED (risk resolved), UNCHANGED (unchanged), NO_HISTORY (no history), and UNKNOWN (cannot be compared).</p>
              * 
              * <strong>example:</strong>
              * <p>NEW_RISK</p>
@@ -810,7 +756,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the risk conclusion of the current check has changed compared with the previous one. The two results can be compared only when both are 3 (no risk) or 5 (risk detected). The value is true if the results are different, and false if they are the same. This field is empty if the results cannot be compared due to no history, unknown history, failure, or timeout.</p>
+             * <p>Indicates whether the risk conclusion has changed compared with the previous check. A value of true indicates that the risk conclusion has changed. A value of false indicates that the risk conclusion remains unchanged. An empty value indicates that the risk conclusions cannot be compared.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -821,7 +767,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original identifier of the cloud service that triggered the current real-time check. This value is obtained from the ActionTrail event, such as Ecs. If the source is missing, this field is empty.</p>
+             * <p>The identifier of the cloud service that triggered the current real-time check.</p>
              * 
              * <strong>example:</strong>
              * <p>Ecs</p>
@@ -845,10 +791,10 @@ public class ListOperationProcessResponseBody extends TeaModel {
             /**
              * <p>The check task status codes. Valid values:</p>
              * <ul>
-             * <li>0: not started</li>
-             * <li>1: checking</li>
-             * <li>2: check completed</li>
-             * <li>3: timed out</li>
+             * <li>0: Not started.</li>
+             * <li>1: Checking.</li>
+             * <li>2: Check completed.</li>
+             * <li>3: Timed out.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -887,11 +833,11 @@ public class ListOperationProcessResponseBody extends TeaModel {
             /**
              * <p>The task types. Valid values:</p>
              * <ul>
-             * <li>CHECK_ALL: full check</li>
-             * <li>CHECK_POLICY: check executed based on the check items of the configured policy</li>
-             * <li>CHECK_SCHEDULE: scheduled check</li>
-             * <li>CHECK_ITEM: check executed based on specified check items</li>
-             * <li>CHECK_INSTANCE: check executed based on specified check items and instances</li>
+             * <li>CHECK_ALL: Full check.</li>
+             * <li>CHECK_POLICY: Checks executed based on the check items in the configured policy.</li>
+             * <li>CHECK_SCHEDULE: Scheduled checks.</li>
+             * <li>CHECK_ITEM: Checks based on specified check items.</li>
+             * <li>CHECK_INSTANCE: Checks based on specified check items and instances.</li>
              * </ul>
              * 
              * <strong>example:</strong>

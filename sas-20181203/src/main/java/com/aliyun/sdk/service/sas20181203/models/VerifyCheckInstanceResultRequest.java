@@ -39,6 +39,10 @@ public class VerifyCheckInstanceResultRequest extends Request {
     private java.util.List<String> instanceIds;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TaskSource")
     private String taskSource;
 
@@ -49,6 +53,7 @@ public class VerifyCheckInstanceResultRequest extends Request {
         this.clientToken = builder.clientToken;
         this.dryRun = builder.dryRun;
         this.instanceIds = builder.instanceIds;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.taskSource = builder.taskSource;
     }
 
@@ -101,6 +106,13 @@ public class VerifyCheckInstanceResultRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return taskSource
      */
     public String getTaskSource() {
@@ -113,6 +125,7 @@ public class VerifyCheckInstanceResultRequest extends Request {
         private String clientToken; 
         private Boolean dryRun; 
         private java.util.List<String> instanceIds; 
+        private Long resourceDirectoryAccountId; 
         private String taskSource; 
 
         private Builder() {
@@ -126,6 +139,7 @@ public class VerifyCheckInstanceResultRequest extends Request {
             this.clientToken = request.clientToken;
             this.dryRun = request.dryRun;
             this.instanceIds = request.instanceIds;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.taskSource = request.taskSource;
         } 
 
@@ -185,6 +199,15 @@ public class VerifyCheckInstanceResultRequest extends Request {
         public Builder instanceIds(java.util.List<String> instanceIds) {
             this.putQueryParameter("InstanceIds", instanceIds);
             this.instanceIds = instanceIds;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

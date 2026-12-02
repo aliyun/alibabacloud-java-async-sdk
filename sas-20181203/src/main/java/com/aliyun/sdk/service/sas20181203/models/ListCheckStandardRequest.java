@@ -34,6 +34,10 @@ public class ListCheckStandardRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TaskSources")
     private java.util.List<String> taskSources;
 
@@ -47,6 +51,7 @@ public class ListCheckStandardRequest extends Request {
         this.instanceSubTypes = builder.instanceSubTypes;
         this.instanceTypes = builder.instanceTypes;
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.taskSources = builder.taskSources;
         this.vendors = builder.vendors;
     }
@@ -93,6 +98,13 @@ public class ListCheckStandardRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return taskSources
      */
     public java.util.List<String> getTaskSources() {
@@ -111,6 +123,7 @@ public class ListCheckStandardRequest extends Request {
         private java.util.List<String> instanceSubTypes; 
         private java.util.List<String> instanceTypes; 
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> taskSources; 
         private java.util.List<String> vendors; 
 
@@ -124,6 +137,7 @@ public class ListCheckStandardRequest extends Request {
             this.instanceSubTypes = request.instanceSubTypes;
             this.instanceTypes = request.instanceTypes;
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.taskSources = request.taskSources;
             this.vendors = request.vendors;
         } 
@@ -158,8 +172,8 @@ public class ListCheckStandardRequest extends Request {
         /**
          * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -168,6 +182,15 @@ public class ListCheckStandardRequest extends Request {
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
             this.lang = lang;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -183,11 +206,11 @@ public class ListCheckStandardRequest extends Request {
         /**
          * <p>The list of cloud vendors. Valid values:</p>
          * <ul>
-         * <li><strong>ALIYUN</strong>: Alibaba Cloud.</li>
-         * <li><strong>TENCENT</strong>: Tencent Cloud.</li>
-         * <li><strong>HUAWEICLOUD</strong>: Huawei Cloud.</li>
-         * <li><strong>MICROSOFT</strong>: Azure.</li>
-         * <li><strong>AWS</strong>: Amazon Web Services (AWS).</li>
+         * <li><strong>ALIYUN</strong>: Alibaba Cloud</li>
+         * <li><strong>TENCENT</strong>: Tencent Cloud</li>
+         * <li><strong>HUAWEICLOUD</strong>: Huawei Cloud</li>
+         * <li><strong>MICROSOFT</strong>: Azure</li>
+         * <li><strong>AWS</strong>: Amazon Web Services (AWS)</li>
          * </ul>
          */
         public Builder vendors(java.util.List<String> vendors) {

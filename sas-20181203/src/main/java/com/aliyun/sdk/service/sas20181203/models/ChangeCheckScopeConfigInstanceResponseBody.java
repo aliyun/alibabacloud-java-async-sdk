@@ -93,7 +93,7 @@ public class ChangeCheckScopeConfigInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code returned by the operation.</p>
+         * <p>The status code returned for the request.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -126,10 +126,10 @@ public class ChangeCheckScopeConfigInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request is successful.</li>
-         * <li><strong>false</strong>: The request fails.</li>
+         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

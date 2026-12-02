@@ -42,6 +42,10 @@ public class ListCheckRuleRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleType")
     private String ruleType;
 
@@ -61,6 +65,7 @@ public class ListCheckRuleRequest extends Request {
         this.effectStatus = builder.effectStatus;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleType = builder.ruleType;
         this.scopeType = builder.scopeType;
         this.taskSources = builder.taskSources;
@@ -122,6 +127,13 @@ public class ListCheckRuleRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleType
      */
     public String getRuleType() {
@@ -149,6 +161,7 @@ public class ListCheckRuleRequest extends Request {
         private String effectStatus; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String ruleType; 
         private String scopeType; 
         private java.util.List<String> taskSources; 
@@ -165,6 +178,7 @@ public class ListCheckRuleRequest extends Request {
             this.effectStatus = request.effectStatus;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleType = request.ruleType;
             this.scopeType = request.scopeType;
             this.taskSources = request.taskSources;
@@ -210,7 +224,7 @@ public class ListCheckRuleRequest extends Request {
         }
 
         /**
-         * <p>Filters check rules by the effective status of the whitelist rule. Valid values: PERMANENT (Permanent), NOT_STARTED (Not started), EFFECTIVE (Effective), and EXPIRED (Expired). If you do not specify this parameter, rules in all effective statuses are returned. The server determines the status based on the current time and includes it in the pagination count.</p>
+         * <p>The effective status of the whitelist.</p>
          * 
          * <strong>example:</strong>
          * <p>EFFECTIVE</p>
@@ -224,8 +238,8 @@ public class ListCheckRuleRequest extends Request {
         /**
          * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese.</li>
-         * <li>en: English.</li>
+         * <li>zh: Chinese</li>
+         * <li>en: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -238,7 +252,7 @@ public class ListCheckRuleRequest extends Request {
         }
 
         /**
-         * <p>The number of check items to return on each page in a paging query. Default value: <strong>20</strong>, which indicates that 20 check items are displayed on each page.</p>
+         * <p>The number of check items to return on each page for a paging query. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -250,9 +264,18 @@ public class ListCheckRuleRequest extends Request {
         }
 
         /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The rule type. Default value: <strong>WHITE</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>WHITE</strong>: Whitelist.</li>
+         * <li><strong>WHITE</strong>: whitelist</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -267,8 +290,8 @@ public class ListCheckRuleRequest extends Request {
         /**
          * <p>The effective scope of the rule. Valid values:</p>
          * <ul>
-         * <li><strong>INSTNACE</strong>: Instance.</li>
-         * <li><strong>ITEM</strong>: Check item.</li>
+         * <li><strong>INSTNACE</strong>: instance</li>
+         * <li><strong>ITEM</strong>: check item</li>
          * </ul>
          * 
          * <strong>example:</strong>

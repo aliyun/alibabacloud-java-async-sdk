@@ -155,7 +155,7 @@ public class ModifyImageRegistryRequest extends Request {
         }
 
         /**
-         * <p>The ID of the image registry. You can call the <a href="https://help.aliyun.com/document_detail/471986.html">ListImageRegistry</a> operation to obtain the image registry ID.</p>
+         * <p>The ID of the image registry. You can call the <a href="https://help.aliyun.com/document_detail/471986.html">PageImageRegistry</a> operation to obtain the ID.</p>
          * 
          * <strong>example:</strong>
          * <p>390103286</p>
@@ -191,7 +191,7 @@ public class ModifyImageRegistryRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the image registry.</p>
+         * <p>The IP address of the registry.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.0.1</p>

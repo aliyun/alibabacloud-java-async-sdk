@@ -104,7 +104,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>An array consisting of the statistics on check items that are used in risk scenarios.</p>
+         * <p>The list of statistics information for check items in risk scenarios.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -112,7 +112,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request, which is used to locate and troubleshoot issues.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>2C455672-2490-5211-84EC-420C7818****</p>
@@ -123,7 +123,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Historical check item statistics.</p>
+         * <p>The historical statistics of check items.</p>
          */
         public Builder summary(Summary summary) {
             this.summary = summary;
@@ -254,7 +254,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the baseline type.</p>
+             * <p>The name of the baseline category.</p>
              * 
              * <strong>example:</strong>
              * <p>weak_password</p>
@@ -265,7 +265,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of high-risk items.</p>
+             * <p>The number of high-risk check items.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -276,7 +276,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of low-risk items.</p>
+             * <p>The number of low-risk check items.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -287,7 +287,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of medium-risk items.</p>
+             * <p>The number of medium-risk check items.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -320,7 +320,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The baseline type.</p>
+             * <p>The baseline category.</p>
              * 
              * <strong>example:</strong>
              * <p>weak_password</p>
@@ -455,7 +455,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of high-risk items.</p>
+             * <p>The number of high-risk check items.</p>
              * 
              * <strong>example:</strong>
              * <p>43</p>
@@ -466,7 +466,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of low-risk items.</p>
+             * <p>The number of low-risk check items.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -477,7 +477,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of medium-risk items.</p>
+             * <p>The number of medium-risk check items.</p>
              * 
              * <strong>example:</strong>
              * <p>29</p>
@@ -510,7 +510,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The statistics on check items that are used in the risk scenario by baseline type.</p>
+             * <p>The list of statistics information for baseline categorization check items in the risk scenario.</p>
              */
             public Builder subStatistics(java.util.List<SubStatistics> subStatistics) {
                 this.subStatistics = subStatistics;
@@ -640,7 +640,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Check items handled today.</p>
+             * <p>The number of check items handled today.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -651,7 +651,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A risk item exists.</p>
+             * <p>The total number of historically handled check items.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -662,7 +662,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Total days since check items were handled.</p>
+             * <p>The number of days for which historically handled check items are counted.</p>
              * 
              * <strong>example:</strong>
              * <p>365</p>
@@ -673,7 +673,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Check items that failed to pass the check.</p>
+             * <p>The number of failed check items.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -684,7 +684,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Days since check items failed.</p>
+             * <p>The number of days for which failed check items are counted.</p>
              * 
              * <strong>example:</strong>
              * <p>30</p>
@@ -695,7 +695,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Risks to be handled.</p>
+             * <p>The number of pending risks.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>

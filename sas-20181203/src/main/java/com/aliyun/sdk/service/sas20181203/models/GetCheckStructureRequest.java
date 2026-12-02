@@ -34,6 +34,10 @@ public class GetCheckStructureRequest extends Request {
     private String regionId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TaskSources")
     private java.util.List<String> taskSources;
 
@@ -43,6 +47,7 @@ public class GetCheckStructureRequest extends Request {
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
         this.regionId = builder.regionId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.taskSources = builder.taskSources;
     }
 
@@ -88,6 +93,13 @@ public class GetCheckStructureRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return taskSources
      */
     public java.util.List<String> getTaskSources() {
@@ -99,6 +111,7 @@ public class GetCheckStructureRequest extends Request {
         private String lang; 
         private Integer pageSize; 
         private String regionId; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> taskSources; 
 
         private Builder() {
@@ -111,6 +124,7 @@ public class GetCheckStructureRequest extends Request {
             this.lang = request.lang;
             this.pageSize = request.pageSize;
             this.regionId = request.regionId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.taskSources = request.taskSources;
         } 
 
@@ -127,10 +141,10 @@ public class GetCheckStructureRequest extends Request {
         }
 
         /**
-         * <p>The language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -143,7 +157,7 @@ public class GetCheckStructureRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page in a paging query.</p>
+         * <p>The maximum number of entries to return on each page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -155,10 +169,10 @@ public class GetCheckStructureRequest extends Request {
         }
 
         /**
-         * <p>The region where the asset resides. Valid values:</p>
+         * <p>The region of the asset. Valid values:</p>
          * <ul>
          * <li>cn-hangzhou: China</li>
-         * <li>ap-southeast-1: outside China.</li>
+         * <li>ap-southeast-1: Global (excluding China)</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -167,6 +181,21 @@ public class GetCheckStructureRequest extends Request {
         public Builder regionId(String regionId) {
             this.putQueryParameter("RegionId", regionId);
             this.regionId = regionId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

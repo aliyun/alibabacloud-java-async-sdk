@@ -552,7 +552,7 @@ public class ListSystemClientRulesResponseBody extends TeaModel {
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>online</p>
+             * <p>0</p>
              */
             public Builder status(Integer status) {
                 this.status = status;

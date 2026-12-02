@@ -96,7 +96,7 @@ public class ListOperationProcessDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>CE500770-42D3-442E-9DDD-156E0F9F3***</p>
@@ -191,7 +191,7 @@ public class ListOperationProcessDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of entries on the current page.</p>
+             * <p>The number of entries returned on the current page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -202,7 +202,7 @@ public class ListOperationProcessDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number of the current page in a paged query.</p>
+             * <p>The page number of the current page for paging in a paged query.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -531,7 +531,7 @@ public class ListOperationProcessDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operation subtask ID.</p>
+             * <p>The ID of the operation subtask.</p>
              * 
              * <strong>example:</strong>
              * <p>fb4bcd41-a916-46bc-ab1a-65fd383be***</p>
@@ -564,11 +564,11 @@ public class ListOperationProcessDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operation subtask status code. Valid values:</p>
+             * <p>The status code of the operation subtask. Valid values:</p>
              * <ul>
              * <li>0: Not started.</li>
              * <li>1: Checking.</li>
-             * <li>2: Succeeded.</li>
+             * <li>2: Successful.</li>
              * <li>3: Timed out.</li>
              * <li>4: Failed.</li>
              * </ul>
@@ -582,7 +582,7 @@ public class ListOperationProcessDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operation subtask ID.</p>
+             * <p>The ID of the operation subtask.</p>
              * 
              * <strong>example:</strong>
              * <p>v34578b8-e567-47ec-2345-3e5b077ca***</p>

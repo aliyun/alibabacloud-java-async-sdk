@@ -42,6 +42,10 @@ public class ListOperationProcessRequest extends Request {
     private Boolean realtime;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ServiceName")
     private String serviceName;
 
@@ -73,6 +77,7 @@ public class ListOperationProcessRequest extends Request {
         this.instanceId = builder.instanceId;
         this.pageSize = builder.pageSize;
         this.realtime = builder.realtime;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.serviceName = builder.serviceName;
         this.startTime = builder.startTime;
         this.statusCodes = builder.statusCodes;
@@ -137,6 +142,13 @@ public class ListOperationProcessRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return serviceName
      */
     public String getServiceName() {
@@ -185,6 +197,7 @@ public class ListOperationProcessRequest extends Request {
         private String instanceId; 
         private Integer pageSize; 
         private Boolean realtime; 
+        private Long resourceDirectoryAccountId; 
         private String serviceName; 
         private Long startTime; 
         private java.util.List<Integer> statusCodes; 
@@ -204,6 +217,7 @@ public class ListOperationProcessRequest extends Request {
             this.instanceId = request.instanceId;
             this.pageSize = request.pageSize;
             this.realtime = request.realtime;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.serviceName = request.serviceName;
             this.startTime = request.startTime;
             this.statusCodes = request.statusCodes;
@@ -213,7 +227,7 @@ public class ListOperationProcessRequest extends Request {
         } 
 
         /**
-         * <p>The real-time check item ID. This parameter takes effect only when Realtime is set to true. It is used to precisely filter specified check items. The value must be greater than 0. If this parameter is not specified, check items are not filtered.</p>
+         * <p>The ID of the check item filtered in real-time mode. This parameter takes effect only when Realtime is set to true.</p>
          * 
          * <strong>example:</strong>
          * <p>133</p>
@@ -225,7 +239,7 @@ public class ListOperationProcessRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page returned during paging in a paged query.</p>
+         * <p>The page number of the current page returned for a paged query during paging.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -249,7 +263,7 @@ public class ListOperationProcessRequest extends Request {
         }
 
         /**
-         * <p>The instance ID of the real-time check asset. This parameter takes effect only when Realtime is set to true. An exact match is performed on the original instance ID of the asset. Fuzzy match is not supported. The value can be up to 255 characters in length. If this parameter is not specified, instances are not filtered.</p>
+         * <p>The Asset instance ID filtered in real-time mode. This parameter takes effect only when Realtime is set to true.</p>
          * 
          * <strong>example:</strong>
          * <p>i-example001</p>
@@ -261,7 +275,7 @@ public class ListOperationProcessRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The page size.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -273,11 +287,7 @@ public class ListOperationProcessRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to query real-time check records. Valid values:</p>
-         * <ul>
-         * <li>true: queries independent real-time task records. Each record corresponds to one asset and one check item triggered at a time.</li>
-         * <li>false or not specified: queries original periodic or manual tasks. The following real-time specific filter parameters take effect only when this parameter is set to true.</li>
-         * </ul>
+         * <p>Specifies whether to query real-time check tasks. A value of true indicates that real-time tasks are queried. A value of false or an empty value indicates that the original task query is used.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -289,7 +299,16 @@ public class ListOperationProcessRequest extends Request {
         }
 
         /**
-         * <p>The original identity of the cloud service that triggers the real-time check. This parameter takes effect only when Realtime is set to true. An exact match is performed on the service name in the ActionTrail event, such as Ecs. The value can be up to 128 characters in length. If this parameter is not specified, cloud services are not filtered.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The identifier of the cloud service that triggers the filter in real-time mode. This parameter takes effect only when Realtime is set to true.</p>
          * 
          * <strong>example:</strong>
          * <p>Ecs</p>
@@ -342,11 +361,11 @@ public class ListOperationProcessRequest extends Request {
         /**
          * <p>The task types. Valid values:</p>
          * <ul>
-         * <li>CHECK_ALL: full check</li>
-         * <li>CHECK_POLICY: check executed based on the check items of the configured policy</li>
-         * <li>CHECK_SCHEDULE: scheduled check</li>
-         * <li>CHECK_ITEM: check executed based on specified check items</li>
-         * <li>CHECK_INSTANCE: check executed based on specified check items and instances</li>
+         * <li>CHECK_ALL: Full check.</li>
+         * <li>CHECK_POLICY: Checks executed based on the check items in the configured policy.</li>
+         * <li>CHECK_SCHEDULE: Scheduled checks.</li>
+         * <li>CHECK_ITEM: Checks based on specified check items.</li>
+         * <li>CHECK_INSTANCE: Checks based on specified check items and instances.</li>
          * </ul>
          */
         public Builder taskTypes(java.util.List<String> taskTypes) {

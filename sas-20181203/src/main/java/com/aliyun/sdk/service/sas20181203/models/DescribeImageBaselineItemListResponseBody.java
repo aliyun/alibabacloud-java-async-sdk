@@ -246,7 +246,7 @@ public class DescribeImageBaselineItemListResponseBody extends TeaModel {
              * <p>The alias of the baseline category.</p>
              * 
              * <strong>example:</strong>
-             * <p>Access Key泄漏</p>
+             * <p>Access key leakage</p>
              */
             public Builder baselineClassAlias(String baselineClassAlias) {
                 this.baselineClassAlias = baselineClassAlias;
@@ -268,7 +268,7 @@ public class DescribeImageBaselineItemListResponseBody extends TeaModel {
              * <p>The alias of the baseline sub-item.</p>
              * 
              * <strong>example:</strong>
-             * <p>Access Key泄漏</p>
+             * <p>Access key leakage</p>
              */
             public Builder baselineItemAlias(String baselineItemAlias) {
                 this.baselineItemAlias = baselineItemAlias;
@@ -290,7 +290,7 @@ public class DescribeImageBaselineItemListResponseBody extends TeaModel {
              * <p>The alias of the baseline name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Access Key泄漏</p>
+             * <p>Access key leakage</p>
              */
             public Builder baselineNameAlias(String baselineNameAlias) {
                 this.baselineNameAlias = baselineNameAlias;

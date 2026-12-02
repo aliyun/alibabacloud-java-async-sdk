@@ -59,9 +59,9 @@ public class DescribeUserBackupMachinesRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
          * <blockquote>
-         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

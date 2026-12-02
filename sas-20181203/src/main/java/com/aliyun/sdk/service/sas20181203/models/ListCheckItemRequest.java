@@ -30,6 +30,10 @@ public class ListCheckItemRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TaskSources")
     private java.util.List<String> taskSources;
 
@@ -38,6 +42,7 @@ public class ListCheckItemRequest extends Request {
         this.currentPage = builder.currentPage;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.taskSources = builder.taskSources;
     }
 
@@ -76,6 +81,13 @@ public class ListCheckItemRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return taskSources
      */
     public java.util.List<String> getTaskSources() {
@@ -86,6 +98,7 @@ public class ListCheckItemRequest extends Request {
         private Integer currentPage; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> taskSources; 
 
         private Builder() {
@@ -97,11 +110,12 @@ public class ListCheckItemRequest extends Request {
             this.currentPage = request.currentPage;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.taskSources = request.taskSources;
         } 
 
         /**
-         * <p>The page number from which query results are displayed. Default value: <strong>1</strong>, which means results start from page 1.</p>
+         * <p>The page number of the returned results. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -113,10 +127,10 @@ public class ListCheckItemRequest extends Request {
         }
 
         /**
-         * <p>The language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English</li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -129,7 +143,7 @@ public class ListCheckItemRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page in a paged query. Default value: <strong>20</strong>.</p>
+         * <p>The maximum number of entries to display per page during paging in a paged query. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -137,6 +151,15 @@ public class ListCheckItemRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

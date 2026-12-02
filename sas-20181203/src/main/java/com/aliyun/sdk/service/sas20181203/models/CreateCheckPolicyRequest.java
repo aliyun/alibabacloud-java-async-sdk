@@ -32,6 +32,10 @@ public class CreateCheckPolicyRequest extends Request {
     private String policyType;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Type")
     private String type;
 
@@ -40,6 +44,7 @@ public class CreateCheckPolicyRequest extends Request {
         this.dependentPolicyId = builder.dependentPolicyId;
         this.policyShowName = builder.policyShowName;
         this.policyType = builder.policyType;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.type = builder.type;
     }
 
@@ -78,6 +83,13 @@ public class CreateCheckPolicyRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return type
      */
     public String getType() {
@@ -88,6 +100,7 @@ public class CreateCheckPolicyRequest extends Request {
         private Long dependentPolicyId; 
         private String policyShowName; 
         private String policyType; 
+        private Long resourceDirectoryAccountId; 
         private String type; 
 
         private Builder() {
@@ -99,12 +112,13 @@ public class CreateCheckPolicyRequest extends Request {
             this.dependentPolicyId = request.dependentPolicyId;
             this.policyShowName = request.policyShowName;
             this.policyType = request.policyType;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.type = request.type;
         } 
 
         /**
-         * <p>The ID of the parent policy.</p>
-         * <p>(The specific dependency order from low to high is Section -&gt; Requirement -&gt; Standard)</p>
+         * <p>The ID of the associated parent policy.</p>
+         * <p>(The dependency hierarchy from lowest to highest is section &gt; requirement &gt; standard.)</p>
          * 
          * <strong>example:</strong>
          * <p>123</p>
@@ -129,11 +143,11 @@ public class CreateCheckPolicyRequest extends Request {
         }
 
         /**
-         * <p>The policy category type for custom check rules:</p>
+         * <p>The policy classification type of the custom check item rule. Valid values:</p>
          * <ul>
-         * <li><strong>STANDARD</strong>: Add to a standard.</li>
-         * <li><strong>REQUIREMENT</strong>: Add to a requirement.</li>
-         * <li><strong>SECTION</strong>: Add to a section.</li>
+         * <li><strong>STANDARD</strong>: Adds a standard.</li>
+         * <li><strong>REQUIREMENT</strong>: Adds a requirement.</li>
+         * <li><strong>SECTION</strong>: Adds a section.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -147,12 +161,27 @@ public class CreateCheckPolicyRequest extends Request {
         }
 
         /**
-         * <p>The name of the major policy category (required when PolicyType is STANDARD):</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The name of the associated policy category. This parameter is required when PolicyType is set to STANDARD. Valid values:</p>
          * <ul>
-         * <li><strong>AISPM</strong>: AI Configuration Management (AISPM).</li>
-         * <li><strong>IDENTITY_PERMISSION</strong>: Identity and Permission Management (CIEM).</li>
-         * <li><strong>RISK</strong>: Security Risk.</li>
-         * <li><strong>COMPLIANCE</strong>: Compliance Risk.</li>
+         * <li><strong>AISPM</strong>: AI configuration management (AISPM).</li>
+         * <li><strong>IDENTITY_PERMISSION</strong>: Identity and permission management (CIEM).</li>
+         * <li><strong>RISK</strong>: Security risk.</li>
+         * <li><strong>COMPLIANCE</strong>: Compliance risk.</li>
          * </ul>
          * 
          * <strong>example:</strong>

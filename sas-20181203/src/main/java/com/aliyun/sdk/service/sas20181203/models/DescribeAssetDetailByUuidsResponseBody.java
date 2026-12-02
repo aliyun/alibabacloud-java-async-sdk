@@ -842,7 +842,7 @@ public class DescribeAssetDetailByUuidsResponseBody extends TeaModel {
              * <p>The name of the operating system of the server asset.</p>
              * 
              * <strong>example:</strong>
-             * <p>CentOS  7.6 64位</p>
+             * <p>CentOS  7.6 64-bit</p>
              */
             public Builder osName(String osName) {
                 this.osName = osName;

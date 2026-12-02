@@ -42,6 +42,10 @@ public class ListCheckItemsRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Statuses")
     private java.util.List<String> statuses;
 
@@ -53,6 +57,7 @@ public class ListCheckItemsRequest extends Request {
         this.currentPage = builder.currentPage;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.statuses = builder.statuses;
     }
 
@@ -112,6 +117,13 @@ public class ListCheckItemsRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return statuses
      */
     public java.util.List<String> getStatuses() {
@@ -125,6 +137,7 @@ public class ListCheckItemsRequest extends Request {
         private Integer currentPage; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> statuses; 
 
         private Builder() {
@@ -139,6 +152,7 @@ public class ListCheckItemsRequest extends Request {
             this.currentPage = request.currentPage;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.statuses = request.statuses;
         } 
 
@@ -167,7 +181,7 @@ public class ListCheckItemsRequest extends Request {
         }
 
         /**
-         * <p>The source type of the situational awareness check item.</p>
+         * <p>The source type of the Threat Detection Service check item.</p>
          */
         public Builder checkTypes(java.util.List<String> checkTypes) {
             this.putQueryParameter("CheckTypes", checkTypes);
@@ -176,7 +190,7 @@ public class ListCheckItemsRequest extends Request {
         }
 
         /**
-         * <p>Specifies the page number to display when performing a paginated query. The starting value is <strong>1</strong>, and the default value is <strong>1</strong>.</p>
+         * <p>The page number of the current page to return during a paged query. For paging, pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -188,12 +202,10 @@ public class ListCheckItemsRequest extends Request {
         }
 
         /**
-         * <p>The language type for requests and responses. The default value is <strong>zh</strong>. Values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><p><strong>zh</strong>: Chinese</p>
-         * </li>
-         * <li><p><strong>en</strong>: English</p>
-         * </li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -206,9 +218,9 @@ public class ListCheckItemsRequest extends Request {
         }
 
         /**
-         * <p>Specifies the maximum number of data entries to display per page when performing a paginated query. The default number of data entries displayed per page is 20, and if the PageSize parameter is empty, it will default to returning 20 data entries.</p>
+         * <p>The maximum number of entries to return on each page during a paged query. The default paging size is 20. If this parameter is left empty, 20 entries are returned by default.</p>
          * <blockquote>
-         * <p>It is recommended that the PageSize value is not left empty.</p>
+         * <p>Specify a value for this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -217,6 +229,21 @@ public class ListCheckItemsRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

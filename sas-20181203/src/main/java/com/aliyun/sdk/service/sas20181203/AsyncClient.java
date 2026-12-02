@@ -660,7 +660,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Starts a Security Center trial. Before calling this operation, call GetCanTrySas to check trial eligibility and retrieve the TryVersion and TryType values. You can start a trial only when TryType is not 0.</p>
+     * <p>Enables a trial of Security Center. Before calling this operation, call GetCanTrySas to query the trial eligibility and use the returned TryVersion and TryType values. You can enable the trial only when both CanTry and TryType are not 0.</p>
      * 
      * @param request the request parameters of CreateSasTrial  CreateSasTrialRequest
      * @return CreateSasTrialResponse
@@ -1306,7 +1306,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>If you have created anti-ransomware restoration tasks, you can call this operation to query the number of anti-ransomware restoration tasks that are <strong>restored</strong> or <strong>restoring</strong>.</p>
+     * <p>If you have created anti-ransomware restoration tasks, you can call this operation to query the number of <strong>restored</strong> and <strong>restoring</strong> tasks.</p>
      * 
      * @param request the request parameters of DescribeBackupRestoreCount  DescribeBackupRestoreCountRequest
      * @return DescribeBackupRestoreCountResponse
@@ -3464,7 +3464,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the check configuration of a specified policy. Behavior change: When the policy corresponding to ConfigId does not exist, IllegalParam is no longer returned. Instead, a success response is returned with empty configuration fields and Exists set to false. Callers must determine whether the policy exists based on Exists. API contract: When ConfigId is not passed (or an empty string or default is passed), only the system default policy configuration is returned. When a specific UUID ConfigId is explicitly passed, the specified policy is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds and are directly passed through from the database. StartTime and EndTime on multi-policy rows are derived approximate values obtained by rounding the second-level values and are not active for reverse-engineering the exact window. For the system default policy (Frequency=6HOURLY) row, the second-level output parameters are always null (not 0), and callers must perform null checks. Timed scheduling executes sequentially by second within the same minute with a concurrency of 1. During periods of high concurrency, the current execution of some policies may be skipped without makeup runs on the same day. Callers with strong consistency requirements for execution time should avoid concentrated periods such as the top of the hour.</p>
+     * <p>Queries the check configuration of a specified policy. Behavior change: When the policy corresponding to ConfigId does not exist, the system no longer returns IllegalParam. Instead, it returns a success response with empty configuration fields and Exists=false. The application that invokes the API must use Exists to determine whether the policy exists. API contract: When ConfigId is not passed (or an empty string or default is passed), only the system default policy configuration is returned. When a specific UUID ConfigId is explicitly passed, the specified policy is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds and are directly passed through from the database. StartTime and EndTime in multi-policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to reverse-engineer the exact window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the application that invokes the API must perform null checks. Timed scheduling tasks execute sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip and not execute some policies for the current run without makeup runs on the same day. Applications that invoke the API and have strong consistency requirements for the time to execute should avoid concentrated periods such as the top of the hour.</p>
      * 
      * @param request the request parameters of GetCheckConfig  GetCheckConfigRequest
      * @return GetCheckConfigResponse
@@ -3509,7 +3509,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The cloud platform configuration check feature requires a purchase before use.</p>
+     * <p>The cloud configuration check feature must be purchased before use.</p>
      * 
      * @param request the request parameters of GetCheckStructure  GetCheckStructureRequest
      * @return GetCheckStructureResponse
@@ -4762,7 +4762,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Currently, only queries for check operation tasks are supported.</p>
+     * <p>Currently, only check operation task queries are supported.</p>
      * 
      * @param request the request parameters of ListOperationProcess  ListOperationProcessRequest
      * @return ListOperationProcessResponse
@@ -4771,7 +4771,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Currently, only check operation subtask queries are supported. Before calling this operation, call the ListOperationProcess operation to obtain operation tasks. The TaskIds parameter of this operation can be obtained from the ListOperationProcess operation.</p>
+     * <p>Currently, only the query of check operation subtasks is supported. Before you call this operation, you must call the ListOperationProcess operation to obtain operation tasks. You can obtain valid task IDs for the TaskIds parameter of this operation from the ListOperationProcess operation.</p>
      * 
      * @param request the request parameters of ListOperationProcessDetail  ListOperationProcessDetailRequest
      * @return ListOperationProcessDetailResponse
@@ -5651,7 +5651,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, call the <a href="~~PublicPreCheckImageScanTask~~">PublicPreCheckImageScanTask</a> operation to query the number of container images covered by the image scan node and the number of authorizations consumed. This ensures that sufficient authorizations are available for the image scan node and prevents the image scan node from a break due to insufficient authorizations.</p>
+     * <p>Before calling this operation, call the <a href="~~PublicPreCheckImageScanTask~~">PublicPreCheckImageScanTask</a> operation to query the number of images to be scanned (ScanImageCount) and the number of consumed authorizations to ensure that you have sufficient authorizations. If the returned ScanImageCount is 0, call the <a href="~~PublicSyncAndCreateImageScanTask~~">PublicSyncAndCreateImageScanTask</a> operation to synchronize the target images to Security Center before creating a scan task. This prevents the task from being empty or interrupted due to insufficient authorizations.</p>
      * 
      * @param request the request parameters of PublicCreateImageScanTask  PublicCreateImageScanTaskRequest
      * @return PublicCreateImageScanTaskResponse

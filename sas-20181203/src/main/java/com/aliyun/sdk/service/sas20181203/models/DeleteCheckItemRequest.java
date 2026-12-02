@@ -22,9 +22,14 @@ public class DeleteCheckItemRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private java.util.List<Long> checkIds;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DeleteCheckItemRequest(Builder builder) {
         super(builder);
         this.checkIds = builder.checkIds;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class DeleteCheckItemRequest extends Request {
         return this.checkIds;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DeleteCheckItemRequest, Builder> {
         private java.util.List<Long> checkIds; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,15 +70,25 @@ public class DeleteCheckItemRequest extends Request {
         private Builder(DeleteCheckItemRequest request) {
             super(request);
             this.checkIds = request.checkIds;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The list of check item IDs.</p>
+         * <p>The IDs of the check items.</p>
          * <p>This parameter is required.</p>
          */
         public Builder checkIds(java.util.List<Long> checkIds) {
             this.putQueryParameter("CheckIds", checkIds);
             this.checkIds = checkIds;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -52,6 +52,10 @@ public class ListCheckInstanceResultRequest extends Request {
     private String regionIdKey;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SortTypes")
     private java.util.List<String> sortTypes;
 
@@ -69,6 +73,7 @@ public class ListCheckInstanceResultRequest extends Request {
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
         this.regionIdKey = builder.regionIdKey;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sortTypes = builder.sortTypes;
         this.statuses = builder.statuses;
     }
@@ -143,6 +148,13 @@ public class ListCheckInstanceResultRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sortTypes
      */
     public java.util.List<String> getSortTypes() {
@@ -165,6 +177,7 @@ public class ListCheckInstanceResultRequest extends Request {
         private String lang; 
         private Integer pageSize; 
         private String regionIdKey; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> sortTypes; 
         private java.util.List<String> statuses; 
 
@@ -182,6 +195,7 @@ public class ListCheckInstanceResultRequest extends Request {
             this.lang = request.lang;
             this.pageSize = request.pageSize;
             this.regionIdKey = request.regionIdKey;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sortTypes = request.sortTypes;
             this.statuses = request.statuses;
         } 
@@ -281,6 +295,15 @@ public class ListCheckInstanceResultRequest extends Request {
         public Builder regionIdKey(String regionIdKey) {
             this.putQueryParameter("RegionIdKey", regionIdKey);
             this.regionIdKey = regionIdKey;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

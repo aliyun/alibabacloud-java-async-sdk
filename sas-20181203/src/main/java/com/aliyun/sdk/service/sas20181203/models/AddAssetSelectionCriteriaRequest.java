@@ -35,6 +35,10 @@ public class AddAssetSelectionCriteriaRequest extends Request {
     private Boolean dryRun;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SelectionKey")
     @com.aliyun.core.annotation.Validation(required = true)
     private String selectionKey;
@@ -49,6 +53,7 @@ public class AddAssetSelectionCriteriaRequest extends Request {
         this.criteria = builder.criteria;
         this.criteriaOperation = builder.criteriaOperation;
         this.dryRun = builder.dryRun;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.selectionKey = builder.selectionKey;
         this.targetOperationList = builder.targetOperationList;
     }
@@ -95,6 +100,13 @@ public class AddAssetSelectionCriteriaRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return selectionKey
      */
     public String getSelectionKey() {
@@ -113,6 +125,7 @@ public class AddAssetSelectionCriteriaRequest extends Request {
         private String criteria; 
         private String criteriaOperation; 
         private Boolean dryRun; 
+        private Long resourceDirectoryAccountId; 
         private String selectionKey; 
         private java.util.List<TargetOperationList> targetOperationList; 
 
@@ -126,6 +139,7 @@ public class AddAssetSelectionCriteriaRequest extends Request {
             this.criteria = request.criteria;
             this.criteriaOperation = request.criteriaOperation;
             this.dryRun = request.dryRun;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.selectionKey = request.selectionKey;
             this.targetOperationList = request.targetOperationList;
         } 
@@ -143,7 +157,10 @@ public class AddAssetSelectionCriteriaRequest extends Request {
         }
 
         /**
-         * <p>The conditions used to search for assets. This parameter is in JSON format. Note that the parameter is case-sensitive. You can search for assets by conditions such as instance ID, instance name, VPC ID, region, and public IP address. You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation to query supported search conditions.</p>
+         * <p>Specifies the conditions for searching assets. This parameter is in JSON format and is case-sensitive.</p>
+         * <blockquote>
+         * <p>You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset. You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation to query the supported search conditions.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>{&quot;LogicalExp&quot;:&quot;AND&quot;,&quot;Criteria&quot;:&quot;[{&quot;name&quot;:&quot;osType&quot;,&quot;value&quot;:&quot;linux&quot;,&quot;logicalExp&quot;:&quot;AND&quot;},{&quot;name&quot;:&quot;alarmStatus&quot;,&quot;value&quot;:&quot;YES&quot;,&quot;logicalExp&quot;:&quot;AND&quot;}]&quot;}</p>
@@ -171,7 +188,7 @@ public class AddAssetSelectionCriteriaRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to precheck only this request. A value of true indicates that only the request is checked and the actual operation is not performed. A value of false indicates that the request is normally executed. Default value: false.</p>
+         * <p>Specifies whether to only precheck the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is executed. Default value: false.</p>
          */
         public Builder dryRun(Boolean dryRun) {
             this.putQueryParameter("DryRun", dryRun);
@@ -180,7 +197,22 @@ public class AddAssetSelectionCriteriaRequest extends Request {
         }
 
         /**
-         * <p>The unique identifier for this asset selection.</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The unique identifier for the current asset selection.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

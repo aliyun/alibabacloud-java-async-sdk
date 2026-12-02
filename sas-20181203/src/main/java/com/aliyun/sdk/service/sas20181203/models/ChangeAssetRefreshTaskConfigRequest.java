@@ -25,10 +25,15 @@ public class ChangeAssetRefreshTaskConfigRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("RegionId")
     private String regionId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ChangeAssetRefreshTaskConfigRequest(Builder builder) {
         super(builder);
         this.assetRefreshConfigs = builder.assetRefreshConfigs;
         this.regionId = builder.regionId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -58,9 +63,17 @@ public class ChangeAssetRefreshTaskConfigRequest extends Request {
         return this.regionId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ChangeAssetRefreshTaskConfigRequest, Builder> {
         private java.util.List<AssetRefreshConfigs> assetRefreshConfigs; 
         private String regionId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -70,6 +83,7 @@ public class ChangeAssetRefreshTaskConfigRequest extends Request {
             super(request);
             this.assetRefreshConfigs = request.assetRefreshConfigs;
             this.regionId = request.regionId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -82,7 +96,7 @@ public class ChangeAssetRefreshTaskConfigRequest extends Request {
         }
 
         /**
-         * <p>The region of the Security Center instance.</p>
+         * <p>The region ID of the Security Center instance.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -90,6 +104,21 @@ public class ChangeAssetRefreshTaskConfigRequest extends Request {
         public Builder regionId(String regionId) {
             this.putQueryParameter("RegionId", regionId);
             this.regionId = regionId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -196,7 +225,7 @@ public class ChangeAssetRefreshTaskConfigRequest extends Request {
              * <ul>
              * <li><strong>0</strong>: Host refresh task</li>
              * <li><strong>1</strong>: Cloud service refresh task</li>
-             * <li><strong>2</strong>: AccessKey scheduled check task</li>
+             * <li><strong>2</strong>: Scheduled AccessKey (AK) verification task</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -242,7 +271,7 @@ public class ChangeAssetRefreshTaskConfigRequest extends Request {
             }
 
             /**
-             * <p>The ID of the specified AccessKey record when you configure an AccessKey scheduled check task.</p>
+             * <p>The ID of the specified AccessKey (AK) record when a scheduled AK verification task is configured.</p>
              * 
              * <strong>example:</strong>
              * <p>2308</p>

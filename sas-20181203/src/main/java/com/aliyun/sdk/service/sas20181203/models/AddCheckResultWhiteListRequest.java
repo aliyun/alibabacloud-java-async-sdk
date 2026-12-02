@@ -51,6 +51,10 @@ public class AddCheckResultWhiteListRequest extends Request {
     private String remark;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleType")
     private String ruleType;
 
@@ -64,6 +68,7 @@ public class AddCheckResultWhiteListRequest extends Request {
         this.effectType = builder.effectType;
         this.instanceIds = builder.instanceIds;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleType = builder.ruleType;
     }
 
@@ -137,6 +142,13 @@ public class AddCheckResultWhiteListRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleType
      */
     public String getRuleType() {
@@ -152,6 +164,7 @@ public class AddCheckResultWhiteListRequest extends Request {
         private String effectType; 
         private java.util.List<String> instanceIds; 
         private String remark; 
+        private Long resourceDirectoryAccountId; 
         private String ruleType; 
 
         private Builder() {
@@ -168,6 +181,7 @@ public class AddCheckResultWhiteListRequest extends Request {
             this.effectType = request.effectType;
             this.instanceIds = request.instanceIds;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleType = request.ruleType;
         } 
 
@@ -258,6 +272,15 @@ public class AddCheckResultWhiteListRequest extends Request {
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
             this.remark = remark;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

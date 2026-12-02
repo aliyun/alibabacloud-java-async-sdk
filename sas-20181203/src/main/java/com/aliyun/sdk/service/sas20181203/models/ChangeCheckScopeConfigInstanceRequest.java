@@ -31,6 +31,10 @@ public class ChangeCheckScopeConfigInstanceRequest extends Request {
     private java.util.List<String> deleteAssetUuids;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SelectionKey")
     private String selectionKey;
 
@@ -39,6 +43,7 @@ public class ChangeCheckScopeConfigInstanceRequest extends Request {
         this.addAssetUuids = builder.addAssetUuids;
         this.configId = builder.configId;
         this.deleteAssetUuids = builder.deleteAssetUuids;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.selectionKey = builder.selectionKey;
     }
 
@@ -77,6 +82,13 @@ public class ChangeCheckScopeConfigInstanceRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return selectionKey
      */
     public String getSelectionKey() {
@@ -87,6 +99,7 @@ public class ChangeCheckScopeConfigInstanceRequest extends Request {
         private java.util.List<String> addAssetUuids; 
         private String configId; 
         private java.util.List<String> deleteAssetUuids; 
+        private Long resourceDirectoryAccountId; 
         private String selectionKey; 
 
         private Builder() {
@@ -98,6 +111,7 @@ public class ChangeCheckScopeConfigInstanceRequest extends Request {
             this.addAssetUuids = request.addAssetUuids;
             this.configId = request.configId;
             this.deleteAssetUuids = request.deleteAssetUuids;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.selectionKey = request.selectionKey;
         } 
 
@@ -132,6 +146,21 @@ public class ChangeCheckScopeConfigInstanceRequest extends Request {
         public Builder deleteAssetUuids(java.util.List<String> deleteAssetUuids) {
             this.putQueryParameter("DeleteAssetUuids", deleteAssetUuids);
             this.deleteAssetUuids = deleteAssetUuids;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

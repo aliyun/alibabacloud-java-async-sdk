@@ -34,6 +34,10 @@ public class ListOperationProcessDetailRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("StartTime")
     private Long startTime;
 
@@ -51,6 +55,7 @@ public class ListOperationProcessDetailRequest extends Request {
         this.endTime = builder.endTime;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.startTime = builder.startTime;
         this.statusCodes = builder.statusCodes;
         this.taskIds = builder.taskIds;
@@ -98,6 +103,13 @@ public class ListOperationProcessDetailRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return startTime
      */
     public Long getStartTime() {
@@ -123,6 +135,7 @@ public class ListOperationProcessDetailRequest extends Request {
         private Long endTime; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private Long startTime; 
         private java.util.List<Integer> statusCodes; 
         private java.util.List<String> taskIds; 
@@ -137,13 +150,14 @@ public class ListOperationProcessDetailRequest extends Request {
             this.endTime = request.endTime;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.startTime = request.startTime;
             this.statusCodes = request.statusCodes;
             this.taskIds = request.taskIds;
         } 
 
         /**
-         * <p>The page number of the current page in a paged query. Default value: 1.</p>
+         * <p>The current page number for paging in a paged query. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -169,8 +183,8 @@ public class ListOperationProcessDetailRequest extends Request {
         /**
          * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English</li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -195,6 +209,21 @@ public class ListOperationProcessDetailRequest extends Request {
         }
 
         /**
+         * <p>The ID of the Resource Directory member account (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The start time of the query based on the task creation time. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
@@ -207,7 +236,7 @@ public class ListOperationProcessDetailRequest extends Request {
         }
 
         /**
-         * <p>The list of operation subtask status codes.</p>
+         * <p>The list of status codes for the operation subtasks.</p>
          */
         public Builder statusCodes(java.util.List<Integer> statusCodes) {
             this.putQueryParameter("StatusCodes", statusCodes);
@@ -216,7 +245,7 @@ public class ListOperationProcessDetailRequest extends Request {
         }
 
         /**
-         * <p>The list of operation task IDs. You can call the ListOperationProcess operation to obtain valid values. This parameter is required. If this parameter is not specified, the API returns 400 CspmParamIllegal.</p>
+         * <p>The list of operation task IDs. You can obtain valid values by calling ListOperationProcess. This parameter is required. If it is not provided, the API returns a 400 CspmParamIllegal error.</p>
          */
         public Builder taskIds(java.util.List<String> taskIds) {
             this.putQueryParameter("TaskIds", taskIds);

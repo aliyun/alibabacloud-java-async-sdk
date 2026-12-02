@@ -50,6 +50,10 @@ public class CreateCheckItemRequest extends Request {
     private String remark;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RiskLevel")
     @com.aliyun.core.annotation.Validation(required = true)
     private String riskLevel;
@@ -82,6 +86,7 @@ public class CreateCheckItemRequest extends Request {
         this.instanceSubType = builder.instanceSubType;
         this.instanceType = builder.instanceType;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.riskLevel = builder.riskLevel;
         this.sectionIds = builder.sectionIds;
         this.solution = builder.solution;
@@ -152,6 +157,13 @@ public class CreateCheckItemRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return riskLevel
      */
     public String getRiskLevel() {
@@ -194,6 +206,7 @@ public class CreateCheckItemRequest extends Request {
         private String instanceSubType; 
         private String instanceType; 
         private String remark; 
+        private Long resourceDirectoryAccountId; 
         private String riskLevel; 
         private java.util.List<Long> sectionIds; 
         private Solution solution; 
@@ -213,6 +226,7 @@ public class CreateCheckItemRequest extends Request {
             this.instanceSubType = request.instanceSubType;
             this.instanceType = request.instanceType;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.riskLevel = request.riskLevel;
             this.sectionIds = request.sectionIds;
             this.solution = request.solution;
@@ -231,7 +245,7 @@ public class CreateCheckItemRequest extends Request {
         }
 
         /**
-         * <p>The rule definition of the custom check item.</p>
+         * <p>The definition rule of the custom check item.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -311,6 +325,21 @@ public class CreateCheckItemRequest extends Request {
         }
 
         /**
+         * <p>The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The risk level of the check item. Valid values:</p>
          * <ul>
          * <li><strong>HIGH</strong>: High risk.</li>
@@ -329,7 +358,7 @@ public class CreateCheckItemRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the sections associated with the check item.</p>
+         * <p>The array of section IDs associated with the check item.</p>
          * <p>This parameter is required.</p>
          */
         public Builder sectionIds(java.util.List<Long> sectionIds) {
@@ -351,13 +380,13 @@ public class CreateCheckItemRequest extends Request {
         /**
          * <p>The status of the check item. Valid values:</p>
          * <ul>
-         * <li><strong>EDIT</strong>: Being edited.</li>
+         * <li><strong>EDIT</strong>: Editing.</li>
          * <li><strong>RELEASE</strong>: Published.</li>
          * </ul>
          * <blockquote>
          * <ul>
-         * <li>Changing the status from <strong>Published</strong> to <strong>Being edited</strong> will purge all historical records.</li>
-         * <li>Only check items in the <strong>Published</strong> status can be used for checks.</li>
+         * <li>Changing the status from <strong>Published</strong> to <strong>Editing</strong> clears all historical records.</li>
+         * <li>You can use the check item to perform checks only when it is in the <strong>Published</strong> state.</li>
          * </ul>
          * </blockquote>
          * <p>This parameter is required.</p>
@@ -449,7 +478,7 @@ public class CreateCheckItemRequest extends Request {
             /**
              * <p>The type of the help information for the check item risk. Valid values:</p>
              * <ul>
-             * <li><strong>text</strong>: text</li>
+             * <li><strong>text</strong>: Text.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -533,7 +562,7 @@ public class CreateCheckItemRequest extends Request {
             /**
              * <p>The type of the check item description. Valid values:</p>
              * <ul>
-             * <li><strong>text</strong>: text</li>
+             * <li><strong>text</strong>: Text.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -545,7 +574,7 @@ public class CreateCheckItemRequest extends Request {
             }
 
             /**
-             * <p>The content of the description.</p>
+             * <p>The specific content of the description.</p>
              * 
              * <strong>example:</strong>
              * <p>custom description.</p>
@@ -615,9 +644,9 @@ public class CreateCheckItemRequest extends Request {
             } 
 
             /**
-             * <p>The type of the check item solution information. Valid values:</p>
+             * <p>The type of the solution information for the check item. Valid values:</p>
              * <ul>
-             * <li><strong>text</strong>: text</li>
+             * <li><strong>text</strong>: Text.</li>
              * </ul>
              * 
              * <strong>example:</strong>

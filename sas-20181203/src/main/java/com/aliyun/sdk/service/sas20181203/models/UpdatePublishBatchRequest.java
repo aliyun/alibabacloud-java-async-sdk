@@ -116,7 +116,7 @@ public class UpdatePublishBatchRequest extends Request {
          * <p>The name of the release batch.</p>
          * 
          * <strong>example:</strong>
-         * <p>批次1</p>
+         * <p>Batch 1</p>
          */
         public Builder batchName(String batchName) {
             this.putQueryParameter("BatchName", batchName);

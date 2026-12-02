@@ -30,6 +30,10 @@ public class VerifyCheckResultRequest extends Request {
     private java.util.List<String> instanceIds;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TaskSource")
     private String taskSource;
 
@@ -38,6 +42,7 @@ public class VerifyCheckResultRequest extends Request {
         this.checkIds = builder.checkIds;
         this.force = builder.force;
         this.instanceIds = builder.instanceIds;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.taskSource = builder.taskSource;
     }
 
@@ -76,6 +81,13 @@ public class VerifyCheckResultRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return taskSource
      */
     public String getTaskSource() {
@@ -86,6 +98,7 @@ public class VerifyCheckResultRequest extends Request {
         private java.util.List<Long> checkIds; 
         private Boolean force; 
         private java.util.List<String> instanceIds; 
+        private Long resourceDirectoryAccountId; 
         private String taskSource; 
 
         private Builder() {
@@ -97,6 +110,7 @@ public class VerifyCheckResultRequest extends Request {
             this.checkIds = request.checkIds;
             this.force = request.force;
             this.instanceIds = request.instanceIds;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.taskSource = request.taskSource;
         } 
 
@@ -112,8 +126,8 @@ public class VerifyCheckResultRequest extends Request {
         /**
          * <p>Specifies whether to forcibly execute the specified check item. Default value: false.</p>
          * <ul>
-         * <li>true: Forcibly executes the specified check item. Forcible execution bypasses frequency and quantity limits and directly initiates the check, which may result in repeated executions within a short period.</li>
-         * <li>false (default): Does not forcibly execute the specified check item. This ensures that the same check item is executed only once within a short period.</li>
+         * <li>true: Forcibly executes the specified check item. Forcible execution means that the check item is initiated directly without being subject to frequency or quantity limits, which may result in repeated executions of the same check within a short period of time.</li>
+         * <li>false (default): Does not forcibly execute the specified check item. This ensures that the same check item is executed only once within a short period of time.</li>
          * </ul>
          */
         public Builder force(Boolean force) {
@@ -123,11 +137,20 @@ public class VerifyCheckResultRequest extends Request {
         }
 
         /**
-         * <p>The list of instance IDs for the check item assets.</p>
+         * <p>The list of instance IDs for the assets of the check items.</p>
          */
         public Builder instanceIds(java.util.List<String> instanceIds) {
             this.putQueryParameter("InstanceIds", instanceIds);
             this.instanceIds = instanceIds;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

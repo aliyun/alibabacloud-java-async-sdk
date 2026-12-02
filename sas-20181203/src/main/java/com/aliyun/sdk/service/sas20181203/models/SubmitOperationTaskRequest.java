@@ -39,6 +39,10 @@ public class SubmitOperationTaskRequest extends Request {
     private java.util.List<RepairTempParam> repairTempParam;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Type")
     @com.aliyun.core.annotation.Validation(required = true)
     private String type;
@@ -50,6 +54,7 @@ public class SubmitOperationTaskRequest extends Request {
         this.operationTaskInstances = builder.operationTaskInstances;
         this.relationKey = builder.relationKey;
         this.repairTempParam = builder.repairTempParam;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.type = builder.type;
     }
 
@@ -102,6 +107,13 @@ public class SubmitOperationTaskRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return type
      */
     public String getType() {
@@ -114,6 +126,7 @@ public class SubmitOperationTaskRequest extends Request {
         private java.util.List<OperationTaskInstances> operationTaskInstances; 
         private String relationKey; 
         private java.util.List<RepairTempParam> repairTempParam; 
+        private Long resourceDirectoryAccountId; 
         private String type; 
 
         private Builder() {
@@ -127,6 +140,7 @@ public class SubmitOperationTaskRequest extends Request {
             this.operationTaskInstances = request.operationTaskInstances;
             this.relationKey = request.relationKey;
             this.repairTempParam = request.repairTempParam;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.type = request.type;
         } 
 
@@ -192,6 +206,15 @@ public class SubmitOperationTaskRequest extends Request {
         public Builder repairTempParam(java.util.List<RepairTempParam> repairTempParam) {
             this.putQueryParameter("RepairTempParam", repairTempParam);
             this.repairTempParam = repairTempParam;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

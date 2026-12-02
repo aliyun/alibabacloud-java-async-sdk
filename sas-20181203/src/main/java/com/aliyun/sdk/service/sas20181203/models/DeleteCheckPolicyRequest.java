@@ -27,10 +27,15 @@ public class DeleteCheckPolicyRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String policyType;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DeleteCheckPolicyRequest(Builder builder) {
         super(builder);
         this.policyIds = builder.policyIds;
         this.policyType = builder.policyType;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -60,9 +65,17 @@ public class DeleteCheckPolicyRequest extends Request {
         return this.policyType;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DeleteCheckPolicyRequest, Builder> {
         private java.util.List<Long> policyIds; 
         private String policyType; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -72,10 +85,11 @@ public class DeleteCheckPolicyRequest extends Request {
             super(request);
             this.policyIds = request.policyIds;
             this.policyType = request.policyType;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>Array of policies to delete</p>
+         * <p>The array of policies to delete.</p>
          * <p>This parameter is required.</p>
          */
         public Builder policyIds(java.util.List<Long> policyIds) {
@@ -85,11 +99,11 @@ public class DeleteCheckPolicyRequest extends Request {
         }
 
         /**
-         * <p>Policy type for custom check rule:</p>
+         * <p>The policy type of the custom check item rule. Valid values:</p>
          * <ul>
-         * <li><strong>STANDARD</strong>: Standard-level policy</li>
-         * <li><strong>REQUIREMENT</strong>: Requirement-level policy</li>
-         * <li><strong>SECTION</strong>: Section-level policy</li>
+         * <li><strong>STANDARD</strong>: standard</li>
+         * <li><strong>REQUIREMENT</strong>: requirement</li>
+         * <li><strong>SECTION</strong>: section</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -99,6 +113,15 @@ public class DeleteCheckPolicyRequest extends Request {
         public Builder policyType(String policyType) {
             this.putQueryParameter("PolicyType", policyType);
             this.policyType = policyType;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

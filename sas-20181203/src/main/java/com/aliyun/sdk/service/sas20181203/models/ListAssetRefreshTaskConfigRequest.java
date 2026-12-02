@@ -26,6 +26,10 @@ public class ListAssetRefreshTaskConfigRequest extends Request {
     private String regionId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TargetId")
     private Long targetId;
 
@@ -33,6 +37,7 @@ public class ListAssetRefreshTaskConfigRequest extends Request {
         super(builder);
         this.refreshConfigType = builder.refreshConfigType;
         this.regionId = builder.regionId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.targetId = builder.targetId;
     }
 
@@ -64,6 +69,13 @@ public class ListAssetRefreshTaskConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return targetId
      */
     public Long getTargetId() {
@@ -73,6 +85,7 @@ public class ListAssetRefreshTaskConfigRequest extends Request {
     public static final class Builder extends Request.Builder<ListAssetRefreshTaskConfigRequest, Builder> {
         private Integer refreshConfigType; 
         private String regionId; 
+        private Long resourceDirectoryAccountId; 
         private Long targetId; 
 
         private Builder() {
@@ -83,6 +96,7 @@ public class ListAssetRefreshTaskConfigRequest extends Request {
             super(request);
             this.refreshConfigType = request.refreshConfigType;
             this.regionId = request.regionId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.targetId = request.targetId;
         } 
 
@@ -91,7 +105,7 @@ public class ListAssetRefreshTaskConfigRequest extends Request {
          * <ul>
          * <li><strong>0</strong>: host refresh task</li>
          * <li><strong>1</strong>: cloud service refresh task</li>
-         * <li><strong>2</strong>: AccessKey scheduled verification task.</li>
+         * <li><strong>2</strong>: AccessKey scheduled verification task</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -116,7 +130,22 @@ public class ListAssetRefreshTaskConfigRequest extends Request {
         }
 
         /**
-         * <p>The ID of the AccessKey record specified when querying an AccessKey scheduled verification task.</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the specified AccessKey record when querying the AccessKey scheduled verification task.</p>
          * 
          * <strong>example:</strong>
          * <p>2295</p>

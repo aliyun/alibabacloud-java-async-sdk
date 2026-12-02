@@ -59,9 +59,9 @@ public class DescribeBackupRestoreCountRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
          * <blockquote>
-         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

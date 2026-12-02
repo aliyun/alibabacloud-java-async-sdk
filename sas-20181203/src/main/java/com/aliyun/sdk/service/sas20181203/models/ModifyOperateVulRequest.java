@@ -173,11 +173,7 @@ public class ModifyOperateVulRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to only precheck the request. Valid values:</p>
-         * <ul>
-         * <li>true: Prechecks the request without performing the actual operation.</li>
-         * <li>false: Performs the actual operation.</li>
-         * </ul>
+         * <p>Specifies whether to only precheck the request. Valid values: <strong>true</strong>: only prechecks the request and does not perform the actual operation; <strong>false</strong>: performs the actual operation.</p>
          */
         public Builder dryRun(Boolean dryRun) {
             this.putQueryParameter("DryRun", dryRun);
@@ -186,7 +182,7 @@ public class ModifyOperateVulRequest extends Request {
         }
 
         /**
-         * <p>The source identifier of the request. The value is fixed as <strong>sas</strong>.</p>
+         * <p>The source identifier of the request. Set the value to <strong>sas</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>sas</p>
@@ -203,9 +199,9 @@ public class ModifyOperateVulRequest extends Request {
          * <li><strong>name</strong>: The name of the vulnerability.</li>
          * <li><strong>uuid</strong>: The UUID of the server where the vulnerability exists.</li>
          * <li><strong>tag</strong>: The tag of the vulnerability. Valid values:<ul>
-         * <li><strong>oval</strong>: Linux software vulnerability</li>
-         * <li><strong>system</strong>: Windows system vulnerability</li>
-         * <li><strong>cms</strong>: Web-CMS vulnerability</li>
+         * <li><strong>oval</strong>: Linux software vulnerability.</li>
+         * <li><strong>system</strong>: Windows system vulnerability.</li>
+         * <li><strong>cms</strong>: Web-CMS vulnerability.</li>
          * </ul>
          * </li>
          * </ul>
@@ -214,13 +210,13 @@ public class ModifyOperateVulRequest extends Request {
          * </blockquote>
          * <ul>
          * <li><strong>isFront</strong>: Specifies whether the Windows patch is a prerequisite patch. This parameter is required only when you process Windows system vulnerabilities. You can ignore this parameter when you process other types of vulnerabilities. Valid values:<ul>
-         * <li><strong>0</strong>: no</li>
-         * <li><strong>1</strong>: yes</li>
+         * <li><strong>0</strong>: No.</li>
+         * <li><strong>1</strong>: Yes.</li>
          * </ul>
          * </li>
          * </ul>
          * <blockquote>
-         * <p>You can process multiple vulnerabilities at a time. Separate multiple vulnerability information entries with commas (,). You can call the <a href="~~DescribeVulList~~">DescribeVulList</a> operation to obtain the vulnerability information.</p>
+         * <p>You can process multiple vulnerabilities at a time. Separate multiple pieces of vulnerability information with commas (,). You can call the <a href="~~DescribeVulList~~">DescribeVulList</a> operation to obtain the vulnerability information.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -234,7 +230,7 @@ public class ModifyOperateVulRequest extends Request {
         }
 
         /**
-         * <p>The processing method for the vulnerability. Valid values:</p>
+         * <p>The operation to perform on the vulnerability. Valid values:</p>
          * <ul>
          * <li><strong>vul_fix</strong>: Fixes the vulnerability.</li>
          * <li><strong>vul_verify</strong>: Verifies the vulnerability.</li>
@@ -256,7 +252,7 @@ public class ModifyOperateVulRequest extends Request {
         /**
          * <p>The reason for ignoring the vulnerability.</p>
          * <blockquote>
-         * <p>This parameter is required only when the processing method is <strong>ignore</strong> (that is, <strong>OperateType</strong> is set to <strong>vul_ignore</strong>).</p>
+         * <p>This parameter is required only when the operation to perform on the vulnerability is <strong>ignore</strong> (that is, <strong>OperateType</strong> is set to <strong>vul_ignore</strong>).</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -269,13 +265,13 @@ public class ModifyOperateVulRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Alibaba Cloud account to which the member accounts in the resource folder belong.</p>
+         * <p>The ID of the primary account of the member accounts in the resource folder.</p>
          * <blockquote>
-         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>&quot;1234567890123456&quot;</p>
+         * <p>1234567890123456</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -286,15 +282,15 @@ public class ModifyOperateVulRequest extends Request {
         /**
          * <p>The type of the vulnerability to be processed. Valid values:</p>
          * <ul>
-         * <li><strong>cve</strong>: Linux software vulnerability</li>
-         * <li><strong>sys</strong>: Windows system vulnerability</li>
-         * <li><strong>cms</strong>: Web-CMS vulnerability</li>
-         * <li><strong>emg</strong>: Emergency vulnerability</li>
-         * <li><strong>app</strong>: Application vulnerability</li>
-         * <li><strong>sca</strong>: Software constituency parsing vulnerability</li>
+         * <li><strong>cve</strong>: Linux software vulnerability.</li>
+         * <li><strong>sys</strong>: Windows system vulnerability.</li>
+         * <li><strong>cms</strong>: Web-CMS vulnerability.</li>
+         * <li><strong>emg</strong>: Emergency vulnerability.</li>
+         * <li><strong>app</strong>: Application vulnerability.</li>
+         * <li><strong>sca</strong>: Software composition analysis vulnerability.</li>
          * </ul>
          * <blockquote>
-         * <p>You cannot execute vulnerability fix operations for emergency vulnerabilities (emg), application vulnerabilities (app), and software constituency parsing vulnerabilities (sca).</p>
+         * <p>You cannot execute vulnerability fix operations for emergency vulnerabilities, application vulnerabilities, or software composition analysis vulnerabilities.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

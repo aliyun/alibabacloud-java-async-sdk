@@ -51,6 +51,10 @@ public class UpdateCheckItemRequest extends Request {
     private String remark;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RiskLevel")
     private String riskLevel;
 
@@ -80,6 +84,7 @@ public class UpdateCheckItemRequest extends Request {
         this.instanceSubType = builder.instanceSubType;
         this.instanceType = builder.instanceType;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.riskLevel = builder.riskLevel;
         this.sectionIds = builder.sectionIds;
         this.solution = builder.solution;
@@ -157,6 +162,13 @@ public class UpdateCheckItemRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return riskLevel
      */
     public String getRiskLevel() {
@@ -200,6 +212,7 @@ public class UpdateCheckItemRequest extends Request {
         private String instanceSubType; 
         private String instanceType; 
         private String remark; 
+        private Long resourceDirectoryAccountId; 
         private String riskLevel; 
         private java.util.List<Long> sectionIds; 
         private Solution solution; 
@@ -220,6 +233,7 @@ public class UpdateCheckItemRequest extends Request {
             this.instanceSubType = request.instanceSubType;
             this.instanceType = request.instanceType;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.riskLevel = request.riskLevel;
             this.sectionIds = request.sectionIds;
             this.solution = request.solution;
@@ -228,7 +242,7 @@ public class UpdateCheckItemRequest extends Request {
         } 
 
         /**
-         * <p>The help information for the check item.</p>
+         * <p>The help information of the check item.</p>
          */
         public Builder assistInfo(AssistInfo assistInfo) {
             String assistInfoShrink = shrink(assistInfo, "AssistInfo", "json");
@@ -238,9 +252,9 @@ public class UpdateCheckItemRequest extends Request {
         }
 
         /**
-         * <p>The ID of the custom check item to update.</p>
+         * <p>The ID of the custom check item to be updated.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~ListCheckItems~~">ListCheckItems</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="~~ListCheckItems~~">ListCheckItems</a> operation to retrieve this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -290,7 +304,7 @@ public class UpdateCheckItemRequest extends Request {
         /**
          * <p>The asset subtype of the cloud service.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to retrieve this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -305,7 +319,7 @@ public class UpdateCheckItemRequest extends Request {
         /**
          * <p>The asset type of the cloud service.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to retrieve this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -318,7 +332,7 @@ public class UpdateCheckItemRequest extends Request {
         }
 
         /**
-         * <p>The remarks.</p>
+         * <p>The remark.</p>
          * 
          * <strong>example:</strong>
          * <p>remark.</p>
@@ -330,11 +344,20 @@ public class UpdateCheckItemRequest extends Request {
         }
 
         /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The risk level of the check item. Valid values:</p>
          * <ul>
-         * <li><strong>HIGH</strong>: High.</li>
-         * <li><strong>MEDIUM</strong>: Medium.</li>
-         * <li><strong>LOW</strong>: Low.</li>
+         * <li><strong>HIGH</strong>: High-risk.</li>
+         * <li><strong>MEDIUM</strong>: Medium-risk.</li>
+         * <li><strong>LOW</strong>: Low-risk.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -347,7 +370,7 @@ public class UpdateCheckItemRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the sections associated with the check item.</p>
+         * <p>The array of section IDs associated with the check item.</p>
          */
         public Builder sectionIds(java.util.List<Long> sectionIds) {
             this.putQueryParameter("SectionIds", sectionIds);
@@ -356,7 +379,7 @@ public class UpdateCheckItemRequest extends Request {
         }
 
         /**
-         * <p>The solution information for the check item.</p>
+         * <p>The solution information of the check item.</p>
          */
         public Builder solution(Solution solution) {
             String solutionShrink = shrink(solution, "Solution", "json");
@@ -368,13 +391,13 @@ public class UpdateCheckItemRequest extends Request {
         /**
          * <p>The status of the check item. Valid values:</p>
          * <ul>
-         * <li><strong>EDIT</strong>: Being edited.</li>
+         * <li><strong>EDIT</strong>: Editing.</li>
          * <li><strong>RELEASE</strong>: Published.</li>
          * </ul>
          * <blockquote>
          * <ul>
-         * <li>Changing the status from <strong>Published</strong> to <strong>Being edited</strong> purges all historical records.</li>
-         * <li>Only check items in the <strong>Published</strong> status can be used for checks.</li>
+         * <li>Changing the status from <strong>RELEASE</strong> to <strong>EDIT</strong> clears all history records.</li>
+         * <li>Only check items in the <strong>RELEASE</strong> status can be used for checks.</li>
          * </ul>
          * </blockquote>
          * 
@@ -390,7 +413,7 @@ public class UpdateCheckItemRequest extends Request {
         /**
          * <p>The cloud asset vendor.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to obtain the available vendors.</p>
+         * <p>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to retrieve the available vendors.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -644,7 +667,7 @@ public class UpdateCheckItemRequest extends Request {
             }
 
             /**
-             * <p>The solution content for the check item risk.</p>
+             * <p>The content of the solution for the check item risk.</p>
              * 
              * <strong>example:</strong>
              * <p>custom solution.</p>

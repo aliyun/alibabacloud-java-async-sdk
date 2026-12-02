@@ -30,6 +30,10 @@ public class RemoveCheckResultWhiteListRequest extends Request {
     private java.util.List<String> instanceIds;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleId")
     private Long ruleId;
 
@@ -42,6 +46,7 @@ public class RemoveCheckResultWhiteListRequest extends Request {
         this.checkGroupId = builder.checkGroupId;
         this.checkIds = builder.checkIds;
         this.instanceIds = builder.instanceIds;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleId = builder.ruleId;
         this.type = builder.type;
     }
@@ -81,6 +86,13 @@ public class RemoveCheckResultWhiteListRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleId
      */
     public Long getRuleId() {
@@ -98,6 +110,7 @@ public class RemoveCheckResultWhiteListRequest extends Request {
         private String checkGroupId; 
         private java.util.List<Long> checkIds; 
         private java.util.List<String> instanceIds; 
+        private Long resourceDirectoryAccountId; 
         private Long ruleId; 
         private String type; 
 
@@ -110,12 +123,13 @@ public class RemoveCheckResultWhiteListRequest extends Request {
             this.checkGroupId = request.checkGroupId;
             this.checkIds = request.checkIds;
             this.instanceIds = request.instanceIds;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleId = request.ruleId;
             this.type = request.type;
         } 
 
         /**
-         * <p>This parameter is deprecated.</p>
+         * <p><strong>[Deprecated]</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>Deprecated</p>
@@ -127,7 +141,7 @@ public class RemoveCheckResultWhiteListRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the check items.</p>
+         * <p>The list of check item IDs.</p>
          */
         public Builder checkIds(java.util.List<Long> checkIds) {
             this.putQueryParameter("CheckIds", checkIds);
@@ -136,7 +150,7 @@ public class RemoveCheckResultWhiteListRequest extends Request {
         }
 
         /**
-         * <p>A set of cloud product instance IDs that require validation.</p>
+         * <p>The set of cloud service instance IDs to be verified.</p>
          */
         public Builder instanceIds(java.util.List<String> instanceIds) {
             this.putQueryParameter("InstanceIds", instanceIds);
@@ -145,9 +159,18 @@ public class RemoveCheckResultWhiteListRequest extends Request {
         }
 
         /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The ID of the whitelist rule.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to query the IDs of whitelist rules.</p>
+         * <p>You can call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to obtain the whitelist rule ID.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -160,7 +183,7 @@ public class RemoveCheckResultWhiteListRequest extends Request {
         }
 
         /**
-         * <p>This parameter is deprecated.</p>
+         * <p><strong>[Deprecated]</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>Deprecated</p>

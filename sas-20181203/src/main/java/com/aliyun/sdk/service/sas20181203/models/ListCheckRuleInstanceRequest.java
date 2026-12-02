@@ -30,6 +30,10 @@ public class ListCheckRuleInstanceRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleId")
     @com.aliyun.core.annotation.Validation(required = true)
     private Long ruleId;
@@ -39,6 +43,7 @@ public class ListCheckRuleInstanceRequest extends Request {
         this.currentPage = builder.currentPage;
         this.instanceList = builder.instanceList;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleId = builder.ruleId;
     }
 
@@ -77,6 +82,13 @@ public class ListCheckRuleInstanceRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleId
      */
     public Long getRuleId() {
@@ -87,6 +99,7 @@ public class ListCheckRuleInstanceRequest extends Request {
         private Integer currentPage; 
         private java.util.List<InstanceList> instanceList; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private Long ruleId; 
 
         private Builder() {
@@ -98,11 +111,12 @@ public class ListCheckRuleInstanceRequest extends Request {
             this.currentPage = request.currentPage;
             this.instanceList = request.instanceList;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleId = request.ruleId;
         } 
 
         /**
-         * <p>The page number to return when paging is used.</p>
+         * <p>The page number of the current page for a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -123,7 +137,7 @@ public class ListCheckRuleInstanceRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return per page when paging is used. Default value: <strong>20</strong>.</p>
+         * <p>The maximum number of entries to return on each page for a paged query. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -135,9 +149,18 @@ public class ListCheckRuleInstanceRequest extends Request {
         }
 
         /**
-         * <p>The rule ID.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the rule.</p>
          * <blockquote>
-         * <p>Call the <a href="https://help.aliyun.com/document_detail/2590599.html">LisCheckRule</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/2590599.html">LisCheckRule</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -212,7 +235,7 @@ public class ListCheckRuleInstanceRequest extends Request {
             /**
              * <p>The instance ID of the asset.</p>
              * <blockquote>
-             * <p>Call the <a href="~~ListCheckInstanceResult~~">ListCheckInstanceResult</a> operation to obtain this parameter.</p>
+             * <p>You can invoke the <a href="~~ListCheckInstanceResult~~">ListCheckInstanceResult</a> operation to obtain this parameter.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -226,7 +249,7 @@ public class ListCheckRuleInstanceRequest extends Request {
             /**
              * <p>The region where the asset resides.</p>
              * <blockquote>
-             * <p>Call the <a href="~~ListCheckInstanceResult~~">ListCheckInstanceResult</a> operation to obtain this parameter.</p>
+             * <p>You can call the <a href="~~ListCheckInstanceResult~~">ListCheckInstanceResult</a> operation to obtain this parameter.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>

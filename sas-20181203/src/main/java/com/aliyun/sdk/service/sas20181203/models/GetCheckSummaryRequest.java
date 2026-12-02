@@ -117,8 +117,8 @@ public class GetCheckSummaryRequest extends Request {
         /**
          * <p>Specifies whether to return the statistics information of check items, including the number of check items published by the system and the number of check items currently owned by the user. Default value: <strong>false</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Returns the statistics.</li>
-         * <li><strong>false</strong>: Does not return the statistics.</li>
+         * <li><strong>true</strong>: Returns the statistics information.</li>
+         * <li><strong>false</strong>: Does not return the statistics information.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class GetCheckSummaryRequest extends Request {
         }
 
         /**
-         * <p>The language of the request and response messages.</p>
+         * <p>The language of the request and response.</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -147,13 +147,13 @@ public class GetCheckSummaryRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Alibaba Cloud account of the member accounts in the resource folder.</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
          * <blockquote>
-         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>000</p>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(String resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -171,7 +171,7 @@ public class GetCheckSummaryRequest extends Request {
         }
 
         /**
-         * <p>The list of cloud providers.</p>
+         * <p>The list of cloud service providers.</p>
          */
         public Builder vendors(java.util.List<String> vendors) {
             this.putQueryParameter("Vendors", vendors);

@@ -171,7 +171,7 @@ public class PublicCreateImageScanTaskRequest extends Request {
         } 
 
         /**
-         * <p>The SHA256 digest values of the images. Separate multiple SHA256 values with commas (,).</p>
+         * <p>The SHA-256 values of the image digests. Separate multiple SHA-256 values with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>6a5e103187b31a94592a47a5858617f7a6c</p>
@@ -183,7 +183,7 @@ public class PublicCreateImageScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the Container Registry (ACR) instances. Separate multiple IDs with commas (,).</p>
+         * <p>The IDs of the ACR image repository instances. Separate multiple instance IDs with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>i-uf6j8vq9l4r5ntht****</p>
@@ -207,11 +207,11 @@ public class PublicCreateImageScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The types of image registries. Separate multiple types with commas (,). Valid values:</p>
+         * <p>The types of image repositories. Separate multiple types with commas (,). Valid values:</p>
          * <ul>
          * <li><strong>acr</strong></li>
          * <li><strong>harbor</strong></li>
-         * <li><strong>quay</strong>.</li>
+         * <li><strong>quay</strong></li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -224,7 +224,7 @@ public class PublicCreateImageScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the image registries. Separate multiple IDs with commas (,).</p>
+         * <p>The IDs of the image repositories. Separate multiple image repository IDs with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>crr-vridcl4****</p>
@@ -236,7 +236,7 @@ public class PublicCreateImageScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The names of the image registries. Separate multiple names with commas (,).</p>
+         * <p>The names of the image repositories. Separate multiple image repository names with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>centos</p>
@@ -248,7 +248,7 @@ public class PublicCreateImageScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The namespaces of the image registries. Separate multiple namespaces with commas (,).</p>
+         * <p>The namespaces of the image repositories. Separate multiple namespaces with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>hanghai-namespace</p>

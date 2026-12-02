@@ -25,10 +25,15 @@ public class RemoveCheckInstanceResultWhiteListRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("InstanceIds")
     private java.util.List<String> instanceIds;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private RemoveCheckInstanceResultWhiteListRequest(Builder builder) {
         super(builder);
         this.checkId = builder.checkId;
         this.instanceIds = builder.instanceIds;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -58,9 +63,17 @@ public class RemoveCheckInstanceResultWhiteListRequest extends Request {
         return this.instanceIds;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<RemoveCheckInstanceResultWhiteListRequest, Builder> {
         private Long checkId; 
         private java.util.List<String> instanceIds; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -70,6 +83,7 @@ public class RemoveCheckInstanceResultWhiteListRequest extends Request {
             super(request);
             this.checkId = request.checkId;
             this.instanceIds = request.instanceIds;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -85,11 +99,20 @@ public class RemoveCheckInstanceResultWhiteListRequest extends Request {
         }
 
         /**
-         * <p>The instance ID to query. Separate multiple instance IDs with commas (,).</p>
+         * <p>The instance IDs to query. Separate multiple instance IDs with commas (,).</p>
          */
         public Builder instanceIds(java.util.List<String> instanceIds) {
             this.putQueryParameter("InstanceIds", instanceIds);
             this.instanceIds = instanceIds;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

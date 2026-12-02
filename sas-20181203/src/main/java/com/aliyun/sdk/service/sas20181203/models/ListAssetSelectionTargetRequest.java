@@ -28,6 +28,10 @@ public class ListAssetSelectionTargetRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SelectionKey")
     @com.aliyun.core.annotation.Validation(required = true)
     private String selectionKey;
@@ -36,6 +40,7 @@ public class ListAssetSelectionTargetRequest extends Request {
         super(builder);
         this.currentPage = builder.currentPage;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.selectionKey = builder.selectionKey;
     }
 
@@ -67,6 +72,13 @@ public class ListAssetSelectionTargetRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return selectionKey
      */
     public String getSelectionKey() {
@@ -76,6 +88,7 @@ public class ListAssetSelectionTargetRequest extends Request {
     public static final class Builder extends Request.Builder<ListAssetSelectionTargetRequest, Builder> {
         private Integer currentPage; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String selectionKey; 
 
         private Builder() {
@@ -86,6 +99,7 @@ public class ListAssetSelectionTargetRequest extends Request {
             super(request);
             this.currentPage = request.currentPage;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.selectionKey = request.selectionKey;
         } 
 
@@ -112,6 +126,15 @@ public class ListAssetSelectionTargetRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

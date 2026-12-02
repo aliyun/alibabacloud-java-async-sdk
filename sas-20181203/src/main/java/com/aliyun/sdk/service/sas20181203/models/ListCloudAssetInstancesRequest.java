@@ -172,7 +172,7 @@ public class ListCloudAssetInstancesRequest extends Request {
         } 
 
         /**
-         * <p>The data list to query based on keywords.</p>
+         * <p>The data list to query by keyword.</p>
          */
         public Builder cloudAssetQueryData(java.util.List<CloudAssetQueryData> cloudAssetQueryData) {
             this.putQueryParameter("CloudAssetQueryData", cloudAssetQueryData);
@@ -194,9 +194,9 @@ public class ListCloudAssetInstancesRequest extends Request {
          * <ul>
          * <li><strong>name</strong>: the search criterion.</li>
          * <li><strong>value</strong>: the value of the search criterion.</li>
-         * <li><strong>logicalExp</strong>: the logical relationship among multiple search criterion values. Valid values:<ul>
-         * <li><strong>OR</strong>: indicates that the logical relationship among multiple search criterion values is <strong>OR</strong>.</li>
-         * <li><strong>AND</strong>: indicates that the logical relationship among multiple search criterion values is <strong>AND</strong>.<blockquote>
+         * <li><strong>logicalExp</strong>: the logical relationship among multiple values of the search criterion. Valid values:<ul>
+         * <li><strong>OR</strong>: specifies an <strong>OR</strong> relationship among multiple values.</li>
+         * <li><strong>AND</strong>: specifies an <strong>AND</strong> relationship among multiple values.<blockquote>
          * <p>You can call the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> operation to query the supported search conditions.</p>
          * </blockquote>
          * </li>
@@ -214,7 +214,7 @@ public class ListCloudAssetInstancesRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page returned during paging in a paged query.</p>
+         * <p>The page number of the current page returned for a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -228,8 +228,8 @@ public class ListCloudAssetInstancesRequest extends Request {
         /**
          * <p>Specifies whether to return sales-related data. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: yes.</li>
-         * <li><strong>false</strong>: no.</li>
+         * <li><strong>true</strong>: The data is returned.</li>
+         * <li><strong>false</strong>: The data is not returned.</li>
          * </ul>
          */
         public Builder isSaleData(Boolean isSaleData) {
@@ -241,8 +241,8 @@ public class ListCloudAssetInstancesRequest extends Request {
         /**
          * <p>Specifies the logical relationship among multiple search conditions. Valid values:</p>
          * <ul>
-         * <li><strong>OR</strong>: indicates that the logical relationship among multiple search conditions is <strong>OR</strong>.</li>
-         * <li><strong>AND</strong>: indicates that the logical relationship among multiple search conditions is <strong>AND</strong>.</li>
+         * <li><strong>OR</strong>: specifies an <strong>OR</strong> relationship among multiple search conditions.</li>
+         * <li><strong>AND</strong>: specifies an <strong>AND</strong> relationship among multiple search conditions.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -279,13 +279,13 @@ public class ListCloudAssetInstancesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Alibaba Cloud account to which the member accounts in the resource folder belong.</p>
+         * <p>The ID of the Alibaba Cloud account of the member accounts in the resource directory.</p>
          * <blockquote>
-         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>&quot;1234567890123456&quot;</p>
+         * <p>1234567890123456</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -449,7 +449,7 @@ public class ListCloudAssetInstancesRequest extends Request {
             /**
              * <p>The subtype of the cloud service.</p>
              * <blockquote>
-             * <p>For more information, see the AssetSubType parameter in the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> operation.</p>
+             * <p>For more information, see the AssetSubType parameter of the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> operation.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -463,7 +463,7 @@ public class ListCloudAssetInstancesRequest extends Request {
             /**
              * <p>The type of the cloud asset.</p>
              * <blockquote>
-             * <p>For more information, see the AssetType parameter in the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> operation.</p>
+             * <p>For more information, see the AssetType parameter of the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> operation.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -480,7 +480,7 @@ public class ListCloudAssetInstancesRequest extends Request {
              * <li><strong>0</strong>: Alibaba Cloud asset</li>
              * <li><strong>1</strong>: non-cloud asset</li>
              * <li><strong>2</strong>: IDC asset</li>
-             * <li><strong>3</strong>, <strong>4</strong>, <strong>5</strong>, <strong>7</strong>: other cloud assets</li>
+             * <li><strong>3</strong>, <strong>4</strong>, <strong>5</strong>, and <strong>7</strong>: other cloud assets</li>
              * <li><strong>8</strong>: lightweight asset</li>
              * </ul>
              * 

@@ -35,6 +35,10 @@ public class ListOperationCheckRequest extends Request {
     private java.util.List<OperationTaskInstances> operationTaskInstances;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("StartTime")
     private Long startTime;
 
@@ -49,6 +53,7 @@ public class ListOperationCheckRequest extends Request {
         this.endTime = builder.endTime;
         this.lang = builder.lang;
         this.operationTaskInstances = builder.operationTaskInstances;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.startTime = builder.startTime;
         this.type = builder.type;
     }
@@ -95,6 +100,13 @@ public class ListOperationCheckRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return startTime
      */
     public Long getStartTime() {
@@ -113,6 +125,7 @@ public class ListOperationCheckRequest extends Request {
         private Long endTime; 
         private String lang; 
         private java.util.List<OperationTaskInstances> operationTaskInstances; 
+        private Long resourceDirectoryAccountId; 
         private Long startTime; 
         private String type; 
 
@@ -126,6 +139,7 @@ public class ListOperationCheckRequest extends Request {
             this.endTime = request.endTime;
             this.lang = request.lang;
             this.operationTaskInstances = request.operationTaskInstances;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.startTime = request.startTime;
             this.type = request.type;
         } 
@@ -133,7 +147,7 @@ public class ListOperationCheckRequest extends Request {
         /**
          * <p>The ID of the check item.</p>
          * <blockquote>
-         * <p>Call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to retrieve this parameter.
+         * <p>Call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to obtain this parameter.
          * This parameter is required. If this parameter is not provided, the operation returns the CspmParamIllegal (invalid parameter) error.</p>
          * </blockquote>
          * 
@@ -147,7 +161,7 @@ public class ListOperationCheckRequest extends Request {
         }
 
         /**
-         * <p>The timestamp of the end time of the queried task. Unit: milliseconds.</p>
+         * <p>The timestamp of the end time of the queried task, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1719923175001</p>
@@ -177,7 +191,7 @@ public class ListOperationCheckRequest extends Request {
         /**
          * <p>The information about the instances to be operated.</p>
          * <blockquote>
-         * <p>The information about each instance must include Vendor, RegionId, and InstanceId. You must provide at least one instance. If no instance is provided or the value is empty, the operation returns the CspmParamIllegal (invalid parameter) error.</p>
+         * <p>Each instance information must include Vendor, RegionId, and InstanceId. You must provide at least one instance. If no instance is provided or the value is empty, the operation returns the CspmParamIllegal (invalid parameter) error.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          */
@@ -188,7 +202,16 @@ public class ListOperationCheckRequest extends Request {
         }
 
         /**
-         * <p>The timestamp of the start time of the queried task. Unit: milliseconds.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The timestamp of the start time of the queried task, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1719923175000</p>
@@ -314,7 +337,7 @@ public class ListOperationCheckRequest extends Request {
             }
 
             /**
-             * <p>The vendor of the asset. Valid values:</p>
+             * <p>The asset vendor. Valid values:</p>
              * <ul>
              * <li><strong>ALIYUN</strong>: Alibaba Cloud</li>
              * </ul>

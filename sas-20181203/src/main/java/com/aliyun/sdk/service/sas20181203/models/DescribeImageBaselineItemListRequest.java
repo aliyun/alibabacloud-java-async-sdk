@@ -187,7 +187,7 @@ public class DescribeImageBaselineItemListRequest extends Request {
          * <p>The key of the baseline name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Access Key泄露</p>
+         * <p>Access key leakage</p>
          */
         public Builder baselineNameKey(String baselineNameKey) {
             this.putQueryParameter("BaselineNameKey", baselineNameKey);

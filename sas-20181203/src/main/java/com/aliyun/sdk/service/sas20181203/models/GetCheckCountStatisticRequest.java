@@ -22,6 +22,10 @@ public class GetCheckCountStatisticRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("StatisticType")
     private String statisticType;
 
@@ -36,6 +40,7 @@ public class GetCheckCountStatisticRequest extends Request {
     private GetCheckCountStatisticRequest(Builder builder) {
         super(builder);
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.statisticType = builder.statisticType;
         this.taskSources = builder.taskSources;
         this.vendors = builder.vendors;
@@ -62,6 +67,13 @@ public class GetCheckCountStatisticRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return statisticType
      */
     public String getStatisticType() {
@@ -84,6 +96,7 @@ public class GetCheckCountStatisticRequest extends Request {
 
     public static final class Builder extends Request.Builder<GetCheckCountStatisticRequest, Builder> {
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private String statisticType; 
         private java.util.List<String> taskSources; 
         private java.util.List<String> vendors; 
@@ -95,13 +108,14 @@ public class GetCheckCountStatisticRequest extends Request {
         private Builder(GetCheckCountStatisticRequest request) {
             super(request);
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.statisticType = request.statisticType;
             this.taskSources = request.taskSources;
             this.vendors = request.vendors;
         } 
 
         /**
-         * <p>Language parameter</p>
+         * <p>The language parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>zh</p>
@@ -113,16 +127,27 @@ public class GetCheckCountStatisticRequest extends Request {
         }
 
         /**
-         * <p>The type of the statistics. Valid values:</p>
+         * <p>The ID of the member accounts of the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The data statistics type. Valid values:</p>
          * <ul>
-         * <li><p><strong>user</strong>: the top five users that are granted excessive permissions.</p>
-         * </li>
-         * <li><p><strong>role</strong>: the top five roles that are granted excessive permissions.</p>
-         * </li>
-         * <li><p><strong>instance</strong>: the top five cloud services on which risks are detected.</p>
-         * </li>
-         * <li><p><strong>host</strong>: the top five servers on which baseline risks are detected.</p>
-         * </li>
+         * <li><strong>user</strong>: The top 5 over-authorized users.</li>
+         * <li><strong>role</strong>: The top 5 over-authorized roles.</li>
+         * <li><strong>instance</strong>: The top 5 risky cloud services.</li>
+         * <li><strong>host</strong>: The top 5 servers with baseline risks.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -135,7 +160,7 @@ public class GetCheckCountStatisticRequest extends Request {
         }
 
         /**
-         * <p>Task source.</p>
+         * <p>The task sources.</p>
          * 
          * <strong>example:</strong>
          * <p>zh</p>
@@ -147,7 +172,7 @@ public class GetCheckCountStatisticRequest extends Request {
         }
 
         /**
-         * <p>The cloud service providers.</p>
+         * <p>The list of cloud providers.</p>
          */
         public Builder vendors(java.util.List<String> vendors) {
             this.putQueryParameter("Vendors", vendors);

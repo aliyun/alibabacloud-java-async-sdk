@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class ListAssetSelectionSelectedTargetRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SelectionKey")
     @com.aliyun.core.annotation.Validation(required = true)
     private String selectionKey;
@@ -28,6 +32,7 @@ public class ListAssetSelectionSelectedTargetRequest extends Request {
 
     private ListAssetSelectionSelectedTargetRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.selectionKey = builder.selectionKey;
         this.targetList = builder.targetList;
     }
@@ -46,6 +51,13 @@ public class ListAssetSelectionSelectedTargetRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return selectionKey
      */
     public String getSelectionKey() {
@@ -60,6 +72,7 @@ public class ListAssetSelectionSelectedTargetRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<ListAssetSelectionSelectedTargetRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String selectionKey; 
         private java.util.List<String> targetList; 
 
@@ -69,12 +82,22 @@ public class ListAssetSelectionSelectedTargetRequest extends Request {
 
         private Builder(ListAssetSelectionSelectedTargetRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.selectionKey = request.selectionKey;
             this.targetList = request.targetList;
         } 
 
         /**
-         * <p>The unique identifier for the current asset selection.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The unique identifier for this asset selection.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

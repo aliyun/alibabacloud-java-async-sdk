@@ -80,7 +80,7 @@ public class AddCheckInstanceResultWhiteListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p><strong>[Deprecated]</strong> The result of adding the instances to the whitelist. This field is deprecated and can be ignored.</p>
+         * <p><strong>[Deprecated]</strong> The result of adding the instance to the whitelist. This field is deprecated and can be ignored.</p>
          * 
          * <strong>example:</strong>
          * <p>xxx</p>

@@ -42,6 +42,10 @@ public class ModifyCheckRuleRequest extends Request {
     private String remark;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleId")
     @com.aliyun.core.annotation.Validation(required = true)
     private Long ruleId;
@@ -62,6 +66,7 @@ public class ModifyCheckRuleRequest extends Request {
         this.effectStartTime = builder.effectStartTime;
         this.effectType = builder.effectType;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleId = builder.ruleId;
         this.ruleType = builder.ruleType;
         this.scopeType = builder.scopeType;
@@ -123,6 +128,13 @@ public class ModifyCheckRuleRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleId
      */
     public Long getRuleId() {
@@ -150,6 +162,7 @@ public class ModifyCheckRuleRequest extends Request {
         private Long effectStartTime; 
         private String effectType; 
         private String remark; 
+        private Long resourceDirectoryAccountId; 
         private Long ruleId; 
         private String ruleType; 
         private String scopeType; 
@@ -166,13 +179,14 @@ public class ModifyCheckRuleRequest extends Request {
             this.effectStartTime = request.effectStartTime;
             this.effectType = request.effectType;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleId = request.ruleId;
             this.ruleType = request.ruleType;
             this.scopeType = request.scopeType;
         } 
 
         /**
-         * <p>The list of instances to be added in this rule update. If no instances need to be added, you do not need to specify this parameter.</p>
+         * <p>The list of instances to add for this rule update. If no instances need to be added, you do not need to specify this parameter.</p>
          */
         public Builder addInstanceList(java.util.List<AddInstanceList> addInstanceList) {
             this.putQueryParameter("AddInstanceList", addInstanceList);
@@ -181,7 +195,7 @@ public class ModifyCheckRuleRequest extends Request {
         }
 
         /**
-         * <p>The list of instances to be removed in this rule update. If no instances need to be removed, you do not need to specify this parameter.</p>
+         * <p>The list of instances to remove for this rule update. If no instances need to be removed, you do not need to specify this parameter.</p>
          */
         public Builder deleteInstanceList(java.util.List<DeleteInstanceList> deleteInstanceList) {
             this.putQueryParameter("DeleteInstanceList", deleteInstanceList);
@@ -190,7 +204,7 @@ public class ModifyCheckRuleRequest extends Request {
         }
 
         /**
-         * <p>The effective end time of the whitelist rule. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM. The whitelist automatically expires after this time.</p>
+         * <p>The whitelist effective end time.</p>
          * 
          * <strong>example:</strong>
          * <p>1774915200000</p>
@@ -202,7 +216,7 @@ public class ModifyCheckRuleRequest extends Request {
         }
 
         /**
-         * <p>The effective start time of the whitelist rule. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM, and the value must be less than or equal to the value of EffectEndTime.</p>
+         * <p>The whitelist effective start time.</p>
          * 
          * <strong>example:</strong>
          * <p>1767225600000</p>
@@ -214,7 +228,7 @@ public class ModifyCheckRuleRequest extends Request {
         }
 
         /**
-         * <p>The effective pattern of the whitelist rule. Valid values: PERMANENT (permanent, default value) and CUSTOM (custom effective period). If the value is CUSTOM, you must specify both EffectStartTime and EffectEndTime. After the modification, the server immediately recalculates the whitelist status based on the new effective period.</p>
+         * <p>The whitelist effective mode.</p>
          * 
          * <strong>example:</strong>
          * <p>CUSTOM</p>
@@ -238,7 +252,19 @@ public class ModifyCheckRuleRequest extends Request {
         }
 
         /**
-         * <p>The rule ID. You can call the <a href="https://help.aliyun.com/document_detail/2590599.html">ListCheckRule</a> operation to obtain this parameter.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The rule ID.</p>
+         * <blockquote>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/2590599.html">ListCheckRule</a> operation to retrieve this parameter.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -253,7 +279,7 @@ public class ModifyCheckRuleRequest extends Request {
         /**
          * <p>The rule type. Default value: <strong>WHITE</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>WHITE</strong>: whitelist.</li>
+         * <li><strong>WHITE</strong>: Whitelist.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -266,10 +292,10 @@ public class ModifyCheckRuleRequest extends Request {
         }
 
         /**
-         * <p>The effective scope of the modified rule. Valid values:</p>
+         * <p>The effective scope of the rule. Valid values:</p>
          * <ul>
-         * <li><strong>INSTNACE</strong>: instance.</li>
-         * <li><strong>ITEM</strong>: check item.</li>
+         * <li><strong>INSTNACE</strong>: Instance.</li>
+         * <li><strong>ITEM</strong>: Check item.</li>
          * </ul>
          * 
          * <strong>example:</strong>

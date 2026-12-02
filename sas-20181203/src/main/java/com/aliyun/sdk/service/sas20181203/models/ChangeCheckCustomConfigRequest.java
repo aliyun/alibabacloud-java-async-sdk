@@ -33,12 +33,17 @@ public class ChangeCheckCustomConfigRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("RepairConfigs")
     private java.util.List<RepairConfigs> repairConfigs;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ChangeCheckCustomConfigRequest(Builder builder) {
         super(builder);
         this.checkId = builder.checkId;
         this.customConfigs = builder.customConfigs;
         this.regionId = builder.regionId;
         this.repairConfigs = builder.repairConfigs;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -82,11 +87,19 @@ public class ChangeCheckCustomConfigRequest extends Request {
         return this.repairConfigs;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ChangeCheckCustomConfigRequest, Builder> {
         private Long checkId; 
         private java.util.List<CustomConfigs> customConfigs; 
         private String regionId; 
         private java.util.List<RepairConfigs> repairConfigs; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -98,6 +111,7 @@ public class ChangeCheckCustomConfigRequest extends Request {
             this.customConfigs = request.customConfigs;
             this.regionId = request.regionId;
             this.repairConfigs = request.repairConfigs;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -127,8 +141,8 @@ public class ChangeCheckCustomConfigRequest extends Request {
         /**
          * <p>The region of the Security Center instance. Valid values:</p>
          * <ul>
-         * <li><strong>cn-hangzhou:</strong> China</li>
-         * <li><strong>ap-southeast-1:</strong> Singapore</li>
+         * <li><strong>cn-hangzhou</strong>: China (Hangzhou)</li>
+         * <li><strong>ap-southeast-1</strong>: Singapore</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -141,11 +155,26 @@ public class ChangeCheckCustomConfigRequest extends Request {
         }
 
         /**
-         * <p>The repair parameters supported by the repair feature of the check item.</p>
+         * <p>The repair parameters supported by the check item repair feature.</p>
          */
         public Builder repairConfigs(java.util.List<RepairConfigs> repairConfigs) {
             this.putQueryParameter("RepairConfigs", repairConfigs);
             this.repairConfigs = repairConfigs;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -222,7 +251,7 @@ public class ChangeCheckCustomConfigRequest extends Request {
             } 
 
             /**
-             * <p>The name of the custom configuration item, which is unique within the check item.</p>
+             * <p>The name of the custom configuration item for the check item. The name must be unique within the same check item.</p>
              * 
              * <strong>example:</strong>
              * <p>SessionTimeMax</p>
@@ -233,7 +262,7 @@ public class ChangeCheckCustomConfigRequest extends Request {
             }
 
             /**
-             * <p>The operation type of the custom configuration item. Set this parameter to DELETE only when deleting a configuration item. You do not need to specify this parameter for create or update operations.</p>
+             * <p>The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when you delete the item. You do not need to set this parameter when you create or update the item.</p>
              * 
              * <strong>example:</strong>
              * <p>DELETE</p>
@@ -244,7 +273,7 @@ public class ChangeCheckCustomConfigRequest extends Request {
             }
 
             /**
-             * <p>The user-configured value string of the custom configuration item.</p>
+             * <p>The user-configured string value of the custom configuration item for the check item.</p>
              * 
              * <strong>example:</strong>
              * <p>13</p>
@@ -340,7 +369,7 @@ public class ChangeCheckCustomConfigRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the repair flow used during the repair process.</p>
+             * <p>The ID of the repair flow corresponding to the repair operation.</p>
              * 
              * <strong>example:</strong>
              * <p>ascgrmscyjgs*********</p>
@@ -351,7 +380,7 @@ public class ChangeCheckCustomConfigRequest extends Request {
             }
 
             /**
-             * <p>The name of the repair parameter, which is unique within the check item.</p>
+             * <p>The name of the repair parameter for the check item. The name must be unique within the same check item.</p>
              * 
              * <strong>example:</strong>
              * <p>Port</p>
@@ -362,7 +391,7 @@ public class ChangeCheckCustomConfigRequest extends Request {
             }
 
             /**
-             * <p>The operation type of the custom configuration item. Set this parameter to DELETE only when deleting a configuration item. You do not need to specify this parameter for create or update operations.</p>
+             * <p>The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when you delete the item. You do not need to set this parameter when you create or update the item.</p>
              * 
              * <strong>example:</strong>
              * <p>DELETE</p>
@@ -373,7 +402,7 @@ public class ChangeCheckCustomConfigRequest extends Request {
             }
 
             /**
-             * <p>The user-configured value string of the repair configuration item.</p>
+             * <p>The user-configured string value of the repair configuration item for the check item.</p>
              * 
              * <strong>example:</strong>
              * <p>80</p>

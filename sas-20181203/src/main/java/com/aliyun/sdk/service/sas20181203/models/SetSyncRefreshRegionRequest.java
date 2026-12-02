@@ -26,6 +26,10 @@ public class SetSyncRefreshRegionRequest extends Request {
     private java.util.List<String> regionIds;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Vendor")
     private String vendor;
 
@@ -33,6 +37,7 @@ public class SetSyncRefreshRegionRequest extends Request {
         super(builder);
         this.defaultRegion = builder.defaultRegion;
         this.regionIds = builder.regionIds;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.vendor = builder.vendor;
     }
 
@@ -64,6 +69,13 @@ public class SetSyncRefreshRegionRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return vendor
      */
     public String getVendor() {
@@ -73,6 +85,7 @@ public class SetSyncRefreshRegionRequest extends Request {
     public static final class Builder extends Request.Builder<SetSyncRefreshRegionRequest, Builder> {
         private Integer defaultRegion; 
         private java.util.List<String> regionIds; 
+        private Long resourceDirectoryAccountId; 
         private String vendor; 
 
         private Builder() {
@@ -83,14 +96,15 @@ public class SetSyncRefreshRegionRequest extends Request {
             super(request);
             this.defaultRegion = request.defaultRegion;
             this.regionIds = request.regionIds;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.vendor = request.vendor;
         } 
 
         /**
          * <p>The access type of the multi-cloud site. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: no default site is configured, and you can select regions as needed.</li>
-         * <li><strong>1</strong>: the current site is already the default site.</li>
+         * <li><strong>0</strong>: No default site is configured. You can select this site.</li>
+         * <li><strong>1</strong>: The current site is already the default site.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -103,7 +117,7 @@ public class SetSyncRefreshRegionRequest extends Request {
         }
 
         /**
-         * <p>The list of regions to be synchronized for the current site.</p>
+         * <p>The list of regions to synchronize for the current site.</p>
          */
         public Builder regionIds(java.util.List<String> regionIds) {
             this.putQueryParameter("RegionIds", regionIds);
@@ -112,12 +126,21 @@ public class SetSyncRefreshRegionRequest extends Request {
         }
 
         /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The cloud asset vendor. Valid values:</p>
          * <ul>
-         * <li><strong>Tencent</strong>: Tencent Cloud.</li>
-         * <li><strong>HUAWEICLOUD</strong>: Huawei Cloud.</li>
-         * <li><strong>Azure</strong>: Azure.</li>
-         * <li><strong>AWS</strong>: AWS.</li>
+         * <li><strong>Tencent</strong>: Tencent Cloud</li>
+         * <li><strong>HUAWEICLOUD</strong>: Huawei Cloud</li>
+         * <li><strong>Azure</strong>: Azure</li>
+         * <li><strong>AWS</strong>: AWS</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -38,6 +38,10 @@ public class ListOperationTaskRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Statuses")
     private java.util.List<String> statuses;
 
@@ -56,6 +60,7 @@ public class ListOperationTaskRequest extends Request {
         this.lang = builder.lang;
         this.operationTaskInstances = builder.operationTaskInstances;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.statuses = builder.statuses;
         this.taskId = builder.taskId;
         this.type = builder.type;
@@ -110,6 +115,13 @@ public class ListOperationTaskRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return statuses
      */
     public java.util.List<String> getStatuses() {
@@ -136,6 +148,7 @@ public class ListOperationTaskRequest extends Request {
         private String lang; 
         private java.util.List<OperationTaskInstances> operationTaskInstances; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> statuses; 
         private String taskId; 
         private String type; 
@@ -151,6 +164,7 @@ public class ListOperationTaskRequest extends Request {
             this.lang = request.lang;
             this.operationTaskInstances = request.operationTaskInstances;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.statuses = request.statuses;
             this.taskId = request.taskId;
             this.type = request.type;
@@ -159,7 +173,7 @@ public class ListOperationTaskRequest extends Request {
         /**
          * <p>The ID of the check item.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~ListCheckResult~~">ListCheckResult</a> API to obtain the check item ID.</p>
+         * <p>You can call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to obtain the check item ID.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -172,7 +186,7 @@ public class ListOperationTaskRequest extends Request {
         }
 
         /**
-         * <p>The page number to display in a paginated query.</p>
+         * <p>The page number of the current page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -184,12 +198,10 @@ public class ListOperationTaskRequest extends Request {
         }
 
         /**
-         * <p>Set the language type for the request and response messages. The default value is <strong>zh</strong>. Values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><p><strong>zh</strong>: Chinese</p>
-         * </li>
-         * <li><p><strong>en</strong>: English</p>
-         * </li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -202,7 +214,7 @@ public class ListOperationTaskRequest extends Request {
         }
 
         /**
-         * <p>The instance information of the operation tasks to be queried.</p>
+         * <p>The instance information of the operation tasks to query.</p>
          */
         public Builder operationTaskInstances(java.util.List<OperationTaskInstances> operationTaskInstances) {
             this.putQueryParameter("OperationTaskInstances", operationTaskInstances);
@@ -211,7 +223,7 @@ public class ListOperationTaskRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of items to display per page in a paginated query.</p>
+         * <p>The maximum number of entries to return on each page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -223,48 +235,37 @@ public class ListOperationTaskRequest extends Request {
         }
 
         /**
-         * <p>A list of task statuses. Multiple statuses should be separated by commas (,). Values:</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The list of task statuses. Separate multiple statuses with commas (,). Valid values:</p>
          * <ul>
-         * <li><p><strong>INIT</strong>: Initialization</p>
-         * </li>
-         * <li><p><strong>FAIL</strong>: Processing failed</p>
-         * </li>
-         * <li><p><strong>THROTTLING</strong>: Repairing concurrently</p>
-         * </li>
-         * <li><p><strong>IN_BACKUP</strong>: Backing up</p>
-         * </li>
-         * <li><p><strong>BACKED_UP</strong>: Backed up</p>
-         * </li>
-         * <li><p><strong>BACKUP_FAIL</strong>: Backup failed</p>
-         * </li>
-         * <li><p><strong>REPAIRING</strong>: Repairing</p>
-         * </li>
-         * <li><p><strong>REPAIR_SUCCESS</strong>: Repair succeeded</p>
-         * </li>
-         * <li><p><strong>REPAIR_FAIL</strong>: Repair failed</p>
-         * </li>
-         * <li><p><strong>REPAIR_SUCCESS_VERIFYING</strong>: Verifying repair success</p>
-         * </li>
-         * <li><p><strong>REPAIR_SUCCESS_UNVERIFIED</strong>: Repair success verification failed</p>
-         * </li>
-         * <li><p><strong>REPAIR_SUCCESS_VERIFIED</strong>: Repair success verified</p>
-         * </li>
-         * <li><p><strong>REPAIR_RE_EXECUTE</strong>: Re-executing repair</p>
-         * </li>
-         * <li><p><strong>ROLL_BACKING</strong>: Rolling back</p>
-         * </li>
-         * <li><p><strong>ROLL_BACKED</strong>: Rolled back</p>
-         * </li>
-         * <li><p><strong>ROLL_BACK_FAIL</strong>: Rollback failed</p>
-         * </li>
-         * <li><p><strong>ROLL_BACK_INIT</strong>: Rollback initiated</p>
-         * </li>
-         * <li><p><strong>ROLL_BACK_VERIFYING</strong>: Verifying rollback success</p>
-         * </li>
-         * <li><p><strong>ROLL_BACK_UNVERIFIED</strong>: Rollback success verification failed</p>
-         * </li>
-         * <li><p><strong>ROLL_BACK_VERIFIED</strong>: Rollback success verified</p>
-         * </li>
+         * <li><strong>INIT</strong>: Initialized.</li>
+         * <li><strong>FAIL</strong>: Processing failed.</li>
+         * <li><strong>THROTTLING</strong>: Repairing concurrently.</li>
+         * <li><strong>IN_BACKUP</strong>: Backing up.</li>
+         * <li><strong>BACKED_UP</strong>: Backed up.</li>
+         * <li><strong>BACKUP_FAIL</strong>: Backup failed.</li>
+         * <li><strong>REPAIRING</strong>: Repairing.</li>
+         * <li><strong>REPAIR_SUCCESS</strong>: Repair succeeded.</li>
+         * <li><strong>REPAIR_FAIL</strong>: Repair failed.</li>
+         * <li><strong>REPAIR_SUCCESS_VERIFYING</strong>: Verifying repair success.</li>
+         * <li><strong>REPAIR_SUCCESS_UNVERIFIED</strong>: Verification of repair success failed.</li>
+         * <li><strong>REPAIR_SUCCESS_VERIFIED</strong>: Verification of repair success succeeded.</li>
+         * <li><strong>REPAIR_RE_EXECUTE</strong>: Re-executing repair.</li>
+         * <li><strong>ROLL_BACKING</strong>: Rolling back.</li>
+         * <li><strong>ROLL_BACKED</strong>: Rolled back.</li>
+         * <li><strong>ROLL_BACK_FAIL</strong>: Rollback failed.</li>
+         * <li><strong>ROLL_BACK_INIT</strong>: Rollback initiated.</li>
+         * <li><strong>ROLL_BACK_VERIFYING</strong>: Verifying rollback success.</li>
+         * <li><strong>ROLL_BACK_UNVERIFIED</strong>: Verification of rollback success failed.</li>
+         * <li><strong>ROLL_BACK_VERIFIED</strong>: Rollback success verified.</li>
          * </ul>
          */
         public Builder statuses(java.util.List<String> statuses) {
@@ -274,7 +275,7 @@ public class ListOperationTaskRequest extends Request {
         }
 
         /**
-         * <p>The ID of the task to be queried.</p>
+         * <p>The ID of the task to query.</p>
          * 
          * <strong>example:</strong>
          * <p>d7b2acf8d362742123e4a84e1bf8****</p>
@@ -286,12 +287,10 @@ public class ListOperationTaskRequest extends Request {
         }
 
         /**
-         * <p>The type of operation task to be queried:</p>
+         * <p>The type of the operation task to query. Valid values:</p>
          * <ul>
-         * <li><p>REPAIR: Repair</p>
-         * </li>
-         * <li><p>ROLLBACK: Rollback</p>
-         * </li>
+         * <li>REPAIR: Repair.</li>
+         * <li>ROLLBACK: Rollback.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -387,7 +386,7 @@ public class ListOperationTaskRequest extends Request {
             }
 
             /**
-             * <p>The ID of the region where the instance is located.</p>
+             * <p>The region ID of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -398,7 +397,7 @@ public class ListOperationTaskRequest extends Request {
             }
 
             /**
-             * <p>Cloud asset vendor.</p>
+             * <p>The cloud asset vendor.</p>
              * 
              * <strong>example:</strong>
              * <p>ALIYUN</p>

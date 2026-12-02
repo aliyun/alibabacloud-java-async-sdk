@@ -143,7 +143,7 @@ public class ModifyImageRegistryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>None.</p>
+         * <p>The returned data. This operation does not return business data. This field is always empty.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -187,10 +187,10 @@ public class ModifyImageRegistryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the API call is successful. Valid values:</p>
+         * <p>Indicates whether the call was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Successful.  </li>
-         * <li><strong>false</strong>: Failed.</li>
+         * <li><strong>true</strong>: The call was successful.  </li>
+         * <li><strong>false</strong>: The call failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
