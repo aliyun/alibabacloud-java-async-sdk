@@ -88,7 +88,7 @@ public class GetUsersCountRequest extends Request {
 
         /**
          * <blockquote>
-         * <p>This parameter is not available.</p>
+         * <p>This parameter is not available for public use.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -114,7 +114,7 @@ public class GetUsersCountRequest extends Request {
 
         /**
          * <blockquote>
-         * <p>This parameter is currently not available.</p>
+         * <p>This parameter is currently not available for public use.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

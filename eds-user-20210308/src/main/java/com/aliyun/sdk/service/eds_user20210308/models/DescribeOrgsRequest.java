@@ -237,6 +237,9 @@ public class DescribeOrgsRequest extends Request {
 
         /**
          * <p>The switch mapping for additional response information. This parameter controls whether to return organization paths and resource policy information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;OrgPath&quot;:true}</p>
          */
         public Builder showExtras(java.util.Map<String, ?> showExtras) {
             String showExtrasShrink = shrink(showExtras, "ShowExtras", "json");

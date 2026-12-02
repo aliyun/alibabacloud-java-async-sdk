@@ -80,7 +80,7 @@ public class DescribeResourceGroupsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>68BA1DF7-8814-5AED-B844-F8F7F7****</p>
@@ -181,7 +181,7 @@ public class DescribeResourceGroupsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the application rule.</p>
+             * <p>The application rule ID.</p>
              * 
              * <strong>example:</strong>
              * <p>ruleId1</p>
@@ -192,7 +192,7 @@ public class DescribeResourceGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the application rule.</p>
+             * <p>The application rule name.</p>
              * 
              * <strong>example:</strong>
              * <p>ruleName1</p>
@@ -203,7 +203,7 @@ public class DescribeResourceGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the application rule.</p>
+             * <p>The application rule type.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -286,7 +286,7 @@ public class DescribeResourceGroupsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the policy.</p>
+             * <p>The policy ID.</p>
              * 
              * <strong>example:</strong>
              * <p>pl-a8jnatl8kjasb***</p>
@@ -297,7 +297,7 @@ public class DescribeResourceGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the policy is the default policy.</p>
+             * <p>Indicates whether the policy is the default policy.</p>
              * 
              * <strong>example:</strong>
              * <p>False</p>
@@ -417,7 +417,7 @@ public class DescribeResourceGroupsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The association status between the scheduled task and the resource group.</p>
+             * <p>The binding status of the scheduled task and the resource group.</p>
              * 
              * <strong>example:</strong>
              * <p>BIND</p>
@@ -428,7 +428,7 @@ public class DescribeResourceGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the scheduled task.</p>
+             * <p>The scheduled task ID.</p>
              * 
              * <strong>example:</strong>
              * <p>t-asdzx0mbjhg***</p>
@@ -439,7 +439,7 @@ public class DescribeResourceGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the scheduled task.</p>
+             * <p>The scheduled task name.</p>
              * 
              * <strong>example:</strong>
              * <p>Test task 123</p>
@@ -461,7 +461,7 @@ public class DescribeResourceGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the scheduled task.</p>
+             * <p>The scheduled task type.</p>
              * 
              * <strong>example:</strong>
              * <p>TIMER</p>
@@ -659,7 +659,7 @@ public class DescribeResourceGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Alibaba Cloud resource group.</p>
+             * <p>The Alibaba Cloud resource group ID.</p>
              * 
              * <strong>example:</strong>
              * <p>rg-123456</p>
@@ -736,7 +736,7 @@ public class DescribeResourceGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the resource group.</p>
+             * <p>The resource group ID.</p>
              * 
              * <strong>example:</strong>
              * <p>rg-cyo0il2pzge1***</p>
@@ -759,7 +759,7 @@ public class DescribeResourceGroupsResponseBody extends TeaModel {
 
             /**
              * <blockquote>
-             * <p>The scheduled tasks associated with the resource group.</p>
+             * <p>The associated scheduled tasks.</p>
              * <ul>
              * <li>The associated scheduled tasks take effect on the cloud computers in the resource group. If a cloud computer in the resource group is already associated with another scheduled task, the task associated with the resource group takes precedence.</li>
              * </ul>

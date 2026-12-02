@@ -94,6 +94,9 @@ public class ThirdApp extends TeaModel {
 
         /**
          * <p>The application ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>app-example</p>
          */
         public Builder appKey(String appKey) {
             this.appKey = appKey;
@@ -102,6 +105,9 @@ public class ThirdApp extends TeaModel {
 
         /**
          * <p>The application name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>示例业务应用</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -275,6 +281,9 @@ public class ThirdApp extends TeaModel {
 
             /**
              * <p>The authorization endpoint.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://eds-local.wuying.aliyuncs.com/login">https://eds-local.wuying.aliyuncs.com/login</a></p>
              */
             public Builder authorizationEndpoint(String authorizationEndpoint) {
                 this.authorizationEndpoint = authorizationEndpoint;
@@ -283,6 +292,9 @@ public class ThirdApp extends TeaModel {
 
             /**
              * <p>The discovery endpoint.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/app/app-example/oidc/.well-known/openid-configuration">https://example.com/app/app-example/oidc/.well-known/openid-configuration</a></p>
              */
             public Builder discoveryEndpoint(String discoveryEndpoint) {
                 this.discoveryEndpoint = discoveryEndpoint;
@@ -291,6 +303,9 @@ public class ThirdApp extends TeaModel {
 
             /**
              * <p>The guest authorization endpoint.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://eds-local.wuying.aliyuncs.com/authorize_native">https://eds-local.wuying.aliyuncs.com/authorize_native</a></p>
              */
             public Builder guestAuthorizationEndpoint(String guestAuthorizationEndpoint) {
                 this.guestAuthorizationEndpoint = guestAuthorizationEndpoint;
@@ -299,6 +314,9 @@ public class ThirdApp extends TeaModel {
 
             /**
              * <p>Issuer</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/app/login/app-example/oidc">https://example.com/app/login/app-example/oidc</a></p>
              */
             public Builder issuer(String issuer) {
                 this.issuer = issuer;
@@ -307,6 +325,9 @@ public class ThirdApp extends TeaModel {
 
             /**
              * <p>The signature public key endpoint.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/app/login/app-example/oidc/jwks">https://example.com/app/login/app-example/oidc/jwks</a></p>
              */
             public Builder jwksEndpoint(String jwksEndpoint) {
                 this.jwksEndpoint = jwksEndpoint;
@@ -331,6 +352,9 @@ public class ThirdApp extends TeaModel {
 
             /**
              * <p>The token endpoint.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/app/login/app-example/oidc/token">https://example.com/app/login/app-example/oidc/token</a></p>
              */
             public Builder tokenEndpoint(String tokenEndpoint) {
                 this.tokenEndpoint = tokenEndpoint;
@@ -339,6 +363,9 @@ public class ThirdApp extends TeaModel {
 
             /**
              * <p>The user information endpoint.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/app/login/app-example/oidc/userinfo">https://example.com/app/login/app-example/oidc/userinfo</a></p>
              */
             public Builder userinfoEndpoint(String userinfoEndpoint) {
                 this.userinfoEndpoint = userinfoEndpoint;
@@ -510,6 +537,9 @@ public class ThirdApp extends TeaModel {
 
             /**
              * <p>1</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1200</p>
              */
             public Builder accessTokenEffectiveTime(Integer accessTokenEffectiveTime) {
                 this.accessTokenEffectiveTime = accessTokenEffectiveTime;
@@ -518,6 +548,9 @@ public class ThirdApp extends TeaModel {
 
             /**
              * <p>1</p>
+             * 
+             * <strong>example:</strong>
+             * <p>300</p>
              */
             public Builder codeEffectiveTime(Integer codeEffectiveTime) {
                 this.codeEffectiveTime = codeEffectiveTime;
@@ -558,6 +591,9 @@ public class ThirdApp extends TeaModel {
 
             /**
              * <p>The signature type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>RSA-SHA256</p>
              */
             public Builder idTokenAlgorithmType(String idTokenAlgorithmType) {
                 this.idTokenAlgorithmType = idTokenAlgorithmType;
@@ -566,6 +602,9 @@ public class ThirdApp extends TeaModel {
 
             /**
              * <p>1</p>
+             * 
+             * <strong>example:</strong>
+             * <p>300</p>
              */
             public Builder idTokenEffectiveTime(Integer idTokenEffectiveTime) {
                 this.idTokenEffectiveTime = idTokenEffectiveTime;
@@ -582,6 +621,9 @@ public class ThirdApp extends TeaModel {
 
             /**
              * <p>1</p>
+             * 
+             * <strong>example:</strong>
+             * <p>86400</p>
              */
             public Builder refreshTokenEffective(Integer refreshTokenEffective) {
                 this.refreshTokenEffective = refreshTokenEffective;
@@ -657,6 +699,9 @@ public class ThirdApp extends TeaModel {
 
             /**
              * <p>The ciphertext.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>A1b2C3d4E5f6G7****j0K1l2M3n4O5p6</p>
              */
             public Builder secret(String secret) {
                 this.secret = secret;

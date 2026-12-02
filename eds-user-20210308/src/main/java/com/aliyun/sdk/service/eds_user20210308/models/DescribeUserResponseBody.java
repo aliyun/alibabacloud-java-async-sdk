@@ -528,6 +528,9 @@ public class DescribeUserResponseBody extends TeaModel {
 
             /**
              * <p>The extended information.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{}</p>
              */
             public Builder extras(java.util.Map<String, String> extras) {
                 this.extras = extras;
@@ -546,7 +549,7 @@ public class DescribeUserResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display nickname of the convenience user.</p>
+             * <p>The display nickname of the convenience account.</p>
              * 
              * <strong>example:</strong>
              * <p>Li**</p>
@@ -573,7 +576,7 @@ public class DescribeUserResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mobile phone number.</p>
+             * <p>The phone number.</p>
              * 
              * <strong>example:</strong>
              * <p>1888888****</p>

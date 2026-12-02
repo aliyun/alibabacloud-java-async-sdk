@@ -197,7 +197,7 @@ public class DescribeResourceGroupsRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the cloud platform resource groups.</p>
+         * <p>The cloud platform resource group IDs.</p>
          */
         public Builder aliyunResourceGroupIds(java.util.List<String> aliyunResourceGroupIds) {
             this.putQueryParameter("AliyunResourceGroupIds", aliyunResourceGroupIds);
@@ -219,7 +219,7 @@ public class DescribeResourceGroupsRequest extends Request {
 
         /**
          * <blockquote>
-         * <p>This parameter is not publicly available.</p>
+         * <p>This parameter is not available for public use.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -259,7 +259,7 @@ public class DescribeResourceGroupsRequest extends Request {
          * <blockquote>
          * <p>Fixed value: AliyunConsole.</p>
          * <ul>
-         * <li>For Wuying Enterprise Edition, set this parameter to AliyunConsole. Other platforms are not publicly available.</li>
+         * <li>For Wuying Workspace Enterprise Edition, always pass AliyunConsole. Other platforms are not currently available for public use.</li>
          * </ul>
          * </blockquote>
          * 
@@ -285,7 +285,7 @@ public class DescribeResourceGroupsRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the resource groups.</p>
+         * <p>The list of resource group IDs.</p>
          */
         public Builder resourceGroupIds(java.util.List<String> resourceGroupIds) {
             this.putQueryParameter("ResourceGroupIds", resourceGroupIds);

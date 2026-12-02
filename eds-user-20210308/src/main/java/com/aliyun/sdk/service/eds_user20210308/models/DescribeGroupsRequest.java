@@ -214,7 +214,7 @@ public class DescribeGroupsRequest extends Request {
         }
 
         /**
-         * <p>The business channel.</p>
+         * <p>The channel.</p>
          * 
          * <strong>example:</strong>
          * <p>ENTERPRISE</p>
@@ -226,7 +226,7 @@ public class DescribeGroupsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to exclude user groups that are associated with logon policies.</p>
+         * <p>Specifies whether to exclude user groups that are associated with a logon policy.</p>
          */
         public Builder excludeAttachedLoginPolicyGroups(Boolean excludeAttachedLoginPolicyGroups) {
             this.putQueryParameter("ExcludeAttachedLoginPolicyGroups", excludeAttachedLoginPolicyGroups);
@@ -259,7 +259,7 @@ public class DescribeGroupsRequest extends Request {
         }
 
         /**
-         * <p>Filters user groups by the identity provider ID.</p>
+         * <p>The ID of the identity provider used to filter user groups.</p>
          * 
          * <strong>example:</strong>
          * <p>idp-hlyexfvwert9m8****</p>
@@ -271,7 +271,10 @@ public class DescribeGroupsRequest extends Request {
         }
 
         /**
-         * <p>Specifies the ID of the associated logon policy for filtering.</p>
+         * <p>The ID of the logon policy used to filter user groups.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>up-example123456****</p>
          */
         public Builder loginPolicyId(String loginPolicyId) {
             this.putQueryParameter("LoginPolicyId", loginPolicyId);
@@ -280,7 +283,7 @@ public class DescribeGroupsRequest extends Request {
         }
 
         /**
-         * <p>The page number for paging in the paged query.</p>
+         * <p>The page number for paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -292,7 +295,7 @@ public class DescribeGroupsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page for paging in the paged query Settings. Maximum value: 100. Default value: 10.</p>
+         * <p>The page size Settings for paging in a paged query. Maximum value: 100. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

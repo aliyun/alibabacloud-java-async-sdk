@@ -323,7 +323,7 @@ public class DescribeUsersRequest extends Request {
         }
 
         /**
-         * <p>Excludes convenience users that belong to the specified user group.</p>
+         * <p>The ID of the user group used to exclude convenience users.</p>
          * 
          * <strong>example:</strong>
          * <p>ug-12341234****</p>
@@ -335,7 +335,7 @@ public class DescribeUsersRequest extends Request {
         }
 
         /**
-         * <p>The fuzzy search string. This parameter supports matching usernames (EndUserId) and email addresses (Email). This field supports wildcards (*). For example, if you set this field to <code>a*m</code>, all results where the username or email address starts with <code>a</code> and ends with <code>m</code> are returned.</p>
+         * <p>The fuzzy search string, which supports matching usernames (EndUserId) and email addresses (Email). This field supports wildcards (*). For example, if you set this field to <code>a*m</code>, all results whose username or email address starts with <code>a</code> and ends with <code>m</code> are returned.</p>
          * 
          * <strong>example:</strong>
          * <p>a*m</p>
@@ -347,7 +347,10 @@ public class DescribeUsersRequest extends Request {
         }
 
         /**
-         * <p>The mapping of fuzzy match conditions for user information. This parameter supports usernames, nicknames, mobile phone numbers, email addresses, remarks, and employee IDs.</p>
+         * <p>The fuzzy match condition map for user information, which supports usernames, nicknames, mobile phone numbers, email addresses, remarks, and employee IDs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;nameFilter&quot;:&quot;alice&quot;}</p>
          */
         public Builder filterMap(java.util.Map<String, String> filterMap) {
             String filterMapShrink = shrink(filterMap, "FilterMap", "json");
@@ -357,7 +360,10 @@ public class DescribeUsersRequest extends Request {
         }
 
         /**
-         * <p>Filters users based on the allocation relationship of specified resources. The mapping key is the resource type.</p>
+         * <p>Filters users based on the assignment relationships of specified resources. The map key is the resource type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;App&quot;:&quot;aig-example123456****&quot;}</p>
          */
         public Builder filterWithAssignedResource(java.util.Map<String, String> filterWithAssignedResource) {
             String filterWithAssignedResourceShrink = shrink(filterWithAssignedResource, "FilterWithAssignedResource", "json");
@@ -367,7 +373,10 @@ public class DescribeUsersRequest extends Request {
         }
 
         /**
-         * <p>Filters users based on whether cloud resources are allocated.</p>
+         * <p>Filters users based on whether cloud resources are assigned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;DesktopGroup&quot;:true}</p>
          */
         public Builder filterWithAssignedResources(java.util.Map<String, Boolean> filterWithAssignedResources) {
             String filterWithAssignedResourcesShrink = shrink(filterWithAssignedResources, "FilterWithAssignedResources", "json");
@@ -377,7 +386,7 @@ public class DescribeUsersRequest extends Request {
         }
 
         /**
-         * <p>The user group ID for exact match. Queries the list of accounts that belong to the specified user group.</p>
+         * <p>The user group ID for exact match.</p>
          * 
          * <strong>example:</strong>
          * <p>ug-12341234****</p>
@@ -417,7 +426,7 @@ public class DescribeUsersRequest extends Request {
         }
 
         /**
-         * <p>The token for the next query. You do not need to specify this parameter for the first call.<br>If the results returned in a single call do not include all entries, a non-empty NextToken is returned. You can use the returned NextToken in subsequent calls to continue the query.</p>
+         * <p>The pagination token for the next query. You do not need to specify this parameter for the first call. If a query does not return all results, a non-empty NextToken is returned. You can use the returned NextToken to continue the query.</p>
          * 
          * <strong>example:</strong>
          * <p>caeba0bbb2be03f84eb48b699f0a****</p>
@@ -429,7 +438,7 @@ public class DescribeUsersRequest extends Request {
         }
 
         /**
-         * <p>The organization ID for exact match. Queries the list of accounts that belong to the specified organization.</p>
+         * <p>The organization ID for exact match.</p>
          * 
          * <strong>example:</strong>
          * <p>org-4mdgc1cocc59z****</p>
@@ -441,7 +450,10 @@ public class DescribeUsersRequest extends Request {
         }
 
         /**
-         * <p>The extended information of users to query.</p>
+         * <p>The extended user information to query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;ResourcesCount&quot;:true}</p>
          */
         public Builder showExtras(java.util.Map<String, ?> showExtras) {
             String showExtrasShrink = shrink(showExtras, "ShowExtras", "json");

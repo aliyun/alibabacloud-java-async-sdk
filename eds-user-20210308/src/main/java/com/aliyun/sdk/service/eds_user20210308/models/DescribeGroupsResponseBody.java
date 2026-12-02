@@ -99,7 +99,7 @@ public class DescribeGroupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1CBAFFAB-B697-4049-A9B1-67E1FC5F****</p>
@@ -169,6 +169,9 @@ public class DescribeGroupsResponseBody extends TeaModel {
 
             /**
              * <p>The Policy Name of the logon policy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>示例登录策略</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -177,6 +180,9 @@ public class DescribeGroupsResponseBody extends TeaModel {
 
             /**
              * <p>The ID of the logon policy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>up-example123456****</p>
              */
             public Builder policyId(String policyId) {
                 this.policyId = policyId;
@@ -356,6 +362,9 @@ public class DescribeGroupsResponseBody extends TeaModel {
 
             /**
              * <p>The list of allocated resources.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{}</p>
              */
             public Builder authedResources(java.util.Map<String, String> authedResources) {
                 this.authedResources = authedResources;
@@ -363,7 +372,7 @@ public class DescribeGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time in the ISO 8601 standard in the UTC+08:00 time zone.</p>
+             * <p>The creation time in the ISO 8601 format in the UTC+08:00 time zone.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-08-07T13:40:40+08:00</p>
@@ -385,7 +394,7 @@ public class DescribeGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether approval is required for downloads.</p>
+             * <p>Specifies whether approval is required for downloads.</p>
              */
             public Builder downloadNeedApproval(Boolean downloadNeedApproval) {
                 this.downloadNeedApproval = downloadNeedApproval;
@@ -426,7 +435,7 @@ public class DescribeGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether approval is required for uploads.</p>
+             * <p>Specifies whether approval is required for uploads.</p>
              */
             public Builder uploadNeedApproval(Boolean uploadNeedApproval) {
                 this.uploadNeedApproval = uploadNeedApproval;

@@ -169,6 +169,9 @@ public class DescribeOrgsResponseBody extends TeaModel {
 
             /**
              * <p>The resource policy ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>policy-example</p>
              */
             public Builder policyId(String policyId) {
                 this.policyId = policyId;
@@ -177,6 +180,9 @@ public class DescribeOrgsResponseBody extends TeaModel {
 
             /**
              * <p>The Policy Name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>示例资源策略</p>
              */
             public Builder policyName(String policyName) {
                 this.policyName = policyName;

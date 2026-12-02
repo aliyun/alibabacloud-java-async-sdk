@@ -170,7 +170,7 @@ public class CreateGroupRequest extends Request {
          * <p>The name of the user group.</p>
          * 
          * <strong>example:</strong>
-         * <p>Development Group</p>
+         * <p>Development group</p>
          */
         public Builder groupName(String groupName) {
             this.putQueryParameter("GroupName", groupName);

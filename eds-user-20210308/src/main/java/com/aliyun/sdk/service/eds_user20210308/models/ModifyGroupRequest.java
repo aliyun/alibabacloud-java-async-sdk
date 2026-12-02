@@ -127,7 +127,7 @@ public class ModifyGroupRequest extends Request {
         }
 
         /**
-         * <p>The ID of the user group.</p>
+         * <p>The user group ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -111,7 +111,7 @@ public class DescribeUserLoginPoliciesRequest extends Request {
         }
 
         /**
-         * <p>The list of policy IDs. This is a filter condition for the query.</p>
+         * <p>The list of policy IDs used as a filter condition for the query.</p>
          */
         public Builder policyIds(java.util.List<String> policyIds) {
             this.putQueryParameter("PolicyIds", policyIds);

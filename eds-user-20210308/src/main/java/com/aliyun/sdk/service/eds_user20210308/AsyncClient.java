@@ -20,6 +20,18 @@ public interface AsyncClient extends SdkAutoCloseable {
     }
 
     /**
+     * @param request the request parameters of AttachUserLoginPolicyUserGroups  AttachUserLoginPolicyUserGroupsRequest
+     * @return AttachUserLoginPolicyUserGroupsResponse
+     */
+    CompletableFuture<AttachUserLoginPolicyUserGroupsResponse> attachUserLoginPolicyUserGroups(AttachUserLoginPolicyUserGroupsRequest request);
+
+    /**
+     * @param request the request parameters of AuthorizeSase  AuthorizeSaseRequest
+     * @return AuthorizeSaseResponse
+     */
+    CompletableFuture<AuthorizeSaseResponse> authorizeSase(AuthorizeSaseRequest request);
+
+    /**
      * <b>description</b> :
      * <p>A convenience account with local administrator permissions can install software or modify specific system settings on the cloud desktop.</p>
      * 
@@ -33,6 +45,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ChangeUserPasswordResponse
      */
     CompletableFuture<ChangeUserPasswordResponse> changeUserPassword(ChangeUserPasswordRequest request);
+
+    /**
+     * @param request the request parameters of CheckSasePermission  CheckSasePermissionRequest
+     * @return CheckSasePermissionResponse
+     */
+    CompletableFuture<CheckSasePermissionResponse> checkSasePermission(CheckSasePermissionRequest request);
 
     /**
      * @param request the request parameters of CheckUsedProperty  CheckUsedPropertyRequest
@@ -96,10 +114,22 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteResourceGroupResponse> deleteResourceGroup(DeleteResourceGroupRequest request);
 
     /**
+     * @param request the request parameters of DeleteSamlIdpMetadata  DeleteSamlIdpMetadataRequest
+     * @return DeleteSamlIdpMetadataResponse
+     */
+    CompletableFuture<DeleteSamlIdpMetadataResponse> deleteSamlIdpMetadata(DeleteSamlIdpMetadataRequest request);
+
+    /**
      * @param request the request parameters of DeleteUserPropertyValue  DeleteUserPropertyValueRequest
      * @return DeleteUserPropertyValueResponse
      */
     CompletableFuture<DeleteUserPropertyValueResponse> deleteUserPropertyValue(DeleteUserPropertyValueRequest request);
+
+    /**
+     * @param request the request parameters of DescribeBoundRamUsers  DescribeBoundRamUsersRequest
+     * @return DescribeBoundRamUsersResponse
+     */
+    CompletableFuture<DescribeBoundRamUsersResponse> describeBoundRamUsers(DescribeBoundRamUsersRequest request);
 
     /**
      * @param request the request parameters of DescribeGroupUser  DescribeGroupUserRequest
@@ -141,6 +171,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeResourceGroupsResponse> describeResourceGroups(DescribeResourceGroupsRequest request);
 
     /**
+     * @param request the request parameters of DescribeThirdApps  DescribeThirdAppsRequest
+     * @return DescribeThirdAppsResponse
+     */
+    CompletableFuture<DescribeThirdAppsResponse> describeThirdApps(DescribeThirdAppsRequest request);
+
+    /**
      * @param request the request parameters of DescribeUser  DescribeUserRequest
      * @return DescribeUserResponse
      */
@@ -159,6 +195,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeUsersResponse> describeUsers(DescribeUsersRequest request);
 
     /**
+     * @param request the request parameters of DetachUserLoginPolicyUserGroups  DetachUserLoginPolicyUserGroupsRequest
+     * @return DetachUserLoginPolicyUserGroupsResponse
+     */
+    CompletableFuture<DetachUserLoginPolicyUserGroupsResponse> detachUserLoginPolicyUserGroups(DetachUserLoginPolicyUserGroupsRequest request);
+
+    /**
      * @param request the request parameters of FilterUsers  FilterUsersRequest
      * @return FilterUsersResponse
      */
@@ -168,7 +210,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <p>For security purposes, you can lock convenience accounts. Locked convenience users cannot log on to Wuying terminals and therefore cannot access any Wuying cloud resources.</p>
      * <blockquote>
-     * <p>You can call <a href="https://help.aliyun.com/document_detail/283609.html">DescribeUsers</a> to query convenience account information. If the <code>Status</code> value in the returned data is 0, the convenience account is not locked. If the <code>Status</code> value is 9, the convenience account is locked.</p>
+     * <p>You can call <a href="https://help.aliyun.com/document_detail/283609.html">DescribeUsers</a> to query convenience account information. If the returned <code>Status</code> value is 0, the convenience account is not locked. If the <code>Status</code> value is 9, the convenience account is locked.</p>
      * </blockquote>
      * 
      * @param request the request parameters of GetAdUsersCount  GetAdUsersCountRequest
@@ -181,6 +223,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetManagerInfoByAuthCodeResponse
      */
     CompletableFuture<GetManagerInfoByAuthCodeResponse> getManagerInfoByAuthCode(GetManagerInfoByAuthCodeRequest request);
+
+    /**
+     * @param request the request parameters of GetTenantPasswordStrategy  GetTenantPasswordStrategyRequest
+     * @return GetTenantPasswordStrategyResponse
+     */
+    CompletableFuture<GetTenantPasswordStrategyResponse> getTenantPasswordStrategy(GetTenantPasswordStrategyRequest request);
 
     /**
      * <b>description</b> :
@@ -240,6 +288,18 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ModifyGroupResponse> modifyGroup(ModifyGroupRequest request);
 
     /**
+     * @param request the request parameters of ModifyIdpStatus  ModifyIdpStatusRequest
+     * @return ModifyIdpStatusResponse
+     */
+    CompletableFuture<ModifyIdpStatusResponse> modifyIdpStatus(ModifyIdpStatusRequest request);
+
+    /**
+     * @param request the request parameters of ModifyLoginMethodStatus  ModifyLoginMethodStatusRequest
+     * @return ModifyLoginMethodStatusResponse
+     */
+    CompletableFuture<ModifyLoginMethodStatusResponse> modifyLoginMethodStatus(ModifyLoginMethodStatusRequest request);
+
+    /**
      * @param request the request parameters of ModifyOrg  ModifyOrgRequest
      * @return ModifyOrgResponse
      */
@@ -250,6 +310,18 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ModifyUserResponse
      */
     CompletableFuture<ModifyUserResponse> modifyUser(ModifyUserRequest request);
+
+    /**
+     * @param request the request parameters of ModifyUserBasicInfo  ModifyUserBasicInfoRequest
+     * @return ModifyUserBasicInfoResponse
+     */
+    CompletableFuture<ModifyUserBasicInfoResponse> modifyUserBasicInfo(ModifyUserBasicInfoRequest request);
+
+    /**
+     * @param request the request parameters of ModifyUserLoginPolicyOrder  ModifyUserLoginPolicyOrderRequest
+     * @return ModifyUserLoginPolicyOrderResponse
+     */
+    CompletableFuture<ModifyUserLoginPolicyOrderResponse> modifyUserLoginPolicyOrder(ModifyUserLoginPolicyOrderRequest request);
 
     /**
      * @param request the request parameters of ModifyUserPolicyBasicInfo  ModifyUserPolicyBasicInfoRequest
@@ -297,10 +369,22 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<RemoveOrgResponse> removeOrg(RemoveOrgRequest request);
 
     /**
+     * @param request the request parameters of RemoveOrgChildren  RemoveOrgChildrenRequest
+     * @return RemoveOrgChildrenResponse
+     */
+    CompletableFuture<RemoveOrgChildrenResponse> removeOrgChildren(RemoveOrgChildrenRequest request);
+
+    /**
      * @param request the request parameters of RemoveProperty  RemovePropertyRequest
      * @return RemovePropertyResponse
      */
     CompletableFuture<RemovePropertyResponse> removeProperty(RemovePropertyRequest request);
+
+    /**
+     * @param request the request parameters of RemoveThirdApps  RemoveThirdAppsRequest
+     * @return RemoveThirdAppsResponse
+     */
+    CompletableFuture<RemoveThirdAppsResponse> removeThirdApps(RemoveThirdAppsRequest request);
 
     /**
      * @param request the request parameters of RemoveUserLoginPolicies  RemoveUserLoginPoliciesRequest
@@ -315,16 +399,34 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<RemoveUsersResponse> removeUsers(RemoveUsersRequest request);
 
     /**
+     * @param request the request parameters of RemoveWaIds  RemoveWaIdsRequest
+     * @return RemoveWaIdsResponse
+     */
+    CompletableFuture<RemoveWaIdsResponse> removeWaIds(RemoveWaIdsRequest request);
+
+    /**
      * @param request the request parameters of ResetUserPassword  ResetUserPasswordRequest
      * @return ResetUserPasswordResponse
      */
     CompletableFuture<ResetUserPasswordResponse> resetUserPassword(ResetUserPasswordRequest request);
 
     /**
+     * @param request the request parameters of SetManagerUser  SetManagerUserRequest
+     * @return SetManagerUserResponse
+     */
+    CompletableFuture<SetManagerUserResponse> setManagerUser(SetManagerUserRequest request);
+
+    /**
      * @param request the request parameters of SetUserPropertyValue  SetUserPropertyValueRequest
      * @return SetUserPropertyValueResponse
      */
     CompletableFuture<SetUserPropertyValueResponse> setUserPropertyValue(SetUserPropertyValueRequest request);
+
+    /**
+     * @param request the request parameters of SwitchOfficeSiteLogin  SwitchOfficeSiteLoginRequest
+     * @return SwitchOfficeSiteLoginResponse
+     */
+    CompletableFuture<SwitchOfficeSiteLoginResponse> switchOfficeSiteLogin(SwitchOfficeSiteLoginRequest request);
 
     /**
      * @param request the request parameters of SyncAllEduInfo  SyncAllEduInfoRequest
@@ -379,5 +481,11 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UserBatchQuitGroupResponse
      */
     CompletableFuture<UserBatchQuitGroupResponse> userBatchQuitGroup(UserBatchQuitGroupRequest request);
+
+    /**
+     * @param request the request parameters of VerifyResourceOwnershipUnique  VerifyResourceOwnershipUniqueRequest
+     * @return VerifyResourceOwnershipUniqueResponse
+     */
+    CompletableFuture<VerifyResourceOwnershipUniqueResponse> verifyResourceOwnershipUnique(VerifyResourceOwnershipUniqueRequest request);
 
 }

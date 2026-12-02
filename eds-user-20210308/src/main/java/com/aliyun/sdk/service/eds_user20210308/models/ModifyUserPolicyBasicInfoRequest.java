@@ -87,7 +87,7 @@ public class ModifyUserPolicyBasicInfoRequest extends Request {
         } 
 
         /**
-         * <p>The channel.</p>
+         * <p>The business channel.</p>
          * 
          * <strong>example:</strong>
          * <p>ENTERPRISE</p>

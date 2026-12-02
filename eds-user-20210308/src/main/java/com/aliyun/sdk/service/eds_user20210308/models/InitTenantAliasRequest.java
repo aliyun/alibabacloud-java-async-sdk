@@ -59,7 +59,7 @@ public class InitTenantAliasRequest extends Request {
         } 
 
         /**
-         * <p>The channel.</p>
+         * <p>The business channel.</p>
          * 
          * <strong>example:</strong>
          * <p>ENTERPRISE</p>

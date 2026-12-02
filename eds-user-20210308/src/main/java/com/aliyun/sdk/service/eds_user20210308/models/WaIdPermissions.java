@@ -107,6 +107,9 @@ public class WaIdPermissions extends TeaModel {
 
         /**
          * <p>code</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DESKTOP_LIST</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -123,6 +126,9 @@ public class WaIdPermissions extends TeaModel {
 
         /**
          * <p>name</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Cloud computer list</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -139,6 +145,9 @@ public class WaIdPermissions extends TeaModel {
 
         /**
          * <p>type</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ConsoleAction</p>
          */
         public Builder type(String type) {
             this.type = type;

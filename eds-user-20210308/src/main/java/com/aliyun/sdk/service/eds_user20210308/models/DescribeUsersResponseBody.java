@@ -192,7 +192,10 @@ public class DescribeUsersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the resource policy.</p>
+             * <p>The resource policy ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>policy-example</p>
              */
             public Builder policyId(String policyId) {
                 this.policyId = policyId;
@@ -200,7 +203,10 @@ public class DescribeUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Policy Name of the resource policy.</p>
+             * <p>The resource policy name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>示例资源策略</p>
              */
             public Builder policyName(String policyName) {
                 this.policyName = policyName;
@@ -268,6 +274,9 @@ public class DescribeUsersResponseBody extends TeaModel {
 
             /**
              * <p>The number of allocated cloud resources.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;Desktop&quot;:3}</p>
              */
             public Builder assignedResourceCount(java.util.Map<String, ?> assignedResourceCount) {
                 this.assignedResourceCount = assignedResourceCount;
@@ -342,7 +351,7 @@ public class DescribeUsersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the user group.</p>
+             * <p>The user group ID.</p>
              * 
              * <strong>example:</strong>
              * <p>ug-12341234****</p>
@@ -353,7 +362,7 @@ public class DescribeUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the user group.</p>
+             * <p>The user group name.</p>
              * 
              * <strong>example:</strong>
              * <p>User Group 1</p>
@@ -436,7 +445,7 @@ public class DescribeUsersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the department.</p>
+             * <p>The department ID.</p>
              * 
              * <strong>example:</strong>
              * <p>org-4mdgc1cocc59z****</p>
@@ -447,7 +456,7 @@ public class DescribeUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the department.</p>
+             * <p>The department name.</p>
              * 
              * <strong>example:</strong>
              * <p>Department 1</p>
@@ -906,7 +915,7 @@ public class DescribeUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URL of the profile picture.</p>
+             * <p>The URL of the user profile picture.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://cdn">https://cdn</a>.*****</p>
@@ -928,7 +937,7 @@ public class DescribeUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable administrator access permissions.</p>
+             * <p>Indicates whether administrator access permissions are enabled.</p>
              */
             public Builder enableAdminAccess(Boolean enableAdminAccess) {
                 this.enableAdminAccess = enableAdminAccess;
@@ -947,10 +956,7 @@ public class DescribeUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the externally imported user.</p>
-             * <blockquote>
-             * <p>This field is not publicly available.</p>
-             * </blockquote>
+             * <p>The name of the externally imported user. This field is not publicly available.</p>
              * 
              * <strong>example:</strong>
              * <p>Ma**</p>
@@ -977,7 +983,7 @@ public class DescribeUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the convenience user.</p>
+             * <p>The convenience user ID.</p>
              * 
              * <strong>example:</strong>
              * <p>4205**</p>
@@ -988,7 +994,7 @@ public class DescribeUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the user is a tenant administrator. If the convenience user to be created uses the administrator activation type, you must specify a tenant administrator. Notifications such as password resets initiated by end users through the client are sent to the email address or mobile phone number of the tenant administrator. For more information, see <a href="https://help.aliyun.com/document_detail/214472.html">Create a convenience user</a>.</p>
+             * <p>Indicates whether the user is a tenant administrator. If the convenience user is activated by an administrator, you must specify a tenant administrator. Notifications, such as password reset requests from end users through the client, are sent to the email address or mobile phone number of the tenant administrator. For more information, see <a href="https://help.aliyun.com/document_detail/214472.html">Create a convenience user</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1026,10 +1032,7 @@ public class DescribeUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the department to which the convenience user belongs.</p>
-             * <blockquote>
-             * <p><strong>[Deprecated]</strong> This parameter will be deprecated soon.</p>
-             * </blockquote>
+             * <p><strong>[Deprecated]</strong> The ID of the department to which the convenience user belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>org-4mdgc1cocc59z****</p>
@@ -1050,8 +1053,8 @@ public class DescribeUsersResponseBody extends TeaModel {
             /**
              * <p>The convenience user type. Valid values:</p>
              * <ul>
-             * <li>CreateFromManager: administrator-activated. The administrator sets the username and password. User notifications such as password reset notifications are sent to the email address or mobile phone number of the administrator.</li>
-             * <li>Normal: user-activated. The administrator sets the username and the email address or mobile phone number for receiving notifications. User notifications such as cloud desktop activation notifications (including the initial password) are sent to the email address or mobile phone number of the user.</li>
+             * <li>Administrator-activated: The administrator sets the username and password. User notifications such as password reset notifications are sent to the email address or mobile phone number of the administrator.</li>
+             * <li>User-activated: The administrator sets the username and the email address or mobile phone number for receiving notifications. User notifications such as the cloud computer activation notification that contains the initial password are sent to the email address or mobile phone number of the user.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1063,7 +1066,7 @@ public class DescribeUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The password validity period, in days. Valid values: 30 to 365. By default, the password never expires.</p>
+             * <p>The password validity period, in days. Valid values: 30 to 365. By default, the password is permanently valid.</p>
              * 
              * <strong>example:</strong>
              * <p>30</p>
@@ -1115,7 +1118,7 @@ public class DescribeUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remarks for the convenience user.</p>
+             * <p>The remark of the convenience user.</p>
              * 
              * <strong>example:</strong>
              * <p>Test user.</p>
@@ -1137,7 +1140,7 @@ public class DescribeUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>用户来源的企业身份源类型，由后端根据企业身份源自定义列的显隐配置决定是否查询。取值：DINGDING（钉钉）、FEISHU（飞书）、WECHAT（企业微信）、ENTRA_ID（Microsoft Entra ID）。列隐藏、未配置或无企业身份源关联时为空。</p>
+             * <p>The enterprise identity source type of the user source. The backend determines whether to query this field based on the display and hide configurations of the custom columns for the enterprise identity source. Valid values: DINGDING (DingTalk), FEISHU (Lark), WECHAT (WeCom), and ENTRA_ID (Microsoft Entra ID). This field is empty if the column is hidden, not configured, or not associated with an enterprise identity source.</p>
              * 
              * <strong>example:</strong>
              * <p>FEISHU</p>
