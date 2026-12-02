@@ -89,7 +89,7 @@ public class GetMemoryRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the workspace to which the long-term memory belongs. For information about how to obtain the workspace ID, see <a href="https://help.aliyun.com/document_detail/2587495.html">How to use a workspace</a>.</p>
+         * <p>The ID of the workspace to which the long-term memory belongs. For more information, see <a href="https://help.aliyun.com/document_detail/2587495.html">How to use workspaces</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class GetMemoryRequest extends Request {
         }
 
         /**
-         * <p>The ID of the long-term memory, which corresponds to the memoryId returned by the <a href="https://www.alibabacloud.com/help/en/model-studio/developer-reference/api-bailian-2023-12-29-creatememory">CreateMemory</a> operation.</p>
+         * <p>The ID of the long-term memory. This ID corresponds to the <code>memoryId</code> returned by the <a href="https://www.alibabacloud.com/help/en/model-studio/developer-reference/api-bailian-2023-12-29-creatememory">CreateMemory</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

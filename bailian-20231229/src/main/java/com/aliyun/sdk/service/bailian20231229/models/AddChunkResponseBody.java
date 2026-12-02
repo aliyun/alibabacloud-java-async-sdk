@@ -130,7 +130,7 @@ public class AddChunkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The business data returned upon a successful request.</p>
+         * <p>The business data returned when the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -174,7 +174,7 @@ public class AddChunkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation was successful.</p>
+         * <p>Indicates whether the operation is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

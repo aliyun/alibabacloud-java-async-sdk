@@ -119,7 +119,7 @@ public class DeleteConnectorResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error status code.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>Index.InvalidParameter</p>
@@ -130,7 +130,7 @@ public class DeleteConnectorResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The business data field of the operation.</p>
+         * <p>The business data field of the API.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -171,10 +171,10 @@ public class DeleteConnectorResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation was successful. Valid values:</p>
+         * <p>Specifies whether the operation was successful. Valid values:</p>
          * <ul>
-         * <li>true: Succeeded.</li>
-         * <li>false: Failed.</li>
+         * <li>true: The operation was successful.</li>
+         * <li>false: The operation failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -231,7 +231,7 @@ public class DeleteConnectorResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The connector ID.</p>
+             * <p>The ID of the connector.</p>
              * 
              * <strong>example:</strong>
              * <p>conn_file_e0c9db4030b2465a9478028f7d76cd92_1234</p>

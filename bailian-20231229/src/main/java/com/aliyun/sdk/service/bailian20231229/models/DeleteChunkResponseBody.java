@@ -119,7 +119,7 @@ public class DeleteChunkResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error status code.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidParameter</p>
@@ -130,7 +130,7 @@ public class DeleteChunkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The business data returned when the request succeeds.</p>
+         * <p>The business data returned upon a successful request.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -174,10 +174,10 @@ public class DeleteChunkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation was successful. Valid values:</p>
+         * <p>Indicates whether the call was successful. Valid values:</p>
          * <ul>
-         * <li>true: The operation was successful.</li>
-         * <li>false: The operation failed.</li>
+         * <li>true: The call was successful.</li>
+         * <li>false: The call failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

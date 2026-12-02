@@ -90,7 +90,7 @@ public class DeleteIndexDocumentRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the workspace to which the knowledge base belongs. For information about how to obtain the workspace ID, see <a href="https://help.aliyun.com/document_detail/2587495.html">How to use a workspace</a>.</p>
+         * <p>The ID of the workspace to which the knowledge base belongs. For more information about how to obtain the ID, see <a href="https://help.aliyun.com/document_detail/2587495.html">How to use a workspace</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -114,7 +114,7 @@ public class DeleteIndexDocumentRequest extends Request {
         }
 
         /**
-         * <p>The knowledge base ID, which is the <code>Data.Id</code> returned by the <strong>CreateIndex</strong> operation.</p>
+         * <p>The knowledge base ID, which is the Data.Id value returned by the CreateIndex operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

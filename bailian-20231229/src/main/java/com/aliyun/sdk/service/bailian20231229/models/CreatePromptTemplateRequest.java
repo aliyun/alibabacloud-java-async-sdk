@@ -104,7 +104,7 @@ public class CreatePromptTemplateRequest extends Request {
         } 
 
         /**
-         * <p>Workspace ID.</p>
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -126,11 +126,11 @@ public class CreatePromptTemplateRequest extends Request {
         }
 
         /**
-         * <p>Prompt template content.</p>
+         * <p>The prompt template content.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>请写一篇小红书种草笔记，增加丰富的emoji元素，结尾作总结，并加上相关标签。主题为：${theme}</p>
+         * <p>Write a Xiaohongshu product recommendation post, add rich emoji elements, summarize at the end, and add relevant tags. Theme: ${theme}</p>
          */
         public Builder content(String content) {
             this.putQueryParameter("content", content);
@@ -139,11 +139,11 @@ public class CreatePromptTemplateRequest extends Request {
         }
 
         /**
-         * <p>Template name.</p>
+         * <p>The template name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>小红书文案助手</p>
+         * <p>Xiaohongshu Copywriting Assistant</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("name", name);

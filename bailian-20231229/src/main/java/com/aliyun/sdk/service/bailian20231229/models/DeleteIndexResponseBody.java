@@ -106,7 +106,7 @@ public class DeleteIndexResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code.</p>
+         * <p>The error status code.</p>
          * 
          * <strong>example:</strong>
          * <p>Index.InvalidParameter</p>
@@ -150,10 +150,10 @@ public class DeleteIndexResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation was successful. Valid values:</p>
+         * <p>Indicates whether the operation is successful. Valid values:</p>
          * <ul>
-         * <li>true: The call was successful.</li>
-         * <li>false: The call failed.</li>
+         * <li>true: The operation is successful.</li>
+         * <li>false: The operation failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

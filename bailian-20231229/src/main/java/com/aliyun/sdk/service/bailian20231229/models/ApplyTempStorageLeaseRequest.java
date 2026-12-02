@@ -104,7 +104,7 @@ public class ApplyTempStorageLeaseRequest extends Request {
         } 
 
         /**
-         * <p>The Model Studio workspace ID.</p>
+         * <p>The ID of the Model Studio workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -129,7 +129,7 @@ public class ApplyTempStorageLeaseRequest extends Request {
         }
 
         /**
-         * <p>The file name, including the file extension.</p>
+         * <p>The name of the file, which must include the file name extension.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

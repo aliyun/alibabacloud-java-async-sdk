@@ -145,7 +145,7 @@ public class ListChunksRequest extends Request {
         } 
 
         /**
-         * <p>The workspace ID of the knowledge base. For information about how to obtain the workspace ID, see <a href="https://help.aliyun.com/document_detail/2587495.html">How to use a workspace</a>.</p>
+         * <p>The ID of the workspace to which the knowledge base belongs. For more information, see <a href="https://help.aliyun.com/document_detail/2587495.html">Use workspaces</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -158,7 +158,7 @@ public class ListChunksRequest extends Request {
         }
 
         /**
-         * <p>An array of field names used to filter non-private fields (those not prefixed with an underscore _) in the Metadata field returned by this operation. By default, Fields is empty, and all non-private fields in Metadata are returned. To return only specific non-private fields in Metadata, such as title, pass title in this parameter.</p>
+         * <p>Fields is an array of field names used to filter non-private fields (prefixed with an underscore) in the Metadata field returned by this operation. By default, if Fields is empty, all non-private fields in the Metadata field are returned. If you want the returned Metadata field to contain only specific non-private fields, such as title, pass title here.</p>
          * <p>Default value: empty.</p>
          */
         public Builder fields(java.util.List<String> fields) {
@@ -169,11 +169,9 @@ public class ListChunksRequest extends Request {
 
         /**
          * <p>&lt;props=&quot;china&quot;&gt;</p>
-         * <p>The file ID, which is the <code>FileId</code> returned by the <strong>AddFile</strong> operation. This field is not required for data query or image Q&amp;A knowledge bases. This field is required for document search or audio/video search knowledge bases. You can also obtain the file ID by clicking the ID icon next to the file name on the Files tab of <a href="https://bailian.console.aliyun.com/?tab=app#/data-center">Application Data</a>. You can use the file ID to filter the returned chunks. Default value: empty.</p>
+         * <p>The file ID, which is the FileId returned by the <strong>AddFile</strong> operation. You do not need to pass this field for data query or image Q&amp;A knowledge bases. You must pass this field for document search or audio/video search knowledge bases. You can also obtain the file ID by going to the <strong>Files</strong> tab on the <a href="https://bailian.console.aliyun.com/?tab=app#/data-center">Application Data</a> page and clicking the ID icon next to the file name. You can use the file ID to filter the returned chunks. Default value: empty.</p>
          * <p>&lt;props=&quot;intl&quot;&gt;</p>
-         * <p>The file ID, which is the <code>FileId</code> returned by the <strong>AddFile</strong> operation. This field is not required for data query or image Q&amp;A knowledge bases. This field is required for document search knowledge bases. You can also obtain the file ID by clicking the ID icon next to the file name on the Files tab of
-         * <a href="https://modelstudio.console.alibabacloud.com/?tab=app#/data-center">Application Data</a>. You can use the file ID to filter the returned chunks. Default value: empty.</p>
-         * <p>.</p>
+         * <p>The file ID, which is the FileId returned by the <strong>AddFile</strong> operation. You do not need to pass this field for data query or image Q&amp;A knowledge bases. You must pass this field for document search knowledge bases. You can also obtain the file ID by going to the <strong>Files</strong> tab on the <a href="https://modelstudio.console.alibabacloud.com/?tab=app#/data-center">Application Data</a> page and clicking the ID icon next to the file name. You can use the file ID to filter the returned chunks. Default value: empty.</p>
          * 
          * <strong>example:</strong>
          * <p>file_5f03dfea56da4050ab68d61871fc4cb3_xxxxxxxx</p>
@@ -185,9 +183,9 @@ public class ListChunksRequest extends Request {
         }
 
         /**
-         * <p>The file ID field in the legacy Model Studio SDK. The usage and default value are identical to those of the <code>FileId</code> field. If you are using the following versions (or later) of the Model Studio SDK, use the <code>FileId</code> field instead. If you are using the SWIFT Model Studio SDK, continue to use this field.</p>
+         * <p>This field is the file ID field in the legacy Alibaba Cloud Model Studio SDK. Its usage and default value are exactly the same as those of the FileId field. If you use the Alibaba Cloud Model Studio SDK of the following versions or later, we recommend that you use the FileId field to specify the file ID. If you use the Swift Alibaba Cloud Model Studio SDK, continue to use this field.</p>
          * <ul>
-         * <li>Java (async): 1.0.18</li>
+         * <li>Java (asynchronous): 1.0.18</li>
          * <li>Java: 1.10.2</li>
          * <li>TypeScript: 1.10.2</li>
          * <li>Go: 1.10.2</li>
@@ -197,7 +195,7 @@ public class ListChunksRequest extends Request {
          * <li>C++: 1.10.17</li>
          * </ul>
          * <blockquote>
-         * <p><strong>How to check the Model Studio SDK version</strong>: Visit the &lt;props=&quot;china&quot;&gt;<a href="https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29">Model Studio SDK center</a>&lt;props=&quot;intl&quot;&gt;<a href="https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29">Model Studio SDK center</a>, click &quot;<strong>Install</strong>&quot; in the left-side navigation pane, set the API version to &quot;<strong>2023-12-29</strong>&quot;, select your programming language, and then click &quot;<strong>History Versions</strong>&quot; to view the version.</p>
+         * <p><strong>How to check the Alibaba Cloud Model Studio SDK version</strong>: Go to the &lt;props=&quot;china&quot;&gt;<a href="https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29">Alibaba Cloud Model Studio SDK Center</a>&lt;props=&quot;intl&quot;&gt;<a href="https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29">Alibaba Cloud Model Studio SDK Center</a>, click <strong>Install</strong> in the left-side navigation pane, select <strong>2023-12-29</strong> for the API version, select your programming language, and then click <strong>Historical Versions</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -210,7 +208,7 @@ public class ListChunksRequest extends Request {
         }
 
         /**
-         * <p>The knowledge base ID, which is the <code>Data.Id</code> returned by the <strong>CreateIndex</strong> operation.</p>
+         * <p>The knowledge base ID, which is the Data.Id returned by the <strong>CreateIndex</strong> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -223,7 +221,7 @@ public class ListChunksRequest extends Request {
         }
 
         /**
-         * <p>The page number to query. Minimum value: 1. Default value: 1.</p>
+         * <p>The page number to query. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -235,7 +233,7 @@ public class ListChunksRequest extends Request {
         }
 
         /**
-         * <p>The number of text chunks to display per page in a paged query. Maximum value: 100. Default value: 10.</p>
+         * <p>Specifies the number of text chunks to display per page in a paging query. Maximum value: 100. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

@@ -119,7 +119,7 @@ public class ApplyTempStorageLeaseResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code.</p>
+         * <p>The error status code.</p>
          * 
          * <strong>example:</strong>
          * <p>DataCenter.FileTooLarge</p>
@@ -130,7 +130,7 @@ public class ApplyTempStorageLeaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned data fields.</p>
+         * <p>The business data field.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -160,7 +160,7 @@ public class ApplyTempStorageLeaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code returned.</p>
+         * <p>The status code returned by the API operation.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -171,7 +171,7 @@ public class ApplyTempStorageLeaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the API operation is successful.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -250,7 +250,7 @@ public class ApplyTempStorageLeaseResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>K-V fields to be included in the Header; both Key and Value are strings.</p>
+             * <p>The key-value pairs to be included in the HTTP header. Both keys and values are strings.</p>
              * 
              * <strong>example:</strong>
              * <p>Content-Type: application/json</p>
@@ -261,7 +261,11 @@ public class ApplyTempStorageLeaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>HTTP method for the call. Valid values: PUT POST</p>
+             * <p>The HTTP method. Valid values:</p>
+             * <ul>
+             * <li>PUT</li>
+             * <li>POST</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>PUT</p>
@@ -272,7 +276,7 @@ public class ApplyTempStorageLeaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Authorized URL for the file upload.</p>
+             * <p>The authorized URL for uploading the file.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://bailian-datahub-data-origin-prod.oss-cn-hangzhou.aliyuncs.com/1005426495169178/10024405/68abd1dea7b6404d8f7d7b9f7fbd332d.1716698936847.pdf?Expires=1716699536&OSSAccessKeyId=TestID&Signature=HfwPUZo4pR6DatSDym0zFKVh9Wg%3D">https://bailian-datahub-data-origin-prod.oss-cn-hangzhou.aliyuncs.com/1005426495169178/10024405/68abd1dea7b6404d8f7d7b9f7fbd332d.1716698936847.pdf?Expires=1716699536&amp;OSSAccessKeyId=TestID&amp;Signature=HfwPUZo4pR6DatSDym0zFKVh9Wg%3D</a></p>
@@ -342,7 +346,7 @@ public class ApplyTempStorageLeaseResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>HTTP parameters used for uploading the file.</p>
+             * <p>The HTTP parameters used to upload the file.</p>
              */
             public Builder param(Param param) {
                 this.param = param;
@@ -350,7 +354,7 @@ public class ApplyTempStorageLeaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Unique lease ID. This parameter is required when retrieving the uploaded file within the application later.</p>
+             * <p>The unique ID of the lease. This parameter is required when you retrieve the uploaded file in the application.</p>
              * 
              * <strong>example:</strong>
              * <p>1e6a159107384782be5e45ac4759b247.1719325231035</p>

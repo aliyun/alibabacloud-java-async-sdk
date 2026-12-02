@@ -106,10 +106,10 @@ public class GetMemoryNodeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The content of the memory fragment.</p>
+         * <p>The memory fragment content.</p>
          * 
          * <strong>example:</strong>
-         * <p>用户喜欢吃西红柿炒鸡蛋</p>
+         * <p>The user likes scrambled eggs with tomatoes</p>
          */
         public Builder content(String content) {
             this.content = content;

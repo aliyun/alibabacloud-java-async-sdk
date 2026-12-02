@@ -103,7 +103,7 @@ public class UpdateMemoryRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the workspace to which the long-term memory belongs. For information about how to obtain the workspace ID, see <a href="https://help.aliyun.com/document_detail/2587495.html">How to use a workspace</a>.</p>
+         * <p>The ID of the workspace to which the long-term memory belongs. For more information, see <a href="https://help.aliyun.com/document_detail/2587495.html">How to use a workspace</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class UpdateMemoryRequest extends Request {
         }
 
         /**
-         * <p>The ID of the long-term memory, which corresponds to the memoryId returned by the <a href="https://www.alibabacloud.com/help/en/model-studio/developer-reference/api-bailian-2023-12-29-creatememory">CreateMemory</a> operation.</p>
+         * <p>The ID of the long-term memory. This corresponds to the <code>memoryId</code> returned by the <a href="https://www.alibabacloud.com/help/en/model-studio/developer-reference/api-bailian-2023-12-29-creatememory">CreateMemory</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -138,10 +138,10 @@ public class UpdateMemoryRequest extends Request {
         }
 
         /**
-         * <p>The new description. The description must be 1 to 50 characters in length and can contain characters in the letter category of Unicode, which includes letters, Chinese characters, and digits. The description can also contain half-width colons (:), underscores (_), periods (.), or hyphens (-).</p>
+         * <p>The new description. The value must be 1 to 50 characters in length and can contain Unicode letters, including English letters, Chinese characters, and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).</p>
          * 
          * <strong>example:</strong>
-         * <p>我的大模型应用$APP_ID关于B用户的长期记忆体</p>
+         * <p>Long-term memory of my large model application $APP_ID for User B</p>
          */
         public Builder description(String description) {
             this.putQueryParameter("description", description);

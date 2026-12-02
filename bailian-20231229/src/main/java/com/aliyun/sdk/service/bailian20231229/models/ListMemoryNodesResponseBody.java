@@ -106,7 +106,7 @@ public class ListMemoryNodesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The maximum number of results returned.</p>
+         * <p>The maximum number of results requested.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -117,7 +117,7 @@ public class ListMemoryNodesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The array of memory nodes.</p>
+         * <p>The array of memory fragments.</p>
          */
         public Builder memoryNodes(java.util.List<MemoryNodes> memoryNodes) {
             this.memoryNodes = memoryNodes;
@@ -147,7 +147,7 @@ public class ListMemoryNodesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of memory nodes.</p>
+         * <p>The total number of memory fragments.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -216,10 +216,10 @@ public class ListMemoryNodesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The content of the memory node.</p>
+             * <p>The content of the memory fragment.</p>
              * 
              * <strong>example:</strong>
-             * <p>用户喜欢吃西红柿炒鸡蛋</p>
+             * <p>The user likes scrambled eggs with tomatoes</p>
              */
             public Builder content(String content) {
                 this.content = content;
@@ -227,7 +227,7 @@ public class ListMemoryNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The memory node ID.</p>
+             * <p>The memory fragment ID.</p>
              * 
              * <strong>example:</strong>
              * <p>68de06c95368463a8be4a84efc872cc5</p>

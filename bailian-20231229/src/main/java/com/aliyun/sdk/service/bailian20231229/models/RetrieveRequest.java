@@ -284,8 +284,8 @@ public class RetrieveRequest extends Request {
         }
 
         /**
-         * <p>The top K value for AISearch. The system generates a vector for the input text and retrieves the top K text chunks in the knowledge base that are most similar to the vector representation. Valid values: 0 to 100.
-         * The sum of DenseSimilarityTopK and SparseSimilarityTopK must be less than or equal to 200.</p>
+         * <p>The top K value for AISearch. The system generates a vector for the input text to retrieve the top K text chunks in the knowledge base that are most similar to the vector representation. Valid values: 0 to 100.
+         * The sum of <code>DenseSimilarityTopK</code> and <code>SparseSimilarityTopK</code> must be less than or equal to 200.</p>
          * <p>Default value: 100.</p>
          * 
          * <strong>example:</strong>
@@ -315,8 +315,7 @@ public class RetrieveRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji">multi-turn conversation rewriting</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji">multi-turn conversation rewriting</a>.
-         * Valid values:</p>
+         * <p>Specifies whether to enable &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji">multi-turn conversation rewriting</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji">multi-turn conversation rewriting</a>. Valid values:</p>
          * <ul>
          * <li>true: Enabled.</li>
          * <li>false: Disabled.</li>
@@ -333,7 +332,7 @@ public class RetrieveRequest extends Request {
         }
 
         /**
-         * Extra.
+         * <p>The optional extended information, which includes the uniqueId string field.</p>
          */
         public Builder extra(Extra extra) {
             String extraShrink = shrink(extra, "Extra", "json");
@@ -343,7 +342,7 @@ public class RetrieveRequest extends Request {
         }
 
         /**
-         * <p>The URLs of the images passed in the query.</p>
+         * <p>Supports passing image URLs when asking a question.</p>
          */
         public Builder images(java.util.List<String> images) {
             String imagesShrink = shrink(images, "Images", "simple");
@@ -353,7 +352,7 @@ public class RetrieveRequest extends Request {
         }
 
         /**
-         * <p>The ID of the knowledge base, which is the Data.Id returned by the CreateIndex operation.</p>
+         * <p>The ID of the knowledge base, which is the <code>Data.Id</code> returned by the <strong>CreateIndex</strong> operation.</p>
          * <blockquote>
          * <ul>
          * <li>Make sure that the corresponding knowledge base is created and not deleted.</li>
@@ -383,7 +382,7 @@ public class RetrieveRequest extends Request {
         }
 
         /**
-         * <p>&lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji">Multi-turn conversation rewriting</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji">Multi-turn conversation rewriting</a> allows you to pass in your own managed conversation history. This parameter takes effect only when EnableRewrite is set to <strong>true</strong>. Otherwise, it does not take effect even if you specify it.</p>
+         * <p>&lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji">Multi-turn conversation rewriting</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji">Multi-turn conversation rewriting</a> allows you to pass in your own managed conversation history. This takes effect only when EnableRewrite is set to <strong>true</strong>. Otherwise, it does not take effect even if it is passed.</p>
          */
         public Builder queryHistory(java.util.List<QueryHistory> queryHistory) {
             String queryHistoryShrink = shrink(queryHistory, "QueryHistory", "json");
@@ -403,7 +402,7 @@ public class RetrieveRequest extends Request {
         }
 
         /**
-         * <p>The similarity threshold. This threshold specifies the minimum similarity score allowed for recalled text chunks and is used to filter the text chunks returned by the ranking model. Only text chunks with a score greater than this value are recalled. Valid values: 0.01 to 1.00. This parameter has a higher priority than the similarity threshold configured for the knowledge base.</p>
+         * <p>The similarity threshold. This threshold specifies the minimum similarity score allowed for recalled text chunks. It is used to filter the text chunks returned by the ranking model, meaning that only text chunks with a score exceeding this value are recalled. Valid values: 0.01 to 1.00. This parameter takes precedence over the similarity threshold configured for the knowledge base.</p>
          * <p>If no specific value is specified, the similarity threshold configured for the knowledge base is used by default.</p>
          * 
          * <strong>example:</strong>
@@ -416,7 +415,7 @@ public class RetrieveRequest extends Request {
         }
 
         /**
-         * <p>The top N text chunks to return after reranking. Valid values: 1 to 20. Default value: 5.</p>
+         * <p>The top N returned data after reranking. Valid values: 1 to 20. Default value: 5.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -455,8 +454,8 @@ public class RetrieveRequest extends Request {
         }
 
         /**
-         * <p>The personalized retrieval conditions, such as tags, configured by using SearchFilter to filter semantic retrieval results and exclude information irrelevant to the query.
-         * The filtering logic takes effect when the is_displayed_chunk_content parameter is set to true. For more information, see <a href="https://help.aliyun.com/document_detail/2869641.html">Knowledge base SearchFilters</a>.</p>
+         * <p>Supports setting personalized retrieval conditions (such as tags) through SearchFilter to filter semantic retrieval results and exclude information irrelevant to the query.
+         * Set the is_displayed_chunk_content parameter to true to enable the filtering logic. For more information, see <a href="https://help.aliyun.com/document_detail/2869641.html">Knowledge base SearchFilters</a>.</p>
          */
         public Builder searchFilters(java.util.List<java.util.Map<String, String>> searchFilters) {
             String searchFiltersShrink = shrink(searchFilters, "SearchFilters", "json");
@@ -466,9 +465,8 @@ public class RetrieveRequest extends Request {
         }
 
         /**
-         * <p>The top K value for keyword retrieval. The system retrieves chunks from the knowledge base that are an exact match for the keywords in the input text. This helps you filter out irrelevant text chunks and provides more accurate results.
-         * Valid values: 0 to 100.
-         * The sum of DenseSimilarityTopK and SparseSimilarityTopK must be less than or equal to 200.</p>
+         * <p>The top K value to retrieve by keyword, which searches the knowledge base to retrieve chunks that are an exact match for the keywords in the input text. This helps you filter out irrelevant text chunks and provide more accurate results. Valid values: 0 to 100.
+         * The sum of <code>DenseSimilarityTopK</code> and <code>SparseSimilarityTopK</code> must be less than or equal to 200.</p>
          * <p>Default value: 100.</p>
          * 
          * <strong>example:</strong>
@@ -528,7 +526,10 @@ public class RetrieveRequest extends Request {
             } 
 
             /**
-             * uniqueId.
+             * <p>The custom unique identifier of the caller in the extended information.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>customer-123</p>
              */
             public Builder uniqueId(String uniqueId) {
                 this.uniqueId = uniqueId;
@@ -598,7 +599,7 @@ public class RetrieveRequest extends Request {
              * <p>The question or answer content of the corresponding role.</p>
              * 
              * <strong>example:</strong>
-             * <p>A piece of text</p>
+             * <p>Represents a piece of text</p>
              */
             public Builder content(String content) {
                 this.content = content;
@@ -606,8 +607,7 @@ public class RetrieveRequest extends Request {
             }
 
             /**
-             * <p>The role.</p>
-             * <p>Valid values:</p>
+             * <p>The role. Valid values:</p>
              * <ul>
              * <li>user: If this role is passed, content indicates the text that you input to the Alibaba Cloud Model Studio application.</li>
              * <li>assistant: If this role is passed, content indicates the reply from the Alibaba Cloud Model Studio application.</li>
@@ -697,28 +697,28 @@ public class RetrieveRequest extends Request {
              * <p>The specified reranking model. The value specified here overrides the reranking model selected when the knowledge base was created. Valid values:</p>
              * <p>&lt;props=&quot;china&quot;&gt;</p>
              * <ul>
-             * <li>qwen3-rerank-hybrid: qwen3-rerank (hybrid) reranking.</li>
-             * <li>qwen3-rerank: qwen3-rerank reranking.</li>
-             * <li>gte-rerank-hybrid: gte-rerank (hybrid) reranking.</li>
-             * <li>gte-rerank: gte-rerank reranking.</li>
+             * <li>qwen3-rerank-hybrid: qwen3-rerank (hybrid) ranking.</li>
+             * <li>qwen3-rerank: qwen3-rerank ranking.</li>
+             * <li>gte-rerank-hybrid: gte-rerank (hybrid) ranking.</li>
+             * <li>gte-rerank: gte-rerank ranking.</li>
              * </ul>
              * <p>&lt;props=&quot;intl&quot;&gt;</p>
              * <ul>
-             * <li>gte-rerank-hybrid: Official reranking.</li>
-             * <li>gte-rerank: gte-rerank reranking.</li>
+             * <li>gte-rerank-hybrid: Official ranking.</li>
+             * <li>gte-rerank: gte-rerank ranking.</li>
              * </ul>
-             * <p>Default value: null. The reranking model selected when the knowledge base was created is used.</p>
+             * <p>Default value: empty. The reranking model selected when the knowledge base was created is used.</p>
              * <p>&lt;props=&quot;china&quot;&gt;</p>
              * <blockquote>
-             * <p>If you only need semantic reranking, use qwen3-rerank. If you need both semantic reranking and text matching features to ensure relevance, use qwen3-rerank-hybrid.</p>
+             * <p>If you only need semantic ranking, use <code>qwen3-rerank</code>. If you need both semantic ranking and text matching features to ensure relevance, use <code>qwen3-rerank-hybrid</code>.</p>
              * </blockquote>
              * <p>&lt;props=&quot;intl&quot;&gt;</p>
              * <blockquote>
-             * <p>If you only need semantic reranking, use gte-rerank. If you need both semantic reranking and text matching features to ensure relevance, use gte-rerank-hybrid.</p>
+             * <p>If you only need semantic ranking, use <code>gte-rerank</code>. If you need both semantic ranking and text matching features to ensure relevance, use <code>gte-rerank-hybrid</code>.</p>
              * </blockquote>
              * <p>&lt;props=&quot;china&quot;&gt;</p>
              * <blockquote>
-             * <p>gte-rerank-hybrid and gte-rerank will no longer be updated and are not recommended.</p>
+             * <p><code>gte-rerank-hybrid</code> and <code>gte-rerank</code> will no longer be updated and are not recommended.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -732,7 +732,7 @@ public class RetrieveRequest extends Request {
             /**
              * <p>&lt;props=&quot;intl&quot;&gt;This parameter is not available. Do not specify this parameter.</p>
              * <p>&lt;props=&quot;china&quot;&gt;A natural language instruction used to fine-tune the behavior of the reranking model.
-             * <notice>This parameter takes effect only when rerank_mode is set to custom.</notice></p>
+             * <notice>This parameter takes effect only when rerank_mode is set to &quot;custom&quot;.</notice></p>
              * 
              * <strong>example:</strong>
              * <p>Given a web search query, retrieve relevant passages that answer the query.</p>
@@ -751,7 +751,7 @@ public class RetrieveRequest extends Request {
              * </li>
              * <li><p><strong>similar</strong>: Similarity mode. The model tends to assign higher scores to candidates that are highly consistent with the query content. Recommended for matching and retrieval scenarios.</p>
              * </li>
-             * <li><p><strong>custom</strong>: Custom mode. The reranking behavior of the model is determined by the instruction in the rerank_instruct parameter.</p>
+             * <li><p><strong>custom</strong>: Custom mode. The ranking behavior of the model is determined by the instruction in the rerank_instruct parameter.</p>
              * </li>
              * </ul>
              * <p>&lt;props=&quot;intl&quot;&gt;This parameter is not available. Do not specify this parameter.</p>
@@ -811,11 +811,11 @@ public class RetrieveRequest extends Request {
             } 
 
             /**
-             * <p>The name of the multi-turn conversation rewriting model. The model automatically adjusts the original input prompt (user question) based on the conversation context to improve retrieval performance. Valid values:</p>
+             * <p>The name of the multi-turn conversation rewriting model. It automatically adjusts the original input prompt (user question) based on the conversation context to improve retrieval performance. Valid values:</p>
              * <ul>
              * <li>conv-rewrite-qwen-1.8b: The conv-rewrite-qwen-1.8b model. Currently, only this model is supported.</li>
              * </ul>
-             * <p>Default value: null. The conv-rewrite-qwen-1.8b model is used.</p>
+             * <p>Default value: empty. The conv-rewrite-qwen-1.8b model is used.</p>
              * 
              * <strong>example:</strong>
              * <p>conv-rewrite-qwen-1.8b</p>

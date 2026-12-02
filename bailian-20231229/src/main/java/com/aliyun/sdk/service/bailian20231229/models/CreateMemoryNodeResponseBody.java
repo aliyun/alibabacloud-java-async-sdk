@@ -67,7 +67,7 @@ public class CreateMemoryNodeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The memory node ID.</p>
+         * <p>The ID of the memory snippet.</p>
          * 
          * <strong>example:</strong>
          * <p>68de06c95368463a8be4a84efcxxxxxx</p>
@@ -78,7 +78,7 @@ public class CreateMemoryNodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>8C56C7AF-xxxx-19CE-B018-E05E1EDCF4C5</p>
