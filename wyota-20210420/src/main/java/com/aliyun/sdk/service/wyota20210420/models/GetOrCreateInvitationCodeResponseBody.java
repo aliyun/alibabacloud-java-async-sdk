@@ -253,7 +253,7 @@ public class GetOrCreateInvitationCodeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The authentication code for device enrollment.</p>
+             * <p>The authentication code for device authentication.</p>
              * 
              * <strong>example:</strong>
              * <p>000000</p>
@@ -275,7 +275,7 @@ public class GetOrCreateInvitationCodeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the invitation code has expired.</p>
+             * <p>Indicates whether the code has expired.</p>
              * 
              * <strong>example:</strong>
              * <p>True</p>

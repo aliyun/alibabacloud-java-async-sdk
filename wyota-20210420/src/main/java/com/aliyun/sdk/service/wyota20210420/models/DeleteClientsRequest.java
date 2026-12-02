@@ -89,7 +89,7 @@ public class DeleteClientsRequest extends Request {
         } 
 
         /**
-         * <p>The Alibaba Cloud account ID.</p>
+         * <p>aliuid</p>
          * 
          * <strong>example:</strong>
          * <hr>
@@ -114,7 +114,7 @@ public class DeleteClientsRequest extends Request {
         }
 
         /**
-         * <p>The UUIDs of the asset instances. Separate multiple UUIDs with commas (,).</p>
+         * <p>The list of UUIDs of the asset instances. Separate multiple UUIDs with commas (,).</p>
          * <p>This parameter is required.</p>
          */
         public Builder uuids(java.util.List<String> uuids) {

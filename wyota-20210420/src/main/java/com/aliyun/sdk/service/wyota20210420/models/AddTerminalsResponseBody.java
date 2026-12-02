@@ -185,9 +185,13 @@ public class AddTerminalsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("SerialNumber")
         private String serialNumber;
 
+        @com.aliyun.core.annotation.NameInMap("Uuid")
+        private String uuid;
+
         private Data(Builder builder) {
             this.errorCode = builder.errorCode;
             this.serialNumber = builder.serialNumber;
+            this.uuid = builder.uuid;
         }
 
         public static Builder builder() {
@@ -212,9 +216,17 @@ public class AddTerminalsResponseBody extends TeaModel {
             return this.serialNumber;
         }
 
+        /**
+         * @return uuid
+         */
+        public String getUuid() {
+            return this.uuid;
+        }
+
         public static final class Builder {
             private String errorCode; 
             private String serialNumber; 
+            private String uuid; 
 
             private Builder() {
             } 
@@ -222,6 +234,7 @@ public class AddTerminalsResponseBody extends TeaModel {
             private Builder(Data model) {
                 this.errorCode = model.errorCode;
                 this.serialNumber = model.serialNumber;
+                this.uuid = model.uuid;
             } 
 
             /**
@@ -237,6 +250,14 @@ public class AddTerminalsResponseBody extends TeaModel {
              */
             public Builder serialNumber(String serialNumber) {
                 this.serialNumber = serialNumber;
+                return this;
+            }
+
+            /**
+             * Uuid.
+             */
+            public Builder uuid(String uuid) {
+                this.uuid = uuid;
                 return this;
             }
 

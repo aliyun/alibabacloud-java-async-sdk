@@ -44,13 +44,19 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<BindPasswordFreeLoginUserResponse> bindPasswordFreeLoginUser(BindPasswordFreeLoginUserRequest request);
 
     /**
+     * @param request the request parameters of CloseFeedbackIssue  CloseFeedbackIssueRequest
+     * @return CloseFeedbackIssueResponse
+     */
+    CompletableFuture<CloseFeedbackIssueResponse> closeFeedbackIssue(CloseFeedbackIssueRequest request);
+
+    /**
      * <b>description</b> :
      * <h2>Usage notes</h2>
      * <ul>
-     * <li>Call this operation over HTTPS POST, sign the request with an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.</li>
+     * <li>Call this operation over HTTPS POST, sign the request by using an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.</li>
      * <li>You must specify either EndUserIds or the single-user compatible parameter EndUserId. Batch requests support 1 to 100 users. An independent eight-digit management code is generated for each user. Empty items or duplicate users are not supported.</li>
-     * <li>Users in a single request share the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.</li>
-     * <li>Both users and groups must already exist and belong to the current account. The group cannot be in a deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.</li>
+     * <li>Users in a single request use the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.</li>
+     * <li>Both users and groups must already exist and belong to the current account. The group cannot be in the deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.</li>
      * <li>A management code is a terminal redemption credential. Provide it to the corresponding user only through trusted channels and avoid recording the complete code in public logs.</li>
      * <li>The returned Data is always an array, even if only one code is created, in which case it is a single-element array. Creating a code does not mean that the terminal has completed management. A UUID and binding time are generated only after the device uses the code to complete management.</li>
      * <li>Status indicates only the usage status: ACTIVE means unused, and USED means used. To determine whether a code has expired, refer to the Expired field returned by the server. The EXPIRED status is not used.</li>
@@ -67,6 +73,24 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DeleteClientsResponse
      */
     CompletableFuture<DeleteClientsResponse> deleteClients(DeleteClientsRequest request);
+
+    /**
+     * @param request the request parameters of DeleteCustomResource  DeleteCustomResourceRequest
+     * @return DeleteCustomResourceResponse
+     */
+    CompletableFuture<DeleteCustomResourceResponse> deleteCustomResource(DeleteCustomResourceRequest request);
+
+    /**
+     * @param request the request parameters of DeleteTerminalGroup  DeleteTerminalGroupRequest
+     * @return DeleteTerminalGroupResponse
+     */
+    CompletableFuture<DeleteTerminalGroupResponse> deleteTerminalGroup(DeleteTerminalGroupRequest request);
+
+    /**
+     * @param request the request parameters of DeleteTerminalPolicy  DeleteTerminalPolicyRequest
+     * @return DeleteTerminalPolicyResponse
+     */
+    CompletableFuture<DeleteTerminalPolicyResponse> deleteTerminalPolicy(DeleteTerminalPolicyRequest request);
 
     /**
      * @param request the request parameters of DescribeClients  DescribeClientsRequest
@@ -111,10 +135,22 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<SendOpsMessageToTerminalsResponse> sendOpsMessageToTerminals(SendOpsMessageToTerminalsRequest request);
 
     /**
+     * @param request the request parameters of SetLocationInfo  SetLocationInfoRequest
+     * @return SetLocationInfoResponse
+     */
+    CompletableFuture<SetLocationInfoResponse> setLocationInfo(SetLocationInfoRequest request);
+
+    /**
      * @param request the request parameters of UnbindAccountLessLoginUser  UnbindAccountLessLoginUserRequest
      * @return UnbindAccountLessLoginUserResponse
      */
     CompletableFuture<UnbindAccountLessLoginUserResponse> unbindAccountLessLoginUser(UnbindAccountLessLoginUserRequest request);
+
+    /**
+     * @param request the request parameters of UnbindCustomDomain  UnbindCustomDomainRequest
+     * @return UnbindCustomDomainResponse
+     */
+    CompletableFuture<UnbindCustomDomainResponse> unbindCustomDomain(UnbindCustomDomainRequest request);
 
     /**
      * @param request the request parameters of UnbindPasswordFreeLoginUser  UnbindPasswordFreeLoginUserRequest

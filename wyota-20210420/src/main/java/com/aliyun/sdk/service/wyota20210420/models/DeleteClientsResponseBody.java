@@ -106,7 +106,7 @@ public class DeleteClientsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned if the call failed.</p>
+         * <p>The error code returned when the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>TERMINAL_NOT_FOUND</p>
@@ -128,7 +128,7 @@ public class DeleteClientsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned if the call failed.</p>
+         * <p>The error message returned when the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>terminal not found</p>
