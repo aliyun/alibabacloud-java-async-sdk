@@ -75,7 +75,7 @@ public class CheckMobilesCardSupportRequest extends Request {
         } 
 
         /**
-         * <p>The list of mobile phone numbers that receive messages.</p>
+         * <p>The list of phone numbers to query.</p>
          * <p>This parameter is required.</p>
          */
         public Builder mobiles(java.util.List<java.util.Map<String, ?>> mobiles) {
@@ -85,9 +85,10 @@ public class CheckMobilesCardSupportRequest extends Request {
         }
 
         /**
-         * <p>The code of the message template. You can view the template code in the <strong>Template Code</strong> column on the <strong>Templates</strong> tab of the <strong>Go China</strong> page in the Alibaba Cloud SMS console.</p>
+         * <p>The code of the card message template.
+         * Log on to the China Short Message Service console and go to the <a href="https://dysms.console.aliyun.com/domestic/card">China Card Messages</a> page. On the <strong>Template Management</strong> tab, view the list of card message templates.</p>
          * <blockquote>
-         * <p>Make sure that the message template has been approved.</p>
+         * <p>The template must be added and approved.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

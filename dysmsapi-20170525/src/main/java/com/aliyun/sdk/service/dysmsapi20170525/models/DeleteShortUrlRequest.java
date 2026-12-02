@@ -129,7 +129,10 @@ public class DeleteShortUrlRequest extends Request {
         }
 
         /**
-         * <p>The source address. The address can be up to 1,000 characters in length.</p>
+         * <p>The original URL. The URL can be up to 1,000 characters in length.</p>
+         * <blockquote>
+         * <p>Notice: Short Message Service (SMS) does not currently support this operation.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -119,7 +119,10 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
         } 
 
         /**
-         * AccessDeniedDetail.
+         * <p>The details of the access denial.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>None</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -127,7 +130,14 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
         }
 
         /**
-         * Code.
+         * <p>The request status code.</p>
+         * <ul>
+         * <li>A return value of OK indicates that the request is successful.</li>
+         * <li>For other error codes, see the error code list in this topic or the <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a> of the service.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>OK</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -135,7 +145,7 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
         }
 
         /**
-         * Data.
+         * <p>The qualification verification list.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -143,7 +153,10 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The description of the status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OK</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -151,7 +164,10 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>25D5AFDE-8EBC-132E-8909-1FDC071DA</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +175,14 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the operation was successful. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: The operation was successful.</li>
+         * <li><strong>false</strong>: The operation failed.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -329,10 +352,10 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>审核备注</p>
+             * <p>The review remark.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值</p>
+             * <p>None</p>
              */
             public Builder auditRemark(String auditRemark) {
                 this.auditRemark = auditRemark;
@@ -340,7 +363,7 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>审核时间</p>
+             * <p>The review time. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-12-26 17:29:04</p>
@@ -351,10 +374,10 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>公司名称或实人认证姓名</p>
+             * <p>The enterprise name.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值示例值</p>
+             * <p>Alibaba Cloud Communication Co., Ltd</p>
              */
             public Builder companyName(String companyName) {
                 this.companyName = companyName;
@@ -362,7 +385,7 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>创建时间</p>
+             * <p>The time when the qualification was created. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-02-20 11:59:30</p>
@@ -373,7 +396,7 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>资质组ID</p>
+             * <p>The qualification ID.</p>
              * 
              * <strong>example:</strong>
              * <p>10000****</p>
@@ -384,10 +407,10 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>法人名称</p>
+             * <p>The name of the legal representative.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值</p>
+             * <p>Li Hua</p>
              */
             public Builder legalPersonName(String legalPersonName) {
                 this.legalPersonName = legalPersonName;
@@ -395,10 +418,10 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>资质组名称</p>
+             * <p>The qualification name.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值示例值</p>
+             * <p>Alibaba Cloud Communication Co., Ltd. Li Hua</p>
              */
             public Builder qualificationGroupName(String qualificationGroupName) {
                 this.qualificationGroupName = qualificationGroupName;
@@ -406,10 +429,17 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>审核状态名</p>
+             * <p>The review status. Valid values:</p>
+             * <ul>
+             * <li>INIT: Under review.</li>
+             * <li>NOT_PASS: Review failed. </li>
+             * <li>PASS: Review passed.</li>
+             * <li>NOT_FINISH: Information to be supplemented.</li>
+             * <li>CANCEL: Withdrawn.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
-             * <p>INT</p>
+             * <p>INIT</p>
              */
             public Builder stateName(String stateName) {
                 this.stateName = stateName;
@@ -417,7 +447,11 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>是否自用</p>
+             * <p>The purpose of the qualification application. Valid values:</p>
+             * <ul>
+             * <li><strong>true</strong>: Self-use.</li>
+             * <li><strong>false</strong>: Use by others.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -428,7 +462,7 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>工单ID</p>
+             * <p>The review ticket ID.</p>
              * 
              * <strong>example:</strong>
              * <p>2001****</p>
@@ -524,7 +558,7 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
             } 
 
             /**
-             * List.
+             * <p>The list of data that meets the filter conditions.</p>
              */
             public Builder list(java.util.List<List> list) {
                 this.list = list;
@@ -532,7 +566,10 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
             }
 
             /**
-             * PageNo.
+             * <p>The current page number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder pageNo(Long pageNo) {
                 this.pageNo = pageNo;
@@ -540,7 +577,10 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
             }
 
             /**
-             * PageSize.
+             * <p>The number of entries per page.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>20</p>
              */
             public Builder pageSize(Long pageSize) {
                 this.pageSize = pageSize;
@@ -548,7 +588,10 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
             }
 
             /**
-             * Total.
+             * <p>The total number of entries.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>25</p>
              */
             public Builder total(Long total) {
                 this.total = total;

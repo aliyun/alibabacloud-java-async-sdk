@@ -18,19 +18,13 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class UpgradeToRCSSignatureRequest extends Request {
     @com.aliyun.core.annotation.Query
-    @com.aliyun.core.annotation.NameInMap("BackgroundImage")
-    private String backgroundImage;
-
-    @com.aliyun.core.annotation.Query
-    @com.aliyun.core.annotation.NameInMap("BubbleColor")
-    private String bubbleColor;
-
-    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Category")
+    @com.aliyun.core.annotation.Validation(required = true)
     private Long category;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Description")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String description;
 
     @com.aliyun.core.annotation.Query
@@ -39,6 +33,7 @@ public class UpgradeToRCSSignatureRequest extends Request {
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Logo")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String logo;
 
     @com.aliyun.core.annotation.Query
@@ -67,12 +62,11 @@ public class UpgradeToRCSSignatureRequest extends Request {
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SignName")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String signName;
 
     private UpgradeToRCSSignatureRequest(Builder builder) {
         super(builder);
-        this.backgroundImage = builder.backgroundImage;
-        this.bubbleColor = builder.bubbleColor;
         this.category = builder.category;
         this.description = builder.description;
         this.latitude = builder.latitude;
@@ -97,20 +91,6 @@ public class UpgradeToRCSSignatureRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
-    }
-
-    /**
-     * @return backgroundImage
-     */
-    public String getBackgroundImage() {
-        return this.backgroundImage;
-    }
-
-    /**
-     * @return bubbleColor
-     */
-    public String getBubbleColor() {
-        return this.bubbleColor;
     }
 
     /**
@@ -191,8 +171,6 @@ public class UpgradeToRCSSignatureRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<UpgradeToRCSSignatureRequest, Builder> {
-        private String backgroundImage; 
-        private String bubbleColor; 
         private Long category; 
         private String description; 
         private String latitude; 
@@ -211,8 +189,6 @@ public class UpgradeToRCSSignatureRequest extends Request {
 
         private Builder(UpgradeToRCSSignatureRequest request) {
             super(request);
-            this.backgroundImage = request.backgroundImage;
-            this.bubbleColor = request.bubbleColor;
             this.category = request.category;
             this.description = request.description;
             this.latitude = request.latitude;
@@ -227,34 +203,11 @@ public class UpgradeToRCSSignatureRequest extends Request {
         } 
 
         /**
-         * <p>背景图片ossKey</p>
+         * <p>The industry type number.</p>
+         * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
-         */
-        public Builder backgroundImage(String backgroundImage) {
-            this.putQueryParameter("BackgroundImage", backgroundImage);
-            this.backgroundImage = backgroundImage;
-            return this;
-        }
-
-        /**
-         * <p>气泡颜色</p>
-         * 
-         * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
-         */
-        public Builder bubbleColor(String bubbleColor) {
-            this.putQueryParameter("BubbleColor", bubbleColor);
-            this.bubbleColor = bubbleColor;
-            return this;
-        }
-
-        /**
-         * <p>行业类型</p>
-         * 
-         * <strong>example:</strong>
-         * <p>97</p>
+         * <p>1</p>
          */
         public Builder category(Long category) {
             this.putQueryParameter("Category", category);
@@ -263,10 +216,11 @@ public class UpgradeToRCSSignatureRequest extends Request {
         }
 
         /**
-         * <p>描述信息</p>
+         * <p>The description. Must not contain double quotation marks, backslashes, or emoji.</p>
+         * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Aliyun official Chatbot</p>
          */
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
@@ -275,10 +229,10 @@ public class UpgradeToRCSSignatureRequest extends Request {
         }
 
         /**
-         * <p>纬度</p>
+         * <p>The latitude of the address location. Must be in numeric format with up to three decimal places.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>30.000</p>
          */
         public Builder latitude(String latitude) {
             this.putQueryParameter("Latitude", latitude);
@@ -287,10 +241,8 @@ public class UpgradeToRCSSignatureRequest extends Request {
         }
 
         /**
-         * <p>logo图片ossKey</p>
-         * 
-         * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>The fileKey of the logo image. Obtain this value by uploading the image through the <a href="~~GetOSSInfoForUploadFile~~">GetOSSInfoForUploadFile</a> operation. The logo image must not exceed 50 KB in size and must be 400 × 400 pixels.</p>
+         * <p>This parameter is required.</p>
          */
         public Builder logo(String logo) {
             this.putQueryParameter("Logo", logo);
@@ -299,10 +251,10 @@ public class UpgradeToRCSSignatureRequest extends Request {
         }
 
         /**
-         * <p>经度</p>
+         * <p>The longitude of the address location. Must be in numeric format with up to three decimal places.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>120.000</p>
          */
         public Builder longitude(String longitude) {
             this.putQueryParameter("Longitude", longitude);
@@ -311,10 +263,10 @@ public class UpgradeToRCSSignatureRequest extends Request {
         }
 
         /**
-         * <p>办公地址</p>
+         * <p>The office address. Must not contain square brackets in Chinese or English.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>No.XX, XX Road, Xihu District, Hangzhou</p>
          */
         public Builder officeAddress(String officeAddress) {
             this.putQueryParameter("OfficeAddress", officeAddress);
@@ -323,10 +275,10 @@ public class UpgradeToRCSSignatureRequest extends Request {
         }
 
         /**
-         * <p>服务邮箱</p>
+         * <p>The service email address. Must not contain Chinese characters.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p><a href="mailto:service@example.com">service@example.com</a></p>
          */
         public Builder serviceEmail(String serviceEmail) {
             this.putQueryParameter("ServiceEmail", serviceEmail);
@@ -335,10 +287,10 @@ public class UpgradeToRCSSignatureRequest extends Request {
         }
 
         /**
-         * <p>服务电话</p>
+         * <p>The service phone number. Must not contain Chinese characters.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>400-800-****</p>
          */
         public Builder servicePhone(String servicePhone) {
             this.putQueryParameter("ServicePhone", servicePhone);
@@ -347,10 +299,10 @@ public class UpgradeToRCSSignatureRequest extends Request {
         }
 
         /**
-         * <p>服务条款URL</p>
+         * <p>The URL of the terms of service. Must start with <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p><a href="https://www.example.com/terms">https://www.example.com/terms</a></p>
          */
         public Builder serviceTerms(String serviceTerms) {
             this.putQueryParameter("ServiceTerms", serviceTerms);
@@ -359,10 +311,10 @@ public class UpgradeToRCSSignatureRequest extends Request {
         }
 
         /**
-         * <p>服务官网URL</p>
+         * <p>The URL of the service website. Must start with <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p><a href="https://www.example.com">https://www.example.com</a></p>
          */
         public Builder serviceWebsite(String serviceWebsite) {
             this.putQueryParameter("ServiceWebsite", serviceWebsite);
@@ -371,10 +323,11 @@ public class UpgradeToRCSSignatureRequest extends Request {
         }
 
         /**
-         * <p>签名名称</p>
+         * <p>The signature name. Must be an existing, available SMS signature.</p>
+         * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Alibaba Cloud</p>
          */
         public Builder signName(String signName) {
             this.putQueryParameter("SignName", signName);

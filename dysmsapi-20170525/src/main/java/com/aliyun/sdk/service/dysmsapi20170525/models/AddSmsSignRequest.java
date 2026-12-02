@@ -170,11 +170,24 @@ public class AddSmsSignRequest extends Request {
         }
 
         /**
-         * <p>The description of the signature application. The description cannot exceed 200 characters in length. The description is one of the reference information for signature review. We recommend that you describe the use scenarios of your services in detail, and provide information that can verify the services, such as a website URL, a domain name with an ICP filing, an app download URL, an official account name, or a mini program name. For sign-in scenarios, you must also provide an account and password for tests. A detailed description can improve the review efficiency of signatures and templates.</p>
+         * <p>The description of the SMS signature scenario. The description can be up to 200 characters in length.</p>
+         * <p>The description serves as reference information for signature review. A complete description helps reviewers understand your business scenario and improves review efficiency. Guidelines:</p>
+         * <ul>
+         * <li><p>Provide the use scenario of your launched business.</p>
+         * </li>
+         * <li><p>Provide real-scenario SMS examples that reflect your business scenario.</p>
+         * </li>
+         * <li><p>Provide the content of variable parameters and describe the business scenario and the reason for selecting the variable attribute in detail.</p>
+         * </li>
+         * <li><p>Provide the website link of your actual business, filed domain name address, or app marketplace download link.</p>
+         * </li>
+         * <li><p>For logon scenarios, provide a test account and password.</p>
+         * </li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>This is the abbreviation of our company.</p>
+         * <p>The current SMS signature is used for Double 11 promotional marketing.</p>
          */
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
@@ -201,7 +214,7 @@ public class AddSmsSignRequest extends Request {
         }
 
         /**
-         * <p>The signature files.</p>
+         * <p>The list of signature files.</p>
          * <p>This parameter is required.</p>
          */
         public Builder signFileList(java.util.List<SignFileList> signFileList) {
@@ -211,19 +224,17 @@ public class AddSmsSignRequest extends Request {
         }
 
         /**
-         * <p>The name of the signature.</p>
+         * <p>The signature name. The signature name must comply with the <a href="~~108076#section-0p8-qn8-mmy~~">signature specifications</a>.</p>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>The signature name is not case-sensitive. For example, [Alibaba Cloud Communication] and [alibaba cloud communication] are considered as the same name.</p>
-         * </li>
-         * <li><p>If your verification code signature and general-purpose signature have the same name, the system uses the general-purpose signature to send messages by default.</p>
-         * </li>
+         * <li>Signature names are case-insensitive. For example, <strong>Aliyun Communication</strong> and <strong>aliyun communication</strong> are considered the same name.</li>
+         * <li>If your verification code signature and general-purpose signature have the same name, the system uses the general-purpose signature to send messages by default.</li>
          * </ul>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Aliyun</p>
+         * <p>China Chinese Chinese.</p>
          */
         public Builder signName(String signName) {
             this.putQueryParameter("SignName", signName);
@@ -234,13 +245,17 @@ public class AddSmsSignRequest extends Request {
         /**
          * <p>The source of the signature. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: the full name or abbreviation of an enterprise or institution</li>
-         * <li><strong>1</strong>: the full name or abbreviation of a website that has obtained an ICP filing from the Ministry of Industry and Information Technology (MIIT) of China</li>
-         * <li><strong>2</strong>: the full name or abbreviation of an app</li>
-         * <li><strong>3</strong>: the full name or abbreviation of an official account or mini-program</li>
-         * <li><strong>4</strong>: the full name or abbreviation of an e-commerce store</li>
-         * <li><strong>5</strong>: the full name or abbreviation of a trademark</li>
+         * <li><strong>0</strong>: the full name or abbreviation of an enterprise or public institution.</li>
+         * <li><strong>1</strong>: the full name or abbreviation of a website that has an Chinese Chinese Chinese Chinese filing.</li>
+         * <li><strong>2</strong>: the full name or abbreviation of an app.</li>
+         * <li><strong>3</strong>: the full name or abbreviation of an official account or mini program.</li>
+         * <li><strong>4</strong>: the full name or abbreviation of an e-commerce store.</li>
+         * <li><strong>5</strong>: the full name or abbreviation of a trademark.</li>
          * </ul>
+         * <p>For more information about signature sources, see <a href="https://www.alibabacloud.com/help/en/sms/user-guide/signature-specifications-1#section-xup-k46-yi4">Signature sources</a>.</p>
+         * <blockquote>
+         * <p>This operation does not support applying for signatures whose source is <strong>Testing or Learning</strong> or <strong>Online Trial</strong>. To apply for signatures with these sources, go to the <a href="https://dysms.console.aliyun.com/domestic/text/sign/add/qualification">China Chinese Chinese console</a>.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -330,7 +345,8 @@ public class AddSmsSignRequest extends Request {
             } 
 
             /**
-             * <p>The Base64-encoded string of the qualification document. An image cannot exceed 2 MB in size. In some scenarios, you must upload supporting documents to apply for signatures. For more information, see <a href="https://help.aliyun.com/document_detail/108076.html">SMS signature specifications</a>.</p>
+             * <p>The Base64-encoded string of the qualification certificate file for the signature. The image cannot exceed 2 MB. In some scenarios, you must upload a certificate file when applying for a signature.</p>
+             * <p>For more information, see <a href="https://help.aliyun.com/document_detail/463316.html">File upload specifications</a>.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -342,10 +358,9 @@ public class AddSmsSignRequest extends Request {
             }
 
             /**
-             * <p>The format of the qualification document. You can upload multiple images. Images in JPG, PNG, GIF, or JPEG format are supported.</p>
-             * <p>In some scenarios, you must upload supporting documents to apply for signatures. For more information, see <a href="https://help.aliyun.com/document_detail/108076.html">SMS signature specifications</a>.</p>
+             * <p>The format of the certificate file for the signature. You can upload multiple images. Supported plaintext formats are JPG, PNG, GIF, and JPEG. In some scenarios, you must upload a certificate file when applying for a signature.</p>
              * <blockquote>
-             * <p>If you apply for a signature for other users or if the signature source is the name of an enterprise or public institution, you must upload a certificate and a letter of authorization. For more information, see <a href="https://help.aliyun.com/document_detail/108076.html">Certificate</a> and <a href="https://help.aliyun.com/document_detail/56741.html">Letter of authorization</a>.</p>
+             * <p>If the signature is used by others or the signature source of a user who has completed verify your identity - Individual account is an enterprise or public institution name, you must also upload a certificate file and a delegate authorization letter. For details, see <a href="https://help.aliyun.com/document_detail/108076.html">Certificate files</a> and <a href="https://help.aliyun.com/document_detail/56741.html">Letter of authorization</a>.</p>
              * </blockquote>
              * <p>This parameter is required.</p>
              * 

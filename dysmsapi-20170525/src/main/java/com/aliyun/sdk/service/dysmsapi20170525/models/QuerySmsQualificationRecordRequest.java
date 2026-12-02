@@ -199,10 +199,10 @@ public class QuerySmsQualificationRecordRequest extends Request {
         } 
 
         /**
-         * <p>公司名</p>
+         * <p>The enterprise name.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值</p>
+         * <p>Alibaba Cloud Communication Co., Ltd</p>
          */
         public Builder companyName(String companyName) {
             this.putQueryParameter("CompanyName", companyName);
@@ -211,10 +211,10 @@ public class QuerySmsQualificationRecordRequest extends Request {
         }
 
         /**
-         * <p>法人姓名</p>
+         * <p>The name of the legal representative.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Li Hua</p>
          */
         public Builder legalPersonName(String legalPersonName) {
             this.putQueryParameter("LegalPersonName", legalPersonName);
@@ -232,7 +232,10 @@ public class QuerySmsQualificationRecordRequest extends Request {
         }
 
         /**
-         * PageNo.
+         * <p>The current page number. Default value: 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNo(Long pageNo) {
             this.putQueryParameter("PageNo", pageNo);
@@ -241,7 +244,10 @@ public class QuerySmsQualificationRecordRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries per page. Valid values: <strong>1 to 50</strong>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder pageSize(Long pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -250,10 +256,10 @@ public class QuerySmsQualificationRecordRequest extends Request {
         }
 
         /**
-         * <p>资质组名称</p>
+         * <p>The qualification name.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Alibaba Cloud Communication Co., Ltd. Li Hua</p>
          */
         public Builder qualificationGroupName(String qualificationGroupName) {
             this.putQueryParameter("QualificationGroupName", qualificationGroupName);
@@ -280,10 +286,17 @@ public class QuerySmsQualificationRecordRequest extends Request {
         }
 
         /**
-         * <p>审核状态。INT:审核中FAILED:审核失败,PASSED:审核通过,NOT_FINISH:资料待补充,CANCELED:已撤回</p>
+         * <p>The review status. Valid values:</p>
+         * <ul>
+         * <li>INIT: Under review.</li>
+         * <li>NOT_PASS: Review failed. </li>
+         * <li>PASS: Review passed.</li>
+         * <li>NOT_FINISH: Information to be supplemented.</li>
+         * <li>CANCEL: Withdrawn.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
-         * <p>PASSED</p>
+         * <p>PASS</p>
          */
         public Builder state(String state) {
             this.putQueryParameter("State", state);
@@ -292,7 +305,11 @@ public class QuerySmsQualificationRecordRequest extends Request {
         }
 
         /**
-         * <p>是否自用</p>
+         * <p>The purpose of the qualification application. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: Self-use.</li>
+         * <li><strong>false</strong>: Use by others.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -304,7 +321,7 @@ public class QuerySmsQualificationRecordRequest extends Request {
         }
 
         /**
-         * <p>工单ID</p>
+         * <p>The review ticket ID.</p>
          * 
          * <strong>example:</strong>
          * <p>2001****</p>

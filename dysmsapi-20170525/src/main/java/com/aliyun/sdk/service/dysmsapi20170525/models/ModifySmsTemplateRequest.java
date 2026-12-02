@@ -171,11 +171,19 @@ public class ModifySmsTemplateRequest extends Request {
         }
 
         /**
-         * <p>The description of the message template. It is one of the reference information for template review. The description cannot exceed 100 characters in length.</p>
+         * <p>The application description for the SMS template. The description can be up to 100 characters in length.</p>
+         * <p>This is reference information for template review. A complete application description helps reviewers understand your business scenarios and improves review efficiency. Guidelines:</p>
+         * <ul>
+         * <li>You can provide the usage scenarios of your launched business.</li>
+         * <li>You can provide SMS examples in real scenarios to reflect your business scenarios.</li>
+         * <li>You can provide the parameter passing content of variables to describe the business usage scenarios in detail and explain the reasons for choosing the variable attributes.</li>
+         * <li>You can provide website links, ICP-filed domain names, or app store download links for your actual business.</li>
+         * <li>For logon scenarios, you can provide a test account and password.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Modify the parameters of the template.</p>
+         * <p>Mobile phone registration and logon</p>
          */
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
@@ -202,8 +210,11 @@ public class ModifySmsTemplateRequest extends Request {
         }
 
         /**
-         * <p>The code of the message template.</p>
-         * <p>You can log on to the <a href="https://dysms.console.aliyun.com/dysms.htm">Short Message Service (SMS) console</a>, click <strong>Go China</strong> or <strong>Go Globe</strong> in the left-side navigation pane, and then view the template code on the <strong>Templates</strong> tab. You can also call the <a href="https://help.aliyun.com/document_detail/121208.html">AddSmsTemplate</a> operation to obtain the template code.</p>
+         * <p>The code of the SMS template that failed the review.</p>
+         * <ul>
+         * <li>Call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> API operation to obtain the code of the SMS template that failed the review.</li>
+         * <li>View the code of the SMS template that failed the review on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -216,14 +227,12 @@ public class ModifySmsTemplateRequest extends Request {
         }
 
         /**
-         * <p>The content of the template. The content must be 1 to 500 characters in length.</p>
-         * <blockquote>
-         * <p>When you modify a template, design the template content based on the review comments.</p>
-         * </blockquote>
+         * <p>The template content. The content can be up to 500 characters in length.</p>
+         * <p>The template content and variable content must comply with the <a href="https://help.aliyun.com/document_detail/463161.html">SMS template specifications</a>. Otherwise, the template fails the review. You can also view common template examples on the <a href="https://dysms.console.aliyun.com/domestic/text/template/add">Apply for Template</a> page. Using example templates can improve review efficiency and success rate. For variable specifications, see <a href="https://help.aliyun.com/document_detail/2806243.html">Variable specifications for the TemplateContent parameter</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>You are applying for mobile registration. The verification code is: ${code}, valid for 5 minutes!</p>
+         * <p>You are applying for mobile phone registration. The verification code is: ${code}. It is valid for 5 minutes!</p>
          */
         public Builder templateContent(String templateContent) {
             this.putQueryParameter("TemplateContent", templateContent);
@@ -232,11 +241,11 @@ public class ModifySmsTemplateRequest extends Request {
         }
 
         /**
-         * <p>The name of the template. The name must be 1 to 30 characters in length.</p>
+         * <p>The template name. The name must be 1 to 30 characters in length.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>aliyun verification code</p>
+         * <p>Verification code template</p>
          */
         public Builder templateName(String templateName) {
             this.putQueryParameter("TemplateName", templateName);
@@ -245,17 +254,17 @@ public class ModifySmsTemplateRequest extends Request {
         }
 
         /**
-         * <p>The type of the message. Valid values:</p>
+         * <p>The SMS type. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: verification code</li>
-         * <li><strong>1</strong>: text message</li>
-         * <li><strong>2</strong>: promotional message</li>
-         * <li><strong>3</strong>: message sent to countries or regions outside the Chinese mainland</li>
+         * <li><strong>0</strong>: Verification code.</li>
+         * <li><strong>1</strong>: SMS notification.</li>
+         * <li><strong>2</strong>: Promotional SMS.</li>
+         * <li><strong>3</strong>: International, Hong Kong, Macao, and Taiwan messages.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>0</p>
          */
         public Builder templateType(Integer templateType) {
             this.putQueryParameter("TemplateType", templateType);

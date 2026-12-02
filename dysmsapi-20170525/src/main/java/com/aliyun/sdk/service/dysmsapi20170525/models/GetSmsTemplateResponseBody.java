@@ -53,6 +53,9 @@ public class GetSmsTemplateResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
+    @com.aliyun.core.annotation.NameInMap("SignInfoList")
+    private SignInfoList signInfoList;
+
     @com.aliyun.core.annotation.NameInMap("SignList")
     private SignList signList;
 
@@ -93,6 +96,7 @@ public class GetSmsTemplateResponseBody extends TeaModel {
         this.relatedSignName = builder.relatedSignName;
         this.remark = builder.remark;
         this.requestId = builder.requestId;
+        this.signInfoList = builder.signInfoList;
         this.signList = builder.signList;
         this.templateCode = builder.templateCode;
         this.templateContent = builder.templateContent;
@@ -201,6 +205,13 @@ public class GetSmsTemplateResponseBody extends TeaModel {
     }
 
     /**
+     * @return signInfoList
+     */
+    public SignInfoList getSignInfoList() {
+        return this.signInfoList;
+    }
+
+    /**
      * @return signList
      */
     public SignList getSignList() {
@@ -276,6 +287,7 @@ public class GetSmsTemplateResponseBody extends TeaModel {
         private String relatedSignName; 
         private String remark; 
         private String requestId; 
+        private SignInfoList signInfoList; 
         private SignList signList; 
         private String templateCode; 
         private String templateContent; 
@@ -302,6 +314,7 @@ public class GetSmsTemplateResponseBody extends TeaModel {
             this.relatedSignName = model.relatedSignName;
             this.remark = model.remark;
             this.requestId = model.requestId;
+            this.signInfoList = model.signInfoList;
             this.signList = model.signList;
             this.templateCode = model.templateCode;
             this.templateContent = model.templateContent;
@@ -314,7 +327,7 @@ public class GetSmsTemplateResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Application scenario content.</p>
+         * <p>The Common scenarios content.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://www.aliyun.com/">http://www.aliyun.com/</a></p>
@@ -325,7 +338,7 @@ public class GetSmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Audit information.</p>
+         * <p>The review information.</p>
          */
         public Builder auditInfo(AuditInfo auditInfo) {
             this.auditInfo = auditInfo;
@@ -333,10 +346,10 @@ public class GetSmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request status code.</p>
+         * <p>The status code of the request. Valid values:</p>
          * <ul>
-         * <li>OK indicates a successful request.</li>
-         * <li>For other error codes, please refer to <a href="https://help.aliyun.com/document_detail/101346.html">API Error Codes</a>.</li>
+         * <li>OK: The request is successful.</li>
+         * <li>Other error codes: For more information, see <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -348,7 +361,7 @@ public class GetSmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the SMS template was created.</p>
+         * <p>The time when the message template was created. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-06-03 10:02:34</p>
@@ -359,7 +372,7 @@ public class GetSmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>File information, compatible with signatures created by the <a href="https://help.aliyun.com/zh/sms/developer-reference/api-dysmsapi-2017-05-25-addsmstemplate?spm">AddSmsSign</a> API.</p>
+         * FileUrlList.
          */
         public Builder fileUrlList(FileUrlList fileUrlList) {
             this.fileUrlList = fileUrlList;
@@ -367,11 +380,11 @@ public class GetSmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>International/Hong Kong, Macao, and Taiwan template type. When the <strong>TemplateType</strong> parameter is <strong>3</strong>, this parameter is required for international/Hong Kong, Macao, and Taiwan templates, with values:</p>
+         * <p>The type of the international or Hong Kong, Macao, and Taiwan template. When the <strong>TemplateType</strong> parameter is set to <strong>3</strong>, valid values of this parameter are:</p>
          * <ul>
-         * <li><strong>0</strong>: Verification code.</li>
-         * <li><strong>1</strong>: SMS notification.</li>
-         * <li><strong>2</strong>: Promotional SMS.</li>
+         * <li><strong>0</strong>: SMS notification.</li>
+         * <li><strong>1</strong>: Promotional message.</li>
+         * <li><strong>2</strong>: Verification code.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -383,7 +396,7 @@ public class GetSmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Description of the status code.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -394,7 +407,7 @@ public class GetSmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Additional documentation information, supplementing uploaded business proof files or operational screenshots file list.</p>
+         * MoreDataFileUrlList.
          */
         public Builder moreDataFileUrlList(MoreDataFileUrlList moreDataFileUrlList) {
             this.moreDataFileUrlList = moreDataFileUrlList;
@@ -402,8 +415,8 @@ public class GetSmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Work order number.</p>
-         * <p>This parameter is used by auditors when querying the audit. You need to provide this work order number when requesting expedited review.</p>
+         * <p>The ticket ID.</p>
+         * <p>This parameter is used by reviewers when querying the review. You must provide this ticket ID when requesting an expedited review.</p>
          * 
          * <strong>example:</strong>
          * <p>2003019****</p>
@@ -414,10 +427,10 @@ public class GetSmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The SMS signature associated with the template when applied.</p>
+         * <p>The associated message signature when the template is applied for.</p>
          * 
          * <strong>example:</strong>
-         * <p>阿里云</p>
+         * <p>Alibaba Cloud</p>
          */
         public Builder relatedSignName(String relatedSignName) {
             this.relatedSignName = relatedSignName;
@@ -425,10 +438,10 @@ public class GetSmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Explanation for the SMS template application, which is one of the reference information for template review.</p>
+         * <p>The application description of the message template, which is one of the reference information for template review.</p>
          * 
          * <strong>example:</strong>
-         * <p>申请验证码模板</p>
+         * <p>Apply for a verification code template</p>
          */
         public Builder remark(String remark) {
             this.remark = remark;
@@ -436,13 +449,21 @@ public class GetSmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of this call request, which is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting and issue定位.</p>
+         * <p>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</p>
          * 
          * <strong>example:</strong>
-         * <p>819BE656-D2E0-4858-8B21-B2E47708****</p>
+         * <p>F655A8D5-B967-440B-8683-DAD6FF8DE990</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
+            return this;
+        }
+
+        /**
+         * SignInfoList.
+         */
+        public Builder signInfoList(SignInfoList signInfoList) {
+            this.signInfoList = signInfoList;
             return this;
         }
 
@@ -455,7 +476,7 @@ public class GetSmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>SMS template code.</p>
+         * <p>The code of the message template.</p>
          * 
          * <strong>example:</strong>
          * <p>SMS_20375****</p>
@@ -466,10 +487,10 @@ public class GetSmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Content of the SMS template.</p>
+         * <p>The content of the message template.</p>
          * 
          * <strong>example:</strong>
-         * <p>您正在申请手机注册，验证码为：${code}，5分钟内有效！</p>
+         * <p>You are registering with your mobile phone number. The verification code is: ${code}. It is valid for 5 minutes</p>
          */
         public Builder templateContent(String templateContent) {
             this.templateContent = templateContent;
@@ -477,10 +498,10 @@ public class GetSmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Name of the SMS template.</p>
+         * <p>The name of the message template.</p>
          * 
          * <strong>example:</strong>
-         * <p>验证码</p>
+         * <p>Verification code</p>
          */
         public Builder templateName(String templateName) {
             this.templateName = templateName;
@@ -488,11 +509,11 @@ public class GetSmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Template review status. Return values:</p>
+         * <p>The review status of the template. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: Under review.</li>
          * <li><strong>1</strong>: Approved.</li>
-         * <li><strong>2</strong>: Not approved, with reasons for failure returned. Please refer to <a href="https://help.aliyun.com/zh/sms/user-guide/causes-of-application-failures-and-suggestions?spm=a2c4g.11186623.0.0.41fd339f3bPSCQ">Handling Suggestions for Failed SMS Reviews</a>, invoke the <a href="https://help.aliyun.com/zh/sms/developer-reference/api-dysmsapi-2017-05-25-updatesmstemplate?spm">UpdateSmsTemplate</a> API or modify the SMS template on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</li>
+         * <li><strong>2</strong>: Rejected. The reason for the rejection is returned. Refer to <a href="https://www.alibabacloud.com/help/en/sms/user-guide/causes-of-application-failures-and-suggestions">Suggestions for handling SMS review failures</a>, call the <a href="https://www.alibabacloud.com/help/en/sms/developer-reference/api-dysmsapi-2017-05-25-updatesmstemplate">UpdateSmsTemplate</a> operation, or modify the message template on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</li>
          * <li><strong>10</strong>: Review canceled.</li>
          * </ul>
          * 
@@ -505,11 +526,13 @@ public class GetSmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Template identifier, indicating whether the template is user-defined or system-provided. Values:</p>
+         * <p>The template tag. Valid values:</p>
          * <ul>
-         * <li><p><strong>2</strong>: User-defined template.</p>
+         * <li><p>2: Custom template created by the user.</p>
          * </li>
-         * <li><p><strong>3</strong>: System-provided template.</p>
+         * <li><p>3: Template provided by the system.</p>
+         * </li>
+         * <li><p>4: Test template.</p>
          * </li>
          * </ul>
          * 
@@ -522,15 +545,15 @@ public class GetSmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>SMS type. Values:</p>
+         * <p>The message type. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Verification code.</li>
+         * <li><strong>0</strong>: Verification code used to authenticate.</li>
          * <li><strong>1</strong>: SMS notification.</li>
-         * <li><strong>2</strong>: Promotional SMS.</li>
-         * <li><strong>3</strong>: International/Hong Kong, Macao, and Taiwan messages.</li>
+         * <li><strong>2</strong>: Promotional message.</li>
+         * <li><strong>3</strong>: International or Hong Kong, Macao, and Taiwan message.</li>
          * </ul>
          * <blockquote>
-         * <p>Only enterprise-certified users can apply for promotional SMS and international/Hong Kong, Macao, and Taiwan messages. For details on the differences between personal and enterprise user rights, please refer to <a href="https://help.aliyun.com/zh/sms/user-guide/usage-notes?spm=a2c4g.11186623.0.0.67447f576NJnE8">Usage Notes</a>.</p>
+         * <p>Only users who verify your identity - Enterprise account can apply for promotional messages and international or Hong Kong, Macao, and Taiwan messages. For details about the differences in privileges between individual and enterprise users, see <a href="https://www.alibabacloud.com/help/en/sms/user-guide/usage-notes">Usage notes</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -542,8 +565,8 @@ public class GetSmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Template variable rules.</p>
-         * <p>For detailed rules of template variables, refer to the <a href="https://help.aliyun.com/zh/sms/templaterule-template-variable-parameter-filling-example">Example Document</a>.</p>
+         * <p>The template variable rules.</p>
+         * <p>For more information about the template variable rules, see <a href="https://www.alibabacloud.com/help/en/sms/templaterule-template-variable-parameter-filling-example">Sample document</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;code&quot;:&quot;characterWithNumber&quot;}</p>
@@ -554,7 +577,34 @@ public class GetSmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * VendorAuditStatus.
+         * <p>The audit status of each carrier. This parameter is returned only for digital messages.</p>
+         * <p>The key represents the carrier. Valid values:</p>
+         * <ul>
+         * <li><p>MOBILE_VENDOR: China Mobile.</p>
+         * </li>
+         * <li><p>TELECOM_VENDOR: China Telecom.</p>
+         * </li>
+         * <li><p>UNICOM_VENDOR: China Unicom.</p>
+         * </li>
+         * </ul>
+         * <p>The value represents the audit status. Valid values: </p>
+         * <ul>
+         * <li><p>0: Under review.</p>
+         * </li>
+         * <li><p>1: Approved.</p>
+         * </li>
+         * <li><p>2: Rejected.</p>
+         * </li>
+         * <li><p>15: Invalid.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;MOBILE_VENDOR&quot;: 0,
+         *     &quot;TELCOM_VENDOR&quot;: 0,
+         *     &quot;UNICOM_VENDOR&quot;: 0
+         *   }</p>
          */
         public Builder vendorAuditStatus(java.util.Map<String, ?> vendorAuditStatus) {
             this.vendorAuditStatus = vendorAuditStatus;
@@ -620,7 +670,7 @@ public class GetSmsTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Audit date and time.</p>
+             * <p>The review time. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-06-03 11:20:34</p>
@@ -631,10 +681,10 @@ public class GetSmsTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Reasons for failed audit.</p>
+             * <p>The reason for the review rejection.</p>
              * 
              * <strong>example:</strong>
-             * <p>模板内容中包含错别字。</p>
+             * <p>The template content contains typos</p>
              */
             public Builder rejectInfo(String rejectInfo) {
                 this.rejectInfo = rejectInfo;
@@ -751,6 +801,177 @@ public class GetSmsTemplateResponseBody extends TeaModel {
 
             public MoreDataFileUrlList build() {
                 return new MoreDataFileUrlList(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetSmsTemplateResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetSmsTemplateResponseBody</p>
+     */
+    public static class SignInfoListSignInfoList extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("SaleSkuCode")
+        private String saleSkuCode;
+
+        @com.aliyun.core.annotation.NameInMap("SignName")
+        private String signName;
+
+        @com.aliyun.core.annotation.NameInMap("SkuName")
+        private String skuName;
+
+        @com.aliyun.core.annotation.NameInMap("SkuStatus")
+        private Integer skuStatus;
+
+        private SignInfoListSignInfoList(Builder builder) {
+            this.saleSkuCode = builder.saleSkuCode;
+            this.signName = builder.signName;
+            this.skuName = builder.skuName;
+            this.skuStatus = builder.skuStatus;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static SignInfoListSignInfoList create() {
+            return builder().build();
+        }
+
+        /**
+         * @return saleSkuCode
+         */
+        public String getSaleSkuCode() {
+            return this.saleSkuCode;
+        }
+
+        /**
+         * @return signName
+         */
+        public String getSignName() {
+            return this.signName;
+        }
+
+        /**
+         * @return skuName
+         */
+        public String getSkuName() {
+            return this.skuName;
+        }
+
+        /**
+         * @return skuStatus
+         */
+        public Integer getSkuStatus() {
+            return this.skuStatus;
+        }
+
+        public static final class Builder {
+            private String saleSkuCode; 
+            private String signName; 
+            private String skuName; 
+            private Integer skuStatus; 
+
+            private Builder() {
+            } 
+
+            private Builder(SignInfoListSignInfoList model) {
+                this.saleSkuCode = model.saleSkuCode;
+                this.signName = model.signName;
+                this.skuName = model.skuName;
+                this.skuStatus = model.skuStatus;
+            } 
+
+            /**
+             * SaleSkuCode.
+             */
+            public Builder saleSkuCode(String saleSkuCode) {
+                this.saleSkuCode = saleSkuCode;
+                return this;
+            }
+
+            /**
+             * SignName.
+             */
+            public Builder signName(String signName) {
+                this.signName = signName;
+                return this;
+            }
+
+            /**
+             * SkuName.
+             */
+            public Builder skuName(String skuName) {
+                this.skuName = skuName;
+                return this;
+            }
+
+            /**
+             * SkuStatus.
+             */
+            public Builder skuStatus(Integer skuStatus) {
+                this.skuStatus = skuStatus;
+                return this;
+            }
+
+            public SignInfoListSignInfoList build() {
+                return new SignInfoListSignInfoList(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetSmsTemplateResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetSmsTemplateResponseBody</p>
+     */
+    public static class SignInfoList extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("SignInfoList")
+        private java.util.List<SignInfoListSignInfoList> signInfoList;
+
+        private SignInfoList(Builder builder) {
+            this.signInfoList = builder.signInfoList;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static SignInfoList create() {
+            return builder().build();
+        }
+
+        /**
+         * @return signInfoList
+         */
+        public java.util.List<SignInfoListSignInfoList> getSignInfoList() {
+            return this.signInfoList;
+        }
+
+        public static final class Builder {
+            private java.util.List<SignInfoListSignInfoList> signInfoList; 
+
+            private Builder() {
+            } 
+
+            private Builder(SignInfoList model) {
+                this.signInfoList = model.signInfoList;
+            } 
+
+            /**
+             * SignInfoList.
+             */
+            public Builder signInfoList(java.util.List<SignInfoListSignInfoList> signInfoList) {
+                this.signInfoList = signInfoList;
+                return this;
+            }
+
+            public SignInfoList build() {
+                return new SignInfoList(this);
             } 
 
         } 

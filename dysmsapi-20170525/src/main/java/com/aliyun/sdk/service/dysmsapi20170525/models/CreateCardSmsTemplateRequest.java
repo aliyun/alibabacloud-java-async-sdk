@@ -103,20 +103,21 @@ public class CreateCardSmsTemplateRequest extends Request {
         } 
 
         /**
-         * <p>The mobile phone manufacturer. Valid values:</p>
+         * <p>The manufacturers to which the template is submitted. Valid values:</p>
          * <ul>
-         * <li><strong>HuaWei</strong>: HUAWEI</li>
-         * <li><strong>XiaoMi</strong>: Xiaomi</li>
-         * <li><strong>OPPO</strong>: OPPO</li>
-         * <li><strong>VIVO</strong>: vivo</li>
-         * <li><strong>MEIZU</strong>: MEIZU</li>
+         * <li><strong>HuaWei</strong>: Huawei.</li>
+         * <li><strong>XiaoMi</strong>: Xiaomi.</li>
+         * <li><strong>OPPO</strong>: OPPO.</li>
+         * <li><strong>VIVO</strong>: VIVO.</li>
+         * <li><strong>MEIZU</strong>: Meizu.</li>
+         * <li><strong>HONOR</strong>: Honor.</li>
          * </ul>
          * <blockquote>
-         * <p>If this parameter is not specified, the system automatically specifies a supported mobile phone manufacturer.</p>
+         * <p>If this parameter is not specified, the system automatically matches the mobile phone manufacturers that support the template.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>XiaoMi</p>
+         * <p>[&quot;HuaWei&quot;,&quot;XiaoMi&quot;]</p>
          */
         public Builder factorys(String factorys) {
             this.putQueryParameter("Factorys", factorys);
@@ -125,10 +126,10 @@ public class CreateCardSmsTemplateRequest extends Request {
         }
 
         /**
-         * <p>The description of the message template.</p>
+         * <p>The description of the uploaded template.</p>
          * 
          * <strong>example:</strong>
-         * <p>Image and Text Template</p>
+         * <p>Image-text template.</p>
          */
         public Builder memo(String memo) {
             this.putQueryParameter("Memo", memo);
@@ -137,21 +138,19 @@ public class CreateCardSmsTemplateRequest extends Request {
         }
 
         /**
-         * <p>The content of the card message template.</p>
+         * <p>The content of the card SMS template.</p>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>For information about fields such as Template, ExtendInfo, TemplateContent, TmpCard, and Action, see <a href="https://help.aliyun.com/document_detail/434929.html">Parameters of card message templates</a>.</p>
-         * </li>
-         * <li><p>Message template content varies based on the template type. For more information, see <a href="https://help.aliyun.com/document_detail/435361.html">Sample message templates</a>.</p>
-         * </li>
+         * <li>For descriptions of fields such as Template, ExtendInfo, TemplateContent, TmpCard, and Action, see <a href="https://help.aliyun.com/document_detail/434929.html">Card SMS template parameter field descriptions</a>.</li>
+         * <li>The content structure varies depending on the type of card SMS template. For more information, see <a href="https://help.aliyun.com/document_detail/435361.html">Card SMS template examples</a>.</li>
          * </ul>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>{
          *        &quot;extendInfo&quot;:{
-         *               &quot;scene&quot;:&quot;HMOVM&quot;,
+         *               &quot;scene&quot;:&quot;HMOVM image-text&quot;,
          *               &quot;purpose&quot;:&quot;2&quot;,
          *               &quot;userExt&quot;:{
          *                      &quot;outId&quot;:&quot;1234554321&quot;
@@ -168,7 +167,7 @@ public class CreateCardSmsTemplateRequest extends Request {
          *                                           &quot;actionType&quot;:&quot;OPEN_APP&quot;,
          *                                           &quot;action&quot;:{
          *                                                  &quot;target&quot;:&quot;<a href="https://s.tb.cn/c.KxzZ">https://s.tb.cn/c.KxzZ</a>&quot;,
-         *                                                  &quot;merchantName&quot;:&quot;test-template&quot;,
+         *                                                  &quot;merchantName&quot;:&quot;Test-Image-text template&quot;,
          *                                                  &quot;packageName&quot;:[
          *                                                         &quot;com.taobao.taobao&quot;],
          *                                                  &quot;floorUrl&quot;:&quot;<a href="https://s.tb.cn/c.KxzZ">https://s.tb.cn/c.KxzZ</a>&quot;
@@ -177,30 +176,31 @@ public class CreateCardSmsTemplateRequest extends Request {
          *                                    },
          *                                    {
          *                                           &quot;type&quot;:&quot;TEXT&quot;,
-         *                                           &quot;content&quot;:&quot;this is a test msg.&quot;,
+         *                                           &quot;content&quot;:&quot;Test- BENZ AMG 2020 Test Drive Invitation&quot;,
          *                                           &quot;isTextTitle&quot;:true,
          *                                           &quot;positionNumber&quot;:2
          *                                    },
          *                                    {
          *                                           &quot;type&quot;:&quot;TEXT&quot;,
-         *                                           &quot;content&quot;:&quot;Promotional information&quot;,
+         *                                           &quot;content&quot;:&quot;Test-Mercedes-Benz, innovation and passion never die. As an automobile XXXX&quot;,
          *                                           &quot;isTextTitle&quot;:false,
          *                                           &quot;positionNumber&quot;:3
          *                                    },
          *                                    {
          *                                           &quot;type&quot;:&quot;BUTTON&quot;,
-         *                                           &quot;content&quot;:&quot;Promotional information,&quot;,
+         *                                           &quot;content&quot;:&quot;Book a test drive&quot;,
          *                                           &quot;actionType&quot;:&quot;OPEN_BROWSER&quot;,
          *                                           &quot;action&quot;:{
-         *                                                  &quot;target&quot;:&quot;<a href="https://www.aliyun.com">https://www.aliyun.com</a>&quot;,
-         *                                                  &quot;merchantName&quot;:&quot;Currently on the Alibaba Cloud official website.&quot;
+         *                                                  &quot;target&quot;:&quot;<a href="https://www.mercedes-benz.com.cn">https://www.mercedes-benz.com.cn</a>&quot;,
+         *                                                  &quot;merchantName&quot;:&quot;Test-Redirecting to Mercedes-Benz&quot;
          * },
          *                                           &quot;positionNumber&quot;:4
          *                                    }]
          *                      }]
          *        },
-         *        &quot;cardSignName&quot;:&quot;aliyun&quot;,
-         *        &quot;cardType&quot;:5
+         *        &quot;cardSignName&quot;:&quot;Alibaba Cloud&quot;,
+         *        &quot;cardType&quot;:5,
+         *        &quot;companyName&quot;: &quot;Company name&quot;
          * }</p>
          */
         public Builder template(java.util.Map<String, ?> template) {
@@ -211,11 +211,11 @@ public class CreateCardSmsTemplateRequest extends Request {
         }
 
         /**
-         * <p>The name of the card message template.</p>
+         * <p>The name of the card SMS template.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Aliyun Image and Text Template</p>
+         * <p>Alibaba Cloud image-text template.</p>
          */
         public Builder templateName(String templateName) {
             this.putQueryParameter("TemplateName", templateName);

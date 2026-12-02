@@ -371,7 +371,10 @@ public class UpdateSmsQualificationRequest extends Request {
         } 
 
         /**
-         * <p>经办人身份证有效期，格式示例2023-01-01~2033-01-01</p>
+         * <p>The validity period of the administrator&quot;s ID card. Format: YYYY-MM-DD~YYYY-MM-DD.</p>
+         * <blockquote>
+         * <p>If the ID card has a long-term validity period, you can set the end date to 2099-12-31.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>2023-01-01~2033-01-01</p>
@@ -383,7 +386,11 @@ public class UpdateSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>经办人身份证照片国徽面</p>
+         * <p>The front photo of the administrator&quot;s ID card (the side with the national emblem). Only JPG, PNG, GIF, and JPEG formats are supported. The image size cannot exceed 5 MB. Specify the file path of the image uploaded to OSS. The file name cannot contain Chinese characters or special characters. For more information about the upload operation, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload objects to OSS</a>.</p>
+         * <blockquote>
+         * <p>Notice: 
+         * Color originals of the certificate do not require a seal. If you upload a photocopy or a black-and-white photo, you must affix the official red seal of the enterprise on the photocopy and upload a photo of it.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>123456/111.png</p>
@@ -395,7 +402,7 @@ public class UpdateSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>经办人身份证号码</p>
+         * <p>The ID card number of the administrator.</p>
          * 
          * <strong>example:</strong>
          * <p>511391********5123</p>
@@ -407,7 +414,11 @@ public class UpdateSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>经办人身份证照片人像面</p>
+         * <p>The back photo of the administrator&quot;s ID card (the side with the portrait). Only JPG, PNG, GIF, and JPEG formats are supported. The image size cannot exceed 5 MB. Specify the file path of the image uploaded to OSS. The file name cannot contain Chinese characters or special characters. For more information about the upload operation, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload objects to OSS</a>.</p>
+         * <blockquote>
+         * <p>Notice: 
+         * Color originals of the certificate do not require a seal. If you upload a photocopy or a black-and-white photo, you must affix the official red seal of the enterprise on the photocopy and upload a photo of it.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>123456/111.png</p>
@@ -419,7 +430,15 @@ public class UpdateSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>管理员身份证类型。identityCard:中国居民身份证;passport:护照;homeReturnPermit:港澳居民来往内地通行证;TaiwanCompatriotPermit:台湾居民来往大陆通行证;residencePermit:港澳台居民居住证&quot;;other:其他</p>
+         * <p>The ID card type of the administrator. Valid values:</p>
+         * <ul>
+         * <li>identityCard: Resident identity card.</li>
+         * <li>passport: Passport.</li>
+         * <li>homeReturnPermit: Mainland Travel Permit for Hong Kong and Macao Residents.</li>
+         * <li>TaiwanCompatriotPermit: Mainland Travel Permit for Taiwan Residents.</li>
+         * <li>residencePermit: Residence Permit for Hong Kong, Macao, and Taiwan Residents.</li>
+         * <li>other: Other.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>identityCard</p>
@@ -431,10 +450,13 @@ public class UpdateSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>经办人姓名</p>
+         * <p>The name of the administrator.</p>
+         * <blockquote>
+         * <p>The administrator (also known as the handler) refers to the person who logs on to the Alibaba Cloud account and manages the SMS business. This is typically the operations personnel who manages the qualifications, signatures, and templates under the Alibaba Cloud account, sends SMS messages, and can receive verification codes on their mobile phone. The administrator is not necessarily the account administrator of the Alibaba Cloud account, and the administrator can be the same person as the legal representative of the enterprise.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>示例值</p>
+         * <p>Li Hua</p>
          */
         public Builder adminName(String adminName) {
             this.putQueryParameter("AdminName", adminName);
@@ -443,7 +465,7 @@ public class UpdateSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>经办人手机号码</p>
+         * <p>The mobile phone number of the administrator. Format: a mobile phone number with the +, +86, 0086, or 86 prefix, or without any prefix, such as 1390000****.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -456,7 +478,7 @@ public class UpdateSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>企业证件信息</p>
+         * <p>The enterprise business certificate information. This parameter is required when the purpose of the qualification to be modified is for third-party use.</p>
          */
         public Builder businessLicensePics(java.util.List<BusinessLicensePics> businessLicensePics) {
             String businessLicensePicsShrink = shrink(businessLicensePics, "BusinessLicensePics", "json");
@@ -466,7 +488,10 @@ public class UpdateSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>企业营业时间开始和结束字符串，格式示例2023-01-01~2033-01-01</p>
+         * <p>The validity period of the business certificate. Format: YYYY-MM-DD~YYYY-MM-DD.</p>
+         * <blockquote>
+         * <p>If the certificate has a long-term validity period, you can set the end date to 2099-12-31.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>2023-01-01~2033-01-01</p>
@@ -478,7 +503,10 @@ public class UpdateSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>手机号验证码</p>
+         * <p>The mobile phone verification code. Call the <a href="~~RequiredPhoneCode~~">RequiredPhoneCode</a> operation and pass in the <strong>administrator mobile phone number</strong>, and then enter the received SMS verification code here.</p>
+         * <blockquote>
+         * <p>You can use <a href="~~ValidPhoneCode~~">ValidPhoneCode</a> to verify whether the SMS verification code is correct before passing it in.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -491,10 +519,10 @@ public class UpdateSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>公司名称</p>
+         * <p>The enterprise name. Supported symbols include the middle dot (·), Chinese brackets (【】 and （）), English parentheses (()), and spaces. The name cannot contain other symbols or consist only of digits. The maximum length is 150 characters.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>Alibaba Cloud Communications Co., Ltd</p>
          */
         public Builder companyName(String companyName) {
             this.putQueryParameter("CompanyName", companyName);
@@ -503,7 +531,7 @@ public class UpdateSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>法人身份证号码</p>
+         * <p>The ID card number of the legal representative.</p>
          * 
          * <strong>example:</strong>
          * <p>511391********5123</p>
@@ -515,7 +543,15 @@ public class UpdateSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>法人身份证类型。identityCard:中国居民身份证;passport:护照;homeReturnPermit:港澳居民来往内地通行证;TaiwanCompatriotPermit:台湾居民来往大陆通行证;residencePermit:港澳台居民居住证&quot;;other:其他</p>
+         * <p>The ID card type of the legal representative. Valid values:</p>
+         * <ul>
+         * <li>identityCard: Resident identity card.</li>
+         * <li>passport: Passport.</li>
+         * <li>homeReturnPermit: Mainland Travel Permit for Hong Kong and Macao Residents.</li>
+         * <li>TaiwanCompatriotPermit: Mainland Travel Permit for Taiwan Residents.</li>
+         * <li>residencePermit: Residence Permit for Hong Kong, Macao, and Taiwan Residents.</li>
+         * <li>other: Other.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>identityCard</p>
@@ -527,7 +563,10 @@ public class UpdateSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>法人身份证照片人像面</p>
+         * <p>The back photo of the legal representative&quot;s ID card (the side with the portrait). Only JPG, PNG, GIF, and JPEG formats are supported. The image size cannot exceed 5 MB. Specify the file path of the image uploaded to OSS. The file name cannot contain Chinese characters or special characters. For more information about the upload operation, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload objects to OSS</a>.</p>
+         * <blockquote>
+         * <p>The system verifies the information based on the legal representative&quot;s name and ID card number that you provide. If the verification fails, you must upload the photo of the legal representative&quot;s ID card.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>123456/111.png</p>
@@ -539,7 +578,10 @@ public class UpdateSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>法人身份证有效期，格式示例2023-01-01~2033-01-01</p>
+         * <p>The validity period of the legal representative&quot;s ID card. Format: YYYY-MM-DD~YYYY-MM-DD.</p>
+         * <blockquote>
+         * <p>If the ID card has a long-term validity period, you can set the end date to 2099-12-31.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>2023-01-01~2033-01-01</p>
@@ -551,7 +593,10 @@ public class UpdateSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>法人身份照片证国徽面</p>
+         * <p>The front photo of the legal representative&quot;s ID card (the side with the national emblem). Only JPG, PNG, GIF, and JPEG formats are supported. The image size cannot exceed 5 MB. Specify the file path of the image uploaded to OSS. The file name cannot contain Chinese characters or special characters. For more information about the upload operation, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload objects to OSS</a>.</p>
+         * <blockquote>
+         * <p>The system verifies the information based on the legal representative&quot;s name and ID card number that you provide. If the verification fails, you must upload the photo of the legal representative&quot;s ID card.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>123456/111.png</p>
@@ -563,10 +608,16 @@ public class UpdateSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>法人姓名</p>
+         * <p>The name of the legal representative.</p>
+         * <blockquote>
+         * <ul>
+         * <li>If the organization certificate does not contain information about the legal representative but contains information about the person in charge or chief representative, prepare the ID card photo of the corresponding person in charge or chief representative on the certificate.</li>
+         * <li>If the organization certificate does not contain information about the legal representative or any person in charge, prepare the name and ID card photo of the primary person in charge of the business.</li>
+         * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Li Hua</p>
          */
         public Builder legalPersonName(String legalPersonName) {
             this.putQueryParameter("LegalPersonName", legalPersonName);
@@ -575,7 +626,7 @@ public class UpdateSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>工单ID</p>
+         * <p>The review order ID. You can obtain the qualifications and their corresponding review order IDs under the current account by <a href="~~QuerySmsQualificationRecord~~">querying the qualification list</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -588,7 +639,7 @@ public class UpdateSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>更多资料</p>
+         * <p>The additional materials. If you have other supporting documents, remark materials, or photos, you can upload them here.</p>
          */
         public Builder otherFiles(java.util.List<OtherFiles> otherFiles) {
             String otherFilesShrink = shrink(otherFiles, "OtherFiles", "json");
@@ -607,7 +658,7 @@ public class UpdateSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>资质组ID</p>
+         * <p>The qualification ID, which is the ID returned when you <a href="~~SubmitSmsQualification~~">apply for an SMS qualification</a>. You can obtain the qualification IDs under the current account by <a href="~~QuerySmsQualificationRecord~~">querying the qualification list</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -697,7 +748,11 @@ public class UpdateSmsQualificationRequest extends Request {
             } 
 
             /**
-             * <p>证件图片标识的osskey</p>
+             * <p>The business certificate image. Only JPG, PNG, GIF, and JPEG formats are supported. The image size cannot exceed 5 MB. Specify the file path of the image uploaded to OSS. The file name cannot contain Chinese characters or special characters. For more information about the upload operation, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload objects to OSS</a>.</p>
+             * <blockquote>
+             * <p>Notice: 
+             * Color originals of the certificate do not require a seal. If you upload a photocopy or a black-and-white photo, you must affix the official red seal of the enterprise on the photocopy and upload a photo of it.</p>
+             * </blockquote>
              * 
              * <strong>example:</strong>
              * <p>123456/111.png</p>
@@ -708,7 +763,14 @@ public class UpdateSmsQualificationRequest extends Request {
             }
 
             /**
-             * <p>企业证件类型，businessLicense:营业执照;organizationCodeLicense:组织机构代码证;taxRegistrationLicense:税务登记证;socialCreditLicense:社会信用代码证书;newStyleBusinessLicense:三证合一;signLegalLicense:签名归属方的事业单位法人证书;otherLicense:其他类型执照证书</p>
+             * <p>The business certificate type. Valid values:</p>
+             * <ul>
+             * <li>socialCreditLicense: Social credit code certificate.</li>
+             * <li>businessLicense: Enterprise business license.</li>
+             * <li>signLegalLicense: Legal person certificate of a public institution.</li>
+             * <li>otherLicense: Other.</li>
+             * </ul>
+             * <p>Upload one of the preceding certificates. The certificate must contain the enterprise name, unified social credit code, and certificate validity period.</p>
              * 
              * <strong>example:</strong>
              * <p>businessLicense</p>
@@ -765,7 +827,7 @@ public class UpdateSmsQualificationRequest extends Request {
             } 
 
             /**
-             * <p>证件图片标识的osskey</p>
+             * <p>The additional material file. Only PNG, JPG, JPEG, DOC, DOCX, and PDF formats are supported. The file size cannot exceed 5 MB. Specify the file path of the file uploaded to OSS. The file name cannot contain Chinese characters or special characters. For more information about the upload operation, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload objects to OSS</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>123456/111.png</p>

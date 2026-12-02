@@ -119,7 +119,10 @@ public class QuerySmsTrademarkResponseBody extends TeaModel {
         } 
 
         /**
-         * AccessDeniedDetail.
+         * <p>The details about the access denial.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>None</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -127,7 +130,14 @@ public class QuerySmsTrademarkResponseBody extends TeaModel {
         }
 
         /**
-         * Code.
+         * <p>The request status code.</p>
+         * <ul>
+         * <li>OK indicates that the request was successful.</li>
+         * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>OK</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -135,7 +145,7 @@ public class QuerySmsTrademarkResponseBody extends TeaModel {
         }
 
         /**
-         * Data.
+         * <p>The list of trademark details.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -143,7 +153,10 @@ public class QuerySmsTrademarkResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The description of the status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OK</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -151,7 +164,10 @@ public class QuerySmsTrademarkResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>569E9DBD-23FF-1785-99AD-E4B23608C104</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +175,14 @@ public class QuerySmsTrademarkResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the call was successful. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: The call was successful.</li>
+         * <li><strong>false</strong>: The call failed.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -290,10 +313,10 @@ public class QuerySmsTrademarkResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>申请人名称</p>
+             * <p>The applicant name.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值</p>
+             * <p>Alibaba Cloud</p>
              */
             public Builder trademarkApplicantName(String trademarkApplicantName) {
                 this.trademarkApplicantName = trademarkApplicantName;
@@ -301,7 +324,7 @@ public class QuerySmsTrademarkResponseBody extends TeaModel {
             }
 
             /**
-             * <p>专用权生失效日期</p>
+             * <p>The effective and expiration date of the exclusive right, in the format of YYYY-MM-DD~YYYY-MM-DD.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-11-01~2025-12-19</p>
@@ -312,7 +335,7 @@ public class QuerySmsTrademarkResponseBody extends TeaModel {
             }
 
             /**
-             * <p>商标材料id</p>
+             * <p>The trademark material ID.</p>
              * 
              * <strong>example:</strong>
              * <p>10000*******</p>
@@ -323,10 +346,10 @@ public class QuerySmsTrademarkResponseBody extends TeaModel {
             }
 
             /**
-             * <p>商标名称</p>
+             * <p>The trademark name.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值</p>
+             * <p>SampleTrademark</p>
              */
             public Builder trademarkName(String trademarkName) {
                 this.trademarkName = trademarkName;
@@ -334,7 +357,7 @@ public class QuerySmsTrademarkResponseBody extends TeaModel {
             }
 
             /**
-             * <p>商标截图Osskey（给签名传工单用）</p>
+             * <p>The image fileKey returned by OSS for the trademark screenshot.</p>
              * 
              * <strong>example:</strong>
              * <p>100000*<strong><strong>802/afdebd46-</strong></strong>-46e4-899d-b4375826c898_mhk9oz0p_1762****31542.png</p>
@@ -345,7 +368,7 @@ public class QuerySmsTrademarkResponseBody extends TeaModel {
             }
 
             /**
-             * <p>商标截图url地址</p>
+             * <p>The URL of the trademark screenshot.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://alicom-fc-media.oss-cn-zhangjiakou.aliyuncs.com/100000****50802/afde****-496d-46e4-899d-b43758****8_mhk9oz0p_176224****542.png?Expires=1762****6&OSSAccessKeyId=bypFN****73PsLI&Signature=BygI9X****h7%2FXmFIo****FB2c%3D">https://alicom-fc-media.oss-cn-zhangjiakou.aliyuncs.com/100000****50802/afde****-496d-46e4-899d-b43758****8_mhk9oz0p_176224****542.png?Expires=1762****6&amp;OSSAccessKeyId=bypFN****73PsLI&amp;Signature=BygI9X****h7%2FXmFIo****FB2c%3D</a></p>
@@ -356,7 +379,7 @@ public class QuerySmsTrademarkResponseBody extends TeaModel {
             }
 
             /**
-             * <p>商标注册号</p>
+             * <p>The trademark registration number.</p>
              * 
              * <strong>example:</strong>
              * <p>1234</p>

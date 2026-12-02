@@ -155,7 +155,11 @@ public class CreateDigitalSmsTemplateRequest extends Request {
         }
 
         /**
+         * <p>The application description for the SMS template. Describe your business scenarios in the description.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Required for *** business</p>
          */
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
@@ -182,7 +186,10 @@ public class CreateDigitalSmsTemplateRequest extends Request {
         }
 
         /**
-         * SignName.
+         * <p>The signature.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Signature</p>
          */
         public Builder signName(String signName) {
             this.putQueryParameter("SignName", signName);
@@ -191,6 +198,7 @@ public class CreateDigitalSmsTemplateRequest extends Request {
         }
 
         /**
+         * <p>The content array of the SMS template.</p>
          * <p>This parameter is required.</p>
          */
         public Builder templateContents(java.util.List<TemplateContents> templateContents) {
@@ -200,7 +208,11 @@ public class CreateDigitalSmsTemplateRequest extends Request {
         }
 
         /**
+         * <p>The name of the template. The name cannot exceed 20 characters in length.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>****Template</p>
          */
         public Builder templateName(String templateName) {
             this.putQueryParameter("TemplateName", templateName);
@@ -294,7 +306,10 @@ public class CreateDigitalSmsTemplateRequest extends Request {
             } 
 
             /**
-             * FileContents.
+             * <p>The Base64-encoded content of the file. Convert the binary array of the file to Base64 by using the UTF-8 encoding format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>String</p>
              */
             public Builder fileContents(String fileContents) {
                 this.fileContents = fileContents;
@@ -302,7 +317,10 @@ public class CreateDigitalSmsTemplateRequest extends Request {
             }
 
             /**
-             * FileName.
+             * <p>The name of the file. Do not include the file name extension.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>file-1</p>
              */
             public Builder fileName(String fileName) {
                 this.fileName = fileName;
@@ -310,7 +328,10 @@ public class CreateDigitalSmsTemplateRequest extends Request {
             }
 
             /**
-             * FileSize.
+             * <p>The size of the file. Unit: bytes.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1840901</p>
              */
             public Builder fileSize(Integer fileSize) {
                 this.fileSize = fileSize;
@@ -318,7 +339,10 @@ public class CreateDigitalSmsTemplateRequest extends Request {
             }
 
             /**
-             * FileSuffix.
+             * <p>The file name extension. Text content must be in TXT format. Images support GIF, JPG, and PNG formats. Audio files support the MP3 format. Video files support the MP4 format. Only one video file can be uploaded.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>txt</p>
              */
             public Builder fileSuffix(String fileSuffix) {
                 this.fileSuffix = fileSuffix;

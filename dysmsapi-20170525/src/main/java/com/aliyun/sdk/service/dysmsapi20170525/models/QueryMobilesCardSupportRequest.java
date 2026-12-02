@@ -90,7 +90,14 @@ public class QueryMobilesCardSupportRequest extends Request {
         } 
 
         /**
-         * EncryptType.
+         * <p>The encryption method for phone numbers. Valid values:</p>
+         * <ul>
+         * <li>SHA1: SHA1 encryption.</li>
+         * <li>NORMAL: No encryption. Phone numbers are transmitted in plaintext.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>NORMAL</p>
          */
         public Builder encryptType(String encryptType) {
             this.putQueryParameter("EncryptType", encryptType);
@@ -99,7 +106,7 @@ public class QueryMobilesCardSupportRequest extends Request {
         }
 
         /**
-         * <p>The list of mobile phone numbers.</p>
+         * <p>The list of phone numbers.</p>
          * <p>This parameter is required.</p>
          */
         public Builder mobiles(java.util.List<java.util.Map<String, ?>> mobiles) {
@@ -110,14 +117,14 @@ public class QueryMobilesCardSupportRequest extends Request {
         }
 
         /**
-         * <p>The code of the message template. You can view the template code in the <strong>Template Code</strong> column on the <strong>Templates</strong> tab of the <strong>Go China</strong> page in the Alibaba Cloud SMS console.</p>
+         * <p>The code of the card SMS template. You can view the code on the China Mainland Message &gt; <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page in the console.</p>
          * <blockquote>
-         * <p>Make sure that the message template has been approved.</p>
+         * <p>The template must be a card SMS template that has been added and approved.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>CARD_SMS_0000</p>
+         * <p>CARD_SMS_2****</p>
          */
         public Builder templateCode(String templateCode) {
             this.putQueryParameter("TemplateCode", templateCode);

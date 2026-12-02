@@ -93,10 +93,10 @@ public class QueryShortUrlResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response code.</p>
+         * <p>The request status code.</p>
          * <ul>
-         * <li>If OK is returned, the request is successful.</li>
-         * <li>Other values indicate that the request fails. For more information, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
+         * <li>OK indicates that the request was successful.</li>
+         * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class QueryShortUrlResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -274,7 +274,7 @@ public class QueryShortUrlResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the short URL was created.</p>
+             * <p>The time when the short URL was created in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2019-01-08 16:44:13</p>
@@ -285,7 +285,7 @@ public class QueryShortUrlResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the short URL expires.</p>
+             * <p>The expiration time of the short URL in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2019-01-22 11:21:11</p>
@@ -296,7 +296,7 @@ public class QueryShortUrlResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The PV.</p>
+             * <p>The page view (PV) data of the short URL.</p>
              * 
              * <strong>example:</strong>
              * <p>300</p>
@@ -321,7 +321,7 @@ public class QueryShortUrlResponseBody extends TeaModel {
              * <p>The service name of the short URL.</p>
              * 
              * <strong>example:</strong>
-             * <p>The Alibaba Cloud Short Link service.</p>
+             * <p>Alibaba short URL test</p>
              */
             public Builder shortUrlName(String shortUrlName) {
                 this.shortUrlName = shortUrlName;
@@ -331,10 +331,10 @@ public class QueryShortUrlResponseBody extends TeaModel {
             /**
              * <p>The status of the short URL. Valid values:</p>
              * <ul>
-             * <li><strong>expired</strong></li>
-             * <li><strong>effective</strong></li>
-             * <li><strong>audit</strong></li>
-             * <li><strong>reject</strong></li>
+             * <li><strong>expired</strong>: Expired.</li>
+             * <li><strong>effective</strong>: Active.</li>
+             * <li><strong>audit</strong>: Under review.</li>
+             * <li><strong>reject</strong>: Rejected.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -346,7 +346,7 @@ public class QueryShortUrlResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source address.</p>
+             * <p>The original URL.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://www.****.com/product/sms">https://www.****.com/product/sms</a></p>
@@ -357,7 +357,7 @@ public class QueryShortUrlResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The UV.</p>
+             * <p>The unique visitor (UV) data of the short URL.</p>
              * 
              * <strong>example:</strong>
              * <p>23</p>

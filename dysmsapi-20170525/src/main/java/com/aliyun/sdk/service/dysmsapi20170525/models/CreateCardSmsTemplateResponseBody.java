@@ -93,10 +93,10 @@ public class CreateCardSmsTemplateResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response code.</p>
+         * <p>The request status code. Valid values:</p>
          * <ul>
-         * <li>If OK is returned, the request is successful.</li>
-         * <li>Other values indicate that the request fails. For more information, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
+         * <li>OK: The request was successful.</li>
+         * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -108,7 +108,7 @@ public class CreateCardSmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data returned.</p>
+         * <p>The response object.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -127,10 +127,10 @@ public class CreateCardSmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the call was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: The call was successful.</li>
+         * <li><strong>false</strong>: The call failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -187,14 +187,13 @@ public class CreateCardSmsTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The code of the message template.</p>
-             * <p>You can view the template code in the <strong>Template Code</strong> column on the <strong>Templates</strong> tab of the <strong>Go China</strong> page in the <a href="https://dysms.console.aliyun.com/dysms.htm?spm=5176.12818093.categories-n-products.ddysms.3b2816d0xml2NA#/overview">Alibaba Cloud SMS console</a>.</p>
+             * <p>The code of the card SMS template. You can view the <strong>Template Code</strong> on the <a href="https://dysms.console.aliyun.com/domestic/card">Template Management</a> page in the <strong>Card SMS</strong> section of the console.</p>
              * <blockquote>
-             * <p>Make sure that the message template has been approved.</p>
+             * <p>The template must be added and approved.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
-             * <p>CARD_SMS_60000****</p>
+             * <p>CARD_SMS_2****</p>
              */
             public Builder templateCode(String templateCode) {
                 this.templateCode = templateCode;

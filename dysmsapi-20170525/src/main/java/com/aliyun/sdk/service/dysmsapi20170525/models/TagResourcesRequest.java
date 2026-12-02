@@ -169,7 +169,7 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The name of the cloud service. Set the value to <strong>dysms</strong>.</p>
+         * <p>The product name. Default value: <strong>dysms</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>dysms</p>
@@ -181,7 +181,7 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The region ID. Set the value to <strong>cn-hangzhou</strong>.</p>
+         * <p>The region ID. Default value: <strong>cn-hangzhou</strong>. For more region IDs, see <a href="https://help.aliyun.com/document_detail/419270.html">Service registration</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -194,7 +194,7 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The code of the message template.</p>
+         * <p>The SMS template code. You can specify up to 20 template codes.</p>
          * 
          * <strong>example:</strong>
          * <p>SMS_23423423</p>
@@ -224,7 +224,7 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The type of the resource. Set the value to <strong>TEMPLATE</strong>.</p>
+         * <p>The resource type. Default value: <strong>TEMPLATE</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -237,7 +237,7 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The tag.</p>
+         * <p>The tags. You can add up to 20 tags at a time.</p>
          * <p>This parameter is required.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
@@ -306,7 +306,7 @@ public class TagResourcesRequest extends Request {
             } 
 
             /**
-             * <p>The array of tag keys. Valid values of N: 1 to 20.</p>
+             * <p>The tag key.</p>
              * 
              * <strong>example:</strong>
              * <p>TestKey</p>
@@ -317,7 +317,7 @@ public class TagResourcesRequest extends Request {
             }
 
             /**
-             * <p>The array of tag values. Valid values of N: 1 to 20.</p>
+             * <p>The tag value.</p>
              * 
              * <strong>example:</strong>
              * <p>TestValue</p>

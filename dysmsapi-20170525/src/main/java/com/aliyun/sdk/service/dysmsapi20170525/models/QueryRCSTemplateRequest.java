@@ -60,10 +60,11 @@ public class QueryRCSTemplateRequest extends Request {
         } 
 
         /**
+         * <p>The template code. Obtained by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值</p>
+         * <p>RCS_SMS_10001052</p>
          */
         public Builder templateCode(String templateCode) {
             this.putQueryParameter("TemplateCode", templateCode);

@@ -136,7 +136,7 @@ public class UpdateExtCodeSignRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>01</p>
+         * <p>示例值</p>
          */
         public Builder existExtCode(String existExtCode) {
             this.putQueryParameter("ExistExtCode", existExtCode);
@@ -149,7 +149,7 @@ public class UpdateExtCodeSignRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>02</p>
+         * <p>示例值示例值</p>
          */
         public Builder newExtCode(String newExtCode) {
             this.putQueryParameter("NewExtCode", newExtCode);

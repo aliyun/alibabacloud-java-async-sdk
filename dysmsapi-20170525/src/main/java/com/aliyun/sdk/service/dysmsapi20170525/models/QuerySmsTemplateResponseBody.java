@@ -171,10 +171,10 @@ public class QuerySmsTemplateResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code.</p>
+         * <p>The request status code.</p>
          * <ul>
-         * <li>The value OK indicates that the request was successful.</li>
-         * <li>Other values indicate that the request failed. For more information, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
+         * <li>A value of OK indicates that the request is successful.</li>
+         * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -186,10 +186,10 @@ public class QuerySmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the message template was created.</p>
+         * <p>The time when the SMS template was created.</p>
          * 
          * <strong>example:</strong>
-         * <p>2019-06-04 11:42:17</p>
+         * <p>2024-06-03 10:02:34</p>
          */
         public Builder createDate(String createDate) {
             this.createDate = createDate;
@@ -197,7 +197,7 @@ public class QuerySmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -208,14 +208,14 @@ public class QuerySmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The approval remarks.</p>
+         * <p>The template review remark.</p>
          * <ul>
-         * <li>If the value of AuditStatus is <strong>AUDIT_STATE_PASS</strong> or <strong>AUDIT_STATE_INIT</strong>, the value of Reason is No Approval Remarks.</li>
-         * <li>If the value of AuditStatus is <strong>AUDIT_STATE_NOT_PASS</strong>, the reason why the message template is rejected is returned.</li>
+         * <li>If the review status is <strong>Approved</strong> or <strong>Under review</strong>, Reason returns &quot;No review remark&quot;.</li>
+         * <li>If the review status is <strong>Rejected</strong>, Reason returns the specific cause of the rejection.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>The document cannot verify the authenticity of the information. Please upload it again.</p>
+         * <p>No review remark</p>
          */
         public Builder reason(String reason) {
             this.reason = reason;
@@ -234,10 +234,10 @@ public class QuerySmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The code of the message template.</p>
+         * <p>The SMS template code.</p>
          * 
          * <strong>example:</strong>
-         * <p>SMS_16703****</p>
+         * <p>SMS_1525****</p>
          */
         public Builder templateCode(String templateCode) {
             this.templateCode = templateCode;
@@ -245,10 +245,10 @@ public class QuerySmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The content of the message template.</p>
+         * <p>The SMS template content.</p>
          * 
          * <strong>example:</strong>
-         * <p>You are applying for mobile registration. The verification code is: ${code}, valid for 5 minutes!</p>
+         * <p>Dear member! Alibaba Cloud SMS wishes you a Happy New Year!</p>
          */
         public Builder templateContent(String templateContent) {
             this.templateContent = templateContent;
@@ -256,10 +256,10 @@ public class QuerySmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the message template.</p>
+         * <p>The SMS template name.</p>
          * 
          * <strong>example:</strong>
-         * <p>aliyun verification code</p>
+         * <p>SMS notification</p>
          */
         public Builder templateName(String templateName) {
             this.templateName = templateName;
@@ -267,16 +267,16 @@ public class QuerySmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The approval status of the message template. Valid values:</p>
+         * <p>The template review status. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: The message template is pending approval.</li>
-         * <li><strong>1</strong>: The message template is approved.</li>
-         * <li><strong>AUDIT_STATE_NOT_PASS</strong>: The message template is rejected. You can view the reason in the Reason response parameter.</li>
-         * <li><strong>10</strong>: The approval is canceled.</li>
+         * <li><strong>0</strong>: Under review.</li>
+         * <li><strong>1</strong>: Approved.</li>
+         * <li><strong>2</strong>: Rejected. The cause of the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="https://help.aliyun.com/document_detail/419287.html">ModifySmsTemplate</a> API operation, or modify the SMS template on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</li>
+         * <li><strong>10</strong>: Review canceled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>0</p>
          */
         public Builder templateStatus(Integer templateStatus) {
             this.templateStatus = templateStatus;
@@ -284,12 +284,12 @@ public class QuerySmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of the message. Valid values:</p>
+         * <p>The SMS type. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: verification code</li>
-         * <li><strong>1</strong>: notification message</li>
-         * <li><strong>2</strong>: promotional message</li>
-         * <li><strong>3</strong>: message sent to countries or regions outside the Chinese mainland</li>
+         * <li><strong>0</strong>: Verification code.</li>
+         * <li><strong>1</strong>: SMS notification.</li>
+         * <li><strong>2</strong>: Promotional message.</li>
+         * <li><strong>3</strong>: International and Hong Kong, Macao, and Taiwan message.</li>
          * </ul>
          * 
          * <strong>example:</strong>

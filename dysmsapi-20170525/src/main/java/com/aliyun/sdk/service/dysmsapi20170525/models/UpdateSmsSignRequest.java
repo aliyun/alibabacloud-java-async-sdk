@@ -245,7 +245,16 @@ public class UpdateSmsSignRequest extends Request {
         } 
 
         /**
-         * AppIcpRecordId.
+         * <p>The ID of the app ICP filing entity.</p>
+         * <blockquote>
+         * <ul>
+         * <li>If SignSource is set to 2, you must pass the ICP filing entity ID.</li>
+         * <li>You can obtain the ICP filing entity ID by calling the <a href="~~CreateSmsAppIcpRecord~~">CreateSmsAppIcpRecord</a> API operation.</li>
+         * </ul>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>100001***1234</p>
          */
         public Builder appIcpRecordId(Long appIcpRecordId) {
             this.putQueryParameter("AppIcpRecordId", appIcpRecordId);
@@ -254,13 +263,7 @@ public class UpdateSmsSignRequest extends Request {
         }
 
         /**
-         * <p>Application scenarios, instructions as follows:</p>
-         * <ul>
-         * <li>For registered websites, please enter the domain name registered with MIIT, including HTTP or HTTPS.</li>
-         * <li>For launched apps, provide the display link from the app store with HTTP or HTTPS, ensuring the app is online.</li>
-         * <li>For public accounts or mini-programs, fill in the full name, ensuring they are online.</li>
-         * <li>For e-commerce platform store names (for enterprise users only), provide the display link with HTTP or HTTPS.</li>
-         * </ul>
+         * <p>The app store link. If the signature source is &quot;Launched App&quot;, which means the SignSource parameter is set to 2, enter an app store link that starts with http:// or https:// and make sure that the app is launched.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://www.aliyun.com/">http://www.aliyun.com/</a></p>
@@ -272,7 +275,10 @@ public class UpdateSmsSignRequest extends Request {
         }
 
         /**
-         * AuthorizationLetterId.
+         * <p>The ID of the letter of authorization. If the signature is for third-party use, the ID of the letter of authorization cannot be empty. Otherwise, the signature review fails. The unified social credit code in the letter of authorization must be consistent with the unified social credit code field in the qualification information bound to the signature. Otherwise, the signature creation fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1000********1234</p>
          */
         public Builder authorizationLetterId(Long authorizationLetterId) {
             this.putQueryParameter("AuthorizationLetterId", authorizationLetterId);
@@ -281,7 +287,7 @@ public class UpdateSmsSignRequest extends Request {
         }
 
         /**
-         * <p>Additional materials, such as uploading business proof documents or screenshots of business operations, to help reviewers understand your business details.</p>
+         * <p>The additional materials. Upload supplementary business proof documents or business screenshots to help reviewers understand your business details. For more information, see <a href="~~108076#section-xup-k46-yi4~~">Signature application materials</a> and upload the relevant materials.</p>
          */
         public Builder moreData(java.util.List<String> moreData) {
             String moreDataShrink = shrink(moreData, "MoreData", "json");
@@ -300,10 +306,10 @@ public class UpdateSmsSignRequest extends Request {
         }
 
         /**
-         * <p>Approved or under-review qualification ID.</p>
+         * <p>The ID of the approved qualification.</p>
          * <blockquote>
          * <ul>
-         * <li>Before applying for an SMS signature, please first <a href="https://help.aliyun.com/zh/sms/user-guide/new-qualification?spm=a2c4g.11186623.0.0.718d187bbkpMRK">apply for qualifications</a>.</li>
+         * <li>Before applying for an SMS signature, <a href="https://www.alibabacloud.com/help/en/sms/user-guide/new-qualification">apply for a qualification</a>.</li>
          * <li>You can view the qualification ID on the <a href="https://dysms.console.aliyun.com/domestic/text/qualification">Qualification Management</a> page.</li>
          * </ul>
          * </blockquote>
@@ -319,13 +325,19 @@ public class UpdateSmsSignRequest extends Request {
         }
 
         /**
-         * <p>Explanation of the SMS signature scenario, with a maximum length of 200 characters.</p>
+         * <p>The scenario description of the SMS signature. This is one of the reference information for signature review. The length cannot exceed 200 characters.</p>
          * <blockquote>
-         * <p>The scenario explanation is one of the reference information for signature review. Please provide a detailed description of the usage scenarios of the launched business, along with verifiable information such as website links, registered domain addresses, app store download links, full names of public accounts or mini-programs, etc. For login scenarios, test account credentials are also required. A well-informed application explanation will enhance the efficiency of signature and template reviews. Refer to the <strong>Application Scenarios</strong> column in the <a href="https://help.aliyun.com/zh/sms/user-guide/signature-specifications-1?spm=a2c4g.11186623.0.i2#section-xup-k46-yi4">Signature Source</a> table for filling in SMS scenarios.</p>
+         * <ul>
+         * <li>You can provide the usage scenarios of launched services and provide website links or app store download links for the actual services.</li>
+         * <li>You can provide a complete SMS example to reflect your business scenarios.</li>
+         * <li>You can provide the parameter passing content of variables to describe the business usage scenarios and the reasons for selecting the variable attributes in detail.</li>
+         * <li>If the signature involves government or enterprise institutions, add a remark with the landline phone number of the institution.</li>
+         * </ul>
          * </blockquote>
+         * <p>A complete application description improves the review efficiency of signatures and templates. If the description is not filled out according to the specifications or is left blank, the signature review may be affected.</p>
          * 
          * <strong>example:</strong>
-         * <p>登录场景申请验证码</p>
+         * <p>Apply for a verification code for the logon scenario</p>
          */
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
@@ -352,11 +364,11 @@ public class UpdateSmsSignRequest extends Request {
         }
 
         /**
-         * <p>Signature not yet approved.</p>
+         * <p>The SMS signature that has not passed the review. You can view the SMS signatures that failed the review on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Domestic Message &gt; Signature Management</a> tab in the console. You can also call the <a href="~~QuerySmsSignList~~">QuerySmsSignList</a> API operation to view the SMS signatures that failed the review.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>阿里云验证码</p>
+         * <p>Alibaba Cloud Verification Code</p>
          */
         public Builder signName(String signName) {
             this.putQueryParameter("SignName", signName);
@@ -365,19 +377,17 @@ public class UpdateSmsSignRequest extends Request {
         }
 
         /**
-         * <p>Source of the signature. Values:</p>
+         * <p>The signature source. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Full name or abbreviation of enterprises and institutions.</li>
-         * <li><strong>1</strong>: Full name or abbreviation of MIIT-registered websites.</li>
-         * <li><strong>2</strong>: Full name or abbreviation of app applications.</li>
-         * <li><strong>3</strong>: Full name or abbreviation of public accounts or mini-programs.</li>
-         * <li><strong>4</strong>: Full name or abbreviation of e-commerce platform store names.</li>
-         * <li><strong>5</strong>: Full name or abbreviation of trademarks.</li>
+         * <li><strong>0</strong>: The full name or abbreviation of an enterprise or institution. <strong>(Recommended)</strong></li>
+         * <li><strong>5</strong>: The full name or abbreviation of a trademark.</li>
+         * <li><strong>2</strong>: The full name or abbreviation of an app. <strong>(Not recommended)</strong></li>
          * </ul>
+         * <p>For detailed descriptions of signature sources, see <a href="~~108076#section-fow-bfu-wo9~~">Signature sources</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>2</p>
          */
         public Builder signSource(Integer signSource) {
             this.putQueryParameter("SignSource", signSource);
@@ -386,11 +396,12 @@ public class UpdateSmsSignRequest extends Request {
         }
 
         /**
-         * <p>Signature type. It is recommended to use the default value.</p>
+         * <p>The signature type. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Verification code</li>
-         * <li><strong>1</strong>: General (default)</li>
+         * <li><strong>0</strong>: Verification code.</li>
+         * <li><strong>1</strong>: General (default).</li>
          * </ul>
+         * <p>Use the default value: <strong>General</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -402,11 +413,13 @@ public class UpdateSmsSignRequest extends Request {
         }
 
         /**
-         * <p>Whether the signature is for self-use or others.</p>
+         * <p>The signature usage. Valid values:</p>
          * <ul>
-         * <li>false: Self-use</li>
-         * <li>true: Others<blockquote>
-         * <p>Notice: When the signature is for self-use, select the self-use qualification ID; when it&quot;s for others, choose the others&quot; qualification ID.</p>
+         * <li><p>false: Self-use (default). The signature is the enterprise, website, or product name that has passed the real-name verification of the current account.</p>
+         * </li>
+         * <li><p>true: Third-party use. The signature is an enterprise, website, or product name that has not passed the real-name verification of the current account.</p>
+         * <blockquote>
+         * <p>Notice: If the signature is for self-use, select a self-use qualification ID. If the signature is for third-party use, select a third-party use qualification ID.</notice></p>
          * </blockquote>
          * </li>
          * </ul>
@@ -421,7 +434,16 @@ public class UpdateSmsSignRequest extends Request {
         }
 
         /**
-         * TrademarkId.
+         * <p>The ID of the trademark entity.</p>
+         * <blockquote>
+         * <ul>
+         * <li>If SignSource is set to 5, you must pass the trademark entity ID.</li>
+         * <li>You can obtain the trademark entity ID by calling the <a href="~~CreateSmsTrademark~~">CreateSmsTrademark</a> API operation.</li>
+         * </ul>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>1000009081***</p>
          */
         public Builder trademarkId(Long trademarkId) {
             this.putQueryParameter("TrademarkId", trademarkId);

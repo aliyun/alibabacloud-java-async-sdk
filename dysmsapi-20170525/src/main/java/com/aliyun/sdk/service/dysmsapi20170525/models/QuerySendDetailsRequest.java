@@ -161,7 +161,10 @@ public class QuerySendDetailsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the delivery receipt. The delivery receipt ID is the value of the BizId parameter that is returned when you call the SendSms or SendBatchSms operation.</p>
+         * <p>The ID of the sending receipt, which is the sending serial number. This is the BizId field in the response when you call the <a href="https://help.aliyun.com/document_detail/419273.html">SendSms</a> or <a href="https://help.aliyun.com/document_detail/419274.html">SendBatchSms</a> operation to send an SMS message.</p>
+         * <blockquote>
+         * <p>You can specify only one BizId value.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>134523^435****</p>
@@ -173,7 +176,7 @@ public class QuerySendDetailsRequest extends Request {
         }
 
         /**
-         * <p>The page number of the first page.</p>
+         * <p>The current page number of the sending records.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -195,12 +198,12 @@ public class QuerySendDetailsRequest extends Request {
         }
 
         /**
-         * <p>The number of items displayed per page.</p>
+         * <p>The number of SMS records to return on each page.</p>
          * <p>Valid values: 1 to 50.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>10</p>
+         * <p>20</p>
          */
         public Builder pageSize(Long pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -209,11 +212,14 @@ public class QuerySendDetailsRequest extends Request {
         }
 
         /**
-         * <p>The mobile numbers of the recipients. Format:</p>
+         * <p>The phone number to be queried. Format:</p>
          * <ul>
-         * <li>If you send messages in the Chinese mainland, specify an 11-digit mobile number, for example, 1390000****.</li>
-         * <li>If you send messages to countries or regions outside the Chinese mainland, specify this parameter in the &lt;Area code&gt;&lt;Mobile number&gt; format. Example: 8520000****.</li>
+         * <li>Domestic SMS: an 11-digit phone number, such as 1390000****.</li>
+         * <li>International or Hong Kong, Macao, and Taiwan SMS: country code + phone number, such as 8520000****.</li>
          * </ul>
+         * <blockquote>
+         * <p>You can specify only one phone number.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -244,12 +250,12 @@ public class QuerySendDetailsRequest extends Request {
         }
 
         /**
-         * <p>The date when the message was sent. You can query messages that were sent within the last 30 days.</p>
-         * <p>Format: yyyyMMdd. Example: 20181225.</p>
+         * <p>The date when the SMS message was sent. You can query records from the last 30 days.</p>
+         * <p>Format: <strong>yyyyMMdd</strong>, such as 20250601.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>20181228</p>
+         * <p>20250601</p>
          */
         public Builder sendDate(String sendDate) {
             this.putQueryParameter("SendDate", sendDate);

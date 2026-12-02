@@ -173,10 +173,10 @@ public class UntagResourcesRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to delete all tags from the message template. Valid values:</p>
+         * <p>Specifies whether to delete all tags under the template. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -198,7 +198,7 @@ public class UntagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The name of the cloud service. Set the value to <strong>dysms</strong>.</p>
+         * <p>The product name. Default value: <strong>dysms</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>dysms</p>
@@ -210,7 +210,8 @@ public class UntagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The region. Set the value to cn-hangzhou.</p>
+         * <p>The region ID. Set the value to cn-hangzhou by default.
+         * For more region IDs, see <a href="https://help.aliyun.com/document_detail/419270.html">Service endpoints</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -223,7 +224,7 @@ public class UntagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The array of message template codes. You can specify 1 to 20 message templates.</p>
+         * <p>The SMS template code. The number of codes cannot exceed 20.</p>
          * 
          * <strong>example:</strong>
          * <p>SMS_23423423</p>
@@ -253,7 +254,7 @@ public class UntagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The type of the resource. Set the value to TEMPLATE.</p>
+         * <p>The resource type. Set the value to TEMPLATE by default.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -266,7 +267,7 @@ public class UntagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The array of tag keys. You can specify 1 to 20 tag keys.</p>
+         * <p>The tag key. You can add no more than 20 tags at a time.</p>
          * 
          * <strong>example:</strong>
          * <p>TestKey</p>

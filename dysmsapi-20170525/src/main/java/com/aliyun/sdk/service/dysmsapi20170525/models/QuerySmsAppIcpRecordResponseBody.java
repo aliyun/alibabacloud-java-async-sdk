@@ -119,7 +119,10 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
         } 
 
         /**
-         * AccessDeniedDetail.
+         * <p>The details of the access denial.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>None</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -127,7 +130,14 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
         }
 
         /**
-         * Code.
+         * <p>The request status code.</p>
+         * <ul>
+         * <li>A value of OK indicates that the request is successful.</li>
+         * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.htm">Error codes</a>.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>OK</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -135,7 +145,7 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
         }
 
         /**
-         * Data.
+         * <p>The list of app ICP filing entity details.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -143,7 +153,10 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The description of the status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OK</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -151,7 +164,10 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>C9955E63-8BFF-101D-80A1-E6998DFEFF1A</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +175,16 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Specifies whether the operation is successful. Valid values:</p>
+         * <ul>
+         * <li><p><strong>true</strong>: The operation is successful.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The operation fails.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -355,7 +380,7 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>审核通过日期，示例2025-09-01</p>
+             * <p>The approval date in the YYYY-MM-DD format.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-01-01</p>
@@ -366,7 +391,7 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>ICP备案/许可证号</p>
+             * <p>The ICP filing number or license number.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
@@ -377,7 +402,7 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>app-icp备案材料id</p>
+             * <p>The app ICP filing material ID.</p>
              * 
              * <strong>example:</strong>
              * <p>51</p>
@@ -388,7 +413,7 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>app-icp备案截图图片Osskey（给签名传工单用）</p>
+             * <p>The file key of the app ICP filing screenshot returned by OSS.</p>
              * 
              * <strong>example:</strong>
              * <p>10000025<em><strong><strong>02/ac181696-</strong></strong>-49c6-90dc-50689267aa00_mhsjd8b8_17****</em>662348.jpeg</p>
@@ -399,7 +424,7 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>app-icp备案截图url地址</p>
+             * <p>The URL of the app ICP filing screenshot.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://alicom-fc-media.oss-cn-zhangjiakou.aliyuncs.com/100000****50802/afde****-496d-46e4-899d-b43758****8_mhk9oz0p_176224****542.png?Expires=1762****6&OSSAccessKeyId=bypFN****73PsLI&Signature=BygI9X****h7%2FXmFIo****FB2c%3D">https://alicom-fc-media.oss-cn-zhangjiakou.aliyuncs.com/100000****50802/afde****-496d-46e4-899d-b43758****8_mhk9oz0p_176224****542.png?Expires=1762****6&amp;OSSAccessKeyId=bypFN****73PsLI&amp;Signature=BygI9X****h7%2FXmFIo****FB2c%3D</a></p>
@@ -410,10 +435,10 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>主办单位名称</p>
+             * <p>The name of the organizer.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值</p>
+             * <p>Alibaba Cloud</p>
              */
             public Builder appPrincipalUnitName(String appPrincipalUnitName) {
                 this.appPrincipalUnitName = appPrincipalUnitName;
@@ -421,10 +446,10 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>APP实际运行截图Osskey</p>
+             * <p>The OSS key of the app runtime screenshot.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值</p>
+             * <p>Sample value</p>
              */
             public Builder appRuntimePic(String appRuntimePic) {
                 this.appRuntimePic = appRuntimePic;
@@ -432,10 +457,10 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>APP实际运行截图url地址</p>
+             * <p>The URL of the app runtime screenshot.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值示例值</p>
+             * <p>Sample value</p>
              */
             public Builder appRuntimePicUrl(String appRuntimePicUrl) {
                 this.appRuntimePicUrl = appRuntimePicUrl;
@@ -443,10 +468,10 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>app服务名称</p>
+             * <p>The app service name.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值</p>
+             * <p>Test</p>
              */
             public Builder appServiceName(String appServiceName) {
                 this.appServiceName = appServiceName;
@@ -454,10 +479,10 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>APP应用商店下载截图Osskey</p>
+             * <p>The OSS key of the app store download screenshot.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值</p>
+             * <p>Sample value</p>
              */
             public Builder appStoreDownloadPic(String appStoreDownloadPic) {
                 this.appStoreDownloadPic = appStoreDownloadPic;
@@ -465,10 +490,10 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>APP应用商店下载截图url地址</p>
+             * <p>The URL of the app store download screenshot.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值示例值</p>
+             * <p>Sample value</p>
              */
             public Builder appStoreDownloadPicUrl(String appStoreDownloadPicUrl) {
                 this.appStoreDownloadPicUrl = appStoreDownloadPicUrl;
@@ -476,10 +501,10 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>APP应用商店链接</p>
+             * <p>The link to the app in the app store.</p>
              * 
              * <strong>example:</strong>
-             * <p><a href="https://test">https://test</a></p>
+             * <p><a href="https://apps.apple.com/cn/app/%E9%98%BF%E9%87%8C%E4%BA%91/id981011420">https://apps.apple.com/cn/app/%E9%98%BF%E9%87%8C%E4%BA%91/id981011420</a></p>
              */
             public Builder domain(String domain) {
                 this.domain = domain;

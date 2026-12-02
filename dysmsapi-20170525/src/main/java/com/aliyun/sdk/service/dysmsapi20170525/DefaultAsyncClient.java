@@ -36,18 +36,7 @@ public final class DefaultAsyncClient implements AsyncClient {
             new TeaPair("cn-beijing", "dysmsapi-proxy.cn-beijing.aliyuncs.com"),
             new TeaPair("cn-hongkong", "dysmsapi-xman.cn-hongkong.aliyuncs.com"),
             new TeaPair("eu-central-1", "dysmsapi.eu-central-1.aliyuncs.com"),
-            new TeaPair("us-east-1", "dysmsapi.us-east-1.aliyuncs.com"),
-            new TeaPair("cn-zhangjiakou", "dysmsapi.aliyuncs.com"),
-            new TeaPair("cn-shenzhen-finance-1", "dysmsapi.aliyuncs.com"),
-            new TeaPair("cn-shenzhen", "dysmsapi.aliyuncs.com"),
-            new TeaPair("cn-shanghai-finance-1", "dysmsapi.aliyuncs.com"),
-            new TeaPair("cn-qingdao", "dysmsapi.aliyuncs.com"),
-            new TeaPair("cn-north-2-gov-1", "dysmsapi.aliyuncs.com"),
-            new TeaPair("cn-huhehaote", "dysmsapi.aliyuncs.com"),
-            new TeaPair("cn-hangzhou-finance", "dysmsapi.aliyuncs.com"),
-            new TeaPair("cn-hangzhou", "dysmsapi.aliyuncs.com"),
-            new TeaPair("cn-chengdu", "dysmsapi.aliyuncs.com"),
-            new TeaPair("cn-beijing-finance-1", "dysmsapi.aliyuncs.com")
+            new TeaPair("us-east-1", "dysmsapi.us-east-1.aliyuncs.com")
         );
         this.REQUEST = TeaRequest.create().setProduct(product).setEndpointRule(endpointRule).setEndpointMap(endpointMap).setVersion(version);
     }
@@ -76,6 +65,16 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <p>You have upgraded a text message signature to a 5G messaging signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</p>
+     * <h2>Usage notes</h2>
+     * <ul>
+     * <li>Only one fixed menu is supported under the same signature. Repeated calls overwrite the existing menu content.</li>
+     * </ul>
+     * <h2>QPS limit</h2>
+     * <p>The queries per second (QPS) limit per user for this operation is 50. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.</p>
+     * 
      * @param request the request parameters of AddRcsSignMenu  AddRcsSignMenuRequest
      * @return AddRcsSignMenuResponse
      */
@@ -95,10 +94,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  Before you call this operation, you must register the primary domain name of the source URL in the Short Message Service (SMS) console. After the domain name is registered, you can call this operation to create a short URL. For more information, see <a href="https://help.aliyun.com/document_detail/302325.html#title-mau-zdh-hd0">Domain name registration</a>.</p>
+     * <blockquote>
+     * <p>Notice: Short Message Service (SMS) does not currently support this operation.</p>
+     * </blockquote>
      * <ul>
-     * <li>You can create up to 3,000 short URLs within a natural day.</li>
-     * <li>After a short URL is generated, a security review is required. Generally, the review takes 10 minutes to 2 hours to complete. Before the security review is passed, the short URL cannot be directly accessed.</li>
+     * <li>You can create up to 3,000 short URLs per calendar year day.</li>
+     * <li>After a short URL is generated, it must undergo a security review. The review typically takes 10 minutes to 2 hours. The short URL cannot be accessed until the security review is passed.</li>
      * </ul>
      * 
      * @param request the request parameters of AddShortUrl  AddShortUrlRequest
@@ -120,19 +121,14 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call the AddSmsSign operation or use the <a href="https://dysms.console.aliyun.com/dysms.htm#/overview">Short Message Service (SMS) console</a> to create an SMS signature. The signature must comply with the <a href="https://help.aliyun.com/document_detail/108076.html">SMS signature specifications</a>. You can call the QuerySmsSign operation or use the SMS console to query the review status of the signature.
-     * For more information, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation only once per second. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
-     * <blockquote>
-     * </blockquote>
      * <ul>
-     * <li>You cannot cancel the review of a signature.</li>
-     * <li>Individual users can create only one verification code signature, and can create only one general-purpose signature within a natural day. If you need to apply for multiple signatures, we recommend that you upgrade your account to an enterprise user.</li>
-     * <li>If you need to use the same signature for messages sent to recipients both in and outside the Chinese mainland, the signature must be a general-purpose signature.</li>
-     * <li>If you apply for a signature or message template, you must specify the signature scenario or template type. You must also provide the information of your services, such as a website URL, a domain name with an ICP filing, an application download URL, or the name of your WeChat official account or mini program. For sign-in scenarios, you must also provide an account and password for tests. A detailed description can improve the review efficiency of signatures and templates.</li>
-     * <li>An SMS signature must undergo a thorough review process before it can be approved for use.</li>
+     * <li>In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and <a href="https://help.aliyun.com/document_detail/2806975.html">carrier requirements</a>, Alibaba Cloud has upgraded the signature-related API feature. To improve the review efficiency and approval rate of your signatures, use the new operation <a href="https://help.aliyun.com/document_detail/2807427.html">CreateSmsSign</a>.</li>
+     * <li>Individual users can apply for one signature per calendar day per Alibaba Cloud account. Enterprise users have no limit on the number of applications. For more information about the differences between individual and enterprise user privileges, see <a href="https://help.aliyun.com/document_detail/55324.html">Before you begin</a>.</li>
+     * <li>Signatures applied for through this operation are synchronized to the Short Message Service console. For information about how to manage signatures in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</li>
+     * <li>After you submit a signature application, you can call the <a href="https://help.aliyun.com/document_detail/419283.html">QuerySmsSign</a> operation to query the review status and details of the signature. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and call the <a href="https://help.aliyun.com/document_detail/120998.html">SignSmsReport</a> operation to obtain the review status of the signature.</li>
      * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The single-user QPS limit for this operation is 1 call per second. If this limit is exceeded, throttling is triggered, which may affect your business. Call this operation as needed.</p>
      * 
      * @param request the request parameters of AddSmsSign  AddSmsSignRequest
      * @return AddSmsSignResponse
@@ -152,16 +148,14 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * @deprecated OpenAPI AddSmsTemplate is deprecated, please use Dysmsapi::2017-05-25::CreateSmsTemplate instead.  * @description You can call the operation or use the [Alibaba Cloud SMS console](https://dysms.console.aliyun.com/dysms.htm#/overview) to apply for a message template. The template must comply with the [message template specifications](https://help.aliyun.com/document_detail/108253.html). You can call the [QuerySmsTemplate](https://help.aliyun.com/document_detail/419289.html) operation or use the Alibaba Cloud SMS console to check whether the message template is approved.
-     * > 
-     * *   Message templates pending approval can be withdrawn. You can withdraw a message template pending approval on the Message Templates tab in the [Alibaba Cloud SMS console](https://dysms.console.aliyun.com/dysms.htm#/overview).
-     * *   Message templates that have been approved can be deleted, and cannot be modified. You can delete a message template pending approval on the Message Templates tab in the [Alibaba Cloud SMS console](https://dysms.console.aliyun.com/dysms.htm#/overview).
-     * *   If you call the AddSmsTemplate operation, you can apply for a maximum of 100 message templates in a calendar day. After you apply for a message template, we recommend that you wait for at least 30 seconds before you apply for another one. If you use the Alibaba Cloud SMS console, you can apply for an unlimited number of message templates.
-     * *   Messages sent to the Chinese mainland and messages sent to countries or regions outside the Chinese mainland use separate message templates. Create message templates based on your needs.
-     * *   If you apply for a signature or message template, you must specify the signature scenario or template type. You must also provide the information of your services, such as a website URL, a domain name with an ICP filing, an application download URL, or the name of your WeChat official account or mini program. For sign-in scenarios, you must also provide an account and password for tests. A detailed description can improve the review efficiency of signatures and templates.
-     * *   A signature must undergo a thorough review process before it can be approved for use. For more information, see [Usage notes](https://help.aliyun.com/document_detail/55324.html).
-     * ### QPS limits
-     * You can call this operation up to 1,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * @deprecated OpenAPI AddSmsTemplate is deprecated, please use Dysmsapi::2017-05-25::CreateSmsTemplate instead.  * @description - In accordance with the regulations of the Ministry of Industry and Information Technology and [carrier requirements](https://help.aliyun.com/document_detail/2806975.html), Alibaba Cloud has upgraded the template-related API features. To improve the review efficiency and approval rate of your templates, use the new operation [CreateSmsTemplate](https://help.aliyun.com/document_detail/2807431.html).
+     * - You can commit up to 100 SMS template applications per calendar day through the API. Wait at least 30 seconds between submissions. If you apply for SMS templates through the [console](https://dysms.console.aliyun.com/domestic/text/template), there is no limit on the number of submissions.
+     * - Template information submitted through the API is synchronized with the China Short Message Service (China SMS) console. For related operations on templates in the console, see [SMS templates](https://help.aliyun.com/document_detail/108085.html).
+     * - After you commit a template application, you can call the [QuerySmsTemplate](https://help.aliyun.com/document_detail/419289.html) operation to query the template review status and details. You can also [configure receipt messages](https://help.aliyun.com/document_detail/101508.html) and obtain the template review status through [TemplateSmsReport](https://help.aliyun.com/document_detail/120999.html).
+     * - China SMS templates and international/Hong Kong, Macao, and Taiwan SMS templates are not interchangeable. Apply for templates based on your business scenarios.
+     * - Only users who verify your identity - Enterprise account can apply for promotional SMS messages and international/Hong Kong, Macao, and Taiwan messages. For more information about the differences between individual and enterprise user privileges, see [Before you begin](https://help.aliyun.com/document_detail/55324.html).
+     * ### QPS limit
+     * The single-user QPS limit for this operation is 1,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.
      * 
      * @param request the request parameters of AddSmsTemplate  AddSmsTemplateRequest
      * @return AddSmsTemplateResponse
@@ -176,6 +170,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<AddSmsTemplateResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of AddTemplateSignRel  AddTemplateSignRelRequest
+     * @return AddTemplateSignRelResponse
+     */
+    @Override
+    public CompletableFuture<AddTemplateSignRelResponse> addTemplateSignRel(AddTemplateSignRelRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("AddTemplateSignRel").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(AddTemplateSignRelResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<AddTemplateSignRelResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -201,8 +213,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <ul>
+     * <li>Alibaba Cloud accounts that have not activated the card message service cannot call this API.</li>
+     * <li>Card messages are currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or <a href="https://help.aliyun.com/document_detail/464625.html">contact Alibaba Cloud pre-sales consulting</a>.</li>
+     * <li>Use the new operation <a href="~~QueryMobilesCardSupport~~">QueryMobilesCardSupport</a> to query whether a phone number supports card messages.</li>
+     * </ul>
      * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 2,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>The single-user QPS limit for this operation is 2,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as needed.</p>
      * 
      * @param request the request parameters of CheckMobilesCardSupport  CheckMobilesCardSupportRequest
      * @return CheckMobilesCardSupportResponse
@@ -222,6 +239,20 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Metric description: Conversion rate = OTP conversions / OTP sends.</p>
+     * <ul>
+     * <li>OTP sends: The number of verification codes sent.</li>
+     * <li>OTP conversions: The number of verification codes converted (the user successfully obtains the verification code and reports it back).<blockquote>
+     * <p>The conversion rate feedback feature is somewhat intrusive to your business system. To prevent jitter from calling the conversion rate API from affecting your business logic, consider the following: </p>
+     * <ul>
+     * <li>Use an asynchronous mode (such as a queue or event-driven approach) to call the API. </li>
+     * <li>Add a degradable solution to protect your business logic (such as manual degradation or automatic degradation using a circuit breaker).</li>
+     * </ul>
+     * </blockquote>
+     * </li>
+     * </ul>
+     * 
      * @param request the request parameters of ConversionDataIntl  ConversionDataIntlRequest
      * @return ConversionDataIntlResponse
      */
@@ -241,13 +272,14 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  The CreateCardSmsTemplate operation saves the card message template information, submits it to the mobile phone manufacturer for approval, and returns the message template ID.</p>
      * <ul>
-     * <li>If the type of the message template is not supported or events that are not supported by the mobile phone manufacturer are specified, the template is not submitted. For more information, see <a href="https://help.aliyun.com/document_detail/434611.html">Supported message templates</a>.</li>
-     * <li>For information about sample card message templates, see <a href="https://help.aliyun.com/document_detail/435361.html">Sample card message templates</a>.</li>
+     * <li>Card SMS is currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation, or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213273d4Xe6UEu#section-81n-72q-ybm">Alibaba Cloud pre-sales consultation</a>.</li>
+     * <li>Saves the card SMS template information, submits it to mobile phone manufacturers for review, and returns the template code.</li>
+     * <li>When you use CreateCardSmsTemplate to create a card SMS template, if the template contains templatetypes or events that are not supported by a manufacturer, the template is not committed to that manufacturer for review. For more information, see <a href="https://help.aliyun.com/document_detail/434611.html">Template types supported by manufacturers</a>.</li>
+     * <li>For more card SMS template examples, see <a href="https://help.aliyun.com/document_detail/435361.html">Card SMS template examples</a>.</li>
      * </ul>
      * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 300 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>The single-user QPS limit for this operation is 300 calls per second. If this limit is exceeded, the API invocations are throttled, which may affect your business. Invoke this operation as appropriate.</p>
      * 
      * @param request the request parameters of CreateCardSmsTemplate  CreateCardSmsTemplateRequest
      * @return CreateCardSmsTemplateResponse
@@ -267,6 +299,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates, updates, or deletes a signature.</p>
+     * 
      * @param request the request parameters of CreateDigitalSignOrder  CreateDigitalSignOrderRequest
      * @return CreateDigitalSignOrderResponse
      */
@@ -285,6 +320,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates a digital SMS template.</p>
+     * 
      * @param request the request parameters of CreateDigitalSmsTemplate  CreateDigitalSmsTemplateRequest
      * @return CreateDigitalSmsTemplateResponse
      */
@@ -303,6 +341,64 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <h3>Before you begin</h3>
+     * <ul>
+     * <li>You have upgraded a text message signature to a 5G messaging signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</li>
+     * <li>You have obtained the OSS upload information by calling the <a href="~~GetOSSInfoForUploadFile~~">GetOSSInfoForUploadFile</a> operation with the BusinessType parameter set to fcMediaSms, and uploaded the file directly to OSS. For more information, see <a href="https://help.aliyun.com/document_detail/2833114.html">How to upload files to OSS</a>.</li>
+     * </ul>
+     * <h3>Usage notes</h3>
+     * <ul>
+     * <li>After you pass in the OSS key, an asset record is synchronously created and the asset code (assetCode) is returned. The format is ASSET_ followed by a timestamp and a random suffix. The review task is triggered asynchronously.</li>
+     * <li>The maximum size of an image is 20 MB. Supported formats include JPG, JPEG, PNG, BMP, and GIF. The maximum size of an audio file is 20 MB. Supported formats include AMR, MP3, M4A, and AAC. The maximum size of a video file is 20 MB. Supported formats include 3GP, MP4, and WEBM. The maximum size of a thumbnail is 10 KB. Supported formats include JPG, JPEG, PNG, and BMP.</li>
+     * <li>Thumbnails are optional for images, but required for audio and video files.</li>
+     * </ul>
+     * <h3>Asset validity period and limits</h3>
+     * <ul>
+     * <li>If an asset is not used for more than one month, it expires. Expired assets do not count towards the asset quantity and storage capacity quotas.</li>
+     * <li>Assets under a single signature are subject to the following limits:<ul>
+     * <li>The total number of assets cannot exceed 100.</li>
+     * <li>The total size of assets cannot exceed 450 MB.</li>
+     * </ul>
+     * </li>
+     * </ul>
+     * <h3>Error codes</h3>
+     * <p>If the call fails, the Success parameter returns false and the Code parameter returns the corresponding error code:</p>
+     * <ul>
+     * <li><strong>ILLEGAL_PARAM</strong>: Parameter verification failed. The Message parameter returns the specific verification error message.</li>
+     * <li><strong>SIGN_NOT_FOUND</strong>: The signature does not exist.</li>
+     * <li><strong>SYSTEM_ERROR</strong>: A system error occurred.</li>
+     * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit per user for this operation is 50. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.</p>
+     * 
+     * @param request the request parameters of CreateRCSAsset  CreateRCSAssetRequest
+     * @return CreateRCSAssetResponse
+     */
+    @Override
+    public CompletableFuture<CreateRCSAssetResponse> createRCSAsset(CreateRCSAssetRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("CreateRCSAsset").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateRCSAssetResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateRCSAssetResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Calls the CreateRCSMobileCapableTask operation to create a task that queries the 5G compatibility of terminals.</p>
+     * <h3>Usage notes</h3>
+     * <ul>
+     * <li>The maximum QPS for the task submission operation is 5, and up to 100,000 mobile phone numbers can be submitted in a single request.</li>
+     * <li>After submission, you must asynchronously poll the results by calling the QueryRCSMobileCapableTaskResult operation.</li>
+     * <li>The task completes the query within a maximum of 1 hour.</li>
+     * </ul>
+     * 
      * @param request the request parameters of CreateRCSMobileCapableTask  CreateRCSMobileCapableTaskRequest
      * @return CreateRCSMobileCapableTaskResponse
      */
@@ -321,6 +417,14 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <p>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</p>
+     * <h2>Usage notes</h2>
+     * <p>After a template is created and submitted, it must be reviewed. You can use the template to send messages only after it passes the review. The TemplateCode returned after a successful creation can be used as an input parameter for the <a href="~~SendRCS~~">SendRCS</a> and <a href="~~SendRCSReply~~">SendRCSReply</a> operations to send messages. The template variable rules specified in TemplateRule must correspond one-to-one with the variables in the template content.</p>
+     * <h2>QPS limit</h2>
+     * <p>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</p>
+     * 
      * @param request the request parameters of CreateRCSTemplate  CreateRCSTemplateRequest
      * @return CreateRCSTemplateResponse
      */
@@ -357,6 +461,10 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p><notice>The signature source <strong>Released APP</strong> is no longer supported.</notice>
+     * If you select Released APP as the signature source, you must upload an ICP filing screenshot.</p>
+     * 
      * @param request the request parameters of CreateSmsAppIcpRecord  CreateSmsAppIcpRecordRequest
      * @return CreateSmsAppIcpRecordResponse
      */
@@ -375,6 +483,13 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Before you begin, read the <a href="https://help.aliyun.com/document_detail/56741.html">Authorization letter specifications</a>, download the <a href="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250414/bvpcmo/%E6%8E%88%E6%9D%83%E5%A7%94%E6%89%98%E4%B9%A6%E6%A8%A1%E7%89%88.doc">authorization letter template</a>, fill in the template according to the specifications, stamp it, and upload it.</li>
+     * <li>The authorization letter you create can be used when you apply for SMS qualifications or SMS signatures. If your qualification or signature involves third-party use, you must create and submit an authorization letter.</li>
+     * <li>After creating an authorization letter, you can call <a href="~~QuerySmsAuthorizationLetter~~">QuerySmsAuthorizationLetter</a> to query the details of the created authorization letter. Authorization letter information created through the API is synchronized to the Short Message Service console.</li>
+     * </ul>
+     * 
      * @param request the request parameters of CreateSmsAuthorizationLetter  CreateSmsAuthorizationLetterRequest
      * @return CreateSmsAuthorizationLetterResponse
      */
@@ -395,10 +510,11 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>For details about the announcement of changes to the new and original interfaces, see <a href="https://help.aliyun.com/zh/sms/product-overview/announcement-on-sms-service-update-signature-template-interface">Announcement on Updates to SMS Service Signature &amp; Template Interfaces</a>.</li>
-     * <li>Individual authenticated users can apply for one formal signature per natural day under the same Alibaba Cloud account, while enterprise authenticated users have no current restrictions. For details on the differences in rights between individual and enterprise users, please refer to <a href="https://help.aliyun.com/zh/sms/user-guide/usage-notes?spm">User Guide</a>.</li>
-     * <li>Signature information applied through the interface will be synchronized in the SMS service console. For operations related to signatures in the console, see <a href="https://help.aliyun.com/zh/sms/user-guide/create-signatures?spm">SMS Signatures</a>.</li>
-     * <li>After submitting the signature application, you can query the signature review status and details via the <a href="https://help.aliyun.com/zh/sms/developer-reference/api-dysmsapi-2017-05-25-getsmssign?spm">GetSmsSign</a> interface. You can also <a href="https://help.aliyun.com/zh/sms/developer-reference/configure-delivery-receipts-1?spm">Configure Receipt Messages</a> and obtain signature review status messages through SignSmsReport.</li>
+     * <li>For details about the changes between the new and original API operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating the signature and template API operations of Short Message Service</a>.</li>
+     * <li>Users who verify your identity - Individual account can apply for one formal signature per natural day under the same Alibaba Cloud account. Users who verify your identity - Enterprise account currently have no limits. For details about the differences in benefits between individual and enterprise users, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</li>
+     * <li>Read the <a href="https://help.aliyun.com/document_detail/108076.html">Signature specifications</a> to understand the specific review specifications for text message signatures.</li>
+     * <li>Signature information applied through the API operation undergoes synchronization in the Short Message Service console. For console Related operations, see <a href="https://help.aliyun.com/document_detail/108073.html">Text message signatures</a>.</li>
+     * <li>After committing a signature application, you can call the <a href="https://help.aliyun.com/document_detail/2807429.html">GetSmsSign</a> API operation to query the review status and details of the signature. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> to obtain the review status messages of the signature through <a href="https://help.aliyun.com/document_detail/120998.html">SignSmsReport</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateSmsSign  CreateSmsSignRequest
@@ -421,12 +537,12 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>For details about the changes of this new interface compared to the original one, please refer to <a href="https://help.aliyun.com/zh/sms/product-overview/announcement-on-sms-service-update-signature-template-interface">Announcement on the Update of SMS Service Signature &amp; Template Interfaces</a>.</li>
-     * <li>It is recommended to apply for SMS templates via the API with at least a 30-second interval between each request.</li>
-     * <li>The template information applied through the API will be synchronized in the SMS service console. For operations related to templates in the console, please refer to SMS Templates.</li>
-     * <li>After submitting the template application, you can query the audit status and details using the GetSmsTemplate interface. You can also configure delivery receipts to obtain the audit status messages via TemplateSmsReport.</li>
-     * <li>Domestic SMS templates are not interchangeable with international/Hong Kong, Macao, and Taiwan SMS templates. Please apply for templates based on your business scenario.</li>
-     * <li>Only enterprise-verified users can apply for promotional messages and international/Hong Kong, Macao, and Taiwan messages. For differences in rights between personal and enterprise users, please refer to Usage Instructions.</li>
+     * <li>For details about the changes between the new and original operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating signature and template operations for Short Message Service</a>.</li>
+     * <li>When applying for SMS templates through the API, allow at least 30 seconds between consecutive requests.</li>
+     * <li>Templates applied through the API are synchronized to the Short Message Service console in synchronization. For console-based operations on templates, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>. For related operations on templates in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</li>
+     * <li>After you submit a template application, you can call the <a href="https://help.aliyun.com/document_detail/2807433.html">GetSmsTemplate</a> operation to query the template review status and details. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and use <a href="https://help.aliyun.com/document_detail/120999.html">TemplateSmsReport</a> to obtain the template review status.</li>
+     * <li>China mainland SMS templates and international/Hong Kong (China), Macao (China), and Taiwan (China) SMS templates are not interchangeable. Apply for templates based on your business scenarios.</li>
+     * <li>Only users that have completed verify your identity - Enterprise account can apply for promotional SMS and international/Hong Kong (China), Macao (China), and Taiwan (China) messages. For differences between individual and enterprise user privileges, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateSmsTemplate  CreateSmsTemplateRequest
@@ -447,6 +563,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The trademark must be searchable on the China Trademark Office website of the National Intellectual Property Administration, and the trademark owner must match the enterprise name.</p>
+     * 
      * @param request the request parameters of CreateSmsTrademark  CreateSmsTrademarkRequest
      * @return CreateSmsTrademarkResponse
      */
@@ -484,8 +603,48 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>QPS limits</h3>
-     * <p>You can call this operation up to 100 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>Before you begin</h3>
+     * <p>You have uploaded a 5G message asset by calling the <a href="~~CreateRCSAsset~~">CreateRCSAsset</a> operation.</p>
+     * <h3>Usage notes</h3>
+     * <ul>
+     * <li>Synchronously marks the asset as deleted and asynchronously triggers the vendor to clean up files.</li>
+     * <li>Deleted assets cannot be recovered. If you attempt to delete an already deleted asset, an error is returned.</li>
+     * </ul>
+     * <h3>Error codes</h3>
+     * <p>If the call fails, Success returns false and Code returns the corresponding error code:</p>
+     * <ul>
+     * <li><strong>ILLEGAL_PARAM</strong>: Parameter verification failed. The specific error message is returned in Message.</li>
+     * <li><strong>ASSET_NOT_FOUND</strong>: The asset does not exist.</li>
+     * <li><strong>ASSET_ALREADY_DELETED</strong>: The asset is already deleted.</li>
+     * <li><strong>SYSTEM_ERROR</strong>: A system error occurred.</li>
+     * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The queries per second (QPS) limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls within the limit.</p>
+     * 
+     * @param request the request parameters of DeleteRCSAsset  DeleteRCSAssetRequest
+     * @return DeleteRCSAssetResponse
+     */
+    @Override
+    public CompletableFuture<DeleteRCSAssetResponse> deleteRCSAsset(DeleteRCSAssetRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DeleteRCSAsset").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteRCSAssetResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteRCSAssetResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <blockquote>
+     * <p>Notice: Short Message Service (SMS) does not currently support this operation.</p>
+     * </blockquote>
+     * <h3>QPS limit</h3>
+     * <p>The single-user QPS limit for this operation is 100 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</p>
      * 
      * @param request the request parameters of DeleteShortUrl  DeleteShortUrlRequest
      * @return DeleteShortUrlResponse
@@ -505,6 +664,16 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <blockquote>
+     * <p>Warning: A deleted qualification cannot be recovered and cannot be selected when you apply for signatures later. Proceed with caution.</p>
+     * </blockquote>
+     * <ul>
+     * <li>Qualifications under review cannot be modified or deleted. You can withdraw the application on the Short Message Service <a href="https://dysms.console.aliyun.com/domestic/text/qualification">console</a> before performing the operation.</li>
+     * <li>An approved qualification that is already bound to a signature cannot be deleted.</li>
+     * <li>A rejected qualification can be resubmitted for review after you <a href="~~UpdateSmsQualification~~">update the qualification information</a>.</li>
+     * </ul>
+     * 
      * @param request the request parameters of DeleteSmsQualification  DeleteSmsQualificationRequest
      * @return DeleteSmsQualificationResponse
      */
@@ -524,12 +693,11 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  You cannot delete a signature that has not been approved.</p>
      * <ul>
-     * <li>After you delete a signature, you cannot recover it. Proceed with caution.</li>
+     * <li>You can delete signatures that have been withdrawn, failed the review, or passed the review. Signatures that are under review cannot be deleted.</li>
+     * <li>Deleted SMS signatures cannot be recovered, and the deleted signature can no longer be used to send messages. Proceed with caution.</li>
+     * <li>Signature deletions performed through this API are subject to synchronization with the China Short Message Service console. For related operations on templates in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</li>
      * </ul>
-     * <h3>QPS limits</h3>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
      * 
      * @param request the request parameters of DeleteSmsSign  DeleteSmsSignRequest
      * @return DeleteSmsSignResponse
@@ -550,13 +718,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  Message templates pending approval can be withdrawn. You can delete a message template pending approval on the Message Templates tab in the <a href="https://dysms.console.aliyun.com/dysms.htm#/overview">Alibaba Cloud SMS console</a>.</p>
      * <ul>
-     * <li>Message templates that have been approved can be deleted, and cannot be modified. You can delete a message template pending approval on the Message Templates tab in the <a href="https://dysms.console.aliyun.com/dysms.htm#/overview">Alibaba Cloud SMS console</a>.</li>
-     * <li>You cannot recover deleted message templates. Proceed with caution.</li>
+     * <li>You can delete templates that are withdrawn, rejected, or approved. Templates that are under review cannot be deleted.</li>
+     * <li>Deleted SMS templates cannot be recovered, and the deleted template can no longer be used to send messages. Proceed with caution.</li>
+     * <li>Deleting a template through this API operation is synchronized to the Short Message Service (SMS) console. For information about template-related operations in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</li>
      * </ul>
-     * <h3>QPS limits</h3>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>QPS limit</h3>
+     * <p>The single-user QPS limit for this API is 1,000 calls per second. If this limit is exceeded, throttling is triggered, which may affect your business. Call this operation as appropriate.</p>
      * 
      * @param request the request parameters of DeleteSmsTemplate  DeleteSmsTemplateRequest
      * @return DeleteSmsTemplateResponse
@@ -570,6 +738,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<DeleteSmsTemplateResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of DeleteTemplateSignRel  DeleteTemplateSignRelRequest
+     * @return DeleteTemplateSignRelResponse
+     */
+    @Override
+    public CompletableFuture<DeleteTemplateSignRelResponse> deleteTemplateSignRel(DeleteTemplateSignRelRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DeleteTemplateSignRel").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteTemplateSignRelResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteTemplateSignRelResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -595,8 +781,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <ul>
+     * <li>Card messages are currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213273d4Xe6UEu#section-81n-72q-ybm">Alibaba Cloud pre-sales consultation</a>.</li>
+     * </ul>
+     * <h3>QPS limits</h3>
+     * <ul>
+     * <li>The QPS limit for a single user calling this API operation is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.</li>
+     * </ul>
      * 
      * @param request the request parameters of GetCardSmsLink  GetCardSmsLinkRequest
      * @return GetCardSmsLinkResponse
@@ -618,7 +809,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 300 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>The single-user QPS limit for this operation is 300 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.</p>
      * 
      * @param request the request parameters of GetMediaResourceId  GetMediaResourceIdRequest
      * @return GetMediaResourceIdResponse
@@ -639,9 +830,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Resources such as images and videos used for card message templates can be uploaded to Object Storage Service (OSS) buckets for storage. For more information, see <a href="https://help.aliyun.com/document_detail/437303.html">Upload files to OSS</a>.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 300 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <ul>
+     * <li>Before you invoke API operations related to card text messages, you must activate the card text message feature. Currently, the card text message feature is in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or contact <a href="https://help.aliyun.com/document_detail/464625.html">Alibaba Cloud pre-sales consultation</a>.</li>
+     * <li>Media assets such as images and videos used in card text message templates can be uploaded to the OSS file system for storage. For file upload operations, refer to <a href="https://help.aliyun.com/document_detail/437303.html">OSS file upload</a>.</li>
+     * </ul>
+     * <h3>QPS limits</h3>
+     * <p>The queries per second (QPS) limit for a single user invoking this API operation is 300. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke the API operation at a reasonable frequency.</p>
      * 
      * @param request the request parameters of GetOSSInfoForCardTemplate  GetOSSInfoForCardTemplateRequest
      * @return GetOSSInfoForCardTemplateResponse
@@ -663,8 +857,8 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>When creating signatures or templates, you can upload materials such as login pages with links, backend page screenshots, software copyrights, supplementary agreements, etc. This helps the review personnel understand your business details. If there are multiple materials, they can be combined into one file, supporting png, jpg, jpeg, doc, docx, pdf formats.</li>
-     * <li>For additional materials needed when creating signatures or templates, you can upload them to the OSS file system for storage. For file upload operations, refer to <a href="https://help.aliyun.com/zh/sms/upload-files-through-oss">OSS File Upload</a>.</li>
+     * <li>When you create a signature or template, you can upload materials such as login page screenshots with links, backend page screenshots, software copyright certificates, and supplementary agreements. These materials help reviewers understand your business details. If you have multiple materials, you can combine them into a single file. Supported formats include png, jpg, jpeg, doc, docx, and pdf.</li>
+     * <li>Additional materials required for creating a signature or template can be uploaded to the OSS file system for storage. For file upload operations, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload files to OSS</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of GetOSSInfoForUploadFile  GetOSSInfoForUploadFileRequest
@@ -685,6 +879,13 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>When you apply for a qualification or signature, if the purpose is for other use or involves a third party, you must provide an <a href="https://help.aliyun.com/document_detail/56741.html">authorization letter</a>.</li>
+     * <li>After you use this API to obtain the OSS resource configuration information, upload the related qualification materials through OSS. For more information, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload files through OSS</a>.</li>
+     * <li>The names of files to be uploaded cannot contain Chinese characters or special symbols.</li>
+     * </ul>
+     * 
      * @param request the request parameters of GetQualificationOssInfo  GetQualificationOssInfoRequest
      * @return GetQualificationOssInfoResponse
      */
@@ -703,6 +904,14 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <p>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</p>
+     * <h2>Operation description</h2>
+     * <p>Queries the complete information of a signature by signature name, including Chatbot information, service information, registration results, and listing results.</p>
+     * <h2>Rate limit</h2>
+     * <p>The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as needed.</p>
+     * 
      * @param request the request parameters of GetRCSSignature  GetRCSSignatureRequest
      * @return GetRCSSignatureResponse
      */
@@ -741,9 +950,12 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>For details about the changes of this new interface and the original one, please refer to <a href="https://help.aliyun.com/zh/sms/product-overview/announcement-on-sms-service-update-signature-template-interface">Announcement on the Update of SMS Signature &amp; Template Interfaces</a>.</li>
-     * <li>Review Time: Generally, after submitting the signature, Alibaba Cloud expects to complete the review within 2 hours (Review Business Hours: Monday to Sunday 9:00~21:00, with legal holidays postponed). It is recommended to submit your application before 18:00.</li>
-     * <li>If the signature fails the review, the reason for the failure will be returned. Please refer to <a href="https://help.aliyun.com/zh/sms/user-guide/causes-of-application-failures-and-suggestions?spm">Handling Suggestions for Failed SMS Reviews</a>, invoke the <a href="https://help.aliyun.com/zh/sms/developer-reference/api-dysmsapi-2017-05-25-updatesmssign?spm">UpdateSmsSign</a> API, or modify the unapproved SMS signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page.</li>
+     * <li>You can query only the information of signatures that are <strong>created for the first time</strong> or <strong>most recently approved</strong>.</li>
+     * <li>For more information about the changes to the new and original API operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating the signature and template API operations of Short Message Service</a>.</li>
+     * <li>Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended during statutory holidays.</li>
+     * <li>If a signature fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign</a> operation, or modify the unapproved signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page.</li>
+     * <li>You can call the <a href="~~QuerySmsSignList~~">QuerySmsSignList</a> operation to query all signatures under your account, including the signature review status, signature type, and signature name.</li>
+     * <li>The queries per second (QPS) limit per user for this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</li>
      * </ul>
      * 
      * @param request the request parameters of GetSmsSign  GetSmsSignRequest
@@ -766,10 +978,10 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>For details about the announcement of changes to the new and original interfaces, see <a href="https://help.aliyun.com/zh/sms/product-overview/announcement-on-sms-service-update-signature-template-interface">Announcement on Updates to SMS Service Signature &amp; Template Interfaces</a>.</li>
-     * <li>Review Time: Under normal circumstances, Alibaba Cloud expects to complete the review within 2 hours after template submission (review working hours: Monday to Sunday 9:00~21:00, with statutory holidays postponed). It is recommended to submit your application before 18:00.</li>
-     * <li>If the template fails the review, the reason for the failure will be returned. Please refer to <a href="https://help.aliyun.com/zh/sms/user-guide/causes-of-application-failures-and-suggestions?spm=a2c4g.11186623.0.0.41fd339f3bPSCQ">Handling Suggestions for Failed SMS Reviews</a>, invoke the <a href="https://help.aliyun.com/zh/sms/developer-reference/api-dysmsapi-2017-05-25-modifysmstemplate?spm=a2c4g.11186623.0.0.5b1f6e8bQloFit">ModifySmsTemplate</a> API or modify the SMS template on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</li>
-     * <li>The current QuerySmsTemplate interface queries the audit details of a single template by template code. The <a href="https://help.aliyun.com/zh/sms/developer-reference/api-dysmsapi-2017-05-25-querysmstemplatelist?spm=a2c4g.11186623.0.0.24086e8bO8cFn4">QuerySmsTemplateList</a> interface can query the template details of all templates under your current account.</li>
+     * <li>For details about the changes between the new and original operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating signature and template operations for Short Message Service</a>.</li>
+     * <li>Review time: In most cases, Alibaba Cloud completes the review within 2 hours after the template is submitted. The review working hours are 09:00 to 19:00 from Monday to Sunday, and the review time is extended for statutory holidays.</li>
+     * <li>If the template fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="~~UpdateSmsTemplate~~">UpdateSmsTemplate</a> operation, or modify the message template on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</li>
+     * <li>This operation queries the review details of a single template by template code. You can call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> operation to query the details of all templates under your current account.</li>
      * </ul>
      * 
      * @param request the request parameters of GetSmsTemplate  GetSmsTemplateRequest
@@ -809,8 +1021,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>You can log on to the Short Message Service (SMS) console and go to the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page to filter SMS templates that are bound to tag key-value pairs, or click <strong>Details</strong> in the Actions column to view the tags that are bound to the current template.</p>
      * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 50 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>The per-user QPS limit of this operation is 50 calls per second. If the limit is exceeded, API calls will be throttled, which may affect your business. Call this operation properly.</p>
      * 
      * @param request the request parameters of ListTagResources  ListTagResourcesRequest
      * @return ListTagResourcesResponse
@@ -831,16 +1044,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call the operation or use the <a href="https://dysms.console.aliyun.com/dysms.htm#/overview">Alibaba Cloud SMS console</a> to modify an existing signature and submit the signature for approval. The signature must comply with the <a href="https://help.aliyun.com/document_detail/108076.html">signature specifications</a>.
-     * For more information, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</p>
-     * <h3>QPS limits</h3>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
-     * <blockquote>
-     * </blockquote>
      * <ul>
-     * <li>Signatures pending approval cannot be modified.</li>
-     * <li>You cannot modify a signature after it is approved. If you no longer need the signature, you can delete it.</li>
-     * <li>If you are an individual user, you cannot apply for a new signature on the same day that your signature is rejected or deleted. We recommend that you modify the rejected signature and submit it again.</li>
+     * <li>In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and the <a href="https://help.aliyun.com/document_detail/2806975.html">relevant requirements</a> of carriers, Alibaba Cloud has upgraded the features of signature-related API operations. To improve the review efficiency and approval rate of your signatures, use the new <a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign - Update SMS signature</a> API operation.</li>
+     * <li>You can only modify signatures that have failed the review. For more information, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>. After you invoke this API operation to modify a signature, an autocommit is triggered to commit the signature for review, and the signature enters the pending review state.</li>
+     * <li>Signature modifications made by invoking this API operation undergo synchronization to the Short Message Service console. For related operations on signatures in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of ModifySmsSign  ModifySmsSignRequest
@@ -861,11 +1068,11 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * @deprecated OpenAPI ModifySmsTemplate is deprecated, please use Dysmsapi::2017-05-25::UpdateSmsTemplate instead.  * @description After you apply for a message template, if the template fails to pass the review, you can call this operation to modify the template and submit the template again. You can call this operation to modify only a template for a specific message type.
-     * The template content must comply with the [SMS template specifications](https://help.aliyun.com/document_detail/108253.html).
-     * For more information, see [Usage notes](https://help.aliyun.com/document_detail/55324.html).
+     * @deprecated OpenAPI ModifySmsTemplate is deprecated, please use Dysmsapi::2017-05-25::UpdateSmsTemplate instead.  * @description - In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and the [relevant requirements](https://help.aliyun.com/document_detail/2806975.html) of telecom carriers, Alibaba Cloud has upgraded the features of template-related API operations. To improve the review efficiency and approval rate of your templates, use the new [UpdateSmsTemplate - Modify SMS templates](https://help.aliyun.com/document_detail/2807432.html) API operation.
+     * - You can only modify templates that failed the review. For more information, see [Suggestions for handling SMS review failures](https://help.aliyun.com/document_detail/65990.html). After modifying the template by calling this API operation, resubmit it for review.
+     * - Template modifications made through API operations are synchronized to the Short Message Service console. For related operations on templates in the console, see [SMS templates](https://help.aliyun.com/document_detail/108085.html).
      * ### QPS limit
-     * You can call this operation up to 1,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * The QPS limit for a single user is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
      * 
      * @param request the request parameters of ModifySmsTemplate  ModifySmsTemplateRequest
      * @return ModifySmsTemplateResponse
@@ -887,8 +1094,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <ul>
+     * <li>Alibaba Cloud accounts that have not activated the card message service cannot call this API.</li>
+     * <li>The card message service is currently in an internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or <a href="https://help.aliyun.com/document_detail/464625.html">contact Alibaba Cloud pre-sales consulting</a>.</li>
+     * <li>You can also log on to the console and go to the <a href="https://dysms.console.aliyun.com/domestic/card">China Card Messages</a> page to view the review status of card message templates on the Template Management tab.</li>
+     * </ul>
      * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 300 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>The single-user QPS limit for this API is 300 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this API appropriately.</p>
      * 
      * @param request the request parameters of QueryCardSmsTemplate  QueryCardSmsTemplateRequest
      * @return QueryCardSmsTemplateResponse
@@ -910,7 +1122,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 300 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>The QPS limit on this operation is 300 calls per second per user. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Call this operation at a reasonable pace.</p>
      * 
      * @param request the request parameters of QueryCardSmsTemplateReport  QueryCardSmsTemplateReportRequest
      * @return QueryCardSmsTemplateReportResponse
@@ -930,6 +1142,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Query scope: Only digital SMS signatures applied for under the current Alibaba Cloud account can be queried.</p>
+     * 
      * @param request the request parameters of QueryDigitalSignByName  QueryDigitalSignByNameRequest
      * @return QueryDigitalSignByNameResponse
      */
@@ -966,6 +1181,12 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Alibaba Cloud accounts that have not activated the card SMS service cannot call this API operation.</li>
+     * <li>Card SMS is currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or <a href="https://help.aliyun.com/document_detail/464625.html">contact Alibaba Cloud pre-sales consulting</a>.</li>
+     * </ul>
+     * 
      * @param request the request parameters of QueryMobilesCardSupport  QueryMobilesCardSupportRequest
      * @return QueryMobilesCardSupportResponse
      */
@@ -1002,6 +1223,112 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <h3>Before you begin</h3>
+     * <p>You have uploaded a 5G message asset by calling the <a href="~~CreateRCSAsset~~">CreateRCSAsset</a> operation.</p>
+     * <h3>Operation description</h3>
+     * <ul>
+     * <li>Returns basic asset information, including the file type, file size, download URL, and expiration status. The file size is in kB.</li>
+     * <li>Returns a list of review statuses aggregated by carrier and product type. Review failure information is returned only when the review fails.</li>
+     * <li>The download URLs for asset files and thumbnails include signatures and expiration times. Use them promptly.</li>
+     * </ul>
+     * <h3>Asset validity period and limits</h3>
+     * <ul>
+     * <li>If an asset is not used for more than one month, it changes to the expired status. Expired assets do not count toward the asset quantity or storage capacity quota.</li>
+     * <li>Assets under a single signature are subject to the following limits:<ul>
+     * <li>The total number of assets cannot exceed 100.</li>
+     * <li>The total size of assets cannot exceed 450 MB.</li>
+     * </ul>
+     * </li>
+     * </ul>
+     * <h3>Error codes</h3>
+     * <p>If the invocation fails, Success returns false and Code returns the corresponding error code:</p>
+     * <ul>
+     * <li><strong>ILLEGAL_PARAM</strong>: Parameter validation failed. The specific validation error message is returned in Message.</li>
+     * <li><strong>ASSET_NOT_FOUND</strong>: The asset does not exist.</li>
+     * <li><strong>SYSTEM_ERROR</strong>: A system error occurred.</li>
+     * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.</p>
+     * 
+     * @param request the request parameters of QueryRCSAssetDetail  QueryRCSAssetDetailRequest
+     * @return QueryRCSAssetDetailResponse
+     */
+    @Override
+    public CompletableFuture<QueryRCSAssetDetailResponse> queryRCSAssetDetail(QueryRCSAssetDetailRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("QueryRCSAssetDetail").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(QueryRCSAssetDetailResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<QueryRCSAssetDetailResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <h3>Before you begin</h3>
+     * <p>You have uploaded 5G message assets by calling the <a href="~~CreateRCSAsset~~">CreateRCSAsset</a> operation.</p>
+     * <h3>Operation description</h3>
+     * <ul>
+     * <li>This operation performs a paged query of the asset list by signature with paging. It returns the total number of assets, total size, and the review status of each asset with aggregation by carrier and product type. The file size in the list items is in kB.</li>
+     * <li>You can filter assets by expiration status. If you do not specify ExpireStatus, all assets are returned.</li>
+     * <li>The download URLs for asset files and thumbnails contain signatures and expiration times. Use them promptly.</li>
+     * </ul>
+     * <h3>Asset validity period and limits</h3>
+     * <ul>
+     * <li>An asset that has not been used for more than one month becomes expired. Expired assets do not count toward the asset quantity or storage capacity quota.</li>
+     * <li>Assets under a single signature are subject to the following limits:<ul>
+     * <li>The total number of assets cannot exceed 100.</li>
+     * <li>The total size of assets cannot exceed 450 MB.</li>
+     * </ul>
+     * </li>
+     * </ul>
+     * <h3>Error codes</h3>
+     * <p>If the invoke fails, Success returns false and Code returns the corresponding error code:</p>
+     * <ul>
+     * <li><strong>ILLEGAL_PARAM</strong>: Parameter validation failed. The Message field returns the specific validation error message.</li>
+     * <li><strong>SYSTEM_ERROR</strong>: A system fault occurred.</li>
+     * </ul>
+     * <h3>Rate limit</h3>
+     * <p>The single-user queries per second (QPS) limit for this operation is 50. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.</p>
+     * 
+     * @param request the request parameters of QueryRCSAssetList  QueryRCSAssetListRequest
+     * @return QueryRCSAssetListResponse
+     */
+    @Override
+    public CompletableFuture<QueryRCSAssetListResponse> queryRCSAssetList(QueryRCSAssetListRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("QueryRCSAssetList").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(QueryRCSAssetListResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<QueryRCSAssetListResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <ul>
+     * <li>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</li>
+     * <li>You have created a 5G message template by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation.</li>
+     * </ul>
+     * <h2>Usage notes</h2>
+     * <ul>
+     * <li>The query results are returned synchronously in the API response.</li>
+     * <li>You can query up to 100 mobile phone numbers at a time. Separate multiple mobile phone numbers with commas (,).</li>
+     * <li>The response includes four lists of mobile phone numbers: supported, not supported, unknown, and invalid.</li>
+     * </ul>
+     * <h2>QPS limits</h2>
+     * <p>The queries per second (QPS) limit per user for this API operation is 5. If the limit is exceeded, API calls are throttled. This may affect your business. Call the operation at a reasonable rate.</p>
+     * 
      * @param request the request parameters of QueryRCSMobileCapable  QueryRCSMobileCapableRequest
      * @return QueryRCSMobileCapableResponse
      */
@@ -1020,6 +1347,17 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Call the QueryRCSMobileCapableTaskResult operation to query the execution result of an asynchronous task.</p>
+     * <h3>Usage notes</h3>
+     * <ul>
+     * <li>After you create a task by calling the CreateRCSMobileCapableTask operation, use this operation to poll the result.</li>
+     * <li>When Finished is set to true, it indicates that the task is completed, and the result is returned as a Base64-encoded TXT file.</li>
+     * <li>The task takes up to 1 hour to complete.</li>
+     * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled. Use the API properly.</p>
+     * 
      * @param request the request parameters of QueryRCSMobileCapableTaskResult  QueryRCSMobileCapableTaskResultRequest
      * @return QueryRCSMobileCapableTaskResultResponse
      */
@@ -1038,6 +1376,14 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <h3>Before you begin</h3>
+     * <p>A 5G message template has been created by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation.</p>
+     * <h3>Description</h3>
+     * <p>You can query the complete information of a template by template code, including the template content, variable rules, floating menu, review status, and validity status.</p>
+     * <h3>QPS limit</h3>
+     * <p>The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation as needed.</p>
+     * 
      * @param request the request parameters of QueryRCSTemplate  QueryRCSTemplateRequest
      * @return QueryRCSTemplateResponse
      */
@@ -1056,6 +1402,14 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <p>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation, and created a fixed menu by calling the <a href="~~AddRcsSignMenu~~">AddRcsSignMenu</a> operation.</p>
+     * <h2>Usage notes</h2>
+     * <p>You can only query the most recently submitted version, as well as versions that are partially or fully effective.</p>
+     * <h2>QPS limit</h2>
+     * <p>The queries per second (QPS) limit for a single user calling this operation is 50. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</p>
+     * 
      * @param request the request parameters of QueryRcsSignMenuByVersion  QueryRcsSignMenuByVersionRequest
      * @return QueryRcsSignMenuByVersionResponse
      */
@@ -1074,6 +1428,14 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>This operation queries the details of SMS messages sent to a specific phone number on a specified date. You can also specify the sending serial number (BizId) to query a specific sending record for the phone number.</li>
+     * <li>This operation only supports querying the sending details of a single phone number. To view the sending details of SMS messages in batches, call the <a href="https://help.aliyun.com/document_detail/419276.html">QuerySendStatistics</a> operation to query the statistical details of SMS sending, or log on to the <a href="https://dysms.console.aliyun.com/record">Sending Record Query</a> page in the console.</li>
+     * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit for a single user is 5,000 requests per second. If the limit is exceeded, API calls are throttled. Use the API properly.</p>
+     * 
      * @param request the request parameters of QuerySendDetails  QuerySendDetailsRequest
      * @return QuerySendDetailsResponse
      */
@@ -1093,9 +1455,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call the operation to query message delivery details, including the number of delivered messages, the number of messages with delivery receipts, and the time that a message is sent. If a large number of messages are sent on the specified date, you can specify the number of items displayed on each page and the number of pages to view the details by page.</p>
-     * <h3>QPS limits</h3>
-     * <p>You can call this operation up to 20 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <ul>
+     * <li>If the selected time range is long, you can view the records by page. Specify the number of SMS details to display on each page and the page number to view the sending records by page.</li>
+     * <li>You can log on to the <a href="https://dysms.console.aliyun.com/dysms.htm#/overview">Short Message Service console</a> and choose <strong>Business Statistics</strong> &gt; <strong>Sending Records</strong> to query the sending details.</li>
+     * </ul>
      * 
      * @param request the request parameters of QuerySendStatistics  QuerySendStatisticsRequest
      * @return QuerySendStatisticsResponse
@@ -1116,8 +1479,11 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>QPS limits</h3>
-     * <p>You can call this operation up to 20 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <blockquote>
+     * <p>Notice: Short Message Service (SMS) does not support this operation.</p>
+     * </blockquote>
+     * <h3>QPS limit</h3>
+     * <p>The single-user QPS limit for this operation is 20 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</p>
      * 
      * @param request the request parameters of QueryShortUrl  QueryShortUrlRequest
      * @return QueryShortUrlResponse
@@ -1137,6 +1503,13 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>This operation queries the details of a single qualification, including enterprise information, legal representative information, and administrator information.</li>
+     * <li>To query all qualifications under your current account or to query review details, call <a href="~~QuerySmsQualificationRecord~~">Query qualification list</a>.</li>
+     * <li>Due to the real-name registration requirements for SMS signatures, the volume of qualification review tickets is growing rapidly, and the review time may be extended. Please be patient. The review is expected to be completed within 2 business days (review working hours: Monday to Sunday, 09:00 to 19:00, postponed on statutory holidays). In special cases, the review time may be further extended. Please be patient.</li>
+     * </ul>
+     * 
      * @param request the request parameters of QuerySingleSmsQualification  QuerySingleSmsQualificationRequest
      * @return QuerySingleSmsQualificationResponse
      */
@@ -1155,6 +1528,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the details of ICP filings based on a list of ICP filing IDs. For example, you can obtain ICP filing IDs by calling signature query operations such as QuerySmsSignList or GetSmsSign, and then use this operation to query the details.</p>
+     * 
      * @param request the request parameters of QuerySmsAppIcpRecord  QuerySmsAppIcpRecordRequest
      * @return QuerySmsAppIcpRecordResponse
      */
@@ -1173,6 +1549,16 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Supports full query or conditional query:<ul>
+     * <li><strong>Full query</strong>: Queries all authorization letters under your current account. No parameters are required. This is the default query mode.</li>
+     * <li><strong>Conditional query</strong>: Supports querying by authorization letter ID, signature name, and authorization letter review status. Specify the parameters that you want to use for filtering.</li>
+     * </ul>
+     * </li>
+     * <li>Review time: Due to the real-name registration requirements for SMS signatures, the volume of qualification verification tickets is increasing rapidly, which may extend the review time. The review is expected to be completed within two business days. SMS signatures and templates are expected to be reviewed within 2 hours after submission. If government or enterprise entities are involved, the review is generally completed within two business days. In case of upgraded verification, a large number of review tasks, or non-working hours, the review time may be extended (review working hours: Monday to Sunday, 09:00 to 19:00, postponed on statutory holidays).</li>
+     * </ul>
+     * 
      * @param request the request parameters of QuerySmsAuthorizationLetter  QuerySmsAuthorizationLetterRequest
      * @return QuerySmsAuthorizationLetterResponse
      */
@@ -1191,6 +1577,18 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Supports full or conditional queries:<ul>
+     * <li><strong>Full query</strong>: Queries all SMS qualifications under your current account. No parameters are required. This is the default query mode.</li>
+     * <li><strong>Conditional query</strong>: Queries SMS qualifications based on the qualification name, enterprise name, legal representative name, review status, review ticket ID, or qualification purpose. Specify the parameters you want to filter by.</li>
+     * </ul>
+     * </li>
+     * <li>This operation is used to query qualifications and their review information. To query the specific information of a single qualification, such as enterprise information, legal representative information, and administrator information, call the <a href="~~QuerySingleSmsQualification~~">Query the details of a single SMS qualification</a> operation.</li>
+     * <li>Due to the real-name registration requirements for SMS signatures, the number of qualification verification tickets is growing rapidly, and the qualification verification time may be extended. Please wait patiently. The qualification verification is expected to be completed within 2 business days (qualification verification business hours: Monday to Sunday, 09:00 to 19:00, extended on statutory holidays). In special cases, the qualification verification time may be further extended. Please wait patiently.</li>
+     * <li>If a qualification fails the qualification verification, the qualification verification remark <code>AuditRemark</code> returns the reason for the failure. Refer to <a href="~~2384377#a96cc318b94x1~~">Suggestions for handling qualification verification failures</a>, call the <a href="~~UpdateSmsQualification~~">Update an SMS qualification</a> operation, or modify the qualification information on the <a href="https://dysms.console.aliyun.com/domestic/text/qualification">Qualification Management</a> page in the console, and then resubmit the qualification for verification.</li>
+     * </ul>
+     * 
      * @param request the request parameters of QuerySmsQualificationRecord  QuerySmsQualificationRecordRequest
      * @return QuerySmsQualificationRecordResponse
      */
@@ -1210,9 +1608,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>After you apply for an SMS signature, you can query its status by using the <a href="https://dysms.console.aliyun.com/dysms.htm">Alibaba Cloud SMS console</a> or calling the operation. If the signature is rejected, you can modify the signature based on the reason why it is rejected.</p>
-     * <h3>QPS limits</h3>
-     * <p>You can call this API operation up to 500 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <ul>
+     * <li>In accordance with the regulations of the Ministry of Industry and Information Technology and the <a href="https://help.aliyun.com/document_detail/2806975.html">relevant requirements</a> of carriers, Alibaba Cloud has upgraded the features of signature-related API operations. Use the new <a href="https://help.aliyun.com/document_detail/2807429.html">GetSmsSign - Query signature details</a> operation. The response parameters of the new operation return more signature details than the original operation.</li>
+     * <li>Review time: Generally, Alibaba Cloud completes the review within 2 hours after a signature is submitted. The review working hours are from 09:00 to 19:00 (UTC+8) Monday to Sunday, excluding public holidays. Submit your application before 18:00.</li>
+     * <li>If a signature fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="https://help.aliyun.com/document_detail/419287.html">ModifySmsTemplate</a> operation, or modify the SMS signature on the <a href="https://dysms.console.aliyun.com/domestic/text">Signature Management</a> page.</li>
+     * <li>This operation queries the review details of a single signature by signature name. You can call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsSignList</a> operation to query the details of all signatures under your current account.</li>
+     * </ul>
      * 
      * @param request the request parameters of QuerySmsSign  QuerySmsSignRequest
      * @return QuerySmsSignResponse
@@ -1233,9 +1634,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query the details of message signatures, including the name, creation time, and approval status of each signature. If a message template is rejected, the reason is returned. Modify the message signature based on the reason.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation queries the signature details that were <strong>initially created</strong> or <strong>most recently approved</strong> under your current account. To query additional information such as common scenarios content or file materials uploaded during the application, invoke the <a href="~~GetSmsSign~~">GetSmsSign</a> operation to query the approval details of a single signature by signature name.</p>
      * 
      * @param request the request parameters of QuerySmsSignList  QuerySmsSignListRequest
      * @return QuerySmsSignListResponse
@@ -1255,9 +1654,10 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * @deprecated OpenAPI QuerySmsTemplate is deprecated, please use Dysmsapi::2017-05-25::GetSmsTemplate instead.  * @description After you create a message template, you can call this operation to query the approval status of the template. If a message template is rejected, the reason is returned. Modify the message template based on the reason.
-     * ### QPS limit
-     * You can call this operation up to 5,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * @deprecated OpenAPI QuerySmsTemplate is deprecated, please use Dysmsapi::2017-05-25::GetSmsTemplate instead.  * @description - In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and the [relevant requirements](https://help.aliyun.com/document_detail/2806975.html) of carriers, Alibaba Cloud has upgraded the features of template-related API operations. Use the new [GetSmsTemplate - Query template review details](https://help.aliyun.com/document_detail/2807433.html) API operation. The new API operation returns more template details in the response parameters than the original API operation.
+     * - Review time: In most cases, Alibaba Cloud completes the review within 2 hours after a template is submitted. The review working hours are from 09:00 to 19:00 from Monday to Sunday, and the time is extended for statutory holidays. Submit your application before 18:00.
+     * - If a template fails the review, the cause of the failure is returned. Refer to [Suggestions for handling SMS review failures](https://help.aliyun.com/document_detail/65990.html), call the [ModifySmsTemplate](https://help.aliyun.com/document_detail/419287.html) API operation, or modify the SMS template on the [Template Management](https://dysms.console.aliyun.com/domestic/text/template) page.
+     * - The QuerySmsTemplate API operation queries the review details of a single template by template code. The [QuerySmsTemplateList](https://help.aliyun.com/document_detail/419288.html) API operation queries the details of all templates under your current account.
      * 
      * @param request the request parameters of QuerySmsTemplate  QuerySmsTemplateRequest
      * @return QuerySmsTemplateResponse
@@ -1279,9 +1679,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query the details of message templates, including the name, creation time, and approval status of each template. If a message template is rejected, the reason is returned. Modify the message template based on the reason.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <ul>
+     * <li>This operation queries the details of all templates under your current account. If you need to query more information such as the template variable content and the file materials uploaded during the application, you can call the <a href="~~GetSmsTemplate~~">GetSmsTemplate</a> operation to query the review details of a single template by template code.</li>
+     * <li>You can also log on to the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page in the Short Message Service console to view the details of all templates under your current account.</li>
+     * </ul>
      * 
      * @param request the request parameters of QuerySmsTemplateList  QuerySmsTemplateListRequest
      * @return QuerySmsTemplateListResponse
@@ -1301,6 +1702,10 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Pass in a list of trademark IDs to retrieve trademark details.
+     * If you call a signature query operation (QuerySmsSignList/GetSmsSign), the response returns trademark IDs. You can then use this operation to query the details.</p>
+     * 
      * @param request the request parameters of QuerySmsTrademark  QuerySmsTrademarkRequest
      * @return QuerySmsTrademarkResponse
      */
@@ -1319,6 +1724,13 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>After receiving the phone verification code, pass it to the <code>CertifyCode</code> parameter of the <a href="~~SubmitSmsQualification~~">Apply for SMS qualifications</a> or <a href="~~UpdateSmsQualification~~">Update SMS qualifications</a> operation.</li>
+     * <li>You can call the <a href="~~ValidPhoneCode~~">ValidPhoneCode</a> operation to check whether the SMS verification code is correct.</li>
+     * <li>This operation has <a href="~~44335#section-0wh-xn6-0t7~~">rate limits</a> for obtaining SMS verification codes. Do not call this operation frequently. A maximum of 1 message per minute, 5 messages per hour, and 10 messages per day can be sent to the same phone number.</li>
+     * </ul>
+     * 
      * @param request the request parameters of RequiredPhoneCode  RequiredPhoneCodeRequest
      * @return RequiredPhoneCodeResponse
      */
@@ -1338,9 +1750,16 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call the operation to send multiple card messages to a maximum of mobile phone numbers at a time. Different signatures and rollback settings can be specified for the mobile phone numbers.</p>
+     * <ul>
+     * <li>Sending card messages is a billable operation. You are not charged if the card message fails to be sent or rendered. For more information, see <a href="https://help.aliyun.com/document_detail/437951.html">Multimedia message pricing</a>.</li>
+     * <li>Card messages are currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213219fcSn2Ykj#section-81n-72q-ybm">Alibaba Cloud pre-sales consultation</a>.</li>
+     * <li>Set the timeout period for card messages to 3 seconds or more. If a timeout failure occurs, check the receipt status before deciding whether to retry. Do not enable the SDK retry logic when calling this operation. Otherwise, the message may be sent multiple times. For more information about timeout and retry settings, see <a href="https://help.aliyun.com/document_detail/262079.html">Timeout mechanism</a> and <a href="https://help.aliyun.com/document_detail/262080.html">Retry mechanism</a>.</li>
+     * <li>Domestic messages, international messages, and multimedia messages do not support idempotence. Implement idempotence control to prevent duplicate operations caused by multiple retries.</li>
+     * <li>Before sending card messages, add a card message template and ensure it passes the review. This operation verifies whether the phone number supports card messages. If the phone number does not support card messages, you can configure fallback to digital messages or text messages to improve the delivery rate.</li>
+     * <li>When sending card messages in a batch, each phone number can use a different signature and a different fallback. You can send card messages to up to 100 phone numbers in a single request.</li>
+     * </ul>
      * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>The single-user QPS limit for this operation is 1,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</p>
      * 
      * @param request the request parameters of SendBatchCardSms  SendBatchCardSmsRequest
      * @return SendBatchCardSmsResponse
@@ -1361,7 +1780,29 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call the operation to send messages to a maximum of 100 recipients at a time.</p>
+     * <h3>Basic information</h3>
+     * <ul>
+     * <li>You can send messages to a maximum of 100 phone numbers in a single call.</li>
+     * <li>The global <a href="https://help.aliyun.com/document_detail/419270.html">endpoint</a> is <code>dysmsapi.aliyuncs.com</code>. For a list of region-specific endpoints, see <a href="https://help.aliyun.com/document_detail/419270.html">Endpoints</a>.</li>
+     * </ul>
+     * <h3>API calls</h3>
+     * <ul>
+     * <li>We recommend calling this operation using an SDK. For more information, see <a href="https://help.aliyun.com/document_detail/2841024.html">Make your first API call</a>.</li>
+     * <li>To send messages from the console, see <a href="https://help.aliyun.com/document_detail/108266.html">Send group messages</a>.</li>
+     * <li>To build your own API requests, see <a href="https://help.aliyun.com/document_detail/2593177.html">V3 request body and signature mechanism</a>.</li>
+     * </ul>
+     * <h3>Usage notes</h3>
+     * <ul>
+     * <li>For domestic SMS, we recommend setting the timeout period to 1 second or longer. If a timeout occurs, check the delivery receipt status before you retry the request. For more information about timeout and retry settings, see <a href="https://help.aliyun.com/document_detail/262079.html">timeout mechanism</a> and <a href="https://help.aliyun.com/document_detail/262080.html">retry mechanism</a>.</li>
+     * <li>This operation does not support idempotence for domestic SMS, international SMS, or Multimedia Messaging Service (MMS) messages. You must implement your own idempotence controls to prevent duplicate operations caused by multiple retries.</li>
+     * <li>This is a billable operation. For domestic SMS, you are charged based on the delivery receipt status from the carrier. You are not charged for messages that are successfully submitted but fail carrier delivery. For more information, see <a href="https://help.aliyun.com/document_detail/44340.html">Billing overview</a>.<blockquote>
+     * <p>Warning: 
+     * Batch message delivery may be delayed due to system capacity limits. For time-sensitive messages, such as verification codes or alert notifications, use the SendSms operation to send messages individually.</p>
+     * </blockquote>
+     * </li>
+     * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The Queries Per Second (QPS) limit for a single user is 5,000. Calls that exceed this limit are throttled. Plan your usage accordingly.</p>
      * 
      * @param request the request parameters of SendBatchSms  SendBatchSmsRequest
      * @return SendBatchSmsResponse
@@ -1382,12 +1823,15 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  Make sure that the message template that you want to use has been approved. If the mobile phone number of a recipient does not support card messages, the SendCardSms operation allows the rollback feature to ensure successful delivery.</p>
      * <ul>
-     * <li>When you call the SendCardSms operation to send card messages, the operation checks whether the mobile phone numbers of the recipients support card messages. If the mobile phone numbers do not support card messages, you can specify whether to enable rollback. Otherwise, the card message cannot be delivered.</li>
+     * <li>Sending card short messages is a billable operation. You are not charged if the card short message fails to be sent or rendered. For more information, see <a href="https://help.aliyun.com/document_detail/437951.html">Multimedia message pricing</a>.</li>
+     * <li>Card short messages are currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213219fcSn2Ykj#section-81n-72q-ybm">Alibaba Cloud pre-sales consultation</a>.</li>
+     * <li>Set the timeout period for card short messages to 3 seconds or more. If a timeout failure occurs, check the receipt status before deciding whether to retry. Do not enable the SDK retry logic when calling this operation. Otherwise, the message may be sent multiple times. For more information about timeout and retry settings, see <a href="https://help.aliyun.com/document_detail/262079.html">Timeout mechanism</a> and <a href="https://help.aliyun.com/document_detail/262080.html">Retry mechanism</a>.</li>
+     * <li>Domestic messages, international messages, and multimedia messages do not support idempotence. Implement idempotence control to prevent duplicate operations caused by multiple retries.</li>
+     * <li>Before sending a card short message, add a card short message template and ensure that the template passes the review. This operation verifies whether the phone number supports card short messages. If the phone number does not support card short messages, you can specify whether to fall back to a digital short message or a text short message to improve the delivery rate.</li>
      * </ul>
      * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>The single-user QPS limit for this operation is 1,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</p>
      * 
      * @param request the request parameters of SendCardSms  SendCardSmsRequest
      * @return SendCardSmsResponse
@@ -1425,6 +1869,40 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <h3>Before you begin</h3>
+     * <ul>
+     * <li>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</li>
+     * <li>You have created a 5G message template by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation, and the template has been approved.</li>
+     * </ul>
+     * <h3>Usage notes</h3>
+     * <ul>
+     * <li>Supports sending 5G message templates such as plain text and rich media cards.</li>
+     * <li>The first downstream message does not need to be associated with an upstream message ID.</li>
+     * <li>If the terminal does not support 5G messages, the message automatically falls back to an SMS message.</li>
+     * <li>The sending result is pushed through a receipt message, which carries the BizId and OutId.</li>
+     * </ul>
+     * <h3>Supported scope</h3>
+     * <ul>
+     * <li>Supported carriers: China Mobile, China Unicom, and China Telecom.</li>
+     * <li>Supported terminals: The terminal operating system or SMS application must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and SMS applications include:<ul>
+     * <li>iPhone 11 and later with iOS 18.1 or later.</li>
+     * <li>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.</li>
+     * <li>Xiaomi 2 to 15 with SMS app version 12.3.2.7.</li>
+     * <li>Honor MagicOS or Magic UI 4.0 or later, with Smart SMS plugin version 8.0.1.300 or later.</li>
+     * <li>vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and SMS app version 6.0.0 or later.</li>
+     * <li>OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and SMS app version 5.17 or later.</li>
+     * <li>Samsung with One UI 4.1 or later and SMS app version 13.2.20.13.</li>
+     * </ul>
+     * </li>
+     * <li>You must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich media SMS, smart information service, and information card display based on your phone model.</li>
+     * </ul>
+     * <h3>QPS limits</h3>
+     * <ul>
+     * <li>The queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation properly.</li>
+     * <li>The maximum message sending rate is 300 messages per second. If the maximum rate is exceeded, messages are queued and sent one by one.</li>
+     * </ul>
+     * 
      * @param request the request parameters of SendRCS  SendRCSRequest
      * @return SendRCSResponse
      */
@@ -1443,6 +1921,40 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <h3>Before you begin</h3>
+     * <ul>
+     * <li>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</li>
+     * <li>You have created a 5G message template by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation, and the template has been approved.</li>
+     * <li>You have received the upstream message receipt from the user and obtained the rcs_id from the receipt.</li>
+     * </ul>
+     * <h3>Usage notes</h3>
+     * <ul>
+     * <li>An interactive downstream message must be associated with the RcsID of the user\&quot;s upstream message.</li>
+     * <li>You can only specify the rcs_id of the user\&quot;s upstream message for InReplyToRcsID. Do not specify the ID of a downstream message.</li>
+     * <li>The sending result is pushed through a receipt message. The receipt contains BizId and OutId.</li>
+     * </ul>
+     * <h3>Supported scope</h3>
+     * <ul>
+     * <li>Supported carriers: China Mobile, China Unicom, and China Telecom.</li>
+     * <li>Supported devices: The device operating system or SMS app must support 5G messages, and the corresponding switches must be turned on. Supported operating systems and SMS apps include:<ul>
+     * <li>iPhone 11 or later with iOS 18.1 or later.</li>
+     * <li>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.</li>
+     * <li>Xiaomi 2 to 15 with SMS app version 12.3.2.7.</li>
+     * <li>Honor Magic OS or Magic UI 4.0 or later with Smart SMS plugin 8.0.1.300 or later.</li>
+     * <li>vivo devices with Android 7.0 or later, running FuntouchOS or OriginOS, with Quick App framework version 1.09.40900 or later and SMS app 6.0.0 or later.</li>
+     * <li>OPPO devices with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App 5.7 or later, and SMS app 5.17 or later.</li>
+     * <li>Samsung devices with One UI 4.1 or later and SMS app 13.2.20.13.</li>
+     * </ul>
+     * </li>
+     * <li>You must also turn on switches for 5G, RCS messages, smart SMS recognition, rich media SMS, smart information services, and information card display on the mobile device based on the device model.</li>
+     * </ul>
+     * <h3>QPS limits</h3>
+     * <ul>
+     * <li>The queries per second (QPS) limit per user for this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</li>
+     * <li>The maximum message sending rate is 300 messages per second. If the maximum rate is exceeded, messages are queued and sent one by one.</li>
+     * </ul>
+     * 
      * @param request the request parameters of SendRCSReply  SendRCSReplyRequest
      * @return SendRCSReplyResponse
      */
@@ -1462,12 +1974,15 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  This operation is mainly used to send a single message. In special scenarios, you can send multiple messages with the same content to a maximum of 1,000 mobile numbers. Note that group sending may be delayed.</p>
+     * <p>Use this API to send an SMS message to a single mobile number. This API also supports sending messages with the same signature and template variables to multiple mobile numbers, up to 1,000 per request. Note that bulk sending may experience some latency. If you need to send messages with different signatures or template variables to multiple recipients, use the <a href="https://help.aliyun.com/document_detail/419274.html">SendBatchSms</a> API, which supports up to 100 mobile numbers per request.</p>
+     * <h3>Usage notes</h3>
      * <ul>
-     * <li>To send messages with different signatures and template content to multiple mobile numbers in a single request, call the <a href="https://help.aliyun.com/document_detail/102364.html">SendBatchSms</a> operation.</li>
-     * <li>You are charged for using Alibaba Cloud Short Message Service (SMS) based on the amount of messages sent. For more information, see <a href="https://www.aliyun.com/price/product#/sms/detail">Pricing</a>.</li>
-     * <li>If your verification code signature and general-purpose signature have the same name, the system uses the general-purpose signature to send messages by default.</li>
+     * <li>For SMS messages sent to the Chinese mainland, we recommend setting the timeout period to 1 second or longer. If a timeout occurs, check the delivery receipt status before retrying the request. For more information about timeout and retry settings, see <a href="https://help.aliyun.com/document_detail/262079.html">Timeout mechanism</a> and <a href="https://help.aliyun.com/document_detail/262080.html">Retry mechanism</a>.</li>
+     * <li>This API does not support idempotence for domestic, international, or multimedia SMS messages. You must implement your own idempotence controls to prevent sending duplicate messages during retries.</li>
+     * <li>This is a billable API. For messages sent to the Chinese mainland, billing is based on the delivery receipt status from the carrier. You are not charged if the API call is successful but the carrier fails to deliver the message. For more information, see <a href="https://help.aliyun.com/document_detail/44340.html">Billing</a>.</li>
      * </ul>
+     * <h3>QPS limit</h3>
+     * <p>This API has a queries per second (QPS) limit of 5,000 for each user. The system throttles calls that exceed this limit. To avoid throttling, use this API within the specified limit.</p>
      * 
      * @param request the request parameters of SendSms  SendSmsRequest
      * @return SendSmsResponse
@@ -1487,13 +2002,31 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of SendTestVerification  SendTestVerificationRequest
+     * @return SendTestVerificationResponse
+     */
+    @Override
+    public CompletableFuture<SendTestVerificationResponse> sendTestVerification(SendTestVerificationRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("SendTestVerification").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SendTestVerificationResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<SendTestVerificationResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
-     * <p>Metrics:</p>
+     * <p>Metric description:</p>
      * <ul>
-     * <li>Requested OTP messages</li>
-     * <li>Verified OTP messages
-     * An OTP conversion rate is calculated based on the following formula: OTP conversion rate = Number of verified OTP messages/Number of requested OTP messages.<blockquote>
-     * <p>If you call the SmsConversion operation to query OTP conversion rates, your business may be affected. We recommend that you perform the following operations: 1. Call the SmsConversion operation in an asynchronous manner by configuring queues or events. 2. Manually degrade your services or use a circuit breaker to automatically degrade services.</p>
+     * <li>OTP send volume: The number of verification codes sent.</li>
+     * <li>OTP conversion volume: The number of verification codes converted. (The user successfully receives the verification code and reports it back.)
+     * Conversion rate = OTP conversion volume / OTP send volume.<blockquote>
+     * <p>The conversion rate feedback feature is somewhat intrusive to your business system. To prevent jitter in conversion rate API calls from affecting your business logic, consider the following:  - Use an asynchronous mode (such as a queue or event-driven approach) to call the API.  - Add a degradable solution to protect your business logic (such as manual degradation or automatic degradation using a circuit breaker).</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -1516,6 +2049,13 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Before submitting an application, read the <a href="https://help.aliyun.com/document_detail/2384377.html">Qualification material instructions</a> and prepare the relevant qualification materials.</li>
+     * <li>Currently, only users who have completed <strong>verify your identity - Enterprise account</strong> can use the API to apply for SMS qualifications. If your current Alibaba Cloud account has completed <strong>verify your identity - Individual account</strong>, apply for qualifications through the SMS Service <a href="https://dysms.console.aliyun.com/domestic/text/qualification/add">console</a>, or <a href="https://help.aliyun.com/document_detail/37178.html">upgrade to verify your identity - Enterprise account</a>. <a href="https://myaccount.console.aliyun.com/cert-info">View my account verification type</a></li>
+     * <li>Batch applications for SMS qualifications are not supported. Leave an interval of at least 5 seconds between applications.</li>
+     * </ul>
+     * 
      * @param request the request parameters of SubmitSmsQualification  SubmitSmsQualificationRequest
      * @return SubmitSmsQualificationResponse
      */
@@ -1535,8 +2075,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <ul>
+     * <li>Each template can have up to 20 tags attached.</li>
+     * <li>Tag keys must be unique for the same template. If two tags with the same key but different values are set for a template, the new value overwrites the old value.</li>
+     * <li>This feature applies only to China site domestic text messages of Short Message Service.</li>
+     * </ul>
      * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 50 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.</p>
      * 
      * @param request the request parameters of TagResources  TagResourcesRequest
      * @return TagResourcesResponse
@@ -1558,7 +2103,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 50 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>The QPS limit per user for this operation is 50 calls per second. If the limit is exceeded, API calls will be throttled, which may affect your business. Please call the operation reasonably.</p>
      * 
      * @param request the request parameters of UntagResources  UntagResourcesRequest
      * @return UntagResourcesResponse
@@ -1596,6 +2141,17 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <p>Use the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation to upgrade a text SMS signature to a 5G message signature.</p>
+     * <h2>Instructions</h2>
+     * <ul>
+     * <li>The edited signature information is resubmitted for review and takes effect after approval.</li>
+     * <li>The signature name SignName cannot be modified. It is used only to locate the 5G signature to edit.</li>
+     * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit for this operation is 50 calls per second per user. Requests that exceed this limit are throttled. Use this operation responsibly.</p>
+     * 
      * @param request the request parameters of UpdateRCSSignature  UpdateRCSSignatureRequest
      * @return UpdateRCSSignatureResponse
      */
@@ -1614,6 +2170,14 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Qualifications under review cannot be modified. Wait for the review process to finish or <a href="https://dysms.console.aliyun.com/domestic/text/qualification">withdraw the application</a> in the Short Message Service console before making modifications.</li>
+     * <li>Modified SMS qualifications <strong>must be reviewed again</strong> (including approved qualifications). Upload materials that meet the specifications according to the <a href="https://help.aliyun.com/document_detail/2384377.html">qualification material instructions</a>.</li>
+     * <li>You <strong>cannot modify</strong> the qualification name, application purpose, or unified social credit code.</li>
+     * <li>Batch modification of SMS qualifications is not supported. Leave an interval of at least 5 seconds between modifications.</li>
+     * </ul>
+     * 
      * @param request the request parameters of UpdateSmsQualification  UpdateSmsQualificationRequest
      * @return UpdateSmsQualificationResponse
      */
@@ -1634,9 +2198,10 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>For details about the changes of this new interface and the original one, please refer to <a href="https://help.aliyun.com/zh/sms/product-overview/announcement-on-sms-service-update-signature-template-interface">Announcement on the Update of SMS Signature &amp; Template Interfaces</a>.</li>
-     * <li>Only signatures that have not passed the review can be modified. Please refer to <a href="https://help.aliyun.com/zh/sms/user-guide/causes-of-application-failures-and-suggestions?spm">Handling Suggestions for Failed SMS Reviews</a> and call this interface to modify and resubmit for review after modification.</li>
-     * <li>Signature information applied through the interface will be synchronized in the SMS service console. For operations related to signatures in the console, please see <a href="https://help.aliyun.com/zh/sms/user-guide/create-signatures?spm">SMS Signatures</a>.</li>
+     * <li>For details about the changes between the new and original API operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating the signature and template API operations of Short Message Service</a>.</li>
+     * <li>You can modify signatures that <strong>failed the review</strong> or <strong>have been approved</strong>. For more information, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>. Call this API operation to modify the signature and resubmit it for review.</li>
+     * <li>This API operation does not support editing the name of a signature that <strong>failed the review</strong>. To edit the name, go to the console. <a href="https://dysms.console.aliyun.com/domestic/text/sign">Short Message Service signature console</a>.</li>
+     * <li>Signature information applied for through API operations is synchronized to the Short Message Service console. For related operations on signatures in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateSmsSign  UpdateSmsSignRequest
@@ -1659,12 +2224,12 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>For details about the changes of this new interface compared to the original one, please refer to <a href="https://help.aliyun.com/zh/sms/product-overview/announcement-on-sms-service-update-signature-template-interface">Announcement on SMS Service Update: Signature &amp; Template Interfaces</a>.</li>
-     * <li>Only templates that have not passed the review can be modified. Please refer to <a href="https://help.aliyun.com/zh/sms/user-guide/causes-of-application-failures-and-suggestions?spm=a2c4g.11186623.0.0.4bf5561ajcFtMQ">Handling Suggestions for Failed SMS Template Reviews</a> and call this interface to modify and resubmit for review.</li>
-     * <li>Modifications made through the interface will be synchronized in the SMS service console. For related operations on templates in the console, see <a href="https://help.aliyun.com/zh/sms/user-guide/message-templates/?spm=a2c4g.11186623.0.0.35a947464Itaxp">SMS Templates</a>.</li>
+     * <li>For details about the changes between the new and original operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating signature and Related operations for Short Message Service</a>.</li>
+     * <li>Only templates that failed the review can be modified. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, modify the template by calling this operation, and resubmit it for review.</li>
+     * <li>Template modifications made through this operation are synchronized to the Short Message Service console. For console-based Related operations, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</li>
      * </ul>
-     * <h3>QPS Limit</h3>
-     * <p>The single-user QPS limit for this interface is 1000 times/second. Exceeding this limit will result in API throttling, which may impact your business. Please make calls reasonably.</p>
+     * <h3>QPS limit</h3>
+     * <p>The single-user QPS limit for this operation is 1,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.</p>
      * 
      * @param request the request parameters of UpdateSmsTemplate  UpdateSmsTemplateRequest
      * @return UpdateSmsTemplateResponse
@@ -1684,6 +2249,19 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Upgrades an approved SMS signature to a 5G message signature. After a successful upgrade, the system assigns a unique SignId and ChatbotCode to the signature for use in subsequent 5G message sending.</p>
+     * <h2>Before you begin</h2>
+     * <ul>
+     * <li>You have created an SMS signature in the SMS console, and the signature approval status is <strong>Approved</strong>.</li>
+     * <li>You have activated the 5G message service.</li>
+     * </ul>
+     * <h2>Usage notes</h2>
+     * <ul>
+     * <li>After you submit a signature upgrade, the carrier must review it.</li>
+     * <li>The fileKey for the Logo and BackgroundImage parameters must be obtained by uploading files through the <a href="~~GetOSSInfoForUploadFile~~">GetOSSInfoForUploadFile</a> operation.</li>
+     * </ul>
+     * 
      * @param request the request parameters of UpgradeToRCSSignature  UpgradeToRCSSignatureRequest
      * @return UpgradeToRCSSignatureResponse
      */
@@ -1702,6 +2280,12 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Call the <a href="~~RequiredPhoneCode~~">Get phone verification code</a> operation first. Alibaba Cloud will send an SMS verification code to the phone number you provided.</li>
+     * <li>This operation does not affect the SMS qualification application process and is only used to verify the SMS verification code. When actually applying, pass the verification code in the <code>CertifyCode</code> parameter of the <a href="~~SubmitSmsQualification~~">Apply for SMS qualification</a> operation.</li>
+     * </ul>
+     * 
      * @param request the request parameters of ValidPhoneCode  ValidPhoneCodeRequest
      * @return ValidPhoneCodeResponse
      */

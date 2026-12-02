@@ -217,8 +217,11 @@ public class SendCardSmsRequest extends Request {
         } 
 
         /**
-         * <p>The objects of the message template.</p>
+         * <p>The card short message objects.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SendCardSms</p>
          */
         public Builder cardObjects(java.util.List<CardObjects> cardObjects) {
             this.putQueryParameter("CardObjects", cardObjects);
@@ -227,10 +230,7 @@ public class SendCardSmsRequest extends Request {
         }
 
         /**
-         * <p>The code of the message template. You can view the template code in the <strong>Template Code</strong> column on the <strong>Templates</strong> tab of the <strong>Go China</strong> page in the Alibaba Cloud SMS console.</p>
-         * <blockquote>
-         * <p>Make sure that the message template has been approved.</p>
-         * </blockquote>
+         * <p>The card short message template code. Select an approved card short message template code on the <a href="https://dysms.console.aliyun.com/domestic/card">Template management</a> page under <strong>Card SMS</strong> in the console.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -243,13 +243,14 @@ public class SendCardSmsRequest extends Request {
         }
 
         /**
-         * <p>The code of the digital message template that applies when the card message is rolled back. You can view the template code in the <strong>Template Code</strong> column on the <strong>Templates</strong> tab of the <strong>Go China</strong> page in the Alibaba Cloud SMS console.</p>
+         * <p>The template code for the fallback digital short message. This parameter is required when <strong>FallbackType</strong> is set to <strong>DIGITALSMS</strong> for falling back to a digital short message.</p>
+         * <p>You can view the digital short message template list on the <a href="https://dysms.console.aliyun.com/domestic/digit">Template management</a> page under <strong>Digital SMS</strong> in the console.</p>
          * <blockquote>
-         * <p>Make sure that the message template has been approved.</p>
+         * <p>The template must have been added and passed the review.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>SMS_003</p>
+         * <p>DIGITAL_SMS_31359****</p>
          */
         public Builder digitalTemplateCode(String digitalTemplateCode) {
             this.putQueryParameter("DigitalTemplateCode", digitalTemplateCode);
@@ -258,9 +259,9 @@ public class SendCardSmsRequest extends Request {
         }
 
         /**
-         * <p>The variables of the digital message template.</p>
+         * <p>The actual values of the template variables in the fallback digital short message template. This parameter is required when the digital short message template specified by <strong>DigitalTemplateCode</strong> contains variables.</p>
          * <blockquote>
-         * <p>If you need to add line breaks to the JSON template, make sure that the format is valid.</p>
+         * <p>If the JSON string needs to contain line breaks, follow the standard JSON protocol.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -273,11 +274,11 @@ public class SendCardSmsRequest extends Request {
         }
 
         /**
-         * <p>The rollback type. Valid values:</p>
+         * <p>The fallback type. Valid values:</p>
          * <ul>
-         * <li><strong>SMS</strong>: text message</li>
-         * <li><strong>DIGITALSMS</strong>: digital message</li>
-         * <li><strong>NONE</strong>: none</li>
+         * <li><strong>SMS</strong>: falls back to a text short message for phone numbers that do not support card short messages.</li>
+         * <li><strong>DIGITALSMS</strong>: falls back to a digital short message for phone numbers that do not support card short messages.</li>
+         * <li><strong>NONE</strong>: no fallback.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -291,7 +292,7 @@ public class SendCardSmsRequest extends Request {
         }
 
         /**
-         * <p>The ID that is reserved for the caller of the operation.</p>
+         * <p>The ID reserved for the caller.</p>
          * 
          * <strong>example:</strong>
          * <p>38d76c9b-4a9a-4c89-afae-61fd8e0e****</p>
@@ -303,14 +304,14 @@ public class SendCardSmsRequest extends Request {
         }
 
         /**
-         * <p>The signature. You can view the template code in the <strong>Signature</strong> column on the <strong>Signaturess</strong> tab of the <strong>Go China</strong> page in the Alibaba Cloud SMS console.</p>
+         * <p>The SMS signature name. You can call the <a href="https://help.aliyun.com/document_detail/419282.html">QuerySmsSignList</a> operation to query the signatures that are created for the current account or view the signature list in the <a href="https://dysms.console.aliyun.com/domestic/text/sign">SMS console</a>.</p>
          * <blockquote>
-         * <p>The signature must be approved.</p>
+         * <p>The signature must have passed the review.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>aliyun</p>
+         * <p>China Telecom.</p>
          */
         public Builder signName(String signName) {
             this.putQueryParameter("SignName", signName);
@@ -319,13 +320,14 @@ public class SendCardSmsRequest extends Request {
         }
 
         /**
-         * <p>The code of the text message template that applies when the card message is rolled back. You can view the template code in the <strong>Template Code</strong> column on the <strong>Templates</strong> tab of the <strong>Go China</strong> page in the Alibaba Cloud SMS console.</p>
+         * <p>The template code for the fallback text short message. This parameter is required when <strong>FallbackType</strong> is set to <strong>SMS</strong> for falling back to a text short message.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> operation to query the templates that are created for the current account or view the template list in the <a href="https://dysms.console.aliyun.com/domestic/text/template">SMS console</a>.</p>
          * <blockquote>
-         * <p>Make sure that the message template has been approved. If you set the <strong>FallbackType</strong> parameter to <strong>SMS</strong>, this parameter is required.</p>
+         * <p>The template must have been added and passed the review.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>SIER_TEST_01</p>
+         * <p>SMS_48068****</p>
          */
         public Builder smsTemplateCode(String smsTemplateCode) {
             this.putQueryParameter("SmsTemplateCode", smsTemplateCode);
@@ -334,13 +336,13 @@ public class SendCardSmsRequest extends Request {
         }
 
         /**
-         * <p>The variables of the text message template.</p>
+         * <p>The actual values of the template variables in the fallback text short message template. This parameter is required when the text short message template specified by <strong>SmsTemplateCode</strong> contains variables.</p>
          * <blockquote>
-         * <p>If you need to add line breaks to the JSON template, make sure that the format is valid.</p>
+         * <p>If the JSON string needs to contain line breaks, follow the standard JSON protocol.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;uri&quot;:&quot;Zg11tZ&quot;}</p>
+         * <p>{&quot;jifen&quot;:&quot;points&quot;}</p>
          */
         public Builder smsTemplateParam(String smsTemplateParam) {
             this.putQueryParameter("SmsTemplateParam", smsTemplateParam);
@@ -349,9 +351,9 @@ public class SendCardSmsRequest extends Request {
         }
 
         /**
-         * <p>The extension code of the upstream message. Upstream messages are messages sent to the communication service provider. Upstream messages are used to customize a service, complete an inquiry, or send a request. You are charged for sending upstream messages based on the billing standards of the service provider.</p>
+         * <p>The uplink short message extension code. Uplink short messages are messages sent to a telecommunications service provider to subscribe to a service, complete a query, or handle a business. Uplink short messages are charged based on the standard SMS rates of the carrier.</p>
          * <blockquote>
-         * <p>If you do not need upstream messages, ignore this parameter.</p>
+         * <p>Ignore this field if you do not have the preceding requirements.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -364,10 +366,13 @@ public class SendCardSmsRequest extends Request {
         }
 
         /**
-         * <p>The code of the text message template.</p>
-         * <p>Log on to the Alibaba Cloud SMS console. In the left-side navigation pane, click <strong>Go Globe</strong> or <strong>Go China</strong>. You can view the message template in the <strong>Template Code</strong> column on the <strong>Message Templates</strong> tab.</p>
+         * <p>The template code for custom message content.</p>
+         * <p>Custom content is delivered to the terminal in the format of the selected text short message template plus the card parsing link. Log on to the <a href="https://dysms.console.aliyun.com/overview">SMS console</a>, select <strong>Domestic Messages</strong> or <strong>International/Hong Kong, Macao, and Taiwan Messages</strong>, and view the <strong>Template CODE</strong> on the <strong>Template Management</strong> tab.</p>
          * <blockquote>
-         * <p>The message templates must be created on the Go Globe page and approved.</p>
+         * <ul>
+         * <li>The template code must have been added and passed the review. When sending international/Hong Kong, Macao, and Taiwan messages, use the corresponding international/Hong Kong, Macao, and Taiwan SMS template.</li>
+         * <li>Example: If the selected text short message template content is &quot;You have a message to check&quot; and the card parsing link is <code>1*.cn/2**d</code>, the final delivered content is <code>You have a message to check 1*.cn/2**d</code>. Test and control the character count before sending.</li>
+         * </ul>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -380,9 +385,9 @@ public class SendCardSmsRequest extends Request {
         }
 
         /**
-         * <p>The variables of the message template. Format: JSON.</p>
+         * <p>The actual values of the template variables in the custom message content template. This parameter is required when the SMS template specified by <strong>TemplateCode</strong> contains variables.</p>
          * <blockquote>
-         * <p>If you need to add line breaks to the JSON template, make sure that the format is valid.</p>
+         * <p>If the JSON string needs to contain line breaks, follow the standard JSON protocol.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -469,7 +474,7 @@ public class SendCardSmsRequest extends Request {
             } 
 
             /**
-             * <p>The URL to which the message is redirected if the message fails to be rendered.</p>
+             * <p>The redirect URL when rendering fails.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://alibaba.com">https://alibaba.com</a></p>
@@ -480,10 +485,10 @@ public class SendCardSmsRequest extends Request {
             }
 
             /**
-             * <p>The variables. Special characters, such as $ and {}, do not need to be entered.</p>
+             * <p>The dynamic parameters. Dynamic parameter variables do not require ${}.</p>
              * 
              * <strong>example:</strong>
-             * <p>{&quot;param3&quot;:&quot;three&quot;,&quot;param1&quot;:&quot;one&quot;,&quot;param2&quot;:&quot;two&quot;}</p>
+             * <p>{&quot;param3&quot;:&quot;John3&quot;,&quot;param1&quot;:&quot;John&quot;,&quot;param2&quot;:&quot;John2&quot;}</p>
              */
             public Builder dyncParams(String dyncParams) {
                 this.dyncParams = dyncParams;
@@ -491,7 +496,7 @@ public class SendCardSmsRequest extends Request {
             }
 
             /**
-             * <p>The mobile phone number.</p>
+             * <p>The phone number that receives the card short message.</p>
              * 
              * <strong>example:</strong>
              * <p>1390000****</p>

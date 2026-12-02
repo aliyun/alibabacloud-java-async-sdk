@@ -129,12 +129,15 @@ public class QuerySmsTemplateRequest extends Request {
         }
 
         /**
-         * <p>The code of the message template.</p>
-         * <p>You can log on to the <a href="https://dysms.console.aliyun.com/dysms.htm">Short Message Service (SMS) console</a>, click <strong>Go China</strong> or <strong>Go Globe</strong> in the left-side navigation pane, and then view the template code on the <strong>Templates</strong> tab. You can also call the <a href="https://help.aliyun.com/document_detail/121208.html">AddSmsTemplate</a> operation to obtain the template code.</p>
+         * <p>The SMS template code.</p>
+         * <ul>
+         * <li>Obtain the SMS template code from the response parameters of the <a href="https://help.aliyun.com/document_detail/121208.html">AddSmsTemplate</a> API operation.</li>
+         * <li>View the SMS template code on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>SMS_1525***</p>
+         * <p>SMS_1525****</p>
          */
         public Builder templateCode(String templateCode) {
             this.putQueryParameter("TemplateCode", templateCode);

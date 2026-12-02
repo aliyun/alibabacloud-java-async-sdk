@@ -133,10 +133,11 @@ public class SendRCSReplyRequest extends Request {
         } 
 
         /**
+         * <p>The target RcsID to reply to. You can only specify the rcs_id of the user&quot;s upstream message. Do not specify the ID of a downstream message.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>100000096034031_1552101_03304904325170151776946304855</p>
          */
         public Builder inReplyToRcsID(String inReplyToRcsID) {
             this.putQueryParameter("InReplyToRcsID", inReplyToRcsID);
@@ -145,7 +146,10 @@ public class SendRCSReplyRequest extends Request {
         }
 
         /**
-         * OutId.
+         * <p>The external transaction ID extension field. This field is included in the receipt message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>12391244932857</p>
          */
         public Builder outId(String outId) {
             this.putQueryParameter("OutId", outId);
@@ -154,10 +158,11 @@ public class SendRCSReplyRequest extends Request {
         }
 
         /**
+         * <p>The 11-digit mobile phone number.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值</p>
+         * <p>13500001234</p>
          */
         public Builder phoneNumbers(String phoneNumbers) {
             this.putQueryParameter("PhoneNumbers", phoneNumbers);
@@ -166,10 +171,11 @@ public class SendRCSReplyRequest extends Request {
         }
 
         /**
+         * <p>The name of the SMS signature.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Alibaba Cloud 5G Message</p>
          */
         public Builder signName(String signName) {
             this.putQueryParameter("SignName", signName);
@@ -178,10 +184,11 @@ public class SendRCSReplyRequest extends Request {
         }
 
         /**
+         * <p>The template code.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>RCS_SMS_10001052</p>
          */
         public Builder templateCode(String templateCode) {
             this.putQueryParameter("TemplateCode", templateCode);
@@ -190,7 +197,10 @@ public class SendRCSReplyRequest extends Request {
         }
 
         /**
-         * TemplateParam.
+         * <p>The template parameters in JSON format. Example: {&quot;username&quot;:&quot;Alice&quot;,&quot;account&quot;:&quot;1001112&quot;}.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;username&quot;:&quot;Alice&quot;,&quot;account&quot;:&quot;1001112&quot;}</p>
          */
         public Builder templateParam(String templateParam) {
             this.putQueryParameter("TemplateParam", templateParam);

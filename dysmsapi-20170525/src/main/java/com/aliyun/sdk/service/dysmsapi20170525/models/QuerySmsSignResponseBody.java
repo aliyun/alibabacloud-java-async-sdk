@@ -132,10 +132,10 @@ public class QuerySmsSignResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response code.</p>
+         * <p>The request status code.</p>
          * <ul>
-         * <li>If OK is returned, the request is successful.</li>
-         * <li>Other values indicate that the request fails. For more information, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
+         * <li>A value of OK indicates that the request is successful.</li>
+         * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -147,7 +147,7 @@ public class QuerySmsSignResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The date and time when the signature was created.</p>
+         * <p>The date and time when the SMS signature was created.</p>
          * 
          * <strong>example:</strong>
          * <p>2019-01-08 16:44:13</p>
@@ -158,7 +158,7 @@ public class QuerySmsSignResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -169,14 +169,14 @@ public class QuerySmsSignResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The remarks of the review. Valid values:</p>
+         * <p>The review remarks.</p>
          * <ul>
-         * <li>If the signature is in the <strong>Approved</strong> or <strong>Pending Approval</strong> state, No Remarks is returned.</li>
-         * <li>If the signature is in the <strong>Not Approved</strong> state, the reason why the signature is rejected is returned.</li>
+         * <li>If the review status is <strong>Approved</strong> or <strong>Under review</strong>, the Reason parameter displays &quot;No review remarks&quot;.</li>
+         * <li>If the review status is <strong>Rejected</strong>, the Reason parameter displays the specific reason for the rejection.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>The document cannot verify the authenticity of the information. Please upload it again.</p>
+         * <p>The file cannot prove the authenticity of the information. Upload it again</p>
          */
         public Builder reason(String reason) {
             this.reason = reason;
@@ -195,10 +195,10 @@ public class QuerySmsSignResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The signature.</p>
+         * <p>The SMS signature.</p>
          * 
          * <strong>example:</strong>
-         * <p>Aliyun</p>
+         * <p>Alibaba Cloud</p>
          */
         public Builder signName(String signName) {
             this.signName = signName;
@@ -206,12 +206,12 @@ public class QuerySmsSignResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status of the signature. Valid values:</p>
+         * <p>The review status of the signature. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: The signature is pending approval.</li>
-         * <li><strong>1</strong>: The signature is approved.</li>
-         * <li><strong>2</strong>: The signature is rejected. The Reason parameter indicates the reason why the signature is rejected.</li>
-         * <li><strong>10</strong>: The signature is cancelled.</li>
+         * <li><strong>0</strong>: Under review.</li>
+         * <li><strong>1</strong>: Approved.</li>
+         * <li><strong>2</strong>: Rejected. Check the Reason response parameter for the reason.</li>
+         * <li><strong>10</strong>: Canceled.</li>
          * </ul>
          * 
          * <strong>example:</strong>

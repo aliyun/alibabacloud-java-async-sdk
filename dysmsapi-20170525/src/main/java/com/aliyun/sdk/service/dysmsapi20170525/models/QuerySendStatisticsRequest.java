@@ -54,6 +54,10 @@ public class QuerySendStatisticsRequest extends Request {
     private String signName;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SkuCode")
+    private String skuCode;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("StartDate")
     @com.aliyun.core.annotation.Validation(required = true)
     private String startDate;
@@ -72,6 +76,7 @@ public class QuerySendStatisticsRequest extends Request {
         this.resourceOwnerAccount = builder.resourceOwnerAccount;
         this.resourceOwnerId = builder.resourceOwnerId;
         this.signName = builder.signName;
+        this.skuCode = builder.skuCode;
         this.startDate = builder.startDate;
         this.templateType = builder.templateType;
     }
@@ -146,6 +151,13 @@ public class QuerySendStatisticsRequest extends Request {
     }
 
     /**
+     * @return skuCode
+     */
+    public String getSkuCode() {
+        return this.skuCode;
+    }
+
+    /**
      * @return startDate
      */
     public String getStartDate() {
@@ -168,6 +180,7 @@ public class QuerySendStatisticsRequest extends Request {
         private String resourceOwnerAccount; 
         private Long resourceOwnerId; 
         private String signName; 
+        private String skuCode; 
         private String startDate; 
         private Integer templateType; 
 
@@ -185,12 +198,13 @@ public class QuerySendStatisticsRequest extends Request {
             this.resourceOwnerAccount = request.resourceOwnerAccount;
             this.resourceOwnerId = request.resourceOwnerId;
             this.signName = request.signName;
+            this.skuCode = request.skuCode;
             this.startDate = request.startDate;
             this.templateType = request.templateType;
         } 
 
         /**
-         * <p>The end of the time range to query. Format: yyyyMMdd. Example: 20181225.</p>
+         * <p>The end date. Format: yyyyMMdd.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -203,10 +217,12 @@ public class QuerySendStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The site from where the message is sent. Valid values:</p>
+         * <p>The scope of SMS sending. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: China site</li>
-         * <li><strong>2</strong>: international site</li>
+         * <li><p><strong>1</strong>: Domestic SMS sending records.</p>
+         * </li>
+         * <li><p><strong>2</strong>: International/Hong Kong, Macao, and Taiwan SMS sending records.</p>
+         * </li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -229,7 +245,7 @@ public class QuerySendStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The page number. Default value: <strong>1</strong>.</p>
+         * <p>The current page number.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -242,7 +258,7 @@ public class QuerySendStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page. Valid values: <strong>1 to 50</strong>.</p>
+         * <p>The number of entries to return on each page. Valid values: <strong>1</strong> to <strong>50</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -273,10 +289,10 @@ public class QuerySendStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The signature.</p>
+         * <p>The signature name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Aliyun</p>
+         * <p>Alibaba Cloud Platform</p>
          */
         public Builder signName(String signName) {
             this.putQueryParameter("SignName", signName);
@@ -285,7 +301,16 @@ public class QuerySendStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query. Format: yyyyMMdd. Example: 20181225.</p>
+         * <p>The specification code of Short Message Service.</p>
+         */
+        public Builder skuCode(String skuCode) {
+            this.putQueryParameter("SkuCode", skuCode);
+            this.skuCode = skuCode;
+            return this;
+        }
+
+        /**
+         * <p>The start date. Format: yyyyMMdd.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -298,13 +323,18 @@ public class QuerySendStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The type of the message template. Valid values: Valid values:</p>
+         * <p>The templatetype. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: verification code</li>
-         * <li><strong>1</strong>: notification</li>
-         * <li><strong>2</strong>: promotional message (Enterprise users only)</li>
-         * <li><strong>3</strong>: international purpose (Enterprise users only)</li>
-         * <li><strong>7</strong>: digital message</li>
+         * <li><p><strong>0</strong>: Authenticate code.</p>
+         * </li>
+         * <li><p><strong>1</strong>: Notification message.</p>
+         * </li>
+         * <li><p><strong>2</strong>: Promotional message. Supported only for enterprise customers.</p>
+         * </li>
+         * <li><p><strong>3</strong>: International/Hong Kong, Macao, and Taiwan message. Supported only for enterprise customers.</p>
+         * </li>
+         * <li><p><strong>7</strong>: Digital message.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

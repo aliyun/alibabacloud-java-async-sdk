@@ -146,7 +146,7 @@ public class QueryExtCodeSignRequest extends Request {
          * <p>扩展码A3</p>
          * 
          * <strong>example:</strong>
-         * <p>01</p>
+         * <p>示例值</p>
          */
         public Builder extCode(String extCode) {
             this.putQueryParameter("ExtCode", extCode);

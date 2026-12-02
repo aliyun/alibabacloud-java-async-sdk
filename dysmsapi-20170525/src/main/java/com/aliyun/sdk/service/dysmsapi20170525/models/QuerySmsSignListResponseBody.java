@@ -132,10 +132,12 @@ public class QuerySmsSignListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code.</p>
+         * <p>The request status code. Valid values:</p>
          * <ul>
-         * <li>The value OK indicates that the request was successful.</li>
-         * <li>Other values indicate that the request failed. For more information, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
+         * <li><p>OK: The request was successful.</p>
+         * </li>
+         * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -147,7 +149,7 @@ public class QuerySmsSignListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number. Default value: <strong>1</strong>.</p>
+         * <p>The current page number. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -158,7 +160,7 @@ public class QuerySmsSignListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -169,7 +171,7 @@ public class QuerySmsSignListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of signatures per page. Valid values: <strong>1 to 50</strong>.</p>
+         * <p>The number of signatures displayed per page. Default value: <strong>10</strong>. Valid values: <strong>1 to 50</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -183,7 +185,7 @@ public class QuerySmsSignListResponseBody extends TeaModel {
          * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>819BE656-D2E0-4858-8B21-B2E47708****</p>
+         * <p>F655A8D5-B967-440B-8683-DAD6FF8DE990</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -191,7 +193,7 @@ public class QuerySmsSignListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried message signatures.</p>
+         * <p>The result list.</p>
          */
         public Builder smsSignList(java.util.List<SmsSignList> smsSignList) {
             this.smsSignList = smsSignList;
@@ -281,10 +283,10 @@ public class QuerySmsSignListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the signature was rejected. Format: yyyy-MM-dd HH:mm:ss.</p>
+             * <p>The time when the signature was rejected, in the format of yyyy-MM-dd HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
-             * <p>2020-01-08 19:02:13</p>
+             * <p>2020-06-04 13:35:10</p>
              */
             public Builder rejectDate(String rejectDate) {
                 this.rejectDate = rejectDate;
@@ -292,10 +294,10 @@ public class QuerySmsSignListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reason why the signature was rejected.</p>
+             * <p>The reason for the rejection.</p>
              * 
              * <strong>example:</strong>
-             * <p>The document cannot verify the authenticity of the information. Please upload it again.</p>
+             * <p>The file cannot prove the authenticity of the information. Upload a new file.</p>
              */
             public Builder rejectInfo(String rejectInfo) {
                 this.rejectInfo = rejectInfo;
@@ -303,10 +305,10 @@ public class QuerySmsSignListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remarks about the rejection.</p>
+             * <p>The remarks for the rejection.</p>
              * 
              * <strong>example:</strong>
-             * <p>The document cannot verify the authenticity of the information. Please upload it again.</p>
+             * <p>The file cannot prove the authenticity of the information. Upload a new file.</p>
              */
             public Builder rejectSubInfo(String rejectSubInfo) {
                 this.rejectSubInfo = rejectSubInfo;
@@ -477,7 +479,10 @@ public class QuerySmsSignListResponseBody extends TeaModel {
             } 
 
             /**
-             * AppIcpRecordId.
+             * <p>The ID of the APP-ICP filing entity.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1000001***123</p>
              */
             public Builder appIcpRecordId(Long appIcpRecordId) {
                 this.appIcpRecordId = appIcpRecordId;
@@ -485,12 +490,16 @@ public class QuerySmsSignListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The approval status of the signature. Valid values:</p>
+             * <p>The signature approval status. Valid values:</p>
              * <ul>
-             * <li><strong>AUDIT_STATE_INIT</strong>: The signature is pending approval.</li>
-             * <li><strong>AUDIT_STATE_PASS</strong>: The signature is approved.</li>
-             * <li><strong>AUDIT_STATE_NOT_PASS</strong>: The signature is rejected. You can view the reason in the Reason response parameter.</li>
-             * <li><strong>AUDIT_STATE_CANCEL</strong>: The approval is canceled.</li>
+             * <li><p><strong>AUDIT_STATE_INIT</strong>: Under review.</p>
+             * </li>
+             * <li><p><strong>AUDIT_STATE_PASS</strong>: Approved.</p>
+             * </li>
+             * <li><p><strong>AUDIT_STATE_NOT_PASS</strong>: Rejected. Check the Reason response parameter for the rejection reason.</p>
+             * </li>
+             * <li><p><strong>AUDIT_STATE_CANCEL</strong>: Review canceled.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -502,7 +511,10 @@ public class QuerySmsSignListResponseBody extends TeaModel {
             }
 
             /**
-             * AuthorizationLetterId.
+             * <p>The ID of the authorization letter.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1000********1234</p>
              */
             public Builder authorizationLetterId(Long authorizationLetterId) {
                 this.authorizationLetterId = authorizationLetterId;
@@ -510,14 +522,16 @@ public class QuerySmsSignListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the signature scenario. The return value ends with &quot;type&quot;. Valid values:</p>
+             * <p>The signature scenario type. Valid values:</p>
              * <ul>
-             * <li>Verification code type</li>
-             * <li>General-purpose type</li>
+             * <li><p>Verification code type.</p>
+             * </li>
+             * <li><p>General type.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>Verification code type</p>
+             * <p>Verification code type.</p>
              */
             public Builder businessType(String businessType) {
                 this.businessType = businessType;
@@ -525,10 +539,10 @@ public class QuerySmsSignListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the signature was created. Format: yyyy-MM-dd HH:mm:ss.</p>
+             * <p>The date and time when the SMS signature was created, in the format of yyyy-MM-dd HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
-             * <p>2020-01-08 16:44:13</p>
+             * <p>2020-06-04 11:42:17</p>
              */
             public Builder createDate(String createDate) {
                 this.createDate = createDate;
@@ -536,10 +550,11 @@ public class QuerySmsSignListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ticket ID.</p>
+             * <p>The ticket number.</p>
+             * <p>Reviewers use this parameter when querying reviews. Provide this ticket number if you need to expedite the review.</p>
              * 
              * <strong>example:</strong>
-             * <p>236****5</p>
+             * <p>2005098****</p>
              */
             public Builder orderId(String orderId) {
                 this.orderId = orderId;
@@ -547,10 +562,12 @@ public class QuerySmsSignListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The approval remarks.</p>
+             * <p>The review remarks.</p>
              * <ul>
-             * <li>If the value of AuditStatus is <strong>AUDIT_STATE_PASS</strong> or <strong>AUDIT_STATE_INIT</strong>, the value of Reason is No Approval Remarks.</li>
-             * <li>If the value of AuditStatus is <strong>AUDIT_STATE_NOT_PASS</strong>, the reason why the signature is rejected is returned.</li>
+             * <li><p>If the review status is <strong>Approved</strong> or <strong>Under review</strong>, the Reason parameter displays &quot;No review remarks&quot;.</p>
+             * </li>
+             * <li><p>If the review status is <strong>Rejected</strong>, the Reason parameter displays the specific reason for rejection.</p>
+             * </li>
              * </ul>
              */
             public Builder reason(Reason reason) {
@@ -559,10 +576,10 @@ public class QuerySmsSignListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the signature.</p>
+             * <p>The signature name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Aliyun</p>
+             * <p>Alibaba Cloud.</p>
              */
             public Builder signName(String signName) {
                 this.signName = signName;
@@ -570,7 +587,10 @@ public class QuerySmsSignListResponseBody extends TeaModel {
             }
 
             /**
-             * TrademarkId.
+             * <p>The ID of the trademark entity.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1000009081***</p>
              */
             public Builder trademarkId(Long trademarkId) {
                 this.trademarkId = trademarkId;
@@ -578,7 +598,14 @@ public class QuerySmsSignListResponseBody extends TeaModel {
             }
 
             /**
-             * authorizationLetterAuditPass.
+             * <p>The review status of the authorization letter. Valid values:</p>
+             * <ul>
+             * <li>true: Approved.</li>
+             * <li>false: Not approved (includes all statuses other than approved).</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder authorizationLetterAuditPass(Boolean authorizationLetterAuditPass) {
                 this.authorizationLetterAuditPass = authorizationLetterAuditPass;

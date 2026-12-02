@@ -231,14 +231,11 @@ public class SendBatchCardSmsRequest extends Request {
         } 
 
         /**
-         * <p>The code of the message template. You can view the template code in the <strong>Template Code</strong> column on the <strong>Templates</strong> tab of the <strong>Go China</strong> page in the Alibaba Cloud SMS console.</p>
-         * <blockquote>
-         * <p>Make sure that the message template has been approved.</p>
-         * </blockquote>
+         * <p>The code of the card message template. On the <strong>Card Message</strong> <a href="https://dysms.console.aliyun.com/domestic/card">Template Management</a> page in the console, select a card message template code that has <strong>passed the review</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>CARD_SMS_3245</p>
+         * <p>CARD_SMS_3**5</p>
          */
         public Builder cardTemplateCode(String cardTemplateCode) {
             this.putQueryParameter("CardTemplateCode", cardTemplateCode);
@@ -247,10 +244,13 @@ public class SendBatchCardSmsRequest extends Request {
         }
 
         /**
-         * <p>The variables of the card message template.</p>
+         * <p>The actual values of the variables in the card message template. This parameter is required when the <strong>CardTemplateCode</strong> card message template contains variables.</p>
+         * <blockquote>
+         * <p>If the JSON contains line breaks, process them according to the standard JSON protocol.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>[{&quot;customurl&quot;:&quot;<a href="http://www.alibaba.com%5C%22,%5C%22dyncParams%5C%22:%5C%22%7B%5C%5C%5C%22a%5C%5C%5C%22:%5C%5C%5C%22hello%5C%5C%5C%22,%5C%5C%5C%22b%5C%5C%5C%22:%5C%5C%5C%22world%5C%5C%5C%22%7D%5C%22%7D%5D">http://www.alibaba.com\&quot;,\&quot;dyncParams\&quot;:\&quot;{\\\&quot;a\\\&quot;:\\\&quot;hello\\\&quot;,\\\&quot;b\\\&quot;:\\\&quot;world\\\&quot;}\&quot;}]</a></p>
+         * <p>[{&quot;customurl&quot;:&quot;<a href="http://www.alibaba.com%22,%22dyncParams%22:%22%7B%22a%22:%22hello%22,%22b%22:%22world%22%7D%22%7D%5D">http://www.alibaba.com&quot;,&quot;dyncParams&quot;:&quot;{&quot;a&quot;:&quot;hello&quot;,&quot;b&quot;:&quot;world&quot;}&quot;}]</a></p>
          */
         public Builder cardTemplateParamJson(String cardTemplateParamJson) {
             this.putQueryParameter("CardTemplateParamJson", cardTemplateParamJson);
@@ -259,13 +259,14 @@ public class SendBatchCardSmsRequest extends Request {
         }
 
         /**
-         * <p>The code of the digital message template that applies when the card message is rolled back. You can view the template code in the <strong>Template Code</strong> column on the <strong>Templates</strong> tab of the <strong>Go China</strong> page in the Alibaba Cloud SMS console.</p>
+         * <p>The code of the fallback digital message template. This parameter is required when <strong>FallbackType</strong> is set to <strong>DIGITALSMS</strong> for fallback to digital messages.</p>
+         * <p>You can view the digital message template list on the <strong>Domestic Digital Message</strong> <a href="https://dysms.console.aliyun.com/domestic/digit">Template Management</a> page in the console.</p>
          * <blockquote>
-         * <p>Make sure that the message template has been approved.</p>
+         * <p>The template must be added and approved.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>DIGITAL_SMS_234080176</p>
+         * <p>DIGITAL_SMS_23408****</p>
          */
         public Builder digitalTemplateCode(String digitalTemplateCode) {
             this.putQueryParameter("DigitalTemplateCode", digitalTemplateCode);
@@ -274,7 +275,10 @@ public class SendBatchCardSmsRequest extends Request {
         }
 
         /**
-         * <p>The variables of the digital message template.</p>
+         * <p>The actual values of the variables in the digital message template. This parameter is required when the <strong>DigitalTemplateCode</strong> fallback digital message template contains variables.</p>
+         * <blockquote>
+         * <p>If the JSON contains line breaks, process them according to the standard JSON protocol.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;a&quot;:1,&quot;b&quot;:2},{&quot;a&quot;:9,&quot;b&quot;:8}]</p>
@@ -286,11 +290,11 @@ public class SendBatchCardSmsRequest extends Request {
         }
 
         /**
-         * <p>The rollback type. Valid values:</p>
+         * <p>The fallback type. Valid values:</p>
          * <ul>
-         * <li><strong>SMS</strong>: text message</li>
-         * <li><strong>DIGITALSMS</strong>: digital message</li>
-         * <li><strong>NONE</strong>: none</li>
+         * <li><strong>SMS</strong>: Falls back to text messages for phone numbers that do not support card messages.</li>
+         * <li><strong>DIGITALSMS</strong>: Falls back to digital messages for phone numbers that do not support card messages.</li>
+         * <li><strong>NONE</strong>: No fallback is required.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -304,7 +308,7 @@ public class SendBatchCardSmsRequest extends Request {
         }
 
         /**
-         * <p>The ID that is reserved for the caller of the operation.</p>
+         * <p>The ID reserved for the caller.</p>
          * 
          * <strong>example:</strong>
          * <p>16545681783595370</p>
@@ -316,11 +320,11 @@ public class SendBatchCardSmsRequest extends Request {
         }
 
         /**
-         * <p>The mobile numbers of the recipients.</p>
+         * <p>The phone numbers to receive the messages.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>[&quot;1390000****&quot;,&quot;1370000****&quot;]&quot;</p>
+         * <p>[&quot;1390000****&quot;,&quot;1370000****&quot;]</p>
          */
         public Builder phoneNumberJson(String phoneNumberJson) {
             this.putQueryParameter("PhoneNumberJson", phoneNumberJson);
@@ -329,14 +333,15 @@ public class SendBatchCardSmsRequest extends Request {
         }
 
         /**
-         * <p>The signature. You can view the template code in the <strong>Signature</strong> column on the <strong>Signaturess</strong> tab of the <strong>Go China</strong> page in the Alibaba Cloud SMS console.</p>
+         * <p>The signature names for the messages.
+         * You can call the <a href="https://help.aliyun.com/document_detail/419282.html">QuerySmsSignList</a> operation to query signatures applied for under the current account, or view the signature list in the <a href="https://dysms.console.aliyun.com/domestic/text/sign">SMS Service console</a>.</p>
          * <blockquote>
-         * <p>The signatures must be approved and correspond to the mobile numbers in sequence.</p>
+         * <p>The signatures must be added and approved. The number of signatures must be the same as the number of phone numbers, and they must correspond one-to-one.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>[&quot;aliyun&quot;,&quot;aliyuncode&quot;]</p>
+         * <p>[&quot;Alibaba Cloud&quot;,&quot;Alibaba&quot;]</p>
          */
         public Builder signNameJson(String signNameJson) {
             this.putQueryParameter("SignNameJson", signNameJson);
@@ -345,13 +350,14 @@ public class SendBatchCardSmsRequest extends Request {
         }
 
         /**
-         * <p>The code of the text message template that applies when the card message is rolled back. You can view the template code in the <strong>Template Code</strong> column on the <strong>Templates</strong> tab of the <strong>Go China</strong> page in the Alibaba Cloud SMS console.</p>
+         * <p>The code of the fallback text message template. This parameter is required when <strong>FallbackType</strong> is set to <strong>SMS</strong> for fallback to text messages.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> operation to query templates applied for under the current account, or view the template list in the <a href="https://dysms.console.aliyun.com/domestic/text/template">SMS Service console</a>.</p>
          * <blockquote>
-         * <p>Make sure that the message template has been approved.</p>
+         * <p>The template must be added and approved.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>SMS_234251075</p>
+         * <p>SMS_23425****</p>
          */
         public Builder smsTemplateCode(String smsTemplateCode) {
             this.putQueryParameter("SmsTemplateCode", smsTemplateCode);
@@ -360,7 +366,10 @@ public class SendBatchCardSmsRequest extends Request {
         }
 
         /**
-         * <p>The variables of the text message template.</p>
+         * <p>The actual values of the variables in the text message template. This parameter is required when the <strong>SmsTemplateCode</strong> fallback text message template contains variables.</p>
+         * <blockquote>
+         * <p>If the JSON contains line breaks, process them according to the standard JSON protocol.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;a&quot;:1,&quot;b&quot;:2},{&quot;a&quot;:9,&quot;b&quot;:8}]</p>
@@ -372,7 +381,7 @@ public class SendBatchCardSmsRequest extends Request {
         }
 
         /**
-         * <p>The extension code of the upstream message.</p>
+         * <p>The upstream message extension code.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;6&quot;,&quot;6&quot;]</p>
@@ -384,10 +393,13 @@ public class SendBatchCardSmsRequest extends Request {
         }
 
         /**
-         * <p>The code of the message template.</p>
-         * <p>You can log on to the <a href="https://dysms.console.aliyun.com/dysms.htm?spm=5176.12818093.categories-n-products.ddysms.3b2816d0xml2NA#/overview">Alibaba Cloud console</a>, click <strong>Go China</strong> or <strong>Go Globe</strong> in the left-side navigation pane, and then view the <strong>template code</strong> on the <strong>Templates</strong> tab.</p>
+         * <p>The code of the custom content template.</p>
+         * <p>The custom content is sent to the terminal in the format of the selected text message template plus the card parsing link. Log on to the <a href="https://dysms.console.aliyun.com/overview">SMS Service console</a>, select <strong>Domestic Messages</strong> or <strong>International/Hong Kong, Macao, and Taiwan Messages</strong>, and view the <strong>Template CODE</strong> on the <strong>Template Management</strong> page.</p>
          * <blockquote>
-         * <p>You must specify a message template that is created in the SMS console and approved by Alibaba Cloud. If you send messages to countries or regions outside the Chinese mainland, use the corresponding message templates.</p>
+         * <ul>
+         * <li>The template must be added and approved. When sending international/Hong Kong, Macao, and Taiwan messages, use the corresponding international message template.</li>
+         * <li>For example, if the selected text message template content is: You have a message to view, and the card parsing link is: <code>1*.cn/2**d</code>, the final delivered content is: <code>You have a message to view 1*.cn/2**d</code>. Test and control the character count before sending.</li>
+         * </ul>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -400,9 +412,12 @@ public class SendBatchCardSmsRequest extends Request {
         }
 
         /**
-         * <p>The value of the variable in the message template.</p>
+         * <p>The actual values of the variables in the custom content template. This parameter is required when the <strong>TemplateCode</strong> contains a message template with variables.</p>
          * <blockquote>
-         * <p>If you need to add line breaks to the JSON template, make sure that the format is valid. In addition, the sequence of variable values must be the same as that of the mobile numbers and signatures.</p>
+         * <ul>
+         * <li>If the JSON contains line breaks, process them according to the standard JSON protocol.</li>
+         * <li>The number of template variable values must be the same as the number of phone numbers and signatures, and they must correspond one-to-one. This indicates that the message with the corresponding signature is sent to the specified phone number, and the variables in the message template are replaced with the corresponding values.</li>
+         * </ul>
          * </blockquote>
          * 
          * <strong>example:</strong>

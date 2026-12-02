@@ -178,7 +178,7 @@ public class QueryPageSmartShortUrlLogRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>20181225</p>
+         * <p>14</p>
          */
         public Builder createDateEnd(Long createDateEnd) {
             this.putQueryParameter("CreateDateEnd", createDateEnd);
@@ -190,7 +190,7 @@ public class QueryPageSmartShortUrlLogRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>20181225</p>
+         * <p>31</p>
          */
         public Builder createDateStart(Long createDateStart) {
             this.putQueryParameter("CreateDateStart", createDateStart);
@@ -211,7 +211,7 @@ public class QueryPageSmartShortUrlLogRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>99</p>
          */
         public Builder pageNo(Long pageNo) {
             this.putQueryParameter("PageNo", pageNo);
@@ -223,7 +223,7 @@ public class QueryPageSmartShortUrlLogRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>10</p>
+         * <p>84</p>
          */
         public Builder pageSize(Long pageSize) {
             this.putQueryParameter("PageSize", pageSize);

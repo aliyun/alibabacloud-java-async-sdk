@@ -60,10 +60,11 @@ public class QueryRCSMobileCapableTaskResultRequest extends Request {
         } 
 
         /**
+         * <p>The task ID. It is returned when you call the <a href="~~CreateRCSMobileCapableTask~~">CreateRCSMobileCapableTask</a> operation to create a task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>RCS_MOBILE_123***123</p>
          */
         public Builder taskId(String taskId) {
             this.putQueryParameter("TaskId", taskId);

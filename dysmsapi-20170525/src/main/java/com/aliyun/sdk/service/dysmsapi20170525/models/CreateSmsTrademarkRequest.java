@@ -189,11 +189,11 @@ public class CreateSmsTrademarkRequest extends Request {
         }
 
         /**
-         * <p>申请人名称</p>
+         * <p>The applicant name. The value can be up to 50 characters in length.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Alibaba (China) Co., Ltd</p>
          */
         public Builder trademarkApplicantName(String trademarkApplicantName) {
             this.putQueryParameter("TrademarkApplicantName", trademarkApplicantName);
@@ -202,7 +202,7 @@ public class CreateSmsTrademarkRequest extends Request {
         }
 
         /**
-         * <p>专用权生失效日期</p>
+         * <p>The validity period of the exclusive right. The format is YYYY-MM-DD~YYYY-MM-DD.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -215,11 +215,11 @@ public class CreateSmsTrademarkRequest extends Request {
         }
 
         /**
-         * <p>商标名称</p>
+         * <p>The trademark name. The value can be up to 18 characters in length.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>Alibaba Cloud</p>
          */
         public Builder trademarkName(String trademarkName) {
             this.putQueryParameter("TrademarkName", trademarkName);
@@ -228,7 +228,29 @@ public class CreateSmsTrademarkRequest extends Request {
         }
 
         /**
-         * <p>商标详情截图osskey</p>
+         * <p>The fileKey of the trademark details screenshot.</p>
+         * <ol>
+         * <li>How to query a trademark:</li>
+         * </ol>
+         * <ul>
+         * <li>Log on to the China Trademark Office website, click Trademark Online Query, and take a screenshot of the trademark details.</li>
+         * <li>Accept the user agreement, enter the Application/Registration Number, and query.</li>
+         * <li>Click the Application/Registration Number to view the details.</li>
+         * </ul>
+         * <ol start="2">
+         * <li>Information about the trademark file uploaded to OSS. File upload requirements:</li>
+         * </ol>
+         * <ul>
+         * <li>The name of the file to be uploaded must not contain Chinese characters or special characters.</li>
+         * <li>Only JPG, PNG, GIF, and JPEG image formats are supported, and the image size must not exceed 5 MB.</li>
+         * <li>The screenshot must include the complete URL.</li>
+         * <li>The trademark image must be clear and exactly match the signature name.</li>
+         * <li>The applicant name must exactly match the name of the enterprise or institution associated with the signature.</li>
+         * <li>The trademark status must be registered.</li>
+         * </ul>
+         * <ol start="3">
+         * <li>To obtain the fileKey, refer to <a href="https://help.aliyun.com/document_detail/2833114.html">Upload files to OSS</a>.</li>
+         * </ol>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -241,7 +263,7 @@ public class CreateSmsTrademarkRequest extends Request {
         }
 
         /**
-         * <p>商标注册号</p>
+         * <p>The trademark registration number. The value can be up to 15 characters in length.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

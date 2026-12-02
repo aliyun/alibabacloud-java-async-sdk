@@ -102,7 +102,7 @@ public class QuerySmsAppIcpRecordRequest extends Request {
         } 
 
         /**
-         * <p>app-icp备案实体id列表</p>
+         * <p>The list of ICP filing entity IDs.</p>
          * <p>This parameter is required.</p>
          */
         public Builder appIcpRecordIdList(java.util.List<Long> appIcpRecordIdList) {

@@ -82,8 +82,8 @@ public class DeleteShortUrlResponseBody extends TeaModel {
         /**
          * <p>The response code.</p>
          * <ul>
-         * <li>If OK is returned, the request is successful.</li>
-         * <li>Other values indicate that the request fails. For more information, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
+         * <li>OK indicates that the request was successful.</li>
+         * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -95,7 +95,7 @@ public class DeleteShortUrlResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The description of the response code.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>

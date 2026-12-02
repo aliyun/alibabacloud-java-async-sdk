@@ -111,6 +111,11 @@ public class RequiredPhoneCodeRequest extends Request {
         }
 
         /**
+         * <p>The administrator phone number that receives the verification code.</p>
+         * <ul>
+         * <li>The account that calls this operation to <strong>send the verification code must be the same account that submits the qualification</strong>. Otherwise, the call fails.</li>
+         * <li>Phone number format: +/+86/0086/86 or a phone number without any prefix, for example, 1390000****.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

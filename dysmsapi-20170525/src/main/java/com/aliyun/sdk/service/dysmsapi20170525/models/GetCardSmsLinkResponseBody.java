@@ -93,10 +93,10 @@ public class GetCardSmsLinkResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code.</p>
+         * <p>The request status code. Valid values:</p>
          * <ul>
-         * <li>The value OK indicates that the request was successful.</li>
-         * <li>Other values indicate that the request failed. For more information, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
+         * <li>OK: The request is successful.</li>
+         * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -108,7 +108,7 @@ public class GetCardSmsLinkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data returned.</p>
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -127,10 +127,10 @@ public class GetCardSmsLinkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <p>Indicates whether the API call is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: The call is successful.</li>
+         * <li><strong>false</strong>: The call fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -250,10 +250,10 @@ public class GetCardSmsLinkResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The signatures must correspond to the mobile numbers and short URLs in sequence.</p>
+             * <p>The text message signatures used to apply for the short links of the card messages. When sending messages, the signature, recipient mobile phone number, and short link must correspond to each other one by one.</p>
              * 
              * <strong>example:</strong>
-             * <p>[&quot;aliyun&quot;,&quot;aliyun2&quot;]</p>
+             * <p>[&quot;Alibaba Cloud&quot;,&quot;Alibaba Cloud 2&quot;]</p>
              */
             public Builder cardSignNames(String cardSignNames) {
                 this.cardSignNames = cardSignNames;
@@ -261,7 +261,7 @@ public class GetCardSmsLinkResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The short URLs.</p>
+             * <p>The short links for the card messages.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;mw2m.cn/LAaGGa&quot;,&quot;mw2m.cn/LAAaes&quot;]</p>
@@ -272,14 +272,14 @@ public class GetCardSmsLinkResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The review status of the card message template.</p>
+             * <p>The review status of the card message template. Valid values:</p>
              * <ul>
-             * <li><strong>0</strong>: pending approval</li>
-             * <li><strong>1</strong>: approved</li>
-             * <li><strong>2</strong>: rejected</li>
+             * <li><strong>0</strong>: Under review.</li>
+             * <li><strong>1</strong>: Approved.</li>
+             * <li><strong>2</strong>: Rejected.</li>
              * </ul>
              * <blockquote>
-             * <p>Unapproved card messages are rolled back.</p>
+             * <p>Messages that are not approved fall back to standard text messages.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>

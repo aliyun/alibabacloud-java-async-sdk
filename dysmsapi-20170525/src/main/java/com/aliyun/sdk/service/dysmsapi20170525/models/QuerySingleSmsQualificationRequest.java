@@ -116,7 +116,7 @@ public class QuerySingleSmsQualificationRequest extends Request {
         } 
 
         /**
-         * <p>工单id</p>
+         * <p>The review ticket ID. You can obtain the qualifications and their corresponding review ticket IDs under your current account by calling <a href="~~QuerySmsQualificationRecord~~">Query qualification list</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>2001****</p>
@@ -137,7 +137,7 @@ public class QuerySingleSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>资质id</p>
+         * <p>The qualification ID, which is the ID returned when you <a href="~~SubmitSmsQualification~~">apply for a qualification</a>. You can obtain the qualification IDs under your current account by calling <a href="~~QuerySmsQualificationRecord~~">Query qualification list</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

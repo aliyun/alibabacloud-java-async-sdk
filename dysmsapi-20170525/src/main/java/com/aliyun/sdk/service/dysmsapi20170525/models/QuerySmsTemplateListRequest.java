@@ -38,6 +38,10 @@ public class QuerySmsTemplateListRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("ResourceOwnerId")
     private Long resourceOwnerId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SkuCode")
+    private String skuCode;
+
     private QuerySmsTemplateListRequest(Builder builder) {
         super(builder);
         this.ownerId = builder.ownerId;
@@ -45,6 +49,7 @@ public class QuerySmsTemplateListRequest extends Request {
         this.pageSize = builder.pageSize;
         this.resourceOwnerAccount = builder.resourceOwnerAccount;
         this.resourceOwnerId = builder.resourceOwnerId;
+        this.skuCode = builder.skuCode;
     }
 
     public static Builder builder() {
@@ -95,12 +100,20 @@ public class QuerySmsTemplateListRequest extends Request {
         return this.resourceOwnerId;
     }
 
+    /**
+     * @return skuCode
+     */
+    public String getSkuCode() {
+        return this.skuCode;
+    }
+
     public static final class Builder extends Request.Builder<QuerySmsTemplateListRequest, Builder> {
         private Long ownerId; 
         private Integer pageIndex; 
         private Integer pageSize; 
         private String resourceOwnerAccount; 
         private Long resourceOwnerId; 
+        private String skuCode; 
 
         private Builder() {
             super();
@@ -113,6 +126,7 @@ public class QuerySmsTemplateListRequest extends Request {
             this.pageSize = request.pageSize;
             this.resourceOwnerAccount = request.resourceOwnerAccount;
             this.resourceOwnerId = request.resourceOwnerId;
+            this.skuCode = request.skuCode;
         } 
 
         /**
@@ -125,7 +139,7 @@ public class QuerySmsTemplateListRequest extends Request {
         }
 
         /**
-         * <p>The page number. Default value: <strong>1</strong>.</p>
+         * <p>The current page number. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -137,7 +151,7 @@ public class QuerySmsTemplateListRequest extends Request {
         }
 
         /**
-         * <p>The number of templates per page. Valid values: <strong>1 to 50</strong>.</p>
+         * <p>The number of templates to return on each page. Valid values: <strong>1</strong> to <strong>50</strong>. Default value: <strong>10</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -163,6 +177,15 @@ public class QuerySmsTemplateListRequest extends Request {
         public Builder resourceOwnerId(Long resourceOwnerId) {
             this.putQueryParameter("ResourceOwnerId", resourceOwnerId);
             this.resourceOwnerId = resourceOwnerId;
+            return this;
+        }
+
+        /**
+         * <p>The specification code of Short Message Service, which is used to filter templates.</p>
+         */
+        public Builder skuCode(String skuCode) {
+            this.putQueryParameter("SkuCode", skuCode);
+            this.skuCode = skuCode;
             return this;
         }
 

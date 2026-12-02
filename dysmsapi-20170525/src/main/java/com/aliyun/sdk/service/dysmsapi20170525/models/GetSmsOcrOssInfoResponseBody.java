@@ -119,7 +119,10 @@ public class GetSmsOcrOssInfoResponseBody extends TeaModel {
         } 
 
         /**
-         * AccessDeniedDetail.
+         * <p>The access denial details. This field is returned only when the RAM authentication fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>None</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -127,7 +130,16 @@ public class GetSmsOcrOssInfoResponseBody extends TeaModel {
         }
 
         /**
-         * Code.
+         * <p>The request status code.</p>
+         * <ul>
+         * <li><p>OK indicates that the request was successful.</p>
+         * </li>
+         * <li><p>For other error codes, see <a href="https://www.alibabacloud.com/help/en/sms/developer-reference/api-error-codes">API error codes</a>.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>OK</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -135,7 +147,10 @@ public class GetSmsOcrOssInfoResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The description of the status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OK</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -143,7 +158,7 @@ public class GetSmsOcrOssInfoResponseBody extends TeaModel {
         }
 
         /**
-         * Model.
+         * <p>The OSS configuration information.</p>
          */
         public Builder model(Model model) {
             this.model = model;
@@ -151,7 +166,10 @@ public class GetSmsOcrOssInfoResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID. Alibaba Cloud generates a unique identifier for each request. You can use the request ID to troubleshoot issues.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>25D5AFDE-xxxx-132E-8909-1FDC071DA</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +177,16 @@ public class GetSmsOcrOssInfoResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the API call was successful. Valid values:</p>
+         * <ul>
+         * <li><p>true: The call was successful.</p>
+         * </li>
+         * <li><p>false: The call failed.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -290,7 +317,10 @@ public class GetSmsOcrOssInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * AccessKeyId.
+             * <p>The AccessKey ID used for signing.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>bypFNbG******</p>
              */
             public Builder accessKeyId(String accessKeyId) {
                 this.accessKeyId = accessKeyId;
@@ -298,7 +328,10 @@ public class GetSmsOcrOssInfoResponseBody extends TeaModel {
             }
 
             /**
-             * Bucket.
+             * <p>The bucket name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Example value.</p>
              */
             public Builder bucket(String bucket) {
                 this.bucket = bucket;
@@ -306,7 +339,10 @@ public class GetSmsOcrOssInfoResponseBody extends TeaModel {
             }
 
             /**
-             * ExpireTime.
+             * <p>The expiration timestamp. Unit: seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1741521339</p>
              */
             public Builder expireTime(String expireTime) {
                 this.expireTime = expireTime;
@@ -314,7 +350,10 @@ public class GetSmsOcrOssInfoResponseBody extends TeaModel {
             }
 
             /**
-             * Host.
+             * <p>The host address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>http://***.oss-cn-zhangjiakou.aliyuncs.com</p>
              */
             public Builder host(String host) {
                 this.host = host;
@@ -322,7 +361,10 @@ public class GetSmsOcrOssInfoResponseBody extends TeaModel {
             }
 
             /**
-             * Policy.
+             * <p>The signature policy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>eyJleHBpcmF0aW9uIjoiMjAyNS0wMy0wOVQxMTo1NTozOS4wMDFaIiwiY29uZGl0aW9ucyI6W1siY29udGVudC1sZW5ndGgtcmFuZ2UiLDAsMTA0ODU3NjAwMF0seyJidWNrZXQiOiJhbGljb20tZmMtbWVkaWEifSxbImVxIiwiJGtleSIsIjEwMDAwMDM1ODA4MjA2M1wv********</p>
              */
             public Builder policy(String policy) {
                 this.policy = policy;
@@ -330,7 +372,10 @@ public class GetSmsOcrOssInfoResponseBody extends TeaModel {
             }
 
             /**
-             * Signature.
+             * <p>The signature information calculated based on the AccessKey Secret and Policy. When you call an OSS API operation, OSS verifies this signature to confirm the validity of the request.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>QvNTGC9DSLTeByP+ZWW******</p>
              */
             public Builder signature(String signature) {
                 this.signature = signature;
@@ -338,7 +383,10 @@ public class GetSmsOcrOssInfoResponseBody extends TeaModel {
             }
 
             /**
-             * StartPath.
+             * <p>The policy path.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1000********001</p>
              */
             public Builder startPath(String startPath) {
                 this.startPath = startPath;

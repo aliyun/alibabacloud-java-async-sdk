@@ -119,7 +119,10 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
         } 
 
         /**
-         * AccessDeniedDetail.
+         * <p>The details about the access denial. This field is returned only when a RAM permission verification fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>None</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -127,7 +130,14 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
         }
 
         /**
-         * Code.
+         * <p>The request status code. Valid values:</p>
+         * <ul>
+         * <li>OK: The request was successful.</li>
+         * <li>For other error codes, refer to the <strong>Error codes</strong> section of this topic or <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>SampleValueSampleValue</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -135,7 +145,7 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
         }
 
         /**
-         * Data.
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -143,7 +153,10 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The error message. This field is returned only when an error occurs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SampleValueSampleValue</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -151,7 +164,10 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID. Alibaba Cloud generates a unique identifier for each request. You can use the request ID to troubleshoot issues.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SampleValue</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +175,16 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the API call was successful. Valid values:</p>
+         * <ul>
+         * <li><p><strong>true</strong>: The call was successful.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The call failed.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -225,7 +250,10 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
             } 
 
             /**
-             * TagKey.
+             * <p>The tag key.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SampleValue</p>
              */
             public Builder tagKey(String tagKey) {
                 this.tagKey = tagKey;
@@ -233,7 +261,10 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
             }
 
             /**
-             * TagValue.
+             * <p>The tag value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SampleValueSampleValue</p>
              */
             public Builder tagValue(String tagValue) {
                 this.tagValue = tagValue;
@@ -404,7 +435,7 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>模板审核状态</p>
+             * <p>The template audit status.</p>
              * 
              * <strong>example:</strong>
              * <p>88</p>
@@ -415,10 +446,10 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>创建时间</p>
+             * <p>The creation time.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值</p>
+             * <p>SampleValue</p>
              */
             public Builder gmtCreate(String gmtCreate) {
                 this.gmtCreate = gmtCreate;
@@ -426,10 +457,10 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>签名</p>
+             * <p>The signature.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值</p>
+             * <p>SampleValueSampleValue</p>
              */
             public Builder signName(String signName) {
                 this.signName = signName;
@@ -437,10 +468,10 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>模板code</p>
+             * <p>The template code.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值示例值</p>
+             * <p>SampleValueSampleValueSampleValue</p>
              */
             public Builder templateCode(String templateCode) {
                 this.templateCode = templateCode;
@@ -448,10 +479,10 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>模板内容</p>
+             * <p>The template content.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值示例值</p>
+             * <p>SampleValueSampleValueSampleValue</p>
              */
             public Builder templateContent(String templateContent) {
                 this.templateContent = templateContent;
@@ -459,10 +490,10 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>模板名称</p>
+             * <p>The template name.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值</p>
+             * <p>SampleValue</p>
              */
             public Builder templateName(String templateName) {
                 this.templateName = templateName;
@@ -470,7 +501,7 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>模板标签</p>
+             * <p>The template tag.</p>
              */
             public Builder templateTag(java.util.List<TemplateTag> templateTag) {
                 this.templateTag = templateTag;
@@ -478,7 +509,7 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>模板类型</p>
+             * <p>The templatetype.</p>
              * 
              * <strong>example:</strong>
              * <p>43</p>
@@ -489,7 +520,7 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>模板可用状态</p>
+             * <p>The list of template usable statuses.</p>
              */
             public Builder usableStateList(java.util.List<String> usableStateList) {
                 this.usableStateList = usableStateList;
@@ -497,10 +528,10 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>工单号</p>
+             * <p>The ticket ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例值示例值</p>
+             * <p>SampleValueSampleValue</p>
              */
             public Builder workOrderId(String workOrderId) {
                 this.workOrderId = workOrderId;
@@ -593,7 +624,7 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
             } 
 
             /**
-             * List.
+             * <p>The list of data that meets the filter conditions.</p>
              */
             public Builder list(java.util.List<List> list) {
                 this.list = list;
@@ -601,7 +632,10 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
             }
 
             /**
-             * PageNo.
+             * <p>The current page number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>97</p>
              */
             public Builder pageNo(Long pageNo) {
                 this.pageNo = pageNo;
@@ -609,7 +643,10 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
             }
 
             /**
-             * PageSize.
+             * <p>The number of entries per page.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>78</p>
              */
             public Builder pageSize(Long pageSize) {
                 this.pageSize = pageSize;
@@ -617,7 +654,10 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
             }
 
             /**
-             * Total.
+             * <p>The total number of entries.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>64</p>
              */
             public Builder total(Long total) {
                 this.total = total;

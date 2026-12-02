@@ -118,7 +118,10 @@ public class SendRCSRequest extends Request {
         } 
 
         /**
-         * OutId.
+         * <p>The external transaction extension field, which is carried in the receipt message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>12391244932857</p>
          */
         public Builder outId(String outId) {
             this.putQueryParameter("OutId", outId);
@@ -127,10 +130,11 @@ public class SendRCSRequest extends Request {
         }
 
         /**
+         * <p>The 11-digit mobile phone number.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>13500001234</p>
          */
         public Builder phoneNumbers(String phoneNumbers) {
             this.putQueryParameter("PhoneNumbers", phoneNumbers);
@@ -139,10 +143,11 @@ public class SendRCSRequest extends Request {
         }
 
         /**
+         * <p>The SMS signature name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>Alibaba Cloud 5G Message</p>
          */
         public Builder signName(String signName) {
             this.putQueryParameter("SignName", signName);
@@ -151,10 +156,11 @@ public class SendRCSRequest extends Request {
         }
 
         /**
+         * <p>The template code.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>RCS_SMS_10001052</p>
          */
         public Builder templateCode(String templateCode) {
             this.putQueryParameter("TemplateCode", templateCode);
@@ -163,7 +169,10 @@ public class SendRCSRequest extends Request {
         }
 
         /**
-         * TemplateParam.
+         * <p>The template parameters in JSON format. Example: {&quot;username&quot;:&quot;Xiao Li&quot;,&quot;account&quot;:&quot;1001112&quot;}.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;username&quot;:&quot;Xiao Li&quot;,&quot;account&quot;:&quot;1001112&quot;}</p>
          */
         public Builder templateParam(String templateParam) {
             this.putQueryParameter("TemplateParam", templateParam);

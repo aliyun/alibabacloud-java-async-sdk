@@ -93,10 +93,10 @@ public class SendBatchCardSmsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code.</p>
+         * <p>The request status code.</p>
          * <ul>
-         * <li>The value OK indicates that the request was successful.</li>
-         * <li>For more information about other response codes, see <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</li>
+         * <li>OK indicates that the request was successful.</li>
+         * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -108,7 +108,7 @@ public class SendBatchCardSmsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data returned.</p>
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -127,10 +127,12 @@ public class SendBatchCardSmsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <p>Indicates whether the call was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><p><strong>true</strong>: The call was successful.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The call failed.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -252,7 +254,7 @@ public class SendBatchCardSmsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the card message.</p>
+             * <p>The sending ID of the card message.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
@@ -263,7 +265,7 @@ public class SendBatchCardSmsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the digital message.</p>
+             * <p>The sending ID of the digital message.</p>
              * 
              * <strong>example:</strong>
              * <p>3214</p>
@@ -274,7 +276,7 @@ public class SendBatchCardSmsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the text message.</p>
+             * <p>The sending ID of the text message.</p>
              * 
              * <strong>example:</strong>
              * <p>3256</p>
@@ -285,15 +287,15 @@ public class SendBatchCardSmsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The review status of the card message template.</p>
+             * <p>The review status of the card message template. Valid values:</p>
              * <ul>
-             * <li><strong>0</strong>: pending approval</li>
-             * <li><strong>1</strong>: approved</li>
-             * <li><strong>2</strong>: rejected</li>
-             * </ul>
-             * <blockquote>
-             * <p>Unapproved card messages are rolled back.</p>
+             * <li><strong>0</strong>: Under review.</li>
+             * <li><strong>1</strong>: Approved.</li>
+             * <li><strong>2</strong>: Rejected.<blockquote>
+             * <p>Messages with rejected templates can be configured with a fallback process by using the <strong>FallbackType</strong> field.</p>
              * </blockquote>
+             * </li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -304,7 +306,7 @@ public class SendBatchCardSmsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mobile phone number from which the card message is sent.</p>
+             * <p>The phone numbers that received card messages.</p>
              * 
              * <strong>example:</strong>
              * <p>1390000****</p>
@@ -315,7 +317,7 @@ public class SendBatchCardSmsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mobile phone number whose card message is rolled back.</p>
+             * <p>The phone numbers that fell back.</p>
              * 
              * <strong>example:</strong>
              * <p>1390000****</p>

@@ -442,7 +442,10 @@ public class SubmitSmsQualificationRequest extends Request {
         } 
 
         /**
-         * <p>经办人身份证有效期，格式示例2023-01-01~2033-01-01</p>
+         * <p>The validity period of the administrator&quot;s ID card. Format: YYYY-MM-DD~YYYY-MM-DD.</p>
+         * <blockquote>
+         * <p>If the ID card has a long-term validity period, you can enter 2099-12-31 as the end date.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -455,7 +458,11 @@ public class SubmitSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>经办人身份证照片国徽面</p>
+         * <p>The front-side photo of the administrator&quot;s ID card (the side with the national emblem). Only JPG, PNG, GIF, and JPEG formats are supported. The image size cannot exceed 5 MB. Enter the file path parameter of the file uploaded to OSS. The name of the file to be uploaded cannot contain Chinese characters or special characters. For more information about the upload operation, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload objects</a>.</p>
+         * <blockquote>
+         * <p>Notice: 
+         * The color original of the certificate does not need to be stamped. If you upload a photocopy or a black-and-white photo, you must affix the official red seal of the enterprise on the photocopy and upload the photo.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -468,7 +475,7 @@ public class SubmitSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>经办人身份证号码</p>
+         * <p>The ID card number of the administrator.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -481,7 +488,11 @@ public class SubmitSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>经办人身份证照片人像面</p>
+         * <p>The back-side photo of the administrator&quot;s ID card (the side with the portrait). Only JPG, PNG, GIF, and JPEG formats are supported. The image size cannot exceed 5 MB. Enter the file path parameter of the file uploaded to OSS. The name of the file to be uploaded cannot contain Chinese characters or special characters. For more information about the upload operation, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload objects</a>.</p>
+         * <blockquote>
+         * <p>Notice: 
+         * The color original of the certificate does not need to be stamped. If you upload a photocopy or a black-and-white photo, you must affix the official red seal of the enterprise on the photocopy and upload the photo.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -494,7 +505,15 @@ public class SubmitSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>管理员身份证类型。identityCard:中国居民身份证;passport:护照;homeReturnPermit:港澳居民来往内地通行证;TaiwanCompatriotPermit:台湾居民来往大陆通行证;residencePermit:港澳台居民居住证&quot;;other:其他</p>
+         * <p>The type of the administrator&quot;s ID card. Valid values:</p>
+         * <ul>
+         * <li>identityCard: Resident identity card.</li>
+         * <li>passport: Passport.</li>
+         * <li>homeReturnPermit: Mainland Travel Permit for Hong Kong and Macao Residents.</li>
+         * <li>TaiwanCompatriotPermit: Mainland Travel Permit for Taiwan Residents.</li>
+         * <li>residencePermit: Residence Permit for Hong Kong, Macao, and Taiwan Residents.</li>
+         * <li>other: Other.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -507,11 +526,14 @@ public class SubmitSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>经办人姓名</p>
+         * <p>The name of the administrator. The length cannot exceed 50 characters. <strong>Under the current <a href="https://help.aliyun.com/document_detail/2873145.html">real-name registration requirements for SMS signatures</a>, if the same administrator applies for qualifications for multiple different enterprises, the registration will fail. Ensure one administrator per enterprise to improve the registration success rate.</strong></p>
+         * <blockquote>
+         * <p>The administrator (also known as the handler) refers to the person who logs on to the Alibaba Cloud account and manages the SMS business. Generally, this is the operations personnel who manages the qualifications, signatures, and templates under this Alibaba Cloud account and sends SMS messages, and whose mobile phone number can receive verification codes. The administrator is not necessarily the administrator of this Alibaba Cloud account, and the administrator can be the same person as the legal person of the enterprise.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Li Hua</p>
          */
         public Builder adminName(String adminName) {
             this.putQueryParameter("AdminName", adminName);
@@ -520,7 +542,7 @@ public class SubmitSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>经办人手机号码</p>
+         * <p>The mobile phone number of the administrator. Format: +, +86, 0086, 86, or a mobile phone number without any prefix, such as 1390000****.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -533,7 +555,12 @@ public class SubmitSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>企业营业证件信息，非大客户必填</p>
+         * <p>The enterprise business license information. This parameter is required when <code>UseBySelf</code> is set to <code>false</code> (third-party use).</p>
+         * <blockquote>
+         * <ul>
+         * <li>According to the real-name registration and regulatory requirements of carriers, provide the relevant field information. Otherwise, the probability of review failure or carrier registration failure significantly increases.</li>
+         * </ul>
+         * </blockquote>
          */
         public Builder businessLicensePics(java.util.List<BusinessLicensePics> businessLicensePics) {
             String businessLicensePicsShrink = shrink(businessLicensePics, "BusinessLicensePics", "json");
@@ -543,7 +570,10 @@ public class SubmitSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>企业营业时间开始和结束字符串，格式示例2023-01-01~2033-01-01</p>
+         * <p>The validity period of the business license. Format: YYYY-MM-DD~YYYY-MM-DD.</p>
+         * <blockquote>
+         * <p>If the certificate has a long-term validity period, you can enter 2099-12-31 as the end date.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -556,7 +586,10 @@ public class SubmitSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>手机号验证码</p>
+         * <p>The mobile phone verification code. Call the <a href="~~RequiredPhoneCode~~">RequiredPhoneCode</a> operation and pass in the <strong>administrator&quot;s mobile phone number</strong>, and then enter the received SMS verification code here.</p>
+         * <blockquote>
+         * <p>You can use <a href="~~ValidPhoneCode~~">ValidPhoneCode</a> to verify whether the SMS verification code is correct before passing it in.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -569,11 +602,11 @@ public class SubmitSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>公司名称</p>
+         * <p>The enterprise name. Supported symbols include the middle dot <code>·</code>, Chinese brackets <code>【】</code> and <code>（）</code>, English parentheses <code>()</code>, and spaces. Other symbols or pure digits are not allowed. The length cannot exceed 150 characters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Alibaba Cloud Communications Co., Ltd</p>
          */
         public Builder companyName(String companyName) {
             this.putQueryParameter("CompanyName", companyName);
@@ -582,7 +615,13 @@ public class SubmitSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>企业类型, COMPANY:公司;NON_PROFIT_ORGANIZATION:政府或者事业单位</p>
+         * <p>The type of the enterprise. Valid values:</p>
+         * <ul>
+         * <li><p>COMPANY: Enterprise.</p>
+         * </li>
+         * <li><p>NON_PROFIT_ORGANIZATION: Government agency or public institution.</p>
+         * </li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -595,7 +634,7 @@ public class SubmitSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>法人身份证号码</p>
+         * <p>The ID card number of the legal representative.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -608,7 +647,15 @@ public class SubmitSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>法人身份证类型。identityCard:中国居民身份证;passport:护照;homeReturnPermit:港澳居民来往内地通行证;TaiwanCompatriotPermit:台湾居民来往大陆通行证;residencePermit:港澳台居民居住证&quot;;other:其他</p>
+         * <p>The type of the legal representative&quot;s ID card. Valid values:</p>
+         * <ul>
+         * <li>identityCard: Resident identity card.</li>
+         * <li>passport: Passport.</li>
+         * <li>homeReturnPermit: Mainland Travel Permit for Hong Kong and Macao Residents.</li>
+         * <li>TaiwanCompatriotPermit: Mainland Travel Permit for Taiwan Residents.</li>
+         * <li>residencePermit: Residence Permit for Hong Kong, Macao, and Taiwan Residents.</li>
+         * <li>other: Other.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -621,7 +668,10 @@ public class SubmitSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>法人身份证照片人像面</p>
+         * <p>The back-side photo of the legal representative&quot;s ID card (the side with the portrait). Only JPG, PNG, GIF, and JPEG formats are supported. The image size cannot exceed 5 MB. Enter the file path parameter of the file uploaded to OSS. The name of the file to be uploaded cannot contain Chinese characters or special characters. For more information about the upload operation, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload objects</a>.</p>
+         * <blockquote>
+         * <p>The system verifies the information based on the legal person&quot;s name and ID card number you entered. If the verification fails, you must upload the photo of the legal representative&quot;s ID card.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>123456/111.png</p>
@@ -633,7 +683,10 @@ public class SubmitSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>法人身份证有效期</p>
+         * <p>The validity period of the legal representative&quot;s ID card. Format: YYYY-MM-DD~YYYY-MM-DD.</p>
+         * <blockquote>
+         * <p>If the ID card has a long-term validity period, you can enter 2099-12-31 as the end date.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -646,7 +699,10 @@ public class SubmitSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>法人身份证照片国徽面</p>
+         * <p>The front-side photo of the legal representative&quot;s ID card (the side with the national emblem). Only JPG, PNG, GIF, and JPEG formats are supported. The image size cannot exceed 5 MB. Enter the file path parameter of the file uploaded to OSS. The name of the file to be uploaded cannot contain Chinese characters or special characters. For more information about the upload operation, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload objects</a>.</p>
+         * <blockquote>
+         * <p>The system verifies the information based on the legal person&quot;s name and ID card number you entered. If the verification fails, you must upload the photo of the legal representative&quot;s ID card.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>123456/111.png</p>
@@ -658,11 +714,17 @@ public class SubmitSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>法人姓名</p>
+         * <p>The name of the legal representative. The length cannot exceed 50 characters.</p>
+         * <blockquote>
+         * <ul>
+         * <li>If the organization certificate does not contain information about the legal representative but contains information about the person in charge or chief representative, prepare the ID card photo of the corresponding person in charge or chief representative on the certificate.</li>
+         * <li>If the organization certificate does not contain information about the legal representative or any person in charge, prepare the name and ID card photo of the main person in charge of the business.</li>
+         * </ul>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Li Hua</p>
          */
         public Builder legalPersonName(String legalPersonName) {
             this.putQueryParameter("LegalPersonName", legalPersonName);
@@ -671,7 +733,7 @@ public class SubmitSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>社会统一信用代码</p>
+         * <p>The unified social credit code. The length cannot exceed 150 characters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -684,7 +746,7 @@ public class SubmitSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>更多资料</p>
+         * <p>Additional materials. If you have other certificates, remark materials, or photos, you can upload them here.</p>
          */
         public Builder otherFiles(java.util.List<OtherFiles> otherFiles) {
             String otherFilesShrink = shrink(otherFiles, "OtherFiles", "json");
@@ -703,11 +765,11 @@ public class SubmitSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>资质名称,名称不能重复</p>
+         * <p>The name of the qualification. It is used to manage and distinguish multiple qualifications you apply for and does not appear in SMS content. The name cannot be the same as an existing qualification name. It supports only Chinese characters, English letters, or a combination of letters and digits. Symbols and pure digits are not supported. The length cannot exceed 100 characters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>Alibaba Cloud Communications Co., Ltd. qualification Li Hua</p>
          */
         public Builder qualificationName(String qualificationName) {
             this.putQueryParameter("QualificationName", qualificationName);
@@ -716,10 +778,10 @@ public class SubmitSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>备注</p>
+         * <p>The remarks. If you have other information to explain or need to leave notes for the qualification verification personnel, you can add a description here.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>None</p>
          */
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
@@ -746,7 +808,11 @@ public class SubmitSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>资质是自用还是他用，true：自用，false：他用</p>
+         * <p>The purpose of the qualification application. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: <strong>Self-use</strong>. The entity to which the signature belongs is the same as the entity that has completed the real-name verification for this account.</li>
+         * <li><strong>false</strong>: <strong>Third-party use</strong>. The entity to which the signature belongs is different from the entity that has completed the real-name verification for this account.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -759,7 +825,11 @@ public class SubmitSmsQualificationRequest extends Request {
         }
 
         /**
-         * <p>是否同意与其他业务线共享</p>
+         * <p>Qualification authorization. Specifies whether you agree to share qualifications with other Cloud Communications products (such as domestic voice and domestic number privacy protection). Qualifications can be shared and reused only when you apply for a <strong>self-use qualification</strong> and the qualification information <strong>is consistent with the enterprise information verified for the current Alibaba Cloud account</strong>. It is invalid in other cases. Valid values:</p>
+         * <ul>
+         * <li>true: Agree. Your qualification information can be invoked during the qualification verification phase of other Cloud Communications products, exempting you from repeated verification.</li>
+         * <li>false: Disagree.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -831,7 +901,11 @@ public class SubmitSmsQualificationRequest extends Request {
             } 
 
             /**
-             * <p>营业证件图片标识的osskey</p>
+             * <p>The business license image. Only JPG, PNG, GIF, and JPEG formats are supported. The image size cannot exceed 5 MB. Enter the file path parameter of the file uploaded to OSS. The name of the file to be uploaded cannot contain Chinese characters or special characters. For more information about the upload operation, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload objects</a>.</p>
+             * <blockquote>
+             * <p>Notice: </p>
+             * </blockquote>
+             * <p>The color original of the certificate does not need to be stamped. If you upload a photocopy or a black-and-white photo, you must affix the official red seal of the enterprise on the photocopy and upload the photo.</p>
              * 
              * <strong>example:</strong>
              * <p>123456/111.png</p>
@@ -842,7 +916,14 @@ public class SubmitSmsQualificationRequest extends Request {
             }
 
             /**
-             * <p>营业证件类型，businessLicense:营业执照;organizationCodeLicense:组织机构代码证;taxRegistrationLicense:税务登记证;socialCreditLicense:社会信用代码证书;newStyleBusinessLicense:三证合一;signLegalLicense:签名归属方的事业单位法人证书;otherLicense:其他类型执照证书</p>
+             * <p>The type of the business license. Valid values:</p>
+             * <ul>
+             * <li>socialCreditLicense: Unified social credit code certificate.</li>
+             * <li>businessLicense: Enterprise business license.</li>
+             * <li>signLegalLicense: Legal person certificate of a public institution.</li>
+             * <li>otherLicense: Other.</li>
+             * </ul>
+             * <p>Select one type to upload. The certificate must contain the enterprise name, unified social credit code, and certificate validity period.</p>
              * 
              * <strong>example:</strong>
              * <p>businessLicense</p>
@@ -899,7 +980,7 @@ public class SubmitSmsQualificationRequest extends Request {
             } 
 
             /**
-             * <p>营业证件图片标识的osskey</p>
+             * <p>The additional material file. Only PNG, JPG, JPEG, DOC, DOCX, and PDF formats are supported. The file size cannot exceed 5 MB. Enter the file path parameter of the file uploaded to OSS. The name of the file to be uploaded cannot contain Chinese characters or special characters. For more information about the upload operation, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload objects</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>123456/111.png</p>

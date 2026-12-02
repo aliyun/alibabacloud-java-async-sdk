@@ -173,10 +173,10 @@ public class GetCardSmsLinkRequest extends Request {
         } 
 
         /**
-         * <p>The code type of the URLs.</p>
+         * <p>The encoding type of the short link for the card message. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: group texting</li>
-         * <li><strong>2</strong>: personalization</li>
+         * <li>1: mass messaging</li>
+         * <li>2: personalized messaging</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -189,13 +189,13 @@ public class GetCardSmsLinkRequest extends Request {
         }
 
         /**
-         * <p>The type of the short URLs.</p>
+         * <p>The type of the short link for the card message. Valid values:</p>
          * <ul>
-         * <li>1: standard short code.</li>
-         * <li>2: custom short code.</li>
+         * <li>1: standard generated short code</li>
+         * <li>2: custom generated short code</li>
          * </ul>
          * <blockquote>
-         * <p>If the <strong>CardLinkType</strong> is not specified, standard short codes are generated. If you need to generate custom short codes, contact Alibaba Cloud SMS technical support.</p>
+         * <p>If <strong>CardLinkType</strong> is not specified, the default value is the standard generated short code. To generate a custom short code, contact Alibaba Cloud operations personnel for registration.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -208,10 +208,7 @@ public class GetCardSmsLinkRequest extends Request {
         }
 
         /**
-         * <p>The code of the message template. You can view the template code in the <strong>Template Code</strong> column on the <strong>Templates</strong> tab of the <strong>Go China</strong> page in the Alibaba Cloud SMS console.</p>
-         * <blockquote>
-         * <p>Make sure that the message template has been approved.</p>
-         * </blockquote>
+         * <p>The code of the card message template. Select an approved card message template code on the <a href="https://dysms.console.aliyun.com/domestic/card">Card Messages &gt; Template Management</a> page in the console.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -224,10 +221,10 @@ public class GetCardSmsLinkRequest extends Request {
         }
 
         /**
-         * <p>The variables of the message template.</p>
+         * <p>The dynamic parameters of the card message.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{},{}]</p>
+         * <p>[{&quot;customUrl&quot;:&quot;<a href="https://alibaba.com%22,%22dyncParams">https://alibaba.com&quot;,&quot;dyncParams</a>&quot;: &quot;{&quot;dynamicParamKey&quot;:&quot;dynamicParamValue&quot;}&quot;},{&quot;customUrl&quot;:&quot;<a href="https://alibaba.com%22,%22dyncParams">https://alibaba.com&quot;,&quot;dyncParams</a>&quot;: &quot;{&quot;dynamicParamKey&quot;:&quot;dynamicParamValue&quot;}&quot;}]</p>
          */
         public Builder cardTemplateParamJson(String cardTemplateParamJson) {
             this.putQueryParameter("CardTemplateParamJson", cardTemplateParamJson);
@@ -236,9 +233,9 @@ public class GetCardSmsLinkRequest extends Request {
         }
 
         /**
-         * <p>The custom short code. It can contain 4 to 8 digits or letters.</p>
+         * <p>The custom short code. The length must be 4 to 8 characters and can contain only digits and letters.</p>
          * <blockquote>
-         * <p>If the CardLinkType parameter is set to 2, the CustomShortCodeJson parameter is required.</p>
+         * <p>This parameter is required when the generation type is custom generated short code.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -251,15 +248,13 @@ public class GetCardSmsLinkRequest extends Request {
         }
 
         /**
-         * <p>The original domain name. You must submit domain names for approval in advance.</p>
+         * <p>The short link domain name assigned to the sending account, which must be registered in advance.</p>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>If the <strong>CardLinkType</strong> parameter is set to <strong>2</strong>, the <strong>Domain</strong> parameter is required.</p>
-         * </li>
-         * <li><p>The <strong>Domain</strong> parameter cannot exceed 100 characters in length. If the parameter is not specified, a default domain name is used.</p>
-         * </li>
+         * <li>When <strong>CardLinkType</strong> is set to <strong>2</strong>, the <strong>Domain</strong> parameter is required.</li>
+         * <li>If the <strong>Domain</strong> parameter is not specified, the system default domain name is used. The length cannot exceed 100 characters.</li>
          * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>xxx.com</p>
@@ -271,7 +266,7 @@ public class GetCardSmsLinkRequest extends Request {
         }
 
         /**
-         * <p>The extension field.</p>
+         * <p>The extended field for the external ID.</p>
          * 
          * <strong>example:</strong>
          * <p>BC20220608102511660860762****</p>
@@ -283,17 +278,14 @@ public class GetCardSmsLinkRequest extends Request {
         }
 
         /**
-         * <p>The mobile phone numbers of recipients, custom identifiers, or system identifiers.</p>
+         * <p>The mobile phone number, user ID, or internal system identifier.</p>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>A maximum of 10,000 mobile phone numbers are supported.</p>
-         * </li>
-         * <li><p>You can enter custom identifier. Each identifier can be a maximum of 60 characters in length.</p>
-         * </li>
-         * <li><p>You can apply for a maximum of 10 OPPO templates at a time.</p>
-         * </li>
+         * <li>A maximum of 10,000 mobile phone numbers are supported.</li>
+         * <li>You can also use a custom identifier, which cannot exceed 60 characters in length.</li>
+         * <li>For OPPO templates, you can apply for a maximum of 10 at a time.</li>
          * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>[&quot;1390000****
@@ -307,14 +299,15 @@ public class GetCardSmsLinkRequest extends Request {
         }
 
         /**
-         * <p>The signature. You can view the template code in the <strong>Signature</strong> column on the <strong>Signaturess</strong> tab of the <strong>Go China</strong> page in the Alibaba Cloud SMS console.</p>
+         * <p>The name of the text message signature.
+         * You can view the signature name in the <strong>Signature Name</strong> column on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Domestic Messages &gt; Signature Management</a> tab in the console. You can also call the <a href="https://www.alibabacloud.com/help/en/sms/developer-reference/api-dysmsapi-2017-05-25-querysmssignlist">QuerySmsSignList</a> operation to query the text message signature name.</p>
          * <blockquote>
-         * <p>The signatures must be approved and correspond to the mobile numbers in sequence.</p>
+         * <p>The signature must be added and approved. The number of signatures must be the same as the number of mobile phone numbers, and the signatures must correspond to the mobile phone numbers one by one.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>[&quot;aliyun&quot;, &quot;aliyun2&quot;]</p>
+         * <p>[&quot;Alibaba Cloud&quot;, &quot;Alibaba Cloud 2&quot;]</p>
          */
         public Builder signNameJson(String signNameJson) {
             this.putQueryParameter("SignNameJson", signNameJson);

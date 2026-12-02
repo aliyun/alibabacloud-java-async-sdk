@@ -101,8 +101,8 @@ public class GetOSSInfoForUploadFileRequest extends Request {
         } 
 
         /**
-         * <p>Business type, default value is <strong>fcMediaSms</strong>.</p>
-         * <p>When creating signatures and templates, and uploading <strong>additional materials</strong>, this value is <strong>fcMediaSms</strong>.</p>
+         * <p>The business type. Default value: <strong>fcMediaSms</strong>.</p>
+         * <p>When you create a signature or template and upload <strong>additional materials</strong>, set this parameter to <strong>fcMediaSms</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>fcMediaSms</p>

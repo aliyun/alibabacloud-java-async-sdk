@@ -131,10 +131,12 @@ public class SmsConversionIntlRequest extends Request {
         } 
 
         /**
-         * <p>The time when the OTP message was delivered. The value is a UNIX timestamp. Unit: milliseconds.</p>
+         * <p>The timestamp when the message reached the target. The value must be a UNIX timestamp in milliseconds (long integer).</p>
          * <ul>
-         * <li>If you leave the parameter empty, the current timestamp is specified by default.</li>
-         * <li>If you specify the parameter, the timestamp must be greater than the message sending time and less than the current timestamp.</li>
+         * <li><p>If you do not specify this field: The current timestamp is used by default.</p>
+         * </li>
+         * <li><p>If you specify this field: The timestamp must be later than the send time and earlier than the current timestamp.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -147,7 +149,7 @@ public class SmsConversionIntlRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether customers replied to the OTP message. Valid values: true and false.</p>
+         * <p>Set to true if your user replied to the message you sent. Otherwise, set to false.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -160,7 +162,7 @@ public class SmsConversionIntlRequest extends Request {
         }
 
         /**
-         * <p>The ID of the message.</p>
+         * <p>The message ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

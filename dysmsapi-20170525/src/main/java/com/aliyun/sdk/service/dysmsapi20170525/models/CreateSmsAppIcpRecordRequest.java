@@ -205,7 +205,7 @@ public class CreateSmsAppIcpRecordRequest extends Request {
         } 
 
         /**
-         * <p>审核通过日期，示例2025-09-01</p>
+         * <p>The ICP filing approval date. The format is YYYY-MM-DD.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -218,11 +218,11 @@ public class CreateSmsAppIcpRecordRequest extends Request {
         }
 
         /**
-         * <p>ICP备案/许可证号</p>
+         * <p>The ICP filing/license number. The length cannot exceed 15 characters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>浙B2-20080101</p>
          */
         public Builder appIcpLicenseNumber(String appIcpLicenseNumber) {
             this.putQueryParameter("AppIcpLicenseNumber", appIcpLicenseNumber);
@@ -231,7 +231,26 @@ public class CreateSmsAppIcpRecordRequest extends Request {
         }
 
         /**
-         * <p>app-icp备案详情截图osskey</p>
+         * <p>The fileKey of the APP-ICP filing details screenshot.</p>
+         * <ol>
+         * <li><p>ICP filing query method:
+         * Go to the <a href="https://beian.miit.gov.cn/#/Integrated/recordQuery">MIIT Service Platform</a> to query the ICP filing and go to the details page.</p>
+         * </li>
+         * <li><p>ICP filing file information uploaded to OSS. File upload requirements:</p>
+         * </li>
+         * </ol>
+         * <ul>
+         * <li>The name of the file to be uploaded cannot contain Chinese characters or special characters.</li>
+         * <li>Only JPG, PNG, GIF, and JPEG image formats are supported. The image size cannot exceed 5 MB.</li>
+         * <li>The screenshot must contain the complete URL.</li>
+         * <li>Select APP for the filing type in the search.</li>
+         * <li>The name of the sponsoring unit must be exactly the same as the name of the enterprise or institution associated with the signature qualification.</li>
+         * <li>The ICP filing/license number must be complete and clear.</li>
+         * <li>The service name must be exactly the same as the signature name.</li>
+         * </ul>
+         * <ol start="3">
+         * <li>How to obtain the fileKey: <a href="https://help.aliyun.com/document_detail/2833114.html">Upload files through OSS</a>.</li>
+         * </ol>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -244,11 +263,11 @@ public class CreateSmsAppIcpRecordRequest extends Request {
         }
 
         /**
-         * <p>主办单位名称</p>
+         * <p>ICP filing: the name of the sponsoring unit. The length cannot exceed 50 characters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>Alibaba Cloud Computing Ltd</p>
          */
         public Builder appPrincipalUnitName(String appPrincipalUnitName) {
             this.putQueryParameter("AppPrincipalUnitName", appPrincipalUnitName);
@@ -257,10 +276,10 @@ public class CreateSmsAppIcpRecordRequest extends Request {
         }
 
         /**
-         * <p>APP实际运行截图osskey</p>
+         * <p>The OSS key of the APP actual runtime screenshot.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>Sample value sample value sample value</p>
          */
         public Builder appRuntimePic(String appRuntimePic) {
             this.putQueryParameter("AppRuntimePic", appRuntimePic);
@@ -269,11 +288,11 @@ public class CreateSmsAppIcpRecordRequest extends Request {
         }
 
         /**
-         * <p>app服务名称</p>
+         * <p>ICP filing: the service name. The length cannot exceed 15 characters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>Alibaba Cloud</p>
          */
         public Builder appServiceName(String appServiceName) {
             this.putQueryParameter("AppServiceName", appServiceName);
@@ -282,10 +301,10 @@ public class CreateSmsAppIcpRecordRequest extends Request {
         }
 
         /**
-         * <p>APP应用商店下载截图osskey</p>
+         * <p>The OSS key of the APP app store download screenshot.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>Sample value sample value sample value</p>
          */
         public Builder appStoreDownloadPic(String appStoreDownloadPic) {
             this.putQueryParameter("AppStoreDownloadPic", appStoreDownloadPic);
@@ -294,11 +313,16 @@ public class CreateSmsAppIcpRecordRequest extends Request {
         }
 
         /**
-         * <p>APP应用商店链接</p>
+         * <p>The APP app store link.</p>
+         * <blockquote>
+         * <ul>
+         * <li>The link must start with http:// or https://.</li>
+         * </ul>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p><a href="https://alicom-ops.alibaba-inc.com/dyorder/audit-domain/rule_manage">https://alicom-ops.alibaba-inc.com/dyorder/audit-domain/rule_manage</a></p>
+         * <p><a href="https://apps.apple.com/cn/app/alibaba-cloud/id981011420">https://apps.apple.com/cn/app/alibaba-cloud/id981011420</a></p>
          */
         public Builder domain(String domain) {
             this.putQueryParameter("Domain", domain);

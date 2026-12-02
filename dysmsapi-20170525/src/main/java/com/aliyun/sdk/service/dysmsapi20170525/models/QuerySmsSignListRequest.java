@@ -125,7 +125,7 @@ public class QuerySmsSignListRequest extends Request {
         }
 
         /**
-         * <p>The page number. Default value: <strong>1</strong>.</p>
+         * <p>The current page number. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -137,7 +137,7 @@ public class QuerySmsSignListRequest extends Request {
         }
 
         /**
-         * <p>The number of signatures per page. Valid values: <strong>1 to 50</strong>.</p>
+         * <p>The number of signatures displayed per page. Default value: <strong>10</strong>. Valid values: <strong>1 to 50</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

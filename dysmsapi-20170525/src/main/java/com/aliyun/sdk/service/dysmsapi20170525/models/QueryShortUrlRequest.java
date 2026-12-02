@@ -129,7 +129,10 @@ public class QueryShortUrlRequest extends Request {
         }
 
         /**
-         * <p>The short URL. You can query the short URL by calling the <a href="https://help.aliyun.com/document_detail/186774.html">AddShortUrl</a> operation.</p>
+         * <p>The short URL. You can call the <a href="https://help.aliyun.com/document_detail/186774.html">AddShortUrl</a> operation to obtain the short URL.</p>
+         * <blockquote>
+         * <p>Notice: Short Message Service (SMS) does not support this operation.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

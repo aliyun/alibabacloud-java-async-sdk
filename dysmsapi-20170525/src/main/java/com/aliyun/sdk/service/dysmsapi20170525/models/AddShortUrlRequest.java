@@ -132,7 +132,7 @@ public class AddShortUrlRequest extends Request {
         } 
 
         /**
-         * <p>The validity period of the short URL. Unit: days. The maximum validity period is 90 days.</p>
+         * <p>The validity period of the short URL service. Unit: days. The maximum validity period is 90 days.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -172,11 +172,11 @@ public class AddShortUrlRequest extends Request {
         }
 
         /**
-         * <p>The service name of the short URL. The name cannot exceed 13 characters in length.</p>
+         * <p>Service name of the short URL service. Service name can be up to 13 characters in length.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>The Alibaba Cloud Short Link service.</p>
+         * <p>Short URL test</p>
          */
         public Builder shortUrlName(String shortUrlName) {
             this.putBodyParameter("ShortUrlName", shortUrlName);
@@ -185,7 +185,10 @@ public class AddShortUrlRequest extends Request {
         }
 
         /**
-         * <p>The source URL. The URL cannot exceed 1,000 characters in length.</p>
+         * <p>The original URL. The URL can be up to 1,000 characters in length.</p>
+         * <blockquote>
+         * <p>Notice: Short Message Service (SMS) does not currently support this operation.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

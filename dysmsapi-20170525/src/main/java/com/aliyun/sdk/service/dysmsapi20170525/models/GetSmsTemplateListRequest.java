@@ -213,7 +213,7 @@ public class GetSmsTemplateListRequest extends Request {
         } 
 
         /**
-         * <p>模板审核状态</p>
+         * <p>The template audit status.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -234,7 +234,7 @@ public class GetSmsTemplateListRequest extends Request {
         }
 
         /**
-         * <p>页码, 默认1</p>
+         * <p>The page number. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -246,7 +246,7 @@ public class GetSmsTemplateListRequest extends Request {
         }
 
         /**
-         * <p>每页数量，默认10</p>
+         * <p>The number of entries per page. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -276,10 +276,10 @@ public class GetSmsTemplateListRequest extends Request {
         }
 
         /**
-         * <p>签名</p>
+         * <p>The signature name.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>SampleSignature</p>
          */
         public Builder signName(String signName) {
             this.putQueryParameter("SignName", signName);
@@ -288,7 +288,7 @@ public class GetSmsTemplateListRequest extends Request {
         }
 
         /**
-         * <p>模板code</p>
+         * <p>The template code.</p>
          * 
          * <strong>example:</strong>
          * <p>SMS_1688168</p>
@@ -300,10 +300,10 @@ public class GetSmsTemplateListRequest extends Request {
         }
 
         /**
-         * <p>模板名称</p>
+         * <p>The template name.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值</p>
+         * <p>TemplateName</p>
          */
         public Builder templateName(String templateName) {
             this.putQueryParameter("TemplateName", templateName);
@@ -312,10 +312,10 @@ public class GetSmsTemplateListRequest extends Request {
         }
 
         /**
-         * <p>模板标签</p>
+         * <p>The template tag.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>[{&quot;TagKey&quot;:&quot;test2&quot;,&quot;TagValue&quot;:&quot;test modification,test22&quot;},{&quot;TagKey&quot;:&quot;book&quot;,&quot;TagValue&quot;:&quot;sanguo&quot;}]</p>
          */
         public Builder templateTag(String templateTag) {
             this.putQueryParameter("TemplateTag", templateTag);
@@ -324,7 +324,7 @@ public class GetSmsTemplateListRequest extends Request {
         }
 
         /**
-         * <p>模板类型</p>
+         * <p>The templatetype.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -336,7 +336,7 @@ public class GetSmsTemplateListRequest extends Request {
         }
 
         /**
-         * <p>模板状态</p>
+         * <p>The template status.</p>
          */
         public Builder usableStateList(java.util.List<String> usableStateList) {
             String usableStateListShrink = shrink(usableStateList, "UsableStateList", "json");

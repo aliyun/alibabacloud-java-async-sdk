@@ -90,10 +90,11 @@ public class QueryRCSMobileCapableRequest extends Request {
         } 
 
         /**
+         * <p>The list of mobile phone numbers to query. Only 11-digit mobile phone numbers without country codes are supported. Separate multiple mobile phone numbers with commas (,). You can specify up to 100 mobile phone numbers.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>18868100001,18868100002,18868100003</p>
          */
         public Builder phoneNumbers(String phoneNumbers) {
             this.putQueryParameter("PhoneNumbers", phoneNumbers);
@@ -102,10 +103,11 @@ public class QueryRCSMobileCapableRequest extends Request {
         }
 
         /**
+         * <p>The name of the text message signature.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Alibaba Cloud 5G Message</p>
          */
         public Builder signName(String signName) {
             this.putQueryParameter("SignName", signName);
@@ -114,10 +116,11 @@ public class QueryRCSMobileCapableRequest extends Request {
         }
 
         /**
+         * <p>The template code.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>RCS_SMS_10001052</p>
          */
         public Builder templateCode(String templateCode) {
             this.putQueryParameter("TemplateCode", templateCode);

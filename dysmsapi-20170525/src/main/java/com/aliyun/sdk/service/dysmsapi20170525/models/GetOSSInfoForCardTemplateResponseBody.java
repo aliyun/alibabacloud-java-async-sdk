@@ -93,10 +93,10 @@ public class GetOSSInfoForCardTemplateResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code.</p>
+         * <p>The request status code.</p>
          * <ul>
-         * <li>The value OK indicates that the request was successful.</li>
-         * <li>For more information about other response codes, see <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</li>
+         * <li>OK: The request is successful.</li>
+         * <li>For other error codes, refer to <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -108,7 +108,7 @@ public class GetOSSInfoForCardTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data returned.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -127,10 +127,12 @@ public class GetOSSInfoForCardTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <p>Indicates whether the API operation was called successfully. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><p><strong>true</strong>: The call was successful.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The call failed.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -278,10 +280,10 @@ public class GetOSSInfoForCardTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The AccessKey ID.</p>
+             * <p>The AccessKey ID used for signing.</p>
              * 
              * <strong>example:</strong>
-             * <p>LTAIxetqt1Dg****</p>
+             * <p>LTAI************</p>
              */
             public Builder accessKeyId(String accessKeyId) {
                 this.accessKeyId = accessKeyId;
@@ -289,10 +291,10 @@ public class GetOSSInfoForCardTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Alibaba Cloud account.</p>
+             * <p>The Alibaba Cloud account ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>599333677478****</p>
+             * <p>168**********184</p>
              */
             public Builder aliUid(String aliUid) {
                 this.aliUid = aliUid;
@@ -300,7 +302,7 @@ public class GetOSSInfoForCardTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the OSS bucket.</p>
+             * <p>The name of the OSS bucket where files are stored.</p>
              * 
              * <strong>example:</strong>
              * <p>alicom-cardsms-resources</p>
@@ -311,7 +313,7 @@ public class GetOSSInfoForCardTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timeout period.</p>
+             * <p>The expiration timestamp. Unit: seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1634209418</p>
@@ -322,10 +324,10 @@ public class GetOSSInfoForCardTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The hostname.</p>
+             * <p>The access address.</p>
              * 
              * <strong>example:</strong>
-             * <p><a href="https://alicom-cardsms-resources.oss-cn-zhangjiakou.aliyuncs.com">https://alicom-cardsms-resources.oss-cn-zhangjiakou.aliyuncs.com</a></p>
+             * <p>http://***.aliyuncs.com</p>
              */
             public Builder host(String host) {
                 this.host = host;
@@ -336,7 +338,7 @@ public class GetOSSInfoForCardTemplateResponseBody extends TeaModel {
              * <p>The signature policy.</p>
              * 
              * <strong>example:</strong>
-             * <p>eyJxxx0=</p>
+             * <p>eyJleHBpcmF0aW9uIjoiMjAyNS0wMy0yNlQwMzo0NDoyMy4xNTlaIiwiY29uZGl0aW9ucyI6W1siY29udGVudC1sZW5ndGgtcmFuZ2UiLDAsMTA0ODU3NjAwMF0sWyJzdGFydHMtd2l0aCIsIiRrZXkiLCIxNDIwNjM0******************</p>
              */
             public Builder policy(String policy) {
                 this.policy = policy;
@@ -344,10 +346,10 @@ public class GetOSSInfoForCardTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The signature.</p>
+             * <p>The text message signature.</p>
              * 
              * <strong>example:</strong>
-             * <p>Aliyun</p>
+             * <p>Alibaba Cloud</p>
              */
             public Builder signature(String signature) {
                 this.signature = signature;
@@ -355,10 +357,10 @@ public class GetOSSInfoForCardTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The path of the policy.</p>
+             * <p>The start path.</p>
              * 
              * <strong>example:</strong>
-             * <p>1631792777</p>
+             * <p>168**********184</p>
              */
             public Builder startPath(String startPath) {
                 this.startPath = startPath;

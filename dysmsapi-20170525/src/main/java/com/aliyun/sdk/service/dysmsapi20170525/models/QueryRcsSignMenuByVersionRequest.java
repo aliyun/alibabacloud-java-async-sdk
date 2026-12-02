@@ -75,10 +75,14 @@ public class QueryRcsSignMenuByVersionRequest extends Request {
         } 
 
         /**
+         * <p>The menu version.</p>
+         * <blockquote>
+         * <p>You can only query the most recently submitted version, as well as versions that are partially or fully effective.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>RCS_MENU_123410123</p>
          */
         public Builder rcsMenuVersion(String rcsMenuVersion) {
             this.putQueryParameter("RcsMenuVersion", rcsMenuVersion);
@@ -87,10 +91,11 @@ public class QueryRcsSignMenuByVersionRequest extends Request {
         }
 
         /**
+         * <p>The name of the text message signature.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Alibaba Cloud</p>
          */
         public Builder signName(String signName) {
             this.putQueryParameter("SignName", signName);

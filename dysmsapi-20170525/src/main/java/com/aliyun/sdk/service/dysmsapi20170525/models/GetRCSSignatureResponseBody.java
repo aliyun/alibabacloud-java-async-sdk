@@ -119,7 +119,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
         } 
 
         /**
-         * AccessDeniedDetail.
+         * <p>The details returned when access is denied.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>None</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -127,7 +130,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
         }
 
         /**
-         * Code.
+         * <p>The request status code. OK indicates that the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OK</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -135,7 +141,7 @@ public class GetRCSSignatureResponseBody extends TeaModel {
         }
 
         /**
-         * Data.
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -143,7 +149,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The description of the status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OK</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -151,7 +160,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>A90E4451-FED7-49D2-87C8-00700A8C4D0D</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +171,14 @@ public class GetRCSSignatureResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the call was successful. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: The call was successful.</li>
+         * <li><strong>false</strong>: The call failed.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -225,7 +244,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             } 
 
             /**
-             * ReasonCode.
+             * <p>The reason code of the registration status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1001</p>
              */
             public Builder reasonCode(String reasonCode) {
                 this.reasonCode = reasonCode;
@@ -233,7 +255,7 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * ReasonDescList.
+             * <p>The list of reason descriptions.</p>
              */
             public Builder reasonDescList(java.util.List<String> reasonDescList) {
                 this.reasonDescList = reasonDescList;
@@ -339,7 +361,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             } 
 
             /**
-             * OperatorCode.
+             * <p>The carrier code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>mobile</p>
              */
             public Builder operatorCode(String operatorCode) {
                 this.operatorCode = operatorCode;
@@ -347,7 +372,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * ProductType.
+             * <p>The product type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder productType(Long productType) {
                 this.productType = productType;
@@ -355,7 +383,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * RegisterCompleteTime.
+             * <p>The time when the registration was completed, in the format of YYYY-MM-DD HH:mm:ss.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-04-01 00:00:00</p>
              */
             public Builder registerCompleteTime(String registerCompleteTime) {
                 this.registerCompleteTime = registerCompleteTime;
@@ -363,7 +394,15 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * RegisterStatus.
+             * <p>The registration status. Valid values:</p>
+             * <ul>
+             * <li><strong>1</strong>: Registration in progress.</li>
+             * <li><strong>2</strong>: Registration failed.</li>
+             * <li><strong>3</strong>: Registration succeeded.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
              */
             public Builder registerStatus(Long registerStatus) {
                 this.registerStatus = registerStatus;
@@ -371,7 +410,7 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * RegisterStatusReasons.
+             * <p>The list of registration status reasons.</p>
              */
             public Builder registerStatusReasons(java.util.List<RegisterStatusReasons> registerStatusReasons) {
                 this.registerStatusReasons = registerStatusReasons;
@@ -438,7 +477,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             } 
 
             /**
-             * ReasonCode.
+             * <p>The reason code of the listing status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1001</p>
              */
             public Builder reasonCode(String reasonCode) {
                 this.reasonCode = reasonCode;
@@ -446,7 +488,7 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * ReasonDescList.
+             * <p>The list of reason descriptions.</p>
              */
             public Builder reasonDescList(java.util.List<String> reasonDescList) {
                 this.reasonDescList = reasonDescList;
@@ -539,7 +581,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             } 
 
             /**
-             * OperatorCode.
+             * <p>The carrier code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>mobile</p>
              */
             public Builder operatorCode(String operatorCode) {
                 this.operatorCode = operatorCode;
@@ -547,7 +592,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * ProductType.
+             * <p>The product type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder productType(Long productType) {
                 this.productType = productType;
@@ -555,7 +603,15 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * ShelfStatus.
+             * <p>The listing status. Valid values:</p>
+             * <ul>
+             * <li><strong>1</strong>: Listing in progress.</li>
+             * <li><strong>2</strong>: Listing succeeded.</li>
+             * <li><strong>3</strong>: Listing failed.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder shelfStatus(Long shelfStatus) {
                 this.shelfStatus = shelfStatus;
@@ -563,7 +619,7 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * ShelfStatusReasons.
+             * <p>The list of listing status reasons.</p>
              */
             public Builder shelfStatusReasons(java.util.List<ShelfStatusReasons> shelfStatusReasons) {
                 this.shelfStatusReasons = shelfStatusReasons;
@@ -584,12 +640,6 @@ public class GetRCSSignatureResponseBody extends TeaModel {
      * <p>GetRCSSignatureResponseBody</p>
      */
     public static class Data extends TeaModel {
-        @com.aliyun.core.annotation.NameInMap("BackgroundImage")
-        private String backgroundImage;
-
-        @com.aliyun.core.annotation.NameInMap("BubbleColor")
-        private String bubbleColor;
-
         @com.aliyun.core.annotation.NameInMap("Category")
         private Long category;
 
@@ -639,8 +689,6 @@ public class GetRCSSignatureResponseBody extends TeaModel {
         private String signName;
 
         private Data(Builder builder) {
-            this.backgroundImage = builder.backgroundImage;
-            this.bubbleColor = builder.bubbleColor;
             this.category = builder.category;
             this.chatbotCode = builder.chatbotCode;
             this.chatbotName = builder.chatbotName;
@@ -665,20 +713,6 @@ public class GetRCSSignatureResponseBody extends TeaModel {
 
         public static Data create() {
             return builder().build();
-        }
-
-        /**
-         * @return backgroundImage
-         */
-        public String getBackgroundImage() {
-            return this.backgroundImage;
-        }
-
-        /**
-         * @return bubbleColor
-         */
-        public String getBubbleColor() {
-            return this.bubbleColor;
         }
 
         /**
@@ -794,8 +828,6 @@ public class GetRCSSignatureResponseBody extends TeaModel {
         }
 
         public static final class Builder {
-            private String backgroundImage; 
-            private String bubbleColor; 
             private Long category; 
             private String chatbotCode; 
             private String chatbotName; 
@@ -817,8 +849,6 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             } 
 
             private Builder(Data model) {
-                this.backgroundImage = model.backgroundImage;
-                this.bubbleColor = model.bubbleColor;
                 this.category = model.category;
                 this.chatbotCode = model.chatbotCode;
                 this.chatbotName = model.chatbotName;
@@ -838,23 +868,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             } 
 
             /**
-             * BackgroundImage.
-             */
-            public Builder backgroundImage(String backgroundImage) {
-                this.backgroundImage = backgroundImage;
-                return this;
-            }
-
-            /**
-             * BubbleColor.
-             */
-            public Builder bubbleColor(String bubbleColor) {
-                this.bubbleColor = bubbleColor;
-                return this;
-            }
-
-            /**
-             * Category.
+             * <p>The industry type code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>9</p>
              */
             public Builder category(Long category) {
                 this.category = category;
@@ -862,7 +879,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * ChatbotCode.
+             * <p>The unique identifier of the Chatbot.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>RCS_CHATBOT_123410123</p>
              */
             public Builder chatbotCode(String chatbotCode) {
                 this.chatbotCode = chatbotCode;
@@ -870,7 +890,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * ChatbotName.
+             * <p>The name of the Chatbot.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Chinese name example</p>
              */
             public Builder chatbotName(String chatbotName) {
                 this.chatbotName = chatbotName;
@@ -878,7 +901,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * Description.
+             * <p>The description.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Aliyun official Chatbot</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -886,7 +912,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * Latitude.
+             * <p>The latitude of the address. The value is in numeric format with up to 3 decimal places.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>30.000</p>
              */
             public Builder latitude(String latitude) {
                 this.latitude = latitude;
@@ -894,7 +923,7 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * Logo.
+             * <p>The fileKey of the logo image.</p>
              */
             public Builder logo(String logo) {
                 this.logo = logo;
@@ -902,7 +931,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * Longitude.
+             * <p>The longitude of the address. The value is in numeric format with up to 3 decimal places.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>120.000</p>
              */
             public Builder longitude(String longitude) {
                 this.longitude = longitude;
@@ -910,7 +942,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * OfficeAddress.
+             * <p>The office address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>No.XX, XX Road, Xihu District, Hangzhou</p>
              */
             public Builder officeAddress(String officeAddress) {
                 this.officeAddress = officeAddress;
@@ -918,7 +953,7 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * RegisterResultList.
+             * <p>The list of registration results.</p>
              */
             public Builder registerResultList(java.util.List<RegisterResultList> registerResultList) {
                 this.registerResultList = registerResultList;
@@ -926,7 +961,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * ServiceEmail.
+             * <p>The service email address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="mailto:service@example.com">service@example.com</a></p>
              */
             public Builder serviceEmail(String serviceEmail) {
                 this.serviceEmail = serviceEmail;
@@ -934,7 +972,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * ServicePhone.
+             * <p>The service phone number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>400-800-****</p>
              */
             public Builder servicePhone(String servicePhone) {
                 this.servicePhone = servicePhone;
@@ -942,7 +983,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * ServiceTerms.
+             * <p>The URL of the terms of service.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://www.example.com/terms">https://www.example.com/terms</a></p>
              */
             public Builder serviceTerms(String serviceTerms) {
                 this.serviceTerms = serviceTerms;
@@ -950,7 +994,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * ServiceWebsite.
+             * <p>The URL of the official service website.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://www.example.com">https://www.example.com</a></p>
              */
             public Builder serviceWebsite(String serviceWebsite) {
                 this.serviceWebsite = serviceWebsite;
@@ -958,7 +1005,7 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * ShelfResultList.
+             * <p>The list of listing results.</p>
              */
             public Builder shelfResultList(java.util.List<ShelfResultList> shelfResultList) {
                 this.shelfResultList = shelfResultList;
@@ -966,7 +1013,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * SignId.
+             * <p>The unique identifier of the signature.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100000</p>
              */
             public Builder signId(Long signId) {
                 this.signId = signId;
@@ -974,7 +1024,10 @@ public class GetRCSSignatureResponseBody extends TeaModel {
             }
 
             /**
-             * SignName.
+             * <p>The signature name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Chinese name example</p>
              */
             public Builder signName(String signName) {
                 this.signName = signName;

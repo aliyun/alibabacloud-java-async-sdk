@@ -129,15 +129,15 @@ public class GetSmsSignRequest extends Request {
         }
 
         /**
-         * <p>Signature name. Must be an SMS signature already applied for by this account.</p>
+         * <p>The name of the signature. The signature must be applied for by using the current account.</p>
          * <ul>
-         * <li>Obtain from the return parameters after calling the <a href="https://help.aliyun.com/zh/sms/developer-reference/api-dysmsapi-2017-05-25-createsmssign?spm">CreateSmsSign</a> API.</li>
+         * <li>Obtain the name from the response parameters after you call the <a href="https://help.aliyun.com/document_detail/2807427.html">CreateSmsSign</a> operation.</li>
          * <li>View the signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Aliyun</p>
+         * <p>Alibaba Cloud</p>
          */
         public Builder signName(String signName) {
             this.putQueryParameter("SignName", signName);

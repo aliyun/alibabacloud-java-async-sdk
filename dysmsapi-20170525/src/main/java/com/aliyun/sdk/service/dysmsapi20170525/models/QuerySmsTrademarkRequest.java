@@ -129,7 +129,7 @@ public class QuerySmsTrademarkRequest extends Request {
         }
 
         /**
-         * <p>商标实体id列表</p>
+         * <p>The list of trademark entity IDs.</p>
          * <p>This parameter is required.</p>
          */
         public Builder trademarkIdList(java.util.List<Long> trademarkIdList) {

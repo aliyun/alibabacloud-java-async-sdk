@@ -93,10 +93,10 @@ public class AddSmsSignResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response code.</p>
+         * <p>The request status code.</p>
          * <ul>
-         * <li>The value OK indicates that the request was successful.</li>
-         * <li>Other values indicate that the request failed. For more information, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
+         * <li>OK indicates that the request was successful.</li>
+         * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -108,7 +108,7 @@ public class AddSmsSignResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -130,10 +130,10 @@ public class AddSmsSignResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the signature.</p>
+         * <p>The signature name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Aliyun</p>
+         * <p>China Chinese Chinese.</p>
          */
         public Builder signName(String signName) {
             this.signName = signName;

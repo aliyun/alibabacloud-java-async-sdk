@@ -60,15 +60,17 @@ public class QueryCardSmsTemplateRequest extends Request {
         } 
 
         /**
-         * <p>The code of the message template.</p>
-         * <p>You can view the template code in the <strong>Template Code</strong> column on the <strong>Templates</strong> tab of the <strong>Go China</strong> page in the Alibaba Cloud SMS console.</p>
-         * <blockquote>
-         * <p>Make sure that the message template has been approved.</p>
-         * </blockquote>
+         * <p>The code of the card message template. Valid values:</p>
+         * <ul>
+         * <li><p>The value of the <strong>TemplateCode</strong> response parameter returned after you call the <a href="~~CreateCardSmsTemplate~~">CreateCardSmsTemplate</a> operation is the code of the newly created card message template.</p>
+         * </li>
+         * <li><p>You can also log on to the console and go to the <a href="https://dysms.console.aliyun.com/domestic/card">China Card Messages</a> page to view the card message template code on the <strong>Template Management</strong> tab.</p>
+         * </li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>CARD_SMS_4139</p>
+         * <p>CARD_SMS_2****</p>
          */
         public Builder templateCode(String templateCode) {
             this.putQueryParameter("TemplateCode", templateCode);

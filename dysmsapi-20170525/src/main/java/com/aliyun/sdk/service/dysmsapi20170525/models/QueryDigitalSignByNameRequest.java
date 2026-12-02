@@ -128,7 +128,10 @@ public class QueryDigitalSignByNameRequest extends Request {
         }
 
         /**
-         * SignName.
+         * <p>Required. The name of the signature. It must be a digital SMS signature that has been applied for under the current account.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Alibaba Cloud Digital Mall</p>
          */
         public Builder signName(String signName) {
             this.putQueryParameter("SignName", signName);

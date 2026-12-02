@@ -152,7 +152,7 @@ public class CreateSmartShortUrlRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>15900195***</p>
+         * <p>示例值示例值</p>
          */
         public Builder phoneNumbers(String phoneNumbers) {
             this.putQueryParameter("PhoneNumbers", phoneNumbers);

@@ -157,7 +157,7 @@ public class QuerySmsAuthorizationLetterRequest extends Request {
         } 
 
         /**
-         * <p>委托授权书id列表</p>
+         * <p>The list of authorization letter IDs.</p>
          */
         public Builder authorizationLetterIdList(java.util.List<Long> authorizationLetterIdList) {
             String authorizationLetterIdListShrink = shrink(authorizationLetterIdList, "AuthorizationLetterIdList", "json");
@@ -167,7 +167,7 @@ public class QuerySmsAuthorizationLetterRequest extends Request {
         }
 
         /**
-         * <p>授权方社会统一信用代码</p>
+         * <p>The unified social credit code of the authorizing party. The length cannot exceed 150 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>9****************A</p>
@@ -206,10 +206,10 @@ public class QuerySmsAuthorizationLetterRequest extends Request {
         }
 
         /**
-         * <p>签名名称（支持命中签名范围查询）</p>
+         * <p>The signature name. If the authorization scope includes multiple signatures when you create the authorization letter, the authorization letters that contain this signature are returned.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Cainiao Network</p>
          */
         public Builder signName(String signName) {
             this.putQueryParameter("SignName", signName);
@@ -218,7 +218,11 @@ public class QuerySmsAuthorizationLetterRequest extends Request {
         }
 
         /**
-         * <p>授权书审核状态，INT:审核中，PASSED:审核通过</p>
+         * <p>The review status of the authorization letter, which is related to the signature review status. Valid values:</p>
+         * <ul>
+         * <li><strong>INT</strong>: Pending review. The authorization letter is created and enters the review process after you submit a signature application.</li>
+         * <li><strong>PASSED</strong>: Approved. When a signature in the authorized signature scope of the authorization letter is approved, the status of the authorization letter changes to PASSED.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>PASSED</p>
@@ -230,7 +234,11 @@ public class QuerySmsAuthorizationLetterRequest extends Request {
         }
 
         /**
-         * <p>授权书可用状态，VALID可用，INVALID不可用</p>
+         * <p>The availability status of the authorization letter, which is related to the validity period of the authorization letter. Valid values:</p>
+         * <ul>
+         * <li><strong>VALID</strong>: Available. The authorization letter is within its validity period.</li>
+         * <li><strong>INVALID</strong>: Unavailable. The authorization letter has expired.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>VALID</p>

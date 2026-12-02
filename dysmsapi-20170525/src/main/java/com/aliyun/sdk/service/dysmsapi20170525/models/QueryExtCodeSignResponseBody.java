@@ -267,7 +267,7 @@ public class QueryExtCodeSignResponseBody extends TeaModel {
              * <p>是否可回收</p>
              * 
              * <strong>example:</strong>
-             * <p>1</p>
+             * <p>9</p>
              */
             public Builder active(Long active) {
                 this.active = active;
@@ -278,7 +278,7 @@ public class QueryExtCodeSignResponseBody extends TeaModel {
              * <p>扩展码A3</p>
              * 
              * <strong>example:</strong>
-             * <p>01</p>
+             * <p>示例值示例值示例值</p>
              */
             public Builder extCode(String extCode) {
                 this.extCode = extCode;

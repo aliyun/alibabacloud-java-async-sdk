@@ -119,7 +119,10 @@ public class QueryRCSMobileCapableResponseBody extends TeaModel {
         } 
 
         /**
-         * AccessDeniedDetail.
+         * <p>The detailed information returned when access is denied.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>None</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -127,7 +130,10 @@ public class QueryRCSMobileCapableResponseBody extends TeaModel {
         }
 
         /**
-         * Code.
+         * <p>The status code of the request. A value of OK indicates that the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OK</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -135,7 +141,15 @@ public class QueryRCSMobileCapableResponseBody extends TeaModel {
         }
 
         /**
-         * Data.
+         * <p>The returned data. For more information, see the Data response data structure section below.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;Supported&quot;: [&quot;18868100001&quot;, &quot;18868100002&quot;],
+         *     &quot;NotSupported&quot;: [&quot;18868100003&quot;],
+         *     &quot;Unknown&quot;: [&quot;18868100004&quot;],
+         *     &quot;Invalid&quot;: [&quot;188681000&quot;]
+         *   }</p>
          */
         public Builder data(java.util.Map<String, ?> data) {
             this.data = data;
@@ -143,7 +157,10 @@ public class QueryRCSMobileCapableResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The description of the status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OK</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -151,7 +168,10 @@ public class QueryRCSMobileCapableResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>A90E4451-FED7-49D2-87C8-00700A8C4D0D</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +179,14 @@ public class QueryRCSMobileCapableResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the call is successful.</p>
+         * <ul>
+         * <li><strong>true</strong>: The call is successful.</li>
+         * <li><strong>false</strong>: The call fails.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

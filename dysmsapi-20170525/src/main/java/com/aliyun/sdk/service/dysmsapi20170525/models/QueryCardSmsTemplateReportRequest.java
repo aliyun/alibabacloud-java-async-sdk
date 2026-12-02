@@ -88,7 +88,7 @@ public class QueryCardSmsTemplateReportRequest extends Request {
         } 
 
         /**
-         * <p>The end of the time range to query. Specify the time in the yyyy-MM-dd HH:mm:ss format.</p>
+         * <p>The end time. Format: yyyy-MM-dd HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-10-11 00:00:01</p>
@@ -100,7 +100,7 @@ public class QueryCardSmsTemplateReportRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query. Specify the time in the yyyy-MM-dd HH:mm:ss format.</p>
+         * <p>The start time. Format: yyyy-MM-dd HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-10-10 00:00:01</p>
@@ -112,7 +112,7 @@ public class QueryCardSmsTemplateReportRequest extends Request {
         }
 
         /**
-         * <p>The array of message templates.</p>
+         * <p>The card SMS object.</p>
          * <p>This parameter is required.</p>
          */
         public Builder templateCodes(java.util.List<String> templateCodes) {

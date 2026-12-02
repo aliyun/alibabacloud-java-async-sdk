@@ -93,10 +93,12 @@ public class QuerySendStatisticsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response code.</p>
+         * <p>The request status code. Valid values:</p>
          * <ul>
-         * <li>If OK is returned, the request is successful.</li>
-         * <li>Other values indicate that the request fails. For more information, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
+         * <li><p>OK: The request is successful.</p>
+         * </li>
+         * <li><p>Other error codes: For more information, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -108,7 +110,7 @@ public class QuerySendStatisticsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data returned.</p>
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -116,7 +118,7 @@ public class QuerySendStatisticsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -130,7 +132,7 @@ public class QuerySendStatisticsResponseBody extends TeaModel {
          * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>819BE656-D2E0-4858-8B21-B2E47708****</p>
+         * <p>F655A8D5-B967-440B-8683-DAD6FF8DE990</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -235,7 +237,7 @@ public class QuerySendStatisticsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of messages without a delivery receipt.</p>
+             * <p>The number of messages for which no receipts are received.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -246,7 +248,7 @@ public class QuerySendStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of messages with a delivery receipt that indicates a failure.</p>
+             * <p>The number of messages for which failed receipts are received.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -257,7 +259,7 @@ public class QuerySendStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of messages with a delivery receipt that indicates a success.</p>
+             * <p>The number of messages for which successful receipts are received.</p>
              * 
              * <strong>example:</strong>
              * <p>17</p>
@@ -268,7 +270,7 @@ public class QuerySendStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The date when the message is sent. Format: yyyyMMdd. Example: 20181225.</p>
+             * <p>The SMS sending date. Format: yyyyMMdd.</p>
              * 
              * <strong>example:</strong>
              * <p>20201010</p>
@@ -279,7 +281,7 @@ public class QuerySendStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of delivered messages.</p>
+             * <p>The number of successfully sent messages (billable messages).</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -349,7 +351,7 @@ public class QuerySendStatisticsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The details of the data returned.</p>
+             * <p>The list of returned data.</p>
              */
             public Builder targetList(java.util.List<TargetList> targetList) {
                 this.targetList = targetList;
@@ -357,7 +359,7 @@ public class QuerySendStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries returned.</p>
+             * <p>The total number of returned entries.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>

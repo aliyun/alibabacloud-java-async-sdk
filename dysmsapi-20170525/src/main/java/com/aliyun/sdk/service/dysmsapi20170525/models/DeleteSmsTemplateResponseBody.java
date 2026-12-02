@@ -95,8 +95,8 @@ public class DeleteSmsTemplateResponseBody extends TeaModel {
         /**
          * <p>The response code.</p>
          * <ul>
-         * <li>The value OK indicates that the request was successful.</li>
-         * <li>For more information about other response codes, see <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</li>
+         * <li>OK indicates that the request was successful.</li>
+         * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -108,7 +108,7 @@ public class DeleteSmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -130,10 +130,10 @@ public class DeleteSmsTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The code of the message template.</p>
+         * <p>The code of the deleted template.</p>
          * 
          * <strong>example:</strong>
-         * <p>SMS_20375****</p>
+         * <p>SMS_152550****</p>
          */
         public Builder templateCode(String templateCode) {
             this.templateCode = templateCode;

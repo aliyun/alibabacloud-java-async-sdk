@@ -131,7 +131,7 @@ public class ChangeSignatureQualificationRequest extends Request {
         } 
 
         /**
-         * <p>授权委托书id</p>
+         * <p>The authorization letter ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1000********1234</p>
@@ -152,7 +152,7 @@ public class ChangeSignatureQualificationRequest extends Request {
         }
 
         /**
-         * <p>资质id</p>
+         * <p>The qualification ID returned when you applied for the qualification. You can obtain the qualification ID of the current account on the <a href="https://dysms.console.aliyun.com/domestic/text/qualification">Qualification Management</a> page in the China SMS section of the console.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -183,11 +183,11 @@ public class ChangeSignatureQualificationRequest extends Request {
         }
 
         /**
-         * <p>签名</p>
+         * <p>The SMS signature.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Alibaba Cloud.</p>
          */
         public Builder signatureName(String signatureName) {
             this.putQueryParameter("SignatureName", signatureName);

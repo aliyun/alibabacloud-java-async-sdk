@@ -129,11 +129,11 @@ public class QuerySmsSignRequest extends Request {
         }
 
         /**
-         * <p>The signature.</p>
+         * <p>The name of the signature. It must be an SMS signature applied for by using the current account.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Aliyun</p>
+         * <p>Alibaba Cloud</p>
          */
         public Builder signName(String signName) {
             this.putQueryParameter("SignName", signName);

@@ -117,7 +117,7 @@ public class ValidPhoneCodeRequest extends Request {
         } 
 
         /**
-         * <p>验证码</p>
+         * <p>The verification code.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -139,7 +139,7 @@ public class ValidPhoneCodeRequest extends Request {
         }
 
         /**
-         * <p>手机号</p>
+         * <p>The phone number.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

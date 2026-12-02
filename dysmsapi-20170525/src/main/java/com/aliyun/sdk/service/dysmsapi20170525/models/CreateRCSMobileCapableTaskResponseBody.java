@@ -119,7 +119,10 @@ public class CreateRCSMobileCapableTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * AccessDeniedDetail.
+         * <p>The details of the access denial.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>None</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -127,7 +130,10 @@ public class CreateRCSMobileCapableTaskResponseBody extends TeaModel {
         }
 
         /**
-         * Code.
+         * <p>The status code of the request. A value of OK indicates that the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OK</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -135,7 +141,12 @@ public class CreateRCSMobileCapableTaskResponseBody extends TeaModel {
         }
 
         /**
-         * Data.
+         * <p>The returned data. For more information, see the Data response structure description below.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *   &quot;TaskID&quot;: &quot;RCS_MOBILE_123***123&quot;
+         * }</p>
          */
         public Builder data(java.util.Map<String, ?> data) {
             this.data = data;
@@ -143,7 +154,10 @@ public class CreateRCSMobileCapableTaskResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The description of the status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OK</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -151,7 +165,10 @@ public class CreateRCSMobileCapableTaskResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>A90E4451-FED7-49D2-87C8-00700A8C4D0D</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +176,10 @@ public class CreateRCSMobileCapableTaskResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
