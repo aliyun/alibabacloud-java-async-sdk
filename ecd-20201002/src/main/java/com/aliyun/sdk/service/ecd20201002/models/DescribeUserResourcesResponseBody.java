@@ -145,7 +145,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The brief summary information of the agent.</p>
+         * <p>The agent brief summary information.</p>
          */
         public Builder agentBriefSummary(AgentBriefSummary agentBriefSummary) {
             this.agentBriefSummary = agentBriefSummary;
@@ -164,7 +164,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token used to start the next page of query results. An empty NextToken indicates that no more pages are available.</p>
+         * <p>The pagination token for the next query. An empty NextToken indicates that no more pages are available.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAV3MpHK1AP0pfERHZN5pu6nmB7qrRFJ8vmttjxPL****</p>
@@ -183,7 +183,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The version number of the ranking data.</p>
+         * <p>The rank data version number.</p>
          * 
          * <strong>example:</strong>
          * <p>1732869815062</p>
@@ -408,8 +408,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The generic avatar download URL for this agent type when no cloud resources are available.
-             * The backend automatically returns different avatars based on ClientType. If no match is found, a generic avatar is returned.</p>
+             * <p>The generic avatar download URL for this type of agent when no cloud resources are available. The backend automatically returns different avatars based on ClientType. If no match is found, a generic avatar is returned.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://xxx.png">https://xxx.png</a></p>
@@ -420,8 +419,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The generic avatar download URL for this agent type.
-             * The backend automatically returns different avatars based on ClientType. If no match is found, a generic avatar is returned.</p>
+             * <p>The generic avatar download URL for this type of agent. The backend automatically returns different avatars based on ClientType. If no match is found, a generic avatar is returned.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://abc.com/efg.png">https://abc.com/efg.png</a></p>
@@ -443,8 +441,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name, such as JVS Claw.
-             * The backend automatically returns different display names based on Language.</p>
+             * <p>The display name, such as JVS Claw. The backend automatically returns different display names based on Language.</p>
              * 
              * <strong>example:</strong>
              * <p>JVS Claw</p>
@@ -455,7 +452,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The generic PC avatar download URL for this agent type.</p>
+             * <p>The generic PC avatar download URL for this type of agent.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://xxx.png">https://xxx.png</a></p>
@@ -466,8 +463,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The subtitle, such as: Intelligent evolution, happy shrimp farming.
-             * The backend automatically returns different subtitles based on Language.</p>
+             * <p>The subtitle, such as: Intelligent evolution, happy shrimp farming. The backend automatically returns different subtitles based on Language.</p>
              * 
              * <strong>example:</strong>
              * <p>Intelligent evolution, happy shrimp farming</p>
@@ -559,7 +555,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of brief information for the included agent instance types.</p>
+             * <p>The list of brief information for included agent instance types.</p>
              */
             public Builder agentBriefs(java.util.List<AgentBriefs> agentBriefs) {
                 this.agentBriefs = agentBriefs;
@@ -637,7 +633,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The type of the client.</p>
+             * <p>The client type.</p>
              * 
              * <strong>example:</strong>
              * <p>windows</p>
@@ -859,7 +855,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time. The time is in ISO 8601 format and in UTC (indicated by Z).</p>
+             * <p>The creation time. The time is in ISO 8601 format and in the UTC time zone (indicated by Z).</p>
              * 
              * <strong>example:</strong>
              * <p>2025-01-17T07:01Z</p>
@@ -870,7 +866,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time. The time is in ISO 8601 format and in UTC (indicated by Z).</p>
+             * <p>The expiration time. The time is in ISO 8601 format and in the UTC time zone (indicated by Z).</p>
              * 
              * <strong>example:</strong>
              * <p>2025-02-17T15:59Z</p>
@@ -881,7 +877,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the package.</p>
+             * <p>The package ID.</p>
              * 
              * <strong>example:</strong>
              * <p>mdp-0bxls4qpi6bl6****</p>
@@ -903,7 +899,13 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the duration package.</p>
+             * <p>The package type. Valid values:</p>
+             * <ul>
+             * <li>Duration: Duration package.</li>
+             * <li>NORMAL_PACKAGE: Paid package (120-hour package).</li>
+             * <li>POSTPAID_PACKAGE: Pay-as-you-go quota package (200-hour package).</li>
+             * <li>FREE_PACKAGE: Free package.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>NORMAL_PACKAGE</p>
@@ -914,7 +916,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status policy for the cloud computer after the monthly package quota is exhausted.</p>
+             * <p>The status strategy for the cloud computer after the monthly package quota is exhausted.</p>
              * 
              * <strong>example:</strong>
              * <p>Postpaid</p>
@@ -925,7 +927,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the monthly package. The time is in ISO 8601 format and in UTC (indicated by Z).</p>
+             * <p>The end time of the monthly package. The time is in ISO 8601 format and in the UTC time zone (indicated by Z).</p>
              * 
              * <strong>example:</strong>
              * <p>2025-02-17T15:59Z</p>
@@ -936,7 +938,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the monthly package. The time is in ISO 8601 format and in UTC (indicated by Z).</p>
+             * <p>The start time of the monthly package. The time is in ISO 8601 format and in the UTC time zone (indicated by Z).</p>
              * 
              * <strong>example:</strong>
              * <p>2025-01-17T07:01Z</p>
@@ -947,9 +949,9 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum amount for the second-stage package.</p>
+             * <p>The maximum fee for the second-stage package.</p>
              * <blockquote>
-             * <p>This parameter is returned only when ResourceType is <code>POSTPAID_PACKAG</code> or <code>FREE_PACKAGE</code>.</p>
+             * <p>Returned only when ResourceType is <code>POSTPAID_PACKAG</code> or <code>FREE_PACKAGE</code>.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1142,7 +1144,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to forcibly execute the task.</p>
+             * <p>Specifies whether to force execution.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1197,7 +1199,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the task.</p>
+             * <p>The task type.</p>
              * 
              * <strong>example:</strong>
              * <p>TimerBoot</p>
@@ -1267,7 +1269,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The disk size in GB.</p>
+             * <p>The disk size, in GB.</p>
              * 
              * <strong>example:</strong>
              * <p>300</p>
@@ -1463,7 +1465,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version number of the current image of the cloud computer.</p>
+             * <p>The version number of the current image of the cloud desktop.</p>
              * 
              * <strong>example:</strong>
              * <p>2.7.0-R-20250122.154826</p>
@@ -1474,7 +1476,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the upgrade is mandatory.</p>
+             * <p>Specifies whether the upgrade is forced.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1485,7 +1487,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version number to which the cloud computer can be upgraded.</p>
+             * <p>The version number to which the cloud desktop can be upgraded.</p>
              * 
              * <strong>example:</strong>
              * <p>2.7.0-R-20250125.154826</p>
@@ -1507,7 +1509,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the project.</p>
+             * <p>The project name.</p>
              * 
              * <strong>example:</strong>
              * <p>wuying-asp_single_session_desktop_win_x64</p>
@@ -1634,10 +1636,10 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the patch.</p>
+             * <p>The patch description.</p>
              * 
              * <strong>example:</strong>
-             * <p>Installing this update modifies the files used to detect viruses, spyware, and other potentially unwanted software. Once installed, this item cannot be removed</p>
+             * <p>Installing this update modifies the files used to detect viruses, spyware, and other potentially unwanted software. This item cannot be removed once installed</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1656,7 +1658,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The title of the patch.</p>
+             * <p>The patch title.</p>
              * 
              * <strong>example:</strong>
              * <p>Patch for ****</p>
@@ -1806,7 +1808,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URL of the update catalog.</p>
+             * <p>The update catalog URL.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://catalog.update.microsoft.com/home.aspx">https://catalog.update.microsoft.com/home.aspx</a></p>
@@ -1937,7 +1939,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the resource session. The time is in ISO 8601 format and in UTC (indicated by Z).</p>
+             * <p>The start time of the resource session. The time is in ISO 8601 format and in the UTC time zone (indicated by Z).</p>
              * 
              * <strong>example:</strong>
              * <p>2025-01-22T11:03:36Z</p>
@@ -2768,7 +2770,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URL of the AgentIM page.</p>
+             * <p>The URL of the AgentIm page.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://wuying.aliyun.com/OpenIM/chat?desktopId=ecd-xxxxx">https://wuying.aliyun.com/OpenIM/chat?desktopId=ecd-xxxxx</a></p>
@@ -2809,7 +2811,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The authorization mode of the cloud application.</p>
+             * <p>The authorization mode of cloud applications.</p>
              * 
              * <strong>example:</strong>
              * <p>App</p>
@@ -2853,7 +2855,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The centralized resource ID.</p>
+             * <p>The ID of the centralized resource.</p>
              * 
              * <strong>example:</strong>
              * <p>ecds-0****</p>
@@ -2905,7 +2907,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource creation time. The time is in ISO 8601 format and UTC time zone (indicated by Z).</p>
+             * <p>The time when the resource was created. The time is displayed in ISO 8601 format in the UTC time zone (indicated by Z).</p>
              * 
              * <strong>example:</strong>
              * <p>2024-12-11T07:12:12Z</p>
@@ -2916,7 +2918,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of cloud computer duration package information.</p>
+             * <p>The list of cloud desktop package information.</p>
              */
             public Builder desktopDurationList(java.util.List<DesktopDurationList> desktopDurationList) {
                 this.desktopDurationList = desktopDurationList;
@@ -2924,7 +2926,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of scheduled task settings for the cloud desktop.</p>
+             * <p>The list of scheduled task settings for cloud computers.</p>
              */
             public Builder desktopTimers(java.util.List<DesktopTimers> desktopTimers) {
                 this.desktopTimers = desktopTimers;
@@ -2973,7 +2975,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The upgrade information of the cloud computer.</p>
+             * <p>The upgrade information of the cloud desktop.</p>
              */
             public Builder fotaUpdate(FotaUpdate fotaUpdate) {
                 this.fotaUpdate = fotaUpdate;
@@ -2981,7 +2983,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether cross-region access is supported. This parameter is specific to resources whose resource type is CloudDrive.</p>
+             * <p>Specifies whether cross-region access is supported. This parameter is specific to resources whose resource type is CloudDrive.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -3047,7 +3049,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the region.</p>
+             * <p>The region name.</p>
              * 
              * <strong>example:</strong>
              * <p>China (Hangzhou)</p>
@@ -3066,7 +3068,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The memory size in MB.</p>
+             * <p>The memory size, in MB.</p>
              * 
              * <strong>example:</strong>
              * <p>4096</p>
@@ -3088,7 +3090,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the order.</p>
+             * <p>The order status.</p>
              * 
              * <strong>example:</strong>
              * <p>Normal</p>
@@ -3162,7 +3164,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the actual cloud computer in a shared cloud computer group. This parameter is returned only when a session exists for the shared cloud computer.</p>
+             * <p>The real cloud desktop ID for a shared cloud desktop. This parameter is returned only when a session exists for the shared cloud desktop.</p>
              * 
              * <strong>example:</strong>
              * <p>ecd-0001</p>
@@ -3250,7 +3252,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the resource.</p>
+             * <p>The resource status.</p>
              * 
              * <strong>example:</strong>
              * <p>Running</p>
@@ -3343,7 +3345,7 @@ public class DescribeUserResourcesResponseBody extends TeaModel {
              * <p>The custom name specified by the user.</p>
              * 
              * <strong>example:</strong>
-             * <p>My cloud computer</p>
+             * <p>My cloud desktop</p>
              */
             public Builder userCustomName(String userCustomName) {
                 this.userCustomName = userCustomName;

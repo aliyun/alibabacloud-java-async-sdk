@@ -81,7 +81,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the resource types and product types of WUYING Workspace.</p>
+     * <p>Before you call this operation, make sure that you fully understand the resource types and product types of WUYING.</p>
      * 
      * @param request the request parameters of DescribeUserResources  DescribeUserResourcesRequest
      * @return DescribeUserResourcesResponse
@@ -102,7 +102,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>When you call this operation for the first time, the system returns a <code>TaskId</code>. Use this <code>TaskId</code> to continue calling this operation until the value of <code>TaskStatus</code> changes to <code>FINISHED</code> or <code>FAILED</code>. When <code>TaskStatus</code> is <code>FINISHED</code>, the value of <code>Ticket</code> is the ticket that the client uses to connect to the cloud desktop.</p>
+     * <p>When you call this operation for the first time, a <code>TaskId</code> is returned. Use the <code>TaskId</code> to continue calling this operation until the value of <code>TaskStatus</code> changes to <code>FINISHED</code> or <code>FAILED</code>. When the value of <code>TaskStatus</code> is <code>FINISHED</code>, the value of <code>Ticket</code> is the ticket used by the client to connect to the cloud desktop.</p>
      * 
      * @param request the request parameters of GetConnectionTicket  GetConnectionTicketRequest
      * @return GetConnectionTicketResponse
@@ -180,7 +180,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The cloud computers that you want to start must be in the Stopped state. After you call this operation, the cloud computers enter the Running state.</p>
+     * <p>The cloud desktop must be in the Stopped state. After the API call succeeds, the state of the cloud desktop changes to Running.</p>
      * 
      * @param request the request parameters of StartDesktops  StartDesktopsRequest
      * @return StartDesktopsResponse
@@ -195,7 +195,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The cloud desktop must be in the Running state. After the API operation is called, the state of the cloud desktop changes to Stopped.</p>
+     * <p>The cloud desktop must be in the Running state. After the API call succeeds, the state of the cloud desktop changes to Stopped.</p>
      * 
      * @param request the request parameters of StopDesktops  StopDesktopsRequest
      * @return StopDesktopsResponse

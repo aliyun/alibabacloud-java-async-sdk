@@ -241,7 +241,7 @@ public class StopDesktopsRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can generate the token on your client and ensure that the token is unique across different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+         * <p>Ensures the idempotence of the request. You can generate the value from your client and make sure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>6ce412a8-399f-49f9-9518-66ee028a****</p>
@@ -265,11 +265,11 @@ public class StopDesktopsRequest extends Request {
         }
 
         /**
-         * <p>The list of cloud desktop IDs. You can specify 1 to 20 IDs.</p>
+         * <p>The IDs of the cloud desktops. You can specify 1 to 20 IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>ecd-7w78ozhjcwa3u****</p>
+         * <p>[&quot;ecd-7w78ozhjcwa3u****&quot;]</p>
          */
         public Builder desktopId(java.util.List<String> desktopId) {
             this.putQueryParameter("DesktopId", desktopId);
@@ -281,10 +281,10 @@ public class StopDesktopsRequest extends Request {
          * <p>Specifies whether to force stop the cloud desktop. Valid values:</p>
          * <ul>
          * <li>true: Force stops the cloud desktop.<blockquote>
-         * <p>Warning: Force stopping is equivalent to a power outage and may result in the loss of data that is not written to the disk in the instance operating system. Proceed with caution.</p>
+         * <p>Warning: Force stopping is equivalent to a power outage and may cause data in the instance operating system that is not written to the disk to be lost. Proceed with caution.</p>
          * </blockquote>
          * </li>
-         * <li>false: Normally shuts down the cloud desktop.</li>
+         * <li>false: Normally stops the cloud desktop.</li>
          * </ul>
          * <p>Default value: false.</p>
          * 
@@ -298,7 +298,7 @@ public class StopDesktopsRequest extends Request {
         }
 
         /**
-         * <p>The logon token.</p>
+         * <p>The logon credential.</p>
          * 
          * <strong>example:</strong>
          * <p>v18101ac6a9e69c66b04a163031680463660b4b216cd758f34b60b9ad6a7c7f7334b83dd8f75eef4209c68f9f1080b****</p>
@@ -310,7 +310,7 @@ public class StopDesktopsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to update the operating system when stopping the cloud desktop.</p>
+         * <p>Specifies whether to update the operating system when stopping the cloud desktops.</p>
          */
         public Builder osUpdate(Boolean osUpdate) {
             this.putQueryParameter("OsUpdate", osUpdate);
@@ -319,7 +319,7 @@ public class StopDesktopsRequest extends Request {
         }
 
         /**
-         * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/196646.html">DescribeRegions</a> operation to query the list of regions supported by Wuying Cloud Desktop.</p>
+         * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/196646.html">DescribeRegions</a> operation to query the regions supported by Elastic Desktop Service.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -344,7 +344,7 @@ public class StopDesktopsRequest extends Request {
         }
 
         /**
-         * <p>The logon token.</p>
+         * <p>The logon credential.</p>
          * 
          * <strong>example:</strong>
          * <p>04b7b80a0b020715c5c1b4175fc4771698****9e2a759557a4624665fd53ae40</p>

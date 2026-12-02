@@ -67,7 +67,7 @@ public class DescribeOfficeSitesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The office networks.</p>
+         * <p>The collection of office network information.</p>
          */
         public Builder officeSites(java.util.List<OfficeSites> officeSites) {
             this.officeSites = officeSites;
@@ -75,7 +75,7 @@ public class DescribeOfficeSitesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1CBAFFAB-B697-4049-A9B1-67E1FC5F****</p>
@@ -236,7 +236,7 @@ public class DescribeOfficeSitesResponseBody extends TeaModel {
              * <p>biztype</p>
              * 
              * <strong>example:</strong>
-             * <p>ENTERPRISE</p>
+             * <p>1</p>
              */
             public Builder bizType(Integer bizType) {
                 this.bizType = bizType;
@@ -244,9 +244,9 @@ public class DescribeOfficeSitesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The allowed connection types for accessing the office network.</p>
+             * <p>The access method allowed when connecting to the office network.</p>
              * <blockquote>
-             * <p>The VPC connection type depends on the Alibaba Cloud PrivateLink service, which incurs no fee. When this parameter is set to VPC or Any, the system automatically enables the PrivateLink service for you.</p>
+             * <p>The VPC connection method relies on the Alibaba Cloud PrivateLink service, which is free of charge. If this parameter is set to VPC or Any, the system automatically activates the PrivateLink service for you.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -258,7 +258,7 @@ public class DescribeOfficeSitesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoint used when connecting to cloud desktops through a VPC.</p>
+             * <p>The endpoint used when connecting to cloud desktops over a VPC.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://ep-bp1s2vmbj55r5rzc****.epsrv-bp1pcfhpwvlpny01****.cn-hangzhou.privatelink.aliyuncs.com">http://ep-bp1s2vmbj55r5rzc****.epsrv-bp1pcfhpwvlpny01****.cn-hangzhou.privatelink.aliyuncs.com</a></p>
@@ -269,7 +269,7 @@ public class DescribeOfficeSitesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Office network ID.</p>
+             * <p>The ID of the office network.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou+dir-363353****</p>
@@ -280,7 +280,7 @@ public class DescribeOfficeSitesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of account system used by the office network.</p>
+             * <p>The account system type of the office network.</p>
              * 
              * <strong>example:</strong>
              * <p>SIMPLE</p>
@@ -291,7 +291,7 @@ public class DescribeOfficeSitesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>User Account BID.</p>
+             * <p>The BID of the user account.</p>
              * 
              * <strong>example:</strong>
              * <p>268****</p>
@@ -302,7 +302,7 @@ public class DescribeOfficeSitesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>SSO connection.</p>
+             * <p>The SSO connection.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://eds-cn-shanghai-67">https://eds-cn-shanghai-67</a>****</p>

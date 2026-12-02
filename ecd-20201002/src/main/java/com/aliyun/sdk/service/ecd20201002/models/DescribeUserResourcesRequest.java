@@ -454,7 +454,7 @@ public class DescribeUserResourcesRequest extends Request {
         } 
 
         /**
-         * <p>The access type. If this parameter is not specified, both types are displayed.</p>
+         * <p>The access type. If you do not specify this parameter, both access types are displayed.</p>
          * 
          * <strong>example:</strong>
          * <p>INTERNET</p>
@@ -466,10 +466,7 @@ public class DescribeUserResourcesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to refresh immediately.</p>
-         * <blockquote>
-         * <p>To ensure the response speed of the operation, set this parameter to false.</p>
-         * </blockquote>
+         * <p>Specifies whether to refresh immediately. To ensure the response speed of the operation, set this parameter to false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -481,7 +478,7 @@ public class DescribeUserResourcesRequest extends Request {
         }
 
         /**
-         * <p>The level-2 resource category.</p>
+         * <p>The level-2 category of the resource.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -493,7 +490,7 @@ public class DescribeUserResourcesRequest extends Request {
         }
 
         /**
-         * <p>The level-1 resource category.</p>
+         * <p>The level-1 category of the resource.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -542,7 +539,7 @@ public class DescribeUserResourcesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable dual-center forwarding. Set this parameter to false.</p>
+         * <p>Specifies whether dual-center forwarding is enabled. Set this parameter to <code>false</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -566,7 +563,7 @@ public class DescribeUserResourcesRequest extends Request {
         }
 
         /**
-         * <p>The region ID for logon, which is used in office network ID logon scenarios. This parameter is not required for organization ID logon scenarios.</p>
+         * <p>The region ID for logon. This parameter is used in office network ID logon scenarios. You do not need to specify this parameter in organization ID logon scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -578,8 +575,7 @@ public class DescribeUserResourcesRequest extends Request {
         }
 
         /**
-         * <p>The logon token.
-         * You can obtain the token by calling the GetLoginToken operation to log on, or by calling the RefreshLoginToken operation to refresh the token after logon. Response parameter: LoginToken.</p>
+         * <p>The logon credential. You can obtain it by calling the GetLoginToken operation to log on, or by calling the RefreshLoginToken operation after logon. Response parameter: LoginToken.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -592,7 +588,7 @@ public class DescribeUserResourcesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page in a paging query. Default value: 500.</p>
+         * <p>The number of entries per page for paging in a paged query. Default value: 500.</p>
          * 
          * <strong>example:</strong>
          * <p>500</p>
@@ -625,7 +621,7 @@ public class DescribeUserResourcesRequest extends Request {
         }
 
         /**
-         * <p>The sort field. If this parameter is not specified, the resources are sorted in descending order of creation time.</p>
+         * <p>The field used for sorting. If you do not specify this parameter, the resources are sorted in descending order of creation time.</p>
          * 
          * <strong>example:</strong>
          * <p>AssignTime</p>
@@ -637,7 +633,7 @@ public class DescribeUserResourcesRequest extends Request {
         }
 
         /**
-         * <p>The list of product types. If this parameter is left empty, all product types are queried.</p>
+         * <p>The list of product types. If you leave this parameter empty, all product types are queried.</p>
          */
         public Builder productTypes(java.util.List<String> productTypes) {
             this.putQueryParameter("ProductTypes", productTypes);
@@ -646,7 +642,7 @@ public class DescribeUserResourcesRequest extends Request {
         }
 
         /**
-         * <p>The protocol type. This parameter is only used to filter cloud computers.</p>
+         * <p>The protocol type. This parameter is used only to filter cloud computers.</p>
          * 
          * <strong>example:</strong>
          * <p>ASP</p>
@@ -658,7 +654,7 @@ public class DescribeUserResourcesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to query cloud desktop package information. Default value: true.</p>
+         * <p>Specifies whether to query the package information of cloud desktops. Default value: true.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -670,7 +666,7 @@ public class DescribeUserResourcesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to query the scheduled task information of the cloud computer. Default value: true.</p>
+         * <p>Specifies whether to query the timer information of cloud desktops. Default value: true.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -706,7 +702,7 @@ public class DescribeUserResourcesRequest extends Request {
         }
 
         /**
-         * <p>The list of resource IDs. You can specify 0 to 100 IDs.</p>
+         * <p>The list of resource IDs. You can specify 0 to 100 resource IDs.</p>
          */
         public Builder resourceIds(java.util.List<String> resourceIds) {
             this.putQueryParameter("ResourceIds", resourceIds);
@@ -715,7 +711,7 @@ public class DescribeUserResourcesRequest extends Request {
         }
 
         /**
-         * <p>The resource name. Fuzzy search is supported.</p>
+         * <p>The name of the resource. Fuzzy search is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>testName</p>
@@ -727,7 +723,7 @@ public class DescribeUserResourcesRequest extends Request {
         }
 
         /**
-         * <p>The list of resource types. If this parameter is left empty, all resource types are queried.</p>
+         * <p>The list of resource types. If you leave this parameter empty, all resource types are queried.</p>
          */
         public Builder resourceTypes(java.util.List<String> resourceTypes) {
             this.putQueryParameter("ResourceTypes", resourceTypes);
@@ -760,7 +756,7 @@ public class DescribeUserResourcesRequest extends Request {
         }
 
         /**
-         * <p>The session ID. You can obtain the ID by calling the GetLoginToken operation.</p>
+         * <p>The session ID. You can obtain it by calling the GetLoginToken operation.</p>
          * 
          * <strong>example:</strong>
          * <p>cd45e873-650d-4d70-acb9-f996187a****</p>
@@ -772,7 +768,7 @@ public class DescribeUserResourcesRequest extends Request {
         }
 
         /**
-         * <p>The sort order.</p>
+         * <p>The sorting order.</p>
          * 
          * <strong>example:</strong>
          * <p>ASC</p>

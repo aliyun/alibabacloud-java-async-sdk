@@ -329,8 +329,8 @@ public class GetLoginTokenResponseBody extends TeaModel {
         /**
          * <p>The email address of the user. This parameter is returned along with LoginToken after logon.    </p>
          * <ul>
-         * <li>For a convenience user, the email address specified when the convenience user was created is returned.</li>
-         * <li>For an AD user, the email address is returned in the following format: Username@AD domain name.</li>
+         * <li>If the user is a convenience user, the email address specified when the convenience user was created is returned.</li>
+         * <li>If the user is an AD user, the email address is returned in the following format: <code>username@AD domain name</code>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -342,7 +342,7 @@ public class GetLoginTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The username of the convenience account or AD user.</p>
+         * <p>The username of the convenience account or AD account.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -354,7 +354,7 @@ public class GetLoginTokenResponseBody extends TeaModel {
 
         /**
          * <blockquote>
-         * <p>Internal private field. Not available for external use.</p>
+         * <p>Internal dedicated field. Not available for public use.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -366,7 +366,7 @@ public class GetLoginTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token used to keep the user logged on. After a successful logon and if the user enables the keep-logged-on option, the API returns KeepAliveToken. If the keep-logged-on option is not enabled, an empty value is returned.</p>
+         * <p>The token used to keep the user logged on. After a successful logon and if the user enables the keep-logged-on option, the API returns <code>KeepAliveToken</code>. If the keep-logged-on option is not enabled, an empty value is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>006YwvYMsesWWsDBZnVB+Wq9AvJDVIqOY3YCktvtb7+KxMb3ClnNlV8+l/knhZYrXUmeP06IzkjF+IgcZ3vZKOyMprDyFHjCy1r27FRE/U7+geWCl8iQ+yF8GaCRHfJEkC2+ROs93HkT4tfHxyY1J8W7O7ZQGUC/cdCvm+cCP6FIy73IUuPuVR6PcKYXIpEZPW</p>
@@ -399,9 +399,9 @@ public class GetLoginTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The expected next stage. For example, if the administrator enables MFA authentication in the Elastic Desktop Service console, this parameter returns <code>MFAVerify</code> after the username and password authentication succeeds (that is, after the <code>ADPassword</code> stage). This indicates that MFA authentication is required.</p>
+         * <p>The expected next stage. For example, if the administrator enables MFA authentication in the Elastic Desktop Service console, after the username and password authentication is passed (after the <code>ADPassword</code> stage), this parameter returns <code>MFAVerify</code>, indicating that MFA authentication is required.</p>
          * <blockquote>
-         * <p>For more information about each authentication stage, see the metric description of the <code>CurrentStage</code> request parameter.</p>
+         * <p>For more information about each authentication stage, see the metric description of the <code>CurrentStage</code> request parameter in this operation.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -424,7 +424,7 @@ public class GetLoginTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the workspace.</p>
+         * <p>The ID of the office network.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou+dir-885351****</p>
@@ -435,7 +435,7 @@ public class GetLoginTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the workspace.</p>
+         * <p>The name of the office network.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -447,7 +447,7 @@ public class GetLoginTokenResponseBody extends TeaModel {
 
         /**
          * <blockquote>
-         * <p>Internal private field. Not available for external use.</p>
+         * <p>Internal dedicated field. Not available for public use.</p>
          * </blockquote>
          */
         public Builder passwordStrategy(PasswordStrategy passwordStrategy) {
@@ -468,8 +468,11 @@ public class GetLoginTokenResponseBody extends TeaModel {
 
         /**
          * <blockquote>
-         * <p>Internal private field. Not available for external use.</p>
+         * <p>Internal dedicated field. Not available for public use.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;dingUserName&quot;:&quot;SampleUser&quot;,&quot;role&quot;:&quot;student&quot;}</p>
          */
         public Builder props(java.util.Map<String, String> props) {
             this.props = props;
@@ -477,9 +480,9 @@ public class GetLoginTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The QR code of the secret key used to attach a virtual MFA device. Uses Base64 encoding. This parameter can be empty and is used in the <code>MFABind</code> stage.</p>
+         * <p>The QR code of the secret key used when attaching a virtual MFA device. Base64 encoding is used. This parameter can be empty and is used in the <code>MFABind</code> stage.</p>
          * <blockquote>
-         * <p>For more information about each authentication stage, see the metric description of the <code>CurrentStage</code> request parameter.</p>
+         * <p>For more information about each authentication stage, see the metric description of the <code>CurrentStage</code> request parameter in this operation.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -492,7 +495,7 @@ public class GetLoginTokenResponseBody extends TeaModel {
 
         /**
          * <blockquote>
-         * <p>Internal private field. Not available for external use.</p>
+         * <p>Internal dedicated field. Not available for public use.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -515,7 +518,7 @@ public class GetLoginTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The logon risk identification information.</p>
+         * <p>The information related to logon risk identification.</p>
          */
         public Builder riskVerifyInfo(RiskVerifyInfo riskVerifyInfo) {
             this.riskVerifyInfo = riskVerifyInfo;
@@ -523,9 +526,9 @@ public class GetLoginTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The secret key used to attach a virtual MFA device. Used in the <code>MFABind</code> stage.</p>
+         * <p>The secret key used when attaching a virtual MFA device. This parameter is used in the <code>MFABind</code> stage.</p>
          * <blockquote>
-         * <p>For more information about each authentication stage, see the metric description of the <code>CurrentStage</code> request parameter.</p>
+         * <p>For more information about each authentication stage, see the metric description of the <code>CurrentStage</code> request parameter in this operation.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -537,9 +540,9 @@ public class GetLoginTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The session ID. This parameter is returned only when <code>GetLoginToken</code> is invoked for the first time in the same session. If multiple authentication steps are required, you must pass this parameter in subsequent stages.</p>
+         * <p>The session ID. This parameter is returned only when <code>GetLoginToken</code> is invoked for the first time in the same session. If multiple authentications are required, you must pass this parameter in subsequent stages.</p>
          * <blockquote>
-         * <p>For more information about each authentication stage, see the metric description of the <code>CurrentStage</code> request parameter.</p>
+         * <p>For more information about each authentication stage, see the metric description of the <code>CurrentStage</code> request parameter in this operation.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -563,7 +566,7 @@ public class GetLoginTokenResponseBody extends TeaModel {
 
         /**
          * <blockquote>
-         * <p>Internal private field. Not available for external use.</p>
+         * <p>Internal dedicated field. Not available for public use.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -642,7 +645,7 @@ public class GetLoginTokenResponseBody extends TeaModel {
 
             /**
              * <blockquote>
-             * <p>Internal private field. Not available for external use.</p>
+             * <p>Internal dedicated field. Not available for public use.</p>
              * </blockquote>
              */
             public Builder tenantAlternativeChars(java.util.List<String> tenantAlternativeChars) {
@@ -652,7 +655,7 @@ public class GetLoginTokenResponseBody extends TeaModel {
 
             /**
              * <blockquote>
-             * <p>Internal private field. Not available for external use.</p>
+             * <p>Internal dedicated field. Not available for public use.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>

@@ -348,10 +348,10 @@ public class GetConnectionTicketRequest extends Request {
         }
 
         /**
-         * <p>This parameter allows you to configure a custom user-mode application. After the credentials are successfully obtained, the application is automatically executed.</p>
+         * <p>This parameter is used to configure a custom user-mode application. After the credentials are obtained, the application is automatically executed.</p>
          * <ul>
-         * <li>appPath: String. The path to the application executable file. Example: <code>&quot;C:\\Program Files (x86)\\000\\000.exe&quot;</code>. Note that you must use double backslashes (\) as path separators.</li>
-         * <li>appParameter: String. The startup parameters for the application. Example: <code>&quot;meetingid 000 meetingname aaa&quot;</code>. Note that parameters are separated by spaces.</li>
+         * <li>appPath: the path to the application executable file. Data type: String. Example: <code>&quot;C:\Program Files (x86)\000\000.exe&quot;</code>. Note that you must use double backslashes () as path separators.</li>
+         * <li>appParameter: the startup parameters of the application. Data type: String. Example: <code>&quot;meetingid 000 meetingname aaa&quot;</code>. Note that parameters are separated by spaces.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -362,7 +362,7 @@ public class GetConnectionTicketRequest extends Request {
          *                         &quot;sessionName&quot;: &quot;&quot;,
          *                         &quot;appList&quot;: [
          *                               {
-         *                                     &quot;appPath&quot;: &quot;C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe&quot;,
+         *                                     &quot;appPath&quot;: &quot;C:\Program Files\Google\Chrome\Application\chrome.exe&quot;,
          *                                     &quot;appParameter&quot;: &quot;<a href="http://www.example.com">www.example.com</a> <a href="http://www.example1.com">www.example1.com</a>&quot;
          *                               }
          *                         ]
@@ -412,7 +412,7 @@ public class GetConnectionTicketRequest extends Request {
         }
 
         /**
-         * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/196646.html">DescribeRegions</a> operation to query the list of regions supported by Elastic Desktop Service.</p>
+         * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/196646.html">DescribeRegions</a> operation to query the regions supported by Elastic Desktop Service.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
