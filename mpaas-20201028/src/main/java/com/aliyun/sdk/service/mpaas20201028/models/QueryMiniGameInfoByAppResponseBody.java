@@ -479,8 +479,14 @@ public class QueryMiniGameInfoByAppResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("MiniProgramName")
         private String miniProgramName;
 
+        @com.aliyun.core.annotation.NameInMap("MonetizationType")
+        private String monetizationType;
+
         @com.aliyun.core.annotation.NameInMap("Slogan")
         private String slogan;
+
+        @com.aliyun.core.annotation.NameInMap("SubType")
+        private String subType;
 
         @com.aliyun.core.annotation.NameInMap("UserProfileData")
         private UserProfileData userProfileData;
@@ -501,7 +507,9 @@ public class QueryMiniGameInfoByAppResponseBody extends TeaModel {
             this.miniProgramCode = builder.miniProgramCode;
             this.miniProgramId = builder.miniProgramId;
             this.miniProgramName = builder.miniProgramName;
+            this.monetizationType = builder.monetizationType;
             this.slogan = builder.slogan;
+            this.subType = builder.subType;
             this.userProfileData = builder.userProfileData;
             this.version = builder.version;
         }
@@ -599,10 +607,24 @@ public class QueryMiniGameInfoByAppResponseBody extends TeaModel {
         }
 
         /**
+         * @return monetizationType
+         */
+        public String getMonetizationType() {
+            return this.monetizationType;
+        }
+
+        /**
          * @return slogan
          */
         public String getSlogan() {
             return this.slogan;
+        }
+
+        /**
+         * @return subType
+         */
+        public String getSubType() {
+            return this.subType;
         }
 
         /**
@@ -632,7 +654,9 @@ public class QueryMiniGameInfoByAppResponseBody extends TeaModel {
             private String miniProgramCode; 
             private Long miniProgramId; 
             private String miniProgramName; 
+            private String monetizationType; 
             private String slogan; 
+            private String subType; 
             private UserProfileData userProfileData; 
             private String version; 
 
@@ -652,7 +676,9 @@ public class QueryMiniGameInfoByAppResponseBody extends TeaModel {
                 this.miniProgramCode = model.miniProgramCode;
                 this.miniProgramId = model.miniProgramId;
                 this.miniProgramName = model.miniProgramName;
+                this.monetizationType = model.monetizationType;
                 this.slogan = model.slogan;
+                this.subType = model.subType;
                 this.userProfileData = model.userProfileData;
                 this.version = model.version;
             } 
@@ -754,10 +780,26 @@ public class QueryMiniGameInfoByAppResponseBody extends TeaModel {
             }
 
             /**
+             * MonetizationType.
+             */
+            public Builder monetizationType(String monetizationType) {
+                this.monetizationType = monetizationType;
+                return this;
+            }
+
+            /**
              * Slogan.
              */
             public Builder slogan(String slogan) {
                 this.slogan = slogan;
+                return this;
+            }
+
+            /**
+             * SubType.
+             */
+            public Builder subType(String subType) {
+                this.subType = subType;
                 return this;
             }
 
