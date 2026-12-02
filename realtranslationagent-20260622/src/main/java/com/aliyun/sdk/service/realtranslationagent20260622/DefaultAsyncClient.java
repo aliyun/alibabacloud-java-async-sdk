@@ -42,6 +42,14 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p><em>Billing description</em>*
+     * After the task is successfully canceled, the Credits frozen for this translation task will be fully refunded to your account.
+     * <strong>Before you begin</strong></p>
+     * <ul>
+     * <li>This operation only supports canceling translation tasks that are in the processing state. Tasks that are completed or failed cannot be canceled.</li>
+     * </ul>
+     * 
      * @param request the request parameters of CancelTranslationTask  CancelTranslationTaskRequest
      * @return CancelTranslationTaskResponse
      */
@@ -132,6 +140,19 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p><em>Billing</em>*
+     * This operation consumes credits. Before you submit a translation task, make sure that your account has a sufficient credit balance. After you call <code>UploadTranslationFile</code>, you can check the <code>CreditsAvailable</code> field in the response to confirm whether the current balance meets the requirements of the translation task. For specific billing details, refer to the <code>CreditBreakdown</code> field.
+     * <strong>Task submission</strong></p>
+     * <ul>
+     * <li>To submit a new translation task, specify the <code>TaskId</code> returned by the <code>UploadTranslationFile</code> operation.</li>
+     * <li>To resubmit a historical task, specify the ID of a previously submitted translation task, which is <code>BaseTaskId</code>.</li>
+     * <li>You must specify either <code>TaskId</code> or <code>BaseTaskId</code>, but not both.
+     * <strong>Precautions</strong></li>
+     * <li>The <code>Style</code> parameter takes effect only when the file to be translated is a PPT file. Specifying this parameter for files in other formats has no effect.</li>
+     * <li>For a new task, you can obtain the list of available fonts from the <code>Fonts</code> field in the response of <code>UploadTranslationFile</code>. For a resubmitted historical task, you can obtain the list of available fonts by calling the <code>GetTranslationTask</code> operation.</li>
+     * </ul>
+     * 
      * @param request the request parameters of SubmitTranslationTask  SubmitTranslationTaskRequest
      * @return SubmitTranslationTaskResponse
      */

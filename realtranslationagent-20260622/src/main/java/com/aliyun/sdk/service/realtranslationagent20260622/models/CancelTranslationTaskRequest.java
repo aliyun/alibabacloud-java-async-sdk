@@ -74,7 +74,10 @@ public class CancelTranslationTaskRequest extends Request {
         } 
 
         /**
-         * APIKey.
+         * <p>The API key, the identity of member accounts. You can obtain it from the RuiYiBao console.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sk-5****7</p>
          */
         public Builder APIKey(String APIKey) {
             this.putQueryParameter("APIKey", APIKey);
@@ -83,6 +86,11 @@ public class CancelTranslationTaskRequest extends Request {
         }
 
         /**
+         * <p>The task ID.</p>
+         * <ul>
+         * <li>The TaskId is returned after a task is submitted by calling SubmitTranslationTask.</li>
+         * <li>Only running tasks can be canceled.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

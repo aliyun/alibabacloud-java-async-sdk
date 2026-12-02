@@ -186,7 +186,10 @@ public class ListTranslationTasksRequest extends Request {
         } 
 
         /**
-         * APIKey.
+         * <p>The API key that identifies the identity of member accounts. You can obtain it from the RuiYiBao console.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sk-1***s</p>
          */
         public Builder APIKey(String APIKey) {
             this.putQueryParameter("APIKey", APIKey);
@@ -195,7 +198,13 @@ public class ListTranslationTasksRequest extends Request {
         }
 
         /**
-         * EndTime.
+         * <p>The end time of the task.</p>
+         * <ul>
+         * <li>Format: YYYY-MM-dd HH:mm:ss.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-06-27 00:00:00</p>
          */
         public Builder endTime(String endTime) {
             this.putQueryParameter("EndTime", endTime);
@@ -204,7 +213,12 @@ public class ListTranslationTasksRequest extends Request {
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of results to return per request when using the NextToken-based pagination.</p>
+         * <p>Valid values: 1 to 100.</p>
+         * <p>Default value: 10.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -213,7 +227,10 @@ public class ListTranslationTasksRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The pagination token.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AAAAAV3MpHK1AP0pfERHZN5pu6lkCoZlXVoygoU1omMcKBVc</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -222,7 +239,10 @@ public class ListTranslationTasksRequest extends Request {
         }
 
         /**
-         * OriginalFileName.
+         * <p>The name of the source file.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>translated_a_file.pptx</p>
          */
         public Builder originalFileName(String originalFileName) {
             this.putQueryParameter("OriginalFileName", originalFileName);
@@ -231,7 +251,10 @@ public class ListTranslationTasksRequest extends Request {
         }
 
         /**
-         * SourceLanguage.
+         * <p>The language of the source file.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder sourceLanguage(String sourceLanguage) {
             this.putQueryParameter("SourceLanguage", sourceLanguage);
@@ -240,7 +263,13 @@ public class ListTranslationTasksRequest extends Request {
         }
 
         /**
-         * StartTime.
+         * <p>The start time of the task.</p>
+         * <ul>
+         * <li>Format: YYYY-MM-dd HH:mm:ss.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-06-26 00:00:00</p>
          */
         public Builder startTime(String startTime) {
             this.putQueryParameter("StartTime", startTime);
@@ -249,7 +278,18 @@ public class ListTranslationTasksRequest extends Request {
         }
 
         /**
-         * Status.
+         * <p>The task status. Valid values:</p>
+         * <ul>
+         * <li>CANCELLED: Cancelled.</li>
+         * <li>COMPLETED: Completed.</li>
+         * <li>FAILED: Failed.</li>
+         * <li>PROCESSING: Processing.</li>
+         * <li>PENDING: Pending.</li>
+         * <li>ANALYZED: Analyzed.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>PROCESSING</p>
          */
         public Builder status(String status) {
             this.putQueryParameter("Status", status);
@@ -258,7 +298,10 @@ public class ListTranslationTasksRequest extends Request {
         }
 
         /**
-         * TargetLanguage.
+         * <p>The target language.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>en</p>
          */
         public Builder targetLanguage(String targetLanguage) {
             this.putQueryParameter("TargetLanguage", targetLanguage);
@@ -267,7 +310,10 @@ public class ListTranslationTasksRequest extends Request {
         }
 
         /**
-         * TaskId.
+         * <p>The translation task ID, which is the TaskId obtained from UploadTranslationFile.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>f9c35b0453b</p>
          */
         public Builder taskId(String taskId) {
             this.putQueryParameter("TaskId", taskId);

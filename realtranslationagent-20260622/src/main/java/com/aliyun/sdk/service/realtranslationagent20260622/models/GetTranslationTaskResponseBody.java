@@ -106,7 +106,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * Code.
+         * <p>The return code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -114,7 +117,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         }
 
         /**
-         * Data.
+         * <p>The business data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -122,7 +125,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The return message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -130,7 +136,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>EDD51FD8-93E0-5161-BCA6-38A8393F26D9</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +147,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>True</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -243,7 +255,13 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * SecurityLevel.
+             * <p>The security level.</p>
+             * <ul>
+             * <li>public: Standard confidentiality.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>public</p>
              */
             public Builder securityLevel(String securityLevel) {
                 this.securityLevel = securityLevel;
@@ -251,7 +269,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * SourceLanguage.
+             * <p>The source file language.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>zh</p>
              */
             public Builder sourceLanguage(String sourceLanguage) {
                 this.sourceLanguage = sourceLanguage;
@@ -259,7 +280,14 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * Style.
+             * <p>The translation style. This parameter takes effect only when the translation file is a PPT file.</p>
+             * <ul>
+             * <li>normal: Standard. The original information is fully preserved.</li>
+             * <li>minimal: More concise information with a more visually appealing layout.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>minimal</p>
              */
             public Builder style(String style) {
                 this.style = style;
@@ -267,7 +295,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * TargetLanguage.
+             * <p>The target language.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>en</p>
              */
             public Builder targetLanguage(String targetLanguage) {
                 this.targetLanguage = targetLanguage;
@@ -275,7 +306,13 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * Template.
+             * <p>The translation template.</p>
+             * <ul>
+             * <li>common: General-purpose.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>common</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -342,7 +379,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * SourceTerm.
+             * <p>The source term.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>puppy</p>
              */
             public Builder sourceTerm(String sourceTerm) {
                 this.sourceTerm = sourceTerm;
@@ -350,7 +390,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * TargetTerm.
+             * <p>The translated term.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>dog</p>
              */
             public Builder targetTerm(String targetTerm) {
                 this.targetTerm = targetTerm;
@@ -664,7 +707,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * BaseTaskId.
+             * <p>The translation task ID of a previously submitted task. This parameter is passed in when resubmitting a translation task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>f9c35b0453b</p>
              */
             public Builder baseTaskId(String baseTaskId) {
                 this.baseTaskId = baseTaskId;
@@ -672,7 +718,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * Config.
+             * <p>The translation configuration.</p>
              */
             public Builder config(Config config) {
                 this.config = config;
@@ -680,7 +726,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * CostCredits.
+             * <p>The credits consumed by this task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2.5510</p>
              */
             public Builder costCredits(Double costCredits) {
                 this.costCredits = costCredits;
@@ -688,7 +737,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * CostTime.
+             * <p>The time consumed, in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>43</p>
              */
             public Builder costTime(Long costTime) {
                 this.costTime = costTime;
@@ -696,7 +748,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * ErrorMessage.
+             * <p>The error message when the task fails.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>error</p>
              */
             public Builder errorMessage(String errorMessage) {
                 this.errorMessage = errorMessage;
@@ -704,7 +759,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * EstimatedCostCredits.
+             * <p>The estimated credits to be consumed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2.5510</p>
              */
             public Builder estimatedCostCredits(Double estimatedCostCredits) {
                 this.estimatedCostCredits = estimatedCostCredits;
@@ -712,7 +770,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * EstimatedTime.
+             * <p>The estimated translation time, in <strong>seconds</strong>.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>40000</p>
              */
             public Builder estimatedTime(Long estimatedTime) {
                 this.estimatedTime = estimatedTime;
@@ -720,7 +781,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * ExtractedTerms.
+             * <p>The terms used in this task.</p>
              */
             public Builder extractedTerms(java.util.List<ExtractedTerms> extractedTerms) {
                 this.extractedTerms = extractedTerms;
@@ -728,7 +789,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * FileFormat.
+             * <p>The parsed file format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PPTX</p>
              */
             public Builder fileFormat(String fileFormat) {
                 this.fileFormat = fileFormat;
@@ -736,7 +800,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * FileName.
+             * <p>The file name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>translated_a_file.pptx</p>
              */
             public Builder fileName(String fileName) {
                 this.fileName = fileName;
@@ -744,7 +811,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * FinishedAt.
+             * <p>The task completion time, expressed as a 13-digit timestamp.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1774147442</p>
              */
             public Builder finishedAt(String finishedAt) {
                 this.finishedAt = finishedAt;
@@ -752,7 +822,36 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * Fonts.
+             * <p>The languages that support font modification and the corresponding font lists. The key of the map identifies the language type. Currently supported languages include English, French, Indonesian, and Japanese.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{
+             *     &quot;default&quot;: [
+             *         &quot;Arial&quot;,
+             *         &quot;Calibri&quot;,
+             *         &quot;Times New Roman&quot;
+             *     ],
+             *     &quot;ja&quot;: [
+             *         &quot;MS Mincho&quot;,
+             *         &quot;Yu Mincho&quot;,
+             *         &quot;Meiryo&quot;
+             *     ],
+             *     &quot;en&quot;: [
+             *         &quot;Times New Roman&quot;,
+             *         &quot;Calibri&quot;,
+             *         &quot;Arial&quot;
+             *     ],
+             *     &quot;id&quot;: [
+             *         &quot;Arial&quot;,
+             *         &quot;Calibri&quot;,
+             *         &quot;Times New Roman&quot;
+             *     ],
+             *     &quot;fr&quot;: [
+             *         &quot;Calibri&quot;,
+             *         &quot;Arial&quot;,
+             *         &quot;Marianne&quot;
+             *     ]
+             * }</p>
              */
             public Builder fonts(java.util.Map<String, java.util.List<String>> fonts) {
                 this.fonts = fonts;
@@ -760,7 +859,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * OrgId.
+             * <p>The organization ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>org_e5b74*****9c94209</p>
              */
             public Builder orgId(String orgId) {
                 this.orgId = orgId;
@@ -768,7 +870,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * OriginalFileName.
+             * <p>The source file address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>translated_a_file.pptx</p>
              */
             public Builder originalFileName(String originalFileName) {
                 this.originalFileName = originalFileName;
@@ -776,7 +881,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * PageCount.
+             * <p>The page count of the uploaded file.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder pageCount(Long pageCount) {
                 this.pageCount = pageCount;
@@ -784,7 +892,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * Progress.
+             * <p>The progress, expressed as a percentage number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>90</p>
              */
             public Builder progress(Integer progress) {
                 this.progress = progress;
@@ -792,7 +903,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The task status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PROCESSING</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -800,7 +914,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * TaskId.
+             * <p>The translation task ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>f9c35b0453b</p>
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;
@@ -808,7 +925,13 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * TaskType.
+             * <p>The task type.</p>
+             * <ul>
+             * <li>DOCUMENT: Document type.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>DOCUMENT</p>
              */
             public Builder taskType(String taskType) {
                 this.taskType = taskType;
@@ -816,7 +939,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * WordCount.
+             * <p>The word count of the uploaded document.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1600</p>
              */
             public Builder wordCount(Long wordCount) {
                 this.wordCount = wordCount;
@@ -824,7 +950,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * WorkSpaceId.
+             * <p>The workspace ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>c2b898f******c985c</p>
              */
             public Builder workSpaceId(String workSpaceId) {
                 this.workSpaceId = workSpaceId;

@@ -74,7 +74,10 @@ public class GetOriginalFileUrlRequest extends Request {
         } 
 
         /**
-         * APIKey.
+         * <p>The API key that identifies a member account. You can obtain it from the Ruiyi Bao console.</p>
+         * 
+         * <strong>example:</strong>
+         * <hr>
          */
         public Builder APIKey(String APIKey) {
             this.putQueryParameter("APIKey", APIKey);
@@ -83,6 +86,10 @@ public class GetOriginalFileUrlRequest extends Request {
         }
 
         /**
+         * <p>The task ID.</p>
+         * <ul>
+         * <li>The TaskId is returned after a task is submitted by calling SubmitTranslationTask.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

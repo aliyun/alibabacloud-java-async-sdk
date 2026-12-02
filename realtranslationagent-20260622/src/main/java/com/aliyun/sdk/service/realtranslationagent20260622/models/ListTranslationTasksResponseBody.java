@@ -106,7 +106,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         } 
 
         /**
-         * Code.
+         * <p>The return code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -114,7 +117,7 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         }
 
         /**
-         * Data.
+         * <p>The business data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -122,7 +125,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The return message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -130,7 +136,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>50ABF118-2F9D-51DF-B1FB-1E389817DC47</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +147,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>True</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -464,7 +476,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * CompleteTime.
+             * <p>The task completion time, in 13-digit timestamp format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1782459562000</p>
              */
             public Builder completeTime(String completeTime) {
                 this.completeTime = completeTime;
@@ -472,7 +487,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * CostCredits.
+             * <p>The credits consumed by this task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>81.2992</p>
              */
             public Builder costCredits(Double costCredits) {
                 this.costCredits = costCredits;
@@ -480,7 +498,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * CostTime.
+             * <p>The time consumed, in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>196</p>
              */
             public Builder costTime(Long costTime) {
                 this.costTime = costTime;
@@ -488,7 +509,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * Creator.
+             * <p>The creator ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>acc_93****c936</p>
              */
             public Builder creator(String creator) {
                 this.creator = creator;
@@ -496,7 +520,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * CreatorName.
+             * <p>The creator name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="mailto:tes_account@test.com">tes_account@test.com</a></p>
              */
             public Builder creatorName(String creatorName) {
                 this.creatorName = creatorName;
@@ -504,7 +531,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * ErrorMessage.
+             * <p>The error message when the task fails.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>device offline</p>
              */
             public Builder errorMessage(String errorMessage) {
                 this.errorMessage = errorMessage;
@@ -512,7 +542,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * FileFormat.
+             * <p>The parsed file format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PPTX</p>
              */
             public Builder fileFormat(String fileFormat) {
                 this.fileFormat = fileFormat;
@@ -520,7 +553,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * FileName.
+             * <p>The file name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>translated_a_file.pptx</p>
              */
             public Builder fileName(String fileName) {
                 this.fileName = fileName;
@@ -528,7 +564,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * GmtCreate.
+             * <p>The task creation time, in 13-digit timestamp format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1782459562000</p>
              */
             public Builder gmtCreate(String gmtCreate) {
                 this.gmtCreate = gmtCreate;
@@ -536,7 +575,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * OrgId.
+             * <p>The organization ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>org_c6******cdc2ce7</p>
              */
             public Builder orgId(String orgId) {
                 this.orgId = orgId;
@@ -544,7 +586,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * OriginalFileName.
+             * <p>The source file address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>translated_a_file.pptx</p>
              */
             public Builder originalFileName(String originalFileName) {
                 this.originalFileName = originalFileName;
@@ -552,7 +597,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * PageCount.
+             * <p>The page count of the uploaded file.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>21</p>
              */
             public Builder pageCount(Long pageCount) {
                 this.pageCount = pageCount;
@@ -560,7 +608,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * Progress.
+             * <p>The task progress.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>61</p>
              */
             public Builder progress(Integer progress) {
                 this.progress = progress;
@@ -568,7 +619,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * SourceLanguage.
+             * <p>The language of the source file.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>zh</p>
              */
             public Builder sourceLanguage(String sourceLanguage) {
                 this.sourceLanguage = sourceLanguage;
@@ -576,7 +630,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * StartTime.
+             * <p>The task start time, in 13-digit timestamp format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1782459562000</p>
              */
             public Builder startTime(String startTime) {
                 this.startTime = startTime;
@@ -584,7 +641,18 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The task status. Valid values:</p>
+             * <ul>
+             * <li>CANCELLED: Cancelled.</li>
+             * <li>COMPLETED: Completed.</li>
+             * <li>FAILED: Failed.</li>
+             * <li>PROCESSING: Processing.</li>
+             * <li>PENDING: Pending.</li>
+             * <li>ANALYZED: Analyzed.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>CANCELLED</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -592,7 +660,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * TargetLanguage.
+             * <p>The target language.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>en</p>
              */
             public Builder targetLanguage(String targetLanguage) {
                 this.targetLanguage = targetLanguage;
@@ -600,7 +671,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * TaskId.
+             * <p>The translation task ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>f9c35b0453b</p>
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;
@@ -608,7 +682,13 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * TaskType.
+             * <p>The task type. Valid values:</p>
+             * <ul>
+             * <li>DOCUMENT: document type.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>DOCUMENT</p>
              */
             public Builder taskType(String taskType) {
                 this.taskType = taskType;
@@ -616,7 +696,13 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * Template.
+             * <p>The translation template. Valid values:</p>
+             * <ul>
+             * <li>common: General.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>common</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -624,7 +710,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * WordCount.
+             * <p>The word count of the uploaded file.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1600</p>
              */
             public Builder wordCount(Long wordCount) {
                 this.wordCount = wordCount;
@@ -632,7 +721,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * WorkSpaceId.
+             * <p>The workspace ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>6458351*****0cc5</p>
              */
             public Builder workSpaceId(String workSpaceId) {
                 this.workSpaceId = workSpaceId;
@@ -725,7 +817,7 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * List.
+             * <p>The data list.</p>
              */
             public Builder list(java.util.List<List> list) {
                 this.list = list;
@@ -733,7 +825,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * MaxResults.
+             * <p>The maximum number of results returned per request when using the NextToken-based pagination.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>20</p>
              */
             public Builder maxResults(Integer maxResults) {
                 this.maxResults = maxResults;
@@ -741,7 +836,14 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * NextToken.
+             * <p>Indicates whether a token exists for the next query. Valid values:</p>
+             * <ul>
+             * <li>If <strong>NextToken</strong> is empty, no next query exists.</li>
+             * <li>If <strong>NextToken</strong> has a value, the value is the token for the next query.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>AAAAAVpfrV4aVmra0dxbtRB74lmSGzegoejeIqxIET/WdX50</p>
              */
             public Builder nextToken(String nextToken) {
                 this.nextToken = nextToken;
@@ -749,7 +851,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * Total.
+             * <p>The total number of entries.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
              */
             public Builder total(Long total) {
                 this.total = total;

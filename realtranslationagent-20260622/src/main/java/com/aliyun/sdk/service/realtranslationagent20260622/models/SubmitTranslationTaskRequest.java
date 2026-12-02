@@ -116,7 +116,10 @@ public class SubmitTranslationTaskRequest extends Request {
         } 
 
         /**
-         * APIKey.
+         * <p>The API key for the identity of member accounts. You can obtain the API key from the Ruiyibao console.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sk-0123456789ab****0123456789abcdef</p>
          */
         public Builder APIKey(String APIKey) {
             this.putQueryParameter("APIKey", APIKey);
@@ -125,7 +128,13 @@ public class SubmitTranslationTaskRequest extends Request {
         }
 
         /**
-         * BaseTaskId.
+         * <p>The ID of a previously submitted translation task. Specify this parameter when you resubmit a translation task.</p>
+         * <ul>
+         * <li>Specify either this parameter or TaskId.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>f9c35b0453b</p>
          */
         public Builder baseTaskId(String baseTaskId) {
             this.putBodyParameter("BaseTaskId", baseTaskId);
@@ -134,6 +143,7 @@ public class SubmitTranslationTaskRequest extends Request {
         }
 
         /**
+         * <p>The translation configuration.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -152,7 +162,13 @@ public class SubmitTranslationTaskRequest extends Request {
         }
 
         /**
-         * CustomTerms.
+         * <p>The custom terms.</p>
+         * <blockquote>
+         * <p>Notice: Custom terms are for reference only. The actual translation results may vary. The final output shall prevail.</notice></p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;SourceTerm&quot;:&quot;dog&quot;, &quot;TargetTerm&quot;:&quot;dog&quot;}]</p>
          */
         public Builder customTerms(java.util.List<CustomTerms> customTerms) {
             String customTermsShrink = shrink(customTerms, "CustomTerms", "json");
@@ -162,7 +178,14 @@ public class SubmitTranslationTaskRequest extends Request {
         }
 
         /**
-         * TaskId.
+         * <p>The translation task ID.</p>
+         * <ul>
+         * <li>The task ID obtained from UploadTranslationFile.</li>
+         * <li>Specify either this parameter or BaseTaskId.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>f9c35b0453b</p>
          */
         public Builder taskId(String taskId) {
             this.putBodyParameter("TaskId", taskId);
@@ -292,7 +315,10 @@ public class SubmitTranslationTaskRequest extends Request {
             }
 
             /**
-             * AgentId.
+             * <p>The agent ID of the Agent Console platform.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>app-11111111</p>
              */
             public Builder agentId(String agentId) {
                 this.agentId = agentId;
@@ -300,7 +326,14 @@ public class SubmitTranslationTaskRequest extends Request {
             }
 
             /**
-             * Font.
+             * <p>The font.</p>
+             * <ul>
+             * <li>For a new task, obtain the font from UploadTranslationFile.</li>
+             * <li>For a resubmitted historical task, obtain the font from GetTranslationTask.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>Arial</p>
              */
             public Builder font(String font) {
                 this.font = font;
@@ -308,6 +341,7 @@ public class SubmitTranslationTaskRequest extends Request {
             }
 
             /**
+             * <p>The source language of the file.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -319,7 +353,10 @@ public class SubmitTranslationTaskRequest extends Request {
             }
 
             /**
-             * Style.
+             * <p>The translation style. This parameter takes effect only when the file to be translated is a PPT file.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>minimal</p>
              */
             public Builder style(String style) {
                 this.style = style;
@@ -327,6 +364,7 @@ public class SubmitTranslationTaskRequest extends Request {
             }
 
             /**
+             * <p>The target language.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -397,7 +435,10 @@ public class SubmitTranslationTaskRequest extends Request {
             } 
 
             /**
-             * SourceTerm.
+             * <p>The source term.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>dog</p>
              */
             public Builder sourceTerm(String sourceTerm) {
                 this.sourceTerm = sourceTerm;
@@ -405,7 +446,10 @@ public class SubmitTranslationTaskRequest extends Request {
             }
 
             /**
-             * TargetTerm.
+             * <p>The target term.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>dog</p>
              */
             public Builder targetTerm(String targetTerm) {
                 this.targetTerm = targetTerm;
