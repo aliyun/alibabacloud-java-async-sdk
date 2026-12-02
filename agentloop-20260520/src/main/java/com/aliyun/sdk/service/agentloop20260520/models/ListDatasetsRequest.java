@@ -116,7 +116,7 @@ public class ListDatasetsRequest extends Request {
         } 
 
         /**
-         * <p>The name of the agent workspace.</p>
+         * <p>The name of the AgentSpace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -129,7 +129,7 @@ public class ListDatasetsRequest extends Request {
         }
 
         /**
-         * <p>The name of the dataset.</p>
+         * <p>Filters datasets by substring of the dataset name. If omitted, no name filtering is applied. Wildcards are treated as literals.</p>
          * 
          * <strong>example:</strong>
          * <p>product_faq_dataset</p>
@@ -142,6 +142,11 @@ public class ListDatasetsRequest extends Request {
 
         /**
          * <p>Filters datasets by labels.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;Agent&quot;: [&quot;Member Marketing&quot;]
+         * }</p>
          */
         public Builder labels(java.util.Map<String, java.util.List<String>> labels) {
             String labelsShrink = shrink(labels, "labels", "json");
@@ -151,7 +156,7 @@ public class ListDatasetsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of results to return.</p>
+         * <p>The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 100.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -163,7 +168,7 @@ public class ListDatasetsRequest extends Request {
         }
 
         /**
-         * <p>The next token. You do not need to set this parameter for the first request. For subsequent requests, pass the nextToken value returned in the previous response.</p>
+         * <p>The pagination token. You do not need to specify this parameter for the first request. For subsequent requests, pass the nextToken returned in the previous response.</p>
          * 
          * <strong>example:</strong>
          * <p>RsfoUqpOJd5nd0F1e4OquY/7dKNGp1JMgsKtvCagmtY=</p>

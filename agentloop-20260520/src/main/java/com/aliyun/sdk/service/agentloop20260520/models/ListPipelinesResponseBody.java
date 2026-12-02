@@ -1387,9 +1387,13 @@ public class ListPipelinesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("filter")
         private String filter;
 
+        @com.aliyun.core.annotation.NameInMap("version")
+        private String version;
+
         private SourceDataset(Builder builder) {
             this.dataset = builder.dataset;
             this.filter = builder.filter;
+            this.version = builder.version;
         }
 
         public static Builder builder() {
@@ -1414,9 +1418,17 @@ public class ListPipelinesResponseBody extends TeaModel {
             return this.filter;
         }
 
+        /**
+         * @return version
+         */
+        public String getVersion() {
+            return this.version;
+        }
+
         public static final class Builder {
             private String dataset; 
             private String filter; 
+            private String version; 
 
             private Builder() {
             } 
@@ -1424,6 +1436,7 @@ public class ListPipelinesResponseBody extends TeaModel {
             private Builder(SourceDataset model) {
                 this.dataset = model.dataset;
                 this.filter = model.filter;
+                this.version = model.version;
             } 
 
             /**
@@ -1445,6 +1458,14 @@ public class ListPipelinesResponseBody extends TeaModel {
              */
             public Builder filter(String filter) {
                 this.filter = filter;
+                return this;
+            }
+
+            /**
+             * version.
+             */
+            public Builder version(String version) {
+                this.version = version;
                 return this;
             }
 

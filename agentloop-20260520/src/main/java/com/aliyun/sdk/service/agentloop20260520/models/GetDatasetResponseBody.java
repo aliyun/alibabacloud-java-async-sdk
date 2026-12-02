@@ -171,7 +171,7 @@ public class GetDatasetResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The name of the agent workspace.</p>
+         * <p>The name of the agent space.</p>
          * 
          * <strong>example:</strong>
          * <p>sop-agent</p>
@@ -182,7 +182,7 @@ public class GetDatasetResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The creation time.</p>
+         * <p>The time when the resource was created, in RFC 3339 format.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
          * 
          * <strong>example:</strong>
@@ -217,6 +217,9 @@ public class GetDatasetResponseBody extends TeaModel {
 
         /**
          * <p>Indicates whether the dataset is added to favorites.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder isFavorite(Boolean isFavorite) {
             this.isFavorite = isFavorite;
@@ -225,6 +228,11 @@ public class GetDatasetResponseBody extends TeaModel {
 
         /**
          * <p>The labels of the dataset.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;Agent&quot;: [&quot;Member Marketing&quot;]
+         * }</p>
          */
         public Builder labels(java.util.Map<String, java.util.List<String>> labels) {
             this.labels = labels;
@@ -255,6 +263,21 @@ public class GetDatasetResponseBody extends TeaModel {
 
         /**
          * <p>The table schema of the dataset.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;field1&quot;: {
+         *         &quot;chn&quot;: false,
+         *         &quot;embedding&quot;: null,
+         *         &quot;jsonKeys&quot;: {
+         *             &quot;test&quot;: {
+         *                 &quot;chn&quot;: true,
+         *                 &quot;type&quot;: &quot;text&quot;
+         *             }
+         *         },
+         *         &quot;type&quot;: &quot;json&quot;
+         *     }
+         * }</p>
          */
         public Builder schema(java.util.Map<String, IndexKey> schema) {
             this.schema = schema;
@@ -262,7 +285,7 @@ public class GetDatasetResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The update time.</p>
+         * <p>The time when the resource was last updated, in RFC 3339 format.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
          * 
          * <strong>example:</strong>

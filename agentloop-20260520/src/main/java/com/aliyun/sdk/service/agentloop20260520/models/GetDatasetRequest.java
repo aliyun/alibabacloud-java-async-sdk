@@ -89,7 +89,7 @@ public class GetDatasetRequest extends Request {
         } 
 
         /**
-         * <p>The name of the agent workspace.</p>
+         * <p>The name of the agent space.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class GetDatasetRequest extends Request {
         }
 
         /**
-         * <p>The version number.</p>
+         * <p>The version number of the dataset to read. If this parameter is omitted, the current dataset is read.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>

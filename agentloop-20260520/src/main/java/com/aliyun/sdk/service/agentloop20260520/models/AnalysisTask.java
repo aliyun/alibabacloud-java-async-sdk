@@ -171,7 +171,7 @@ public class AnalysisTask extends TeaModel {
         } 
 
         /**
-         * <p>The task completion time as a UNIX timestamp in milliseconds.</p>
+         * <p>The time when the task was completed. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1789747260000</p>
@@ -182,7 +182,7 @@ public class AnalysisTask extends TeaModel {
         }
 
         /**
-         * <p>The task creation time as a UNIX timestamp in milliseconds.</p>
+         * <p>The time when the task was created. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1789747200000</p>
@@ -193,7 +193,7 @@ public class AnalysisTask extends TeaModel {
         }
 
         /**
-         * <p>The error code for the task failure.</p>
+         * <p>The error code returned when the task fails.</p>
          * 
          * <strong>example:</strong>
          * <p>NO_VALID_ATTRIBUTION_LABEL</p>
@@ -204,7 +204,7 @@ public class AnalysisTask extends TeaModel {
         }
 
         /**
-         * <p>The error message for the task failure.</p>
+         * <p>The error message returned when the task fails.</p>
          * 
          * <strong>example:</strong>
          * <p>No valid attribution label was found</p>
@@ -216,6 +216,14 @@ public class AnalysisTask extends TeaModel {
 
         /**
          * <p>The generated analysis report. This field is typically not returned by list operations.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;rootReportId&quot;: &quot;ffwqdqwdqwdqef&quot;,
+         *     &quot;reportUri&quot;: &quot;<a href="https://test.test.test/">https://test.test.test/</a>&quot;,
+         *     &quot;reportSha256&quot;: &quot;adevfadcasdqwcf&quot;,
+         *     &quot;reportBytes&quot;: 12471952812412
+         * }</p>
          */
         public Builder report(java.util.Map<String, ?> report) {
             this.report = report;
@@ -234,7 +242,7 @@ public class AnalysisTask extends TeaModel {
         }
 
         /**
-         * <p>The task status. Valid values: PENDING, RUNNING, SUCCEEDED, PARTIAL_SUCCEEDED, and FAILED.</p>
+         * <p>The status of the task. Valid values: PENDING, RUNNING, SUCCEEDED, PARTIAL_SUCCEEDED, or FAILED.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCEEDED</p>
@@ -245,7 +253,7 @@ public class AnalysisTask extends TeaModel {
         }
 
         /**
-         * <p>The analysis task ID.</p>
+         * <p>The ID of the analysis task.</p>
          * 
          * <strong>example:</strong>
          * <p>analysis-task-8b36f2e2b1f94f9c91ce7a4b0f6d9c25</p>
@@ -256,7 +264,7 @@ public class AnalysisTask extends TeaModel {
         }
 
         /**
-         * <p>The analysis task name.</p>
+         * <p>The name of the analysis task.</p>
          * 
          * <strong>example:</strong>
          * <p>Low-score sample attribution analysis</p>
@@ -267,7 +275,7 @@ public class AnalysisTask extends TeaModel {
         }
 
         /**
-         * <p>The analysis task type.</p>
+         * <p>The type of the analysis task.</p>
          * 
          * <strong>example:</strong>
          * <p>ATTRIBUTION_SUMMARY</p>

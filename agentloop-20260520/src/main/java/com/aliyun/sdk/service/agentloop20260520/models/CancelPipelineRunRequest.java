@@ -87,7 +87,7 @@ public class CancelPipelineRunRequest extends Request {
         } 
 
         /**
-         * <p>The AgentSpace name.</p>
+         * <p>The name of the AgentSpace.</p>
          * 
          * <strong>example:</strong>
          * <p>my-agent-space</p>
@@ -99,7 +99,7 @@ public class CancelPipelineRunRequest extends Request {
         }
 
         /**
-         * <p>The pipeline name.</p>
+         * <p>The name of the pipeline.</p>
          * 
          * <strong>example:</strong>
          * <p>my-pipeline</p>
@@ -111,7 +111,7 @@ public class CancelPipelineRunRequest extends Request {
         }
 
         /**
-         * <p>The ID of the run to cancel. Only runs in the Pending state can be canceled.</p>
+         * <p>The ID of the run to be canceled. Only runs in the Pending state can be canceled.</p>
          * 
          * <strong>example:</strong>
          * <p>run-20260101-0001</p>

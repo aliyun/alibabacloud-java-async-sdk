@@ -132,7 +132,7 @@ public class AuditTaskState extends TeaModel {
         } 
 
         /**
-         * <p>The current expected sharing switch for the task.</p>
+         * <p>The expected sharing toggle of the task.</p>
          */
         public Builder enabled(Boolean enabled) {
             this.enabled = enabled;
@@ -140,7 +140,7 @@ public class AuditTaskState extends TeaModel {
         }
 
         /**
-         * <p>The runtime error, which is returned only when runtimeStatus is error.</p>
+         * <p>The runtime error, which is returned only when runtimeStatus is set to error.</p>
          */
         public Builder runtimeError(RuntimeError runtimeError) {
             this.runtimeError = runtimeError;
@@ -148,7 +148,7 @@ public class AuditTaskState extends TeaModel {
         }
 
         /**
-         * <p>The runtime status, which appears only when includeRuntimeStatus=true is requested. Valid values: pending, starting, stopping, running, stopped, missing, drifted, and error. The list and get operations do not return deleting.</p>
+         * <p>The runtime status, which is returned only when includeRuntimeStatus=true is specified in the request. Valid values: pending, starting, stopping, running, stopped, missing, drifted, and error. The deleting value is not returned in list or get operations.</p>
          * 
          * <strong>example:</strong>
          * <p>running</p>
@@ -159,7 +159,7 @@ public class AuditTaskState extends TeaModel {
         }
 
         /**
-         * <p>The time when the remote status is checked. This field appears together with runtimeStatus.</p>
+         * <p>The time when the remote status was checked. This field is returned together with runtimeStatus.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -170,7 +170,17 @@ public class AuditTaskState extends TeaModel {
         }
 
         /**
-         * <p>The task details in JSON format.</p>
+         * <p>The specific JSON details of the task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;ruleIds&quot;: [&quot;custom_r1_reverse_shell&quot;],
+         *     &quot;customFieldIds&quot;: [],
+         *     &quot;sources&quot;: [{
+         *         &quot;project&quot;: &quot;agentloop-audit-example&quot;,
+         *         &quot;logstore&quot;: &quot;agent-event&quot;
+         *     }]
+         * }</p>
          */
         public Builder task(java.util.Map<String, ?> task) {
             this.task = task;
@@ -189,7 +199,7 @@ public class AuditTaskState extends TeaModel {
         }
 
         /**
-         * <p>The current execution configuration version of the task. The minimum value is 1. Starting or stopping the task does not increment this version.</p>
+         * <p>The current execution configuration version of the task. The minimum value is 1. Starting or stopping the task does not increase this version.</p>
          * 
          * <strong>example:</strong>
          * <p>7</p>
@@ -282,7 +292,7 @@ public class AuditTaskState extends TeaModel {
             }
 
             /**
-             * <p>The error description.</p>
+             * <p>The error message.</p>
              * 
              * <strong>example:</strong>
              * <p>error</p>

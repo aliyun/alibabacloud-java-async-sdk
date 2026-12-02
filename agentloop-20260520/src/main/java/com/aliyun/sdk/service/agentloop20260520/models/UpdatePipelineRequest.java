@@ -193,7 +193,7 @@ public class UpdatePipelineRequest extends Request {
         }
 
         /**
-         * <p>The scheduling configuration is merged based on the saved scheduling method. The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned. For OSS pipelines, the entire executePolicy can be omitted.</p>
+         * <p>The execution policy is merged with the saved scheduling method. The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned. For OSS pipelines, the entire executePolicy can be omitted.</p>
          */
         public Builder executePolicy(ExecutePolicy executePolicy) {
             this.putBodyParameter("executePolicy", executePolicy);
@@ -211,7 +211,7 @@ public class UpdatePipelineRequest extends Request {
         }
 
         /**
-         * <p>The pipeline destination (data write destination). If specified, the entire destination configuration is overwritten.</p>
+         * <p>The pipeline destination (data write destination). If specified, the entire destination is overwritten.</p>
          */
         public Builder sink(Sink sink) {
             this.putBodyParameter("sink", sink);
@@ -290,7 +290,7 @@ public class UpdatePipelineRequest extends Request {
             } 
 
             /**
-             * <p>The bootstrap start time. The value is a UNIX timestamp in seconds, which has the same precision as runOnce/scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.</p>
+             * <p>The bootstrap history start time. The value is a UNIX timestamp in seconds, which has the same precision as runOnce/scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.</p>
              * 
              * <strong>example:</strong>
              * <p>1735660800</p>
@@ -441,7 +441,7 @@ public class UpdatePipelineRequest extends Request {
             } 
 
             /**
-             * <p>The start time of scheduling. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The scheduling start time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1735660800000</p>
@@ -559,8 +559,7 @@ public class UpdatePipelineRequest extends Request {
             }
 
             /**
-             * <p>The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned.</p>
-             * <p>The Scheduled example illustrates the scheduling modes that can be set during creation. You must omit mode when calling UpdatePipeline.</p>
+             * <p>The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned. The Scheduled example illustrates the scheduling modes that can be set during creation. You must omit mode when calling UpdatePipeline.</p>
              * 
              * <strong>example:</strong>
              * <p>Scheduled</p>
@@ -571,7 +570,7 @@ public class UpdatePipelineRequest extends Request {
             }
 
             /**
-             * <p>The configuration for one-time execution.</p>
+             * <p>The configuration for executing the pipeline only once.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;fromTime&quot;:1735660800,&quot;toTime&quot;:1735664400}</p>
@@ -676,7 +675,7 @@ public class UpdatePipelineRequest extends Request {
             }
 
             /**
-             * <p>The parameters of the node. This is a key-value structure that varies based on the node type.</p>
+             * <p>The parameters of the node. The parameters use a key-value structure and vary based on the node type.</p>
              */
             public Builder parameters(java.util.Map<String, ?> parameters) {
                 this.parameters = parameters;
@@ -741,7 +740,7 @@ public class UpdatePipelineRequest extends Request {
             } 
 
             /**
-             * <p>The list of nodes.</p>
+             * <p>The list of nodes. Only pipelines with a saved OSS source can pass an empty array, and it must match the saved processing chain.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;id&quot;:&quot;select-fields&quot;,&quot;type&quot;:&quot;project&quot;,&quot;parameters&quot;:{}}]</p>
@@ -1442,7 +1441,7 @@ public class UpdatePipelineRequest extends Request {
             }
 
             /**
-             * <p>The destination type, such as Dataset.</p>
+             * <p>The destination type, such as dataset.</p>
              * 
              * <strong>example:</strong>
              * <p>Dataset</p>
@@ -1472,9 +1471,13 @@ public class UpdatePipelineRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("filter")
         private String filter;
 
+        @com.aliyun.core.annotation.NameInMap("version")
+        private String version;
+
         private SourceDataset(Builder builder) {
             this.dataset = builder.dataset;
             this.filter = builder.filter;
+            this.version = builder.version;
         }
 
         public static Builder builder() {
@@ -1499,9 +1502,17 @@ public class UpdatePipelineRequest extends Request {
             return this.filter;
         }
 
+        /**
+         * @return version
+         */
+        public String getVersion() {
+            return this.version;
+        }
+
         public static final class Builder {
             private String dataset; 
             private String filter; 
+            private String version; 
 
             private Builder() {
             } 
@@ -1509,6 +1520,7 @@ public class UpdatePipelineRequest extends Request {
             private Builder(SourceDataset model) {
                 this.dataset = model.dataset;
                 this.filter = model.filter;
+                this.version = model.version;
             } 
 
             /**
@@ -1523,13 +1535,24 @@ public class UpdatePipelineRequest extends Request {
             }
 
             /**
-             * <p>The data filtering conditions for the dataset.</p>
+             * <p>The filter condition for the dataset data.</p>
              * 
              * <strong>example:</strong>
              * <p>status = &quot;pending&quot;</p>
              */
             public Builder filter(String filter) {
                 this.filter = filter;
+                return this;
+            }
+
+            /**
+             * <p>The version of the source dataset.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>v1</p>
+             */
+            public Builder version(String version) {
+                this.version = version;
                 return this;
             }
 
@@ -1781,7 +1804,7 @@ public class UpdatePipelineRequest extends Request {
             } 
 
             /**
-             * <p>The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a fixed single column named agent_trajectory, and this parameter no longer affects the output.</p>
+             * <p>The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a single fixed column named agent_trajectory, and this parameter no longer affects the output.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;input&quot;,&quot;output&quot;,&quot;session_id&quot;]</p>
@@ -1849,7 +1872,7 @@ public class UpdatePipelineRequest extends Request {
             } 
 
             /**
-             * <p>The trajectory enrichment configuration. It mounts trajectory data into the cleaning results by trace_id. When writing to a dataset, the data is stored in the fixed column agent_trajectory, where the column value is the trajectory JSON content.</p>
+             * <p>The trajectory enrichment configuration. It mounts trajectory data into the scrubbing results based on trace_id. When writing to a dataset, the data is stored in the fixed column agent_trajectory, where the column value is the trajectory JSON content.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;enabled&quot;:true,&quot;columns&quot;:[&quot;input&quot;,&quot;output&quot;]}</p>
@@ -1971,7 +1994,7 @@ public class UpdatePipelineRequest extends Request {
             } 
 
             /**
-             * <p>The Dataset datasource config under the current AgentSpace.</p>
+             * <p>The datasource config for the dataset in the current AgentSpace.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;dataset&quot;:&quot;my-dataset&quot;,&quot;filter&quot;:&quot;status = &quot;pending&quot;&quot;}</p>
@@ -1993,7 +2016,7 @@ public class UpdatePipelineRequest extends Request {
             }
 
             /**
-             * <p>The SLS Logstore datasource config.</p>
+             * <p>The datasource config for Simple Log Service (SLS) Logstore.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;project&quot;:&quot;my-sls-project&quot;,&quot;logstore&quot;:&quot;agent-logs&quot;}</p>
@@ -2004,7 +2027,7 @@ public class UpdatePipelineRequest extends Request {
             }
 
             /**
-             * <p>The OSS data source configuration. This can be omitted when updating an OSS pipeline. If provided, it must match the saved source configuration. When <code>source.type</code> is <code>oss</code>, the <code>format</code>, <code>region</code>, <code>roleArn</code>, and <code>uri</code> fields in <code>source.oss</code> are required. <code>formatOptions</code> can be omitted or passed as an empty object <code>{}</code>. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.</p>
+             * <p>The source can be omitted when updating an OSS pipeline. If provided, it must match the saved source configuration. When <code>source.type</code> is <code>oss</code>, the <code>format</code>, <code>region</code>, <code>roleArn</code>, and <code>uri</code> parameters in <code>source.oss</code> are required. <code>formatOptions</code> can be omitted or passed as an empty object <code>{}</code>. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;format&quot;:&quot;lerobot&quot;,&quot;region&quot;:&quot;cn-beijing&quot;,&quot;roleArn&quot;:&quot;acs:ram::1234567890123456:role/oss-reader&quot;,&quot;uri&quot;:&quot;oss://example-bucket/robot-datasets/example/&quot;}</p>
@@ -2015,7 +2038,7 @@ public class UpdatePipelineRequest extends Request {
             }
 
             /**
-             * <p>The trajectory data configuration. This parameter is optional and takes effect only when the type is trace. It retrieves ATIF standard trajectory data from the trajectory cleaning service and extends it by feature.</p>
+             * <p>The trajectory data configuration. This parameter is optional and takes effect only when the type is trace. It obtains ATIF standard trajectory data from the trajectory scrubbing service and extends it based on features.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;enrich&quot;:{&quot;enabled&quot;:true,&quot;columns&quot;:[&quot;input&quot;,&quot;output&quot;]}}</p>
@@ -2026,7 +2049,7 @@ public class UpdatePipelineRequest extends Request {
             }
 
             /**
-             * <p>The data source type. Valid values: logstore, dataset, trace, and oss. The trace value indicates a trace signal-driven processing mode. The server validates the enum values.</p>
+             * <p>The type of the data source. Valid values: logstore, dataset, trace, and oss. The trace value indicates the trace signal-driven processing mode. The server validates the validity of the enum values.</p>
              * 
              * <strong>example:</strong>
              * <p>logstore</p>
