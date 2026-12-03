@@ -67,7 +67,7 @@ public class DescribeDomainCcProtectSwitchResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status of each protection feature for the website.</p>
+         * <p>The enabling status of each protection feature for the website services.</p>
          */
         public Builder protectSwitchList(java.util.List<ProtectSwitchList> protectSwitchList) {
             this.protectSwitchList = protectSwitchList;
@@ -75,7 +75,7 @@ public class DescribeDomainCcProtectSwitchResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. This ID is unique to the request. Use the request ID to troubleshoot issues.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>CF33B4C3-196E-4015-AADD-5CAD00057B80</p>
@@ -261,12 +261,10 @@ public class DescribeDomainCcProtectSwitchResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The mode of AI-powered protection. Valid values:</p>
+             * <p>The mode of AI-based intelligent protection. Valid values:</p>
              * <ul>
-             * <li><p><strong>watch</strong>: Warning mode</p>
-             * </li>
-             * <li><p><strong>defense</strong>: Defense mode</p>
-             * </li>
+             * <li><strong>watch</strong>: warning mode</li>
+             * <li><strong>defense</strong>: defense mode</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -278,12 +276,10 @@ public class DescribeDomainCcProtectSwitchResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the AI-powered protection feature. Valid values:</p>
+             * <p>The enabling status of the AI-based intelligent protection feature. Valid values:</p>
              * <ul>
-             * <li><p><strong>0</strong>: Disabled</p>
-             * </li>
-             * <li><p><strong>1</strong>: Enabled</p>
-             * </li>
+             * <li><strong>0</strong>: disabled</li>
+             * <li><strong>1</strong>: enabled</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -295,14 +291,11 @@ public class DescribeDomainCcProtectSwitchResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The level of AI-powered protection. Valid values:</p>
+             * <p>The level of AI-based intelligent protection. Valid values:</p>
              * <ul>
-             * <li><p><strong>level30</strong>: Loose</p>
-             * </li>
-             * <li><p><strong>level60</strong>: Normal</p>
-             * </li>
-             * <li><p><strong>level90</strong>: Strict</p>
-             * </li>
+             * <li><strong>level30</strong>: loose</li>
+             * <li><strong>level60</strong>: normal</li>
+             * <li><strong>level90</strong>: strict</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -314,12 +307,10 @@ public class DescribeDomainCcProtectSwitchResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the blacklists and whitelists feature. Valid values:</p>
+             * <p>The enabling status of the blacklists and whitelists feature. Valid values:</p>
              * <ul>
-             * <li><p><strong>0</strong>: Disabled</p>
-             * </li>
-             * <li><p><strong>1</strong>: Enabled</p>
-             * </li>
+             * <li><strong>0</strong>: disabled</li>
+             * <li><strong>1</strong>: enabled</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -331,12 +322,10 @@ public class DescribeDomainCcProtectSwitchResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of custom CC rules. Valid values:</p>
+             * <p>The enabling status of custom HTTP flood rules. Valid values:</p>
              * <ul>
-             * <li><p><strong>0</strong>: Disabled</p>
-             * </li>
-             * <li><p><strong>1</strong>: Enabled</p>
-             * </li>
+             * <li><strong>0</strong>: disabled</li>
+             * <li><strong>1</strong>: enabled</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -348,12 +337,10 @@ public class DescribeDomainCcProtectSwitchResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the rate limiting (CC protection) feature. Valid values:</p>
+             * <p>The enabling status of the frequency control (HTTP flood mitigation) feature. Valid values:</p>
              * <ul>
-             * <li><p><strong>0</strong>: Disabled</p>
-             * </li>
-             * <li><p><strong>1</strong>: Enabled</p>
-             * </li>
+             * <li><strong>0</strong>: disabled</li>
+             * <li><strong>1</strong>: enabled</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -365,12 +352,10 @@ public class DescribeDomainCcProtectSwitchResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the global switch for custom and precise CC protection. Valid values:</p>
+             * <p>The enabling status of custom and accurate HTTP flood mitigation. Valid values:</p>
              * <ul>
-             * <li><p><strong>open</strong>: Enabled</p>
-             * </li>
-             * <li><p><strong>close</strong>: Disabled</p>
-             * </li>
+             * <li><strong>open</strong>: enabled</li>
+             * <li><strong>close</strong>: disabled</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -382,16 +367,12 @@ public class DescribeDomainCcProtectSwitchResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The CC protection mode. Valid values:</p>
+             * <p>The HTTP flood defense pattern. Valid values:</p>
              * <ul>
-             * <li><p><strong>default</strong>: Normal</p>
-             * </li>
-             * <li><p><strong>gf_under_attack</strong>: Emergency</p>
-             * </li>
-             * <li><p><strong>gf_sos_verify</strong>: Strict</p>
-             * </li>
-             * <li><p><strong>gf_sos_enhance</strong>: Very Strict</p>
-             * </li>
+             * <li><strong>default</strong>: normal</li>
+             * <li><strong>gf_under_attack</strong>: emergency</li>
+             * <li><strong>gf_sos_verify</strong>: strict</li>
+             * <li><strong>gf_sos_enhance</strong>: very strict</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -414,12 +395,10 @@ public class DescribeDomainCcProtectSwitchResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the precise access control feature. Valid values:</p>
+             * <p>The enabling status of the accurate access control feature. Valid values:</p>
              * <ul>
-             * <li><p><strong>0</strong>: Disabled</p>
-             * </li>
-             * <li><p><strong>1</strong>: Enabled</p>
-             * </li>
+             * <li><strong>0</strong>: disabled</li>
+             * <li><strong>1</strong>: enabled</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -431,12 +410,10 @@ public class DescribeDomainCcProtectSwitchResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the Location Blacklist (Domain Names) feature. Valid values:</p>
+             * <p>The enabling status of the location blacklist feature for the domain name. Valid values:</p>
              * <ul>
-             * <li><p><strong>0</strong>: Disabled</p>
-             * </li>
-             * <li><p><strong>1</strong>: Enabled</p>
-             * </li>
+             * <li><strong>0</strong>: disabled</li>
+             * <li><strong>1</strong>: enabled</li>
              * </ul>
              * 
              * <strong>example:</strong>

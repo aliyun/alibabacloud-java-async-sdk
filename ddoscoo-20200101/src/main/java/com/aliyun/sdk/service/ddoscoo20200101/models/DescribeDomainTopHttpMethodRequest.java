@@ -133,9 +133,9 @@ public class DescribeDomainTopHttpMethodRequest extends Request {
         } 
 
         /**
-         * <p>The domain name of the website.</p>
+         * <p>The domain name of the website service.</p>
          * <blockquote>
-         * <p>The domain name must have a website forwarding rule configured. You can call <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query all domain names.</p>
+         * <p>The domain name must have a website service forwarding rule configured. You can call <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query all domain names.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -148,9 +148,9 @@ public class DescribeDomainTopHttpMethodRequest extends Request {
         }
 
         /**
-         * <p>The end time of the query. Specify a UNIX timestamp. Unit: seconds.</p>
+         * <p>The end time of the query. The value is a UNIX timestamp in seconds.</p>
          * <blockquote>
-         * <p>The value must be on the hour or on the minute.</p>
+         * <p>The time must be on the minute.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -177,7 +177,14 @@ public class DescribeDomainTopHttpMethodRequest extends Request {
         }
 
         /**
-         * QueryType.
+         * <p>The source of the queried data. Valid values:</p>
+         * <ul>
+         * <li><strong>block</strong>: statistics on blocked access sources.</li>
+         * <li><strong>visit</strong>: statistics on normal access sources.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>block</p>
          */
         public Builder queryType(String queryType) {
             this.putQueryParameter("QueryType", queryType);
@@ -186,7 +193,7 @@ public class DescribeDomainTopHttpMethodRequest extends Request {
         }
 
         /**
-         * <p>The region of the service. Valid values:</p>
+         * <p>The service region. Valid values:</p>
          * <ul>
          * <li><strong>cn</strong>: the Chinese mainland.</li>
          * <li><strong>cn-hongkong</strong>: outside the Chinese mainland.</li>
@@ -203,9 +210,9 @@ public class DescribeDomainTopHttpMethodRequest extends Request {
         }
 
         /**
-         * <p>The start time of the query. Specify a UNIX timestamp. Unit: seconds.</p>
+         * <p>The start time of the query. The value is a UNIX timestamp in seconds.</p>
          * <blockquote>
-         * <p>The value must be on the hour or on the minute.</p>
+         * <p>The time must be on the minute.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

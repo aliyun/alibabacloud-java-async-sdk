@@ -125,7 +125,7 @@ public class DescribeSchedulerRulesRequest extends Request {
         }
 
         /**
-         * <p>The page number of the returned page. For example, to query the results on the first page, enter <strong>1</strong>.</p>
+         * <p>The page number to return for a paged query. For example, to query the first page of results, set the value to <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -137,7 +137,7 @@ public class DescribeSchedulerRulesRequest extends Request {
         }
 
         /**
-         * <p>The number of records displayed on each page.</p>
+         * <p>The number of entries to return on each page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -150,7 +150,7 @@ public class DescribeSchedulerRulesRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID of the Anti-DDoS Proxy instance in Resource Management. The default value is empty, which indicates that the instance belongs to the default resource group.</p>
+         * <p>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. By default, this parameter is empty, which indicates that the instance belongs to the default resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -162,7 +162,7 @@ public class DescribeSchedulerRulesRequest extends Request {
         }
 
         /**
-         * <p>The rule name.</p>
+         * <p>The name of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>testrule</p>

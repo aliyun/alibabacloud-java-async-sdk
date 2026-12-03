@@ -112,7 +112,7 @@ public class DescribeDDosEventMaxRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query. This value is a UNIX timestamp. Unit: seconds.</p>
+         * <p>The end timestamp of the query. Unit: seconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -125,7 +125,10 @@ public class DescribeDDosEventMaxRequest extends Request {
         }
 
         /**
-         * Ip.
+         * <p>The IP address of the Anti-DDoS Proxy instance that is under attack.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>203.XX.XX.199</p>
          */
         public Builder ip(String ip) {
             this.putQueryParameter("Ip", ip);
@@ -134,7 +137,7 @@ public class DescribeDDosEventMaxRequest extends Request {
         }
 
         /**
-         * <p>The start of the time range to query. This value is a UNIX timestamp. Unit: seconds.</p>
+         * <p>The start timestamp of the query. Unit: seconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

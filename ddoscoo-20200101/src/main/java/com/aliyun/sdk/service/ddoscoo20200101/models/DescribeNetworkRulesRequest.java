@@ -157,7 +157,7 @@ public class DescribeNetworkRulesRequest extends Request {
         }
 
         /**
-         * <p>The forward port.</p>
+         * <p>The redirection port.</p>
          * 
          * <strong>example:</strong>
          * <p>80</p>
@@ -169,10 +169,7 @@ public class DescribeNetworkRulesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
-         * <blockquote>
-         * <p>You can call <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
-         * </blockquote>
+         * <p>The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance. You can call the <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> operation to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -185,7 +182,7 @@ public class DescribeNetworkRulesRequest extends Request {
         }
 
         /**
-         * <p>The page number to return in a paging query. For example, set this parameter to <strong>1</strong> to return the first page of results.</p>
+         * <p>The page number to return for a paginated query. For example, to query the first page of results, set the value to <strong>1</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -198,7 +195,7 @@ public class DescribeNetworkRulesRequest extends Request {
         }
 
         /**
-         * <p>The number of records displayed on each page.</p>
+         * <p>The number of entries to return on each page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

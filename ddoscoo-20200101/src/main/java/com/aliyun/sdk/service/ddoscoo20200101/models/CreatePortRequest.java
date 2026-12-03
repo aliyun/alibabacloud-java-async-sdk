@@ -182,7 +182,7 @@ public class CreatePortRequest extends Request {
         }
 
         /**
-         * <p>The forward port. Valid values: <strong>0</strong> to <strong>65535</strong>.</p>
+         * <p>The redirection port. Valid values: <strong>0</strong> to <strong>65535</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -197,8 +197,8 @@ public class CreatePortRequest extends Request {
         /**
          * <p>The forwarding protocol type. Valid values:</p>
          * <ul>
-         * <li><strong>tcp</strong>: TCP protocol.</li>
-         * <li><strong>udp</strong>: UDP protocol.</li>
+         * <li><strong>tcp</strong>: TCP</li>
+         * <li><strong>udp</strong>: UDP</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -214,7 +214,7 @@ public class CreatePortRequest extends Request {
         /**
          * <p>The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance to which the port forwarding rule belongs.</p>
          * <blockquote>
-         * <p>You can call <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> operation to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -228,7 +228,14 @@ public class CreatePortRequest extends Request {
         }
 
         /**
-         * IpMode.
+         * <p>The IP forwarding mode. Valid values:</p>
+         * <ul>
+         * <li><strong>v6tov4</strong>: The IP versions of the origin server and the client are the same. IPv4 client requests are forwarded to an IPv4 origin server, and IPv6 client requests are forwarded to an IPv6 origin server.</li>
+         * <li><strong>fnat</strong>: IPv6 client requests are forwarded to an IPv4 origin server.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>fnat</p>
          */
         public Builder ipMode(String ipMode) {
             this.putQueryParameter("IpMode", ipMode);
@@ -237,10 +244,10 @@ public class CreatePortRequest extends Request {
         }
 
         /**
-         * <p>The traffic redirection switch. Valid values:</p>
+         * <p>Specifies whether to enable traffic redirection. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: disabled.</li>
-         * <li><strong>1</strong>: enabled.</li>
+         * <li><strong>0</strong>: disabled</li>
+         * <li><strong>1</strong>: enabled</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -253,7 +260,7 @@ public class CreatePortRequest extends Request {
         }
 
         /**
-         * <p>The list of origin server IP addresses.</p>
+         * <p>The list of origin IP addresses.</p>
          * <p>This parameter is required.</p>
          */
         public Builder realServers(java.util.List<String> realServers) {

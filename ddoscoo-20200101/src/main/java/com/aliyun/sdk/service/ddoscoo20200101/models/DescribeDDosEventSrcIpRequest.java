@@ -149,7 +149,7 @@ public class DescribeDDosEventSrcIpRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>203.<em><strong>.</strong></em>.199</p>
+         * <p>203.XX.XX.199</p>
          */
         public Builder ip(String ip) {
             this.putQueryParameter("Ip", ip);

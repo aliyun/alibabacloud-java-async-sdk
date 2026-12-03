@@ -202,7 +202,7 @@ public class DescribeDDosEventSrcIpResponseBody extends TeaModel {
              * <p>The attack source IP address.</p>
              * 
              * <strong>example:</strong>
-             * <p>218.<em><strong>.</strong></em>.24</p>
+             * <p>218.XX.XX.24</p>
              */
             public Builder srcIp(String srcIp) {
                 this.srcIp = srcIp;

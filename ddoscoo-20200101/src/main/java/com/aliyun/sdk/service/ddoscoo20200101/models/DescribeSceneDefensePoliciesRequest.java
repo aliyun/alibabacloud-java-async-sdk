@@ -111,7 +111,7 @@ public class DescribeSceneDefensePoliciesRequest extends Request {
 
         /**
          * <p>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management.</p>
-         * <p>If you do not configure this parameter, the default resource group is used.</p>
+         * <p>If you do not specify this parameter, the default resource group is used.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfm2pz25js****</p>
@@ -123,12 +123,12 @@ public class DescribeSceneDefensePoliciesRequest extends Request {
         }
 
         /**
-         * <p>The status of the policy that you want to query. Valid values:</p>
+         * <p>The effective status of the policy that you want to query. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: disabled.</li>
-         * <li><strong>1</strong>: pending activation.</li>
-         * <li><strong>2</strong>: active.</li>
-         * <li><strong>3</strong>: expired.</li>
+         * <li><strong>0</strong>: Disabled.</li>
+         * <li><strong>1</strong>: Pending to take effect.</li>
+         * <li><strong>2</strong>: In effect.</li>
+         * <li><strong>3</strong>: Expired.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -141,10 +141,10 @@ public class DescribeSceneDefensePoliciesRequest extends Request {
         }
 
         /**
-         * <p>The templatetype used by the policy that you want to query. Valid values:</p>
+         * <p>The template type used by the policy that you want to query. Valid values:</p>
          * <ul>
          * <li><strong>promotion</strong>: Important Activity template.</li>
-         * <li><strong>bypass</strong>: full forwarding template.</li>
+         * <li><strong>bypass</strong>: Full forwarding template.</li>
          * </ul>
          * 
          * <strong>example:</strong>

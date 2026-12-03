@@ -112,9 +112,9 @@ public class DeleteAutoCcBlacklistRequest extends Request {
         }
 
         /**
-         * <p>A JSON string that contains the IP addresses to remove from the blacklist. The string has the following structure:</p>
+         * <p>The details of the blacklisted IP addresses. The details are expressed as a JSON string in the following structure:</p>
          * <ul>
-         * <li><strong>src</strong>: The IP address to remove. This is a required string.</li>
+         * <li><strong>src</strong>: String. Required. The blacklisted IP address.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -130,7 +130,7 @@ public class DeleteAutoCcBlacklistRequest extends Request {
         /**
          * <p>The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
          * <blockquote>
-         * <p>Call <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> to query the IDs of all Anti-DDoS Pro and Anti-DDoS Premium instances.</p>
+         * <p>You can call <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -144,7 +144,10 @@ public class DeleteAutoCcBlacklistRequest extends Request {
         }
 
         /**
-         * QueryType.
+         * <p>The query type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>manual</p>
          */
         public Builder queryType(String queryType) {
             this.putQueryParameter("QueryType", queryType);

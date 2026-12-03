@@ -113,7 +113,7 @@ public class ConfigUdpReflectRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;UdpSports\&quot;:[17,19]}</p>
+         * <p>{&quot;UdpSports&quot;:[17,19]}</p>
          */
         public Builder config(String config) {
             this.putQueryParameter("Config", config);

@@ -111,9 +111,9 @@ public class ModifyWebAreaBlockRequest extends Request {
         }
 
         /**
-         * <p>The domain name for which you want to configure geo-blocking.</p>
+         * <p>The domain name to manage.</p>
          * <blockquote>
-         * <p>The domain name must have a website forwarding rule configured. You can call <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query all domain names.</p>
+         * <p>The domain name must have a forwarding rule configured for website services. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -129,11 +129,8 @@ public class ModifyWebAreaBlockRequest extends Request {
         /**
          * <p>The list of regions to block.</p>
          * <blockquote>
-         * <p>If you do not set this parameter, the Location Blacklist (domain-specific) feature is shutdown.</p>
+         * <p>If you do not specify this parameter, the Location Blacklist (for domain names) feature is disabled.</p>
          * </blockquote>
-         * 
-         * <strong>example:</strong>
-         * <p>CN-SHANGHAI</p>
          */
         public Builder regions(java.util.List<String> regions) {
             this.putQueryParameter("Regions", regions);
@@ -142,7 +139,7 @@ public class ModifyWebAreaBlockRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.</p>
+         * <p>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. Default value: empty, which indicates the default resource group.</p>
          * <p>For more information about resource groups, see <a href="https://help.aliyun.com/document_detail/94485.html">Create a resource group</a>.</p>
          * 
          * <strong>example:</strong>

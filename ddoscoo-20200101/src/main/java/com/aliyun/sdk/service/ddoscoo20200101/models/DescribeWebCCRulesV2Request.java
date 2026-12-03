@@ -101,7 +101,7 @@ public class DescribeWebCCRulesV2Request extends Request {
         } 
 
         /**
-         * <p>The domain name of the website that is added to Anti-DDoS Pro and Anti-DDoS Premium for protection.</p>
+         * <p>The domain name of the website to be protected by Anti-DDoS Pro and Anti-DDoS Premium.</p>
          * 
          * <strong>example:</strong>
          * <p>example.com</p>
@@ -113,7 +113,7 @@ public class DescribeWebCCRulesV2Request extends Request {
         }
 
         /**
-         * <p>The start index, which specifies the position from which the results are displayed. Default value: <strong>0</strong>.</p>
+         * <p>The starting index of the entries to return. Default value: <strong>0</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -127,8 +127,8 @@ public class DescribeWebCCRulesV2Request extends Request {
         /**
          * <p>The source of the rule. Valid values:</p>
          * <ul>
-         * <li><strong>manual</strong> (default): manually added.</li>
-         * <li><strong>clover</strong>: automatically generated.</li>
+         * <li><strong>manual</strong> (default): Manually added.</li>
+         * <li><strong>clover</strong>: Automatically generated.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -141,7 +141,7 @@ public class DescribeWebCCRulesV2Request extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Maximum value: <strong>20</strong>. Default value: <strong>20</strong>.</p>
+         * <p>The number of entries to return on each page. Maximum value: <strong>20</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

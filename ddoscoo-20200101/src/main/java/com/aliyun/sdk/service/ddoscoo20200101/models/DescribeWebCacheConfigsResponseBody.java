@@ -67,7 +67,7 @@ public class DescribeWebCacheConfigsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>An array that consists of Static Page Caching configurations.</p>
+         * <p>The configuration information of the static page caching feature.</p>
          */
         public Builder domainCacheConfigs(java.util.List<DomainCacheConfigs> domainCacheConfigs) {
             this.domainCacheConfigs = domainCacheConfigs;
@@ -183,9 +183,9 @@ public class DescribeWebCacheConfigsResponseBody extends TeaModel {
             /**
              * <p>The cache mode. Valid values:</p>
              * <ul>
-             * <li><strong>standard</strong>: The standard cache mode is used.</li>
-             * <li><strong>aggressive</strong>: The enhanced cache mode is used.</li>
-             * <li><strong>bypass</strong>: No data is cached.</li>
+             * <li><strong>standard</strong>: Standard mode.</li>
+             * <li><strong>aggressive</strong>: Strong Mode.</li>
+             * <li><strong>bypass</strong>: No caching.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -208,7 +208,7 @@ public class DescribeWebCacheConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The path to the cached page.</p>
+             * <p>The path of the cached page.</p>
              * 
              * <strong>example:</strong>
              * <p>/blog/</p>
@@ -304,7 +304,7 @@ public class DescribeWebCacheConfigsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>An array that consists of custom caching rules.</p>
+             * <p>The configurations of custom cache rules.</p>
              */
             public Builder customRules(java.util.List<CustomRules> customRules) {
                 this.customRules = customRules;
@@ -323,10 +323,10 @@ public class DescribeWebCacheConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the Static Page Caching policy. Valid values:</p>
+             * <p>The enabling status. Valid values:</p>
              * <ul>
-             * <li><strong>1</strong>: enabled</li>
-             * <li><strong>0</strong>: disabled</li>
+             * <li><strong>1</strong>: Enabled.</li>
+             * <li><strong>0</strong>: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -340,9 +340,9 @@ public class DescribeWebCacheConfigsResponseBody extends TeaModel {
             /**
              * <p>The cache mode. Valid values:</p>
              * <ul>
-             * <li><strong>standard</strong>: The standard cache mode is used.</li>
-             * <li><strong>aggressive</strong>: The enhanced cache mode is used.</li>
-             * <li><strong>bypass</strong>: No data is cached.</li>
+             * <li><strong>standard</strong>: Standard mode.</li>
+             * <li><strong>aggressive</strong>: Strong Mode.</li>
+             * <li><strong>bypass</strong>: No caching.</li>
              * </ul>
              * 
              * <strong>example:</strong>

@@ -112,9 +112,9 @@ public class DeleteWebPreciseAccessRuleRequest extends Request {
         }
 
         /**
-         * <p>The domain name of the website.</p>
+         * <p>The domain name of the website service.</p>
          * <blockquote>
-         * <p>A forwarding rule must be configured for the domain name. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</p>
+         * <p>A traffic forwarding rule for website services must be configured for the domain name. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -128,7 +128,7 @@ public class DeleteWebPreciseAccessRuleRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group to which the instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.</p>
+         * <p>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. If this parameter is left empty, the instance belongs to the default resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -140,7 +140,7 @@ public class DeleteWebPreciseAccessRuleRequest extends Request {
         }
 
         /**
-         * <p>An array that consists of the names of rules to delete.</p>
+         * <p>The names of the accurate access control rules to delete.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

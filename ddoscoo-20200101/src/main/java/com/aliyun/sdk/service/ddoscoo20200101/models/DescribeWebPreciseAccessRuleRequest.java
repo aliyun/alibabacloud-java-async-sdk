@@ -111,14 +111,11 @@ public class DescribeWebPreciseAccessRuleRequest extends Request {
         }
 
         /**
-         * <p>The domain name of the website.</p>
+         * <p>The domain names of the website services.</p>
          * <blockquote>
-         * <p>A forwarding rule must be configured for the domain name. You can call <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query all domain names.</p>
+         * <p>The domain names must be configured with forwarding rules for website services. You can call <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query all domain names.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p><a href="http://www.aliyun.com">www.aliyun.com</a></p>
          */
         public Builder domains(java.util.List<String> domains) {
             this.putQueryParameter("Domains", domains);
@@ -127,12 +124,10 @@ public class DescribeWebPreciseAccessRuleRequest extends Request {
         }
 
         /**
-         * <p>The source of the rule. Valid values:</p>
+         * <p>The source of the rules. Valid values:</p>
          * <ul>
-         * <li><p><strong>manual</strong> (default): The rule is manually created.</p>
-         * </li>
-         * <li><p><strong>clover</strong>: The rule is automatically generated.</p>
-         * </li>
+         * <li><strong>manual</strong>: manually added (default)</li>
+         * <li><strong>clover</strong>: automatically generated</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -145,7 +140,7 @@ public class DescribeWebPreciseAccessRuleRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group to which the Anti-DDoS Pro instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.</p>
+         * <p>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. If this parameter is left empty, the instance belongs to the default resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>

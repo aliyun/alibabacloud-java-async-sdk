@@ -67,7 +67,7 @@ public class DescribeDomainBpsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The bandwidths.</p>
+         * <p>The list of queried bandwidth data.</p>
          */
         public Builder domainBps(java.util.List<DomainBps> domainBps) {
             this.domainBps = domainBps;
@@ -75,7 +75,7 @@ public class DescribeDomainBpsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>C33EB3D5-AF96-43CA-9C7E-37A81BC06A1E</p>

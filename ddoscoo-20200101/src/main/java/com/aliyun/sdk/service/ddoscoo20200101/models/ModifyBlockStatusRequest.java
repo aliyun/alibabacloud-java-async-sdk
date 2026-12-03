@@ -127,9 +127,9 @@ public class ModifyBlockStatusRequest extends Request {
         }
 
         /**
-         * <p>The blocking period. Valid values: <strong>15</strong> to <strong>43200</strong>. Unit: minutes.</p>
+         * <p>The blocking duration. Valid values: <strong>15</strong> to <strong>43200</strong>. Unit: minutes.</p>
          * <blockquote>
-         * <p>If you set <strong>Status</strong> to <strong>do</strong>, you must also specify this parameter.</p>
+         * <p>This parameter is required when <strong>Status</strong> is set to <strong>do</strong>, which indicates that near-origin traffic diversion is enabled.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -142,9 +142,9 @@ public class ModifyBlockStatusRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Anti-DDoS Proxy (Chinese Mainland) instance to manage.</p>
+         * <p>The ID of the Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> operation to query the IDs of all Anti-DDoS Proxy instances.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> operation to query the IDs of all Anti-DDoS Pro and Anti-DDoS Premium instances.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -158,11 +158,8 @@ public class ModifyBlockStatusRequest extends Request {
         }
 
         /**
-         * <p>An array consisting of the Internet service provider (ISP) lines from which traffic is blocked.</p>
+         * <p>The list of lines to block.</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ct</p>
          */
         public Builder lines(java.util.List<String> lines) {
             this.putQueryParameter("Lines", lines);
@@ -171,10 +168,10 @@ public class ModifyBlockStatusRequest extends Request {
         }
 
         /**
-         * <p>Specifies the status of the Diversion from Origin Server policy. Valid values:</p>
+         * <p>Specifies the status of near-origin traffic diversion. Valid values:</p>
          * <ul>
-         * <li><strong>do</strong>: enables the policy.</li>
-         * <li><strong>undo</strong>: disables the policy.</li>
+         * <li><strong>do</strong>: enables near-origin traffic diversion.</li>
+         * <li><strong>undo</strong>: disables near-origin traffic diversion.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

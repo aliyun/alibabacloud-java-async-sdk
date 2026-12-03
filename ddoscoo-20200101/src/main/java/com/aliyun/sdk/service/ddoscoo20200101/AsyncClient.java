@@ -21,8 +21,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h3>QPS limit</h3>
-     * <p>If you exceed the limit, your API calls are throttled, which may impact your business. To avoid throttling, call this operation at a reasonable rate.</p>
+     * <h3>QPS limits</h3>
+     * <p>The QPS limit per user for this API operation is 6 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.</p>
      * 
      * @param request the request parameters of AddAutoCcBlacklist  AddAutoCcBlacklistRequest
      * @return AddAutoCcBlacklistResponse
@@ -31,10 +31,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation adds whitelist IP addresses for a single Anti-DDoS Pro or Anti-DDoS Premium instance so that the instance directly allows request traffic from the specified IP addresses.
-     * After whitelist IP addresses are added, they are permanently valid by default. If you no longer need the whitelist IP addresses, invoke <a href="https://help.aliyun.com/document_detail/157505.html">EmptyAutoCcWhitelist</a> to clear the whitelist IP address list.</p>
+     * <p>This operation adds an IP address to the whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance so that the instance directly allows request traffic from the specified IP address.
+     * By default, a whitelisted IP address remains valid permanently. If you no longer need the whitelisted IP address, you can call the <a href="https://help.aliyun.com/document_detail/157505.html">EmptyAutoCcWhitelist</a> operation to clear the whitelist.</p>
      * <h3>QPS limit</h3>
-     * <p>You can invoke this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</p>
+     * <p>The QPS limit for this operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</p>
      * 
      * @param request the request parameters of AddAutoCcWhitelist  AddAutoCcWhitelistRequest
      * @return AddAutoCcWhitelistResponse
@@ -291,9 +291,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call the DeleteWebCacheCustomRule operation to delete the custom rules of the Static Page Caching policy for a website.</p>
-     * <h3>Limits</h3>
-     * <p>You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation deletes custom rules for the static page caching feature of websites in batches.</p>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.</p>
      * 
      * @param request the request parameters of DeleteWebCacheCustomRule  DeleteWebCacheCustomRuleRequest
      * @return DeleteWebCacheCustomRuleResponse
@@ -361,12 +361,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation is used to query the near-origin traffic diversion configurations of an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.</p>
+     * <p>Queries the near-origin traffic diversion configurations of Anti-DDoS Pro and Anti-DDoS Premium instances in the Chinese mainland.</p>
      * <blockquote>
-     * <p>This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium (Chinese Mainland).</p>
+     * <p>This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium in the Chinese mainland.</p>
      * </blockquote>
      * <h3>QPS limit</h3>
-     * <p>You can invoke this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</p>
+     * <p>The QPS limit on this operation is 10 requests per second per account. If the limit is exceeded, API requests are throttled, which may affect your services. Call the API at a reasonable frequency.</p>
      * 
      * @param request the request parameters of DescribeBlockStatus  DescribeBlockStatusRequest
      * @return DescribeBlockStatusResponse
@@ -393,7 +393,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation is applicable only to Anti-DDoS Proxy (Outside Chinese Mainland).</p>
+     * <p>This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium services outside the Chinese mainland.</p>
      * 
      * @param request the request parameters of DescribeCnameReuses  DescribeCnameReusesRequest
      * @return DescribeCnameReusesResponse
@@ -469,12 +469,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call the DescribeDefenseCountStatistics operation to query the information about advanced mitigation sessions of an Anti-DDoS Proxy (Outside Chinese Mainland) instance. For example, you can query the number of advanced mitigation sessions that are used within the current calendar month and the number of remaining advanced mitigation sessions.</p>
+     * <p>This operation queries the statistics on advanced mitigation sessions for Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland), such as the number of advanced mitigation sessions used in the current calendar month and the number of remaining advanced mitigation sessions in the global advanced mitigation session.</p>
      * <blockquote>
-     * <p> This operation is suitable only for Anti-DDoS Proxy (Outside Chinese Mainland).</p>
+     * <p>Notice:  This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland).</p>
      * </blockquote>
-     * <h3><a href="#qps-"></a>QPS limits</h3>
-     * <p>You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>Rate limit</h3>
+     * <p>The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable rate.</p>
      * 
      * @param request the request parameters of DescribeDefenseCountStatistics  DescribeDefenseCountStatisticsRequest
      * @return DescribeDefenseCountStatisticsResponse
@@ -536,10 +536,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This API returns a paginated list of detailed configurations for your website forwarding rules, such as website domain name, protocol, HTTPS settings, and CC attack protection configuration.
-     * This API integrates with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform?</a>.</p>
+     * <p>This operation queries the detailed configurations of the forwarding rules for website services that you have created by paging, such as the website domain name, protocol configurations, HTTPS configurations, and HTTP flood protection settings.
+     * This operation supports integration with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform?</a>.</p>
      * <h3>QPS limit</h3>
-     * <p>The per-user QPS limit for this API is 50 calls per second. If you exceed this limit, API calls are throttled, which may affect your business. Plan your API calls accordingly.</p>
+     * <p>The QPS limit on this operation is 50 calls per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</p>
      * 
      * @param request the request parameters of DescribeDomainResource  DescribeDomainResourceRequest
      * @return DescribeDomainResourceResponse
@@ -684,9 +684,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation queries the IDs, editions, remarks, and IP types of all Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
-     * <h3>QPS limit</h3>
-     * <p>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API operation at a reasonable rate.</p>
+     * <p>Queries the IDs, editions, remarks, and IP address types of all Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
+     * <h3>Rate limit</h3>
+     * <p>The rate limit for this operation is 10 queries per second (QPS) per user. If you exceed the limit, API invocations are throttled, which may affect your services. Invoke the operation at a reasonable frequency.</p>
      * 
      * @param request the request parameters of DescribeInstanceIds  DescribeInstanceIdsRequest
      * @return DescribeInstanceIdsResponse
@@ -789,7 +789,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation supports integration with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform?</a>.</p>
+     * <p>This operation supports integration with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform</a>.</p>
      * 
      * @param request the request parameters of DescribePort  DescribePortRequest
      * @return DescribePortResponse
@@ -871,10 +871,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call the DescribeSceneDefenseObjects operation to query the protected objects of a scenario-specific custom policy.
-     * Before you call this operation, make sure that you have created a scenario-specific custom policy by calling the <a href="https://help.aliyun.com/document_detail/159779.html">CreateSceneDefensePolicy</a> operation.</p>
-     * <h3>Limits</h3>
-     * <p>You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation queries the protected objects of a scenario-specific policy.
+     * Before you call this operation, you must call <a href="https://help.aliyun.com/document_detail/159779.html">CreateSceneDefensePolicy</a> to create a scenario-specific policy.</p>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call API operations at a reasonable rate.</p>
      * 
      * @param request the request parameters of DescribeSceneDefenseObjects  DescribeSceneDefenseObjectsRequest
      * @return DescribeSceneDefenseObjectsResponse
@@ -885,7 +885,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <p>This operation queries the detailed configurations of created scenario-specific policies, such as the policy status, protected objects, and protection rules.</p>
      * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 10 times per second per user. If the number of calls exceeds the limit, throttling is triggered. This may affect your business. Call this operation within the limit.</p>
+     * <p>The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</p>
      * 
      * @param request the request parameters of DescribeSceneDefensePolicies  DescribeSceneDefensePoliciesRequest
      * @return DescribeSceneDefensePoliciesResponse
@@ -1052,9 +1052,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call the DescribeWebCacheConfigs operation to query the Static Page Caching configurations of websites. The configurations include cache modes and custom caching rules.</p>
-     * <h3>Limits</h3>
-     * <p>You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation queries the configurations of the static page caching feature for website services, such as the cache mode and custom cache rules.</p>
+     * <h3>QPS limits</h3>
+     * <p>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.</p>
      * 
      * @param request the request parameters of DescribeWebCacheConfigs  DescribeWebCacheConfigsRequest
      * @return DescribeWebCacheConfigsResponse
@@ -1093,10 +1093,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation is used to query the configurations of website forwarding rules that you have created by using paging. For example, you can query the forwarding protocol type, origin server address, HTTPS configuration, and IP blacklist configuration.
-     * Before you invoke this operation, you must have invoked <a href="https://help.aliyun.com/document_detail/157463.html">CreateWebRule</a> to create website forwarding rules.</p>
+     * <p>This operation is used to perform a paging query on the configurations of forwarding rules for website services that you have created, such as the forwarding protocol type, origin server address, HTTPS configuration, and IP blacklist configuration.
+     * Before you invoke this operation, you must invoke <a href="https://help.aliyun.com/document_detail/157463.html">CreateWebRule</a> to create a forwarding rule for a website service.</p>
      * <h3>QPS limit</h3>
-     * <p>You can invoke this operation up to 50 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</p>
+     * <p>The queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.</p>
      * 
      * @param request the request parameters of DescribeWebRules  DescribeWebRulesRequest
      * @return DescribeWebRulesResponse
@@ -1190,7 +1190,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p> This operation is suitable only for Anti-DDoS Proxy (Chinese Mainland).</p>
+     * <p>This operation is applicable only to the Anti-DDoS Pro and Anti-DDoS Premium service in the Chinese mainland.</p>
      * </blockquote>
      * 
      * @param request the request parameters of ModifyBlockStatus  ModifyBlockStatusRequest

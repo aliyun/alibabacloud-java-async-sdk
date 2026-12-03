@@ -110,12 +110,12 @@ public class DescribeInstanceIdsRequest extends Request {
         }
 
         /**
-         * <p>The edition of the Anti-DDoS Pro or Anti-DDoS Premium instance to query. Valid values:</p>
+         * <p>The type of the Anti-DDoS Pro or Anti-DDoS Premium instance to query. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) Insurance Edition.</li>
          * <li><strong>1</strong>: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) Unlimited Edition.</li>
-         * <li><strong>2</strong>: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) Acceleration Line.</li>
-         * <li><strong>3</strong>: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) Secure Acceleration Line.</li>
+         * <li><strong>2</strong>: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) acceleration line.</li>
+         * <li><strong>3</strong>: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) secure acceleration line.</li>
          * <li><strong>9</strong>: Anti-DDoS Pro or Anti-DDoS Premium (the Chinese mainland) Professional Edition.</li>
          * </ul>
          * 
@@ -130,9 +130,6 @@ public class DescribeInstanceIdsRequest extends Request {
 
         /**
          * <p>The IDs of the Anti-DDoS Pro or Anti-DDoS Premium instances to query. Maximum value of N: 200.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ddoscoo-cn-mp91j1ao****</p>
          */
         public Builder instanceIds(java.util.List<String> instanceIds) {
             this.putQueryParameter("InstanceIds", instanceIds);
@@ -142,7 +139,7 @@ public class DescribeInstanceIdsRequest extends Request {
 
         /**
          * <p>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management.</p>
-         * <p>If you do not specify this parameter, the default resource group is used.</p>
+         * <p>If you do not configure the settings for this parameter, the default resource group is used.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfm2pz25js****</p>
