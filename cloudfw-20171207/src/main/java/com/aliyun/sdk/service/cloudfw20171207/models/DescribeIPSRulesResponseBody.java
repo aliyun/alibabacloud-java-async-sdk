@@ -213,7 +213,7 @@ public class DescribeIPSRulesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>6DF55258-1448-5386-B263-4771D081****</p>
@@ -232,7 +232,7 @@ public class DescribeIPSRulesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries.</p>
+         * <p>The total number of rules.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -523,7 +523,7 @@ public class DescribeIPSRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The rule description.</p>
+             * <p>The description of the rule.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -534,8 +534,7 @@ public class DescribeIPSRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The supported engine mode.</p>
-             * <p>This value takes effect only when DefaultMode is set to drop (Block). It is not applicable in other modes.</p>
+             * <p>The supported engine mode. This parameter takes effect only when DefaultMode is set to drop (Block). In other modes, this value is not applicable.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -579,7 +578,7 @@ public class DescribeIPSRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The rule UUID.</p>
+             * <p>The UUID of the rule.</p>
              * 
              * <strong>example:</strong>
              * <p>d401b0cb-dc64-4bbe-bba0-3e7c744****</p>
@@ -601,7 +600,7 @@ public class DescribeIPSRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the rule is a custom rule.</p>
+             * <p>Specifies whether the rule is user-defined.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

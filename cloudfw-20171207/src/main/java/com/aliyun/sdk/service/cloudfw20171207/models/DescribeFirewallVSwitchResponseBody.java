@@ -80,7 +80,7 @@ public class DescribeFirewallVSwitchResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>A1562A68-99FA-5D6B-BD5B-2F959F25****</p>
@@ -168,7 +168,7 @@ public class DescribeFirewallVSwitchResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The firewall instance ID.</p>
+             * <p>The instance ID of the firewall.</p>
              * 
              * <strong>example:</strong>
              * <p>vfw-tr-37145c8f5ede45e9****</p>
@@ -353,7 +353,7 @@ public class DescribeFirewallVSwitchResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The available IP address count.</p>
+             * <p>The number of available IP addresses.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -416,7 +416,7 @@ public class DescribeFirewallVSwitchResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC-connected instance ID.</p>
+             * <p>The instance ID of the VPC-connected instance.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-2zeez7gymz5r4pi****am</p>
@@ -427,7 +427,7 @@ public class DescribeFirewallVSwitchResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch ID.</p>
+             * <p>The ID of the vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-bp10qla9mgi42eo****</p>
@@ -438,7 +438,7 @@ public class DescribeFirewallVSwitchResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch name.</p>
+             * <p>The name of the vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-test</p>

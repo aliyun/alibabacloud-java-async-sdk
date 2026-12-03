@@ -118,7 +118,7 @@ public class DescribeAclCheckRequest extends Request {
         } 
 
         /**
-         * <p>The language in which messages are received.</p>
+         * <p>The language type for receiving messages.</p>
          * 
          * <strong>example:</strong>
          * <p>zh</p>
@@ -160,7 +160,7 @@ public class DescribeAclCheckRequest extends Request {
          * <ul>
          * <li>Pending: Unprocessed.</li>
          * <li>Success: Processed successfully.</li>
-         * <li>Processing: Processing.</li>
+         * <li>Processing: In progress.</li>
          * <li>Ignored: Ignored.</li>
          * <li>Failed: Processing failed.</li>
          * <li>PendingOrFailed: Unprocessed or processing failed.</li>

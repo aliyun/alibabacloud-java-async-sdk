@@ -157,7 +157,7 @@ public class DescribeFirewallVSwitchRequest extends Request {
         } 
 
         /**
-         * <p>The virtual private cloud (VPC) border firewalls instance ID.</p>
+         * <p>The instance ID of the virtual private cloud (VPC) firewalls at the border.</p>
          * 
          * <strong>example:</strong>
          * <p>vfw-tr-5b202e7f0be64611****</p>
@@ -169,7 +169,7 @@ public class DescribeFirewallVSwitchRequest extends Request {
         }
 
         /**
-         * <p>The language type.</p>
+         * <p>The language.</p>
          * 
          * <strong>example:</strong>
          * <p>zh</p>
@@ -193,7 +193,7 @@ public class DescribeFirewallVSwitchRequest extends Request {
         }
 
         /**
-         * <p>The current page number.</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -229,7 +229,7 @@ public class DescribeFirewallVSwitchRequest extends Request {
         }
 
         /**
-         * <p>The VPC-connected instance ID.</p>
+         * <p>The instance ID of the VPC-connected instance.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-uf6b5lyul0x******</p>

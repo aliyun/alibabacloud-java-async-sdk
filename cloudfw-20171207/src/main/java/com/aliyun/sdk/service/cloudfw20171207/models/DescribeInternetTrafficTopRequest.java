@@ -242,7 +242,7 @@ public class DescribeInternetTrafficTopRequest extends Request {
         }
 
         /**
-         * <p>The end time. The value is a UNIX timestamp in seconds.</p>
+         * <p>The end time. Specify a UNIX timestamp in seconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -255,7 +255,7 @@ public class DescribeInternetTrafficTopRequest extends Request {
         }
 
         /**
-         * <p>The language type.</p>
+         * <p>The language.</p>
          * 
          * <strong>example:</strong>
          * <p>zh</p>
@@ -279,7 +279,7 @@ public class DescribeInternetTrafficTopRequest extends Request {
         }
 
         /**
-         * <p>The rule protection result.</p>
+         * <p>The defense result of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -303,7 +303,7 @@ public class DescribeInternetTrafficTopRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to display the country name.</p>
+         * <p>Specifies whether to display country names.</p>
          * 
          * <strong>example:</strong>
          * <p>China</p>
@@ -315,7 +315,7 @@ public class DescribeInternetTrafficTopRequest extends Request {
         }
 
         /**
-         * <p>The sorting method.</p>
+         * <p>The sort order.</p>
          * 
          * <strong>example:</strong>
          * <p>in_bytes</p>
@@ -352,7 +352,7 @@ public class DescribeInternetTrafficTopRequest extends Request {
         }
 
         /**
-         * <p>The start time. The value is a UNIX timestamp in seconds.</p>
+         * <p>The start time. Specify a UNIX timestamp in seconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

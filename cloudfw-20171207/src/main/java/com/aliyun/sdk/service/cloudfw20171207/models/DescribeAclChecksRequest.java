@@ -87,7 +87,7 @@ public class DescribeAclChecksRequest extends Request {
         }
 
         /**
-         * <p>The language.</p>
+         * <p>The language type.</p>
          * 
          * <strong>example:</strong>
          * <p>zh</p>

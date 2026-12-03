@@ -155,7 +155,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description note.</p>
+             * <p>The note.</p>
              * 
              * <strong>example:</strong>
              * <p>Reviewed</p>
@@ -917,7 +917,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The action that Cloud Firewall performs on the traffic that matches the access control policy. Valid values:</p>
+             * <p>The action that Cloud Firewall performs on the traffic in the access control policy. Valid values:</p>
              * <ul>
              * <li><strong>accept</strong>: allows the traffic.</li>
              * <li><strong>drop</strong>: blocks the traffic.</li>
@@ -963,7 +963,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of addresses and description notes.</p>
+             * <p>The list of addresses and notes.</p>
              */
             public Builder addresses(java.util.List<Addresses> addresses) {
                 this.addresses = addresses;
@@ -971,7 +971,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the application for the traffic in the access control policy.</p>
+             * <p>The ID of the application in the access control policy.</p>
              * 
              * <strong>example:</strong>
              * <p>plugin_idp4_ciam</p>
@@ -982,7 +982,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The application types supported by the access control policies for VPC border firewalls. Use ApplicationNameList. Valid values:</p>
+             * <p>The application types supported by the access control policies of VPC border firewalls. Use ApplicationNameList. Valid values:</p>
              * <ul>
              * <li><strong>HTTP</strong></li>
              * <li><strong>HTTPS</strong></li>
@@ -1045,7 +1045,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time of the policy. The value is a UNIX timestamp in seconds.</p>
+             * <p>The time when the policy was created. The value is a UNIX timestamp measured in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1761062400</p>
@@ -1078,7 +1078,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the destination port for traffic access in the access control policy. Valid values:</p>
+             * <p>The type of the destination port in the access control policy. Valid values:</p>
              * <ul>
              * <li><strong>port</strong>: port.</li>
              * <li><strong>group</strong>: port address book.</li>
@@ -1101,7 +1101,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the destination port for traffic access in the access control policy. Valid values:</p>
+             * <p>The type of the destination port in the access control policy. Valid values:</p>
              * <ul>
              * <li><strong>port</strong>: port.</li>
              * <li><strong>group</strong>: port address book.</li>
@@ -1118,17 +1118,17 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             /**
              * <p>The destination address in the access control policy. Fuzzy match is supported. The value of this parameter varies based on the destination type.</p>
              * <ul>
-             * <li><p>If the destination type is <code>net</code>, the destination address is a CIDR block. Example: 10.0.3.0/24.</p>
+             * <li><p>If DestinationType is net, the destination address is an IP address block in CIDR format. Example: 10.0.3.0/24.</p>
              * </li>
-             * <li><p>If the destination type is <code>domain</code>, the destination address is a domain name. Example: aliyun.</p>
+             * <li><p>If DestinationType is domain, the destination address is a domain name. Example: aliyun.</p>
              * </li>
-             * <li><p>If the destination type is <code>group</code>, the destination address is the name of an address book. Example: db_group.</p>
+             * <li><p>If DestinationType is group, the destination address is the name of an address book. Example: db_group.</p>
              * </li>
-             * <li><p>If the destination type is <code>location</code>, the destination address is an area name. For more information about the positional encoding of specific areas, see AddControlPolicy. Example: [&quot;BJ11&quot;, &quot;ZB&quot;].</p>
+             * <li><p>If DestinationType is location, the destination address is the area name (for specific area positional encoding, see AddControlPolicy). Example: [&quot;BJ11&quot;, &quot;ZB&quot;].</p>
              * </li>
              * </ul>
              * <blockquote>
-             * <p>If you do not specify this parameter, all types of destination addresses are queried.</p>
+             * <p>If you do not specify this parameter, destination addresses of all types are queried.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1152,13 +1152,13 @@ public class DescribeAclCheckResponseBody extends TeaModel {
              * <ul>
              * <li><p><strong>ip</strong>: IP address book, which contains one or more CIDR blocks.</p>
              * </li>
-             * <li><p><strong>tag</strong>: ECS tag-based address book, which contains the IP addresses of one or more ECS tags.</p>
+             * <li><p><strong>tag</strong>: ECS tag-based address book, which contains the IP addresses of one or more ECS instances that have specific tags.</p>
              * </li>
              * <li><p><strong>domain</strong>: domain name address book, which contains one or more domain names.</p>
              * </li>
              * <li><p><strong>threat</strong>: threat intelligence address book, which contains one or more malicious IP addresses or domain names.</p>
              * </li>
-             * <li><p><strong>backsrc</strong>: back-to-origin address book, which contains the back-to-origin addresses of one or more Anti-DDoS or WAF instances.</p>
+             * <li><p><strong>backsrc</strong>: back-to-origin address book, which contains the back-to-origin IP addresses of one or more Anti-DDoS or WAF instances.</p>
              * </li>
              * </ul>
              * 
@@ -1214,7 +1214,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp of DNS resolution. The value is a UNIX timestamp in seconds.</p>
+             * <p>The timestamp of the DNS resolution. The value is a UNIX timestamp measured in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1579261141</p>
@@ -1241,9 +1241,9 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the Policy Validity Period for the access control policy. The value is a UNIX timestamp in the seconds format. The time must be on the hour or half-hour, and must be at least 30 minutes later than the start time.</p>
+             * <p>The end time of the policy validity period for the access control policy. The value is a UNIX timestamp measured in seconds. The time must be on the hour or half-hour and must be at least 30 minutes later than the start time.</p>
              * <blockquote>
-             * <p>If RepeatType is Permanent, EndTime is empty. If RepeatType is None, Daily, Weekly, or Monthly, EndTime must have a value, and you must specify the end time.</p>
+             * <p>If RepeatType is set to Permanent, EndTime is empty. If RepeatType is set to None, Daily, Weekly, or Monthly, EndTime is required.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1303,7 +1303,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The latest time of hits. The value is a UNIX timestamp in the seconds format.</p>
+             * <p>The UNIX timestamp of the latest hit. The value is a UNIX timestamp measured in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1579261141</p>
@@ -1340,7 +1340,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modification time of the policy. The value is a UNIX timestamp in seconds.</p>
+             * <p>The time when the policy was last modified. The value is a UNIX timestamp measured in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1761062400</p>
@@ -1363,7 +1363,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
 
             /**
              * <p>The priority of the access control policy.</p>
-             * <p>The priority starts from 1 and increments sequentially. A smaller priority number indicates a higher priority.</p>
+             * <p>The priority starts from 1 and increases in ascending order. A smaller value indicates a higher priority.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1422,9 +1422,9 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The recurrence days of the Policy Validity Period for the access control policy.</p>
+             * <p>The recurrence days of the policy validity period for the access control policy.</p>
              * <blockquote>
-             * <p>If RepeatType is set to Weekly, valid values are 0 to 6, where 0 indicates Sunday.
+             * <p>If RepeatType is set to Weekly, valid values are 0 to 6. A week starts on Sunday.
              * If RepeatType is set to Monthly, valid values are 1 to 31.</p>
              * </blockquote>
              */
@@ -1434,9 +1434,9 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The recurrence end time of the Policy Validity Period for the access control policy. Example: 23:30. The time must be on the hour or half-hour, and must be at least 30 minutes later than the recurrence start time.</p>
+             * <p>The recurrence end time of the policy validity period for the access control policy. Example: 23:30. The time must be on the hour or half-hour and must be at least 30 minutes later than the recurrence start time.</p>
              * <blockquote>
-             * <p>If RepeatType is Permanent or None, RepeatEndTime is empty. If RepeatType is Daily, Weekly, or Monthly, RepeatEndTime must have a value, and you must specify the recurrence end time.
+             * <p>If RepeatType is set to Permanent or None, RepeatEndTime is empty. If RepeatType is set to Daily, Weekly, or Monthly, RepeatEndTime is required.
              * The time is in the HH:mm format (24-hour clock). Examples: 08:00 and 23:30.</p>
              * </blockquote>
              * 
@@ -1449,9 +1449,9 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The recurrence start time of the Policy Validity Period for the access control policy. Example: 08:00. The time must be on the hour or half-hour, and must be at least 30 minutes earlier than the recurrence end time.</p>
+             * <p>The recurrence start time of the policy validity period for the access control policy. Example: 08:00. The time must be on the hour or half-hour and must be at least 30 minutes earlier than the recurrence end time.</p>
              * <blockquote>
-             * <p>If RepeatType is Permanent or None, RepeatStartTime is empty. If RepeatType is Daily, Weekly, or Monthly, RepeatStartTime must have a value, and you must specify the recurrence start time.
+             * <p>If RepeatType is set to Permanent or None, RepeatStartTime is empty. If RepeatType is set to Daily, Weekly, or Monthly, RepeatStartTime is required.
              * The time is in the HH:mm format (24-hour clock). Examples: 08:00 and 23:30.</p>
              * </blockquote>
              * 
@@ -1464,7 +1464,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The recurrence type of the Policy Validity Period for the access control policy. Valid values:</p>
+             * <p>The recurrence type of the policy validity period for the access control policy. Valid values:</p>
              * <ul>
              * <li><strong>Permanent</strong> (default): always.</li>
              * <li><strong>None</strong>: specified single time.</li>
@@ -1484,9 +1484,9 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             /**
              * <p>The source address in the access control policy. Valid values:</p>
              * <ul>
-             * <li>If <strong>SourceType</strong> is set to <code>net</code>, the source address is a CIDR block. Example: 192.0.XX.XX/24.</li>
-             * <li>If <strong>SourceType</strong> is set to <code>group</code>, the source address is the name of a source address book. Example: db_group.</li>
-             * <li>If <strong>SourceType</strong> is set to <code>location</code>, the source address is an area. For more information about the positional encoding of specific areas, see <a href="https://help.aliyun.com/document_detail/138867.html">AddControlPolicy</a>. Example: [&quot;BJ11&quot;, &quot;ZB&quot;].</li>
+             * <li>If SourceType is net, the source address is an IP address block in CIDR format. Example: 192.0.XX.XX/24.</li>
+             * <li>If SourceType is group, the source address is the name of a source address book. Example: db_group.</li>
+             * <li>If SourceType is location, the source address is an area (for specific area positional encoding, see <a href="https://help.aliyun.com/document_detail/138867.html">AddControlPolicy</a>). Example: [&quot;BJ11&quot;, &quot;ZB&quot;].</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1510,13 +1510,13 @@ public class DescribeAclCheckResponseBody extends TeaModel {
              * <ul>
              * <li><p><strong>ip</strong>: IP address book, which contains one or more CIDR blocks.</p>
              * </li>
-             * <li><p><strong>tag</strong>: ECS tag-based address book, which contains the IP addresses of one or more ECS tags.</p>
+             * <li><p><strong>tag</strong>: ECS tag-based address book, which contains the IP addresses of one or more ECS instances that have specific tags.</p>
              * </li>
              * <li><p><strong>domain</strong>: domain name address book, which contains one or more domain names.</p>
              * </li>
              * <li><p><strong>threat</strong>: threat intelligence address book, which contains one or more malicious IP addresses or domain names.</p>
              * </li>
-             * <li><p><strong>backsrc</strong>: back-to-origin address book, which contains the back-to-origin addresses of one or more Anti-DDoS or WAF instances.</p>
+             * <li><p><strong>backsrc</strong>: back-to-origin address book, which contains the back-to-origin IP addresses of one or more Anti-DDoS or WAF instances.</p>
              * </li>
              * </ul>
              * 
@@ -1545,8 +1545,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The quota consumed by the access control policy, which is the sum of the quota consumed by each policy.
-             * Quota consumed by a single policy = Number of source addresses (number of CIDR blocks or locations) × Number of destination addresses (number of CIDR blocks, locations, or domain names) × Number of port ranges × Number of applications.</p>
+             * <p>The quota consumed by the access control policy, which is the sum of the quota consumed by each policy. Quota consumed by a single policy = Number of source addresses (number of CIDR blocks or locations) × Number of destination addresses (number of CIDR blocks, locations, or domain names) × Number of port ranges × Number of applications.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -1557,7 +1556,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the query. The value is a UNIX timestamp in seconds.</p>
+             * <p>The start time of the query. The value is a UNIX timestamp measured in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1730318400</p>
@@ -1576,11 +1575,11 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The relationship between multiple ECS tags. Valid values:</p>
+             * <p>The relationship between multiple ECS labels. Valid values:</p>
              * <ul>
-             * <li><p><strong>and</strong>: The logical AND relation. The public IP addresses of Elastic Compute Service (ECS) instances that match all specified tags are added to the address book.</p>
+             * <li><p><strong>and</strong>: The logical AND relation is used. Only the public IP addresses of Elastic Compute Service (ECS) instances that match multiple labels at the same time are added to the address book.</p>
              * </li>
-             * <li><p><strong>or</strong>: The logical OR relation. The public IP addresses of Elastic Compute Service (ECS) instances that match any of the specified tags are added to the address book.</p>
+             * <li><p><strong>or</strong>: The logical OR relation is used. The public IP addresses of Elastic Compute Service (ECS) instances that match any of the labels are added to the address book.</p>
              * </li>
              * </ul>
              * 
@@ -1900,7 +1899,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The action that Cloud Firewall performs on traffic in an access control policy. Valid values:</p>
+             * <p>The action that Cloud Firewall performs on traffic in the access control policy. Valid values:</p>
              * <ul>
              * <li>accept: Allows the traffic.</li>
              * <li>drop: Denies the traffic.</li>
@@ -1916,7 +1915,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The address book.</p>
+             * <p>The address books.</p>
              */
             public Builder addresses(java.util.List<RecommendContentAddresses> addresses) {
                 this.addresses = addresses;
@@ -1943,20 +1942,16 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The destination port for traffic in the access control policy. Valid values:</p>
+             * <p>The destination port of traffic in the access control policy. Valid values:</p>
              * <ul>
-             * <li>If the protocol type is ICMP, DestPort is left empty.</li>
-             * </ul>
-             * <blockquote>
-             * <p>When the protocol type is ICMP, access control on destination ports is not supported.</p>
+             * <li>If the protocol type is ICMP, DestPort is left empty.<blockquote>
+             * <p>Access control on destination ports is not supported when the protocol type is ICMP.</p>
              * </blockquote>
-             * <ul>
-             * <li>If the protocol type is TCP, UDP, or ANY, and the destination port type (DestPortType) is group, DestPort is left empty.</li>
-             * </ul>
-             * <blockquote>
-             * <p>If you set the destination port type to group (destination port address book), you do not need to specify a destination port number. All ports that you want the access control policy to manage are included in the destination port address book.</p>
+             * </li>
+             * <li>If the protocol type is TCP, UDP, or ANY, and the destination port type (DestPortType) is group, DestPort is left empty.<blockquote>
+             * <p>If you set the destination port type to group (destination port address book), you do not need to specify a destination port number. All ports managed by the access control policy are included in the destination port address book.</p>
              * </blockquote>
-             * <ul>
+             * </li>
              * <li>If the protocol type is TCP, UDP, or ANY, and the destination port type (DestPortType) is port, DestPort is the destination port number.</li>
              * </ul>
              * 
@@ -1983,7 +1978,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the destination port for traffic in the access control policy. Valid values:</p>
+             * <p>The destination port type of traffic in the access control policy. Valid values:</p>
              * <ul>
              * <li>port: Port.</li>
              * <li>group: Port address book.</li>
@@ -1998,15 +1993,11 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The destination address in the access control policy. Valid values:</p>
-             * <p>If DestinationType is set to net, Destination is the destination CIDR block.
-             * Example: 1.2.XX.XX/24</p>
-             * <p>If DestinationType is set to group, Destination is the name of the destination address book.
-             * Example: db_group</p>
-             * <p>If DestinationType is set to domain, Destination is the destination domain name.
-             * Example: *.aliyuncs.com</p>
-             * <p>If DestinationType is set to location, Destination is the destination region.
-             * Example: [&quot;BJ11&quot;, &quot;ZB&quot;]</p>
+             * <p>The destination address in the access control policy.
+             * If DestinationType is set to net, Destination is the destination CIDR block. Example: 1.2.XX.XX/24.
+             * If DestinationType is set to group, Destination is the name of the destination address book. Example: db_group.
+             * If DestinationType is set to domain, Destination is the destination domain name. Example: *.aliyuncs.com.
+             * If DestinationType is set to location, Destination is the destination region. Example: [&quot;BJ11&quot;, &quot;ZB&quot;].</p>
              * 
              * <strong>example:</strong>
              * <p>1.2.2.2/32</p>
@@ -2017,16 +2008,12 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the destination address in the access control policy. Valid values:</p>
+             * <p>The destination address type in the access control policy. Valid values:</p>
              * <ul>
-             * <li><p>net: Destination CIDR block.</p>
-             * </li>
-             * <li><p>group: Destination address book.</p>
-             * </li>
-             * <li><p>domain: Destination domain name.</p>
-             * </li>
-             * <li><p>location: Destination region.</p>
-             * </li>
+             * <li>net: Destination CIDR block.</li>
+             * <li>group: Destination address book.</li>
+             * <li>domain: Destination domain name.</li>
+             * <li>location: Destination region.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2038,7 +2025,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The priority of the access control policy. The priority value starts from 1 and increases sequentially. A smaller value indicates a higher priority.</p>
+             * <p>The priority of the access control policy. The priority value starts from 1 and increments sequentially. A smaller value indicates a higher priority.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -2049,7 +2036,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The protocol type of traffic in an access control policy. Valid values:</p>
+             * <p>The protocol type of traffic in the access control policy. Valid values:</p>
              * <ul>
              * <li>ANY (any protocol)</li>
              * <li>TCP</li>
@@ -2066,10 +2053,10 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the access control policy. By default, a policy is enabled after it is created. Valid values:</p>
+             * <p>Specifies whether the access control policy is enabled. By default, a policy is enabled after it is created. Valid values:</p>
              * <ul>
-             * <li>true: Enables the access control policy.</li>
-             * <li>false: Disables the access control policy.</li>
+             * <li>true: The access control policy is enabled.</li>
+             * <li>false: The access control policy is not enabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2081,13 +2068,10 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source address in the access control policy. Valid values:</p>
-             * <p>If SourceType is set to net, Source is the source CIDR block.
-             * Example: 1.1.XX.XX/24</p>
-             * <p>If SourceType is set to group, Source is the name of the source address book.
-             * Example: db_group</p>
-             * <p>If SourceType is set to location, Source is the source region.
-             * Example: [&quot;BJ11&quot;, &quot;ZB&quot;]</p>
+             * <p>The source address in the access control policy. 
+             * If SourceType is set to net, Source is the source CIDR block. Example: 1.1.XX.XX/24.
+             * If SourceType is set to group, Source is the name of the source address book. Example: db_group.
+             * If SourceType is set to location, Source is the source region. Example: [&quot;BJ11&quot;, &quot;ZB&quot;].</p>
              * 
              * <strong>example:</strong>
              * <p>1.1.1.1/32</p>
@@ -2098,7 +2082,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the source address in the access control policy. Valid values:</p>
+             * <p>The source address type in the access control policy. Valid values:</p>
              * <ul>
              * <li>net: Source CIDR block.</li>
              * <li>group: Source address book.</li>
@@ -2179,7 +2163,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
              * <li>DeleteRule: Deletes a policy.</li>
              * <li>DisableRule: Disables a policy.</li>
              * <li>ModifyRule: Modifies a policy.</li>
-             * <li>ModifyAddressGroup: Modifies an IP or domain name address book.</li>
+             * <li>ModifyAddressGroup: Modifies an IP address or domain name address book.</li>
              * <li>ModifyPortGroup: Modifies a port address book.</li>
              * </ul>
              * 
@@ -2228,6 +2212,9 @@ public class DescribeAclCheckResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ErrorMessage")
         private String errorMessage;
 
+        @com.aliyun.core.annotation.NameInMap("ProcessEndTime")
+        private Long processEndTime;
+
         @com.aliyun.core.annotation.NameInMap("ProcessStatus")
         private String processStatus;
 
@@ -2240,6 +2227,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             this.aclStatus = builder.aclStatus;
             this.actionType = builder.actionType;
             this.errorMessage = builder.errorMessage;
+            this.processEndTime = builder.processEndTime;
             this.processStatus = builder.processStatus;
             this.recommendOptions = builder.recommendOptions;
         }
@@ -2288,6 +2276,13 @@ public class DescribeAclCheckResponseBody extends TeaModel {
         }
 
         /**
+         * @return processEndTime
+         */
+        public Long getProcessEndTime() {
+            return this.processEndTime;
+        }
+
+        /**
          * @return processStatus
          */
         public String getProcessStatus() {
@@ -2307,6 +2302,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             private String aclStatus; 
             private String actionType; 
             private String errorMessage; 
+            private Long processEndTime; 
             private String processStatus; 
             private java.util.List<RecommendOptions> recommendOptions; 
 
@@ -2319,6 +2315,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
                 this.aclStatus = model.aclStatus;
                 this.actionType = model.actionType;
                 this.errorMessage = model.errorMessage;
+                this.processEndTime = model.processEndTime;
                 this.processStatus = model.processStatus;
                 this.recommendOptions = model.recommendOptions;
             } 
@@ -2343,7 +2340,7 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The access control policy check status.</p>
+             * <p>The check status of the access control policy.</p>
              * 
              * <strong>example:</strong>
              * <p>Pending</p>
@@ -2354,15 +2351,15 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The action taken for rules that are being processed or have been processed.</p>
-             * <ol>
+             * <p>The action taken for rules that are being processed or have been processed. Valid values:</p>
+             * <ul>
              * <li>CreateRule: Creates a policy.</li>
              * <li>DeleteRule: Deletes a policy.</li>
              * <li>DisableRule: Disables a policy.</li>
              * <li>ModifyRule: Modifies a policy.</li>
-             * <li>ModifyAddressGroup: Modifies an IP or domain name address book.</li>
+             * <li>ModifyAddressGroup: Modifies an IP address or domain name address book.</li>
              * <li>ModifyPortGroup: Modifies a port address book.</li>
-             * </ol>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>DisableRule</p>
@@ -2384,14 +2381,25 @@ public class DescribeAclCheckResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The time when the processing was completed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1705248000</p>
+             */
+            public Builder processEndTime(Long processEndTime) {
+                this.processEndTime = processEndTime;
+                return this;
+            }
+
+            /**
              * <p>The processing status. Valid values:</p>
              * <ol>
-             * <li>Pending: unprocessed</li>
-             * <li>Success: processed successfully</li>
-             * <li>Processing: being processed</li>
-             * <li>Ignored: ignored</li>
-             * <li>Failed: processing failed</li>
-             * <li>PendingOrFailed: unprocessed or processing failed</li>
+             * <li>Pending: unprocessed.</li>
+             * <li>Success: processed.</li>
+             * <li>Processing: being processed.</li>
+             * <li>Ignored: ignored.</li>
+             * <li>Failed: failed to process.</li>
+             * <li>PendingOrFailed: unprocessed or failed to process.</li>
              * </ol>
              * 
              * <strong>example:</strong>

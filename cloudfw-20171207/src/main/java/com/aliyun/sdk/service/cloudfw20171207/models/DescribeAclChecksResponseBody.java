@@ -113,6 +113,9 @@ public class DescribeAclChecksResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("CheckType")
         private String checkType;
 
+        @com.aliyun.core.annotation.NameInMap("ErrorMessage")
+        private String errorMessage;
+
         @com.aliyun.core.annotation.NameInMap("LastCheckTime")
         private String lastCheckTime;
 
@@ -128,6 +131,7 @@ public class DescribeAclChecksResponseBody extends TeaModel {
             this.checkName = builder.checkName;
             this.checkStatus = builder.checkStatus;
             this.checkType = builder.checkType;
+            this.errorMessage = builder.errorMessage;
             this.lastCheckTime = builder.lastCheckTime;
             this.level = builder.level;
             this.taskId = builder.taskId;
@@ -177,6 +181,13 @@ public class DescribeAclChecksResponseBody extends TeaModel {
         }
 
         /**
+         * @return errorMessage
+         */
+        public String getErrorMessage() {
+            return this.errorMessage;
+        }
+
+        /**
          * @return lastCheckTime
          */
         public String getLastCheckTime() {
@@ -203,6 +214,7 @@ public class DescribeAclChecksResponseBody extends TeaModel {
             private String checkName; 
             private String checkStatus; 
             private String checkType; 
+            private String errorMessage; 
             private String lastCheckTime; 
             private String level; 
             private String taskId; 
@@ -216,6 +228,7 @@ public class DescribeAclChecksResponseBody extends TeaModel {
                 this.checkName = model.checkName;
                 this.checkStatus = model.checkStatus;
                 this.checkType = model.checkType;
+                this.errorMessage = model.errorMessage;
                 this.lastCheckTime = model.lastCheckTime;
                 this.level = model.level;
                 this.taskId = model.taskId;
@@ -244,7 +257,7 @@ public class DescribeAclChecksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the ACL check.</p>
+             * <p>The ACL check name.</p>
              * 
              * <strong>example:</strong>
              * <p>AddressBookDomainValid</p>
@@ -277,7 +290,18 @@ public class DescribeAclChecksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp of the latest check. Unit: seconds.</p>
+             * <p>The error message.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Internal error</p>
+             */
+            public Builder errorMessage(String errorMessage) {
+                this.errorMessage = errorMessage;
+                return this;
+            }
+
+            /**
+             * <p>The timestamp of the latest check, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1724982259</p>

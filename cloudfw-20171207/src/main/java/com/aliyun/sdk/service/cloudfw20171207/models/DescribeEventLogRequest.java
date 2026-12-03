@@ -270,12 +270,12 @@ public class DescribeEventLogRequest extends Request {
          * <li><strong>8</strong>: Overflow attack.</li>
          * <li><strong>9</strong>: Web attack.</li>
          * <li><strong>10</strong>: Trojan backdoor.</li>
-         * <li><strong>11</strong>: Virus or worm.</li>
+         * <li><strong>11</strong>: Virus and worm.</li>
          * <li><strong>12</strong>: Mining behavior.</li>
          * <li><strong>13</strong>: Reverse shell.</li>
          * </ul>
          * <blockquote>
-         * <p>If you do not specify this parameter, all attack types are queried.</p>
+         * <p>If you do not specify this parameter, events of all attack types are queried.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -325,10 +325,10 @@ public class DescribeEventLogRequest extends Request {
         }
 
         /**
-         * <p>The type of the Cloud Firewall. Valid values:</p>
+         * <p>The type of Cloud Firewall. Valid values:</p>
          * <ul>
          * <li><strong>VpcFirewall</strong>: VPC firewall.</li>
-         * <li><strong>InternetFirewall</strong> (default): Internet Border firewall.</li>
+         * <li><strong>InternetFirewall</strong> (default): Internet border firewall.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -345,7 +345,7 @@ public class DescribeEventLogRequest extends Request {
         }
 
         /**
-         * <p>The language of the response message.</p>
+         * <p>The language in which you want to receive messages.</p>
          * 
          * <strong>example:</strong>
          * <p>zh</p>
@@ -400,7 +400,7 @@ public class DescribeEventLogRequest extends Request {
          * <li><strong>2</strong>: Block.</li>
          * </ul>
          * <blockquote>
-         * <p>If you do not specify this parameter, all defense statuses are queried.</p>
+         * <p>If you do not specify this parameter, events in all defense statuses are queried.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

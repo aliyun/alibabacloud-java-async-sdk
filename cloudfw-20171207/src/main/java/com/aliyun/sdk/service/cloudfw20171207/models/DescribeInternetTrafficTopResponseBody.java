@@ -93,7 +93,7 @@ public class DescribeInternetTrafficTopResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of traffic data records.</p>
+         * <p>The number of traffic data entries.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -104,7 +104,7 @@ public class DescribeInternetTrafficTopResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The traffic data list.</p>
+         * <p>The list of traffic data entries.</p>
          */
         public Builder dataList(java.util.List<DataList> dataList) {
             this.dataList = dataList;
@@ -266,7 +266,7 @@ public class DescribeInternetTrafficTopResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the item is subscribed.</p>
+             * <p>Indicates whether it is subscribed.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -277,7 +277,7 @@ public class DescribeInternetTrafficTopResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The label list.</p>
+             * <p>The list of labels.</p>
              */
             public Builder labelList(java.util.List<String> labelList) {
                 this.labelList = labelList;
