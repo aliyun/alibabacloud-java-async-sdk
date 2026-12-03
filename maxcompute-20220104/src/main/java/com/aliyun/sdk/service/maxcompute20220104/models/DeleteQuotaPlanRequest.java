@@ -129,7 +129,7 @@ public class DeleteQuotaPlanRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region.</p>
+         * <p>The region ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -141,7 +141,7 @@ public class DeleteQuotaPlanRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant.</p>
+         * <p>The tenant ID.</p>
          * 
          * <strong>example:</strong>
          * <p>416441016836866</p>

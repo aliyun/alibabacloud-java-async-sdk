@@ -70,7 +70,7 @@ public class UpdateMmsDbResponseBody extends TeaModel {
          * <p>The returned result.</p>
          * 
          * <strong>example:</strong>
-         * <p>success</p>
+         * <p>123456</p>
          */
         public Builder data(Long data) {
             this.data = data;

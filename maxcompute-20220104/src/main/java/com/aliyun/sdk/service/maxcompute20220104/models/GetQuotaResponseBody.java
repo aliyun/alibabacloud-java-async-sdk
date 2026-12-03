@@ -301,7 +301,7 @@ public class GetQuotaResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The order information.</p>
+         * <p>The billing policy information.</p>
          */
         public Builder billingPolicy(BillingPolicy billingPolicy) {
             this.billingPolicy = billingPolicy;
@@ -320,10 +320,10 @@ public class GetQuotaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the resource was created.</p>
+         * <p>The creation time of the resource. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>2022-09-06T02:14:44Z</p>
+         * <p>1662430484000</p>
          */
         public Builder createTime(Long createTime) {
             this.createTime = createTime;
@@ -331,7 +331,7 @@ public class GetQuotaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The creator of the resource. This parameter is the UID of an Alibaba Cloud account.</p>
+         * <p>The creator of the resource. The value is the UID of the Alibaba Cloud account.</p>
          * 
          * <strong>example:</strong>
          * <p>672863518</p>
@@ -350,7 +350,7 @@ public class GetQuotaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The quota ID.</p>
+         * <p>quota ID</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -372,7 +372,7 @@ public class GetQuotaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The alias of the quota.</p>
+         * <p>The quota alias.</p>
          * 
          * <strong>example:</strong>
          * <p>quota_nickname</p>
@@ -386,11 +386,7 @@ public class GetQuotaResponseBody extends TeaModel {
          * <p>The description of the quota.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;minCU&quot;:10,	
-         * &quot;adhocCU&quot;:0,
-         * &quot;maxCU&quot;:10,
-         * &quot;schedulerType&quot;:&quot;Fair&quot;,
-         * }</p>
+         * <p>{&quot;minCU&quot;: 10, &quot;adhocCU&quot;: 0, &quot;maxCU&quot;: 10, &quot;schedulerType&quot;: &quot;Fair&quot;}</p>
          */
         public Builder parameter(java.util.Map<String, ?> parameter) {
             this.parameter = parameter;
@@ -431,7 +427,7 @@ public class GetQuotaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The identifier of the MaxCompute quota object. This identifier is the same as the identifier in the bill of Alibaba Cloud. This parameter is used in tagging scenarios.</p>
+         * <p>The identifier of the MaxCompute quota object. This identifier is consistent with the identifier in Alibaba Cloud billing and is used in tagging scenarios.</p>
          */
         public Builder saleTag(SaleTag saleTag) {
             this.saleTag = saleTag;
@@ -439,7 +435,7 @@ public class GetQuotaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time-sharing information.</p>
+         * <p>The schedule information.</p>
          */
         public Builder scheduleInfo(ScheduleInfo scheduleInfo) {
             this.scheduleInfo = scheduleInfo;
@@ -458,7 +454,7 @@ public class GetQuotaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the level-2 quotas.</p>
+         * <p>The secondary quota information.</p>
          */
         public Builder subQuotaInfoList(java.util.List<SubQuotaInfoList> subQuotaInfoList) {
             this.subQuotaInfoList = subQuotaInfoList;
@@ -488,7 +484,7 @@ public class GetQuotaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>This parameter corresponds to the resourceSystemType field of the control cluster.</p>
+         * <p>The resourceSystemType field of the control cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>FUXI_ONLINE</p>
@@ -581,12 +577,10 @@ public class GetQuotaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The billing method.</p>
+             * <p>The billing method. Valid values:</p>
              * <ul>
-             * <li><p>subscription: indicates a subscription quota.</p>
-             * </li>
-             * <li><p>payasyougo: indicates a pay-as-you-go quota.</p>
-             * </li>
+             * <li>subscription: Subscription quota.</li>
+             * <li>payasyougo: Pay-as-you-go quota.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -598,7 +592,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The specifications of the order.</p>
+             * <p>The order specification.</p>
              * 
              * <strong>example:</strong>
              * <p>OdpsStandard</p>
@@ -692,12 +686,10 @@ public class GetQuotaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The billing method.</p>
+             * <p>The billing method. Valid values:</p>
              * <ul>
-             * <li><p>subscription: indicates a subscription quota.</p>
-             * </li>
-             * <li><p>payasyougo: indicates a pay-as-you-go quota.</p>
-             * </li>
+             * <li>subscription: Subscription quota.</li>
+             * <li>payasyougo: Pay-as-you-go quota.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -709,7 +701,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The specifications of the order.</p>
+             * <p>The order specification.</p>
              * 
              * <strong>example:</strong>
              * <p>OdpsStandard</p>
@@ -790,7 +782,7 @@ public class GetQuotaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The identifier of the MaxCompute quota object. This identifier also exists in the billing subsystem of Alibaba Cloud. You can use this identifier to associate the costs of a quota object with a tag.</p>
+             * <p>The identifier of the MaxCompute quota object. This identifier also exists in the Alibaba Cloud billing subsystem. You can use this identifier to associate all fees of the quota object with a specific tag.</p>
              */
             public Builder resourceIds(java.util.List<String> resourceIds) {
                 this.resourceIds = resourceIds;
@@ -798,7 +790,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the object. Currently, only quota and project are supported.</p>
+             * <p>The type of the object. Only quota and project are supported.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;quota&quot;</p>
@@ -946,7 +938,7 @@ public class GetQuotaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The quota plan that is in effect based on the scheduling plan.</p>
+             * <p>The quota plan that takes effect according to the schedule.</p>
              * 
              * <strong>example:</strong>
              * <p>planA</p>
@@ -957,10 +949,10 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the currPlan was scheduled.</p>
+             * <p>The time when the current plan is scheduled. The format is HH:mm:ss (24-hour clock).</p>
              * 
              * <strong>example:</strong>
-             * <p>0800</p>
+             * <p>08:00:00</p>
              */
             public Builder currTime(String currTime) {
                 this.currTime = currTime;
@@ -968,7 +960,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The quota plan that is about to take effect based on the scheduling plan.</p>
+             * <p>The quota plan that will take effect according to the schedule.</p>
              * 
              * <strong>example:</strong>
              * <p>planB</p>
@@ -979,10 +971,10 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the next_plan is scheduled.</p>
+             * <p>The time when the next plan is scheduled. The format is HH:mm:ss (24-hour clock).</p>
              * 
              * <strong>example:</strong>
-             * <p>1700</p>
+             * <p>17:00:00</p>
              */
             public Builder nextTime(String nextTime) {
                 this.nextTime = nextTime;
@@ -990,8 +982,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The quota plan that takes effect immediately.
-             * This parameter is not empty if a user triggers a plan that is different from the curr_plan to take effect immediately.</p>
+             * <p>The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from the current plan.</p>
              * 
              * <strong>example:</strong>
              * <p>planC</p>
@@ -1002,10 +993,10 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the immediate-effect plan was triggered.</p>
+             * <p>The time when the immediate effect is triggered. The format is HH:mm:ss (24-hour clock).</p>
              * 
              * <strong>example:</strong>
-             * <p>1500</p>
+             * <p>15:00:00</p>
              */
             public Builder onceTime(String onceTime) {
                 this.onceTime = onceTime;
@@ -1107,12 +1098,10 @@ public class GetQuotaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The billing method.</p>
+             * <p>The billing method. Valid values:</p>
              * <ul>
-             * <li><p>subscription: indicates a subscription quota.</p>
-             * </li>
-             * <li><p>payasyougo: indicates a pay-as-you-go quota.</p>
-             * </li>
+             * <li>subscription: Subscription quota.</li>
+             * <li>payasyougo: Pay-as-you-go quota.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1124,7 +1113,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The specifications of the order.</p>
+             * <p>The order specification.</p>
              * 
              * <strong>example:</strong>
              * <p>OdpsStandard</p>
@@ -1272,7 +1261,7 @@ public class GetQuotaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The value of elastic reserved CUs.</p>
+             * <p>The number of elastic reserved CUs.</p>
              * 
              * <strong>example:</strong>
              * <p>50</p>
@@ -1283,7 +1272,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Enables the priority feature.</p>
+             * <p>Specifies whether priority is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1294,7 +1283,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable exclusive use.</p>
+             * <p>Specifies whether the quota is exclusive.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1305,7 +1294,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The upper limit of reserved computing units (CUs).</p>
+             * <p>The upper limit of reserved CUs.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1317,7 +1306,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The guaranteed reserved CUs.</p>
+             * <p>The guaranteed number of reserved CUs.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1340,7 +1329,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The upper limit of CUs for a single job.</p>
+             * <p>The CU limit for a single job.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -1410,7 +1399,7 @@ public class GetQuotaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The identifier of the MaxCompute quota object. This identifier also exists in the billing subsystem of Alibaba Cloud. You can use this identifier to associate the costs of a quota object with a tag.</p>
+             * <p>The identifier of the MaxCompute quota object. This identifier also exists in the Alibaba Cloud billing subsystem. You can use this identifier to associate all fees of the quota object with a specific tag.</p>
              */
             public Builder resourceIds(java.util.List<String> resourceIds) {
                 this.resourceIds = resourceIds;
@@ -1418,7 +1407,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the object. Currently, only quota and project are supported.</p>
+             * <p>The type of the object. Only quota and project are supported.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;quota&quot;</p>
@@ -1566,7 +1555,7 @@ public class GetQuotaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The quota plan that is in effect based on the scheduling plan.</p>
+             * <p>The quota plan that takes effect according to the schedule.</p>
              * 
              * <strong>example:</strong>
              * <p>planA</p>
@@ -1577,10 +1566,10 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the currPlan was scheduled.</p>
+             * <p>The time when the current plan is scheduled. The format is HH:mm:ss (24-hour clock).</p>
              * 
              * <strong>example:</strong>
-             * <p>0800</p>
+             * <p>08:00:00</p>
              */
             public Builder currTime(String currTime) {
                 this.currTime = currTime;
@@ -1588,7 +1577,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The quota plan that is about to take effect based on the scheduling plan.</p>
+             * <p>The quota plan that will take effect according to the schedule.</p>
              * 
              * <strong>example:</strong>
              * <p>planB</p>
@@ -1599,10 +1588,10 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the next_plan is scheduled.</p>
+             * <p>The time when the next plan is scheduled. The format is HH:mm:ss (24-hour clock).</p>
              * 
              * <strong>example:</strong>
-             * <p>1700</p>
+             * <p>17:00:00</p>
              */
             public Builder nextTime(String nextTime) {
                 this.nextTime = nextTime;
@@ -1610,8 +1599,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The quota plan that takes effect immediately.
-             * This parameter is not empty if a user triggers a plan that is different from the curr_plan to take effect immediately.</p>
+             * <p>The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from the current plan.</p>
              * 
              * <strong>example:</strong>
              * <p>planC</p>
@@ -1622,10 +1610,10 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the immediate-effect plan was triggered.</p>
+             * <p>The time when the immediate effect is triggered. The format is HH:mm:ss (24-hour clock).</p>
              * 
              * <strong>example:</strong>
-             * <p>1500</p>
+             * <p>15:00:00</p>
              */
             public Builder onceTime(String onceTime) {
                 this.onceTime = onceTime;
@@ -1909,7 +1897,7 @@ public class GetQuotaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The order information.</p>
+             * <p>The billing policy information.</p>
              */
             public Builder billingPolicy(SubQuotaInfoListBillingPolicy billingPolicy) {
                 this.billingPolicy = billingPolicy;
@@ -1928,10 +1916,10 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the resource was created.</p>
+             * <p>The creation time of the resource. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
-             * <p>2022-09-06T02:14:44Z</p>
+             * <p>1662430484000</p>
              */
             public Builder createTime(Long createTime) {
                 this.createTime = createTime;
@@ -1939,7 +1927,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creator of the resource. This parameter is the UID of an Alibaba Cloud account.</p>
+             * <p>The creator of the resource. The value is the UID of the Alibaba Cloud account.</p>
              * 
              * <strong>example:</strong>
              * <p>672863518</p>
@@ -1950,7 +1938,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The level-2 quota ID.</p>
+             * <p>The ID of the secondary quota.</p>
              * 
              * <strong>example:</strong>
              * <p>1000048</p>
@@ -1961,7 +1949,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the level-2 quota.</p>
+             * <p>The name of the secondary quota.</p>
              * 
              * <strong>example:</strong>
              * <p>subquotaA</p>
@@ -1972,7 +1960,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nickname of the level-2 quota.</p>
+             * <p>The nickname of the secondary quota.</p>
              * 
              * <strong>example:</strong>
              * <p>subquotaA</p>
@@ -2013,7 +2001,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identifier of the MaxCompute quota object. This identifier is the same as the identifier in the bill of Alibaba Cloud. This parameter is used in tagging scenarios.</p>
+             * <p>The identifier of the MaxCompute quota object. This identifier is consistent with the identifier in Alibaba Cloud billing and is used in tagging scenarios.</p>
              */
             public Builder saleTag(SubQuotaInfoListSaleTag saleTag) {
                 this.saleTag = saleTag;
@@ -2062,7 +2050,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter corresponds to the resourceSystemType field of the control cluster.</p>
+             * <p>The resourceSystemType field of the control cluster.</p>
              * 
              * <strong>example:</strong>
              * <p>FUXI_ONLINE</p>
@@ -2351,7 +2339,7 @@ public class GetQuotaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The order information.</p>
+             * <p>The billing policy information.</p>
              */
             public Builder billingPolicy(DataBillingPolicy billingPolicy) {
                 this.billingPolicy = billingPolicy;
@@ -2370,10 +2358,10 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the resource was created.</p>
+             * <p>The creation time of the resource. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
-             * <p>2022-09-06T02:14:44Z</p>
+             * <p>1662430484000</p>
              */
             public Builder createTime(Long createTime) {
                 this.createTime = createTime;
@@ -2381,7 +2369,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creator of the resource. This parameter is the UID of an Alibaba Cloud account.</p>
+             * <p>The creator of the resource. The value is the UID of the Alibaba Cloud account.</p>
              * 
              * <strong>example:</strong>
              * <p>672863518</p>
@@ -2392,7 +2380,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The quota ID.</p>
+             * <p>quota ID</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -2414,7 +2402,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The alias of the quota.</p>
+             * <p>The quota alias.</p>
              * 
              * <strong>example:</strong>
              * <p>quota_nickname</p>
@@ -2428,11 +2416,7 @@ public class GetQuotaResponseBody extends TeaModel {
              * <p>The description of the quota.</p>
              * 
              * <strong>example:</strong>
-             * <p>{&quot;minCU&quot;:10,	
-             * &quot;adhocCU&quot;:0,
-             * &quot;maxCU&quot;:10,
-             * &quot;schedulerType&quot;:&quot;Fair&quot;,
-             * }</p>
+             * <p>{&quot;minCU&quot;: 10, &quot;adhocCU&quot;: 0, &quot;maxCU&quot;: 10, &quot;schedulerType&quot;: &quot;Fair&quot;}</p>
              */
             public Builder parameter(java.util.Map<String, ?> parameter) {
                 this.parameter = parameter;
@@ -2462,7 +2446,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identifier of the MaxCompute quota object. This identifier is the same as the identifier in the bill of Alibaba Cloud. This parameter is used in tagging scenarios.</p>
+             * <p>The identifier of the MaxCompute quota object. This identifier is consistent with the identifier in Alibaba Cloud billing and is used in tagging scenarios.</p>
              */
             public Builder saleTag(DataSaleTag saleTag) {
                 this.saleTag = saleTag;
@@ -2470,7 +2454,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time-sharing information.</p>
+             * <p>The schedule information.</p>
              */
             public Builder scheduleInfo(DataScheduleInfo scheduleInfo) {
                 this.scheduleInfo = scheduleInfo;
@@ -2489,7 +2473,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the level-2 quotas.</p>
+             * <p>The secondary quota information.</p>
              */
             public Builder subQuotaInfoList(java.util.List<DataSubQuotaInfoList> subQuotaInfoList) {
                 this.subQuotaInfoList = subQuotaInfoList;
@@ -2519,7 +2503,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter corresponds to the resourceSystemType field of the control cluster.</p>
+             * <p>The resourceSystemType field of the control cluster.</p>
              * 
              * <strong>example:</strong>
              * <p>FUXI_ONLINE</p>
@@ -2600,7 +2584,7 @@ public class GetQuotaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The identifier of the MaxCompute quota object. This identifier also exists in the billing subsystem of Alibaba Cloud. You can use this identifier to associate the costs of a quota object with a tag.</p>
+             * <p>The identifier of the MaxCompute quota object. This identifier also exists in the Alibaba Cloud billing subsystem. You can use this identifier to associate all fees of the quota object with a specific tag.</p>
              */
             public Builder resourceIds(java.util.List<String> resourceIds) {
                 this.resourceIds = resourceIds;
@@ -2608,7 +2592,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the object. Currently, only quota and project are supported.</p>
+             * <p>The type of the object. Only quota and project are supported.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;quota&quot;</p>
@@ -2756,7 +2740,7 @@ public class GetQuotaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The quota plan that is in effect based on the scheduling plan.</p>
+             * <p>The quota plan that takes effect according to the schedule.</p>
              * 
              * <strong>example:</strong>
              * <p>planA</p>
@@ -2767,10 +2751,10 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the currPlan was scheduled.</p>
+             * <p>The time when the current plan is scheduled. The format is HH:mm:ss (24-hour clock).</p>
              * 
              * <strong>example:</strong>
-             * <p>0800</p>
+             * <p>08:00:00</p>
              */
             public Builder currTime(String currTime) {
                 this.currTime = currTime;
@@ -2778,7 +2762,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The quota plan that is about to take effect based on the scheduling plan.</p>
+             * <p>The quota plan that will take effect according to the schedule.</p>
              * 
              * <strong>example:</strong>
              * <p>planB</p>
@@ -2789,10 +2773,10 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the next_plan is scheduled.</p>
+             * <p>The time when the next plan is scheduled. The format is HH:mm:ss (24-hour clock).</p>
              * 
              * <strong>example:</strong>
-             * <p>1700</p>
+             * <p>17:00:00</p>
              */
             public Builder nextTime(String nextTime) {
                 this.nextTime = nextTime;
@@ -2800,8 +2784,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The quota plan that takes effect immediately.
-             * This parameter is not empty if a user triggers a plan that is different from the curr_plan to take effect immediately.</p>
+             * <p>The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from the current plan.</p>
              * 
              * <strong>example:</strong>
              * <p>planC</p>
@@ -2812,10 +2795,10 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the immediate-effect plan was triggered.</p>
+             * <p>The time when the immediate effect is triggered. The format is HH:mm:ss (24-hour clock).</p>
              * 
              * <strong>example:</strong>
-             * <p>1500</p>
+             * <p>15:00:00</p>
              */
             public Builder onceTime(String onceTime) {
                 this.onceTime = onceTime;
@@ -2917,12 +2900,10 @@ public class GetQuotaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The billing method.</p>
+             * <p>The billing method. Valid values:</p>
              * <ul>
-             * <li><p>subscription: indicates a subscription quota.</p>
-             * </li>
-             * <li><p>payasyougo: indicates a pay-as-you-go quota.</p>
-             * </li>
+             * <li>subscription: Subscription quota.</li>
+             * <li>payasyougo: Pay-as-you-go quota.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2934,7 +2915,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The specifications of the order.</p>
+             * <p>The order specification.</p>
              * 
              * <strong>example:</strong>
              * <p>OdpsStandard</p>
@@ -3082,7 +3063,7 @@ public class GetQuotaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The value of elastic reserved CUs.</p>
+             * <p>The number of elastic reserved CUs.</p>
              * 
              * <strong>example:</strong>
              * <p>50</p>
@@ -3093,7 +3074,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Enables the priority feature.</p>
+             * <p>Specifies whether priority is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -3104,7 +3085,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable exclusive use.</p>
+             * <p>Specifies whether the quota is exclusive.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -3115,7 +3096,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The upper limit of reserved computing units (CUs).</p>
+             * <p>The upper limit of reserved CUs.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -3127,7 +3108,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The guaranteed reserved CUs.</p>
+             * <p>The guaranteed number of reserved CUs.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -3150,7 +3131,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The upper limit of CUs for a single job.</p>
+             * <p>The CU limit for a single job.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -3220,7 +3201,7 @@ public class GetQuotaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The identifier of the MaxCompute quota object. This identifier also exists in the billing subsystem of Alibaba Cloud. You can use this identifier to associate the costs of a quota object with a tag.</p>
+             * <p>The identifier of the MaxCompute quota object. This identifier also exists in the Alibaba Cloud billing subsystem. You can use this identifier to associate all fees of the quota object with a specific tag.</p>
              */
             public Builder resourceIds(java.util.List<String> resourceIds) {
                 this.resourceIds = resourceIds;
@@ -3228,7 +3209,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the object. Currently, only quota and project are supported.</p>
+             * <p>The type of the object. Only quota and project are supported.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;quota&quot;</p>
@@ -3376,7 +3357,7 @@ public class GetQuotaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The quota plan that is in effect based on the scheduling plan.</p>
+             * <p>The quota plan that takes effect according to the schedule.</p>
              * 
              * <strong>example:</strong>
              * <p>planA</p>
@@ -3387,10 +3368,10 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the currPlan was scheduled.</p>
+             * <p>The time when the current plan is scheduled. The format is HH:mm:ss (24-hour clock).</p>
              * 
              * <strong>example:</strong>
-             * <p>0800</p>
+             * <p>08:00:00</p>
              */
             public Builder currTime(String currTime) {
                 this.currTime = currTime;
@@ -3398,7 +3379,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The quota plan that is about to take effect based on the scheduling plan.</p>
+             * <p>The quota plan that will take effect according to the schedule.</p>
              * 
              * <strong>example:</strong>
              * <p>planB</p>
@@ -3409,10 +3390,10 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the next_plan is scheduled.</p>
+             * <p>The time when the next plan is scheduled. The format is HH:mm:ss (24-hour clock).</p>
              * 
              * <strong>example:</strong>
-             * <p>1700</p>
+             * <p>17:00:00</p>
              */
             public Builder nextTime(String nextTime) {
                 this.nextTime = nextTime;
@@ -3420,8 +3401,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The quota plan that takes effect immediately.
-             * This parameter is not empty if a user triggers a plan that is different from the curr_plan to take effect immediately.</p>
+             * <p>The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from the current plan.</p>
              * 
              * <strong>example:</strong>
              * <p>planC</p>
@@ -3432,10 +3412,10 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the immediate-effect plan was triggered.</p>
+             * <p>The time when the immediate effect is triggered. The format is HH:mm:ss (24-hour clock).</p>
              * 
              * <strong>example:</strong>
-             * <p>1500</p>
+             * <p>15:00:00</p>
              */
             public Builder onceTime(String onceTime) {
                 this.onceTime = onceTime;
@@ -3719,7 +3699,7 @@ public class GetQuotaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The order information.</p>
+             * <p>The billing policy information.</p>
              */
             public Builder billingPolicy(GetQuotaResponseBodySubQuotaInfoListBillingPolicy billingPolicy) {
                 this.billingPolicy = billingPolicy;
@@ -3738,10 +3718,10 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the resource was created.</p>
+             * <p>The creation time of the resource. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
-             * <p>2022-09-06T02:14:44Z</p>
+             * <p>1662430484000</p>
              */
             public Builder createTime(Long createTime) {
                 this.createTime = createTime;
@@ -3749,7 +3729,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creator of the resource. This parameter is the UID of an Alibaba Cloud account.</p>
+             * <p>The creator of the resource. The value is the UID of the Alibaba Cloud account.</p>
              * 
              * <strong>example:</strong>
              * <p>672863518</p>
@@ -3760,7 +3740,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The level-2 quota ID.</p>
+             * <p>The ID of the secondary quota.</p>
              * 
              * <strong>example:</strong>
              * <p>1000048</p>
@@ -3771,7 +3751,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the level-2 quota.</p>
+             * <p>The name of the secondary quota.</p>
              * 
              * <strong>example:</strong>
              * <p>subquotaA</p>
@@ -3782,7 +3762,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The alias of the level-2 quota.</p>
+             * <p>The alias of the secondary quota.</p>
              * 
              * <strong>example:</strong>
              * <p>subquotaA</p>
@@ -3796,11 +3776,7 @@ public class GetQuotaResponseBody extends TeaModel {
              * <p>The description of the quota.</p>
              * 
              * <strong>example:</strong>
-             * <p>{&quot;minCU&quot;:10,	
-             * &quot;adhocCU&quot;:0,
-             * &quot;maxCU&quot;:10,
-             * &quot;schedulerType&quot;:&quot;Fair&quot;,
-             * }</p>
+             * <p>{&quot;minCU&quot;: 10, &quot;adhocCU&quot;: 0, &quot;maxCU&quot;: 10, &quot;schedulerType&quot;: &quot;Fair&quot;}</p>
              */
             public Builder parameter(SubQuotaInfoListParameter parameter) {
                 this.parameter = parameter;
@@ -3830,7 +3806,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identifier of the MaxCompute quota object. This identifier is the same as the identifier in the bill of Alibaba Cloud. This parameter is used in tagging scenarios.</p>
+             * <p>The identifier of the MaxCompute quota object. This identifier is consistent with the identifier in Alibaba Cloud billing and is used in tagging scenarios.</p>
              */
             public Builder saleTag(GetQuotaResponseBodySubQuotaInfoListSaleTag saleTag) {
                 this.saleTag = saleTag;
@@ -3838,7 +3814,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time-sharing information.</p>
+             * <p>The schedule information.</p>
              */
             public Builder scheduleInfo(GetQuotaResponseBodySubQuotaInfoListScheduleInfo scheduleInfo) {
                 this.scheduleInfo = scheduleInfo;
@@ -3879,7 +3855,7 @@ public class GetQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter corresponds to the resourceSystemType field of the control cluster.</p>
+             * <p>The resourceSystemType field of the control cluster.</p>
              * 
              * <strong>example:</strong>
              * <p>FUXI_ONLINE</p>

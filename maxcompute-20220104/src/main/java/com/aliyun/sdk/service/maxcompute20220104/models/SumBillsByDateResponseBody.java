@@ -80,7 +80,7 @@ public class SumBillsByDateResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of results.</p>
+         * <p>The list of returned results.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -216,7 +216,7 @@ public class SumBillsByDateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the item. The value of this parameter depends on the <code>statsType</code> parameter in the request. If <code>statsType</code> is <code>PROJECT</code>, this parameter indicates the instance name. If <code>statsType</code> is <code>FEE_ITEM</code>, this parameter can be a value such as <code>DRStorage</code>, <code>ComputationSql</code>, or <code>Storage</code>.</p>
+             * <p>The name of the billing item. If the billing item type is PROJECT, this parameter indicates the instance name. If the billing item type is FEE_ITEM, the value can be DRStorage, ComputationSql, Storage, or similar.</p>
              * 
              * <strong>example:</strong>
              * <p>projectName</p>
@@ -227,7 +227,7 @@ public class SumBillsByDateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The item\&quot;s cost as a percentage of the total daily cost. This value does not include a percent sign (%).</p>
+             * <p>The percentage of the cost in the current total cost. The value does not include the percent sign.</p>
              * 
              * <strong>example:</strong>
              * <p>50</p>
@@ -323,7 +323,7 @@ public class SumBillsByDateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The total cost for the specified <code>dateTime</code>.</p>
+             * <p>The total cost of the billing items under the current dateTime dimension.</p>
              * 
              * <strong>example:</strong>
              * <p>2000</p>
@@ -345,7 +345,7 @@ public class SumBillsByDateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The date of the statistics, in <code>yyyyMMdd</code> format.</p>
+             * <p>The statistical date. The format is yyyyMMdd.</p>
              * 
              * <strong>example:</strong>
              * <p>20250719</p>
@@ -356,7 +356,7 @@ public class SumBillsByDateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A list of billable items.</p>
+             * <p>The list of billing items.</p>
              */
             public Builder itemBills(java.util.List<ItemBills> itemBills) {
                 this.itemBills = itemBills;

@@ -67,10 +67,10 @@ public class DeleteMmsTimerResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the deleted timer.</p>
+         * <p>The ID of the deleted data source.</p>
          * 
          * <strong>example:</strong>
-         * <p>success</p>
+         * <p>123456</p>
          */
         public Builder data(Long data) {
             this.data = data;

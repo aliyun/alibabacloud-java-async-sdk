@@ -102,7 +102,7 @@ public class GetProjectRequest extends Request {
         } 
 
         /**
-         * <p>The project name.</p>
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class GetProjectRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to include additional information (securityProperties, superAdmins).</p>
+         * <p>Specifies whether to include additional information, such as securityProperties and superAdmins.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -127,7 +127,7 @@ public class GetProjectRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to include additional information (productType).</p>
+         * <p>Specifies whether to include additional information, such as productType.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -139,7 +139,7 @@ public class GetProjectRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to include additional information (properties.storageTierInfo).</p>
+         * <p>Specifies whether to include additional information, such as properties.storageTierInfo.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

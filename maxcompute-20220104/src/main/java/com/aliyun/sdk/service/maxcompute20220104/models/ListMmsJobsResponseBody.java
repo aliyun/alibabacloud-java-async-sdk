@@ -67,7 +67,7 @@ public class ListMmsJobsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the returned data.</p>
+         * <p>The detailed response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -287,7 +287,10 @@ public class ListMmsJobsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The mapping from source column names to destination column names.</p>
+             * <p>The mapping between the source column name and the destination column name in the format of {source column name: destination column name}.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;c-1&quot;:&quot;c_1&quot;}</p>
              */
             public Builder columnMapping(java.util.Map<String, String> columnMapping) {
                 this.columnMapping = columnMapping;
@@ -295,7 +298,7 @@ public class ListMmsJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Enable verification. The current method runs SELECT COUNT on both the source and destination and compares the row counts.</p>
+             * <p>Specifies whether to enable verification. Currently, the verification method is to execute the SELECT COUNT statement on the source and destination to compare the number of rows.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -306,7 +309,7 @@ public class ListMmsJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Enable incremental migration. Only new or modified partitions are migrated. Modified partitions are re-migrated.</p>
+             * <p>Incremental migration: Only new or changed partitions are migrated. Note that changed partitions are migrated again.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -317,7 +320,7 @@ public class ListMmsJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Other configuration settings.</p>
+             * <p>Other configuration information.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;spark.executor.mem&quot;: &quot;2g&quot;}</p>
@@ -328,7 +331,10 @@ public class ListMmsJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The partition filter expression. Specify the partition filter expression for each table.</p>
+             * <p>The partition filter expression. This parameter specifies the partition filter expression for a table.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;student&quot;:&quot;p1 &gt;= &quot;2022-03-04&quot; and (p2 = 10 or p3 &gt; 20) and p4 in (&quot;abc&quot;, &quot;cde&quot;)&quot;}</p>
              */
             public Builder partitionFilters(java.util.Map<String, String> partitionFilters) {
                 this.partitionFilters = partitionFilters;
@@ -336,7 +342,10 @@ public class ListMmsJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>When type is set to Partitions, specify the partition IDs of the tables to migrate.</p>
+             * <p>The list of partition IDs of the tables to be migrated. This parameter is valid when type is set to Partitions.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[123,132]</p>
              */
             public Builder partitions(java.util.List<Long> partitions) {
                 this.partitions = partitions;
@@ -344,7 +353,7 @@ public class ListMmsJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Deprecated.</p>
+             * <p>Depcreated</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -355,7 +364,7 @@ public class ListMmsJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>When type is set to Database, specify the tables to exclude from migration.</p>
+             * <p>The list of tables to be excluded from migration. This parameter is valid when type is set to Database.</p>
              */
             public Builder tableBlackList(java.util.List<String> tableBlackList) {
                 this.tableBlackList = tableBlackList;
@@ -363,7 +372,10 @@ public class ListMmsJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mapping from source table names to destination table names.</p>
+             * <p>The mapping between the source table name and the destination table name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;a&quot;:&quot;a1&quot;}</p>
              */
             public Builder tableMapping(java.util.Map<String, String> tableMapping) {
                 this.tableMapping = tableMapping;
@@ -371,7 +383,7 @@ public class ListMmsJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>When type is set to Database, specify the tables to migrate. If you do not specify tableWhiteList, all tables in the specified database are migrated.</p>
+             * <p>The list of tables to be migrated. This parameter is valid when type is set to Database. If this parameter is not specified, all tables in the corresponding database are migrated.</p>
              */
             public Builder tableWhiteList(java.util.List<String> tableWhiteList) {
                 this.tableWhiteList = tableWhiteList;
@@ -379,7 +391,7 @@ public class ListMmsJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>When type is set to Tables, specify the names of the tables to migrate.</p>
+             * <p>The list of names of the tables to be migrated. This parameter is valid when type is set to Tables.</p>
              */
             public Builder tables(java.util.List<String> tables) {
                 this.tables = tables;
@@ -387,7 +399,7 @@ public class ListMmsJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Deprecated. Valid values: MOCK, HIVE (hive udtf task), HIVE_DATAX (hive datax task), COPY_TASK (ODPS Copy Task), ODPS_INSERT_OVERWRITE (ODPS simple insert overwrite task), MC2MC_VERIFY, OSS, HIVE_OSS, HIVE_SPARK, and BIGQUERY.</p>
+             * <p><strong>[Deprecated]</strong> The task type. Valid values: MOCK, HIVE (Hive UDTF task), HIVE_DATAX (Hive DataX task), COPY_TASK (ODPS copy task), ODPS_INSERT_OVERWRITE (ODPS simple insert overwrite task), MC2MC_VERIFY, OSS, HIVE_OSS, HIVE_SPARK, and BIGQUERY.</p>
              * 
              * <strong>example:</strong>
              * <p>BIGQUERY</p>
@@ -398,7 +410,7 @@ public class ListMmsJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Deprecated.</p>
+             * <p>Depcreated</p>
              * 
              * <strong>example:</strong>
              * <p>Depcreated</p>
@@ -671,7 +683,7 @@ public class ListMmsJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the migration job is stopped.</p>
+             * <p>Specifies whether the migration job is stopped.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-12-17 15:44:17</p>
@@ -715,7 +727,7 @@ public class ListMmsJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The estimated completion time of the migration. A smaller eta value increases the priority of the migration job.</p>
+             * <p>The expected migration completion time. Note: A smaller ETA value indicates a higher priority for the migration task.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-05-06</p>
@@ -737,7 +749,7 @@ public class ListMmsJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the migration job.</p>
+             * <p>The migration job name.</p>
              * 
              * <strong>example:</strong>
              * <p>migrate_db_1</p>
@@ -759,7 +771,7 @@ public class ListMmsJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the data source.</p>
+             * <p>The data source name.</p>
              * 
              * <strong>example:</strong>
              * <p>demo</p>
@@ -770,7 +782,7 @@ public class ListMmsJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the source database.</p>
+             * <p>The source database name.</p>
              * 
              * <strong>example:</strong>
              * <p>test_db_1</p>
@@ -781,7 +793,7 @@ public class ListMmsJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source schema name. This is the schema in a Layer 3 namespace.</p>
+             * <p>The source schema name, which is the schema in the three-level namespace.</p>
              * 
              * <strong>example:</strong>
              * <p>test_table_1</p>
@@ -792,7 +804,7 @@ public class ListMmsJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the migration job.</p>
+             * <p>The migration job status.</p>
              * 
              * <strong>example:</strong>
              * <p>DONE</p>
@@ -803,7 +815,7 @@ public class ListMmsJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the migration job is stopped.</p>
+             * <p>Specifies whether the migration job is stopped.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -825,7 +837,7 @@ public class ListMmsJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of migration tasks in the job.</p>
+             * <p>The number of migration tasks included.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -951,7 +963,7 @@ public class ListMmsJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of entries returned on each page.</p>
+             * <p>The page size.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

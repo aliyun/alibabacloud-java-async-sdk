@@ -119,12 +119,12 @@ public class GetQuotaRequest extends Request {
         } 
 
         /**
-         * <p>The name of the quota.</p>
+         * <p>The quota name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>%E9%BB%98%E8%AE%A4%E9%A2%84%E4%BB%98%E8%B4%B9Quota_p</p>
-         * <h1>Chinese name needs to be UTF-8 URL-encoded</h1>
+         * <h1>Chinese names must be escaped using UTF-8 URL encoding</h1>
          */
         public Builder nickname(String nickname) {
             this.putPathParameter("nickname", nickname);
@@ -142,7 +142,11 @@ public class GetQuotaRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to include submodules. Valid values: -true: includes submodules. -false (default): does not include submodules.</p>
+         * <p>Specifies whether to include submodules. Valid values:</p>
+         * <ul>
+         * <li>true: Includes submodules.</li>
+         * <li>false: Does not include submodules. This is the default value.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -154,7 +158,7 @@ public class GetQuotaRequest extends Request {
         }
 
         /**
-         * region.
+         * <p>The region.</p>
          */
         public Builder region(String region) {
             this.putQueryParameter("region", region);
@@ -163,7 +167,7 @@ public class GetQuotaRequest extends Request {
         }
 
         /**
-         * tenantId.
+         * <p>The tenant ID.</p>
          */
         public Builder tenantId(String tenantId) {
             this.putQueryParameter("tenantId", tenantId);

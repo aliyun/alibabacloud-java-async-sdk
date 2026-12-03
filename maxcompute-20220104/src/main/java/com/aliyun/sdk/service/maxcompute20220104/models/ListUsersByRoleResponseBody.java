@@ -75,7 +75,7 @@ public class ListUsersByRoleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0be3e0bb16654558425251398e27a9</p>
@@ -188,7 +188,7 @@ public class ListUsersByRoleResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The users.</p>
+             * <p>The list of users.</p>
              */
             public Builder users(java.util.List<Users> users) {
                 this.users = users;

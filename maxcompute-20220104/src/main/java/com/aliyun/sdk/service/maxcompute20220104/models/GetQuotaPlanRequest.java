@@ -103,7 +103,7 @@ public class GetQuotaPlanRequest extends Request {
         } 
 
         /**
-         * <p>The name of the quota.</p>
+         * <p>The quota name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class GetQuotaPlanRequest extends Request {
         }
 
         /**
-         * <p>The name of the quota plan.</p>
+         * <p>The quota plan name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -129,7 +129,7 @@ public class GetQuotaPlanRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region.</p>
+         * <p>The region ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-beijing</p>
@@ -141,7 +141,7 @@ public class GetQuotaPlanRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant.</p>
+         * <p>The tenant ID.</p>
          * 
          * <strong>example:</strong>
          * <p>483212237127906</p>

@@ -75,7 +75,7 @@ public class ListUsersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0a06dd4816687424611405643e3730</p>
@@ -183,7 +183,7 @@ public class ListUsersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the Alibaba Cloud account.</p>
+             * <p>The account ID.</p>
              * 
              * <strong>example:</strong>
              * <p>16783562****</p>
@@ -194,7 +194,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The username of the account.</p>
+             * <p>The account name.</p>
              * 
              * <strong>example:</strong>
              * <p>Bob@</p>
@@ -205,7 +205,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the account.</p>
+             * <p>The account type.</p>
              * 
              * <strong>example:</strong>
              * <p>ALIYUN</p>
@@ -227,7 +227,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the tenant.</p>
+             * <p>The tenant ID.</p>
              * 
              * <strong>example:</strong>
              * <p>1567253789</p>
@@ -323,7 +323,7 @@ public class ListUsersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The page number of the returned page.</p>
+             * <p>The current page number.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -334,7 +334,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of entries returned per page.</p>
+             * <p>The number of entries displayed on each page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -345,7 +345,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of returned entries.</p>
+             * <p>The total number of returned results.</p>
              * 
              * <strong>example:</strong>
              * <p>64</p>
@@ -356,7 +356,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The users.</p>
+             * <p>The list of users.</p>
              */
             public Builder users(java.util.List<Users> users) {
                 this.users = users;

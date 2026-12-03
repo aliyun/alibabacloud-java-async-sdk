@@ -101,7 +101,7 @@ public class CreateMmsFetchMetadataJobRequest extends Request {
         }
 
         /**
-         * <p>Updates metadata for the specified source database, schema, or dataset.</p>
+         * <p>Updates the metadata of the specified source database, schema, or dataset.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -113,7 +113,7 @@ public class CreateMmsFetchMetadataJobRequest extends Request {
         }
 
         /**
-         * <p>Updates metadata for the specified source tables.</p>
+         * <p>Specifies the source tables whose metadata you want to update.</p>
          */
         public Builder tableNames(java.util.List<String> tableNames) {
             this.putBodyParameter("tableNames", tableNames);

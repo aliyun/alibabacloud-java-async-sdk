@@ -88,7 +88,7 @@ public class GetMmsFetchMetadataJobRequest extends Request {
         }
 
         /**
-         * <p>The ID of the asynchronous task for metadata synchronization.</p>
+         * <p>The ID of the asynchronous node for metadata synchronization.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

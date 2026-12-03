@@ -80,7 +80,7 @@ public class ListInstancesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned data.</p>
+         * <p>The returned result.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -88,7 +88,7 @@ public class ListInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. If the value of this parameter is not 200, the request failed.</p>
+         * <p>Indicates whether the operation is successful. If the value is not null and is not 200, the operation failed.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>

@@ -88,7 +88,7 @@ public class GetMmsTimerRequest extends Request {
         }
 
         /**
-         * <p>The ID of the timer.</p>
+         * <p>The ID of the scheduled task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

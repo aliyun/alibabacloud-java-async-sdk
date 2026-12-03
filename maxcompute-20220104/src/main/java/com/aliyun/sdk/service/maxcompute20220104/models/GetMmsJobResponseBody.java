@@ -287,7 +287,10 @@ public class GetMmsJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The column name mapping in the format of {source column name: destination column name}.</p>
+             * <p>The mapping between source column names and destination column names.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;c-1&quot;:&quot;c_1&quot;}</p>
              */
             public Builder columnMapping(java.util.Map<String, String> columnMapping) {
                 this.columnMapping = columnMapping;
@@ -295,7 +298,7 @@ public class GetMmsJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable verification. The current verification method executes SELECT COUNT on both the source and destination to compare row counts.</p>
+             * <p>Specifies whether to enable verification. Currently, the verification method executes a SELECT COUNT statement on both the source and destination to compare the number of rows.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -306,7 +309,7 @@ public class GetMmsJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable incremental migration. Only new partitions or modified partitions are migrated. Modified partitions are re-migrated.</p>
+             * <p>The incremental migration configuration. When enabled, only new or changed partitions are migrated. Note that changed partitions are migrated again.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -317,7 +320,7 @@ public class GetMmsJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The additional configuration information.</p>
+             * <p>Other configuration information.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;spark.executor.mem&quot;: &quot;2g&quot;}</p>
@@ -328,7 +331,10 @@ public class GetMmsJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The partition filter expressions. Specifies the partition filter expression for a given table.</p>
+             * <p>The partition filter expressions. This parameter configures the partition filter expression for a specified table.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;student&quot;:&quot;p1 &gt;= &quot;2022-03-04&quot; and (p2 = 10 or p3 &gt; 20) and p4 in (&quot;abc&quot;, &quot;cde&quot;)&quot;}</p>
              */
             public Builder partitionFilters(java.util.Map<String, String> partitionFilters) {
                 this.partitionFilters = partitionFilters;
@@ -336,7 +342,10 @@ public class GetMmsJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of partition IDs of the tables to migrate. This parameter takes effect when type is set to Partitions.</p>
+             * <p>The list of partition IDs of the tables to be migrated. This parameter is used when type is set to Partitions.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[123,132]</p>
              */
             public Builder partitions(java.util.List<Long> partitions) {
                 this.partitions = partitions;
@@ -355,7 +364,7 @@ public class GetMmsJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of tables to exclude from migration. This parameter takes effect when type is set to Database.</p>
+             * <p>The list of tables to be excluded from migration. This parameter is used when type is set to Database.</p>
              */
             public Builder tableBlackList(java.util.List<String> tableBlackList) {
                 this.tableBlackList = tableBlackList;
@@ -363,7 +372,10 @@ public class GetMmsJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mapping from source table names to destination table names.</p>
+             * <p>The mapping between source table names and destination table names.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;a&quot;:&quot;a1&quot;}</p>
              */
             public Builder tableMapping(java.util.Map<String, String> tableMapping) {
                 this.tableMapping = tableMapping;
@@ -371,7 +383,7 @@ public class GetMmsJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of tables to migrate. This parameter takes effect when type is set to Database. If tableWhiteList is not specified, all tables in the corresponding database are migrated.</p>
+             * <p>The list of tables to be migrated. This parameter is used when type is set to Database. If tableWhiteList is not specified, all tables in the corresponding database are migrated.</p>
              */
             public Builder tableWhiteList(java.util.List<String> tableWhiteList) {
                 this.tableWhiteList = tableWhiteList;
@@ -379,7 +391,7 @@ public class GetMmsJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of table names to migrate. This parameter takes effect when type is set to Tables.</p>
+             * <p>The list of table names to be migrated. This parameter is used when type is set to Tables.</p>
              */
             public Builder tables(java.util.List<String> tables) {
                 this.tables = tables;
@@ -387,7 +399,7 @@ public class GetMmsJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong> Valid values: MOCK, HIVE (hive udtf task), HIVE_DATAX (hive datax task), COPY_TASK (ODPS Copy Task), ODPS_INSERT_OVERWRITE (ODPS simple insert overwrite task), MC2MC_VERIFY, OSS, HIVE_OSS, HIVE_SPARK, BIGQUERY.</p>
+             * <p><strong>[Deprecated]</strong> The task type. Valid values: MOCK, HIVE (Hive UDTF task), HIVE_DATAX (Hive DataX task), COPY_TASK (ODPS copy task), ODPS_INSERT_OVERWRITE (ODPS simple insert overwrite task), MC2MC_VERIFY, OSS, HIVE_OSS, HIVE_SPARK, and BIGQUERY.</p>
              * 
              * <strong>example:</strong>
              * <p>BIGQUERY</p>
@@ -671,7 +683,7 @@ public class GetMmsJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time in the format of YYYY-MM-DD HH:mm:ss.</p>
+             * <p>The creation time in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-12-17 15:44:17</p>
@@ -715,7 +727,7 @@ public class GetMmsJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expected migration completion time. A smaller eta value indicates a higher priority for the migration task.</p>
+             * <p>The expected migration completion time. Note: A smaller ETA value indicates a higher priority for the migration task.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-05-06</p>
@@ -781,7 +793,7 @@ public class GetMmsJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source schema name in a three-level namespace.</p>
+             * <p>The source schema name, which is the schema in the three-level namespace.</p>
              * 
              * <strong>example:</strong>
              * <p>default</p>
@@ -803,7 +815,7 @@ public class GetMmsJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the job is stopped.</p>
+             * <p>Indicates whether the migration job is stopped.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -836,7 +848,7 @@ public class GetMmsJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The migration scope. Valid values: Database, Tables, Partitions.</p>
+             * <p>The migration scope.</p>
              * 
              * <strong>example:</strong>
              * <p>Tables</p>

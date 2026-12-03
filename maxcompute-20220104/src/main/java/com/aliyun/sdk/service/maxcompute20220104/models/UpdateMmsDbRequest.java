@@ -143,7 +143,7 @@ public class UpdateMmsDbRequest extends Request {
         }
 
         /**
-         * <p>The name of the destination schema in MaxCompute.</p>
+         * <p>The MaxCompute schema that corresponds to the source database.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>

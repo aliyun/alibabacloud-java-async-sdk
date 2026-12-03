@@ -87,7 +87,7 @@ public class SumComputeMetricsByRecordRequest extends Request {
         } 
 
         /**
-         * <p>The end of the time range to query, specified as a required Unix timestamp in milliseconds.</p>
+         * <p>The end time of the statistical period. This parameter is required and must be a timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1718590596556</p>
@@ -99,7 +99,7 @@ public class SumComputeMetricsByRecordRequest extends Request {
         }
 
         /**
-         * <p>The list of project names.</p>
+         * <p>The list of instance names.</p>
          */
         public Builder projectNames(java.util.List<String> projectNames) {
             this.putBodyParameter("projectNames", projectNames);
@@ -108,7 +108,7 @@ public class SumComputeMetricsByRecordRequest extends Request {
         }
 
         /**
-         * <p>The start of the time range to query, specified as a required Unix timestamp in milliseconds.</p>
+         * <p>The start time of the statistical period. This parameter is required and must be a timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1715393576201</p>

@@ -87,7 +87,7 @@ public class DeleteProjectRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to perform a logical deletion. The default value is true. A value of false indicates a physical deletion.</p>
+         * <p>Specifies whether to logically delete the project. Default value: true. A value of false indicates a physical deletion.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

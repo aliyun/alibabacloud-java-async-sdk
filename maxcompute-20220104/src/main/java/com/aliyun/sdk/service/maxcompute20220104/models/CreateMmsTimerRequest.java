@@ -271,7 +271,7 @@ public class CreateMmsTimerRequest extends Request {
         } 
 
         /**
-         * <p>The data source ID.</p>
+         * <p>The ID of the data source.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -285,7 +285,10 @@ public class CreateMmsTimerRequest extends Request {
         }
 
         /**
-         * <p>The mapping between source and destination column names in the {source column name: destination column name} format.</p>
+         * <p>The mapping from the source column name to the destination column name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;c-1&quot;:&quot;c_1&quot;}</p>
          */
         public Builder columnMapping(java.util.Map<String, String> columnMapping) {
             this.putBodyParameter("columnMapping", columnMapping);
@@ -318,7 +321,7 @@ public class CreateMmsTimerRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable verification. Currently, the verification method executes SELECT COUNT on the source and destination to compare the number of rows.</p>
+         * <p>Specifies whether to enable verification. Currently, the verification method is to execute SELECT COUNT on the source and destination ends and compare the number of rows.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -343,6 +346,9 @@ public class CreateMmsTimerRequest extends Request {
 
         /**
          * <p>Other configuration information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         public Builder others(java.util.Map<String, ?> others) {
             this.putBodyParameter("others", others);
@@ -351,7 +357,10 @@ public class CreateMmsTimerRequest extends Request {
         }
 
         /**
-         * <p>The partition filter expression. Configure the partition filter expression for the specified table.</p>
+         * <p>The partition filter expression. Configure the partition filter expression corresponding to the specified table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;student&quot;:&quot;p1 &gt;= &quot;2022-03-04&quot; and (p2 = 10 or p3 &gt; 20) and p4 in (&quot;abc&quot;, &quot;cde&quot;)&quot;}</p>
          */
         public Builder partitionFilters(java.util.Map<String, String> partitionFilters) {
             this.putBodyParameter("partitionFilters", partitionFilters);
@@ -360,7 +369,7 @@ public class CreateMmsTimerRequest extends Request {
         }
 
         /**
-         * <p>The list of partition IDs for the tables to be migrated. Specify this parameter when type is set to Partitions.</p>
+         * <p>When type is set to Partitions, this parameter specifies the list of partition IDs of the tables to be migrated.</p>
          */
         public Builder partitions(java.util.List<Long> partitions) {
             this.putBodyParameter("partitions", partitions);
@@ -369,7 +378,7 @@ public class CreateMmsTimerRequest extends Request {
         }
 
         /**
-         * <p>The schedule type of the scheduled task. Valid values: Daily (runs daily) and Hourly (runs hourly).</p>
+         * <p>The schedule type of the scheduled task. Valid values: Daily (scheduled daily) and Hourly (scheduled hourly).</p>
          * 
          * <strong>example:</strong>
          * <p>Daily</p>
@@ -381,7 +390,7 @@ public class CreateMmsTimerRequest extends Request {
         }
 
         /**
-         * <p>The name of the source database.</p>
+         * <p>The name of the source database. Note: This parameter is actually required. If it is not provided, the service returns ILLEGAL_ARGUMENT.</p>
          * 
          * <strong>example:</strong>
          * <p>src_db</p>
@@ -393,7 +402,7 @@ public class CreateMmsTimerRequest extends Request {
         }
 
         /**
-         * <p>The list of tables to exclude from migration. Specify this parameter when type is set to Database.</p>
+         * <p>When type is set to Database, this parameter specifies the tables to be excluded from migration by using tableBlackList.</p>
          */
         public Builder tableBlackList(java.util.List<String> tableBlackList) {
             this.putBodyParameter("tableBlackList", tableBlackList);
@@ -402,7 +411,10 @@ public class CreateMmsTimerRequest extends Request {
         }
 
         /**
-         * <p>The mapping between the source table name and the destination table name.</p>
+         * <p>The mapping from the source table name to the destination table name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;a&quot;:&quot;a1&quot;}</p>
          */
         public Builder tableMapping(java.util.Map<String, String> tableMapping) {
             this.putBodyParameter("tableMapping", tableMapping);
@@ -411,7 +423,7 @@ public class CreateMmsTimerRequest extends Request {
         }
 
         /**
-         * <p>The list of tables to migrate. Specify this parameter when type is set to Database. If this parameter is not specified, all tables in the corresponding database are migrated.</p>
+         * <p>When type is set to Database, this parameter specifies the list of tables to be migrated. If tableWhiteList is not specified, all tables under the corresponding database are migrated.</p>
          */
         public Builder tableWhiteList(java.util.List<String> tableWhiteList) {
             this.putBodyParameter("tableWhiteList", tableWhiteList);
@@ -420,7 +432,7 @@ public class CreateMmsTimerRequest extends Request {
         }
 
         /**
-         * <p>The list of names of the tables to be migrated. Specify this parameter when type is set to Tables.</p>
+         * <p>When type is set to Tables, this parameter specifies the list of names of the tables to be migrated.</p>
          */
         public Builder tables(java.util.List<String> tables) {
             this.putBodyParameter("tables", tables);
@@ -429,7 +441,7 @@ public class CreateMmsTimerRequest extends Request {
         }
 
         /**
-         * <p>The schedule time of the scheduled task. When scheduleType is set to Daily, the value is in the HH:MM format. When scheduleType is set to Hourly, the value is in the MM format.</p>
+         * <p>The scheduled execution time. When scheduleType is set to Daily, the value is in the HH:MM format. When scheduleType is set to Hourly, the value is in the MM format.</p>
          * 
          * <strong>example:</strong>
          * <p>12:00</p>

@@ -74,7 +74,7 @@ public class UpdateProjectIpWhiteListRequest extends Request {
         } 
 
         /**
-         * <p>The name of the MaxCompute project.</p>
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

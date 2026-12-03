@@ -228,7 +228,7 @@ public class ListStorageTablesInfoRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to sort data in ascending order.</p>
+         * <p>Specifies whether to sort the results in ascending order when orderColumn is specified. A value of true indicates ascending order, and a value of false indicates descending order. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -240,11 +240,11 @@ public class ListStorageTablesInfoRequest extends Request {
         }
 
         /**
-         * <p>The date on which the statistics are collected, in days. Set this parameter to a value in the <code>YYYYMMdd</code> format.</p>
+         * <p>The statistical snapshot date. The format is yyyyMMdd. The date must be earlier than the current day.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>20241205</p>
+         * <p>20251125</p>
          */
         public Builder date(String date) {
             this.putQueryParameter("date", date);
@@ -253,10 +253,10 @@ public class ListStorageTablesInfoRequest extends Request {
         }
 
         /**
-         * <p>The sorting column.</p>
+         * <p>The field used for sorting. Valid values: totalStorageFileCount, totalStorage, standardStorageFileCount, standardStorage, longTermStorageFileCount, longTermStorage, lowFreqStorageFileCount, lowFreqStorage, totalFrequency, and totalInputAmount. If this parameter is not specified, no sorting is applied.</p>
          * 
          * <strong>example:</strong>
-         * <p>totalFrequency</p>
+         * <p>totalStorage</p>
          */
         public Builder orderColumn(String orderColumn) {
             this.putQueryParameter("orderColumn", orderColumn);
@@ -265,7 +265,7 @@ public class ListStorageTablesInfoRequest extends Request {
         }
 
         /**
-         * <p>The page number.</p>
+         * <p>The page number. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -277,7 +277,7 @@ public class ListStorageTablesInfoRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Default value: 10.</p>
+         * <p>The number of entries per page. Default value: 10. Maximum value: 100. If the value exceeds 100, it is processed as 100.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -289,10 +289,10 @@ public class ListStorageTablesInfoRequest extends Request {
         }
 
         /**
-         * <p>The number of recent days for comparison.</p>
+         * <p>The number of days to look back for calculating the total storage change rate. The value must be greater than 0. Default value: 1. For example, a value of 7 indicates that the storage usage on the statistical date is compared with the snapshot from 7 days ago.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>7</p>
          */
         public Builder recentDays(Integer recentDays) {
             this.putQueryParameter("recentDays", recentDays);
@@ -313,10 +313,10 @@ public class ListStorageTablesInfoRequest extends Request {
         }
 
         /**
-         * <p>The name of the schema.</p>
+         * <p>The name of the schema to query. If this parameter is not specified, the default schema is queried.</p>
          * 
          * <strong>example:</strong>
-         * <p>schema</p>
+         * <p>default</p>
          */
         public Builder schema(String schema) {
             this.putQueryParameter("schema", schema);
@@ -325,10 +325,10 @@ public class ListStorageTablesInfoRequest extends Request {
         }
 
         /**
-         * <p>The name of the table that you want to use for fuzzy match.</p>
+         * <p>The table name prefix used to filter tables by name. For example, sales matches tables whose names start with sales.</p>
          * 
          * <strong>example:</strong>
-         * <p>bank</p>
+         * <p>sales</p>
          */
         public Builder tablePrefix(String tablePrefix) {
             this.putQueryParameter("tablePrefix", tablePrefix);
@@ -337,7 +337,7 @@ public class ListStorageTablesInfoRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant. You can log on to the MaxCompute console, and choose <strong>Tenants</strong> &gt; <strong>Tenant Property</strong> from the left-side navigation pane to view the tenant ID.</p>
+         * <p>The tenant ID. You can view the tenant ID by logging on to the MaxCompute console and choosing <strong>Tenant Management</strong> &gt; <strong>Tenant Properties</strong> in the left-side navigation pane.</p>
          * 
          * <strong>example:</strong>
          * <p>28074710977****</p>
@@ -349,7 +349,14 @@ public class ListStorageTablesInfoRequest extends Request {
         }
 
         /**
-         * <p>The storage types.</p>
+         * <p>The storage type filter. Valid values:</p>
+         * <ul>
+         * <li>standardStorage: standard storage</li>
+         * <li>lowFreqStorage: infrequent access storage</li>
+         * <li>longTermStorage: long-term storage</li>
+         * <li>mixedStorage: mixed storage
+         * If this parameter is not specified, tables are not filtered by storage type.</li>
+         * </ul>
          */
         public Builder types(java.util.List<String> types) {
             String typesShrink = shrink(types, "types", "simple");

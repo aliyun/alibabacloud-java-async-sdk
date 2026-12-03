@@ -87,7 +87,7 @@ public class GetStorageSizeSummaryRequest extends Request {
         } 
 
         /**
-         * <p>The date of statistics. The value is at the day level. The format is YYYYMMdd.</p>
+         * <p>The statistical date at the day level. Specify the time parameter in the YYYYMMdd format.</p>
          * 
          * <strong>example:</strong>
          * <p>20241205</p>

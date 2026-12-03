@@ -391,7 +391,7 @@ public class ListMmsTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The task creation time. The format is YYYY-MM-DD HH:mm:ss.</p>
+             * <p>The task creation time. Format: YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-10-25 04:21:01</p>
@@ -446,7 +446,7 @@ public class ListMmsTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time. The format is YYYY-MM-DD HH:mm:ss.</p>
+             * <p>The end time. Format: YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-10-25 07:21:01</p>
@@ -545,7 +545,7 @@ public class ListMmsTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source schema name. This is the schema in the three-level namespace.</p>
+             * <p>The source schema name in the three-level namespace.</p>
              * 
              * <strong>example:</strong>
              * <p>default</p>
@@ -567,7 +567,7 @@ public class ListMmsTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time. The format is YYYY-MM-DD HH:mm:ss.</p>
+             * <p>The start time. Format: YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-10-25 06:21:01</p>

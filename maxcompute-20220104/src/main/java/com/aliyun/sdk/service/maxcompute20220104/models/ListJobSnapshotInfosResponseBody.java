@@ -140,9 +140,9 @@ public class ListJobSnapshotInfosResponseBody extends TeaModel {
          * <ul>
          * <li>1xx: Informational. The request was received and is being processed.</li>
          * <li>2xx: Success. The request was successfully received, understood, and accepted by the server.</li>
-         * <li>3xx: Redirection. The request was redirected, and further action is required to complete it.</li>
-         * <li>4xx: Client error. The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.</li>
-         * <li>5xx: Server error. The server failed to fulfill the request due to other reasons.</li>
+         * <li>3xx: Redirection. The request was redirected, and further action is required to complete the request.</li>
+         * <li>4xx: Client Error. The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.</li>
+         * <li>5xx: Server Error. The server failed to fulfill the request due to other reasons.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -600,7 +600,7 @@ public class ListJobSnapshotInfosResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The requested CPU resources of the job at the snapshot time. Unit: Core.</p>
+             * <p>The CPU request of the job at the snapshot time. Unit: Core.</p>
              * 
              * <strong>example:</strong>
              * <p>200</p>
@@ -622,7 +622,7 @@ public class ListJobSnapshotInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The CPU fulfillment rate of the job at the snapshot time, which is calculated as CPU usage divided by requested CPU resources.</p>
+             * <p>The CPU fulfillment rate of the job at the snapshot time, which is calculated by dividing the CPU usage by the CPU request.</p>
              * 
              * <strong>example:</strong>
              * <p>0.5</p>
@@ -644,7 +644,7 @@ public class ListJobSnapshotInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account ID of the task owner.</p>
+             * <p>The task owner account ID.</p>
              * 
              * <strong>example:</strong>
              * <p>duty_2</p>
@@ -666,7 +666,10 @@ public class ListJobSnapshotInfosResponseBody extends TeaModel {
             }
 
             /**
-             * extPlatformId.
+             * <p>The identifier of the external platform from which the job was submitted, such as DataWorks.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>dataworks</p>
              */
             public Builder extPlatformId(String extPlatformId) {
                 this.extPlatformId = extPlatformId;
@@ -729,7 +732,7 @@ public class ListJobSnapshotInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The requested memory resources of the job at the snapshot time. Unit: MB.</p>
+             * <p>The memory request of the job at the snapshot time. Unit: MB.</p>
              * 
              * <strong>example:</strong>
              * <p>409600</p>
@@ -751,7 +754,7 @@ public class ListJobSnapshotInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The memory fulfillment rate of the job at the snapshot time, which is calculated as memory usage divided by requested memory resources.</p>
+             * <p>The memory fulfillment rate of the job at the snapshot time, which is calculated by dividing the memory usage by the memory request.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -762,7 +765,7 @@ public class ListJobSnapshotInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The CPU usage ratio of a subscription job at the snapshot time, which is calculated as CPU usage divided by the sum of reserved CPU and elastic reserved CPU. This parameter is not returned for pay-as-you-go jobs.</p>
+             * <p>The CPU usage ratio of a subscription job at the snapshot time, which is calculated by dividing the CPU usage by the sum of reserved CPU and elastic reserved CPU. This parameter is not available for pay-as-you-go jobs.</p>
              * 
              * <strong>example:</strong>
              * <p>0.6</p>
@@ -773,7 +776,7 @@ public class ListJobSnapshotInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The memory usage ratio of a subscription job at the observation time, which is calculated as memory usage divided by the sum of reserved memory and elastic reserved memory. This parameter is not returned for pay-as-you-go jobs.</p>
+             * <p>The memory usage ratio of a subscription job at the observation time, which is calculated by dividing the memory usage by the sum of reserved memory and elastic reserved memory. This parameter is not available for pay-as-you-go jobs.</p>
              * 
              * <strong>example:</strong>
              * <p>0.6</p>
@@ -839,7 +842,7 @@ public class ListJobSnapshotInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job started running.</p>
+             * <p>The time when the job started to run.</p>
              * <blockquote>
              * <p>The time when the job obtained the first compute resource. The value is a UNIX timestamp in seconds.</p>
              * </blockquote>
@@ -853,7 +856,7 @@ public class ListJobSnapshotInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The running duration, which is the time from when the job started running to the snapshot time. If the job has not started running, this parameter is empty. Unit: s.</p>
+             * <p>The running duration, which is the time from the start time to the snapshot time. If the job has not started, this parameter is empty. Unit: s.</p>
              * 
              * <strong>example:</strong>
              * <p>43</p>
@@ -875,7 +878,7 @@ public class ListJobSnapshotInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The snapshot time. The value is a UNIX timestamp, Unit: s.</p>
+             * <p>The snapshot time. The value is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1736821848</p>
@@ -888,7 +891,7 @@ public class ListJobSnapshotInfosResponseBody extends TeaModel {
             /**
              * <p>The job status.</p>
              * <blockquote>
-             * <p>The status of a job in a snapshot is always running.</p>
+             * <p>The status of a snapshot job is always running.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -900,7 +903,7 @@ public class ListJobSnapshotInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job was submitted. The value is a UNIX timestamp, Unit: s.</p>
+             * <p>The time when the job was submitted. The value is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1736821785</p>
@@ -922,7 +925,7 @@ public class ListJobSnapshotInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total duration, which is the time from when the job was submitted to the snapshot time. Unit: s.</p>
+             * <p>The total duration, which is the time from the submission time to the snapshot time. Unit: s.</p>
              * 
              * <strong>example:</strong>
              * <p>63</p>
@@ -933,7 +936,7 @@ public class ListJobSnapshotInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The waiting duration, which is the time from when the job was submitted to when it started running. If the job has not started running, the value is the time from when the job was submitted to the snapshot time. Unit: s.</p>
+             * <p>The waiting duration, which is the time from the submission time to the start time of the job. If the job has not started, this is the time from the submission time to the snapshot time. Unit: s.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>

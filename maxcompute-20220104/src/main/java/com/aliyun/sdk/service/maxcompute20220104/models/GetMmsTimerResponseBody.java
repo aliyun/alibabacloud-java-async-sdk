@@ -67,7 +67,7 @@ public class GetMmsTimerResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The data returned.</p>
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,7 @@ public class GetMmsTimerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>0a06dfe716674588654372173ec0da</p>
@@ -261,7 +261,10 @@ public class GetMmsTimerResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>A map of source column names to destination column names.</p>
+             * <p>The mapping of source column names to destination column names.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;c-1&quot;:&quot;c_2&quot;}</p>
              */
             public Builder columnMapping(java.util.Map<String, String> columnMapping) {
                 this.columnMapping = columnMapping;
@@ -269,7 +272,7 @@ public class GetMmsTimerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Whether to migrate table data.</p>
+             * <p>Specifies whether to migrate table data.</p>
              */
             public Builder enableDataMigration(Boolean enableDataMigration) {
                 this.enableDataMigration = enableDataMigration;
@@ -277,7 +280,7 @@ public class GetMmsTimerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Whether to migrate the table schema.</p>
+             * <p>Specifies whether to migrate the table schema.</p>
              */
             public Builder enableSchemaMigration(Boolean enableSchemaMigration) {
                 this.enableSchemaMigration = enableSchemaMigration;
@@ -285,7 +288,7 @@ public class GetMmsTimerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Whether to enable verification. The system performs verification by running a <code>SELECT COUNT(*)</code> query on both the source and destination to compare the row count.</p>
+             * <p>Specifies whether to enable verification. Currently, the verification method is to execute SELECT COUNT on the source and destination to compare the number of rows.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -296,7 +299,10 @@ public class GetMmsTimerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Other configurations.</p>
+             * <p>Other configuration information.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{}</p>
              */
             public Builder others(java.util.Map<String, ?> others) {
                 this.others = others;
@@ -304,7 +310,10 @@ public class GetMmsTimerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A map of table names to their corresponding partition filter expressions.</p>
+             * <p>The partition filter expression. This parameter configures the partition filter expression for a specified table.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;student&quot;:&quot;p1 &gt;= &quot;2022-03-04&quot;&quot;}</p>
              */
             public Builder partitionFilters(java.util.Map<String, String> partitionFilters) {
                 this.partitionFilters = partitionFilters;
@@ -312,7 +321,7 @@ public class GetMmsTimerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>If <code>type</code> is set to <code>Partitions</code>, this parameter specifies a list of partition IDs to migrate.</p>
+             * <p>When type is set to Partitions, this parameter specifies the list of partition IDs for the tables to be migrated.</p>
              */
             public Builder partitions(java.util.List<Long> partitions) {
                 this.partitions = partitions;
@@ -320,7 +329,7 @@ public class GetMmsTimerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>If <code>type</code> is set to <code>Database</code>, this parameter specifies a table deny list. Tables on this list are excluded from the migration.</p>
+             * <p>When type is set to Database, this parameter specifies the tables to be excluded from migration.</p>
              */
             public Builder tableBlackList(java.util.List<String> tableBlackList) {
                 this.tableBlackList = tableBlackList;
@@ -328,7 +337,10 @@ public class GetMmsTimerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A map of source table names to destination table names.</p>
+             * <p>The mapping from the source table name to the destination table name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;a&quot;:&quot;a1&quot;}</p>
              */
             public Builder tableMapping(java.util.Map<String, String> tableMapping) {
                 this.tableMapping = tableMapping;
@@ -336,7 +348,7 @@ public class GetMmsTimerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>If <code>type</code> is set to <code>Database</code>, this parameter specifies a table allowlist. If this parameter is not specified, all tables in the database are migrated.</p>
+             * <p>When type is set to Database, this parameter specifies the list of tables to be migrated. If tableWhiteList is not specified, all tables in the corresponding database are migrated.</p>
              */
             public Builder tableWhiteList(java.util.List<String> tableWhiteList) {
                 this.tableWhiteList = tableWhiteList;
@@ -344,7 +356,7 @@ public class GetMmsTimerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>If <code>type</code> is set to <code>Tables</code>, this parameter specifies a list of table names to migrate.</p>
+             * <p>When type is set to Tables, this parameter specifies the list of names of the tables to be migrated.</p>
              */
             public Builder tables(java.util.List<String> tables) {
                 this.tables = tables;
@@ -549,7 +561,8 @@ public class GetMmsTimerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time of the scheduled task. This is a Unix timestamp in milliseconds.</p>
+             * <p>The time when the task was created.
+             * The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1730946421757</p>
@@ -593,7 +606,7 @@ public class GetMmsTimerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scheduling type of the scheduled task. Valid values: <code>Daily</code> and <code>Hourly</code>.</p>
+             * <p>The scheduling type of the scheduled task.</p>
              * 
              * <strong>example:</strong>
              * <p>Daily</p>
@@ -626,7 +639,7 @@ public class GetMmsTimerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the scheduled task is stopped.</p>
+             * <p>Specifies whether the task is stopped.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -637,10 +650,10 @@ public class GetMmsTimerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the scheduled task.</p>
+             * <p>The type of the migration job, which determines the scope of objects to be migrated when the scheduled task is executed.</p>
              * 
              * <strong>example:</strong>
-             * <p>Daily, Hourly</p>
+             * <p>Tables</p>
              */
             public Builder type(String type) {
                 this.type = type;
@@ -648,7 +661,8 @@ public class GetMmsTimerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last update time of the scheduled task, in ISO 8601 format.</p>
+             * <p>The latest update time of the scheduled task.
+             * The time is displayed in ISO 8601 format in UTC, such as YYYY-MM-DDThh:mm:ssZ.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-04-01T02:18:01Z</p>
@@ -659,10 +673,10 @@ public class GetMmsTimerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scheduling time. If <code>scheduleType</code> is <code>Daily</code>, the value is in the <code>HH:MM</code> format. If <code>scheduleType</code> is <code>Hourly</code>, the value is in the <code>MM</code> format.</p>
+             * <p>The value of the scheduling parameter for the scheduled task. When scheduleType is set to Daily, specify the hour and minute for daily execution in the 24-hour format, such as 09:30. When scheduleType is set to Hourly, specify the minute for hourly execution, with a value ranging from 0 to 59. The matching is performed based on the default time zone of the server JVM.</p>
              * 
              * <strong>example:</strong>
-             * <p>p1=1/p2=abc</p>
+             * <p>09:30</p>
              */
             public Builder value(String value) {
                 this.value = value;

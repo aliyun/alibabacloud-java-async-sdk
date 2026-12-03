@@ -144,7 +144,7 @@ public class UpdateMmsTablesRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the data source.</p>
+         * <p>The data source ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -157,7 +157,7 @@ public class UpdateMmsTablesRequest extends Request {
         }
 
         /**
-         * <p>The name of the database that contains the source tables to be updated.</p>
+         * <p>The name of the database to which the tables to be modified belong.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -169,7 +169,7 @@ public class UpdateMmsTablesRequest extends Request {
         }
 
         /**
-         * <p>The destination MaxCompute project.</p>
+         * <p>The name of the destination MaxCompute project.</p>
          * 
          * <strong>example:</strong>
          * <p>pj</p>
@@ -205,7 +205,7 @@ public class UpdateMmsTablesRequest extends Request {
         }
 
         /**
-         * <p>The list of source tables to be updated.</p>
+         * <p>The list of names of the tables to be modified.</p>
          */
         public Builder tableNames(java.util.List<String> tableNames) {
             this.putBodyParameter("tableNames", tableNames);
@@ -214,7 +214,7 @@ public class UpdateMmsTablesRequest extends Request {
         }
 
         /**
-         * <p>This parameter is deprecated.</p>
+         * <p>Deprecated</p>
          */
         public Builder tables(java.util.List<Long> tables) {
             this.putBodyParameter("tables", tables);

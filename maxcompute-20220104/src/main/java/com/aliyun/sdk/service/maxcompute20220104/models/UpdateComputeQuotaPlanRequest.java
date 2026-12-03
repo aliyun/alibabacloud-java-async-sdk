@@ -89,7 +89,7 @@ public class UpdateComputeQuotaPlanRequest extends Request {
         } 
 
         /**
-         * <p>The nickname of level-1 compute quota.</p>
+         * <p>The nickname of the level-1 quota.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class UpdateComputeQuotaPlanRequest extends Request {
         }
 
         /**
-         * <p>The name of quota plan.</p>
+         * <p>The name of the quota plan.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class UpdateComputeQuotaPlanRequest extends Request {
         }
 
         /**
-         * <p>The parameters of quota plan.</p>
+         * <p>The quota properties.</p>
          */
         public Builder quota(Quota quota) {
             this.putBodyParameter("quota", quota);
@@ -137,11 +137,15 @@ public class UpdateComputeQuotaPlanRequest extends Request {
      * <p>UpdateComputeQuotaPlanRequest</p>
      */
     public static class Parameter extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("autoScaleCPULimit")
+        private Long autoScaleCPULimit;
+
         @com.aliyun.core.annotation.NameInMap("elasticReservedCU")
         @com.aliyun.core.annotation.Validation(required = true)
         private Long elasticReservedCU;
 
         private Parameter(Builder builder) {
+            this.autoScaleCPULimit = builder.autoScaleCPULimit;
             this.elasticReservedCU = builder.elasticReservedCU;
         }
 
@@ -154,6 +158,13 @@ public class UpdateComputeQuotaPlanRequest extends Request {
         }
 
         /**
+         * @return autoScaleCPULimit
+         */
+        public Long getAutoScaleCPULimit() {
+            return this.autoScaleCPULimit;
+        }
+
+        /**
          * @return elasticReservedCU
          */
         public Long getElasticReservedCU() {
@@ -161,19 +172,36 @@ public class UpdateComputeQuotaPlanRequest extends Request {
         }
 
         public static final class Builder {
+            private Long autoScaleCPULimit; 
             private Long elasticReservedCU; 
 
             private Builder() {
             } 
 
             private Builder(Parameter model) {
+                this.autoScaleCPULimit = model.autoScaleCPULimit;
                 this.elasticReservedCU = model.elasticReservedCU;
             } 
 
             /**
-             * <p>The value of elastic Reserved CUs in the level-1 quota.</p>
+             * <p>The auto-scaling upper limit for general-purpose CPU computing of the level-1 quota, in CUs. The value must be a non-negative integer and cannot exceed the maxCU of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. If you do not specify this parameter when you call the UpdateComputeQuotaPlan operation, the original value of the plan is retained. The auto-scaling upper limit of a level-2 quota for general-purpose CPU computing cannot exceed this value. If the upper limit is not configured, it is treated as 0 during validation. If you change the level-1 upper limit to 0, you must also explicitly set the upper limit to 0 in the same request for all level-2 quotas for general-purpose CPU computing that originally had a positive upper limit.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
+             */
+            public Builder autoScaleCPULimit(Long autoScaleCPULimit) {
+                this.autoScaleCPULimit = autoScaleCPULimit;
+                return this;
+            }
+
+            /**
+             * <p>The number of elastic reserved CUs for the level-1 quota.</p>
              * <blockquote>
-             * <p>The default value is 0. The maximum value of this parameter must be equal to the number of subscription-based reserved CUs and cannot exceed 10,000 CUs.</p>
+             * <ul>
+             * <li>The ElasticReservedCU of the level-1 quota must be a multiple of 50.</li>
+             * <li>The ElasticReservedCU of the level-1 quota must be greater than or equal to 0.</li>
+             * <li>The ElasticReservedCU of the level-1 quota must be less than or equal to the MaxCU of the level-1 quota.</li>
+             * </ul>
              * </blockquote>
              * <p>This parameter is required.</p>
              * 
@@ -199,6 +227,9 @@ public class UpdateComputeQuotaPlanRequest extends Request {
      * <p>UpdateComputeQuotaPlanRequest</p>
      */
     public static class SubQuotaInfoListParameter extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("autoScaleCPULimit")
+        private Long autoScaleCPULimit;
+
         @com.aliyun.core.annotation.NameInMap("elasticReservedCU")
         @com.aliyun.core.annotation.Validation(required = true)
         private Long elasticReservedCU;
@@ -212,6 +243,7 @@ public class UpdateComputeQuotaPlanRequest extends Request {
         private Long minCU;
 
         private SubQuotaInfoListParameter(Builder builder) {
+            this.autoScaleCPULimit = builder.autoScaleCPULimit;
             this.elasticReservedCU = builder.elasticReservedCU;
             this.maxCU = builder.maxCU;
             this.minCU = builder.minCU;
@@ -223,6 +255,13 @@ public class UpdateComputeQuotaPlanRequest extends Request {
 
         public static SubQuotaInfoListParameter create() {
             return builder().build();
+        }
+
+        /**
+         * @return autoScaleCPULimit
+         */
+        public Long getAutoScaleCPULimit() {
+            return this.autoScaleCPULimit;
         }
 
         /**
@@ -247,6 +286,7 @@ public class UpdateComputeQuotaPlanRequest extends Request {
         }
 
         public static final class Builder {
+            private Long autoScaleCPULimit; 
             private Long elasticReservedCU; 
             private Long maxCU; 
             private Long minCU; 
@@ -255,15 +295,30 @@ public class UpdateComputeQuotaPlanRequest extends Request {
             } 
 
             private Builder(SubQuotaInfoListParameter model) {
+                this.autoScaleCPULimit = model.autoScaleCPULimit;
                 this.elasticReservedCU = model.elasticReservedCU;
                 this.maxCU = model.maxCU;
                 this.minCU = model.minCU;
             } 
 
             /**
-             * <p>The value of elastic Reserved CUs.</p>
+             * <p>The auto-scaling upper limit for general-purpose CPU computing of the level-2 quota, in CUs. The value must be a non-negative integer and cannot exceed the auto-scaling upper limit of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. If you do not specify this parameter when you call the UpdateComputeQuotaPlan operation, the original value of the plan is retained. If the upper limit is not configured, it is treated as 0 during validation. Therefore, if the level-1 upper limit is 0 or not configured, the upper limit of the level-2 quota for general-purpose CPU computing cannot be a positive number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
+             */
+            public Builder autoScaleCPULimit(Long autoScaleCPULimit) {
+                this.autoScaleCPULimit = autoScaleCPULimit;
+                return this;
+            }
+
+            /**
+             * <p>The number of elastic reserved CUs.</p>
              * <blockquote>
-             * <p>The total number of elastically reserved CUs in all the level-2 quotas is equal to the number of elastically reserved CUs in the level-1 quota.</p>
+             * <ul>
+             * <li>The ElasticReservedCU of the level-2 quota must be greater than or equal to 0. </li>
+             * <li>The sum of the ElasticReservedCU of all level-2 quotas must be equal to the ElasticReservedCU of the level-1 quota.</li>
+             * </ul>
              * </blockquote>
              * <p>This parameter is required.</p>
              * 
@@ -276,9 +331,11 @@ public class UpdateComputeQuotaPlanRequest extends Request {
             }
 
             /**
-             * <p>The value of maxCU in Reserved CUs.</p>
+             * <p>The upper limit of reserved CUs.</p>
              * <blockquote>
-             * <p>The value of maxCU must be less than or equal to the value of maxCU in the level-1 quota that you purchased.</p>
+             * <ul>
+             * <li>The maxCU of the level-2 quota cannot exceed the maxCU of the level-1 quota.</li>
+             * </ul>
              * </blockquote>
              * <p>This parameter is required.</p>
              * 
@@ -291,13 +348,11 @@ public class UpdateComputeQuotaPlanRequest extends Request {
             }
 
             /**
-             * <p>The value of minCU in Reserved CUs.</p>
+             * <p>The guaranteed number of reserved CUs.</p>
              * <blockquote>
              * <ul>
-             * <li><p>The total value of minCU in all the level-2 quotas is equal to the value of minCU in the level-1 quota.</p>
-             * </li>
-             * <li><p>The value of minCU must be less than or equal to the value of maxCU in the level-2 quota and less than or equal to the value of minCU in the level-1 quota that you purchased.</p>
-             * </li>
+             * <li>The sum of the minCU of all level-2 quotas must be equal to the minCU of the level-1 quota.</li>
+             * <li>The minCU of the level-2 quota cannot exceed its own maxCU.</li>
              * </ul>
              * </blockquote>
              * <p>This parameter is required.</p>
@@ -383,7 +438,7 @@ public class UpdateComputeQuotaPlanRequest extends Request {
             }
 
             /**
-             * <p>The parameters of the level-2 quota.</p>
+             * <p>The properties of the level-2 quota.</p>
              */
             public Builder parameter(SubQuotaInfoListParameter parameter) {
                 this.parameter = parameter;
@@ -450,7 +505,7 @@ public class UpdateComputeQuotaPlanRequest extends Request {
             } 
 
             /**
-             * <p>The parameters of level-1 quota.</p>
+             * <p>The properties of the level-1 quota.</p>
              */
             public Builder parameter(Parameter parameter) {
                 this.parameter = parameter;

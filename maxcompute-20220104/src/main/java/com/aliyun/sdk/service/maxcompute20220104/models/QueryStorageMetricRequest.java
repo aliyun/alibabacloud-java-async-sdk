@@ -118,7 +118,7 @@ public class QueryStorageMetricRequest extends Request {
         } 
 
         /**
-         * <p>The name of the metric. Valid value:</p>
+         * <p>The name of the observability metric. Valid values:</p>
          * <ul>
          * <li>summary</li>
          * </ul>
@@ -134,7 +134,7 @@ public class QueryStorageMetricRequest extends Request {
         }
 
         /**
-         * <p>The names of the projects.</p>
+         * <p>The project name.</p>
          */
         public Builder projectList(java.util.List<String> projectList) {
             this.putBodyParameter("projectList", projectList);
@@ -143,18 +143,13 @@ public class QueryStorageMetricRequest extends Request {
         }
 
         /**
-         * <p>The storage class. Valid values include the following:</p>
+         * <p>The storage type. Valid values:</p>
          * <ul>
-         * <li><p>totalStorage</p>
-         * </li>
-         * <li><p>longTermStorage</p>
-         * </li>
-         * <li><p>lowFreqStorage</p>
-         * </li>
-         * <li><p>standardStorage</p>
-         * </li>
-         * <li><p>recycleBinStorage</p>
-         * </li>
+         * <li>totalStorage</li>
+         * <li>longTermStorage</li>
+         * <li>lowFreqStorage</li>
+         * <li>standardStorage</li>
+         * <li>recycleBinStorage</li>
          * </ul>
          */
         public Builder typeList(java.util.List<String> typeList) {
@@ -164,7 +159,7 @@ public class QueryStorageMetricRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query.</p>
+         * <p>The end time of the query range. The value is a UNIX timestamp in seconds. The value must be later than the start time.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -177,7 +172,7 @@ public class QueryStorageMetricRequest extends Request {
         }
 
         /**
-         * <p>The start of the time range to query.</p>
+         * <p>The start time of the query range. The value is a UNIX timestamp in seconds. The value must be greater than 0 and earlier than the end time.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

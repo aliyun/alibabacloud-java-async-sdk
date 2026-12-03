@@ -260,7 +260,7 @@ public class ListMmsJobsRequest extends Request {
         }
 
         /**
-         * <p>The name of the data source.</p>
+         * <p>The data source name.</p>
          * 
          * <strong>example:</strong>
          * <p>demo</p>
@@ -272,7 +272,7 @@ public class ListMmsJobsRequest extends Request {
         }
 
         /**
-         * <p>The number of the page to return.</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -284,7 +284,7 @@ public class ListMmsJobsRequest extends Request {
         }
 
         /**
-         * <p>The number of items to return per page.</p>
+         * <p>The page size.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -296,7 +296,7 @@ public class ListMmsJobsRequest extends Request {
         }
 
         /**
-         * <p>The name of the source database.</p>
+         * <p>The source database name.</p>
          * 
          * <strong>example:</strong>
          * <p>test_db_1</p>
@@ -308,7 +308,7 @@ public class ListMmsJobsRequest extends Request {
         }
 
         /**
-         * <p>The name of the source table.</p>
+         * <p>The source table name.</p>
          * 
          * <strong>example:</strong>
          * <p>test_table_1</p>
@@ -320,7 +320,7 @@ public class ListMmsJobsRequest extends Request {
         }
 
         /**
-         * <p>The status of the migration job.</p>
+         * <p>The migration plan status.</p>
          * 
          * <strong>example:</strong>
          * <p>DOING</p>
@@ -332,10 +332,10 @@ public class ListMmsJobsRequest extends Request {
         }
 
         /**
-         * <p>Indicates whether the job is stopped.</p>
+         * <p>Specifies whether the job is stopped.</p>
          * 
          * <strong>example:</strong>
-         * <p>false</p>
+         * <p>1</p>
          */
         public Builder stopped(Long stopped) {
             this.putQueryParameter("stopped", stopped);
@@ -344,7 +344,7 @@ public class ListMmsJobsRequest extends Request {
         }
 
         /**
-         * <p>The timer ID.</p>
+         * <p>timer id</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -402,7 +402,7 @@ public class ListMmsJobsRequest extends Request {
             } 
 
             /**
-             * <p>Sorting by status</p>
+             * <p>Specifies the sort order by status.</p>
              * 
              * <strong>example:</strong>
              * <p>desc</p>

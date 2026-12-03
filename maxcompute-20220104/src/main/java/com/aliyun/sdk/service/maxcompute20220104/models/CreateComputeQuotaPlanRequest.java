@@ -89,11 +89,11 @@ public class CreateComputeQuotaPlanRequest extends Request {
         } 
 
         /**
-         * <p>The nickname of level-1 compute quota.</p>
+         * <p>The nickname of the compute level-1 quota for which you want to create a plan.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>os_ComputeQuota_p</p>
+         * <p>example_compute_p</p>
          */
         public Builder nickname(String nickname) {
             this.putPathParameter("nickname", nickname);
@@ -102,7 +102,7 @@ public class CreateComputeQuotaPlanRequest extends Request {
         }
 
         /**
-         * <p>The name of quota plan.</p>
+         * <p>The name of the new plan. The name must be unique among all plans under the same level-1 quota.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class CreateComputeQuotaPlanRequest extends Request {
         }
 
         /**
-         * <p>The parameters of quota plan.</p>
+         * <p>The level-1 quota configuration corresponding to the plan. The parameter field is used to specify the elastic reserved CUs for the level-1 quota.</p>
          */
         public Builder quota(Quota quota) {
             this.putBodyParameter("quota", quota);
@@ -171,10 +171,7 @@ public class CreateComputeQuotaPlanRequest extends Request {
             } 
 
             /**
-             * <p>The value of elastic Reserved CUs in the level-1 quota.</p>
-             * <blockquote>
-             * <p>The default value is 0. The maximum value of this parameter must be equal to the number of subscription-based reserved CUs and cannot exceed 10,000 CUs.</p>
-             * </blockquote>
+             * <p>The elastic reserved CU value.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -261,9 +258,11 @@ public class CreateComputeQuotaPlanRequest extends Request {
             } 
 
             /**
-             * <p>The value of elastic Reserved CUs.</p>
+             * <p>The elastic reserved CU value.</p>
              * <blockquote>
-             * <p>The total number of elastically reserved CUs in all the level-2 quotas is equal to the number of elastically reserved CUs in the level-1 quota.</p>
+             * <ul>
+             * <li>The sum of elasticReservedCU for all level-2 quotas cannot exceed the elasticReservedCU of the level-1 quota.</li>
+             * </ul>
              * </blockquote>
              * <p>This parameter is required.</p>
              * 
@@ -276,9 +275,11 @@ public class CreateComputeQuotaPlanRequest extends Request {
             }
 
             /**
-             * <p>The value of maxCU in Reserved CUs.</p>
+             * <p>The upper limit of reserved CUs.</p>
              * <blockquote>
-             * <p>The value of maxCU must be less than or equal to the value of maxCU in the level-1 quota that you purchased.</p>
+             * <ul>
+             * <li>The maxCU of a level-2 quota cannot exceed the maxCU of the level-1 quota.</li>
+             * </ul>
              * </blockquote>
              * <p>This parameter is required.</p>
              * 
@@ -291,13 +292,11 @@ public class CreateComputeQuotaPlanRequest extends Request {
             }
 
             /**
-             * <p>The value of minCU in Reserved CUs.</p>
+             * <p>The guaranteed reserved CUs.</p>
              * <blockquote>
              * <ul>
-             * <li><p>The total value of minCU in all the level-2 quotas is equal to the value of minCU in the level-1 quota.</p>
-             * </li>
-             * <li><p>The value of minCU must be less than or equal to the value of maxCU in the level-2 quota and less than or equal to the value of minCU in the level-1 quota that you purchased.</p>
-             * </li>
+             * <li>The minCU of a level-2 quota cannot exceed its own maxCU.</li>
+             * <li>The sum of minCU for all level-2 quotas cannot exceed the minCU of the level-1 quota.</li>
              * </ul>
              * </blockquote>
              * <p>This parameter is required.</p>
@@ -371,7 +370,7 @@ public class CreateComputeQuotaPlanRequest extends Request {
             } 
 
             /**
-             * <p>The nickname of the level-2 quota.</p>
+             * <p>The nickname of the existing level-2 quota. This nickname is used to match the configuration. No new level-2 quotas are created when the plan is created.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -383,7 +382,7 @@ public class CreateComputeQuotaPlanRequest extends Request {
             }
 
             /**
-             * <p>The parameters of the level-2 quota.</p>
+             * <p>The CU configuration for the level-2 quota.</p>
              */
             public Builder parameter(SubQuotaInfoListParameter parameter) {
                 this.parameter = parameter;
@@ -450,7 +449,7 @@ public class CreateComputeQuotaPlanRequest extends Request {
             } 
 
             /**
-             * <p>The parameters of level-1 quota.</p>
+             * <p>The elastic reserved CU value for the level-1 quota.</p>
              */
             public Builder parameter(Parameter parameter) {
                 this.parameter = parameter;
@@ -458,7 +457,7 @@ public class CreateComputeQuotaPlanRequest extends Request {
             }
 
             /**
-             * <p>The list of level-2 quotas.</p>
+             * <p>The complete list of CU configurations for existing level-2 quotas in this plan. The nicknames and the number of level-2 quotas must match the current list under the level-1 quota.</p>
              */
             public Builder subQuotaInfoList(java.util.List<SubQuotaInfoList> subQuotaInfoList) {
                 this.subQuotaInfoList = subQuotaInfoList;

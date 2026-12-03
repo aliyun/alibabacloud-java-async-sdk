@@ -88,7 +88,7 @@ public class GetMmsDataSourceRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the data source.</p>
+         * <p>The data source ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -101,7 +101,7 @@ public class GetMmsDataSourceRequest extends Request {
         }
 
         /**
-         * <p>The language of the description for the configuration items.</p>
+         * <p>Specifies the description language for the configuration items.</p>
          * 
          * <strong>example:</strong>
          * <p>en_US</p>
@@ -113,7 +113,7 @@ public class GetMmsDataSourceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to obtain the specific configuration items of the data source.</p>
+         * <p>Specifies whether to retrieve the specific configuration items of the data source.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

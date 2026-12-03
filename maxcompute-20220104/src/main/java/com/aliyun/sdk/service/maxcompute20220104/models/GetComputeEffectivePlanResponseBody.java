@@ -106,7 +106,7 @@ public class GetComputeEffectivePlanResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The data returned.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -128,7 +128,7 @@ public class GetComputeEffectivePlanResponseBody extends TeaModel {
          * <p>The error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>plan \&quot;***\&quot; does not exist</p>
+         * <p>plan &quot;***&quot; does not exist</p>
          */
         public Builder errorMsg(String errorMsg) {
             this.errorMsg = errorMsg;
@@ -138,16 +138,11 @@ public class GetComputeEffectivePlanResponseBody extends TeaModel {
         /**
          * <p>The HTTP status code.</p>
          * <ul>
-         * <li><p>1xx: informational response. The request is received and is being processed.</p>
-         * </li>
-         * <li><p>2xx: success. The request is successfully received, understood, and accepted by the server.</p>
-         * </li>
-         * <li><p>3xx: redirection. The request is redirected, and further actions are required to complete the request.</p>
-         * </li>
-         * <li><p>4xx: client error. The request contains invalid request parameters or syntaxes, or specific request conditions cannot be met.</p>
-         * </li>
-         * <li><p>5xx: server error. The server cannot meet requirements due to other reasons.</p>
-         * </li>
+         * <li>1xx: Informational - The request has been received and is being processed.</li>
+         * <li>2xx: Success - The request action has been successfully received, understood, and accepted by the server.</li>
+         * <li>3xx: Redirection - The request has been redirected, and further action is required to complete the request.</li>
+         * <li>4xx: Client error - The request contains incorrect parameters or syntax, or specific request conditions cannot be met.</li>
+         * <li>5xx: Server error - The server is unable to fulfill the request due to other reasons.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -159,7 +154,7 @@ public class GetComputeEffectivePlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>688003E1-D1B4-5468-957E-2FFB3AC8D79B</p>
@@ -358,7 +353,7 @@ public class GetComputeEffectivePlanResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the cluster.</p>
+             * <p>The cluster ID.</p>
              * 
              * <strong>example:</strong>
              * <p>AT-120N</p>
@@ -369,7 +364,7 @@ public class GetComputeEffectivePlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the resource was created.</p>
+             * <p>The creation time. A Unix timestamp in milliseconds is used.</p>
              * 
              * <strong>example:</strong>
              * <p>1718155201628</p>
@@ -380,7 +375,7 @@ public class GetComputeEffectivePlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Alibaba Cloud account that is used to create the resource.</p>
+             * <p>The ID of the creator.</p>
              * 
              * <strong>example:</strong>
              * <p>672863518</p>
@@ -424,7 +419,7 @@ public class GetComputeEffectivePlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the level-2 quota.</p>
+             * <p>The quota configuration parameters.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -454,7 +449,7 @@ public class GetComputeEffectivePlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Resource status.</p>
+             * <p>The resource status.</p>
              * 
              * <strong>example:</strong>
              * <p>ON</p>
@@ -465,7 +460,7 @@ public class GetComputeEffectivePlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the tenant.</p>
+             * <p>The tenant ID.</p>
              * 
              * <strong>example:</strong>
              * <p>478403690625249</p>
@@ -476,7 +471,7 @@ public class GetComputeEffectivePlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of quota.</p>
+             * <p>The quota type.</p>
              * 
              * <strong>example:</strong>
              * <p>FUXI_ONLINE</p>
@@ -700,7 +695,7 @@ public class GetComputeEffectivePlanResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the cluster.</p>
+             * <p>The cluster ID.</p>
              * 
              * <strong>example:</strong>
              * <p>AT-120N</p>
@@ -711,7 +706,7 @@ public class GetComputeEffectivePlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the level-1 quota was created.</p>
+             * <p>The creation time. A Unix timestamp in milliseconds is used.</p>
              * 
              * <strong>example:</strong>
              * <p>1719886322347</p>
@@ -722,7 +717,7 @@ public class GetComputeEffectivePlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Alibaba Cloud account that is used to create the resource.</p>
+             * <p>The UID of the Alibaba Cloud account of the creator.</p>
              * 
              * <strong>example:</strong>
              * <p>672863518</p>
@@ -766,7 +761,7 @@ public class GetComputeEffectivePlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the level-2 quota.</p>
+             * <p>The compute unit (CU) parameter of the level-1 quota.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -796,7 +791,7 @@ public class GetComputeEffectivePlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the resource.</p>
+             * <p>The resource status.</p>
              * 
              * <strong>example:</strong>
              * <p>ON</p>
@@ -807,7 +802,7 @@ public class GetComputeEffectivePlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of subquotas.</p>
+             * <p>The list of level-2 quotas.</p>
              */
             public Builder subQuotaInfoList(java.util.List<SubQuotaInfoList> subQuotaInfoList) {
                 this.subQuotaInfoList = subQuotaInfoList;
@@ -815,7 +810,7 @@ public class GetComputeEffectivePlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the tenant.</p>
+             * <p>The tenant ID.</p>
              * 
              * <strong>example:</strong>
              * <p>478403690625249</p>
@@ -826,7 +821,7 @@ public class GetComputeEffectivePlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of quota.</p>
+             * <p>The quota type.</p>
              * 
              * <strong>example:</strong>
              * <p>FUXI_ONLINE</p>
@@ -933,7 +928,7 @@ public class GetComputeEffectivePlanResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the quota plan was created.</p>
+             * <p>The creation time of the plan. The example is a Unix timestamp in milliseconds represented as a string.</p>
              * 
              * <strong>example:</strong>
              * <p>1714356241163</p>
@@ -944,13 +939,10 @@ public class GetComputeEffectivePlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Whether it is currently effective.</p>
-             * <blockquote>
-             * <p>A Quota plan that has taken effect cannot be deleted, i.e., isEffective=true</p>
-             * </blockquote>
+             * <p>Indicates whether the plan is effective.</p>
              * 
              * <strong>example:</strong>
-             * <p>true/false</p>
+             * <p>true</p>
              */
             public Builder isEffective(Boolean isEffective) {
                 this.isEffective = isEffective;
@@ -969,7 +961,7 @@ public class GetComputeEffectivePlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of the quota.</p>
+             * <p>The quota attributes.</p>
              */
             public Builder quota(Quota quota) {
                 this.quota = quota;

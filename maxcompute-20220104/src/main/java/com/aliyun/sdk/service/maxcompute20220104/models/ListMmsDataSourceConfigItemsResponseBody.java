@@ -67,7 +67,7 @@ public class ListMmsDataSourceConfigItemsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>A list of configuration items.</p>
+         * <p>The returned data.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -272,7 +272,7 @@ public class ListMmsDataSourceConfigItemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The enumerated values for the configuration item.</p>
+             * <p>The enumerated values for the configuration value.</p>
              */
             public Builder enums(java.util.List<String> enums) {
                 this.enums = enums;
@@ -280,7 +280,7 @@ public class ListMmsDataSourceConfigItemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The group to which the configuration item belongs.</p>
+             * <p>The configuration group.</p>
              * 
              * <strong>example:</strong>
              * <p>group.basic</p>
@@ -313,7 +313,7 @@ public class ListMmsDataSourceConfigItemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The placeholder for the configuration value.</p>
+             * <p>The sample value of the configuration item.</p>
              * 
              * <strong>example:</strong>
              * <p>project</p>
@@ -335,7 +335,10 @@ public class ListMmsDataSourceConfigItemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sub-items of the configuration item.</p>
+             * <p>The child configuration items.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;false&quot;:[{&quot;key&quot;:&quot;azure.auth.method&quot;,&quot;type&quot;:&quot;string&quot;,&quot;required&quot;:true,&quot;enums&quot;:[&quot;SAS&quot;,&quot;Service Principal&quot;]}]}</p>
              */
             public Builder subItems(java.util.Map<String, ?> subItems) {
                 this.subItems = subItems;
@@ -343,7 +346,7 @@ public class ListMmsDataSourceConfigItemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file type. This parameter is valid only when <code>type</code> is <code>file</code>. For example, .keytab.</p>
+             * <p>The specific file type when the type is file, such as .keytab.</p>
              * 
              * <strong>example:</strong>
              * <p>.keytab</p>
@@ -365,7 +368,7 @@ public class ListMmsDataSourceConfigItemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the configuration item.</p>
+             * <p>The configuration value.</p>
              * 
              * <strong>example:</strong>
              * <p>p1=1/p2=abc</p>

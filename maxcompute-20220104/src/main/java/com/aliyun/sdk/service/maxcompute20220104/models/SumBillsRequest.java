@@ -115,7 +115,7 @@ public class SumBillsRequest extends Request {
         } 
 
         /**
-         * <p>The end time of the billing cycle.</p>
+         * <p>The end time of the cost statistics epoch. The value is a UNIX timestamp in milliseconds. This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>1776232895313</p>
@@ -127,7 +127,7 @@ public class SumBillsRequest extends Request {
         }
 
         /**
-         * <p>A list of instance names. This parameter is not required if <code>statsType</code> is set to <code>FEE_ITEM</code>.</p>
+         * <p>The list of instance names. If statsType is set to FEE_ITEM, you do not need to specify this parameter.</p>
          */
         public Builder projectNames(java.util.List<String> projectNames) {
             this.putBodyParameter("projectNames", projectNames);
@@ -136,7 +136,7 @@ public class SumBillsRequest extends Request {
         }
 
         /**
-         * <p>The start time of the billing cycle.</p>
+         * <p>The start time of the cost statistics epoch. The value is a UNIX timestamp in milliseconds. This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>1715393576201</p>
@@ -148,7 +148,7 @@ public class SumBillsRequest extends Request {
         }
 
         /**
-         * <p>The dimension by which to summarize costs. Valid values: <code>PROJECT</code> (by instance) and <code>FEE_ITEM</code> (by billable item).</p>
+         * <p>The statistics type. Valid values: PROJECT (instance) and FEE_ITEM (billable item).</p>
          * 
          * <strong>example:</strong>
          * <p>PROJECT</p>
@@ -160,7 +160,7 @@ public class SumBillsRequest extends Request {
         }
 
         /**
-         * <p>The number of top results to return after sorting by cost.</p>
+         * <p>The number of top items to return after the costs are sorted.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>

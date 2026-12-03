@@ -78,7 +78,7 @@ public class CreateQuotaPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0bc3b4b016674434996033675e71ee</p>

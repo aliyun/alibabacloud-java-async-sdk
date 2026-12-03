@@ -114,11 +114,11 @@ public class GetStorageAmountSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The business error code, or an empty value.</p>
+         * <p>The business error code or a null value.</p>
          * <ul>
          * <li><p>If success is false, a business error code is returned.</p>
          * </li>
-         * <li><p>If success is true, an empty value is returned.</p>
+         * <li><p>If success is true, a null value is returned.</p>
          * </li>
          * </ul>
          * 
@@ -142,7 +142,7 @@ public class GetStorageAmountSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code that indicates whether the business request was successful. A non-empty value other than 200 indicates a business processing failure.</p>
+         * <p>Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -248,7 +248,7 @@ public class GetStorageAmountSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The date for statistics collection, in the YYYYMMdd format.</p>
+             * <p>The statistical date in the YYYYMMdd format.</p>
              * 
              * <strong>example:</strong>
              * <p>20241205</p>
@@ -259,12 +259,10 @@ public class GetStorageAmountSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp. This API operation does not return this field.</p>
+             * <p>The timestamp. This API does not return this data.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>1749090705919</p>
              */
             public Builder timestamp(Long timestamp) {
                 this.timestamp = timestamp;
@@ -272,7 +270,10 @@ public class GetStorageAmountSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the storage metric. This API operation does not return this field.</p>
+             * <p>The unit of the storage metric. This API does not return this data.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{}</p>
              */
             public Builder unit(java.util.Map<String, String> unit) {
                 this.unit = unit;
@@ -280,13 +281,16 @@ public class GetStorageAmountSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The storage metrics. Valid values:</p>
+             * <p>The storage metrics, including:</p>
              * <ul>
              * <li>projectAmount</li>
              * <li>schemaAmount</li>
              * <li>tableAmount</li>
              * <li>partitionAmount</li>
              * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;projectAmount&quot;:16}</p>
              */
             public Builder value(java.util.Map<String, Long> value) {
                 this.value = value;

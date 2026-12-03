@@ -75,7 +75,7 @@ public class RetryMmsJobRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the data source.</p>
+         * <p>The data source ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class RetryMmsJobRequest extends Request {
         }
 
         /**
-         * <p>The ID of the migration job.</p>
+         * <p>The migration job ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

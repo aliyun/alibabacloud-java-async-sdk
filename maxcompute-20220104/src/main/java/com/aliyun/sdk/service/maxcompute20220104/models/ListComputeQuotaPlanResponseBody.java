@@ -170,6 +170,9 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
      * <p>ListComputeQuotaPlanResponseBody</p>
      */
     public static class Parameter extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("autoScaleCPULimit")
+        private Long autoScaleCPULimit;
+
         @com.aliyun.core.annotation.NameInMap("elasticReservedCU")
         private Long elasticReservedCU;
 
@@ -180,6 +183,7 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
         private Long minCU;
 
         private Parameter(Builder builder) {
+            this.autoScaleCPULimit = builder.autoScaleCPULimit;
             this.elasticReservedCU = builder.elasticReservedCU;
             this.maxCU = builder.maxCU;
             this.minCU = builder.minCU;
@@ -191,6 +195,13 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
 
         public static Parameter create() {
             return builder().build();
+        }
+
+        /**
+         * @return autoScaleCPULimit
+         */
+        public Long getAutoScaleCPULimit() {
+            return this.autoScaleCPULimit;
         }
 
         /**
@@ -215,6 +226,7 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private Long autoScaleCPULimit; 
             private Long elasticReservedCU; 
             private Long maxCU; 
             private Long minCU; 
@@ -223,13 +235,28 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
             } 
 
             private Builder(Parameter model) {
+                this.autoScaleCPULimit = model.autoScaleCPULimit;
                 this.elasticReservedCU = model.elasticReservedCU;
                 this.maxCU = model.maxCU;
                 this.minCU = model.minCU;
             } 
 
             /**
-             * elasticReservedCU.
+             * <p>The auto-scaling upper limit in compute units (CUs) for general-purpose CPU computing of the level-1 quota. The value must be a non-negative integer and cannot exceed the maxCU of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call the UpdateComputeQuotaPlan operation, if you do not specify this parameter, the original value of the plan is retained. The auto-scaling upper limit for general-purpose CPU computing of a level-2 quota cannot exceed this value. During validation, an unconfigured upper limit is treated as 0. If you change the level-1 upper limit to 0, you must also explicitly set the upper limit to 0 in the same request for all level-2 quotas for general-purpose CPU computing that originally had a positive upper limit.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
+             */
+            public Builder autoScaleCPULimit(Long autoScaleCPULimit) {
+                this.autoScaleCPULimit = autoScaleCPULimit;
+                return this;
+            }
+
+            /**
+             * <p>The number of elastic reserved CUs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder elasticReservedCU(Long elasticReservedCU) {
                 this.elasticReservedCU = elasticReservedCU;
@@ -237,7 +264,10 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
             }
 
             /**
-             * maxCU.
+             * <p>The maximum number of CUs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder maxCU(Long maxCU) {
                 this.maxCU = maxCU;
@@ -245,7 +275,10 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
             }
 
             /**
-             * minCU.
+             * <p>The minimum number of CUs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder minCU(Long minCU) {
                 this.minCU = minCU;
@@ -266,6 +299,9 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
      * <p>ListComputeQuotaPlanResponseBody</p>
      */
     public static class SubQuotaInfoListParameter extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("autoScaleCPULimit")
+        private Long autoScaleCPULimit;
+
         @com.aliyun.core.annotation.NameInMap("elasticReservedCU")
         private Long elasticReservedCU;
 
@@ -276,6 +312,7 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
         private Long minCU;
 
         private SubQuotaInfoListParameter(Builder builder) {
+            this.autoScaleCPULimit = builder.autoScaleCPULimit;
             this.elasticReservedCU = builder.elasticReservedCU;
             this.maxCU = builder.maxCU;
             this.minCU = builder.minCU;
@@ -287,6 +324,13 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
 
         public static SubQuotaInfoListParameter create() {
             return builder().build();
+        }
+
+        /**
+         * @return autoScaleCPULimit
+         */
+        public Long getAutoScaleCPULimit() {
+            return this.autoScaleCPULimit;
         }
 
         /**
@@ -311,6 +355,7 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private Long autoScaleCPULimit; 
             private Long elasticReservedCU; 
             private Long maxCU; 
             private Long minCU; 
@@ -319,13 +364,28 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
             } 
 
             private Builder(SubQuotaInfoListParameter model) {
+                this.autoScaleCPULimit = model.autoScaleCPULimit;
                 this.elasticReservedCU = model.elasticReservedCU;
                 this.maxCU = model.maxCU;
                 this.minCU = model.minCU;
             } 
 
             /**
-             * elasticReservedCU.
+             * <p>The auto-scaling upper limit in CUs for general-purpose CPU computing of the level-2 quota. The value must be a non-negative integer and cannot exceed the auto-scaling upper limit of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call the UpdateComputeQuotaPlan operation, if you do not specify this parameter, the original value of the plan is retained. During validation, an unconfigured upper limit is treated as 0. Therefore, if the level-1 upper limit is 0 or unconfigured, the upper limit for the level-2 quota for general-purpose CPU computing cannot be a positive number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
+             */
+            public Builder autoScaleCPULimit(Long autoScaleCPULimit) {
+                this.autoScaleCPULimit = autoScaleCPULimit;
+                return this;
+            }
+
+            /**
+             * <p>The number of elastic reserved CUs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder elasticReservedCU(Long elasticReservedCU) {
                 this.elasticReservedCU = elasticReservedCU;
@@ -333,7 +393,10 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
             }
 
             /**
-             * maxCU.
+             * <p>The maximum number of CUs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder maxCU(Long maxCU) {
                 this.maxCU = maxCU;
@@ -341,7 +404,10 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
             }
 
             /**
-             * minCU.
+             * <p>The minimum number of CUs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder minCU(Long minCU) {
                 this.minCU = minCU;
@@ -549,7 +615,7 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the quota was created.</p>
+             * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1730946421757</p>
@@ -560,7 +626,7 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creator of the resource. This is the UID of an Alibaba Cloud account.</p>
+             * <p>The UID of the Alibaba Cloud account that created the resource.</p>
              * 
              * <strong>example:</strong>
              * <p>672863518</p>
@@ -891,7 +957,7 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the quota was created.</p>
+             * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1730247361356</p>
@@ -902,7 +968,7 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creator of the resource. This is the UID of an Alibaba Cloud account.</p>
+             * <p>The UID of the Alibaba Cloud account that created the resource.</p>
              * 
              * <strong>example:</strong>
              * <p>672863518</p>
@@ -1006,7 +1072,7 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This corresponds to the resourceSystemType field of the control cluster.</p>
+             * <p>The resourceSystemType field of the corresponding control cluster.</p>
              * 
              * <strong>example:</strong>
              * <p>FUXI_ONLINE</p>
@@ -1100,7 +1166,7 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the plan was created.</p>
+             * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1731394621890</p>

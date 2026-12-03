@@ -80,7 +80,7 @@ public class SumDailyBillsByItemResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response data.</p>
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -88,7 +88,17 @@ public class SumDailyBillsByItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code.</p>
+         * <p>The HTTP status code. Valid values:</p>
+         * <ul>
+         * <li>1xx: informational response. The request was received and is being processed.</li>
+         * <li>2xx: success. The request was successfully received, understood, and accepted by the server.</li>
+         * <li>3xx: redirection. The request was redirected and further action is required to complete it.</li>
+         * <li>4xx: client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.</li>
+         * <li>5xx: server error. The server failed to fulfill the request due to other reasons.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpCode(Integer httpCode) {
             this.httpCode = httpCode;
@@ -96,7 +106,10 @@ public class SumDailyBillsByItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier for the request.</p>
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0bc3b4ab17217876841756121e1349</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -188,7 +201,10 @@ public class SumDailyBillsByItemResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The cost of the item.</p>
+             * <p>The cost.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>433</p>
              */
             public Builder cost(String cost) {
                 this.cost = cost;
@@ -196,7 +212,10 @@ public class SumDailyBillsByItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The currency of the cost.</p>
+             * <p>The currency.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>RMB</p>
              */
             public Builder currency(String currency) {
                 this.currency = currency;
@@ -204,7 +223,10 @@ public class SumDailyBillsByItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the billable item.</p>
+             * <p>The value is empty.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>empty</p>
              */
             public Builder itemName(String itemName) {
                 this.itemName = itemName;
@@ -212,7 +234,10 @@ public class SumDailyBillsByItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The item\&quot;s percentage of the daily total cost.</p>
+             * <p>The percentage of the cost in the current total cost. The value does not include the percent sign.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>60</p>
              */
             public Builder percentage(Double percentage) {
                 this.percentage = percentage;
@@ -305,7 +330,10 @@ public class SumDailyBillsByItemResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The cost for the day.</p>
+             * <p>The cost information.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>31</p>
              */
             public Builder cost(String cost) {
                 this.cost = cost;
@@ -313,7 +341,10 @@ public class SumDailyBillsByItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The currency of the cost.</p>
+             * <p>The currency.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>RMB</p>
              */
             public Builder currency(String currency) {
                 this.currency = currency;
@@ -321,7 +352,10 @@ public class SumDailyBillsByItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The date. Format: YYYYMMDD.</p>
+             * <p>The statistics date. The format is yyyyMMdd.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>20260409</p>
              */
             public Builder dateTime(String dateTime) {
                 this.dateTime = dateTime;
@@ -329,7 +363,7 @@ public class SumDailyBillsByItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>An array of detailed bills for the item on the specified day.</p>
+             * <p>The list of billable items.</p>
              */
             public Builder itemBills(java.util.List<ItemBills> itemBills) {
                 this.itemBills = itemBills;
@@ -448,7 +482,10 @@ public class SumDailyBillsByItemResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The currency of the cost.</p>
+             * <p>The currency.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>RMB</p>
              */
             public Builder currency(String currency) {
                 this.currency = currency;
@@ -456,7 +493,7 @@ public class SumDailyBillsByItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>An array of daily cost summaries for the item.</p>
+             * <p>The summary information of daily bills.</p>
              */
             public Builder dailySumBills(java.util.List<DailySumBills> dailySumBills) {
                 this.dailySumBills = dailySumBills;
@@ -464,7 +501,10 @@ public class SumDailyBillsByItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the billable item.</p>
+             * <p>The item name. If the billable item type is PROJECT, this parameter indicates the instance name. If the billable item type is FEE_ITEM, the value may be DRStorage, ComputationSql, Storage, or others. If the value represents the total sum, the default value $sum is used.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DRStorage</p>
              */
             public Builder itemName(String itemName) {
                 this.itemName = itemName;
@@ -472,7 +512,10 @@ public class SumDailyBillsByItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The item\&quot;s percentage of the total cost.</p>
+             * <p>The percentage of the cost in the current total cost. The value does not include the percent sign.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>50</p>
              */
             public Builder percentage(Double percentage) {
                 this.percentage = percentage;
@@ -480,7 +523,14 @@ public class SumDailyBillsByItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The specification code of the item.</p>
+             * <p>The specification type. Valid values:</p>
+             * <ul>
+             * <li>OdpsStandard: pay-as-you-go Standard Edition</li>
+             * <li>OdpsPlusStandard: subscription</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>OdpsStandard</p>
              */
             public Builder specCode(String specCode) {
                 this.specCode = specCode;
@@ -488,7 +538,10 @@ public class SumDailyBillsByItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total cost of the item.</p>
+             * <p>The total cost of the following billable items.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10000</p>
              */
             public Builder totalCost(String totalCost) {
                 this.totalCost = totalCost;
@@ -581,7 +634,7 @@ public class SumDailyBillsByItemResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>An array of item-level cost summaries.</p>
+             * <p>The summary information of billable items.</p>
              */
             public Builder itemSummaryBills(java.util.List<ItemSummaryBills> itemSummaryBills) {
                 this.itemSummaryBills = itemSummaryBills;
@@ -590,6 +643,9 @@ public class SumDailyBillsByItemResponseBody extends TeaModel {
 
             /**
              * <p>The current page number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder pageNumber(Long pageNumber) {
                 this.pageNumber = pageNumber;
@@ -597,7 +653,10 @@ public class SumDailyBillsByItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of entries per page.</p>
+             * <p>The number of records per page.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
              */
             public Builder pageSize(Long pageSize) {
                 this.pageSize = pageSize;
@@ -605,7 +664,10 @@ public class SumDailyBillsByItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries returned.</p>
+             * <p>The total number of records.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>60</p>
              */
             public Builder totalCount(Long totalCount) {
                 this.totalCount = totalCount;

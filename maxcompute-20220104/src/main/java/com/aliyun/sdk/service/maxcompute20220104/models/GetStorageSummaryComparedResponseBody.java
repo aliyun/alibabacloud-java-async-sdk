@@ -106,7 +106,7 @@ public class GetStorageSummaryComparedResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The data returned.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -128,7 +128,7 @@ public class GetStorageSummaryComparedResponseBody extends TeaModel {
          * <p>The error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>plan \&quot;***\&quot; does not exist</p>
+         * <p>plan &quot;***&quot; does not exist</p>
          */
         public Builder errorMsg(String errorMsg) {
             this.errorMsg = errorMsg;
@@ -136,18 +136,13 @@ public class GetStorageSummaryComparedResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code.</p>
+         * <p>The HTTP status code. Valid values:</p>
          * <ul>
-         * <li><p>1xx: informational response. The request is received and is being processed.</p>
-         * </li>
-         * <li><p>2xx: success. The request is successfully received, understood, and accepted by the server.</p>
-         * </li>
-         * <li><p>3xx: redirection. The request is redirected. You must take further action to complete the request.</p>
-         * </li>
-         * <li><p>4xx: client error. The request contains invalid parameters or syntax, or fails to meet specific conditions.</p>
-         * </li>
-         * <li><p>5xx: server error. The server cannot fulfill the request for other reasons.</p>
-         * </li>
+         * <li>1xx: Informational response. The request was received and is being processed.</li>
+         * <li>2xx: Success. The request was successfully received, understood, and accepted by the server.</li>
+         * <li>3xx: Redirection. The request was redirected, and further action is required to complete the request.</li>
+         * <li>4xx: Client error. The request contains invalid parameters, bad syntax, or cannot be fulfilled due to specific conditions.</li>
+         * <li>5xx: Server error. The server failed to fulfill the request due to other reasons.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -267,7 +262,8 @@ public class GetStorageSummaryComparedResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The start date.</p>
+             * <p>The start date.
+             * The format is YYYYMMDD.</p>
              * 
              * <strong>example:</strong>
              * <p>20250601</p>
@@ -278,7 +274,8 @@ public class GetStorageSummaryComparedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end date.</p>
+             * <p>The end date.
+             * The format is YYYYMMDD.</p>
              * 
              * <strong>example:</strong>
              * <p>20250604</p>
@@ -289,16 +286,12 @@ public class GetStorageSummaryComparedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The year-on-year (YoY) change rate of the storage usage from the start date to the end date. Valid values:</p>
+             * <p>The year-over-year changes in storage volumes from the start date to the end date. Includes the following metrics:</p>
              * <ul>
-             * <li><p>lowFreqStorageRate</p>
-             * </li>
-             * <li><p>totalStorageRate</p>
-             * </li>
-             * <li><p>standardStorageRate</p>
-             * </li>
-             * <li><p>longTermStorageRate</p>
-             * </li>
+             * <li>lowFreqStorageRate</li>
+             * <li>totalStorageRate</li>
+             * <li>standardStorageRate</li>
+             * <li>longTermStorageRate</li>
              * </ul>
              */
             public Builder rate(java.util.Map<String, Double> rate) {
@@ -307,16 +300,12 @@ public class GetStorageSummaryComparedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the change in the storage usage from the start date to the end date. Valid values:</p>
+             * <p>The units of the changes in storage volumes from the start date to the end date. Includes the following metrics:</p>
              * <ul>
-             * <li><p>lowFreqStorageUnit</p>
-             * </li>
-             * <li><p>totalStorageUnit</p>
-             * </li>
-             * <li><p>standardStorageUnit</p>
-             * </li>
-             * <li><p>longTermStorageUnit</p>
-             * </li>
+             * <li>lowFreqStorageUnit</li>
+             * <li>totalStorageUnit</li>
+             * <li>standardStorageUnit</li>
+             * <li>longTermStorageUnit</li>
              * </ul>
              */
             public Builder unit(java.util.Map<String, String> unit) {
@@ -325,16 +314,12 @@ public class GetStorageSummaryComparedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The change in the storage usage from the start date to the end date. Valid values:</p>
+             * <p>The changes in storage volumes from the start date to the end date. Includes the following metrics:</p>
              * <ul>
-             * <li><p>lowFreqStorage</p>
-             * </li>
-             * <li><p>totalStorage</p>
-             * </li>
-             * <li><p>standardStorage</p>
-             * </li>
-             * <li><p>longTermStorage</p>
-             * </li>
+             * <li>lowFreqStorage</li>
+             * <li>totalStorage</li>
+             * <li>standardStorage</li>
+             * <li>longTermStorage</li>
              * </ul>
              */
             public Builder value(java.util.Map<String, Double> value) {

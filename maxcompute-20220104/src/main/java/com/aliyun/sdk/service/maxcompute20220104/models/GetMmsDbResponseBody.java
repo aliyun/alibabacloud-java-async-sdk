@@ -67,7 +67,7 @@ public class GetMmsDbResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The data returned.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,7 @@ public class GetMmsDbResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>90D64EB6-2962-5B1C-A039-BC41C8176C7F</p>
@@ -430,7 +430,7 @@ public class GetMmsDbResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The database description.</p>
+             * <p>The description of the database.</p>
              * 
              * <strong>example:</strong>
              * <p>for mms_test</p>
@@ -441,7 +441,7 @@ public class GetMmsDbResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The MaxCompute schema corresponding to the source database. If the destination MaxCompute project does not enable the schema layer, this value is null. By default, this value matches the source database name.</p>
+             * <p>The MaxCompute schema that corresponds to the source database. If the schema layer is not enabled for the destination MaxCompute project, this value is null. By default, this value is the same as the name of the source database.</p>
              * 
              * <strong>example:</strong>
              * <p>default</p>
@@ -463,7 +463,7 @@ public class GetMmsDbResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Other information stored in JSON format.</p>
+             * <p>The additional information stored in JSON format.</p>
              * 
              * <strong>example:</strong>
              * <p>{}</p>
@@ -474,7 +474,7 @@ public class GetMmsDbResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database ID.</p>
+             * <p>The ID of the database.</p>
              * 
              * <strong>example:</strong>
              * <p>63</p>
@@ -485,7 +485,7 @@ public class GetMmsDbResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last DDL time.</p>
+             * <p>last ddl time</p>
              * 
              * <strong>example:</strong>
              * <p>2024-12-17 15:44:42</p>
@@ -507,7 +507,7 @@ public class GetMmsDbResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database name.</p>
+             * <p>The name of the database.</p>
              * 
              * <strong>example:</strong>
              * <p>mms_test</p>
@@ -529,7 +529,7 @@ public class GetMmsDbResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database owner.</p>
+             * <p>The owner of the database.</p>
              * 
              * <strong>example:</strong>
              * <p>System user</p>
@@ -551,7 +551,7 @@ public class GetMmsDbResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The partitions that are being migrated.</p>
+             * <p>The partitions being migrated.</p>
              * 
              * <strong>example:</strong>
              * <p>200</p>
@@ -562,7 +562,7 @@ public class GetMmsDbResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of partitions whose migration is complete.</p>
+             * <p>The partitions that have been migrated.</p>
              * 
              * <strong>example:</strong>
              * <p>1400</p>
@@ -573,7 +573,7 @@ public class GetMmsDbResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The partitions that failed during migration.</p>
+             * <p>The partitions that failed to migrate.</p>
              * 
              * <strong>example:</strong>
              * <p>400</p>
@@ -584,7 +584,7 @@ public class GetMmsDbResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the database in bytes.</p>
+             * <p>The size of the database data, in bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>323232332</p>
@@ -639,7 +639,7 @@ public class GetMmsDbResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tables that are being migrated.</p>
+             * <p>The tables being migrated.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -650,7 +650,7 @@ public class GetMmsDbResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Tables for which migration has completed</p>
+             * <p>The tables that have been migrated.</p>
              * 
              * <strong>example:</strong>
              * <p>120</p>
@@ -672,7 +672,7 @@ public class GetMmsDbResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tables whose migration is partially complete.</p>
+             * <p>The tables that are partially migrated.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -683,7 +683,7 @@ public class GetMmsDbResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the metadata is updated.</p>
+             * <p>Indicates whether the metadata has been updated.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>

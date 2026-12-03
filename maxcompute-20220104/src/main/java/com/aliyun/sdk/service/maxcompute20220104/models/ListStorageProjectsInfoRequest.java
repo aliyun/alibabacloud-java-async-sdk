@@ -184,7 +184,7 @@ public class ListStorageProjectsInfoRequest extends Request {
         }
 
         /**
-         * <p>The statistical date, in the YYYYMMdd format. Data is collected on a daily basis.</p>
+         * <p>The statistical date. The granularity is day. Specify the time parameter in the <code>YYYYMMdd</code> format.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -252,7 +252,7 @@ public class ListStorageProjectsInfoRequest extends Request {
         }
 
         /**
-         * <p>The number of days used for comparison.</p>
+         * <p>The number of days for year-over-year comparison.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

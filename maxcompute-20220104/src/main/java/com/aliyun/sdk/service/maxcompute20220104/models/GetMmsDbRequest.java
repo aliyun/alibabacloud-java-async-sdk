@@ -88,7 +88,7 @@ public class GetMmsDbRequest extends Request {
         }
 
         /**
-         * <p>The database ID.</p>
+         * <p>The ID of the database.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

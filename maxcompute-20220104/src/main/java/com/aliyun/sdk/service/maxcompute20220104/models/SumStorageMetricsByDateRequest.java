@@ -101,7 +101,7 @@ public class SumStorageMetricsByDateRequest extends Request {
         } 
 
         /**
-         * <p>The end of the time range to query. The value must be a timestamp in milliseconds. This parameter is required.</p>
+         * <p>The end date. The value is a millisecond-level timestamp. This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>1718590596556</p>
@@ -113,7 +113,7 @@ public class SumStorageMetricsByDateRequest extends Request {
         }
 
         /**
-         * <p>The project names. If this parameter is not specified, the data of all projects is returned.</p>
+         * <p>The project names.</p>
          */
         public Builder projectNames(java.util.List<String> projectNames) {
             this.putBodyParameter("projectNames", projectNames);
@@ -122,7 +122,7 @@ public class SumStorageMetricsByDateRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query. The value must be a timestamp in milliseconds. This parameter is required.</p>
+         * <p>The start date. The value is a millisecond-level timestamp. This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>1715393576201</p>
@@ -134,12 +134,10 @@ public class SumStorageMetricsByDateRequest extends Request {
         }
 
         /**
-         * <p>The dimension for aggregating storage metrics. This parameter is required. Valid values:</p>
+         * <p>The storage usage statistics type. This parameter is required. Valid values:</p>
          * <ul>
-         * <li><p><code>PROJECT</code></p>
-         * </li>
-         * <li><p><code>STORAGE_TYPE</code></p>
-         * </li>
+         * <li>PROJECT</li>
+         * <li>STORAGE_TYPE</li>
          * </ul>
          * 
          * <strong>example:</strong>

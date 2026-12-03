@@ -131,7 +131,7 @@ public class UpdateMmsTableRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the data source.</p>
+         * <p>The data source ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,7 +144,7 @@ public class UpdateMmsTableRequest extends Request {
         }
 
         /**
-         * <p>The ID of the table.</p>
+         * <p>The table ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -157,7 +157,7 @@ public class UpdateMmsTableRequest extends Request {
         }
 
         /**
-         * <p>The name of the destination MaxCompute table. If you do not specify this parameter, the source table name is used.</p>
+         * <p>The name of the destination MaxCompute table. By default, the name is the same as the original table name.</p>
          * 
          * <strong>example:</strong>
          * <p>dst_table_name</p>
@@ -181,7 +181,7 @@ public class UpdateMmsTableRequest extends Request {
         }
 
         /**
-         * <p>The schema of the destination MaxCompute project.</p>
+         * <p>The destination MaxCompute schema.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>

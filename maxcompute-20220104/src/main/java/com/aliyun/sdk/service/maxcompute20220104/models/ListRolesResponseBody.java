@@ -75,7 +75,7 @@ public class ListRolesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0a06dfe716686526652451361e80ae</p>
@@ -144,7 +144,7 @@ public class ListRolesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The operations that were performed on the function.</p>
+             * <p>The operations on the function.</p>
              */
             public Builder actions(java.util.List<String> actions) {
                 this.actions = actions;
@@ -222,7 +222,7 @@ public class ListRolesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The operations that were performed on the instance.</p>
+             * <p>The operations on the instance.</p>
              */
             public Builder actions(java.util.List<String> actions) {
                 this.actions = actions;
@@ -300,7 +300,7 @@ public class ListRolesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The operations that were performed on the package.</p>
+             * <p>The operations on the package.</p>
              */
             public Builder actions(java.util.List<String> actions) {
                 this.actions = actions;
@@ -378,7 +378,7 @@ public class ListRolesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The operations that were performed on the project.</p>
+             * <p>The operations on the project.</p>
              */
             public Builder actions(java.util.List<String> actions) {
                 this.actions = actions;
@@ -456,7 +456,7 @@ public class ListRolesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The operations that were performed on the resource.</p>
+             * <p>The operations on the resource.</p>
              */
             public Builder actions(java.util.List<String> actions) {
                 this.actions = actions;
@@ -534,7 +534,7 @@ public class ListRolesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The operations that were performed on the table.</p>
+             * <p>The operations on the table.</p>
              */
             public Builder actions(java.util.List<String> actions) {
                 this.actions = actions;
@@ -664,7 +664,7 @@ public class ListRolesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The function.</p>
+             * <p>The functions.</p>
              */
             public Builder function(java.util.List<Function> function) {
                 this.function = function;
@@ -672,7 +672,7 @@ public class ListRolesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance.</p>
+             * <p>The instances.</p>
              */
             public Builder instance(java.util.List<Instance> instance) {
                 this.instance = instance;
@@ -680,7 +680,7 @@ public class ListRolesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The package.</p>
+             * <p>Package</p>
              */
             public Builder _package(java.util.List<Package> _package) {
                 this._package = _package;
@@ -688,7 +688,7 @@ public class ListRolesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The project.</p>
+             * <p>The projects.</p>
              */
             public Builder project(java.util.List<Project> project) {
                 this.project = project;
@@ -696,7 +696,7 @@ public class ListRolesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource.</p>
+             * <p>The resources.</p>
              */
             public Builder resource(java.util.List<Resource> resource) {
                 this.resource = resource;
@@ -704,7 +704,7 @@ public class ListRolesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The table.</p>
+             * <p>The tables.</p>
              */
             public Builder table(java.util.List<Table> table) {
                 this.table = table;
@@ -797,7 +797,7 @@ public class ListRolesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ACL-based permissions that are granted to the role.</p>
+             * <p>The ACL authorization information of the role.</p>
              */
             public Builder acl(Acl acl) {
                 this.acl = acl;
@@ -816,7 +816,7 @@ public class ListRolesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The policy that is attached to the role.</p>
+             * <p>The policy authorization information of the role.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -897,7 +897,7 @@ public class ListRolesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The MaxCompute project-level roles.</p>
+             * <p>The list of roles.</p>
              */
             public Builder roles(java.util.List<Roles> roles) {
                 this.roles = roles;

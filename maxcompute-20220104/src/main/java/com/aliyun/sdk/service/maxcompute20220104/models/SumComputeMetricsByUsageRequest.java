@@ -101,7 +101,7 @@ public class SumComputeMetricsByUsageRequest extends Request {
         } 
 
         /**
-         * <p>The end timestamp for the query, in milliseconds.</p>
+         * <p>The end time for statistics collection. This parameter is required and must be a millisecond-level timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1718590596556</p>
@@ -113,7 +113,7 @@ public class SumComputeMetricsByUsageRequest extends Request {
         }
 
         /**
-         * <p>The project names.</p>
+         * <p>The list of instance names.</p>
          */
         public Builder projectNames(java.util.List<String> projectNames) {
             this.putBodyParameter("projectNames", projectNames);
@@ -122,7 +122,7 @@ public class SumComputeMetricsByUsageRequest extends Request {
         }
 
         /**
-         * <p>The start timestamp for the query, in milliseconds.</p>
+         * <p>The start time for statistics collection. This parameter is required and must be a millisecond-level timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1715393576201</p>
@@ -134,7 +134,11 @@ public class SumComputeMetricsByUsageRequest extends Request {
         }
 
         /**
-         * <p>The usage type. Valid values: <code>CU</code> (CU usage) and <code>SCAN</code> (scanned data volume).</p>
+         * <p>The usage type. Valid values:</p>
+         * <ul>
+         * <li>CU: CU-hour usage.</li>
+         * <li>SCAN: Scan-based usage.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>SCAN</p>

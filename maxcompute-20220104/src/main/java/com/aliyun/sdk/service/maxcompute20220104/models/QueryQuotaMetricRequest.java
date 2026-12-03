@@ -160,7 +160,7 @@ public class QueryQuotaMetricRequest extends Request {
         } 
 
         /**
-         * <p>The name of the observed metric. Valid values: cpu and memory.</p>
+         * <p>The name of the monitoring metric. Valid values: cpu and memory.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -173,9 +173,9 @@ public class QueryQuotaMetricRequest extends Request {
         }
 
         /**
-         * <p>The fixed interval in seconds. By default, this parameter is empty, which indicates that the adaptive interval policy of the system is used.</p>
+         * <p>The fixed interval in seconds. By default, this parameter is empty, which indicates that the system adaptive interval policy is used.</p>
          * <ul>
-         * <li>Adaptive interval policy: The interval is 60 seconds if the query time range is within 6 hours, 300 seconds if within 24 hours, 900 seconds if within 72 hours, and 1800 seconds if exceeding 72 hours.</li>
+         * <li>Adaptive interval policy: The interval is 60 seconds for a query time range within 6 hours, 300 seconds for within 24 hours, 900 seconds for within 72 hours, and 1800 seconds for more than 72 hours.</li>
          * <li>Specified interval: Only 60, 300, and 900 are supported. The query time range must be within 72 hours.</li>
          * </ul>
          * 
@@ -201,7 +201,10 @@ public class QueryQuotaMetricRequest extends Request {
         }
 
         /**
-         * subMetric.
+         * <p>The name of the sub-metric to query. This parameter is required when metric is set to gpu or job. To query the number of job requests, set metric to job and subMetric to request_count.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>request_count</p>
          */
         public Builder subMetric(String subMetric) {
             this.putBodyParameter("subMetric", subMetric);

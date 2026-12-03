@@ -355,7 +355,7 @@ public class ListJobInfosRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to sort the results in ascending order.</p>
+         * <p>The sort order.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -398,7 +398,7 @@ public class ListJobInfosRequest extends Request {
         }
 
         /**
-         * <p>The job instance Id.</p>
+         * <p>The job instance IDs.</p>
          */
         public Builder instanceIdList(java.util.List<String> instanceIdList) {
             this.putBodyParameter("instanceIdList", instanceIdList);
@@ -407,7 +407,7 @@ public class ListJobInfosRequest extends Request {
         }
 
         /**
-         * <p>The list of job owners.</p>
+         * <p>The job owners.</p>
          */
         public Builder jobOwnerList(java.util.List<String> jobOwnerList) {
             this.putBodyParameter("jobOwnerList", jobOwnerList);
@@ -446,7 +446,7 @@ public class ListJobInfosRequest extends Request {
         }
 
         /**
-         * <p>The intelligent diagnostics tags.</p>
+         * <p>The intelligent diagnosis tags.</p>
          */
         public Builder sceneTagList(java.util.List<String> sceneTagList) {
             this.putBodyParameter("sceneTagList", sceneTagList);
@@ -546,7 +546,7 @@ public class ListJobInfosRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

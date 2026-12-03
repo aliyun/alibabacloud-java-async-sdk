@@ -114,11 +114,11 @@ public class GetStorageSizeSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The business error code or an empty value.</p>
+         * <p>The business error code or a null value.</p>
          * <ul>
          * <li><p>If success is false, a business error code is returned.</p>
          * </li>
-         * <li><p>If success is true, an empty value is returned.</p>
+         * <li><p>If success is true, a null value is returned.</p>
          * </li>
          * </ul>
          * 
@@ -131,7 +131,7 @@ public class GetStorageSizeSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the error.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>this quota is not exist.</p>
@@ -142,7 +142,7 @@ public class GetStorageSizeSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the business is successful. If this parameter is not empty and the value is not 200, the business fails.</p>
+         * <p>Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -248,7 +248,8 @@ public class GetStorageSizeSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The date of statistics.</p>
+             * <p>The statistical date.
+             * The format is YYYYMMDD.</p>
              * 
              * <strong>example:</strong>
              * <p>20241205</p>
@@ -259,7 +260,7 @@ public class GetStorageSizeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp of the last data update.</p>
+             * <p>The timestamp when the data was last updated.</p>
              * 
              * <strong>example:</strong>
              * <p>1749090705919</p>
@@ -270,16 +271,12 @@ public class GetStorageSizeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the storage metric usage. It includes:</p>
+             * <p>The unit of the storage metric usage, including:</p>
              * <ul>
-             * <li><p>lowFreqStorage</p>
-             * </li>
-             * <li><p>standardStorage</p>
-             * </li>
-             * <li><p>longTermStorage</p>
-             * </li>
-             * <li><p>totalStorage</p>
-             * </li>
+             * <li>lowFreqStorage</li>
+             * <li>standardStorage</li>
+             * <li>longTermStorage</li>
+             * <li>totalStorage</li>
              * </ul>
              */
             public Builder unit(java.util.Map<String, String> unit) {
@@ -288,16 +285,12 @@ public class GetStorageSizeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The storage metrics. It includes:</p>
+             * <p>The storage metrics, including:</p>
              * <ul>
-             * <li><p>lowFreqStorage</p>
-             * </li>
-             * <li><p>standardStorage</p>
-             * </li>
-             * <li><p>longTermStorage</p>
-             * </li>
-             * <li><p>totalStorage</p>
-             * </li>
+             * <li>lowFreqStorage</li>
+             * <li>standardStorage</li>
+             * <li>longTermStorage</li>
+             * <li>totalStorage</li>
              * </ul>
              */
             public Builder value(java.util.Map<String, Double> value) {

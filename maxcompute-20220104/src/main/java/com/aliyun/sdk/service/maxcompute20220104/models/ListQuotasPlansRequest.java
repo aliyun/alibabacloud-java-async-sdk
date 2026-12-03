@@ -88,11 +88,11 @@ public class ListQuotasPlansRequest extends Request {
         } 
 
         /**
-         * <p>The name of the quota.</p>
+         * <p>The nickname of the quota for which you want to query plans.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>quotaA</p>
+         * <p>example_compute_p</p>
          */
         public Builder nickname(String nickname) {
             this.putPathParameter("nickname", nickname);
@@ -101,7 +101,7 @@ public class ListQuotasPlansRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region.</p>
+         * <p>The destination region ID. If Settings are not specified, the contextual region of the current invoke is used.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-beijing</p>
@@ -113,7 +113,7 @@ public class ListQuotasPlansRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant.</p>
+         * <p>The tenant ID. If Settings are not specified, the contextual tenant of the current invoke is used.</p>
          * 
          * <strong>example:</strong>
          * <p>478403690625249</p>

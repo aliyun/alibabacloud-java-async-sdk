@@ -74,7 +74,7 @@ public class ListMmsDataSourceConfigItemsRequest extends Request {
         } 
 
         /**
-         * <p>The language for the descriptions of the configuration items. Defaults to Chinese (<code>zh_CN</code>).</p>
+         * <p>Specifies the language for the configuration item descriptions. Default value: Chinese.</p>
          * 
          * <strong>example:</strong>
          * <p>zh_CN</p>

@@ -12,11 +12,11 @@ import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
  * 
- * {@link ListTunnelQuotaTimerResponse} extends {@link TeaModel}
+ * {@link GetConversationMessagesResponse} extends {@link TeaModel}
  *
- * <p>ListTunnelQuotaTimerResponse</p>
+ * <p>GetConversationMessagesResponse</p>
  */
-public class ListTunnelQuotaTimerResponse extends Response {
+public class GetConversationMessagesResponse extends Response {
     @com.aliyun.core.annotation.NameInMap("headers")
     private java.util.Map<String, String> headers;
 
@@ -24,16 +24,16 @@ public class ListTunnelQuotaTimerResponse extends Response {
     private Integer statusCode;
 
     @com.aliyun.core.annotation.NameInMap("body")
-    private ListTunnelQuotaTimerResponseBody body;
+    private GetConversationMessagesResponseBody body;
 
-    private ListTunnelQuotaTimerResponse(BuilderImpl builder) {
+    private GetConversationMessagesResponse(BuilderImpl builder) {
         super(builder);
         this.headers = builder.headers;
         this.statusCode = builder.statusCode;
         this.body = builder.body;
     }
 
-    public static ListTunnelQuotaTimerResponse create() {
+    public static GetConversationMessagesResponse create() {
         return new BuilderImpl().build();
     }
 
@@ -59,35 +59,35 @@ public class ListTunnelQuotaTimerResponse extends Response {
     /**
      * @return body
      */
-    public ListTunnelQuotaTimerResponseBody getBody() {
+    public GetConversationMessagesResponseBody getBody() {
         return this.body;
     }
 
-    public interface Builder extends Response.Builder<ListTunnelQuotaTimerResponse, Builder> {
+    public interface Builder extends Response.Builder<GetConversationMessagesResponse, Builder> {
 
         Builder headers(java.util.Map<String, String> headers);
 
         Builder statusCode(Integer statusCode);
 
-        Builder body(ListTunnelQuotaTimerResponseBody body);
+        Builder body(GetConversationMessagesResponseBody body);
 
         @Override
-        ListTunnelQuotaTimerResponse build();
+        GetConversationMessagesResponse build();
 
     } 
 
     private static final class BuilderImpl
-            extends Response.BuilderImpl<ListTunnelQuotaTimerResponse, Builder>
+            extends Response.BuilderImpl<GetConversationMessagesResponse, Builder>
             implements Builder {
         private java.util.Map<String, String> headers; 
         private Integer statusCode; 
-        private ListTunnelQuotaTimerResponseBody body; 
+        private GetConversationMessagesResponseBody body; 
 
         private BuilderImpl() {
             super();
         } 
 
-        private BuilderImpl(ListTunnelQuotaTimerResponse response) {
+        private BuilderImpl(GetConversationMessagesResponse response) {
             super(response);
             this.headers = response.headers;
             this.statusCode = response.statusCode;
@@ -116,14 +116,14 @@ public class ListTunnelQuotaTimerResponse extends Response {
          * body.
          */
         @Override
-        public Builder body(ListTunnelQuotaTimerResponseBody body) {
+        public Builder body(GetConversationMessagesResponseBody body) {
             this.body = body;
             return this;
         }
 
         @Override
-        public ListTunnelQuotaTimerResponse build() {
-            return new ListTunnelQuotaTimerResponse(this);
+        public GetConversationMessagesResponse build() {
+            return new GetConversationMessagesResponse(this);
         } 
 
     } 

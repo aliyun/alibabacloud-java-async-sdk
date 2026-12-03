@@ -131,7 +131,7 @@ public class CreateMmsDataSourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The data source ID.</p>
+             * <p>The ID of the data source.</p>
              * 
              * <strong>example:</strong>
              * <p>18</p>

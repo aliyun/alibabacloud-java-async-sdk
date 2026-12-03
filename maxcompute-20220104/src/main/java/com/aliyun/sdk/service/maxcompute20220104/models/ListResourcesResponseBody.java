@@ -67,7 +67,7 @@ public class ListResourcesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned data.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -264,7 +264,7 @@ public class ListResourcesResponseBody extends TeaModel {
              * <p>The comment.</p>
              * 
              * <strong>example:</strong>
-             * <p>file type resource</p>
+             * <p>File type resource</p>
              */
             public Builder comment(String comment) {
                 this.comment = comment;
@@ -283,10 +283,10 @@ public class ListResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time in ISO 8601 format in the UTC time zone.</p>
+             * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
-             * <p>2022-01-29T03:34:09Z</p>
+             * <p>1792552276000</p>
              */
             public Builder creationTime(Long creationTime) {
                 this.creationTime = creationTime;
@@ -305,10 +305,10 @@ public class ListResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modification time in ISO 8601 format in the UTC time zone.</p>
+             * <p>The time when the resource was last modified. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
-             * <p>2023-04-18T06:15:05Z</p>
+             * <p>1681798505000</p>
              */
             public Builder lastModifiedTime(Long lastModifiedTime) {
                 this.lastModifiedTime = lastModifiedTime;
@@ -360,7 +360,7 @@ public class ListResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the resource.</p>
+             * <p>The size.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -371,7 +371,7 @@ public class ListResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource type.</p>
+             * <p>The type of the resource.</p>
              * 
              * <strong>example:</strong>
              * <p>file</p>

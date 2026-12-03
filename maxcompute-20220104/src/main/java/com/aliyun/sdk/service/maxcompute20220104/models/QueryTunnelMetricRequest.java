@@ -202,7 +202,7 @@ public class QueryTunnelMetricRequest extends Request {
         } 
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The name of the observation metric.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -215,7 +215,7 @@ public class QueryTunnelMetricRequest extends Request {
         }
 
         /**
-         * <p>A list of HTTP status codes for requests.</p>
+         * <p>The list of HTTP status codes of the requests.</p>
          */
         public Builder codeList(java.util.List<Integer> codeList) {
             this.putBodyParameter("codeList", codeList);
@@ -224,7 +224,7 @@ public class QueryTunnelMetricRequest extends Request {
         }
 
         /**
-         * <p>A list of grouping criteria.</p>
+         * <p>The list of grouping criteria.</p>
          */
         public Builder groupList(java.util.List<String> groupList) {
             this.putBodyParameter("groupList", groupList);
@@ -233,7 +233,7 @@ public class QueryTunnelMetricRequest extends Request {
         }
 
         /**
-         * <p>A list of operation types.</p>
+         * <p>The list of operation types.</p>
          */
         public Builder operationList(java.util.List<String> operationList) {
             this.putBodyParameter("operationList", operationList);
@@ -254,9 +254,9 @@ public class QueryTunnelMetricRequest extends Request {
         }
 
         /**
-         * <p>The nickname of the level-2 Tunnel quota.</p>
-         * <p>The nickname of a shared quota is <code>default</code>.</p>
-         * <p>The format of a dedicated quota nickname is <code>quotaNickname#subQuotaNickname</code>.</p>
+         * <p>The nickname of the Tunnel level-2 quota.</p>
+         * <p>The nickname of a shared quota is default.</p>
+         * <p>The nickname of an exclusive quota is in the format of quotaNickname#subQuotaNickname.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -268,8 +268,8 @@ public class QueryTunnelMetricRequest extends Request {
         }
 
         /**
-         * <p>A list of table names.</p>
-         * <p>The tables belong to a project. Therefore, if <code>tableList</code> is not empty, <code>project</code> cannot be empty.</p>
+         * <p>The list of table names.</p>
+         * <p>Tables belong to a project. Therefore, if tableList is not empty, project cannot be empty.</p>
          */
         public Builder tableList(java.util.List<String> tableList) {
             this.putBodyParameter("tableList", tableList);
@@ -278,9 +278,9 @@ public class QueryTunnelMetricRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of data entries to return.</p>
-         * <p>This parameter takes effect when the grouping criterion includes <code>table</code> or <code>ip</code>.</p>
-         * <p>The default value is 10. The maximum value is 100.</p>
+         * <p>The limit on the number of data records.</p>
+         * <p>This parameter takes effect when the grouping criterion includes table or ip.</p>
+         * <p>Default value: 10. Maximum value: 100.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -292,7 +292,7 @@ public class QueryTunnelMetricRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range for the query.</p>
+         * <p>The end time of the query time range. The value is a UNIX timestamp in seconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -305,7 +305,7 @@ public class QueryTunnelMetricRequest extends Request {
         }
 
         /**
-         * <p>The start of the time range for the query.</p>
+         * <p>The start time of the query time range. The value is a UNIX timestamp in seconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -318,8 +318,8 @@ public class QueryTunnelMetricRequest extends Request {
         }
 
         /**
-         * <p>The data aggregation policy. The default value is <code>max</code>.</p>
-         * <p>Data is collected at a frequency of 1 minute. If you query data over a long time range, the automatic step size for data display may exceed 1 minute. In this case, metrics are aggregated. This parameter specifies the aggregation logic.</p>
+         * <p>The data aggregation strategy. Default value: max.</p>
+         * <p>The data collection frequency is 1 minute. When the query time range is large, the adaptive step size for data display exceeds 1 minute, and the metrics are aggregated. This parameter specifies the data aggregation logic.</p>
          * 
          * <strong>example:</strong>
          * <p>max</p>

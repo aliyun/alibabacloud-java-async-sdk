@@ -138,11 +138,11 @@ public class ListStorageProjectsInfoResponseBody extends TeaModel {
         /**
          * <p>The HTTP status code.</p>
          * <ul>
-         * <li>1xx: Informational. The request was received and is being processed.</li>
-         * <li>2xx: Success. The action requested by the client was successfully received, understood, and accepted by the server.</li>
-         * <li>3xx: Redirection. The request was redirected, and further action is required to complete it.</li>
-         * <li>4xx: Client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.</li>
-         * <li>5xx: Server error. The server failed to fulfill the request.</li>
+         * <li>1xx: Informational responses - The request was received and is being processed.</li>
+         * <li>2xx: Success - The request was successfully received, understood, and accepted by the server.</li>
+         * <li>3xx: Redirection - The request was redirected, and further action is required to complete the request.</li>
+         * <li>4xx: Client error - The request contains invalid parameters, bad syntax, or cannot be fulfilled due to specific conditions.</li>
+         * <li>5xx: Server error - The server failed to fulfill the request due to other reasons.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -379,7 +379,7 @@ public class ListStorageProjectsInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The statistical date. Data is collected on a daily basis. Specify the date in the YYYYMMDD format.</p>
+             * <p>The statistical date. The granularity is day. Specify the time parameter in the <code>YYYYMMdd</code> format.</p>
              * 
              * <strong>example:</strong>
              * <p>20250528</p>
@@ -401,7 +401,7 @@ public class ListStorageProjectsInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the long-term storage usage.</p>
+             * <p>The unit of long-term storage usage.</p>
              * 
              * <strong>example:</strong>
              * <p>GB</p>
@@ -423,7 +423,7 @@ public class ListStorageProjectsInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the low-frequency storage usage.</p>
+             * <p>The unit of low-frequency storage usage.</p>
              * 
              * <strong>example:</strong>
              * <p>GB</p>
@@ -445,7 +445,7 @@ public class ListStorageProjectsInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The rate of change in the total storage usage compared with {$recentDays} days ago.</p>
+             * <p>The year-over-year comparison of the total storage usage over the recent {$recentDays} days.</p>
              * 
              * <strong>example:</strong>
              * <p>0.011872406445069006</p>
@@ -467,7 +467,7 @@ public class ListStorageProjectsInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the recycle bin storage usage.</p>
+             * <p>The unit of recycle bin storage usage.</p>
              * 
              * <strong>example:</strong>
              * <p>B</p>
@@ -489,7 +489,7 @@ public class ListStorageProjectsInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the standard storage usage.</p>
+             * <p>The unit of standard storage usage.</p>
              * 
              * <strong>example:</strong>
              * <p>GB</p>
@@ -500,7 +500,7 @@ public class ListStorageProjectsInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp of the last data update.</p>
+             * <p>The timestamp when the data was last updated.</p>
              * 
              * <strong>example:</strong>
              * <p>1749105045512</p>
@@ -522,7 +522,7 @@ public class ListStorageProjectsInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the total storage usage.</p>
+             * <p>The unit of total storage usage.</p>
              * 
              * <strong>example:</strong>
              * <p>TB</p>

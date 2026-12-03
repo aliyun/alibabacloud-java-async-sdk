@@ -88,7 +88,7 @@ public class ListJobInfosResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. If the value is not null and is not 200, the request failed.</p>
+         * <p>Indicates whether the request is successful. If the value is not empty and is not 200, the request failed.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -232,6 +232,9 @@ public class ListJobInfosResponseBody extends TeaModel {
 
             /**
              * <p>The node information for data skew and data bloat. This parameter is returned only when the diagnosis scenario is data skew or data bloat.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;jobinsight_data_skew_node&quot;:&quot;Worker M1#10000_0&quot;}</p>
              */
             public Builder params(java.util.Map<String, String> params) {
                 this.params = params;
@@ -778,7 +781,7 @@ public class ListJobInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the execution. The value is a UNIX timestamp in seconds.</p>
+             * <p>The end time of the job. The value is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -811,7 +814,7 @@ public class ListJobInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The person in charge of the execution.</p>
+             * <p>The execution owner.</p>
              * 
              * <strong>example:</strong>
              * <p>duty_2</p>
@@ -976,7 +979,7 @@ public class ListJobInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the job execution. The value is a UNIX timestamp in seconds.</p>
+             * <p>The start time of the job. The value is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1672112113</p>
@@ -987,7 +990,7 @@ public class ListJobInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution duration. Unit: seconds.</p>
+             * <p>The running time. Unit: seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>800</p>
@@ -1083,7 +1086,7 @@ public class ListJobInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total execution duration.</p>
+             * <p>The total running time.</p>
              * 
              * <strong>example:</strong>
              * <p>900</p>
@@ -1220,7 +1223,7 @@ public class ListJobInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of returned entries.</p>
+             * <p>The total number of returned results.</p>
              * 
              * <strong>example:</strong>
              * <p>64</p>

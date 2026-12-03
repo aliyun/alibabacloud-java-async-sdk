@@ -196,10 +196,10 @@ public class ListTablesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the table was created.</p>
+             * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
-             * <p>2022-01-17T07:07:47Z</p>
+             * <p>1719974304000</p>
              */
             public Builder creationTime(Long creationTime) {
                 this.creationTime = creationTime;
@@ -207,7 +207,7 @@ public class ListTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the table.</p>
+             * <p>The display name.</p>
              * 
              * <strong>example:</strong>
              * <p>sale_detail</p>
@@ -218,7 +218,7 @@ public class ListTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the table.</p>
+             * <p>The table name.</p>
              * 
              * <strong>example:</strong>
              * <p>sale_detail</p>
@@ -229,7 +229,7 @@ public class ListTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The owner of the table.</p>
+             * <p>The table owner.</p>
              * 
              * <strong>example:</strong>
              * <p>188785396123****</p>
@@ -251,7 +251,7 @@ public class ListTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the table.</p>
+             * <p>The table type.</p>
              * 
              * <strong>example:</strong>
              * <p>internal</p>
@@ -334,7 +334,7 @@ public class ListTablesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates the marker after which the returned list begins.</p>
+             * <p>Specifies the marker from which results are returned in alphabetical order.</p>
              * 
              * <strong>example:</strong>
              * <p>cHlvZHBzX3VkZl8xMDExNV8xNDU3NDI4NDkzKg==</p>
@@ -345,7 +345,7 @@ public class ListTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of entries returned per page.</p>
+             * <p>The maximum number of results to return per page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -356,7 +356,7 @@ public class ListTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about tables.</p>
+             * <p>The table information.</p>
              */
             public Builder tables(java.util.List<Tables> tables) {
                 this.tables = tables;

@@ -143,7 +143,7 @@ public class ListTablesRequest extends Request {
         }
 
         /**
-         * <p>Specifies the marker after which the returned list begins.</p>
+         * <p>Specifies the marker from which results are returned in alphabetical order.</p>
          * 
          * <strong>example:</strong>
          * <p>Y29tbWlzc2lvbl9leHRlcm5hbF91cmdlXzFfd3Ih</p>
@@ -155,7 +155,7 @@ public class ListTablesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page.</p>
+         * <p>The maximum number of results to return per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -167,7 +167,7 @@ public class ListTablesRequest extends Request {
         }
 
         /**
-         * <p>The names of the returned resources. The names must start with the value specified by the prefix parameter. If the prefix parameter is set to a, the names of the returned resources must start with a.</p>
+         * <p>Specifies the prefix for the returned resource names. Only resources whose names start with the specified prefix are returned. For example, if the prefix is a, all returned resource names start with a.</p>
          * 
          * <strong>example:</strong>
          * <p>a</p>
@@ -179,7 +179,7 @@ public class ListTablesRequest extends Request {
         }
 
         /**
-         * <p>The name of the schema.</p>
+         * <p>The schema name.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -191,7 +191,7 @@ public class ListTablesRequest extends Request {
         }
 
         /**
-         * <p>The type of the table.</p>
+         * <p>The table type.</p>
          * 
          * <strong>example:</strong>
          * <p>internal</p>

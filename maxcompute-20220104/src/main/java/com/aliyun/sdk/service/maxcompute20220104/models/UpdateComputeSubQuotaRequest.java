@@ -74,11 +74,11 @@ public class UpdateComputeSubQuotaRequest extends Request {
         } 
 
         /**
-         * <p>The nickname of level-1 compute quota.</p>
+         * <p>The nickname of the compute primary quota. The nickname must end with _p.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>os_ComputeQuota_p</p>
+         * <p>example_compute_p</p>
          */
         public Builder nickname(String nickname) {
             this.putPathParameter("nickname", nickname);
@@ -87,7 +87,7 @@ public class UpdateComputeSubQuotaRequest extends Request {
         }
 
         /**
-         * <p>The list of level-2 quotas.</p>
+         * <p>The complete list of target secondary quotas. Each item must contain a unique nickName and the compute resource parameter. If you submit an empty list or omit this list, the system processes it as an empty target list.</p>
          */
         public Builder subQuotaInfoList(java.util.List<SubQuotaInfoList> subQuotaInfoList) {
             this.putBodyParameter("subQuotaInfoList", subQuotaInfoList);
@@ -209,7 +209,7 @@ public class UpdateComputeSubQuotaRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to enable the priority feature.</p>
+             * <p>Specifies whether to enable priority.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -220,7 +220,7 @@ public class UpdateComputeSubQuotaRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether the quota is strongly exclusive.</p>
+             * <p>Specifies whether the resources are exclusive.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -231,9 +231,11 @@ public class UpdateComputeSubQuotaRequest extends Request {
             }
 
             /**
-             * <p>The value of minCU in Reserved CUs.</p>
+             * <p>The upper limit of reserved CUs.</p>
              * <blockquote>
-             * <p>The value of maxCU must be less than or equal to the value of maxCU in the level-1 quota that you purchased.</p>
+             * <ul>
+             * <li>The maxCU value of a secondary quota cannot exceed the maxCU value of the primary quota.</li>
+             * </ul>
              * </blockquote>
              * <p>This parameter is required.</p>
              * 
@@ -246,13 +248,11 @@ public class UpdateComputeSubQuotaRequest extends Request {
             }
 
             /**
-             * <p>The value of maxCU in Reserved CUs.</p>
+             * <p>The guaranteed reserved CUs.</p>
              * <blockquote>
              * <ul>
-             * <li><p>The total value of minCU in all the level-2 quotas is equal to the value of minCU in the level-1 quota.</p>
-             * </li>
-             * <li><p>The value of minCU must be less than or equal to the value of maxCU in the level-2 quota and less than or equal to the value of minCU in the level-1 quota that you purchased.</p>
-             * </li>
+             * <li>The minCU value of a secondary quota cannot exceed its own maxCU value.</li>
+             * <li>The sum of minCU values of all secondary quotas cannot exceed the minCU value of the primary quota.</li>
              * </ul>
              * </blockquote>
              * <p>This parameter is required.</p>
@@ -266,10 +266,10 @@ public class UpdateComputeSubQuotaRequest extends Request {
             }
 
             /**
-             * <p>Scheduling policy of the quota.</p>
+             * <p>The scheduling policy.</p>
              * 
              * <strong>example:</strong>
-             * <p>Fifo/Fair</p>
+             * <p>Fifo</p>
              */
             public Builder schedulerType(String schedulerType) {
                 this.schedulerType = schedulerType;
@@ -277,7 +277,7 @@ public class UpdateComputeSubQuotaRequest extends Request {
             }
 
             /**
-             * <p>The upper limit for CUs that can be concurrently used by a job scheduled to the quota.</p>
+             * <p>The CU limit for a single job.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -361,11 +361,11 @@ public class UpdateComputeSubQuotaRequest extends Request {
             } 
 
             /**
-             * <p>The nickname of the level-2 quota.</p>
+             * <p>The nickname of the secondary quota. Nicknames in the same request must be unique.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>os_ComputeQuota</p>
+             * <p>example_compute_batch</p>
              */
             public Builder nickName(String nickName) {
                 this.nickName = nickName;
@@ -373,7 +373,7 @@ public class UpdateComputeSubQuotaRequest extends Request {
             }
 
             /**
-             * <p>The parameters of the level-2 quota.</p>
+             * <p>The compute resource configuration of the secondary quota. The value of minCU cannot be greater than the value of maxCU for the same secondary quota, and the sum of minCU values of all secondary quotas cannot exceed the minCU value of the primary quota.</p>
              */
             public Builder parameter(Parameter parameter) {
                 this.parameter = parameter;
@@ -381,12 +381,7 @@ public class UpdateComputeSubQuotaRequest extends Request {
             }
 
             /**
-             * <p>The type of quota.</p>
-             * <blockquote>
-             * <ul>
-             * <li>FUXI_OFFLINE(default) : Quotas of this type are used to run batch jobs.</li>
-             * </ul>
-             * </blockquote>
+             * <p>The quota type.</p>
              * 
              * <strong>example:</strong>
              * <p>FUXI_OFFLINE</p>

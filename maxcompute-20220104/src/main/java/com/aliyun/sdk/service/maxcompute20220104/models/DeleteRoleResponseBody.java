@@ -67,7 +67,7 @@ public class DeleteRoleResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned data. A value of <code>success</code> indicates that the operation succeeded.</p>
+         * <p>The returned data.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>

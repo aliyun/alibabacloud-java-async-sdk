@@ -143,7 +143,10 @@ public class SumDailyBillsByItemRequest extends Request {
         } 
 
         /**
-         * endDate.
+         * <p>The end time of the time period for cost analysis. The value is a millisecond-level timestamp. This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1718590596556</p>
          */
         public Builder endDate(Long endDate) {
             this.putBodyParameter("endDate", endDate);
@@ -152,7 +155,10 @@ public class SumDailyBillsByItemRequest extends Request {
         }
 
         /**
-         * pageNumber.
+         * <p>The page number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Long pageNumber) {
             this.putBodyParameter("pageNumber", pageNumber);
@@ -161,7 +167,10 @@ public class SumDailyBillsByItemRequest extends Request {
         }
 
         /**
-         * pageSize.
+         * <p>The number of entries to return on each page. Default value: 10.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Long pageSize) {
             this.putBodyParameter("pageSize", pageSize);
@@ -170,7 +179,7 @@ public class SumDailyBillsByItemRequest extends Request {
         }
 
         /**
-         * projectNames.
+         * <p>The list of instance names.</p>
          */
         public Builder projectNames(java.util.List<String> projectNames) {
             this.putBodyParameter("projectNames", projectNames);
@@ -179,7 +188,10 @@ public class SumDailyBillsByItemRequest extends Request {
         }
 
         /**
-         * startDate.
+         * <p>The start time of the time period for cost analysis. The value is a millisecond-level timestamp. This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1715393576201</p>
          */
         public Builder startDate(Long startDate) {
             this.putBodyParameter("startDate", startDate);
@@ -188,7 +200,14 @@ public class SumDailyBillsByItemRequest extends Request {
         }
 
         /**
-         * statsType.
+         * <p>The statistics type. Valid values:</p>
+         * <ul>
+         * <li>PROJECT: instance</li>
+         * <li>FEE_ITEM: billable item</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>PROJECT</p>
          */
         public Builder statsType(String statsType) {
             this.putBodyParameter("statsType", statsType);
@@ -197,7 +216,7 @@ public class SumDailyBillsByItemRequest extends Request {
         }
 
         /**
-         * types.
+         * <p>The list of billable item types.</p>
          */
         public Builder types(java.util.List<String> types) {
             this.putBodyParameter("types", types);

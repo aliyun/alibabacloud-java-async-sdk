@@ -128,7 +128,7 @@ public class QueryQuotaMetricResponseBody extends TeaModel {
          * <p>The error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>plan \&quot;***\&quot; does not exist</p>
+         * <p>plan &quot;***&quot; does not exist</p>
          */
         public Builder errorMsg(String errorMsg) {
             this.errorMsg = errorMsg;
@@ -141,8 +141,8 @@ public class QueryQuotaMetricResponseBody extends TeaModel {
          * <li>1xx: Informational. The request was received and is being processed.</li>
          * <li>2xx: Success. The request was successfully received, understood, and accepted by the server.</li>
          * <li>3xx: Redirection. The request was redirected, and further action is required to complete it.</li>
-         * <li>4xx: Client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.</li>
-         * <li>5xx: Server error. The server failed to fulfill the request due to other reasons.</li>
+         * <li>4xx: Client error. The request contains invalid parameters or bad syntax, or specific request conditions cannot be met.</li>
+         * <li>5xx: Server error. The server cannot fulfill the request due to other reasons.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -224,6 +224,9 @@ public class QueryQuotaMetricResponseBody extends TeaModel {
 
             /**
              * <p>The metric metadata information.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;unit&quot;:&quot;Core&quot;,&quot;type&quot;:&quot;totalUsedCpu&quot;}</p>
              */
             public Builder metric(java.util.Map<String, String> metric) {
                 this.metric = metric;
@@ -343,7 +346,7 @@ public class QueryQuotaMetricResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the observed metric.</p>
+             * <p>The name of the monitoring metric.</p>
              * 
              * <strong>example:</strong>
              * <p>cpu</p>

@@ -67,7 +67,7 @@ public class CreateRoleResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned data.</p>
+         * <p>The returned result.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -78,7 +78,7 @@ public class CreateRoleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0b87b7e716665825896565060e87a4</p>

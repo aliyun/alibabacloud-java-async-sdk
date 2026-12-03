@@ -355,7 +355,7 @@ public class CreateMmsJobRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the data source.</p>
+         * <p>The data source ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -369,7 +369,10 @@ public class CreateMmsJobRequest extends Request {
         }
 
         /**
-         * <p>{Source column name: Destination column name}</p>
+         * <p>The mapping between source column names and destination column names.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;source_column&quot;:&quot;target_column&quot;}</p>
          */
         public Builder columnMapping(java.util.Map<String, String> columnMapping) {
             this.putBodyParameter("columnMapping", columnMapping);
@@ -378,7 +381,7 @@ public class CreateMmsJobRequest extends Request {
         }
 
         /**
-         * <p>The destination MaxCompute project.</p>
+         * <p>The name of the destination MaxCompute project.</p>
          * 
          * <strong>example:</strong>
          * <p>mms_test</p>
@@ -390,7 +393,7 @@ public class CreateMmsJobRequest extends Request {
         }
 
         /**
-         * <p>The destination MaxCompute schema.</p>
+         * <p>The name of the destination MaxCompute schema.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -402,7 +405,7 @@ public class CreateMmsJobRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to migrate table data.</p>
+         * <p>Specifies whether to migrate the table data.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -414,7 +417,7 @@ public class CreateMmsJobRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to migrate table schemas.</p>
+         * <p>Specifies whether to migrate the table schema.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -426,7 +429,7 @@ public class CreateMmsJobRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable data verification. The current verification method is to execute SELECT COUNT(\*) on the source and destination to compare the number of rows.</p>
+         * <p>Specifies whether to enable verification. Currently, verification is performed by executing SELECT COUNT on both the source and destination to compare the number of rows.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -438,7 +441,7 @@ public class CreateMmsJobRequest extends Request {
         }
 
         /**
-         * <p>The expected completion time of the migration. Note: A smaller eta value gives the migration task higher priority.</p>
+         * <p>The expected completion time of the migration. Note: A smaller ETA value indicates a higher priority for the migration task.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-02-04</p>
@@ -450,7 +453,7 @@ public class CreateMmsJobRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to perform an incremental migration. In an incremental migration, only new or changed partitions are migrated. Note that changed partitions are re-migrated.</p>
+         * <p>Incremental migration: migrates only new or changed partitions. Note that changed partitions are re-migrated.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -475,6 +478,9 @@ public class CreateMmsJobRequest extends Request {
 
         /**
          * <p>Other configuration information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         public Builder others(java.util.Map<String, ?> others) {
             this.putBodyParameter("others", others);
@@ -483,7 +489,10 @@ public class CreateMmsJobRequest extends Request {
         }
 
         /**
-         * <p>{Table name: Partition filter expression}</p>
+         * <p>The partition filter expressions mapped by table name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;student&quot;:&quot;p1 &gt;= &quot;2022-03-04&quot; and (p2 = 10 or p3 &gt; 20) and p4 in (&quot;abc&quot;, &quot;cde&quot;)&quot;}</p>
          */
         public Builder partitionFilters(java.util.Map<String, String> partitionFilters) {
             this.putBodyParameter("partitionFilters", partitionFilters);
@@ -537,7 +546,7 @@ public class CreateMmsJobRequest extends Request {
         }
 
         /**
-         * <p>The name of the source schema. This is the schema in a Layer 3 namespace.</p>
+         * <p>The name of the source schema in the three-level namespace.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -549,7 +558,7 @@ public class CreateMmsJobRequest extends Request {
         }
 
         /**
-         * <p>The blacklist of tables.</p>
+         * <p>The table blacklist.</p>
          */
         public Builder tableBlackList(java.util.List<String> tableBlackList) {
             this.putBodyParameter("tableBlackList", tableBlackList);
@@ -558,7 +567,10 @@ public class CreateMmsJobRequest extends Request {
         }
 
         /**
-         * <p>{Source table: Destination table}</p>
+         * <p>The mapping between source tables and destination tables.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;t1&quot;:&quot;t1_1&quot;}</p>
          */
         public Builder tableMapping(java.util.Map<String, String> tableMapping) {
             this.putBodyParameter("tableMapping", tableMapping);
@@ -567,7 +579,7 @@ public class CreateMmsJobRequest extends Request {
         }
 
         /**
-         * <p>The whitelist of tables. Note: If you configure both a whitelist and a blacklist, only the blacklist takes effect.</p>
+         * <p>The table whitelist. Note: If both a whitelist and a blacklist are specified, only the blacklist takes effect.</p>
          */
         public Builder tableWhiteList(java.util.List<String> tableWhiteList) {
             this.putBodyParameter("tableWhiteList", tableWhiteList);

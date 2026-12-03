@@ -229,7 +229,7 @@ public class ListStoragePartitionsInfoRequest extends Request {
         }
 
         /**
-         * <p>The table name.</p>
+         * <p>The name of the table.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -254,7 +254,7 @@ public class ListStoragePartitionsInfoRequest extends Request {
         }
 
         /**
-         * <p>The statistical date at the day level. Specify the time parameter in the YYYYMMdd format.</p>
+         * <p>The statistical date at the day level. Specify the date in the YYYYMMdd format.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -303,7 +303,7 @@ public class ListStoragePartitionsInfoRequest extends Request {
         }
 
         /**
-         * <p>The partition name for fuzzy matching.</p>
+         * <p>The partition name prefix for fuzzy matching.</p>
          * 
          * <strong>example:</strong>
          * <p>20241201</p>
@@ -327,7 +327,7 @@ public class ListStoragePartitionsInfoRequest extends Request {
         }
 
         /**
-         * <p>The name of the schema.</p>
+         * <p>The schema to which the table belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>schema</p>
@@ -351,7 +351,7 @@ public class ListStoragePartitionsInfoRequest extends Request {
         }
 
         /**
-         * <p>The storage types.</p>
+         * <p>The storage type.</p>
          */
         public Builder types(java.util.List<String> types) {
             String typesShrink = shrink(types, "types", "simple");

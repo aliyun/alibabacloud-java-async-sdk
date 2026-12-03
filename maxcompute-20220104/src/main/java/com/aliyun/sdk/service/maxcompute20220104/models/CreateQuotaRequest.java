@@ -103,7 +103,7 @@ public class CreateQuotaRequest extends Request {
         } 
 
         /**
-         * <p>The billing method. Valid values: payasyougo (pay-as-you-go) and subscription.</p>
+         * <p>The billing method. Valid values: payasyougo (pay-as-you-go) and subscription (subscription).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class CreateQuotaRequest extends Request {
         }
 
         /**
-         * <p>The commodity code. Example: On Alibaba Cloud China Website (<a href="http://www.aliyun.com">www.aliyun.com</a>), the commodity code for pay-as-you-go is odps and the commodity code for subscription is odpsplus. On Alibaba Cloud International Website (<a href="http://www.alibabacloud.com">www.alibabacloud.com</a>), the commodity code for pay-as-you-go is odps_intl and the commodity code for subscription is odpsplus_intl.</p>
+         * <p>The commodity code. For example, on the Alibaba Cloud China site, the commodity code is odps for pay-as-you-go and odpsplus for subscription. On the Alibaba Cloud International site, the commodity code is odps_intl for pay-as-you-go and odpsplus_intl for subscription.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -134,11 +134,11 @@ public class CreateQuotaRequest extends Request {
          * <p>Notice: </p>
          * </blockquote>
          * <ul>
-         * <li><p>This parameter is required only for subscription quotas.
-         * The minimum unit for cu is 50.
-         * ord_time supports monthly (month) and yearly (year) billing.</p>
+         * <li><p>Required only when the billing method is subscription.
+         * The minimum value for cu is 50.
+         * ord_time supports month and year.</p>
          * </li>
-         * <li><p>After creation, commodityData cannot be modified. To modify it, go to the MaxCompute console.</p>
+         * <li><p>commodityData cannot be modified after the quota is created. To modify the specifications, use the MaxCompute console.</p>
          * </li>
          * </ul>
          * 
@@ -153,7 +153,7 @@ public class CreateQuotaRequest extends Request {
 
         /**
          * <blockquote>
-         * <p>Notice: This parameter is required only for subscription quotas.</p>
+         * <p>Notice: Required only when the billing method is subscription.</notice></p>
          * </blockquote>
          * 
          * <strong>example:</strong>

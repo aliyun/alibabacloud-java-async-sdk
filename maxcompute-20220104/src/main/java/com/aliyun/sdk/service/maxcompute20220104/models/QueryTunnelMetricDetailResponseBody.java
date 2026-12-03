@@ -106,7 +106,7 @@ public class QueryTunnelMetricDetailResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response data.</p>
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -128,7 +128,7 @@ public class QueryTunnelMetricDetailResponseBody extends TeaModel {
          * <p>The error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>plan \&quot;***\&quot; does not exist</p>
+         * <p>plan &quot;***&quot; does not exist</p>
          */
         public Builder errorMsg(String errorMsg) {
             this.errorMsg = errorMsg;
@@ -136,7 +136,7 @@ public class QueryTunnelMetricDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code.</p>
+         * <p>The HTTP status code returned.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -216,7 +216,10 @@ public class QueryTunnelMetricDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The metric metadata.</p>
+             * <p>The metric metadata information.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;project&quot;:&quot;prjName&quot;}</p>
              */
             public Builder metric(java.util.Map<String, String> metric) {
                 this.metric = metric;
@@ -224,10 +227,10 @@ public class QueryTunnelMetricDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The metric\&quot;s numerical values.</p>
+             * <p>The metric value information.</p>
              * 
              * <strong>example:</strong>
-             * <p>&quot;avgValue&quot;:&quot;11.5&quot;</p>
+             * <p>{&quot;avgValue&quot;:&quot;11.5&quot;}</p>
              */
             public Builder value(java.util.Map<String, ?> value) {
                 this.value = value;
@@ -302,7 +305,7 @@ public class QueryTunnelMetricDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The metric name.</p>
+             * <p>The name of the observation metric.</p>
              * 
              * <strong>example:</strong>
              * <p>tableA</p>

@@ -132,12 +132,10 @@ public class GetStorageSummaryComparedRequest extends Request {
         } 
 
         /**
-         * <p>The storage metric for comparison. Valid values:</p>
+         * <p>The storage metrics to compare. Valid values:</p>
          * <ul>
-         * <li><p>size</p>
-         * </li>
-         * <li><p>amount</p>
-         * </li>
+         * <li>size</li>
+         * <li>amount</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -151,7 +149,8 @@ public class GetStorageSummaryComparedRequest extends Request {
         }
 
         /**
-         * <p>The start date.</p>
+         * <p>The start date.
+         * The format is YYYYMMDD.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -164,7 +163,8 @@ public class GetStorageSummaryComparedRequest extends Request {
         }
 
         /**
-         * <p>The end date.</p>
+         * <p>The end date.
+         * The format is YYYYMMDD.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -199,7 +199,7 @@ public class GetStorageSummaryComparedRequest extends Request {
         }
 
         /**
-         * <p>The tenant ID. You can log on to the MaxCompute console and choose <strong>Tenant Property</strong> in the navigation pane on the left to view the tenant ID.</p>
+         * <p>The tenant ID. To view the tenant ID, log on to the MaxCompute console and choose <strong>Tenant Management</strong> &gt; <strong>Tenant Properties</strong> in the left-side navigation pane.</p>
          * 
          * <strong>example:</strong>
          * <p>483212237127906</p>

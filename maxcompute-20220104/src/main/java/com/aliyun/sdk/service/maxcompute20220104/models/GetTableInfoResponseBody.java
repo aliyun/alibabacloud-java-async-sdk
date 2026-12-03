@@ -67,7 +67,7 @@ public class GetTableInfoResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response result.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -533,7 +533,7 @@ public class GetTableInfoResponseBody extends TeaModel {
              * <p>The partition name.</p>
              * 
              * <strong>example:</strong>
-             * <p>ds=\&quot;20190130\&quot;</p>
+             * <p>ds=&quot;20190130&quot;</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -1014,7 +1014,7 @@ public class GetTableInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether automatic refresh of the materialized view is enabled. This parameter is returned only when the type is materialized view.</p>
+             * <p>Specifies whether automatic refresh is enabled for the materialized view. This parameter is returned only for materialized views.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1025,7 +1025,7 @@ public class GetTableInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The clustering properties. This parameter is returned only when the table type is clustered table.</p>
+             * <p>The clustering properties. This parameter is returned only for clustered tables.</p>
              */
             public Builder clusterInfo(ClusterInfo clusterInfo) {
                 this.clusterInfo = clusterInfo;
@@ -1055,10 +1055,10 @@ public class GetTableInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time. The time is in ISO 8601 format and in the UTC time zone.</p>
+             * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
-             * <p>2022-01-17T07:07:47Z</p>
+             * <p>1782409156000</p>
              */
             public Builder creationTime(Long creationTime) {
                 this.creationTime = creationTime;
@@ -1088,7 +1088,7 @@ public class GetTableInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the table is an external table. This parameter is returned only when the type is table.</p>
+             * <p>Indicates whether the object is an external table. This parameter is returned only for tables.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1099,7 +1099,7 @@ public class GetTableInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the data in the materialized view is invalid due to changes in the source table data. This parameter is returned only when the type is materialized view.</p>
+             * <p>Indicates whether the data of the materialized view is invalid due to changes in the source table data. This parameter is returned only for materialized views.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1110,13 +1110,13 @@ public class GetTableInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the data of the table or view was last accessed. This parameter is returned only when the table is a non-partitioned table.</p>
+             * <p>The last data access time of the table or view. This parameter is returned only for non-partitioned tables.</p>
              * <blockquote>
-             * <p>This data has been gradually collected since July 2023. If the table has not been accessed after the upgrade, or if it is accessed through ALGO jobs or Hologres direct read, the last_access_time cannot be collected.</p>
+             * <p>This data has been collected gradually since July 2023. The last_access_time cannot be collected if the table has not been accessed after the upgrade, or if it is accessed through ALGO jobs or Hologres direct reads.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
-             * <p>2023-11-21T02:05:56Z</p>
+             * <p>1782409157000</p>
              */
             public Builder lastAccessTime(Long lastAccessTime) {
                 this.lastAccessTime = lastAccessTime;
@@ -1124,10 +1124,10 @@ public class GetTableInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the DDL statement of the table or view was last modified.</p>
+             * <p>The last DDL modification time of the table or view.</p>
              * 
              * <strong>example:</strong>
-             * <p>2023-11-21T02:05:56Z</p>
+             * <p>1782409157000</p>
              */
             public Builder lastDDLTime(Long lastDDLTime) {
                 this.lastDDLTime = lastDDLTime;
@@ -1135,10 +1135,10 @@ public class GetTableInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the data of the table or view was last modified. The time is in ISO 8601 format and in the UTC time zone.</p>
+             * <p>The last data modification time of the table or view. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
-             * <p>2023-11-21T02:05:56Z</p>
+             * <p>1782409156000</p>
              */
             public Builder lastModifiedTime(Long lastModifiedTime) {
                 this.lastModifiedTime = lastModifiedTime;
@@ -1146,7 +1146,7 @@ public class GetTableInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The lifecycle in days.</p>
+             * <p>The lifecycle, in days.</p>
              * 
              * <strong>example:</strong>
              * <p>-1</p>
@@ -1157,7 +1157,7 @@ public class GetTableInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The external table location. This parameter is returned only when the type is external table.</p>
+             * <p>The external table location. This parameter is returned only for external tables.</p>
              * 
              * <strong>example:</strong>
              * <p>oss://oss-cn-hangzhou-internal.aliyuncs.com/oss-mc-test/Demo1/</p>
@@ -1168,7 +1168,7 @@ public class GetTableInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the table is a &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/materialized-view-operations">materialized view</a>
+             * <p>Indicates whether the object is a &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/materialized-view-operations">materialized view</a>
              * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/user-guide/materialized-view-operations">materialized view</a>.</p>
              * 
              * <strong>example:</strong>
@@ -1199,7 +1199,7 @@ public class GetTableInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ARN of AliyunODPSDefaultRole in RAM. This parameter is returned only when the type is external table.</p>
+             * <p>The ARN of AliyunODPSDefaultRole in RAM. This parameter is returned only for external tables.</p>
              * 
              * <strong>example:</strong>
              * <p>acs:ram::xxxxx:role/aliyunodpsdefaultrole</p>
@@ -1210,7 +1210,7 @@ public class GetTableInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether to ignore the header. This parameter is returned only when the type is external table.</p>
+             * <p>Specifies whether to ignore the header. This parameter is returned only for external tables.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1221,7 +1221,7 @@ public class GetTableInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of header lines to ignore. This parameter is returned only when the type is external table.</p>
+             * <p>The number of header lines to ignore. This parameter is returned only for external tables.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1232,7 +1232,7 @@ public class GetTableInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account information of the owner of the table or view.</p>
+             * <p>The owner account of the table or view.</p>
              * 
              * <strong>example:</strong>
              * <p>ALIYUN$odps****@aliyunid.com</p>
@@ -1273,7 +1273,7 @@ public class GetTableInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether query rewrite through the materialized view is allowed. This parameter is returned only when the type is materialized view.</p>
+             * <p>Specifies whether query rewrite through the materialized view is allowed. This parameter is returned only for materialized views.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1295,7 +1295,7 @@ public class GetTableInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data size of the table. If the table is a non-partitioned table, the value is the data size of the table. If the table is a partitioned table, the system does not calculate the data size of the table, and the value is NULL. The PARTITIONS view contains the data size of each partition in the partitioned table. Unit: bytes.</p>
+             * <p>The data size of the table. For a non-partitioned table, the value is the data size of the table. For a partitioned table, the system does not calculate the data size of the table, and the value is NULL. The PARTITIONS view contains the data size of each partition in a partitioned table. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>5372</p>
@@ -1306,7 +1306,7 @@ public class GetTableInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The external table parser. This parameter is returned only when the type is external table.</p>
+             * <p>The external table parser. This parameter is returned only for external tables.</p>
              * 
              * <strong>example:</strong>
              * <p>com.aliyun.odps.CsvStorageHandler</p>
@@ -1329,7 +1329,7 @@ public class GetTableInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the Tablestore table to be accessed. This parameter is returned only when the type is external table.</p>
+             * <p>The name of the Tablestore table to be accessed. This parameter is returned only for external tables.</p>
              * 
              * <strong>example:</strong>
              * <p>ots_tpch_orders</p>
@@ -1340,7 +1340,7 @@ public class GetTableInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The columns of the Tablestore table to be accessed by MaxCompute, including the primary key columns and attribute columns. This parameter is returned only when the type is external table.</p>
+             * <p>The columns of the Tablestore table to be accessed by MaxCompute, including primary key columns and attribute columns. This parameter is returned only for external tables.</p>
              * 
              * <strong>example:</strong>
              * <p>o_orderkey,o_orderdate,o_custkey,o_orderstatus,o_totalprice</p>
@@ -1355,7 +1355,7 @@ public class GetTableInfoResponseBody extends TeaModel {
              * <ul>
              * <li><strong>internal</strong>: Internal table.</li>
              * <li><strong>external</strong>: External table.</li>
-             * <li><strong>view</strong>: View.</li>
+             * <li><strong>virtualView</strong>: View.</li>
              * <li><strong>materializedView</strong>: &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/materialized-view-operations">Materialized view</a>
              * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/user-guide/materialized-view-operations">Materialized view</a>.</li>
              * </ul>
@@ -1369,7 +1369,7 @@ public class GetTableInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The statement used to create the view. This parameter is returned only when the type is view.</p>
+             * <p>The statement used to create the view. This parameter is returned only for views.</p>
              * 
              * <strong>example:</strong>
              * <p>select shop_name, sum(total_price) from sale_detail group by shop_name</p>

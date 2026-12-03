@@ -274,7 +274,7 @@ public class ListMmsPartitionsRequest extends Request {
         }
 
         /**
-         * <p>The maximum lastDdlTime value.</p>
+         * <p>The maximum value of lastDdlTime.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-12-17 19:44:42</p>
@@ -286,7 +286,7 @@ public class ListMmsPartitionsRequest extends Request {
         }
 
         /**
-         * <p>The minimum lastDdlTime value.</p>
+         * <p>The minimum value of lastDdlTime.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-12-17 15:44:42</p>
@@ -298,7 +298,7 @@ public class ListMmsPartitionsRequest extends Request {
         }
 
         /**
-         * <p>The page number to return.</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -310,7 +310,7 @@ public class ListMmsPartitionsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return per page.</p>
+         * <p>The page size.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -332,7 +332,7 @@ public class ListMmsPartitionsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the table that contains the partition.</p>
+         * <p>The ID of the table to which the partition belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>20323</p>
@@ -356,7 +356,7 @@ public class ListMmsPartitionsRequest extends Request {
         }
 
         /**
-         * <p>Filters partitions whose metadata has been updated.</p>
+         * <p>Filters partitions with updated metadata.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -463,7 +463,7 @@ public class ListMmsPartitionsRequest extends Request {
             }
 
             /**
-             * <p>Sorts by number of rows.</p>
+             * <p>Sorts by the number of rows.</p>
              * 
              * <strong>example:</strong>
              * <p>desc</p>
