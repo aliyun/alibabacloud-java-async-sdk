@@ -103,7 +103,7 @@ public class ListSkillAuthedIdentitiesRequest extends Request {
         } 
 
         /**
-         * <p>The current page number.</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -127,11 +127,7 @@ public class ListSkillAuthedIdentitiesRequest extends Request {
         }
 
         /**
-         * <p>The skill channel. Valid values:</p>
-         * <ul>
-         * <li>ENTERPRISE: enterprise edition</li>
-         * <li>BUSINESS: business edition</li>
-         * </ul>
+         * <p>The skill channel.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

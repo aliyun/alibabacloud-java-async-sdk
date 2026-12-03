@@ -99,7 +99,7 @@ public class ListSkillsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of query results.</p>
+         * <p>The total number of results.</p>
          * 
          * <strong>example:</strong>
          * <p>15</p>
@@ -233,7 +233,10 @@ public class ListSkillsResponseBody extends TeaModel {
             } 
 
             /**
-             * ChangeLog.
+             * <p>The changelog of the skill version.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>修复已知问题。</p>
              */
             public Builder changeLog(String changeLog) {
                 this.changeLog = changeLog;
@@ -241,7 +244,10 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * CreatedAt.
+             * <p>The creation time of the skill version.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder createdAt(Long createdAt) {
                 this.createdAt = createdAt;
@@ -249,7 +255,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * PublishStatus.
+             * <p>The publish status of the skill version.</p>
              */
             public Builder publishStatus(String publishStatus) {
                 this.publishStatus = publishStatus;
@@ -257,7 +263,10 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * SecurityScanFailReason.
+             * <p>The reason for the security scan failure of the skill version.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>安全扫描未通过。</p>
              */
             public Builder securityScanFailReason(String securityScanFailReason) {
                 this.securityScanFailReason = securityScanFailReason;
@@ -265,7 +274,10 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * SecurityScanScore.
+             * <p>The security scan score of the skill version.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder securityScanScore(Integer securityScanScore) {
                 this.securityScanScore = securityScanScore;
@@ -273,7 +285,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * SecurityScanStatus.
+             * <p>The security scan status of the skill version.</p>
              */
             public Builder securityScanStatus(String securityScanStatus) {
                 this.securityScanStatus = securityScanStatus;
@@ -281,7 +293,10 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * Version.
+             * <p>The skill version number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1.0.0</p>
              */
             public Builder version(String version) {
                 this.version = version;
@@ -348,7 +363,7 @@ public class ListSkillsResponseBody extends TeaModel {
             } 
 
             /**
-             * TagId.
+             * <p>The agent tag ID.</p>
              */
             public Builder tagId(String tagId) {
                 this.tagId = tagId;
@@ -356,7 +371,10 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * TagValue.
+             * <p>The agent tag value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>JVSClaw</p>
              */
             public Builder tagValue(String tagValue) {
                 this.tagValue = tagValue;
@@ -640,7 +658,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The currently effective version number. If no version is effective, an empty value is returned.</p>
+             * <p>The current effective version number. If no effective version is available, an empty value is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0.0</p>
@@ -651,7 +669,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The skill description.</p>
+             * <p>The detailed description of the skill.</p>
              * 
              * <strong>example:</strong>
              * <p>This skill is used for****</p>
@@ -736,7 +754,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * SkillVersions.
+             * <p>The list of skill versions.</p>
              */
             public Builder skillVersions(java.util.List<SkillVersions> skillVersions) {
                 this.skillVersions = skillVersions;
@@ -744,7 +762,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The skill slug identifier, which is user-defined and unique within the tenant dimension.</p>
+             * <p>The slug identifier of the skill, which is user-defined and unique within a tenant.</p>
              * 
              * <strong>example:</strong>
              * <p>find-skills****</p>
@@ -755,7 +773,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source marketplace code.</p>
+             * <p>The code of the source market.</p>
              * 
              * <strong>example:</strong>
              * <p>CLAWHUB</p>
@@ -766,7 +784,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source marketplace name.</p>
+             * <p>The name of the source market.</p>
              * 
              * <strong>example:</strong>
              * <p>ClawHub</p>
@@ -777,7 +795,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The supply type.</p>
+             * <p>The supplier type.</p>
              * 
              * <strong>example:</strong>
              * <p>TENANT</p>
@@ -788,7 +806,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * SupportAgentList.
+             * <p>The list of agent tags that support this skill.</p>
              */
             public Builder supportAgentList(java.util.List<SupportAgentList> supportAgentList) {
                 this.supportAgentList = supportAgentList;

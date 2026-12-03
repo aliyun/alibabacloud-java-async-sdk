@@ -33,7 +33,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The obtained SecurityToken is valid for 15 minutes.</p>
+     * <p>The retrieved SecurityToken is valid for 15 minutes.</p>
      * 
      * @param request the request parameters of GetOssStsToken  GetOssStsTokenRequest
      * @return GetOssStsTokenResponse
@@ -50,8 +50,14 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetParseProgressResponse> getParseProgress(GetParseProgressRequest request);
 
     /**
+     * @param request the request parameters of ListGlobalDesktopRuleRel  ListGlobalDesktopRuleRelRequest
+     * @return ListGlobalDesktopRuleRelResponse
+     */
+    CompletableFuture<ListGlobalDesktopRuleRelResponse> listGlobalDesktopRuleRel(ListGlobalDesktopRuleRelRequest request);
+
+    /**
      * <b>description</b> :
-     * <p>The resource type supports only cloud computers.</p>
+     * <p>Only cloud desktops are supported as the resource type.</p>
      * 
      * @param request the request parameters of ListSecureSkillIdentities  ListSecureSkillIdentitiesRequest
      * @return ListSecureSkillIdentitiesResponse
@@ -60,7 +66,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Authorized objects support only cloud computers.</p>
+     * <p>Only cloud computers are supported as authorized objects.</p>
      * 
      * @param request the request parameters of ListSkillAuthedIdentities  ListSkillAuthedIdentitiesRequest
      * @return ListSkillAuthedIdentitiesResponse
@@ -75,13 +81,13 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific device.</p>
+     * <p>The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific terminal.</p>
      * <ul>
-     * <li><strong>Application identity</strong>: Id is a numeric application ID, and AppUid is a character string UID. The two cannot be used interchangeably.</li>
+     * <li><strong>Application identity</strong>: Id is the numeric application ID, and AppUid is the string UID. The two cannot be used interchangeably.</li>
      * <li><strong>Authorization scope</strong>: DistributeType is used together with AuthType. For example, <code>AuthType=auth_type_user</code> and <code>DistributeType=ALL</code> indicate that the application is allocated to all users on a per-user dimension.</li>
      * <li><strong>Auto-installation</strong>: AutoInstallmentType specifies the auto-installation scope policy, which is used to distinguish between full, partial, or disabled auto-installation.</li>
      * <li><strong>Partial auto-installation</strong>: When AutoInstallmentType is set to 1, use SetAutoInstallUser or SetAutoInstallDesktop to configure specific users or cloud desktops. OperationType=1 indicates enabled, and OperationType=2 indicates disabled. ListTenantApp only returns configurations and does not modify auto-installation settings.</li>
-     * <li><strong>Capabilities and execution results</strong>: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a device, use the corresponding execution result query capability.</li>
+     * <li><strong>Capabilities and execution results</strong>: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a terminal, use the corresponding execution result query capability.</li>
      * <li><strong>Optional information</strong>: Information such as timestamps may be empty.</li>
      * <li><strong>Compatibility handling</strong>: Extension information and subtype do not use closed enumerations. Clients should ignore unrecognized extension fields and be compatible with new enumeration values.</li>
      * </ul>
@@ -99,7 +105,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The authorized object supports only cloud computers.</p>
+     * <p>Only cloud computers are supported as authorization objects.</p>
      * 
      * @param request the request parameters of SetIdentitySkillAuth  SetIdentitySkillAuthRequest
      * @return SetIdentitySkillAuthResponse

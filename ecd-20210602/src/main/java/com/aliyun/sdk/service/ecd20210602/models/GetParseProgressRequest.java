@@ -60,7 +60,7 @@ public class GetParseProgressRequest extends Request {
         } 
 
         /**
-         * <p>The task key for parsing the skill package.</p>
+         * <p>The task key of the skill package parsing task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

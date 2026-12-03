@@ -88,7 +88,7 @@ public class ListSecureSkillIdentitiesRequest extends Request {
         } 
 
         /**
-         * <p>The current page number.</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -112,11 +112,7 @@ public class ListSecureSkillIdentitiesRequest extends Request {
         }
 
         /**
-         * <p>The skill channel. Valid values:</p>
-         * <ul>
-         * <li>ENTERPRISE: Enterprise edition.</li>
-         * <li>BUSINESS: Business edition.</li>
-         * </ul>
+         * <p>The skill channel.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

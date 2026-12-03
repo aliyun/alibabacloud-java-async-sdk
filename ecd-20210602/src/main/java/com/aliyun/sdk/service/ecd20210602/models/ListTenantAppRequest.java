@@ -22,6 +22,10 @@ public class ListTenantAppRequest extends Request {
     private String keyName;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("OsType")
+    private String osType;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("PageNumber")
     private Integer pageNumber;
 
@@ -36,6 +40,7 @@ public class ListTenantAppRequest extends Request {
     private ListTenantAppRequest(Builder builder) {
         super(builder);
         this.keyName = builder.keyName;
+        this.osType = builder.osType;
         this.pageNumber = builder.pageNumber;
         this.pageSize = builder.pageSize;
         this.sourceType = builder.sourceType;
@@ -62,6 +67,13 @@ public class ListTenantAppRequest extends Request {
     }
 
     /**
+     * @return osType
+     */
+    public String getOsType() {
+        return this.osType;
+    }
+
+    /**
      * @return pageNumber
      */
     public Integer getPageNumber() {
@@ -84,6 +96,7 @@ public class ListTenantAppRequest extends Request {
 
     public static final class Builder extends Request.Builder<ListTenantAppRequest, Builder> {
         private String keyName; 
+        private String osType; 
         private Integer pageNumber; 
         private Integer pageSize; 
         private String sourceType; 
@@ -95,6 +108,7 @@ public class ListTenantAppRequest extends Request {
         private Builder(ListTenantAppRequest request) {
             super(request);
             this.keyName = request.keyName;
+            this.osType = request.osType;
             this.pageNumber = request.pageNumber;
             this.pageSize = request.pageSize;
             this.sourceType = request.sourceType;
@@ -109,6 +123,18 @@ public class ListTenantAppRequest extends Request {
         public Builder keyName(String keyName) {
             this.putQueryParameter("KeyName", keyName);
             this.keyName = keyName;
+            return this;
+        }
+
+        /**
+         * <p>The operating system.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Windows</p>
+         */
+        public Builder osType(String osType) {
+            this.putQueryParameter("OsType", osType);
+            this.osType = osType;
             return this;
         }
 
@@ -137,12 +163,7 @@ public class ListTenantAppRequest extends Request {
         }
 
         /**
-         * <p>The application source. Valid values:</p>
-         * <ul>
-         * <li>MARKET: marketplace applications.</li>
-         * <li>TENANT: applications uploaded by the current tenant.</li>
-         * </ul>
-         * <p>If this parameter is not specified, both types of visible applications are queried.</p>
+         * <p>The application source. MARKET indicates a marketplace application, and TENANT indicates an application uploaded by the current tenant. If this parameter is not specified, both types of visible applications are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>TENANT</p>

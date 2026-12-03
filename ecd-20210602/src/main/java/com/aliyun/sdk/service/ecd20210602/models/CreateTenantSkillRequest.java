@@ -197,7 +197,7 @@ public class CreateTenantSkillRequest extends Request {
         }
 
         /**
-         * <p>The description of the skill. Maximum length: 500 characters.</p>
+         * <p>The detailed description of the skill. A maximum of 500 characters are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>This skill is used for****</p>
@@ -222,6 +222,9 @@ public class CreateTenantSkillRequest extends Request {
 
         /**
          * <p>The environment variables.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;key&quot;:&quot;value&quot;}</p>
          */
         public Builder envVars(java.util.Map<String, String> envVars) {
             String envVarsShrink = shrink(envVars, "EnvVars", "json");
@@ -243,11 +246,7 @@ public class CreateTenantSkillRequest extends Request {
         }
 
         /**
-         * <p>The skill channel. Valid values:</p>
-         * <ul>
-         * <li>ENTERPRISE: Enterprise Edition.</li>
-         * <li>BUSINESS: Business Edition.</li>
-         * </ul>
+         * <p>The skill channel.</p>
          * 
          * <strong>example:</strong>
          * <p>BUSINESS</p>
@@ -280,7 +279,7 @@ public class CreateTenantSkillRequest extends Request {
         }
 
         /**
-         * <p>The slug identifier of the skill. This parameter is user-defined and must be unique within the tenant.</p>
+         * <p>The skill slug identifier, which is user-defined and unique at the tenant level.</p>
          * 
          * <strong>example:</strong>
          * <p>find-skills****</p>
@@ -292,7 +291,7 @@ public class CreateTenantSkillRequest extends Request {
         }
 
         /**
-         * <p>The file parsing task key.</p>
+         * <p>The key of the file parsing task.</p>
          * 
          * <strong>example:</strong>
          * <p>E1CF3D69-529D-****</p>

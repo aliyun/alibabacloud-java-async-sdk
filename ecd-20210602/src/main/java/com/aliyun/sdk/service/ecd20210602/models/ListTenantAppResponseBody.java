@@ -199,7 +199,7 @@ public class ListTenantAppResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The actual page number of the query.</p>
+         * <p>The actual query page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -232,12 +232,13 @@ public class ListTenantAppResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was processed successfully. Valid values:</p>
+         * <p>Indicates whether the request was processed successfully. A value of true indicates success. A value of false indicates failure.</p>
+         * <p>Valid values:</p>
          * <ul>
-         * <li>true: Succeeded.</li>
-         * <li>false: Failed.</li>
+         * <li>true</li>
+         * <li>false</li>
          * </ul>
-         * <p>Refer to the corresponding field descriptions for specific business meanings.</p>
+         * <p>For specific business meanings, refer to the corresponding field descriptions.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -400,6 +401,9 @@ public class ListTenantAppResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("OriginalPrice")
         private Double originalPrice;
 
+        @com.aliyun.core.annotation.NameInMap("OsDistributions")
+        private java.util.List<String> osDistributions;
+
         @com.aliyun.core.annotation.NameInMap("OsType")
         private String osType;
 
@@ -528,6 +532,7 @@ public class ListTenantAppResponseBody extends TeaModel {
             this.name = builder.name;
             this.originAppType = builder.originAppType;
             this.originalPrice = builder.originalPrice;
+            this.osDistributions = builder.osDistributions;
             this.osType = builder.osType;
             this.ownerOs = builder.ownerOs;
             this.paymentType = builder.paymentType;
@@ -868,6 +873,13 @@ public class ListTenantAppResponseBody extends TeaModel {
         }
 
         /**
+         * @return osDistributions
+         */
+        public java.util.List<String> getOsDistributions() {
+            return this.osDistributions;
+        }
+
+        /**
          * @return osType
          */
         public String getOsType() {
@@ -1107,6 +1119,7 @@ public class ListTenantAppResponseBody extends TeaModel {
             private String name; 
             private String originAppType; 
             private Double originalPrice; 
+            private java.util.List<String> osDistributions; 
             private String osType; 
             private String ownerOs; 
             private Integer paymentType; 
@@ -1183,6 +1196,7 @@ public class ListTenantAppResponseBody extends TeaModel {
                 this.name = model.name;
                 this.originAppType = model.originAppType;
                 this.originalPrice = model.originalPrice;
+                this.osDistributions = model.osDistributions;
                 this.osType = model.osType;
                 this.ownerOs = model.ownerOs;
                 this.paymentType = model.paymentType;
@@ -1306,11 +1320,11 @@ public class ListTenantAppResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The new automatic installation scope policy. Use this field together with AuthType to determine the authorization dimension. Valid values:</p>
+             * <p>The new auto-installation scope policy. Use this field together with AuthType to determine the authorization dimension. Valid values:</p>
              * <ul>
              * <li>0: Automatically install for all visible users or resource groups.</li>
              * <li>1: Automatically install for some visible users or resource groups.</li>
-             * <li>2: Disable automatic installation.</li>
+             * <li>2: Disable auto-installation.</li>
              * <li>99: Unknown policy.</li>
              * </ul>
              * <p>This field describes the configuration scope and does not indicate that the installation has been completed on the endpoint.</p>
@@ -1546,11 +1560,11 @@ public class ListTenantAppResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether elevated privilege installation is configured. This does not indicate the administrator identity of the caller.</p>
+             * <p>Specifies whether privileged installation is configured. This does not indicate the administrator identity of the caller.</p>
              * <p>Valid values:</p>
              * <ul>
-             * <li>true: Elevated privilege installation is configured.</li>
-             * <li>false: Elevated privilege installation is not configured.</li>
+             * <li>true: Privileged installation is configured.</li>
+             * <li>false: Privileged installation is not configured.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1696,6 +1710,14 @@ public class ListTenantAppResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The distribution.</p>
+             */
+            public Builder osDistributions(java.util.List<String> osDistributions) {
+                this.osDistributions = osDistributions;
+                return this;
+            }
+
+            /**
              * <p>The operating system type of the application.</p>
              * <p>Valid values:</p>
              * <ul>
@@ -1769,7 +1791,7 @@ public class ListTenantAppResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The customer scope of the application.</p>
+             * <p>The target customer scope of the application.</p>
              * <p>Valid values:</p>
              * <ul>
              * <li>ENT: Enterprise.</li>
@@ -1830,12 +1852,7 @@ public class ListTenantAppResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether silent installtion is supported. Valid values:</p>
-             * <ul>
-             * <li>0: Not supported.</li>
-             * <li>1: Supported.</li>
-             * </ul>
-             * <p>This field indicates the application capability and does not represent the actual installation execute result.</p>
+             * <p>Indicates whether silent installtion is supported. A value of 0 indicates that silent installtion is not supported. A value of 1 indicates that silent installtion is supported. This field indicates the application capability and does not represent the actual installation execute result.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1846,7 +1863,7 @@ public class ListTenantAppResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The silent installtion parameters, used by the corresponding installation flow.</p>
+             * <p>The silent installtion parameter, which is used in the corresponding installation flow.</p>
              * 
              * <strong>example:</strong>
              * <p>/quiet</p>
@@ -1868,11 +1885,12 @@ public class ListTenantAppResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The application source. Valid values:</p>
+             * <p>The application source.</p>
+             * <p>Valid values:</p>
              * <ul>
-             * <li>MARKET: Alibaba Cloud Marketplace application.</li>
-             * <li>TENANT: Tenant-uploaded application.</li>
-             * <li>UNKNOWN: Unknown source.</li>
+             * <li>MARKET: marketplace application.</li>
+             * <li>TENANT: tenant-uploaded application.</li>
+             * <li>UNKNOWN: unknown source.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1884,7 +1902,7 @@ public class ListTenantAppResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the application authorization. The value is returned as a string with time zone information, in the format of date, the letter T, hours-minutes-seconds, 3-digit milliseconds, and a time zone offset without colons. The +0000 in the example indicates UTC. This field may be empty or not returned if no value is available.</p>
+             * <p>The start time of the application authorization. The value is returned as a string with a time zone, which contains the date, the letter T, hours, minutes, seconds, 3-digit milliseconds, and a time zone offset without colons. The +0000 in the example indicates UTC. This field may be empty or not returned if no value is available.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-07T00:00:00.000+0000</p>
@@ -1895,7 +1913,8 @@ public class ListTenantAppResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The application status. This field does not represent the installation status on the endpoint. Valid values:</p>
+             * <p>The application status. This field does not represent the installation status on the endpoint.</p>
+             * <p>Valid values:</p>
              * <ul>
              * <li>NORMAL: Normal.</li>
              * <li>DELETE: Deleted.</li>
@@ -1903,7 +1922,7 @@ public class ListTenantAppResponseBody extends TeaModel {
              * <li>DISABLE: All versions are unavailable.</li>
              * <li>UNKNOWN: Unknown status.</li>
              * </ul>
-             * <p><strong>The following historical statuses from the sandbox packaging and publishing process are deprecated. Do not use them: UNPACKED (not packaged), TESTING (packaged, pending testing), UNPUBLISHED (testing completed, not published), PUBLISHED (published).</strong></p>
+             * <p><strong>The following historical statuses from the sandbox packaging and publishing process are deprecated and must not be used: UNPACKED (not packaged), TESTING (packaged, pending testing), UNPUBLISHED (testing completed, not published), PUBLISHED (published).</strong></p>
              * 
              * <strong>example:</strong>
              * <p>NORMAL</p>
@@ -1925,12 +1944,13 @@ public class ListTenantAppResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The secondary source of the application. Valid values:</p>
+             * <p>The secondary source of the application.</p>
+             * <p>Valid values:</p>
              * <ul>
              * <li>ALI_MARKET: Alibaba Cloud Marketplace.</li>
-             * <li>ISV: Independent software vendor.</li>
-             * <li>OPS: Operations channel.</li>
-             * <li>UNKNOWN: Unknown source.</li>
+             * <li>ISV: independent software vendor.</li>
+             * <li>OPS: operations channel.</li>
+             * <li>UNKNOWN: unknown source.</li>
              * </ul>
              * 
              * <strong>example:</strong>

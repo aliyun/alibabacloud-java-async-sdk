@@ -78,7 +78,7 @@ public class CreateTenantSkillResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique ID of the skill.</p>
+         * <p>The unique identifier of the skill.</p>
          * 
          * <strong>example:</strong>
          * <p>s-04rj8mzqj1fu****</p>

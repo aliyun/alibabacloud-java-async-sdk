@@ -143,7 +143,7 @@ public class GetOssStsTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The STS temporary AccessKey secret.</p>
+         * <p>The temporary STS AccessKey Secret.</p>
          * 
          * <strong>example:</strong>
          * <p>9EStV7fgkSQsPuBi576EmNQXLxJGddL2EGyX********</p>
@@ -154,7 +154,7 @@ public class GetOssStsTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The logical OSS bucket name.</p>
+         * <p>The name of the logical OSS bucket.</p>
          * 
          * <strong>example:</strong>
          * <p>prod-wy-*****</p>
@@ -173,7 +173,7 @@ public class GetOssStsTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The region to which the current OSS bucket belongs.</p>
+         * <p>The region of the current OSS bucket.</p>
          * 
          * <strong>example:</strong>
          * <p>oss-cn-hangzhou</p>

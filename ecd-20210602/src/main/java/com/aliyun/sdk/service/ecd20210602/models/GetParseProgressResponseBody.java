@@ -67,7 +67,7 @@ public class GetParseProgressResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response data object for parsing the skill package.</p>
+         * <p>The response data object of the skill package parsing task.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -248,7 +248,10 @@ public class GetParseProgressResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The skill description.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>This skill is used for****</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -256,7 +259,7 @@ public class GetParseProgressResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error code returned when an execution exception occurs.</p>
+             * <p>The error code returned when an exception occurs during execution.</p>
              * 
              * <strong>example:</strong>
              * <p>Package.ReadFailed</p>
@@ -267,7 +270,7 @@ public class GetParseProgressResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message returned when an execution exception occurs.</p>
+             * <p>The error message returned when an exception occurs during execution.</p>
              * 
              * <strong>example:</strong>
              * <p>Failed to read skill package</p>
@@ -278,7 +281,7 @@ public class GetParseProgressResponseBody extends TeaModel {
             }
 
             /**
-             * RequiredEnvVars.
+             * <p>The list of environment variable names required by the skill.</p>
              */
             public Builder requiredEnvVars(java.util.List<String> requiredEnvVars) {
                 this.requiredEnvVars = requiredEnvVars;
@@ -286,7 +289,10 @@ public class GetParseProgressResponseBody extends TeaModel {
             }
 
             /**
-             * RequiresApiKey.
+             * <p>Specifies whether the skill requires an API key.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder requiresApiKey(Boolean requiresApiKey) {
                 this.requiresApiKey = requiresApiKey;
@@ -305,7 +311,7 @@ public class GetParseProgressResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The skill slug identifier. This is user-defined and unique within the tenant dimension.</p>
+             * <p>The slug identifier of the skill. It is user-defined and unique within a tenant.</p>
              * 
              * <strong>example:</strong>
              * <p>admapix******</p>
@@ -316,12 +322,7 @@ public class GetParseProgressResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task status. Valid values:</p>
-             * <ul>
-             * <li>PARSING_METADATA: parsing in progress.</li>
-             * <li>COMPLETED: completed.</li>
-             * <li>FAILED: failed.</li>
-             * </ul>
+             * <p>The task status.</p>
              * 
              * <strong>example:</strong>
              * <p>COMPLETED</p>
@@ -332,7 +333,7 @@ public class GetParseProgressResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task key for parsing the skill package.</p>
+             * <p>The task key of the skill package parsing task.</p>
              * 
              * <strong>example:</strong>
              * <p>2E7D8B71-2677-1B4C-9E25-A88B9C5******</p>

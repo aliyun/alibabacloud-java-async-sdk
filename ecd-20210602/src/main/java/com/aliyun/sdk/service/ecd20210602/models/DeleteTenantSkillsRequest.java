@@ -73,11 +73,7 @@ public class DeleteTenantSkillsRequest extends Request {
         } 
 
         /**
-         * <p>The skill channel. Valid values:</p>
-         * <ul>
-         * <li>ENTERPRISE: Enterprise edition.</li>
-         * <li>BUSINESS: Business edition.</li>
-         * </ul>
+         * <p>The skill channel.</p>
          * 
          * <strong>example:</strong>
          * <p>ENTERPRISE</p>
