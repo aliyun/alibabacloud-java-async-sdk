@@ -132,7 +132,7 @@ public class RemoveUserFromVpcEndpointServiceRequest extends Request {
         } 
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. <strong>ClientToken</strong> supports only ASCII characters.</p>
          * 
          * <strong>example:</strong>
          * <p>0c593ea1-3bea-11e9-b96b-88e9fe637760</p>
@@ -144,10 +144,12 @@ public class RemoveUserFromVpcEndpointServiceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to perform only a dry run, without performing the actual request. Valid values:</p>
+         * <p>Specifies whether to perform a dry run for the request. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: performs only a dry run. The system checks the AccessKey pair, the permissions of the RAM user, and the required parameters. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</li>
-         * <li><strong>false</strong> (default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.</li>
+         * <li><p><strong>true</strong>: The system performs a dry run without removing the user from the service whitelist. The system checks whether your AccessKey pair is valid, whether the Resource Access Management (RAM) user has the required authorization, and whether the required parameters are specified. If the request fails the dry run, the system returns the corresponding error. If the request passes the dry run, the system returns the <code>DryRunOperation</code> error code.</p>
+         * </li>
+         * <li><p><strong>false</strong> (default): The system sends a normal request. If the request passes the dry run, the system returns a 2xx HTTP status code and removes the user from the service whitelist.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -160,7 +162,7 @@ public class RemoveUserFromVpcEndpointServiceRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the endpoint service for which you want to remove the account ID from the whitelist. You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The region ID of the service whitelist to be removed. You can invoke the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query region IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -173,7 +175,7 @@ public class RemoveUserFromVpcEndpointServiceRequest extends Request {
         }
 
         /**
-         * <p>The endpoint service ID.</p>
+         * <p>The ID of the endpoint service.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -186,10 +188,20 @@ public class RemoveUserFromVpcEndpointServiceRequest extends Request {
         }
 
         /**
-         * <p>The whitelist in the format of Aliyun Resource Name (ARN).</p>
+         * <p>The service whitelist in ARN format. Valid values:</p>
+         * <ul>
+         * <li><ul>
+         * <li></li>
+         * </ul>
+         * </li>
+         * <li>acs:ram:<em>:<Alibaba Cloud account UID>:</em>
+         * Specify either UserARN or UserId. UserARN is recommended.</li>
+         * </ul>
+         * <p>Note: If you enter an Alibaba Cloud account UID for UserARN, the system automatically converts it to the ARN format. For example, if you enter 1234567890, the system automatically converts it to acs:ram:<em>:1234567890:</em>.
+         * Note: If you specify both UserId and UserARN, they must be semantically consistent. For example, if UserId is set to 1234567890 and UserARN is also specified, UserARN must be acs:ram:<em>:1234567890:</em> or 1234567890.</p>
          * 
          * <strong>example:</strong>
-         * <p>acs:ram:<em>:<account-id>:</em></p>
+         * <p>acs:ram:<em>:1234567890:</em></p>
          */
         public Builder userARN(String userARN) {
             this.putQueryParameter("UserARN", userARN);
@@ -198,7 +210,9 @@ public class RemoveUserFromVpcEndpointServiceRequest extends Request {
         }
 
         /**
-         * <p>The account ID that you want to remove from the whitelist.</p>
+         * <p>The service whitelist in UID format. Enter the UID of the Alibaba Cloud account from which you want to revoke authorization.
+         * Specify either UserARN or UserId. UserARN is recommended.</p>
+         * <p>Note: If you specify both UserId and UserARN, they must be semantically consistent. For example, if UserId is set to 1234567890 and UserARN is also specified, UserARN must be acs:ram:<em>:1234567890:</em> or 1234567890.</p>
          * 
          * <strong>example:</strong>
          * <p>12345678</p>

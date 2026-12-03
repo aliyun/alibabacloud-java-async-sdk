@@ -328,10 +328,10 @@ public class GetVpcEndpointServiceAttributeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The protocol. Valid values:</p>
+         * <p>The IP version. Valid values:</p>
          * <ul>
-         * <li><strong>IPv4</strong></li>
-         * <li><strong>DualStack</strong></li>
+         * <li><strong>IPv4</strong>: IPv4.</li>
+         * <li><strong>DualStack</strong>: Dual-stack.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -343,10 +343,12 @@ public class GetVpcEndpointServiceAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether endpoint connection requests are automatically accepted. Valid values:</p>
+         * <p>Specifies whether to automatically accept endpoint connections. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><p><strong>true</strong>: Automatically accepts endpoint connections.</p>
+         * </li>
+         * <li><p><strong>false</strong>: Does not automatically accept endpoint connections.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -358,10 +360,10 @@ public class GetVpcEndpointServiceAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The default maximum bandwidth of the endpoint connection. Unit: Mbit/s. Valid values: <strong>100</strong> to 10240.</p>
+         * <p>The default connection bandwidth. Unit: Mbps. Valid values: <strong>100 to 10240</strong>.</p>
          * 
          * <strong>example:</strong>
-         * <p>1024</p>
+         * <p>3072</p>
          */
         public Builder connectBandwidth(Integer connectBandwidth) {
             this.connectBandwidth = connectBandwidth;
@@ -369,7 +371,7 @@ public class GetVpcEndpointServiceAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the endpoint service was created.</p>
+         * <p>The time when the endpoint service was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-01-02T19:11:12Z</p>
@@ -380,7 +382,7 @@ public class GetVpcEndpointServiceAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum bandwidth of the endpoint connection. Unit: Mbit/s.</p>
+         * <p>The maximum bandwidth of the endpoint connection. Unit: Mbps.</p>
          * 
          * <strong>example:</strong>
          * <p>1024</p>
@@ -391,7 +393,7 @@ public class GetVpcEndpointServiceAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The minimum bandwidth of the endpoint connection. Unit: Mbit/s.</p>
+         * <p>The minimum bandwidth of the endpoint connection. Unit: Mbps.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -402,10 +404,10 @@ public class GetVpcEndpointServiceAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The payer of the endpoint service. Valid values:</p>
+         * <p>The payer. Valid values:</p>
          * <ul>
-         * <li><strong>Endpoint</strong>: the service consumer.</li>
-         * <li><strong>EndpointService</strong>: the service provider.</li>
+         * <li><strong>Endpoint</strong>: The service consumer.</li>
+         * <li><strong>EndpointService</strong>: The service provider.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -417,7 +419,7 @@ public class GetVpcEndpointServiceAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The region ID of the endpoint service.</p>
+         * <p>The region to which the endpoint service belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-huhehaote</p>
@@ -439,7 +441,7 @@ public class GetVpcEndpointServiceAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmy*****</p>
@@ -450,10 +452,12 @@ public class GetVpcEndpointServiceAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The service status of the endpoint service. Valid values:</p>
+         * <p>The business status of the endpoint service. Valid values:</p>
          * <ul>
-         * <li><strong>Normal</strong>: The endpoint service runs as expected.</li>
-         * <li><strong>FinancialLocked</strong>: The endpoint service is locked due to overdue payments.</li>
+         * <li><p><strong>Normal</strong>: Normal.</p>
+         * </li>
+         * <li><p><strong>FinancialLocked</strong>: Locked due to overdue payments.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -476,7 +480,7 @@ public class GetVpcEndpointServiceAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The domain name of the endpoint service.</p>
+         * <p>The service domain name of the endpoint service.</p>
          * 
          * <strong>example:</strong>
          * <p>epsrv-hp3vpx8yqxblby3i****.cn-huhehaote.privatelink.aliyuncs.com</p>
@@ -487,7 +491,7 @@ public class GetVpcEndpointServiceAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The endpoint service ID.</p>
+         * <p>The ID of the endpoint service.</p>
          * 
          * <strong>example:</strong>
          * <p>epsrv-hp3vpx8yqxblby3i****</p>
@@ -509,10 +513,12 @@ public class GetVpcEndpointServiceAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of the service resource. Valid values:</p>
+         * <p>The service resource type. Valid values:</p>
          * <ul>
-         * <li><strong>slb</strong>: a CLB instance.</li>
-         * <li><strong>alb</strong>: an ALB instance.</li>
+         * <li><strong>slb</strong>: The service resource type is Classic Load Balancer (CLB).</li>
+         * <li><strong>alb</strong>: The service resource type is Application Load Balancer (ALB).</li>
+         * <li><strong>nlb</strong>: The service resource type is Network Load Balancer (NLB).</li>
+         * <li><strong>gwlb</strong>: The service resource type is Gateway Load Balancer (GWLB).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -524,13 +530,16 @@ public class GetVpcEndpointServiceAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The state of the endpoint service. Valid values:</p>
+         * <p>The status of the endpoint service. Valid values:</p>
          * <ul>
-         * <li><strong>Creating</strong>: The endpoint service is being created.</li>
-         * <li><strong>Pending</strong>: The endpoint service is being modified.</li>
-         * <li><strong>Active</strong>: The endpoint service is available.</li>
-         * <li><strong>Deleting</strong>: The endpoint service is being deleted.</li>
-         * <li><strong>Inactive</strong>: The endpoint service is unavailable.</li>
+         * <li><p><strong>Creating</strong>: Creating.</p>
+         * </li>
+         * <li><p><strong>Pending</strong>: Updating.</p>
+         * </li>
+         * <li><p><strong>Active</strong>: Active.</p>
+         * </li>
+         * <li><p><strong>Deleting</strong>: Deleting.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -544,8 +553,8 @@ public class GetVpcEndpointServiceAttributeResponseBody extends TeaModel {
         /**
          * <p>Specifies whether the endpoint service supports IPv6. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong> (default)</li>
+         * <li><strong>true</strong>: Yes.</li>
+         * <li><strong>false</strong> (default): No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -557,8 +566,11 @@ public class GetVpcEndpointServiceAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of the endpoint.</p>
-         * <p>Only <strong>Interface</strong> is returned. The value indicates the interface endpoint. Then, you can specify ALB and CLB instances as service resources for the endpoint service.</p>
+         * <p>The endpoint type. Valid values:</p>
+         * <ul>
+         * <li><strong>Interface</strong>: Interface endpoint. You can add service resource types such as Classic Load Balancer (CLB), Application Load Balancer (ALB), and Network Load Balancer (NLB).</li>
+         * <li><strong>GatewayLoadBalancer</strong>: Gateway Load Balancer endpoint (GWLBe). You can add Gateway Load Balancer (GWLB) as a service resource.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>Interface</p>
@@ -569,7 +581,7 @@ public class GetVpcEndpointServiceAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * SupportedRegionSet.
+         * <p>The list of regions supported by the endpoint service. Service consumers can initiate endpoint connections from the regions in the list.</p>
          */
         public Builder supportedRegionSet(java.util.List<SupportedRegionSet> supportedRegionSet) {
             this.supportedRegionSet = supportedRegionSet;
@@ -577,10 +589,10 @@ public class GetVpcEndpointServiceAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the domain name of the nearest endpoint that is associated with the endpoint service is resolved first. Valid values:</p>
+         * <p>Specifies whether zone affinity is enabled for the endpoint domain name. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong> (default)</li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong> (default): Yes.</li>
+         * <li><strong>false</strong>: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -592,7 +604,7 @@ public class GetVpcEndpointServiceAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The zones to which the service resources belong.</p>
+         * <p>The list of zones to which the service resources belong.</p>
          */
         public Builder zones(java.util.List<String> zones) {
             this.zones = zones;
@@ -685,7 +697,14 @@ public class GetVpcEndpointServiceAttributeResponseBody extends TeaModel {
             } 
 
             /**
-             * RegionBusinessStatus.
+             * <p>The business status of the region supported by the endpoint service. Valid values:</p>
+             * <ul>
+             * <li><strong>Normal</strong>: Normal.</li>
+             * <li><strong>FinancialLocked</strong>: Locked due to overdue payments.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>Normal</p>
              */
             public Builder regionBusinessStatus(String regionBusinessStatus) {
                 this.regionBusinessStatus = regionBusinessStatus;
@@ -693,7 +712,17 @@ public class GetVpcEndpointServiceAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * RegionServiceStatus.
+             * <p>The status of the region supported by the endpoint service. Valid values:</p>
+             * <ul>
+             * <li><strong>Pending</strong>: Updating.</li>
+             * <li><strong>Available</strong>: Available.</li>
+             * <li><strong>Deleting</strong>: Deleting.</li>
+             * <li><strong>Failed</strong>: Failed.</li>
+             * <li><strong>Closed</strong>: Closed.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>Available</p>
              */
             public Builder regionServiceStatus(String regionServiceStatus) {
                 this.regionServiceStatus = regionServiceStatus;
@@ -701,7 +730,10 @@ public class GetVpcEndpointServiceAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * ServiceRegionId.
+             * <p><strong>[Deprecated]</strong> This field is deprecated. To obtain the ID of the region supported by the endpoint service, refer to SupportedRegionId.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-wulanchabu</p>
              */
             public Builder serviceRegionId(String serviceRegionId) {
                 this.serviceRegionId = serviceRegionId;
@@ -709,7 +741,10 @@ public class GetVpcEndpointServiceAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * SupportedRegionId.
+             * <p>The ID of the region supported by the endpoint service.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou</p>
              */
             public Builder supportedRegionId(String supportedRegionId) {
                 this.supportedRegionId = supportedRegionId;

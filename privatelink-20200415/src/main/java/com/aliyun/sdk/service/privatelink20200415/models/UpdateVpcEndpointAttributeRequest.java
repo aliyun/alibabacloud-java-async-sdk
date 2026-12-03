@@ -201,14 +201,14 @@ public class UpdateVpcEndpointAttributeRequest extends Request {
         } 
 
         /**
-         * <p>The protocol. Valid values:</p>
+         * <p>The IP version. Valid values:</p>
          * <ul>
-         * <li><strong>IPv4</strong></li>
-         * <li><strong>DualStack</strong></li>
-         * </ul>
-         * <blockquote>
-         * <p> An endpoint supports dual-stack only if its associated endpoint service and VPC support dual-stack.</p>
+         * <li><strong>IPv4</strong>: IPv4.</li>
+         * <li><strong>DualStack</strong>: dual-stack.<blockquote>
+         * <p>To enable dual-stack for an endpoint, both the endpoint service to which the endpoint is connected and the VPC where the endpoint is deployed must support dual-stack.</p>
          * </blockquote>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>IPv4</p>
@@ -220,8 +220,7 @@ public class UpdateVpcEndpointAttributeRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request.</p>
-         * <p>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can generate the value on your client, but you must ensure that the value is unique among different requests. The <strong>ClientToken</strong> parameter supports only ASCII characters.</p>
          * 
          * <strong>example:</strong>
          * <p>0ED8D006-F706-4D23-88ED-E11ED28DCAC0</p>
@@ -233,7 +232,17 @@ public class UpdateVpcEndpointAttributeRequest extends Request {
         }
 
         /**
-         * CrossRegionBandwidth.
+         * <p>The cross-region bandwidth. This parameter is required only when the endpoint and the endpoint service are in different regions. Unit: Mbit/s. Valid values:</p>
+         * <ul>
+         * <li><strong>Minimum value</strong>: 100.</li>
+         * <li><strong>Maximum value</strong>: limited by the quota of the current account. For more information, see <a href="https://www.alibabacloud.com/help/en/privatelink/quotas-and-limits">Quotas and limits</a>.<blockquote>
+         * <p>To specify this parameter, make sure that the endpoint is a cross-region endpoint.</p>
+         * </blockquote>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>1000</p>
          */
         public Builder crossRegionBandwidth(Integer crossRegionBandwidth) {
             this.putQueryParameter("CrossRegionBandwidth", crossRegionBandwidth);
@@ -242,10 +251,10 @@ public class UpdateVpcEndpointAttributeRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to perform only a dry run, without performing the actual request. Valid values:</p>
+         * <p>Specifies whether to perform a dry run. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</li>
-         * <li><strong>false</strong> (default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.</li>
+         * <li><strong>true</strong>: sends a dry run request. The system does not update gateway endpoint attribute. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</li>
+         * <li><strong>false</strong> (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -259,7 +268,7 @@ public class UpdateVpcEndpointAttributeRequest extends Request {
 
         /**
          * <p>The description of the endpoint.</p>
-         * <p>The description must be 2 to 256 characters in length. It cannot start with <code>http://</code> or <code>https://</code>.</p>
+         * <p>The description must be 2 to 256 characters in length, and cannot start with <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>This is my Endpoint.</p>
@@ -271,7 +280,7 @@ public class UpdateVpcEndpointAttributeRequest extends Request {
         }
 
         /**
-         * <p>The endpoint ID whose attributes you want to modify.</p>
+         * <p>The ID of the endpoint that you want to modify.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -284,8 +293,7 @@ public class UpdateVpcEndpointAttributeRequest extends Request {
         }
 
         /**
-         * <p>The name of the endpoint.</p>
-         * <p>The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (_), and hyphens (-). The name must start with a letter.</p>
+         * <p>The name of the endpoint. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and can contain digits, hyphens (-), and underscores (_).</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -297,7 +305,30 @@ public class UpdateVpcEndpointAttributeRequest extends Request {
         }
 
         /**
-         * PolicyDocument.
+         * <p>The RAM access policy. For more information about access policy definitions, see <a href="https://help.aliyun.com/document_detail/93738.html">Basic elements of an access policy</a>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *   &quot;Version&quot;: &quot;1&quot;,
+         *   &quot;Statement&quot;: [
+         *     {
+         *       &quot;Effect&quot;: &quot;Allow&quot;,
+         *       &quot;Action&quot;: [
+         *         &quot;oss:List*&quot;,
+         *         &quot;oss:PutObject&quot;,
+         *         &quot;oss:GetObject&quot;
+         *       ],
+         *       &quot;Resource&quot;: [
+         *         &quot;acs:oss:oss-<em>:</em>:pvl-policy-test/policy-test.txt&quot;
+         *       ],
+         *       &quot;Principal&quot;: {
+         *         &quot;RAM&quot;: [
+         *           &quot;acs:ram::14199xxxxxx:*&quot;
+         *         ]
+         *       }
+         *     }
+         *   ]
+         * }</p>
          */
         public Builder policyDocument(String policyDocument) {
             this.putQueryParameter("PolicyDocument", policyDocument);
@@ -306,7 +337,7 @@ public class UpdateVpcEndpointAttributeRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the endpoint whose attributes you want to modify. You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The region ID of the endpoint that you want to modify. You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query the region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -319,7 +350,10 @@ public class UpdateVpcEndpointAttributeRequest extends Request {
         }
 
         /**
-         * ResetPolicy.
+         * <p>Resets the policy to the default policy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder resetPolicy(Boolean resetPolicy) {
             this.putQueryParameter("ResetPolicy", resetPolicy);
@@ -328,7 +362,14 @@ public class UpdateVpcEndpointAttributeRequest extends Request {
         }
 
         /**
-         * ZoneAffinityEnabled.
+         * <p>Specifies whether to support nearest access resolution for the endpoint domain name of the connected service. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder zoneAffinityEnabled(Boolean zoneAffinityEnabled) {
             this.putQueryParameter("ZoneAffinityEnabled", zoneAffinityEnabled);

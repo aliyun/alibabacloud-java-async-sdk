@@ -32,6 +32,9 @@ public class ListVpcEndpointServiceUsersResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("UserARNs")
     private java.util.List<UserARNs> userARNs;
 
+    @com.aliyun.core.annotation.NameInMap("UserListType")
+    private String userListType;
+
     @com.aliyun.core.annotation.NameInMap("Users")
     private java.util.List<Users> users;
 
@@ -41,6 +44,7 @@ public class ListVpcEndpointServiceUsersResponseBody extends TeaModel {
         this.requestId = builder.requestId;
         this.totalCount = builder.totalCount;
         this.userARNs = builder.userARNs;
+        this.userListType = builder.userListType;
         this.users = builder.users;
     }
 
@@ -92,6 +96,13 @@ public class ListVpcEndpointServiceUsersResponseBody extends TeaModel {
     }
 
     /**
+     * @return userListType
+     */
+    public String getUserListType() {
+        return this.userListType;
+    }
+
+    /**
      * @return users
      */
     public java.util.List<Users> getUsers() {
@@ -104,6 +115,7 @@ public class ListVpcEndpointServiceUsersResponseBody extends TeaModel {
         private String requestId; 
         private String totalCount; 
         private java.util.List<UserARNs> userARNs; 
+        private String userListType; 
         private java.util.List<Users> users; 
 
         private Builder() {
@@ -115,11 +127,12 @@ public class ListVpcEndpointServiceUsersResponseBody extends TeaModel {
             this.requestId = model.requestId;
             this.totalCount = model.totalCount;
             this.userARNs = model.userARNs;
+            this.userListType = model.userListType;
             this.users = model.users;
         } 
 
         /**
-         * <p>The number of entries returned on each page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -130,10 +143,10 @@ public class ListVpcEndpointServiceUsersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>The token for the next query. Valid values:</p>
          * <ul>
-         * <li>If no value is returned for <strong>NextToken</strong>, no next requests are performed.</li>
-         * <li>If a value is returned for <strong>NextToken</strong>, the value can be used in the next request to retrieve a new page of results.</li>
+         * <li>If <strong>NextToken</strong> is empty, no next query is required.</li>
+         * <li>If <strong>NextToken</strong> has a return value, the value indicates the token for the next query.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -156,7 +169,7 @@ public class ListVpcEndpointServiceUsersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -167,7 +180,7 @@ public class ListVpcEndpointServiceUsersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The whitelists in the format of Aliyun Resource Name (ARN).</p>
+         * <p>The list of service whitelist entries in the Alibaba Cloud account ARN format. This parameter is returned only when UserListType is set to UserARNs.</p>
          */
         public Builder userARNs(java.util.List<UserARNs> userARNs) {
             this.userARNs = userARNs;
@@ -175,7 +188,22 @@ public class ListVpcEndpointServiceUsersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The Alibaba Cloud accounts in the whitelist of the endpoint service.</p>
+         * <p>The type of the service whitelist. Valid values:</p>
+         * <ul>
+         * <li>Users: Returns only the Users list.</li>
+         * <li>UserARNs: Returns only the UserARNs list.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Users</p>
+         */
+        public Builder userListType(String userListType) {
+            this.userListType = userListType;
+            return this;
+        }
+
+        /**
+         * <p>The list of service whitelist entries in the Alibaba Cloud account UID format. This parameter is returned only when UserListType is set to Users or left empty.</p>
          */
         public Builder users(java.util.List<Users> users) {
             this.users = users;
@@ -228,7 +256,7 @@ public class ListVpcEndpointServiceUsersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The whitelist in the format of ARN.</p>
+             * <p>The user whitelist entry in the ARN format.</p>
              * 
              * <strong>example:</strong>
              * <p>acs:ram:<em>::</em></p>
@@ -285,7 +313,7 @@ public class ListVpcEndpointServiceUsersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the Alibaba Cloud account in the whitelist of the endpoint service.</p>
+             * <p>The Alibaba Cloud account ID in the service whitelist.</p>
              * 
              * <strong>example:</strong>
              * <p>12345678</p>

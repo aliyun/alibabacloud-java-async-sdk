@@ -162,8 +162,8 @@ public class DisableVpcEndpointZoneConnectionRequest extends Request {
         /**
          * <p>Specifies whether to perform only a dry run, without performing the actual request. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</li>
-         * <li><strong>false</strong> (default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.</li>
+         * <li><strong>true</strong>: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error code is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</li>
+         * <li><strong>false</strong> (default): performs a dry run and performs the actual request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is directly performed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -189,8 +189,8 @@ public class DisableVpcEndpointZoneConnectionRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region where the connection request from the endpoint is rejected.</p>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The region ID of the endpoint connection that you want to reject endpoint connection.</p>
+         * <p>You can invoke the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query the most recent region list.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -203,13 +203,15 @@ public class DisableVpcEndpointZoneConnectionRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to close connections in the endpoint zone after migration. Valid values:</p>
+         * <p>Specifies whether to disconnect the legacy connection after smooth migration of EPS resource. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: yes</li>
-         * <li><strong>false</strong> (default): no</li>
+         * <li><p><strong>true</strong>: disconnects the legacy connection.</p>
+         * </li>
+         * <li><p><strong>false</strong> (default): does not disconnect the legacy connection.</p>
+         * </li>
          * </ul>
          * <blockquote>
-         * <p> Set the value to true if you want to close connections in the endpoint zone after migration.</p>
+         * <p>Set this property to true when you want to disconnect the legacy connection in the endpoint zone after smooth migration of EPS resource.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -235,7 +237,7 @@ public class DisableVpcEndpointZoneConnectionRequest extends Request {
         }
 
         /**
-         * <p>The ID of the zone that is associated with the endpoint.</p>
+         * <p>The zone ID of the endpoint connection.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -76,7 +76,7 @@ public class GetVpcEndpointServiceAttributeRequest extends Request {
 
         /**
          * <p>The region ID of the endpoint service.</p>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query the region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -89,7 +89,7 @@ public class GetVpcEndpointServiceAttributeRequest extends Request {
         }
 
         /**
-         * <p>The endpoint service ID.</p>
+         * <p>The ID of the endpoint service.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

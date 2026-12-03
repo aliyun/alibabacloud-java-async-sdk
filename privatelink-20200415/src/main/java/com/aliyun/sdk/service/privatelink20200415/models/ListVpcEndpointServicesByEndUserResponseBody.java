@@ -117,10 +117,10 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>The token for the next query. Valid values:</p>
          * <ul>
-         * <li>If no value is returned for <strong>NextToken</strong>, no next requests are performed.</li>
-         * <li>If a value is returned for <strong>NextToken</strong>, the value can be used in the next request to retrieve a new page of results.</li>
+         * <li>If <strong>NextToken</strong> is empty, no next query is available.</li>
+         * <li>If <strong>NextToken</strong> returns a value, the value indicates the token used to start the next query.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -143,7 +143,7 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about endpoint services.</p>
+         * <p>The endpoint services.</p>
          */
         public Builder services(java.util.List<Services> services) {
             this.services = services;
@@ -151,7 +151,7 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>29</p>
@@ -220,7 +220,7 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The key of the tag.</p>
+             * <p>The tag key of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>FinanceDept</p>
@@ -231,7 +231,7 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the tag.</p>
+             * <p>The tag value of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>FinanceJoshua</p>
@@ -457,10 +457,10 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The protocol. Valid values:</p>
+             * <p>The IP version. Valid values:</p>
              * <ul>
-             * <li><strong>IPv4</strong></li>
-             * <li><strong>DualStack</strong></li>
+             * <li><strong>IPv4</strong>: IPv4.</li>
+             * <li><strong>DualStack</strong>: dual-stack.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -472,7 +472,14 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
             }
 
             /**
-             * AutoAcceptEnabled.
+             * <p>Specifies whether to automatically accept endpoint connections. Valid values:</p>
+             * <ul>
+             * <li><strong>true</strong>: automatically accepts endpoint connections.</li>
+             * <li><strong>false</strong>: does not automatically accept endpoint connections.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder autoAcceptEnabled(Boolean autoAcceptEnabled) {
                 this.autoAcceptEnabled = autoAcceptEnabled;
@@ -482,8 +489,10 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
             /**
              * <p>The payer. Valid values:</p>
              * <ul>
-             * <li><strong>Endpoint</strong>: the service consumer</li>
-             * <li><strong>EndpointService</strong>: the service provider</li>
+             * <li><p><strong>Endpoint</strong>: the service consumer.</p>
+             * </li>
+             * <li><p><strong>EndpointService</strong>: the service provider.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -495,7 +504,7 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource group ID.</p>
+             * <p>The ID of the resource group.</p>
              * 
              * <strong>example:</strong>
              * <p>rg-acfmy*****</p>
@@ -506,7 +515,7 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The domain name of the endpoint service that can be associated with the endpoint.</p>
+             * <p>The domain name of the endpoint service that can be associated when you create an endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p>epsrv-hp3vpx8yqxblby3i****.cn-huhehaote.privatelink.aliyuncs.com</p>
@@ -517,7 +526,7 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the endpoint service that can be associated with the endpoint.</p>
+             * <p>The ID of the endpoint service that can be associated when you create an endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p>epsrv-hp3vpx8yqxblby3i****</p>
@@ -528,7 +537,7 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the endpoint service that can be associated with the endpoint.</p>
+             * <p>The name of the endpoint service that can be associated when you create an endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p>com.aliyuncs.privatelink.cn-huhehaote.epsrv-hp3vpx8yqxblby3i****</p>
@@ -539,11 +548,12 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the service resource. Valid values:</p>
+             * <p>The service resource type. Valid values:</p>
              * <ul>
-             * <li><strong>slb</strong>: Classic Load Balancer (CLB) instance</li>
-             * <li><strong>alb</strong>: Application Load Balancer (ALB) instance</li>
-             * <li><strong>nlb</strong>: Network Load Balancer (NLB) instance</li>
+             * <li><strong>slb</strong>: Classic Load Balancer (CLB).</li>
+             * <li><strong>alb</strong>: Application Load Balancer (ALB).</li>
+             * <li><strong>nlb</strong>: Network Load Balancer (NLB).</li>
+             * <li><strong>gwlb</strong>: Gateway Load Balancer (GWLB).</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -555,10 +565,12 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether IPv6 is enabled. Valid values:</p>
+             * <p>Specifies whether the endpoint service supports IPv6. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
+             * <li><p><strong>true</strong>: yes.</p>
+             * </li>
+             * <li><p><strong>false</strong>: no.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -570,8 +582,11 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the endpoint service.</p>
-             * <p>Only <strong>Interface</strong> is returned, which indicates an interface endpoint. You can specify <strong>CLB</strong> and <strong>ALB</strong> instances as service resources.</p>
+             * <p>The endpoint type. Valid values:</p>
+             * <ul>
+             * <li><strong>Interface</strong>: interface endpoint. You can add Classic Load Balancer (CLB), Application Load Balancer (ALB), and Network Load Balancer (NLB) service resource types.</li>
+             * <li><strong>GatewayLoadBalancer</strong>: Gateway Load Balancer endpoint. You can add Gateway Load Balancer (GWLB) as a service resource.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>Interface</p>
@@ -590,7 +605,7 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
             }
 
             /**
-             * VpcEndpointPolicySupported.
+             * <p>Specifies whether the endpoint service supports the endpoint policy. A value of true indicates that the policy is supported. A value of false indicates that the policy is not supported.</p>
              */
             public Builder vpcEndpointPolicySupported(Boolean vpcEndpointPolicySupported) {
                 this.vpcEndpointPolicySupported = vpcEndpointPolicySupported;
@@ -598,7 +613,14 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
             }
 
             /**
-             * ZoneAffinityEnabled.
+             * <p>Specifies whether nearest access is enabled for the endpoint domain name connected to the service. Valid values:</p>
+             * <ul>
+             * <li><strong>true</strong>: yes.</li>
+             * <li><strong>false</strong>: no.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder zoneAffinityEnabled(Boolean zoneAffinityEnabled) {
                 this.zoneAffinityEnabled = zoneAffinityEnabled;
@@ -606,7 +628,7 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The zones of the endpoint service that can be associated with the endpoint.</p>
+             * <p>The zones of the endpoint service that can be associated when you create an endpoint.</p>
              */
             public Builder zones(java.util.List<String> zones) {
                 this.zones = zones;

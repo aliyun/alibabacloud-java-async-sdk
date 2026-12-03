@@ -262,10 +262,10 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The protocol. Valid values:</p>
+         * <p>The IP version. Valid values:</p>
          * <ul>
-         * <li><strong>IPv4</strong> (default)</li>
-         * <li><strong>DualStack</strong></li>
+         * <li><strong>IPv4</strong>: IPv4 (default).</li>
+         * <li><strong>DualStack</strong>: dual-stack.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -277,7 +277,7 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The bandwidth of the endpoint connection. Unit: Mbit/s.</p>
+         * <p>The connection bandwidth of the endpoint. Unit: Mbit/s.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -288,14 +288,20 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The state of the endpoint connection. Valid values:</p>
+         * <p>The endpoint connection status. Valid values:</p>
          * <ul>
-         * <li><strong>Pending</strong>: The connection is being modified.</li>
-         * <li><strong>Connecting</strong>: The connection is being established.</li>
-         * <li><strong>Connected</strong>: The connection is established.</li>
-         * <li><strong>Disconnecting</strong>: The endpoint is being disconnected from the endpoint service.</li>
-         * <li><strong>Disconnected</strong>: The endpoint is disconnected from the endpoint service.</li>
-         * <li><strong>Deleting</strong>: The connection is being deleted.</li>
+         * <li><p><strong>Pending</strong>: Updating.</p>
+         * </li>
+         * <li><p><strong>Connecting</strong>: Connecting.</p>
+         * </li>
+         * <li><p><strong>Connected</strong>: Connected.</p>
+         * </li>
+         * <li><p><strong>Disconnecting</strong>: Disconnecting.</p>
+         * </li>
+         * <li><p><strong>Disconnected</strong>: Disconnected.</p>
+         * </li>
+         * <li><p><strong>Deleting</strong>: Deleting.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -307,7 +313,7 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the endpoint was created.</p>
+         * <p>The time when the endpoint was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-01-02T19:11:12Z</p>
@@ -318,7 +324,10 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
         }
 
         /**
-         * CrossRegionBandwidth.
+         * <p>The cross-region bandwidth of the endpoint. This parameter is returned only when the endpoint and the endpoint service are in different regions. Unit: Mbit/s.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1000</p>
          */
         public Builder crossRegionBandwidth(Integer crossRegionBandwidth) {
             this.crossRegionBandwidth = crossRegionBandwidth;
@@ -326,10 +335,12 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The service state of the endpoint. Valid values:</p>
+         * <p>The business status of the endpoint. Valid values:</p>
          * <ul>
-         * <li><strong>Normal</strong>: The endpoint runs as expected.</li>
-         * <li><strong>FinancialLocked</strong>: The endpoint is locked due to overdue payments.</li>
+         * <li><p><strong>Normal</strong>: Normal.</p>
+         * </li>
+         * <li><p><strong>FinancialLocked</strong>: Locked due to overdue payment.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -352,7 +363,7 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The domain name of the endpoint.</p>
+         * <p>The endpoint domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>ep-hp33b2e43fays7s8****.epsrv-hp3xdsq46ael67lo****.cn-huhehaote.privatelink.aliyuncs.com</p>
@@ -385,12 +396,16 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The state of the endpoint. Valid values:</p>
+         * <p>The status of the endpoint. Valid values:</p>
          * <ul>
-         * <li><strong>Creating</strong>: The endpoint is being created.</li>
-         * <li><strong>Active</strong>: The endpoint is available.</li>
-         * <li><strong>Pending</strong>: The endpoint is being modified.</li>
-         * <li><strong>Deleting</strong>: The endpoint is being deleted.</li>
+         * <li><p><strong>Creating</strong>: Creating.</p>
+         * </li>
+         * <li><p><strong>Active</strong>: Active.</p>
+         * </li>
+         * <li><p><strong>Pending</strong>: Updating.</p>
+         * </li>
+         * <li><p><strong>Deleting</strong>: Deleting.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -413,7 +428,7 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the endpoint service with which the endpoint is associated.</p>
+         * <p>The ID of the endpoint service that is associated with the endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>epsrv-hp3vpx8yqxblby3i****</p>
@@ -424,7 +439,7 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the endpoint service with which the endpoint is associated.</p>
+         * <p>The name of the endpoint service that is associated with the endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>com.aliyuncs.privatelink.cn-huhehaote.epsrv-hp3xdsq46ael67lo****</p>
@@ -435,7 +450,10 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
         }
 
         /**
-         * ServiceRegionId.
+         * <p>The region ID of the endpoint service.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-huhehaote</p>
          */
         public Builder serviceRegionId(String serviceRegionId) {
             this.serviceRegionId = serviceRegionId;
@@ -443,7 +461,7 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the VPC to which the endpoint belongs.</p>
+         * <p>The VPC to which the endpoint belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-hp356stwkxg3fn2xe****</p>
@@ -454,7 +472,16 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
         }
 
         /**
-         * ZoneAffinityEnabled.
+         * <p>Indicates whether nearest resolution is supported for the endpoint domain name of the connected service. Valid values:</p>
+         * <ul>
+         * <li><p><strong>true</strong>: Yes.</p>
+         * </li>
+         * <li><p><strong>false</strong>: No.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder zoneAffinityEnabled(Boolean zoneAffinityEnabled) {
             this.zoneAffinityEnabled = zoneAffinityEnabled;

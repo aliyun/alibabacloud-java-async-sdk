@@ -327,14 +327,14 @@ public class CreateVpcEndpointRequest extends Request {
         } 
 
         /**
-         * <p>The protocol. Valid values:</p>
+         * <p>The IP version. Valid values:</p>
          * <ul>
-         * <li><strong>IPv4</strong> (default)</li>
-         * <li><strong>DualStack</strong></li>
-         * </ul>
-         * <blockquote>
-         * <p> An endpoint supports dual-stack if its associated endpoint service and VPC both support dual-stack.</p>
+         * <li><strong>IPv4</strong>: IPv4 (default).</li>
+         * <li><strong>DualStack</strong>: dual-stack.<blockquote>
+         * <p>For an endpoint to support dual-stack, both the associated endpoint service and the VPC where the endpoint resides must support dual-stack.</p>
          * </blockquote>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>IPv4</p>
@@ -347,7 +347,7 @@ public class CreateVpcEndpointRequest extends Request {
 
         /**
          * <p>The client token that is used to ensure the idempotence of the request.</p>
-         * <p>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.</p>
+         * <p>You can generate the parameter value from your client to ensure that the value is unique across different requests. The <strong>ClientToken</strong> parameter supports only ASCII characters.</p>
          * 
          * <strong>example:</strong>
          * <p>0c593ea1-3bea-11e9-b96b-88e9fe637760</p>
@@ -359,7 +359,18 @@ public class CreateVpcEndpointRequest extends Request {
         }
 
         /**
-         * CrossRegionBandwidth.
+         * <p>The cross-region bandwidth. This parameter is required only when the endpoint and the endpoint service are in different regions. Unit: Mbit/s. Valid values:</p>
+         * <ul>
+         * <li><strong>Default value</strong>: 1000 for cross-region connections within the Chinese mainland, and 100 for other scenarios.</li>
+         * <li><strong>Minimum value</strong>: 100.</li>
+         * <li><strong>Maximum value</strong>: Subject to the quota of the current account. For more information, see the <a href="https://www.alibabacloud.com/help/en/privatelink/quotas-and-limits">Quotas and limits</a> section.<blockquote>
+         * <p>To specify this parameter, make sure that you are creating a cross-region endpoint.</p>
+         * </blockquote>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>1000</p>
          */
         public Builder crossRegionBandwidth(Integer crossRegionBandwidth) {
             this.putQueryParameter("CrossRegionBandwidth", crossRegionBandwidth);
@@ -368,10 +379,10 @@ public class CreateVpcEndpointRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to perform only a dry run, without performing the actual request. Valid values:</p>
+         * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</li>
-         * <li><strong>false</strong> (default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.</li>
+         * <li><strong>true</strong>: The system performs a dry run and does not create an endpoint. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</li>
+         * <li><strong>false</strong> (default): The system sends a normal request. If the request passes the dry run, the system returns an HTTP 2xx status code and performs the operation.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -398,7 +409,7 @@ public class CreateVpcEndpointRequest extends Request {
 
         /**
          * <p>The name of the endpoint.</p>
-         * <p>The name must be 2 to 128 characters in length, and can contain digits, underscores (_), and hyphens (-). The name must start with a letter.</p>
+         * <p>The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, hyphens (-), and underscores (_).</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -412,11 +423,15 @@ public class CreateVpcEndpointRequest extends Request {
         /**
          * <p>The endpoint type. Valid values:</p>
          * <ul>
-         * <li><strong>Interface</strong> You can specify an Application Load Balancer (ALB) instance, a Classic Load Balancer (CLB) instance, or a Network Load Balancer (NLB) instance.</li>
-         * <li><strong>Reverse</strong> You can specify a Virtual Private Cloud (VPC) NAT gateway.</li>
+         * <li><p><strong>Interface</strong>: interface endpoint. You can add service resources of the Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) EPS resource types.</p>
+         * </li>
+         * <li><p><strong>Reverse</strong>: reverse endpoint. You can add a VPC NAT gateway as a service resource.</p>
+         * </li>
+         * <li><p><strong>GatewayLoadBalancer</strong>: Gateway Load Balancer endpoint (GWLBe). You can add a Gateway Load Balancer (GWLB) as a service resource.</p>
+         * </li>
          * </ul>
          * <blockquote>
-         * <p> Services that support reverse endpoints are provided by Alibaba Cloud or Alibaba Cloud partners. To create such a service on your own, contact your account manager.</p>
+         * <p>Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners. By default, you cannot create reverse endpoints yourself. To create a reverse endpoint, contact your account manager.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -429,7 +444,30 @@ public class CreateVpcEndpointRequest extends Request {
         }
 
         /**
-         * PolicyDocument.
+         * <p>The Resource Access Management (RAM) access policy. For more information about access policy definitions, see <a href="https://help.aliyun.com/document_detail/93738.html">Basic elements of an access policy</a>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *   &quot;Version&quot;: &quot;1&quot;,
+         *   &quot;Statement&quot;: [
+         *     {
+         *       &quot;Effect&quot;: &quot;Allow&quot;,
+         *       &quot;Action&quot;: [
+         *         &quot;oss:List*&quot;,
+         *         &quot;oss:PutObject&quot;,
+         *         &quot;oss:GetObject&quot;
+         *       ],
+         *       &quot;Resource&quot;: [
+         *         &quot;acs:oss:oss-<em>:</em>:pvl-policy-test/policy-test.txt&quot;
+         *       ],
+         *       &quot;Principal&quot;: {
+         *         &quot;RAM&quot;: [
+         *           &quot;acs:ram::14199xxxxxx:*&quot;
+         *         ]
+         *       }
+         *     }
+         *   ]
+         * }</p>
          */
         public Builder policyDocument(String policyDocument) {
             this.putQueryParameter("PolicyDocument", policyDocument);
@@ -438,10 +476,10 @@ public class CreateVpcEndpointRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable user authentication. This parameter is available in Security Token Service (STS) mode. Valid values:</p>
+         * <p>Specifies whether to enable managed protection. This parameter takes effect only for Security Token Service (STS) calls. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: enables user authentication. After user authentication is enabled, only the user who creates the endpoint can modify or delete the endpoint in STS mode.</li>
-         * <li><strong>false</strong> (default): disables user authentication.</li>
+         * <li><strong>true</strong>: Enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.</li>
+         * <li><strong>false</strong> (default): Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -455,7 +493,7 @@ public class CreateVpcEndpointRequest extends Request {
 
         /**
          * <p>The region ID of the endpoint.</p>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query region IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -480,10 +518,10 @@ public class CreateVpcEndpointRequest extends Request {
         }
 
         /**
-         * <p>The IDs of security groups that are associated with the endpoint elastic network interface (ENI).</p>
+         * <p>The list of security groups associated with the endpoint elastic network interface (ENI).</p>
          * 
          * <strong>example:</strong>
-         * <p>sg-hp33bw6ynvm2yb0e****</p>
+         * <p>[&quot;sg-bp1****o5nq&quot;]</p>
          */
         public Builder securityGroupId(java.util.List<String> securityGroupId) {
             this.putQueryParameter("SecurityGroupId", securityGroupId);
@@ -492,7 +530,7 @@ public class CreateVpcEndpointRequest extends Request {
         }
 
         /**
-         * <p>The ID of the endpoint service with which the endpoint is associated.</p>
+         * <p>The endpoint service that is associated with the endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>epsrv-hp3xdsq46ael67lo****</p>
@@ -504,7 +542,7 @@ public class CreateVpcEndpointRequest extends Request {
         }
 
         /**
-         * <p>The name of the endpoint service with which the endpoint is associated.</p>
+         * <p>The name of the endpoint service that is associated with the endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>com.aliyuncs.privatelink.cn-huhehaote.epsrv-hp3vpx8yqxblby3i****</p>
@@ -516,7 +554,10 @@ public class CreateVpcEndpointRequest extends Request {
         }
 
         /**
-         * ServiceRegionId.
+         * <p>The region ID of the endpoint service. The default value is the current region, which is the region where you create an endpoint.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-huhehaote</p>
          */
         public Builder serviceRegionId(String serviceRegionId) {
             this.putQueryParameter("ServiceRegionId", serviceRegionId);
@@ -525,7 +566,7 @@ public class CreateVpcEndpointRequest extends Request {
         }
 
         /**
-         * <p>The tags to add to the resource.</p>
+         * <p>The list of tags.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
@@ -534,7 +575,7 @@ public class CreateVpcEndpointRequest extends Request {
         }
 
         /**
-         * <p>The ID of the virtual private cloud (VPC) to which the endpoint belongs.</p>
+         * <p>The VPC to which the endpoint belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -547,7 +588,7 @@ public class CreateVpcEndpointRequest extends Request {
         }
 
         /**
-         * <p>The zones where the endpoint is deployed.</p>
+         * <p>The list of endpoint zones. The specified zones must be supported by the endpoint service. Otherwise, the EndpointServiceNotSupportedZone error is returned.</p>
          */
         public Builder zone(java.util.List<Zone> zone) {
             this.putQueryParameter("Zone", zone);
@@ -556,7 +597,14 @@ public class CreateVpcEndpointRequest extends Request {
         }
 
         /**
-         * ZoneAffinityEnabled.
+         * <p>Specifies whether to support nearest resolution for the endpoint domain name of the connected service. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: Yes.</li>
+         * <li><strong>false</strong> (default): No.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder zoneAffinityEnabled(Boolean zoneAffinityEnabled) {
             this.putQueryParameter("ZoneAffinityEnabled", zoneAffinityEnabled);
@@ -565,7 +613,7 @@ public class CreateVpcEndpointRequest extends Request {
         }
 
         /**
-         * <p>The number of private IP addresses that are assigned to an elastic network interface (ENI) in each zone. Set the value to <strong>1</strong>.</p>
+         * <p>The number of private IP addresses for the elastic network interface (ENI) in each zone. Valid value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -636,7 +684,7 @@ public class CreateVpcEndpointRequest extends Request {
             } 
 
             /**
-             * <p>The key of the tag to add to the resource.</p>
+             * <p>The tag key.</p>
              * 
              * <strong>example:</strong>
              * <p>env</p>
@@ -647,7 +695,7 @@ public class CreateVpcEndpointRequest extends Request {
             }
 
             /**
-             * <p>The value of the tag to add to the resource.</p>
+             * <p>The tag value.</p>
              * 
              * <strong>example:</strong>
              * <p>prod</p>
@@ -743,9 +791,9 @@ public class CreateVpcEndpointRequest extends Request {
             } 
 
             /**
-             * <p>The IPv6 address of the zone where the endpoint is deployed.</p>
+             * <p>The IPv6 address of the endpoint elastic network interface (ENI) in the specified endpoint zone.</p>
              * <blockquote>
-             * <p> You can specify this parameter only if AddressIpVersion is set to DualStack.</p>
+             * <p>You can specify this parameter only when the AddressIpVersion property is set to DualStack.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -757,7 +805,8 @@ public class CreateVpcEndpointRequest extends Request {
             }
 
             /**
-             * <p>The ID of the vSwitch for which you want to create the endpoint elastic network interface (ENI) in the zone. You can specify up to 10 vSwitches.</p>
+             * <p>The vSwitch in which you create an endpoint elastic network interface (ENI) in the zone.
+             * You can configure settings for up to 10 vSwitches.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-hp3uf6045ljdhd5zr****</p>
@@ -768,7 +817,7 @@ public class CreateVpcEndpointRequest extends Request {
             }
 
             /**
-             * <p>The ID of the zone where the endpoint service is deployed.</p>
+             * <p>The zone of the endpoint.</p>
              * <p>You can specify up to 10 zones.</p>
              * 
              * <strong>example:</strong>
@@ -780,7 +829,7 @@ public class CreateVpcEndpointRequest extends Request {
             }
 
             /**
-             * <p>The IP address of the zone where the endpoint is deployed.</p>
+             * <p>The IPv4 address of the endpoint elastic network interface (ENI) in the specified endpoint zone.</p>
              * 
              * <strong>example:</strong>
              * <p>192.168.XX.XX</p>

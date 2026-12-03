@@ -147,13 +147,19 @@ public class EnableVpcEndpointConnectionRequest extends Request {
         } 
 
         /**
-         * <p>The bandwidth of the endpoint connection. Unit: Mbit/s. Valid values: <strong>3072 to 10240</strong>.</p>
+         * <p>The bandwidth of the endpoint connection. Unit: Mbit/s.</p>
          * <blockquote>
-         * <p> The bandwidth of an endpoint connection is in the range of <strong>100 to 10,240</strong> Mbit/s. The default bandwidth is <strong>3,072</strong> Mbit/s. When the endpoint is connected to the endpoint service, the default bandwidth is the minimum bandwidth. In this case, the connection bandwidth range is <strong>3,072 to 10,240</strong> Mbit/s. If Classic Load Balancer (CLB) instances or Application Load Balancer (ALB) instances are specified as service resources, you can modify the endpoint connection bandwidth based on your business requirements. This parameter is invalid if Network Load Balancer (NLB) instances are specified as service resources.</p>
+         * <p>The valid values vary based on the service resource type:</p>
+         * <ul>
+         * <li>NLB: 100 to 50000.</li>
+         * <li>ALB: 100 to 25000.</li>
+         * <li>CLB: 100 to 10240. Default value: 3072.</li>
+         * <li>GWLB: 100 to 25000.</li>
+         * </ul>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>1024</p>
+         * <p>3072</p>
          */
         public Builder bandwidth(Integer bandwidth) {
             this.putQueryParameter("Bandwidth", bandwidth);
@@ -177,8 +183,10 @@ public class EnableVpcEndpointConnectionRequest extends Request {
         /**
          * <p>Specifies whether to perform only a dry run, without performing the actual request. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the check, the <code>DryRunOperation</code> error code is returned.</li>
-         * <li><strong>false</strong> (default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.</li>
+         * <li><p><strong>true</strong>: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error code is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</p>
+         * </li>
+         * <li><p><strong>false</strong> (default): performs a dry run and performs the actual request. If the request passes the dry run, an HTTP 2xx status code is returned and the endpoint connection request is accepted.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -204,7 +212,7 @@ public class EnableVpcEndpointConnectionRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region where the connection request is accepted.</p>
+         * <p>The region ID of the endpoint connection to accept.</p>
          * <p>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query the most recent region list.</p>
          * <p>This parameter is required.</p>
          * 
@@ -231,7 +239,22 @@ public class EnableVpcEndpointConnectionRequest extends Request {
         }
 
         /**
-         * TrafficControlMode.
+         * <ul>
+         * <li><p>Scalability: automatic scaling. In this pattern, the bandwidth settings for the endpoint connection do not take effect.</p>
+         * </li>
+         * <li><p>BandwidthLimit: supports settings a bandwidth limit for the endpoint connection. The bandwidth limit is the Bandwidth value.</p>
+         * </li>
+         * </ul>
+         * <blockquote>
+         * <ul>
+         * <li>When the service resource is NLB, TrafficControlMode is set to Scalability by default. You can set it to BandwidthLimit and modify the Bandwidth value to set a bandwidth limit.</li>
+         * <li>When the service resource is CLB, TrafficControlMode supports only BandwidthLimit, which indicates that the service consumer provides a default bandwidth limit for each endpoint.</li>
+         * <li>When the service resource is GWLB, TrafficControlMode supports only Scalability.</li>
+         * </ul>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>BandwidthLimit</p>
          */
         public Builder trafficControlMode(String trafficControlMode) {
             this.putQueryParameter("TrafficControlMode", trafficControlMode);

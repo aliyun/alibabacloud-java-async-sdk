@@ -85,7 +85,22 @@ public class DescribeRegionsRequest extends Request {
         }
 
         /**
-         * ServiceResourceType.
+         * <p>The EPS resource type. The regions supported by PrivateLink vary based on the EPS resource type. You can specify an EPS resource type when you query the regions supported by PrivateLink. Valid values:</p>
+         * <ul>
+         * <li><p><strong>slb</strong> (default): Classic Load Balancer (CLB) for load balancing.</p>
+         * </li>
+         * <li><p><strong>alb</strong>: Application Load Balancer (ALB) for load balancing.</p>
+         * </li>
+         * <li><p><strong>nlb</strong>: Network Load Balancer (NLB) for load balancing.</p>
+         * </li>
+         * <li><p><strong>gwlb</strong>: Gateway Load Balancer (GWLB) for load balancing.</p>
+         * </li>
+         * <li><p><strong>ALL</strong>: All the preceding EPS resource types.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>slb</p>
          */
         public Builder serviceResourceType(String serviceResourceType) {
             this.putQueryParameter("ServiceResourceType", serviceResourceType);

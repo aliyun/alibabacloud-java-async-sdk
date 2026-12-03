@@ -224,10 +224,10 @@ public class CreateVpcEndpointServiceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The protocol. Valid values:</p>
+         * <p>The protocol version. Valid values:</p>
          * <ul>
-         * <li><strong>IPv4</strong></li>
-         * <li><strong>DualStack</strong></li>
+         * <li><strong>IPv4</strong>: IPv4.</li>
+         * <li><strong>DualStack</strong>: dual-stack.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -239,10 +239,10 @@ public class CreateVpcEndpointServiceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the endpoint service automatically accepts endpoint connection requests. Valid values:</p>
+         * <p>Indicates whether the endpoint service is configured to automatically accept endpoint connections. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: The endpoint service automatically accepts endpoint connections.</li>
+         * <li><strong>false</strong>: The endpoint service does not automatically accept endpoint connections.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -254,7 +254,7 @@ public class CreateVpcEndpointServiceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the endpoint service was created.</p>
+         * <p>The time when the endpoint service was created. The time is in the YYYY-MM-DDTHH:mm:ssZ format and displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-01-02T19:11:12Z</p>
@@ -287,10 +287,12 @@ public class CreateVpcEndpointServiceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The service state of the endpoint service. Valid values:</p>
+         * <p>The business status of the endpoint service. Valid values:</p>
          * <ul>
-         * <li><strong>Normal</strong>: The endpoint service runs as expected.</li>
-         * <li><strong>FinancialLocked</strong>: The endpoint service is locked due to overdue payments.</li>
+         * <li><p><strong>Normal</strong>: Normal.</p>
+         * </li>
+         * <li><p><strong>FinancialLocked</strong>: financial lock.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -313,7 +315,7 @@ public class CreateVpcEndpointServiceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The domain name of the endpoint service.</p>
+         * <p>The service domain name of the endpoint service.</p>
          * 
          * <strong>example:</strong>
          * <p>epsrv-hp3vpx8yqxblby3i****.cn-huhehaote.privatelink.aliyuncs.com</p>
@@ -324,7 +326,7 @@ public class CreateVpcEndpointServiceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The endpoint service ID.</p>
+         * <p>The ID of the endpoint service.</p>
          * 
          * <strong>example:</strong>
          * <p>epsrv-hp3vpx8yqxblby3i****</p>
@@ -335,7 +337,7 @@ public class CreateVpcEndpointServiceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the endpoint service.</p>
+         * <p>The service name of the endpoint service.</p>
          * 
          * <strong>example:</strong>
          * <p>com.aliyuncs.privatelink.cn-huhehaote.epsrv-hp3vpx8yqxblby3i****</p>
@@ -346,12 +348,16 @@ public class CreateVpcEndpointServiceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The state of the endpoint service. Valid values:</p>
+         * <p>The endpoint service status. Valid values:</p>
          * <ul>
-         * <li><strong>Creating</strong>: The endpoint service is being created.</li>
-         * <li><strong>Pending</strong>: The endpoint service is being modified.</li>
-         * <li><strong>Active</strong>: The endpoint service is available.</li>
-         * <li><strong>Deleting</strong>: The endpoint service is being deleted.</li>
+         * <li><p><strong>Creating</strong>: being created.</p>
+         * </li>
+         * <li><p><strong>Pending</strong>: being modified.</p>
+         * </li>
+         * <li><p><strong>Active</strong>: available.</p>
+         * </li>
+         * <li><p><strong>Deleting</strong>: being deleted.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -363,10 +369,12 @@ public class CreateVpcEndpointServiceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether IPv6 was enabled for the endpoint service. Valid values:</p>
+         * <p>Indicates whether the endpoint service supports IPv6. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><p><strong>true</strong>: supported.</p>
+         * </li>
+         * <li><p><strong>false</strong>: not supported.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -378,7 +386,7 @@ public class CreateVpcEndpointServiceResponseBody extends TeaModel {
         }
 
         /**
-         * SupportedRegionSet.
+         * <p>The list of regions supported by the endpoint service. Service consumers can create endpoint connections from the regions in this list.</p>
          */
         public Builder supportedRegionSet(java.util.List<SupportedRegionSet> supportedRegionSet) {
             this.supportedRegionSet = supportedRegionSet;
@@ -386,10 +394,10 @@ public class CreateVpcEndpointServiceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the domain name of the nearest endpoint that is associated with the endpoint service is resolved first. Valid values:</p>
+         * <p>Indicates whether zone affinity is supported for the endpoint domain name of the endpoint service. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: supported.</li>
+         * <li><strong>false</strong>: not supported.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -486,7 +494,14 @@ public class CreateVpcEndpointServiceResponseBody extends TeaModel {
             } 
 
             /**
-             * RegionBusinessStatus.
+             * <p>The business status of the region supported by the endpoint service. Valid values:</p>
+             * <ul>
+             * <li><strong>Normal</strong>: Normal.</li>
+             * <li><strong>FinancialLocked</strong>: financial lock.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>Normal</p>
              */
             public Builder regionBusinessStatus(String regionBusinessStatus) {
                 this.regionBusinessStatus = regionBusinessStatus;
@@ -494,7 +509,17 @@ public class CreateVpcEndpointServiceResponseBody extends TeaModel {
             }
 
             /**
-             * RegionServiceStatus.
+             * <p>The status of the region supported by the endpoint service. Valid values:</p>
+             * <ul>
+             * <li><strong>Pending</strong>: being modified.</li>
+             * <li><strong>Available</strong>: available.</li>
+             * <li><strong>Deleting</strong>: being deleted.</li>
+             * <li><strong>Failed</strong>: failed.</li>
+             * <li><strong>Closed</strong>: closed.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>Available</p>
              */
             public Builder regionServiceStatus(String regionServiceStatus) {
                 this.regionServiceStatus = regionServiceStatus;
@@ -502,7 +527,7 @@ public class CreateVpcEndpointServiceResponseBody extends TeaModel {
             }
 
             /**
-             * ServiceRegionId.
+             * <p><strong>[Deprecated]</strong> The region ID supported by the endpoint service. Use SupportedRegionId instead.</p>
              */
             public Builder serviceRegionId(String serviceRegionId) {
                 this.serviceRegionId = serviceRegionId;
@@ -510,7 +535,10 @@ public class CreateVpcEndpointServiceResponseBody extends TeaModel {
             }
 
             /**
-             * SupportedRegionId.
+             * <p>The ID of a region supported by the endpoint service.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou</p>
              */
             public Builder supportedRegionId(String supportedRegionId) {
                 this.supportedRegionId = supportedRegionId;

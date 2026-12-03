@@ -243,10 +243,10 @@ public class ListVpcEndpointServicesRequest extends Request {
         } 
 
         /**
-         * <p>The protocol. Valid values:</p>
+         * <p>The IP version. Valid values:</p>
          * <ul>
-         * <li><strong>IPv4</strong></li>
-         * <li><strong>DualStack</strong></li>
+         * <li><strong>IPv4</strong>: IPv4.</li>
+         * <li><strong>DualStack</strong>: Dual-stack.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -259,10 +259,12 @@ public class ListVpcEndpointServicesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to automatically accept endpoint connection requests. Valid values:</p>
+         * <p>Specifies whether to automatically accept endpoint connections. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong> (default)</li>
+         * <li><p><strong>true</strong>: Automatically accepts endpoint connections.</p>
+         * </li>
+         * <li><p><strong>false</strong>: Does not automatically accept endpoint connections.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -275,7 +277,7 @@ public class ListVpcEndpointServicesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: <strong>1</strong> to <strong>1000</strong>. Default value: <strong>50</strong>.</p>
+         * <p>The number of entries to return on each page. Valid values: <strong>1</strong> to <strong>1000</strong>. Default value: <strong>50</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -287,10 +289,10 @@ public class ListVpcEndpointServicesRequest extends Request {
         }
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>The token for the next query. Valid values:</p>
          * <ul>
-         * <li>If this is your first request and no next requests are to be performed, you do not need to specify this parameter.</li>
-         * <li>If a next request is to be performed, set the parameter to the value of NextToken that is returned from the last call.</li>
+         * <li>If this is the first query or no next query is to be sent, you do not need to specify this parameter.</li>
+         * <li>If a next query is to be sent, set the value to the NextToken value returned from the previous API call.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -304,7 +306,7 @@ public class ListVpcEndpointServicesRequest extends Request {
 
         /**
          * <p>The region ID of the endpoint service.</p>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to obtain the region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -317,7 +319,7 @@ public class ListVpcEndpointServicesRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmy*****</p>
@@ -329,7 +331,7 @@ public class ListVpcEndpointServicesRequest extends Request {
         }
 
         /**
-         * <p>The service resource ID.</p>
+         * <p>The ID of the service resource.</p>
          * 
          * <strong>example:</strong>
          * <p>lb-hp32z1wp5peaoox2q****</p>
@@ -341,10 +343,12 @@ public class ListVpcEndpointServicesRequest extends Request {
         }
 
         /**
-         * <p>The service state of the endpoint service. Valid values:</p>
+         * <p>The business status of the endpoint service. Valid values:</p>
          * <ul>
-         * <li><strong>Normal</strong>: The endpoint service runs as expected.</li>
-         * <li><strong>FinancialLocked</strong>: The endpoint service is locked due to overdue payments.</li>
+         * <li><p><strong>Normal</strong>: Normal.</p>
+         * </li>
+         * <li><p><strong>FinancialLocked</strong>: Locked due to overdue payment.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -357,7 +361,7 @@ public class ListVpcEndpointServicesRequest extends Request {
         }
 
         /**
-         * <p>The endpoint service ID.</p>
+         * <p>The ID of the endpoint service.</p>
          * 
          * <strong>example:</strong>
          * <p>epsrv-hp3vpx8yqxblby3i****</p>
@@ -381,10 +385,16 @@ public class ListVpcEndpointServicesRequest extends Request {
         }
 
         /**
-         * <p>The type of the service resource. Valid values:</p>
+         * <p>The service resource type. Valid values:</p>
          * <ul>
-         * <li><strong>slb</strong>: a Classic Load Balancer (CLB) instance</li>
-         * <li><strong>alb</strong>: an Application Load Balancer (ALB) instance</li>
+         * <li><p><strong>slb</strong>: Classic Load Balancer (CLB) for traditional load balancing.</p>
+         * </li>
+         * <li><p><strong>alb</strong>: Application Load Balancer (ALB) for application load balancing.</p>
+         * </li>
+         * <li><p><strong>nlb</strong>: Network Load Balancer (NLB) for network load balancing.</p>
+         * </li>
+         * <li><p><strong>gwlb</strong>: Gateway Load Balancer (GWLB) for gateway load balancing.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -397,12 +407,16 @@ public class ListVpcEndpointServicesRequest extends Request {
         }
 
         /**
-         * <p>The state of the endpoint service. Valid values:</p>
+         * <p>The status of the endpoint service. Valid values:</p>
          * <ul>
-         * <li><strong>Creating</strong>: The endpoint service is being created.</li>
-         * <li><strong>Pending</strong>: The endpoint service is being modified.</li>
-         * <li><strong>Active</strong>: The endpoint service is available.</li>
-         * <li><strong>Deleting</strong>: The endpoint service is being deleted</li>
+         * <li><p><strong>Creating</strong>: The endpoint service is being created.</p>
+         * </li>
+         * <li><p><strong>Pending</strong>: The endpoint service is being modified.</p>
+         * </li>
+         * <li><p><strong>Active</strong>: The endpoint service is available.</p>
+         * </li>
+         * <li><p><strong>Deleting</strong>: The endpoint service is being deleted.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -415,7 +429,7 @@ public class ListVpcEndpointServicesRequest extends Request {
         }
 
         /**
-         * <p>The tags.</p>
+         * <p>The list of tags.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
@@ -424,10 +438,10 @@ public class ListVpcEndpointServicesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to first resolve the domain name of the nearest endpoint that is associated with the endpoint service. Valid values:</p>
+         * <p>Specifies whether to support zone affinity for the endpoint domain name of the connected service. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong> (default)</li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: Yes.</li>
+         * <li><strong>false</strong>: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -499,8 +513,8 @@ public class ListVpcEndpointServicesRequest extends Request {
             } 
 
             /**
-             * <p>The tag key. You can specify at most 20 tag keys. The tag key cannot be an empty string.</p>
-             * <p>The tag key can be up to 64 characters in length and cannot contain <code>http://</code> or <code>https://</code>. The tag key cannot start with <code>aliyun</code> or <code>acs:</code>.</p>
+             * <p>The tag key of the instance. You can specify up to 20 tag keys. The tag key cannot be an empty string.</p>
+             * <p>The tag key can be up to 64 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>FinanceDept</p>
@@ -511,7 +525,7 @@ public class ListVpcEndpointServicesRequest extends Request {
             }
 
             /**
-             * <p>The tag value. You can specify up to 20 tag values. The tag value can be an empty string.</p>
+             * <p>The tag value of the instance. You can specify up to 20 tag values. The tag value can be an empty string.</p>
              * <p>The tag value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>

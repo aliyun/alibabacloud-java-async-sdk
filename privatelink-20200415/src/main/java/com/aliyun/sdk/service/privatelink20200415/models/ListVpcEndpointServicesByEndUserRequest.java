@@ -173,7 +173,7 @@ public class ListVpcEndpointServicesByEndUserRequest extends Request {
         } 
 
         /**
-         * <p>The number of entries per page. Valid values: <strong>1</strong> to <strong>1000</strong>. Default value: <strong>50</strong>.</p>
+         * <p>The number of entries to return per page. Valid values: <strong>1</strong> to <strong>1000</strong>. Default value: <strong>50</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -185,10 +185,10 @@ public class ListVpcEndpointServicesByEndUserRequest extends Request {
         }
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>The token for the next query. Valid values:</p>
          * <ul>
-         * <li>If this is your first request and no next requests are to be performed, you do not need to specify this parameter.</li>
-         * <li>If a next request is to be performed, set the value to the value of <strong>NextToken</strong> that is returned from the last call.</li>
+         * <li>If this is the first query or no next query is to be sent, leave this parameter empty.</li>
+         * <li>If a next query is to be sent, set this parameter to the <strong>NextToken</strong> value returned from the previous API call.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -201,8 +201,8 @@ public class ListVpcEndpointServicesByEndUserRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the endpoint.</p>
-         * <p>You can call the <a href="~~DescribeRegions~~">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The region ID.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to obtain the region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -215,7 +215,7 @@ public class ListVpcEndpointServicesByEndUserRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmy*****</p>
@@ -227,7 +227,7 @@ public class ListVpcEndpointServicesByEndUserRequest extends Request {
         }
 
         /**
-         * <p>The ID of the endpoint service that you want to query.</p>
+         * <p>The ID of the endpoint service.</p>
          * 
          * <strong>example:</strong>
          * <p>epsrv-hp3vpx8yqxblby3i****</p>
@@ -239,7 +239,7 @@ public class ListVpcEndpointServicesByEndUserRequest extends Request {
         }
 
         /**
-         * <p>The name of the endpoint service that you want to query.</p>
+         * <p>The name of the endpoint service.</p>
          * 
          * <strong>example:</strong>
          * <p>com.aliyuncs.privatelink.cn-huhehaote.epsrv-hp3xdsq46ael67lo****</p>
@@ -251,7 +251,10 @@ public class ListVpcEndpointServicesByEndUserRequest extends Request {
         }
 
         /**
-         * ServiceRegionId.
+         * <p>The ID of the region to which the endpoint service belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-beijing</p>
          */
         public Builder serviceRegionId(String serviceRegionId) {
             this.putQueryParameter("ServiceRegionId", serviceRegionId);
@@ -260,8 +263,11 @@ public class ListVpcEndpointServicesByEndUserRequest extends Request {
         }
 
         /**
-         * <p>The type of the endpoint service.</p>
-         * <p>Set the value to <strong>Interface</strong>. You can specify CLB and ALB instances as service resources for the endpoint service.</p>
+         * <p>The endpoint type. Valid values:</p>
+         * <ul>
+         * <li><strong>Interface</strong>: interface endpoint. You can add Classic Load Balancer (CLB), Application Load Balancer (ALB), and Network Load Balancer (NLB) service resource types.</li>
+         * <li><strong>GatewayLoadBalancer</strong>: Gateway Load Balancer endpoint. You can add Gateway Load Balancer (GWLB) as a service resource.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>Interface</p>
@@ -273,7 +279,7 @@ public class ListVpcEndpointServicesByEndUserRequest extends Request {
         }
 
         /**
-         * <p>The tags.</p>
+         * <p>The list of tags.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
@@ -341,8 +347,8 @@ public class ListVpcEndpointServicesByEndUserRequest extends Request {
             } 
 
             /**
-             * <p>The tag key. You can specify at most 20 tag keys. The tag key cannot be an empty string.</p>
-             * <p>The tag key can be up to 64 characters in length and cannot contain <code>http://</code> or <code>https://</code>. The tag key cannot start with <code>aliyun</code> or <code>acs:</code>.</p>
+             * <p>The tag key of the instance. You can specify up to 20 tag keys. The tag key cannot be an empty string.</p>
+             * <p>The tag key can be up to 64 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>FinanceDept</p>
@@ -353,8 +359,8 @@ public class ListVpcEndpointServicesByEndUserRequest extends Request {
             }
 
             /**
-             * <p>The tag value. You can specify up to 20 tag values. The tag value can be an empty string.</p>
-             * <p>The tag value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * <p>The tag value of the instance. You can specify up to 20 tag values. The tag value can be an empty string.</p>
+             * <p>The tag value can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>FinanceJoshua</p>

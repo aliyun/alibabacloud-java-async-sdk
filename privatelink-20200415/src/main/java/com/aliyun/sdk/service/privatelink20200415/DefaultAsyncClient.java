@@ -30,51 +30,7 @@ public final class DefaultAsyncClient implements AsyncClient {
         this.product = "Privatelink";
         this.version = "2020-04-15";
         this.endpointRule = "regional";
-        this.endpointMap = CommonUtil.buildMap(
-            new TeaPair("cn-beijing", "privatelink.cn-beijing.aliyuncs.com"),
-            new TeaPair("cn-zhengzhou-jva", "privatelink.cn-zhengzhou-jva.aliyuncs.com"),
-            new TeaPair("cn-heyuan", "privatelink.cn-heyuan.aliyuncs.com"),
-            new TeaPair("cn-zhangjiakou", "privatelink.cn-zhangjiakou.aliyuncs.com"),
-            new TeaPair("ap-northeast-2", "privatelink.ap-northeast-2.aliyuncs.com"),
-            new TeaPair("ap-northeast-1", "privatelink.ap-northeast-1.aliyuncs.com"),
-            new TeaPair("ap-southeast-1", "privatelink.ap-southeast-1.aliyuncs.com"),
-            new TeaPair("ap-southeast-2", "privatelink.ap-southeast-2.aliyuncs.com"),
-            new TeaPair("ap-southeast-3", "privatelink.ap-southeast-3.aliyuncs.com"),
-            new TeaPair("ap-southeast-5", "privatelink.ap-southeast-5.aliyuncs.com"),
-            new TeaPair("ap-southeast-6", "privatelink.ap-southeast-6.aliyuncs.com"),
-            new TeaPair("ap-southeast-7", "privatelink.ap-southeast-7.aliyuncs.com"),
-            new TeaPair("ap-southeast-8", "privatelink.ap-southeast-8.aliyuncs.com"),
-            new TeaPair("cn-zhongwei", "privatelink.cn-zhongwei.aliyuncs.com"),
-            new TeaPair("cn-wulanchabu", "privatelink.cn-wulanchabu.aliyuncs.com"),
-            new TeaPair("cn-qingdao", "privatelink.cn-qingdao.aliyuncs.com"),
-            new TeaPair("cn-wuhan-lr", "privatelink.cn-wuhan-lr.aliyuncs.com"),
-            new TeaPair("cn-shanghai", "privatelink.cn-shanghai.aliyuncs.com"),
-            new TeaPair("cn-hongkong", "privatelink.cn-hongkong.aliyuncs.com"),
-            new TeaPair("cn-shenzhen", "privatelink.cn-shenzhen.aliyuncs.com"),
-            new TeaPair("cn-nanjing", "privatelink.cn-nanjing.aliyuncs.com"),
-            new TeaPair("cn-fuzhou", "privatelink.cn-fuzhou.aliyuncs.com"),
-            new TeaPair("cn-chengdu", "privatelink.cn-chengdu.aliyuncs.com"),
-            new TeaPair("cn-guangzhou", "privatelink.cn-guangzhou.aliyuncs.com"),
-            new TeaPair("cn-huhehaote", "privatelink.cn-huhehaote.aliyuncs.com"),
-            new TeaPair("cn-hangzhou", "privatelink.cn-hangzhou.aliyuncs.com"),
-            new TeaPair("us-southeast-1", "privatelink.us-southeast-1.aliyuncs.com"),
-            new TeaPair("eu-west-1", "privatelink.eu-west-1.aliyuncs.com"),
-            new TeaPair("eu-west-2", "privatelink.eu-west-2.aliyuncs.com"),
-            new TeaPair("eu-central-1", "privatelink.eu-central-1.aliyuncs.com"),
-            new TeaPair("us-east-1", "privatelink.us-east-1.aliyuncs.com"),
-            new TeaPair("sa-east-1", "privatelink.sa-east-1.aliyuncs.com"),
-            new TeaPair("us-west-1", "privatelink.us-west-1.aliyuncs.com"),
-            new TeaPair("na-south-1", "privatelink.na-south-1.aliyuncs.com"),
-            new TeaPair("me-east-1", "privatelink.me-east-1.aliyuncs.com"),
-            new TeaPair("ap-south-1", "privatelink.ap-south-1.aliyuncs.com"),
-            new TeaPair("me-central-1", "privatelink.me-central-1.aliyuncs.com"),
-            new TeaPair("cn-shenzhen-finance-1", "privatelink.cn-shenzhen-finance-1.aliyuncs.com"),
-            new TeaPair("cn-beijing-finance-1", "privatelink.cn-beijing-finance-1.aliyuncs.com"),
-            new TeaPair("cn-shanghai-finance-1", "privatelink.cn-shanghai-finance-1.aliyuncs.com"),
-            new TeaPair("cn-wulanchabu-gic-1", "privatelink.cn-wulanchabu-gic-1.aliyuncs.com"),
-            new TeaPair("cn-heyuan-acdr-1", "privatelink.cn-heyuan-acdr-1.aliyuncs.com"),
-            new TeaPair("cn-north-2-gov-1", "privatelink.cn-north-2-gov-1.aliyuncs.com")
-        );
+        this.endpointMap = new java.util.HashMap<>();
         this.REQUEST = TeaRequest.create().setProduct(product).setEndpointRule(endpointRule).setEndpointMap(endpointMap).setVersion(version);
     }
 
@@ -85,9 +41,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  Before you add an account ID to the whitelist of an endpoint service, make sure that the endpoint service is in the <strong>Active</strong> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.</p>
      * <ul>
-     * <li>You cannot repeatedly call the <strong>AddUserToVpcEndpointService</strong> operation to add the ID of an Alibaba Cloud account to the whitelist of an endpoint service within a specified period of time.</li>
+     * <li>Before adding an account to the service whitelist, ensure that the endpoint service is in the <strong>Active</strong> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</li>
+     * <li>The <strong>AddUserToVpcEndpointService</strong> operation does not support concurrent additions of accounts to the service whitelist within the same Alibaba Cloud account.</li>
      * </ul>
      * 
      * @param request the request parameters of AddUserToVpcEndpointService  AddUserToVpcEndpointServiceRequest
@@ -109,11 +65,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  <strong>AddZoneToVpcEndpoint</strong> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> operation to query the state of the zone.
-     *     *   If the zone is in the <strong>Creating</strong> state, the zone is being added.
-     *     *   If the zone is in the Wait state, the zone is added.</p>
      * <ul>
-     * <li>You cannot repeatedly call the <strong>AddZoneToVpcEndpoint</strong> operation to add a zone to an endpoint within a specified period of time.</li>
+     * <li><strong>AddZoneToVpcEndpoint</strong> is an asynchronous operation. After you send a request, the system returns a request ID, but the endpoint zone has not been added yet. The system adds the zone in the background. You can call <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> to query the status of the endpoint zone:<ul>
+     * <li>If the endpoint zone is in the <strong>Creating</strong> state, the endpoint zone is being added.</li>
+     * <li>If you can find the zone in the endpoint, the endpoint zone has been added.</li>
+     * </ul>
+     * </li>
+     * <li><strong>AddZoneToVpcEndpoint</strong> does not support concurrently adding zones to the same endpoint instance.</li>
      * </ul>
      * 
      * @param request the request parameters of AddZoneToVpcEndpoint  AddZoneToVpcEndpointRequest
@@ -135,9 +93,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  Before you add a service resource to an endpoint service, make sure that the endpoint service is in the <strong>Active</strong> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.</p>
      * <ul>
-     * <li>You cannot repeatedly call the <strong>AttachResourceToVpcEndpointService</strong> operation to add a service resource to an endpoint service within a specified period of time.</li>
+     * <li>Before you add a service resource to an endpoint service, make sure that the endpoint service is in the <strong>Active</strong> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</li>
+     * <li>The <strong>AttachResourceToVpcEndpointService</strong> operation does not support concurrently adding service resources to the same endpoint service instance.</li>
      * </ul>
      * 
      * @param request the request parameters of AttachResourceToVpcEndpointService  AttachResourceToVpcEndpointServiceRequest
@@ -159,11 +117,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  <strong>AttachSecurityGroupToVpcEndpoint</strong> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> operation to query the state of the endpoint.
-     *     *   If the endpoint is in the <strong>Pending</strong> state, the endpoint is being associated with the security group.
-     *     *   If the endpoint is in the <strong>Active</strong> state, the endpoint is associated with the security group.</p>
      * <ul>
-     * <li>You cannot repeatedly call the <strong>AttachSecurityGroupToVpcEndpoint</strong> operation to associate an endpoint with a security group within a specified period of time.</li>
+     * <li><strong>AttachSecurityGroupToVpcEndpoint</strong> is an asynchronous operation. After you send a request, the system returns a request ID, but the operation is still being performed in the background. You can call <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> to query the status of the endpoint:<ul>
+     * <li>If the endpoint is in the <strong>Pending</strong> state, the endpoint is being added.</li>
+     * <li>If the endpoint is in the <strong>Active</strong> state, the endpoint is added.</li>
+     * </ul>
+     * </li>
+     * <li><strong>AttachSecurityGroupToVpcEndpoint</strong> does not support concurrently adding the same endpoint instance to a security group.</li>
      * </ul>
      * 
      * @param request the request parameters of AttachSecurityGroupToVpcEndpoint  AttachSecurityGroupToVpcEndpointRequest
@@ -221,7 +181,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p><em>CreateVpcEndpoint</em>* is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183568.html">GetVpcEndpointAttribute</a> operation to check whether the endpoint is created.</p>
+     * <p>The <strong>CreateVpcEndpoint</strong> operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still in progress. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the creation status of the endpoint:</p>
      * <ul>
      * <li>If the endpoint is in the <strong>Creating</strong> state, the endpoint is being created.</li>
      * <li>If the endpoint is in the <strong>Active</strong> state, the endpoint is created.</li>
@@ -246,9 +206,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  Before you create an endpoint service, make sure that you have created a Server Load Balancer (SLB) instance that supports PrivateLink. For more information, see <a href="https://help.aliyun.com/document_detail/174064.html">CreateLoadBalancer</a>.</p>
      * <ul>
-     * <li><strong>CreateVpcEndpointService</strong> is an asynchronous operation. After a request is sent, the system returns a request ID and an instance ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.<ul>
+     * <li>Before you create an endpoint service, make sure that you have created a load balancing resource that supports PrivateLink. For more information, see <a href="https://help.aliyun.com/document_detail/174064.html">Create a load balancer instance</a>.</li>
+     * <li><strong>CreateVpcEndpointService</strong> is an asynchronous operation. After a request is sent, the system returns an instance ID while the endpoint service is being created as a background node. You can invoke <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> to query the creation status of the endpoint service:<ul>
      * <li>If the endpoint service is in the <strong>Creating</strong> state, the endpoint service is being created.</li>
      * <li>If the endpoint service is in the <strong>Active</strong> state, the endpoint service is created.</li>
      * </ul>
@@ -274,11 +234,11 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  Before you delete an endpoint, you must delete the zones that are added to the endpoint.</p>
      * <ul>
-     * <li><strong>DeleteVpcEndpoint</strong> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183568.html">GetVpcEndpointAttribute</a> operation to check whether the endpoint is deleted.<ul>
+     * <li>Before deleting an endpoint, delete the zones that have been added to the endpoint.</li>
+     * <li><strong>DeleteVpcEndpoint</strong> is an asynchronous operation. After you send a request, the system returns a request ID, but the endpoint is not yet deleted. The deletion task continues to run in the background. You can call <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> to query the deletion status of the endpoint:<ul>
      * <li>If the endpoint is in the <strong>Deleting</strong> state, the endpoint is being deleted.</li>
-     * <li>If the endpoint cannot be queried, the endpoint is deleted.</li>
+     * <li>If the specified endpoint cannot be found, the endpoint is deleted.</li>
      * </ul>
      * </li>
      * </ul>
@@ -302,14 +262,14 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  Before you delete an endpoint service, you must disconnect the endpoint from the endpoint service and remove the service resources.</p>
      * <ul>
-     * <li><strong>DeleteVpcEndpointService</strong> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> operation to check whether the endpoint service is deleted.<ul>
+     * <li>Before you delete an endpoint service, disconnect endpoint connections and remove service resources.</li>
+     * <li><strong>DeleteVpcEndpointService</strong> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> to query the deletion status of the endpoint service:<ul>
      * <li>If the endpoint service is in the <strong>Deleting</strong> state, the endpoint service is being deleted.</li>
-     * <li>If the endpoint service cannot be queried, the endpoint service is deleted.</li>
+     * <li>If the endpoint service cannot be found, the endpoint service is deleted.</li>
      * </ul>
      * </li>
-     * <li>You cannot repeatedly call the <strong>DeleteVpcEndpointService</strong> operation to delete an endpoint service that belongs to an Alibaba Cloud account within a specified period of time.</li>
+     * <li><strong>DeleteVpcEndpointService</strong> does not support concurrent deletion of endpoint services within the same Alibaba Cloud account.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteVpcEndpointService  DeleteVpcEndpointServiceRequest
@@ -367,9 +327,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  Before you remove a service resource from an endpoint service, make sure that the endpoint service is in the <strong>Active</strong> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.</p>
      * <ul>
-     * <li>You cannot repeatedly call the <strong>DetachResourceFromVpcEndpointService</strong> operation to remove a service resource from an endpoint service within a specified period of time.</li>
+     * <li>Before you remove a service resource from an endpoint service, make sure that the endpoint service is in the <strong>Active</strong> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</li>
+     * <li>The <strong>DetachResourceFromVpcEndpointService</strong> operation does not support concurrent removal of service resources from the same endpoint service instance.</li>
      * </ul>
      * 
      * @param request the request parameters of DetachResourceFromVpcEndpointService  DetachResourceFromVpcEndpointServiceRequest
@@ -391,11 +351,15 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  <strong>DetachSecurityGroupFromVpcEndpoint</strong> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> to check whether the endpoint is disassociated from the security group.
-     *     *   If the endpoint is in the <strong>Pending</strong> state, the endpoint is being disassociated from the security group.
-     *     *   If you cannot query the endpoint in the security group, the endpoint is disassociated from the security group.</p>
      * <ul>
-     * <li>You cannot repeatedly call the <strong>DetachSecurityGroupFromVpcEndpoint</strong> operation to disassociate an endpoint from a security group within a specified period of time.</li>
+     * <li><p><strong>DetachSecurityGroupFromVpcEndpoint</strong> is an asynchronous operation. After a request is sent, the system returns a request ID, but the endpoint has not yet been removed from the security group. The removal task continues in the background. You can call <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> to query the removal status of the endpoint:</p>
+     * <ul>
+     * <li>If the endpoint is in the <strong>Pending</strong> state, the endpoint is being removed.</li>
+     * <li>If the endpoint cannot be found in the security group, the endpoint has been removed.</li>
+     * </ul>
+     * </li>
+     * <li><p><strong>DetachSecurityGroupFromVpcEndpoint</strong> does not support concurrently removing the same endpoint instance from a security group.</p>
+     * </li>
      * </ul>
      * 
      * @param request the request parameters of DetachSecurityGroupFromVpcEndpoint  DetachSecurityGroupFromVpcEndpointRequest
@@ -417,10 +381,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  <strong>DisableVpcEndpointConnection</strong> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183568.html">GetVpcEndpointAttribute</a> operation to query the state of the endpoint connection.
-     *     *   If the endpoint connection is in the <strong>Disconnecting</strong> state, the endpoint is being disconnected from the endpoint service.
-     *     *   If the endpoint connection is in the <strong>Disconnected</strong> state, the endpoint is disconnected from the endpoint service.</p>
      * <ul>
+     * <li><strong>DisableVpcEndpointConnection</strong> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183568.html">GetVpcEndpointAttribute</a> operation to query the state of the endpoint connection.<ul>
+     * <li>If the endpoint connection is in the <strong>Disconnecting</strong> state, the endpoint is being disconnected from the endpoint service.</li>
+     * <li>If the endpoint connection is in the <strong>Disconnected</strong> state, the endpoint is disconnected from the endpoint service.</li>
+     * </ul>
+     * </li>
      * <li>You cannot repeatedly call the <strong>DisableVpcEndpointConnection</strong> operation to allow an endpoint service to reject a connection request from an endpoint within a specified period of time.</li>
      * </ul>
      * 
@@ -443,14 +409,14 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  You can call this operation only when the state of the endpoint is <strong>Connected</strong> and the state of the zone associated with the endpoint is <strong>Connected</strong> or <strong>Migrated</strong>.</p>
      * <ul>
-     * <li><strong>DisableVpcEndpointZoneConnection</strong> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> operation to query the status of the task.<ul>
-     * <li>If the zone is in the <strong>Disconnecting</strong> state, the task is running.</li>
-     * <li>If the zone is in the <strong>Disconnected</strong> state, the task is successful.</li>
+     * <li>You can call this operation only when the endpoint connection is in the <strong>Connected</strong> state and the endpoint zone is in the <strong>Connected</strong> or <strong>Migrated</strong> state.</li>
+     * <li><strong>DisableVpcEndpointZoneConnection</strong> is an asynchronous operation. After a request is sent, the system returns a request ID, but the disconnection of the endpoint zone connection is not yet complete and the task continues to run in the background. You can call <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> to query the connection status of the endpoint zone:<ul>
+     * <li>If the endpoint zone is in the <strong>Disconnecting</strong> state, the connection is being disconnected.</li>
+     * <li>If the endpoint zone is in the <strong>Disconnected</strong> state, the connection is disconnected.</li>
      * </ul>
      * </li>
-     * <li>You cannot repeatedly call the <strong>DisableVpcEndpointZoneConnection</strong> operation to allow an endpoint service to reject a connection request from the endpoint in the zone within a specified period of time.</li>
+     * <li><strong>DisableVpcEndpointZoneConnection</strong> does not support concurrent disconnection requests for the same endpoint instance in the same zone.</li>
      * </ul>
      * 
      * @param request the request parameters of DisableVpcEndpointZoneConnection  DisableVpcEndpointZoneConnectionRequest
@@ -472,11 +438,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  <strong>EnableVpcEndpointConnection</strong> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183568.html">GetVpcEndpointAttribute</a> operation to query the state of the endpoint connection.
-     *     *   If the state is <strong>Connecting</strong>, the endpoint connection is being established.
-     *     *   If the state is <strong>Connected</strong>, the endpoint connection is established.</p>
      * <ul>
-     * <li>You cannot repeatedly call the <strong>EnableVpcEndpointConnection</strong> operation to allow an endpoint service of an Alibaba Cloud account to accept a connection request from an endpoint within a specified period of time.</li>
+     * <li><strong>EnableVpcEndpointConnection</strong> is an asynchronous operation. After a request is sent, the system returns a request ID, but the endpoint service connection is not yet established and the connection node is still running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/183568.html">GetVpcEndpointAttribute</a> operation to query the endpoint service connection status:<ul>
+     * <li>If the connection is in the <strong>Connecting</strong> state, the endpoint service connection is being established.</li>
+     * <li>If the connection is in the <strong>Connected</strong> state, the endpoint service connection is established.</li>
+     * </ul>
+     * </li>
+     * <li><strong>EnableVpcEndpointConnection</strong> does not support concurrent requests to accept endpoint connections within the same Alibaba Cloud account.</li>
      * </ul>
      * 
      * @param request the request parameters of EnableVpcEndpointConnection  EnableVpcEndpointConnectionRequest
@@ -498,8 +466,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  You can call this operation only when the state of the endpoint is <strong>Connected</strong> and the state of the associated zone is <strong>Disconnected</strong>.</p>
      * <ul>
+     * <li>You can call this operation only when the state of the endpoint is <strong>Connected</strong> and the state of the associated zone is <strong>Disconnected</strong>.</li>
      * <li><strong>EnableVpcEndpointZoneConnection</strong> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> operation to check whether the endpoint service accepts a connection request from the endpoint in the associated zone.<ul>
      * <li>If the zone is in the <strong>Connecting</strong> state, the endpoint service is accepting the connection request from the endpoint.</li>
      * <li>If the zone is in the <strong>Connected</strong> state, the endpoint service has accepted the connection request from the endpoint.</li>
@@ -563,11 +531,11 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  You must specify <strong>ResourceId.N</strong> or <strong>Tag.N</strong> in the request to specify the object that you want to query.</p>
      * <ul>
-     * <li><strong>Tag.N</strong> is a resource tag that consists of a key-value pair (Tag.N.Key and Tag.N.Value). If you specify only <strong>Tag.N.Key</strong>, all tag values that are associated with the specified key are returned. If you specify only <strong>Tag.N.Value</strong>, an error message is returned.</li>
-     * <li>If you specify <strong>Tag.N</strong> and <strong>ResourceId.N</strong> to filter tags, <strong>ResourceId.N</strong> must match all specified key-value pairs.</li>
-     * <li>If you specify multiple key-value pairs, resources that contain these key-value pairs are returned.</li>
+     * <li>Specify at least <strong>ResourceId.N</strong> or <strong>Tag.N</strong> (<strong>Tag.N.Key</strong> and <strong>Tag.N.Value</strong>) in the request to determine the objects to query.</li>
+     * <li><strong>Tag.N</strong> is a tag of a resource and consists of a key-value pair. If you specify only <strong>Tag.N.Key</strong>, all tag values associated with the tag key are returned. If you specify only <strong>Tag.N.Value</strong>, an error is returned.</li>
+     * <li>If you specify both <strong>Tag.N</strong> and <strong>ResourceId.N</strong> to filter tags, <strong>ResourceId.N</strong> must match all specified tag key-value pairs.</li>
+     * <li>If you specify multiple tag key-value pairs, the resources that contain all specified key-value pairs are returned.</li>
      * </ul>
      * 
      * @param request the request parameters of ListTagResources  ListTagResourcesRequest
@@ -732,6 +700,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation is used only to enable PrivateLink for the first time. Before you call this operation, call CheckProductOpen to query the activation status. If Success is true, the service is already enabled and you do not need to call this operation again. If you call this operation for an account that has already enabled the service, the OrderOpend error is returned.</p>
+     * 
      * @param request the request parameters of OpenPrivateLinkService  OpenPrivateLinkServiceRequest
      * @return OpenPrivateLinkServiceResponse
      */
@@ -751,9 +722,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  Before you remove an account ID from the whitelist of an endpoint service, make sure that the endpoint service is in the <strong>Active</strong> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.</p>
      * <ul>
-     * <li>You cannot repeatedly call the <strong>RemoveUserFromVpcEndpointService</strong> operation to remove the ID of an Alibaba Cloud account from the whitelist of an endpoint service within a specified period of time.</li>
+     * <li>Before removing a user from the service whitelist, make sure that the endpoint service is in the <strong>Active</strong> state. You can invoke the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</li>
+     * <li>The <strong>RemoveUserFromVpcEndpointService</strong> operation does not support concurrent requests to remove users from the service whitelist of the same endpoint service.</li>
      * </ul>
      * 
      * @param request the request parameters of RemoveUserFromVpcEndpointService  RemoveUserFromVpcEndpointServiceRequest
@@ -775,10 +746,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  <strong>RemoveZoneFromVpcEndpoint</strong> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> operation to check whether the zone of the endpoint is deleted.
-     *     *   If the zone of the endpoint is in the <strong>Deleting</strong> state, the zone is being deleted.
-     *     *   If the zone cannot be queried, the zone is deleted.</p>
      * <ul>
+     * <li><strong>RemoveZoneFromVpcEndpoint</strong> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> operation to check whether the zone of the endpoint is deleted.<ul>
+     * <li>If the zone of the endpoint is in the <strong>Deleting</strong> state, the zone is being deleted.</li>
+     * <li>If the zone cannot be queried, the zone is deleted.</li>
+     * </ul>
+     * </li>
      * <li>You cannot repeatedly call the <strong>RemoveZoneFromVpcEndpoint</strong> operation to delete a zone of an endpoint within a specified period of time.</li>
      * </ul>
      * 
@@ -842,7 +815,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You cannot repeatedly call the <strong>UpdateVpcEndpointAttribute</strong> operation to modify the attributes of an endpoint that belongs to an Alibaba Cloud account within a specified period of time.</p>
+     * <p>The <strong>UpdateVpcEndpointAttribute</strong> operation does not support concurrent modification of endpoint attributes under the same Alibaba Cloud account.</p>
      * 
      * @param request the request parameters of UpdateVpcEndpointAttribute  UpdateVpcEndpointAttributeRequest
      * @return UpdateVpcEndpointAttributeResponse
@@ -863,7 +836,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You cannot repeatedly call the <strong>UpdateVpcEndpointConnectionAttribute</strong> operation to modify the bandwidth of an endpoint connection that belongs to an Alibaba Cloud account within a specified period of time.</p>
+     * <p>The <strong>UpdateVpcEndpointConnectionAttribute</strong> operation does not support concurrent modifications of the endpoint connection bandwidth within the same Alibaba Cloud account (primary account).</p>
      * 
      * @param request the request parameters of UpdateVpcEndpointConnectionAttribute  UpdateVpcEndpointConnectionAttributeRequest
      * @return UpdateVpcEndpointConnectionAttributeResponse
@@ -884,7 +857,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You cannot repeatedly call the <strong>UpdateVpcEndpointServiceAttribute</strong> operation to modify the attributes of an endpoint service that belongs to an Alibaba Cloud account within a specified period of time.</p>
+     * <ul>
+     * <li>Before you modify the attributes of an endpoint service, make sure that the endpoint service is in the <strong>Active</strong> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</li>
+     * <li>The <strong>UpdateVpcEndpointServiceAttribute</strong> operation does not support concurrent modification of endpoint service attributes within the same Alibaba Cloud account.</li>
+     * </ul>
      * 
      * @param request the request parameters of UpdateVpcEndpointServiceAttribute  UpdateVpcEndpointServiceAttributeRequest
      * @return UpdateVpcEndpointServiceAttributeResponse
@@ -905,7 +881,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You cannot repeatedly call the <strong>UpdateVpcEndpointServiceResourceAttribute</strong> operation to modify the attributes of a service resource that is added to an endpoint service within a specified period of time.</p>
+     * <ul>
+     * <li>Before you modify the properties of a service resource, ensure that the endpoint service is in the <strong>Active</strong> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.</li>
+     * <li>The <strong>UpdateVpcEndpointServiceResourceAttribute</strong> operation does not support concurrent modifications to the properties of service resources that belong to the same endpoint service.</li>
+     * </ul>
      * 
      * @param request the request parameters of UpdateVpcEndpointServiceResourceAttribute  UpdateVpcEndpointServiceResourceAttributeRequest
      * @return UpdateVpcEndpointServiceResourceAttributeResponse

@@ -243,14 +243,14 @@ public class CreateVpcEndpointServiceRequest extends Request {
         } 
 
         /**
-         * <p>The protocol. Valid values:</p>
+         * <p>The protocol version. Valid values:</p>
          * <ul>
-         * <li><strong>IPv4</strong> (default)</li>
-         * <li><strong>DualStack</strong></li>
-         * </ul>
-         * <blockquote>
-         * <p> You can set the protocol to DualStack only for endpoint services whose backend resource type is NLB. An endpoint service supports dual-stack only if its backend resources support dual-stack.</p>
+         * <li><strong>IPv4</strong>: IPv4 (default).</li>
+         * <li><strong>DualStack</strong>: dual-stack.<blockquote>
+         * <p>Only endpoint services whose backend resource type is nlb or gwlb support DualStack. If the endpoint service supports dual-stack, the backend resources must also support dual-stack.</p>
          * </blockquote>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>IPv4</p>
@@ -262,10 +262,12 @@ public class CreateVpcEndpointServiceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to automatically accept endpoint connection requests. Valid values:</p>
+         * <p>Specifies whether to automatically accept endpoint connections. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong> (default)</li>
+         * <li><p><strong>true</strong>: automatically accept endpoint connections.</p>
+         * </li>
+         * <li><p><strong>false</strong> (default): do not automatically accept endpoint connections.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -291,10 +293,12 @@ public class CreateVpcEndpointServiceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to perform only a dry run, without performing the actual request.</p>
+         * <p>Specifies whether to perform only a dry run, without performing the actual request. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</li>
-         * <li><strong>false</strong> (default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.</li>
+         * <li><p><strong>true</strong>: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error code is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</p>
+         * </li>
+         * <li><p><strong>false</strong> (default): performs a dry run and performs the actual request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -309,8 +313,10 @@ public class CreateVpcEndpointServiceRequest extends Request {
         /**
          * <p>The payer. Valid values:</p>
          * <ul>
-         * <li><strong>Endpoint</strong>: service consumer</li>
-         * <li><strong>EndpointService</strong>: service provider</li>
+         * <li><p><strong>Endpoint</strong>: service consumer.</p>
+         * </li>
+         * <li><p><strong>EndpointService</strong>: service provider.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -324,7 +330,7 @@ public class CreateVpcEndpointServiceRequest extends Request {
 
         /**
          * <p>The region ID of the endpoint service.</p>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call <a href="https://help.aliyun.com/document_detail/469325.html">DescribeRegions</a> to query the most recent region list.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -337,7 +343,7 @@ public class CreateVpcEndpointServiceRequest extends Request {
         }
 
         /**
-         * <p>The service resources of the endpoint service. You can create at most 10 resources. After the resource is created, you can continue to add service resources to the endpoint.</p>
+         * <p>The service resources of the endpoint service. You can add up to 10 resources during creation. After creation, you can add more resources to the endpoint service.</p>
          */
         public Builder resource(java.util.List<Resource> resource) {
             this.putQueryParameter("Resource", resource);
@@ -370,14 +376,19 @@ public class CreateVpcEndpointServiceRequest extends Request {
         }
 
         /**
-         * <p>The type of the service resource. Valid values:</p>
+         * <p>The EPS resource type. Valid values:</p>
          * <ul>
-         * <li><strong>slb</strong>: Classic Load Balancer (CLB) instance</li>
-         * <li><strong>alb</strong>: Application Load Balancer (ALB) instance</li>
-         * <li><strong>nlb</strong>: Network Load Balancer (NLB) instance</li>
+         * <li><p><strong>slb</strong>: Classic Load Balancer (CLB).</p>
+         * </li>
+         * <li><p><strong>alb</strong>: Application Load Balancer (ALB).</p>
+         * </li>
+         * <li><p><strong>nlb</strong>: Network Load Balancer (NLB).</p>
+         * </li>
+         * <li><p><strong>gwlb</strong>: Gateway Load Balancer (GWLB).</p>
+         * </li>
          * </ul>
          * <blockquote>
-         * <p> You cannot access TCP/SSL listeners configured for NLB instances.</p>
+         * <p>TCPSSL listeners of NLB are not supported for access.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -390,10 +401,12 @@ public class CreateVpcEndpointServiceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable IPv6 for the endpoint service. Valid values:</p>
+         * <p>Specifies whether the endpoint service supports IPv6. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong> (default)</li>
+         * <li><p><strong>true</strong>: supported.</p>
+         * </li>
+         * <li><p><strong>false</strong> (default): not supported.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -406,7 +419,7 @@ public class CreateVpcEndpointServiceRequest extends Request {
         }
 
         /**
-         * SupportedRegionList.
+         * <p>The list of regions supported by the endpoint service. Service consumers can create endpoint connections from the regions in this list.</p>
          */
         public Builder supportedRegionList(java.util.List<String> supportedRegionList) {
             this.putQueryParameter("SupportedRegionList", supportedRegionList);
@@ -415,7 +428,7 @@ public class CreateVpcEndpointServiceRequest extends Request {
         }
 
         /**
-         * <p>The tags to add to the resource.</p>
+         * <p>The list of tags.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
@@ -424,10 +437,12 @@ public class CreateVpcEndpointServiceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to first resolve the domain name of the nearest endpoint that is associated with the endpoint service. Valid values:</p>
+         * <p>Specifies whether to support zone affinity for the endpoint domain name of the endpoint service. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong> (default)</li>
+         * <li><p><strong>true</strong>: supported.</p>
+         * </li>
+         * <li><p><strong>false</strong> (default): not supported.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -512,7 +527,7 @@ public class CreateVpcEndpointServiceRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the service resource that is added to the endpoint service.</p>
+             * <p>The ID of the service resource to add to the endpoint service.</p>
              * 
              * <strong>example:</strong>
              * <p>lb-hp32z1wp5peaoox2q****</p>
@@ -523,15 +538,17 @@ public class CreateVpcEndpointServiceRequest extends Request {
             }
 
             /**
-             * <p>The type of the service resource that is added to the endpoint service. You can add up to 20 service resources to the endpoint service. Valid values:</p>
+             * <p>The EPS resource type to add to the endpoint service. You can add up to 20 service resources to an endpoint service. Valid values:</p>
              * <ul>
-             * <li><strong>slb</strong>: CLB instance</li>
-             * <li><strong>alb</strong>: ALB instance</li>
-             * <li><strong>nlb</strong>: NLB instance</li>
+             * <li><p><strong>slb</strong>: Classic Load Balancer (CLB).</p>
+             * </li>
+             * <li><p><strong>alb</strong>: Application Load Balancer (ALB).</p>
+             * </li>
+             * <li><p><strong>nlb</strong>: Network Load Balancer (NLB).</p>
+             * </li>
+             * <li><p><strong>gwlb</strong>: Gateway Load Balancer (GWLB).</p>
+             * </li>
              * </ul>
-             * <blockquote>
-             * <p> In regions where PrivateLink is supported, CLB instances deployed in virtual private clouds (VPCs) can serve as the service resources of the endpoint service. You cannot access TCP/SSL listeners configured for NLB instances.</p>
-             * </blockquote>
              * 
              * <strong>example:</strong>
              * <p>slb</p>
@@ -542,7 +559,7 @@ public class CreateVpcEndpointServiceRequest extends Request {
             }
 
             /**
-             * <p>The zone ID of the cluster.</p>
+             * <p>The zone ID.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-huhehaote-a</p>
@@ -612,8 +629,8 @@ public class CreateVpcEndpointServiceRequest extends Request {
             } 
 
             /**
-             * <p>The key of the tag to add to the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.</p>
-             * <p>The tag key can be up to 64 characters in length and cannot contain <code>http://</code> or <code>https://</code>. The tag key cannot start with <code>aliyun</code> or <code>acs:</code>.</p>
+             * <p>The tag key of the instance. You can specify up to 20 tag keys. The tag key cannot be an empty string.</p>
+             * <p>The tag key can be up to 64 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>env</p>
@@ -624,8 +641,8 @@ public class CreateVpcEndpointServiceRequest extends Request {
             }
 
             /**
-             * <p>The value of the tag to add to the resource. You can specify up to 20 tag values. The tag value can be an empty string.</p>
-             * <p>The tag value can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>. The tag value cannot start with <code>aliyun</code> or <code>acs:</code>.</p>
+             * <p>The tag value of the instance. You can specify up to 20 tag values. The tag value can be an empty string.</p>
+             * <p>The tag value can be up to 128 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>prod</p>

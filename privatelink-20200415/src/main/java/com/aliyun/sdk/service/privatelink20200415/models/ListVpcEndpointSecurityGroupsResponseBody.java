@@ -106,7 +106,7 @@ public class ListVpcEndpointSecurityGroupsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of entries returned per page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -117,10 +117,10 @@ public class ListVpcEndpointSecurityGroupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>Indicates whether there is a next query token. Valid values:</p>
          * <ul>
-         * <li>If no value is returned for <strong>NextToken</strong>, no next requests are performed.</li>
-         * <li>If a value is returned for <strong>NextToken</strong>, the value can be used in the next request to retrieve a new page of results.</li>
+         * <li>If <strong>NextToken</strong> is empty, no next query exists.</li>
+         * <li>If <strong>NextToken</strong> is returned, the value indicates the token for the next query.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -143,7 +143,7 @@ public class ListVpcEndpointSecurityGroupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the security groups.</p>
+         * <p>The security group information.</p>
          */
         public Builder securityGroups(java.util.List<SecurityGroups> securityGroups) {
             this.securityGroups = securityGroups;
@@ -220,7 +220,7 @@ public class ListVpcEndpointSecurityGroupsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the security group that is associated with the endpoint.</p>
+             * <p>The ID of the security group associated with the endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-hp33bw6ynvm2yb0e****</p>
@@ -231,11 +231,11 @@ public class ListVpcEndpointSecurityGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The associate status of the security group, valid values:</p>
+             * <p>The association status of the security group. Valid values:</p>
              * <ul>
-             * <li>Attaching: The security group is being attached.</li>
-             * <li>Attached: The security group is attached.</li>
-             * <li>Detaching: The security group is being detached.</li>
+             * <li>Attaching: being associated.</li>
+             * <li>Attached: associated.</li>
+             * <li>Detaching: being disassociated.</li>
              * </ul>
              * 
              * <strong>example:</strong>

@@ -216,7 +216,7 @@ public class UpdateVpcEndpointServiceAttributeRequest extends Request {
         } 
 
         /**
-         * AddSupportedRegionSet.
+         * <p>The list of remote regions to add for the endpoint service.</p>
          */
         public Builder addSupportedRegionSet(java.util.List<String> addSupportedRegionSet) {
             this.putQueryParameter("AddSupportedRegionSet", addSupportedRegionSet);
@@ -225,14 +225,14 @@ public class UpdateVpcEndpointServiceAttributeRequest extends Request {
         }
 
         /**
-         * <p>The protocol. Valid values:</p>
+         * <p>The protocol version. Valid values:</p>
          * <ul>
-         * <li><strong>IPv4</strong></li>
-         * <li><strong>DualStack</strong></li>
-         * </ul>
-         * <blockquote>
-         * <p> You can set the protocol to DualStack only for endpoint services whose backend resource type is NLB.</p>
+         * <li><strong>IPv4</strong>: IPv4.</li>
+         * <li><strong>DualStack</strong>: dual-stack.<blockquote>
+         * <p>Currently, only endpoint services whose backend resource type is NLB or GWLB support setting the IP address protocol to DualStack.</p>
          * </blockquote>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>IPv4</p>
@@ -244,10 +244,12 @@ public class UpdateVpcEndpointServiceAttributeRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to automatically accept endpoint connection requests. Valid values:</p>
+         * <p>Specifies whether to automatically accept endpoint connections. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><p><strong>true</strong>: automatically accepts endpoint connections.</p>
+         * </li>
+         * <li><p><strong>false</strong>: does not automatically accept endpoint connections.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -261,7 +263,7 @@ public class UpdateVpcEndpointServiceAttributeRequest extends Request {
 
         /**
          * <p>The client token that is used to ensure the idempotence of the request.</p>
-         * <p>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.</p>
+         * <p>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The <strong>ClientToken</strong> parameter supports only ASCII characters.</p>
          * 
          * <strong>example:</strong>
          * <p>0c593ea1-3bea-11e9-b96b-88e9fe637760</p>
@@ -273,14 +275,14 @@ public class UpdateVpcEndpointServiceAttributeRequest extends Request {
         }
 
         /**
-         * <p>The default maximum bandwidth of the endpoint connection. Unit: Mbit/s. Default value: <strong>3072</strong>.</p>
+         * <p>The default bandwidth limit. Default value: <strong>3072</strong>. Unit: Mbit/s.</p>
          * <p>Valid values: <strong>100</strong> to <strong>10240</strong>.</p>
          * <blockquote>
-         * <p> You can specify this parameter only if you specify Classic Load Balancer (CLB) instances or Application Load Balancer (ALB) instances as service resources.</p>
+         * <p>Settings for the default bandwidth limit are supported when the service resource is a Classic Load Balancer (CLB) instance or an Application Load Balancer (ALB) instance. When the service resource is a Network Load Balancer (NLB) instance, the connection bandwidth cannot be configured.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>200</p>
+         * <p>3072</p>
          */
         public Builder connectBandwidth(Integer connectBandwidth) {
             this.putQueryParameter("ConnectBandwidth", connectBandwidth);
@@ -289,7 +291,7 @@ public class UpdateVpcEndpointServiceAttributeRequest extends Request {
         }
 
         /**
-         * DeleteSupportedRegionSet.
+         * <p>The list of remote regions to remove from the endpoint service.</p>
          */
         public Builder deleteSupportedRegionSet(java.util.List<String> deleteSupportedRegionSet) {
             this.putQueryParameter("DeleteSupportedRegionSet", deleteSupportedRegionSet);
@@ -300,8 +302,10 @@ public class UpdateVpcEndpointServiceAttributeRequest extends Request {
         /**
          * <p>Specifies whether to perform only a dry run, without performing the actual request. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</li>
-         * <li><strong>false</strong> (default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.</li>
+         * <li><p><strong>true</strong>: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error code is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</p>
+         * </li>
+         * <li><p><strong>false</strong> (default): performs a dry run and performs the actual request. If the request passes the dry run, an HTTP 2xx status code is returned and the resource attributes are modified.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -340,7 +344,7 @@ public class UpdateVpcEndpointServiceAttributeRequest extends Request {
         }
 
         /**
-         * <p>The endpoint service ID.</p>
+         * <p>The ID of the endpoint service.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -353,10 +357,12 @@ public class UpdateVpcEndpointServiceAttributeRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable IPv6. Valid values:</p>
+         * <p>Specifies whether the endpoint service supports IPv6. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong> (default)</li>
+         * <li><p><strong>true</strong>: yes.</p>
+         * </li>
+         * <li><p><strong>false</strong> (default): no.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -369,10 +375,10 @@ public class UpdateVpcEndpointServiceAttributeRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to first resolve the domain name of the nearest endpoint that is associated with the endpoint service. Valid values:</p>
+         * <p>Specifies whether to resolve the domain name of the endpoint that is connected to the endpoint service to the nearest access point. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong> (default)</li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong> (default): yes.</li>
+         * <li><strong>false</strong>: no.</li>
          * </ul>
          * 
          * <strong>example:</strong>

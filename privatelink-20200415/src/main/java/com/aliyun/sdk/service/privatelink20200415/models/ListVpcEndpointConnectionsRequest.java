@@ -202,15 +202,22 @@ public class ListVpcEndpointConnectionsRequest extends Request {
         } 
 
         /**
-         * <p>The state of the endpoint connection. Valid values:</p>
+         * <p>The endpoint connection status. Valid values:</p>
          * <ul>
-         * <li><strong>Pending</strong>: The endpoint connection is being modified.</li>
-         * <li><strong>Connecting</strong>: The endpoint connection is being established.</li>
-         * <li><strong>Connected</strong>: The endpoint connection is established.</li>
-         * <li><strong>Disconnecting</strong>: The endpoint is being disconnected from the endpoint service.</li>
-         * <li><strong>Disconnected</strong>: The endpoint is disconnected from the endpoint service.</li>
-         * <li><strong>Deleting</strong>: The connection is being deleted.</li>
-         * <li><strong>ServiceDeleted</strong>: The corresponding endpoint service has been deleted.</li>
+         * <li><p><strong>Pending</strong>: Being modified.</p>
+         * </li>
+         * <li><p><strong>Connecting</strong>: Connecting.</p>
+         * </li>
+         * <li><p><strong>Connected</strong>: Connected.</p>
+         * </li>
+         * <li><p><strong>Disconnecting</strong>: Disconnecting.</p>
+         * </li>
+         * <li><p><strong>Disconnected</strong>: Disconnected.</p>
+         * </li>
+         * <li><p><strong>Deleting</strong>: Being deleted.</p>
+         * </li>
+         * <li><p><strong>ServiceDeleted</strong>: The corresponding endpoint service has been deleted.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -235,7 +242,7 @@ public class ListVpcEndpointConnectionsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Alibaba Cloud account to which the endpoint belongs.</p>
+         * <p>The ID of the account to which the endpoint belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>25346073170691****</p>
@@ -247,7 +254,7 @@ public class ListVpcEndpointConnectionsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the endpoint elastic network interface (ENI).</p>
+         * <p>The endpoint elastic network interface (ENI) ID.</p>
          * 
          * <strong>example:</strong>
          * <p>eni-hp32lk0pyv6o94hs****</p>
@@ -259,7 +266,7 @@ public class ListVpcEndpointConnectionsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page. Valid values: <strong>1</strong> to <strong>50</strong>. Default value: <strong>50</strong>.</p>
+         * <p>The number of entries per page. Valid values: <strong>1</strong> to <strong>1000</strong>. Default value: <strong>50</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -271,10 +278,10 @@ public class ListVpcEndpointConnectionsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>Specifies whether to include a token for the next query. Valid values:</p>
          * <ul>
-         * <li>If this is your first request and no next requests are to be performed, you do not need to specify this parameter.</li>
-         * <li>If a next request is to be performed, set the value to the value of <strong>NextToken</strong> that is returned from the last call.</li>
+         * <li>Leave this parameter empty for the first query or if no next query exists.</li>
+         * <li>If a next query exists, set this parameter to the NextToken value returned by the previous API call.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -287,8 +294,8 @@ public class ListVpcEndpointConnectionsRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the endpoint connection.</p>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The region ID of the endpoint connections to query.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to obtain the region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -301,7 +308,7 @@ public class ListVpcEndpointConnectionsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the replaced service resource in smooth migration scenarios.</p>
+         * <p>The ID of the service resource that is replaced in a smooth migration of EPS resource scenario.</p>
          * 
          * <strong>example:</strong>
          * <p>lb-hp32z1wp5peaoox2q****</p>
@@ -313,7 +320,7 @@ public class ListVpcEndpointConnectionsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group to which the endpoint belongs.</p>
+         * <p>The resource group ID of the endpoint to query.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmy*****</p>

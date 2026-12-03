@@ -106,7 +106,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The information about the endpoints.</p>
+         * <p>The endpoint information.</p>
          */
         public Builder endpoints(java.util.List<Endpoints> endpoints) {
             this.endpoints = endpoints;
@@ -114,7 +114,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries returned on each page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -125,10 +125,10 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>The pagination token for the next query. Valid values:</p>
          * <ul>
-         * <li>If this is your first request and no next requests are to be performed, you do not need to specify this parameter.</li>
-         * <li>If a next request is to be performed, set the parameter to the value of <strong>NextToken</strong> that is returned from the last call.</li>
+         * <li>If <strong>NextToken</strong> is empty, no subsequent query is required.</li>
+         * <li>If <strong>NextToken</strong> is returned, the value indicates the token for the next query.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -140,7 +140,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>0ED8D006-F706-4D23-88ED-E11ED28DCAC0</p>
@@ -151,7 +151,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>12</p>
@@ -220,7 +220,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The key of the tag added to the resource.</p>
+             * <p>The tag key of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>FinanceDept</p>
@@ -231,7 +231,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the tag added to the resource.</p>
+             * <p>The tag value of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>FinanceJoshua</p>
@@ -574,10 +574,10 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The protocol. Valid values:</p>
+             * <p>The IP version. Valid values:</p>
              * <ul>
-             * <li><strong>IPv4</strong></li>
-             * <li><strong>DualStack</strong></li>
+             * <li><strong>IPv4</strong>: IPv4.</li>
+             * <li><strong>DualStack</strong>: dual-stack.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -589,7 +589,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The bandwidth of the endpoint connection. Unit: Mbit/s.</p>
+             * <p>The connection bandwidth of the endpoint. Unit: Mbit/s.</p>
              * 
              * <strong>example:</strong>
              * <p>1024</p>
@@ -600,15 +600,22 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The state of the endpoint connection. Valid values:</p>
+             * <p>Endpoint connection status of the endpoint. Valid values:</p>
              * <ul>
-             * <li><strong>Pending</strong>: The endpoint connection is being modified.</li>
-             * <li><strong>Connecting</strong>: The endpoint connection is being established.</li>
-             * <li><strong>Connected</strong>: The endpoint connection is established.</li>
-             * <li><strong>Disconnecting</strong>: The endpoint is being disconnected from the endpoint service.</li>
-             * <li><strong>Disconnected</strong>: The endpoint is disconnected from the endpoint service.</li>
-             * <li><strong>Deleting</strong>: The endpoint connection is being deleted.</li>
-             * <li><strong>ServiceDeleted</strong>: The corresponding service is deleted.</li>
+             * <li><p><strong>Pending</strong>: Endpoint connection is being modified.</p>
+             * </li>
+             * <li><p><strong>Connecting</strong>: The endpoint is being connected.</p>
+             * </li>
+             * <li><p><strong>Connected</strong>: The endpoint is connected.</p>
+             * </li>
+             * <li><p><strong>Disconnecting</strong>: The endpoint is being disconnected.</p>
+             * </li>
+             * <li><p><strong>Disconnected</strong>: The endpoint is disconnected.</p>
+             * </li>
+             * <li><p><strong>Deleting</strong>: Endpoint connection is being deleted.</p>
+             * </li>
+             * <li><p><strong>ServiceDeleted</strong>: The endpoint service corresponding to the endpoint is deleted.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -620,7 +627,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the endpoint was created.</p>
+             * <p>The time when the endpoint was created. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-09-24T18:00:07Z</p>
@@ -631,7 +638,10 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * CrossRegionBandwidth.
+             * <p>The cross-region bandwidth of the endpoint. Unit: Mbit/s.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1000</p>
              */
             public Builder crossRegionBandwidth(Integer crossRegionBandwidth) {
                 this.crossRegionBandwidth = crossRegionBandwidth;
@@ -639,10 +649,12 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The service state of the endpoint. Valid values:</p>
+             * <p>The business status of the endpoint. Valid values:</p>
              * <ul>
-             * <li><strong>Normal</strong>: The endpoint runs as expected.</li>
-             * <li><strong>FinancialLocked</strong>: The endpoint is locked due to overdue payments.</li>
+             * <li><p><strong>Normal</strong>: normal.</p>
+             * </li>
+             * <li><p><strong>FinancialLocked</strong>: financial lock due to overdue payment.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -698,12 +710,16 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The state of the endpoint. Valid values:</p>
+             * <p>The endpoint status. Valid values:</p>
              * <ul>
-             * <li><strong>Creating</strong>: The endpoint is being created.</li>
-             * <li><strong>Active</strong>: The endpoint is available.</li>
-             * <li><strong>Pending</strong>: The endpoint is being modified.</li>
-             * <li><strong>Deleting</strong>: The endpoint is being deleted.</li>
+             * <li><p><strong>Creating</strong>: The endpoint is being created.</p>
+             * </li>
+             * <li><p><strong>Active</strong>: The endpoint is available.</p>
+             * </li>
+             * <li><p><strong>Pending</strong>: The endpoint is being modified.</p>
+             * </li>
+             * <li><p><strong>Deleting</strong>: The endpoint is being deleted.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -715,10 +731,14 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the endpoint. Valid values:</p>
+             * <p>The endpoint type. Valid values:</p>
              * <ul>
-             * <li><strong>Interface</strong>: interface endpoint</li>
-             * <li><strong>Reverse</strong>: reverse endpoint</li>
+             * <li><p><strong>Interface</strong>: interface endpoint.</p>
+             * </li>
+             * <li><p><strong>Reverse</strong>: reverse endpoint.</p>
+             * </li>
+             * <li><p><strong>GatewayLoadBalancer</strong>: Gateway Load Balancer (GWLB) endpoint.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -730,7 +750,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Resource Access Management (RAM) policy. For more information about policy definitions, see <a href="https://help.aliyun.com/document_detail/93738.html">Policy elements</a>.</p>
+             * <p>The RAM access policy. For more information about access policy definitions, see <a href="https://help.aliyun.com/document_detail/93738.html">Access policy elements</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>{\n  &quot;Version&quot;: &quot;1&quot;,\n  &quot;Statement&quot;: [\n    {\n      &quot;Effect&quot;: &quot;Allow&quot;,\n      &quot;Action&quot;: &quot;<em>&quot;,\n      &quot;Principal&quot;: &quot;</em>&quot;,\n      &quot;Resource&quot;: &quot;*&quot;\n    }\n  ]\n}</p>
@@ -741,7 +761,13 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * ProtectedEnabled.
+             * <p>Specifies whether to enable managed protection, which takes effect for STS calls. Valid values:</p>
+             * <ul>
+             * <li><p><strong>true</strong>: enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.</p>
+             * </li>
+             * <li><p><strong>false</strong>: disabled.</p>
+             * </li>
+             * </ul>
              */
             public Builder protectedEnabled(Boolean protectedEnabled) {
                 this.protectedEnabled = protectedEnabled;
@@ -760,7 +786,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the resource group.</p>
+             * <p>The resource instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -771,10 +797,12 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the endpoint and the endpoint service belong to the same Alibaba Cloud account. Valid values:</p>
+             * <p>Specifies whether the endpoint and the endpoint service belong to the same account. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
+             * <li><p><strong>true</strong>: yes.</p>
+             * </li>
+             * <li><p><strong>false</strong>: no.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -786,7 +814,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the endpoint service that is associated with the endpoint.</p>
+             * <p>The ID of the endpoint service associated with the endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p>epsrv-hp3vpx8yqxblby3i****</p>
@@ -797,7 +825,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the endpoint service that is associated with the endpoint.</p>
+             * <p>The name of the endpoint service associated with the endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p>com.aliyuncs.privatelink.cn-huhehaote.epsrv-hp3xdsq46ael67lo****</p>
@@ -808,7 +836,10 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * ServiceRegionId.
+             * <p>The region ID of the endpoint service associated with the endpoint.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-huhehaote</p>
              */
             public Builder serviceRegionId(String serviceRegionId) {
                 this.serviceRegionId = serviceRegionId;
@@ -816,7 +847,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tags added to the resource.</p>
+             * <p>The list of tags.</p>
              */
             public Builder tags(java.util.List<Tags> tags) {
                 this.tags = tags;
@@ -824,7 +855,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the virtual private cloud (VPC) to which the endpoint belongs.</p>
+             * <p>The VPC to which the endpoint belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-hp356stwkxg3fn2xe****</p>
@@ -835,10 +866,12 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the domain name of the nearest endpoint that is associated with the endpoint service is resolved first. Valid values:</p>
+             * <p>Specifies whether nearest access resolution is supported for the endpoint domain name of the connected service. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
+             * <li><p><strong>true</strong>: yes.</p>
+             * </li>
+             * <li><p><strong>false</strong>: no.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
