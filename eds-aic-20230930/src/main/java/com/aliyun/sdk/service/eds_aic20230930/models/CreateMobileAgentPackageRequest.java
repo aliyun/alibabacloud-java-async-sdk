@@ -42,12 +42,20 @@ public class CreateMobileAgentPackageRequest extends Request {
     private String channelCookie;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("CloudPhoneType")
+    private String cloudPhoneType;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("CreditAmount")
     private String creditAmount;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("CreditConfig")
     private String creditConfig;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DisplayConfig")
+    private DisplayConfig displayConfig;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ImageId")
@@ -85,6 +93,10 @@ public class CreateMobileAgentPackageRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Tag")
     private java.util.List<Tag> tag;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ZoneId")
+    private String zoneId;
+
     private CreateMobileAgentPackageRequest(Builder builder) {
         super(builder);
         this.amount = builder.amount;
@@ -93,8 +105,10 @@ public class CreateMobileAgentPackageRequest extends Request {
         this.bandwidthPackageId = builder.bandwidthPackageId;
         this.bizRegionId = builder.bizRegionId;
         this.channelCookie = builder.channelCookie;
+        this.cloudPhoneType = builder.cloudPhoneType;
         this.creditAmount = builder.creditAmount;
         this.creditConfig = builder.creditConfig;
+        this.displayConfig = builder.displayConfig;
         this.imageId = builder.imageId;
         this.instanceName = builder.instanceName;
         this.mobileAgentPackageSpec = builder.mobileAgentPackageSpec;
@@ -104,6 +118,7 @@ public class CreateMobileAgentPackageRequest extends Request {
         this.periodUnit = builder.periodUnit;
         this.promotionId = builder.promotionId;
         this.tag = builder.tag;
+        this.zoneId = builder.zoneId;
     }
 
     public static Builder builder() {
@@ -162,6 +177,13 @@ public class CreateMobileAgentPackageRequest extends Request {
     }
 
     /**
+     * @return cloudPhoneType
+     */
+    public String getCloudPhoneType() {
+        return this.cloudPhoneType;
+    }
+
+    /**
      * @return creditAmount
      */
     public String getCreditAmount() {
@@ -173,6 +195,13 @@ public class CreateMobileAgentPackageRequest extends Request {
      */
     public String getCreditConfig() {
         return this.creditConfig;
+    }
+
+    /**
+     * @return displayConfig
+     */
+    public DisplayConfig getDisplayConfig() {
+        return this.displayConfig;
     }
 
     /**
@@ -238,6 +267,13 @@ public class CreateMobileAgentPackageRequest extends Request {
         return this.tag;
     }
 
+    /**
+     * @return zoneId
+     */
+    public String getZoneId() {
+        return this.zoneId;
+    }
+
     public static final class Builder extends Request.Builder<CreateMobileAgentPackageRequest, Builder> {
         private String amount; 
         private Boolean autoPay; 
@@ -245,8 +281,10 @@ public class CreateMobileAgentPackageRequest extends Request {
         private String bandwidthPackageId; 
         private String bizRegionId; 
         private String channelCookie; 
+        private String cloudPhoneType; 
         private String creditAmount; 
         private String creditConfig; 
+        private DisplayConfig displayConfig; 
         private String imageId; 
         private String instanceName; 
         private String mobileAgentPackageSpec; 
@@ -256,6 +294,7 @@ public class CreateMobileAgentPackageRequest extends Request {
         private String periodUnit; 
         private String promotionId; 
         private java.util.List<Tag> tag; 
+        private String zoneId; 
 
         private Builder() {
             super();
@@ -269,8 +308,10 @@ public class CreateMobileAgentPackageRequest extends Request {
             this.bandwidthPackageId = request.bandwidthPackageId;
             this.bizRegionId = request.bizRegionId;
             this.channelCookie = request.channelCookie;
+            this.cloudPhoneType = request.cloudPhoneType;
             this.creditAmount = request.creditAmount;
             this.creditConfig = request.creditConfig;
+            this.displayConfig = request.displayConfig;
             this.imageId = request.imageId;
             this.instanceName = request.instanceName;
             this.mobileAgentPackageSpec = request.mobileAgentPackageSpec;
@@ -280,10 +321,11 @@ public class CreateMobileAgentPackageRequest extends Request {
             this.periodUnit = request.periodUnit;
             this.promotionId = request.promotionId;
             this.tag = request.tag;
+            this.zoneId = request.zoneId;
         } 
 
         /**
-         * <p>The number of resource plans.</p>
+         * <p>The number of packages.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -297,11 +339,11 @@ public class CreateMobileAgentPackageRequest extends Request {
         /**
          * <p>Specifies whether to enable automatic payment. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Automatic payment. You must ensure that your account balance is sufficient.</li>
-         * <li><strong>false</strong> (default): Generates an order without deducting fees.</li>
+         * <li><strong>true</strong>: enables automatic payment. Make sure that your account balance is sufficient.</li>
+         * <li><strong>false</strong> (default): generates an order without deducting the fee.</li>
          * </ul>
          * <blockquote>
-         * <p>If your payment method has an insufficient balance, you can set this parameter to false. An unpaid order will be generated, and you can log on to the WUYING Cloud Phone console to pay the order.</p>
+         * <p>If your payment method has an insufficient balance, you can set this parameter to false. An unpaid order is generated, and you can log on to the WUYING Cloud Phone console to complete the payment.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -316,8 +358,8 @@ public class CreateMobileAgentPackageRequest extends Request {
         /**
          * <p>Specifies whether to enable auto-renewal for the instance. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong> (default): No.</li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong> (default): no.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -330,7 +372,7 @@ public class CreateMobileAgentPackageRequest extends Request {
         }
 
         /**
-         * <p>The bandwidth package ID, which is used to associate an existing bandwidth package when creating an instance. The value must be prefixed with np- and followed by lowercase letters and digits. The bandwidth package must be an AI premium bandwidth package (CBWP_ECD) that belongs to the current account. If this parameter is left empty, the default bandwidth package allocation logic applies.</p>
+         * <p>The bandwidth plan ID.</p>
          * 
          * <strong>example:</strong>
          * <p>np-791ncq8qcuoop9hta</p>
@@ -342,7 +384,7 @@ public class CreateMobileAgentPackageRequest extends Request {
         }
 
         /**
-         * <p>The region where the instance resides. Only cn-hangzhou is supported.</p>
+         * <p>The region where the instance is deployed. Only cn-hangzhou is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -359,6 +401,18 @@ public class CreateMobileAgentPackageRequest extends Request {
         public Builder channelCookie(String channelCookie) {
             this.putQueryParameter("ChannelCookie", channelCookie);
             this.channelCookie = channelCookie;
+            return this;
+        }
+
+        /**
+         * <p>The order channel type, which is used to identify the actual product purchased in this package. The value is case-sensitive. Valid values: MobileAgent (default, uses the original order pipeline for MobileAgent packages) and CloudPhone (uses the traditional cloud phone instance group order pipeline, where aic-manager completes the order and provisioning). If an empty string or any other value is passed, a parameter error is returned instead of silently falling back to the default value.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CloudPhone</p>
+         */
+        public Builder cloudPhoneType(String cloudPhoneType) {
+            this.putQueryParameter("CloudPhoneType", cloudPhoneType);
+            this.cloudPhoneType = cloudPhoneType;
             return this;
         }
 
@@ -387,6 +441,16 @@ public class CreateMobileAgentPackageRequest extends Request {
         }
 
         /**
+         * <p>The custom display configuration. This parameter is optional. If this parameter is not specified, the existing default display configuration is used. ResolutionWidth and ResolutionHeight must be specified in pairs. If only one of them is specified, InvalidDisplayConfig is returned. Dpi is supported only for the matrix (CPS) form. The instance group (VM) form does not support display density. If Dpi is specified for the VM form, InvalidDpi is returned, and the display density for this form is derived from the resolution.</p>
+         */
+        public Builder displayConfig(DisplayConfig displayConfig) {
+            String displayConfigShrink = shrink(displayConfig, "DisplayConfig", "json");
+            this.putQueryParameter("DisplayConfig", displayConfigShrink);
+            this.displayConfig = displayConfig;
+            return this;
+        }
+
+        /**
          * <p>The image ID.</p>
          * 
          * <strong>example:</strong>
@@ -411,7 +475,7 @@ public class CreateMobileAgentPackageRequest extends Request {
         }
 
         /**
-         * <p>The specification of the resource plan.</p>
+         * <p>The specification of the package.</p>
          * 
          * <strong>example:</strong>
          * <p>advanced</p>
@@ -458,8 +522,8 @@ public class CreateMobileAgentPackageRequest extends Request {
         /**
          * <p>The unit of the subscription duration. Valid values:</p>
          * <ul>
-         * <li><strong>Month</strong>: Months.</li>
-         * <li><strong>Year</strong>: Years.</li>
+         * <li><strong>Month</strong>: month.</li>
+         * <li><strong>Year</strong>: year.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -472,7 +536,7 @@ public class CreateMobileAgentPackageRequest extends Request {
         }
 
         /**
-         * <p>The promotion ID.</p>
+         * <p>The ID of the promotion.</p>
          * 
          * <strong>example:</strong>
          * <p>50003308011****</p>
@@ -484,11 +548,23 @@ public class CreateMobileAgentPackageRequest extends Request {
         }
 
         /**
-         * <p>The tags.</p>
+         * <p>The tag.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
             this.tag = tag;
+            return this;
+        }
+
+        /**
+         * <p>The zone ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou-b</p>
+         */
+        public Builder zoneId(String zoneId) {
+            this.putQueryParameter("ZoneId", zoneId);
+            this.zoneId = zoneId;
             return this;
         }
 
@@ -499,6 +575,111 @@ public class CreateMobileAgentPackageRequest extends Request {
 
     } 
 
+    /**
+     * 
+     * {@link CreateMobileAgentPackageRequest} extends {@link TeaModel}
+     *
+     * <p>CreateMobileAgentPackageRequest</p>
+     */
+    public static class DisplayConfig extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Dpi")
+        private Integer dpi;
+
+        @com.aliyun.core.annotation.NameInMap("ResolutionHeight")
+        private Integer resolutionHeight;
+
+        @com.aliyun.core.annotation.NameInMap("ResolutionWidth")
+        private Integer resolutionWidth;
+
+        private DisplayConfig(Builder builder) {
+            this.dpi = builder.dpi;
+            this.resolutionHeight = builder.resolutionHeight;
+            this.resolutionWidth = builder.resolutionWidth;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static DisplayConfig create() {
+            return builder().build();
+        }
+
+        /**
+         * @return dpi
+         */
+        public Integer getDpi() {
+            return this.dpi;
+        }
+
+        /**
+         * @return resolutionHeight
+         */
+        public Integer getResolutionHeight() {
+            return this.resolutionHeight;
+        }
+
+        /**
+         * @return resolutionWidth
+         */
+        public Integer getResolutionWidth() {
+            return this.resolutionWidth;
+        }
+
+        public static final class Builder {
+            private Integer dpi; 
+            private Integer resolutionHeight; 
+            private Integer resolutionWidth; 
+
+            private Builder() {
+            } 
+
+            private Builder(DisplayConfig model) {
+                this.dpi = model.dpi;
+                this.resolutionHeight = model.resolutionHeight;
+                this.resolutionWidth = model.resolutionWidth;
+            } 
+
+            /**
+             * <p>The display density, in dpi. Valid values: 120 to 600. The value must be an integer. This parameter is supported only for the matrix (CPS) form. If this parameter is specified for the instance group (VM) form, InvalidDpi is returned and no order is generated. The display density for the VM form is derived from the resolution.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>480</p>
+             */
+            public Builder dpi(Integer dpi) {
+                this.dpi = dpi;
+                return this;
+            }
+
+            /**
+             * <p>The resolution height, in pixels. The value must be an even number. The valid value range varies by fulfillment form: 300 to 3000 for the instance group (VM) form, and 480 to 2640 for the matrix (CPS) form. This parameter must be specified together with ResolutionWidth. The width and height are validated separately. There are no restrictions on the aspect ratio or the size relationship between width and height.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1920</p>
+             */
+            public Builder resolutionHeight(Integer resolutionHeight) {
+                this.resolutionHeight = resolutionHeight;
+                return this;
+            }
+
+            /**
+             * <p>The resolution width, in pixels. The value must be an even number. The valid value range varies by fulfillment form: 300 to 3000 for the instance group (VM) form, and 480 to 2640 for the matrix (CPS) form. This parameter must be specified together with ResolutionHeight. If only one of them is specified, InvalidDisplayConfig is returned. If the value exceeds the valid range for the corresponding form, InvalidDisplayConfig is also returned and no order is generated.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1080</p>
+             */
+            public Builder resolutionWidth(Integer resolutionWidth) {
+                this.resolutionWidth = resolutionWidth;
+                return this;
+            }
+
+            public DisplayConfig build() {
+                return new DisplayConfig(this);
+            } 
+
+        } 
+
+    }
     /**
      * 
      * {@link CreateMobileAgentPackageRequest} extends {@link TeaModel}

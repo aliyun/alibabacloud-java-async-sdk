@@ -115,7 +115,7 @@ public class BackupFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>6C8439B9-7DBF-57F4-92AE-55A9B9D3****</p>
@@ -126,7 +126,7 @@ public class BackupFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the batch task.</p>
+         * <p>The batch task ID.</p>
          * 
          * <strong>example:</strong>
          * <p>t-14xwibw7pyrjd****</p>
@@ -221,7 +221,7 @@ public class BackupFileResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The Cloud Phone instance ID.</p>
+             * <p>The cloud phone instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>acp-34pqe4r0kd9kn****</p>
@@ -232,7 +232,7 @@ public class BackupFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the backup file.</p>
+             * <p>The backup file ID.</p>
              * 
              * <strong>example:</strong>
              * <p>bf-b0qbg3pbpjkn7****</p>
@@ -254,7 +254,7 @@ public class BackupFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the task.</p>
+             * <p>The task ID.</p>
              * 
              * <strong>example:</strong>
              * <p>t-22ex666a653gq****</p>

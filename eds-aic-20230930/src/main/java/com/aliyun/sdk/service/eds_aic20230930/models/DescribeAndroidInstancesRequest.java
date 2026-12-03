@@ -109,6 +109,10 @@ public class DescribeAndroidInstancesRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Tag")
     private java.util.List<Tag> tag;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ZoneId")
+    private String zoneId;
+
     private DescribeAndroidInstancesRequest(Builder builder) {
         super(builder);
         this.androidInstanceIds = builder.androidInstanceIds;
@@ -134,6 +138,7 @@ public class DescribeAndroidInstancesRequest extends Request {
         this.sortType = builder.sortType;
         this.status = builder.status;
         this.tag = builder.tag;
+        this.zoneId = builder.zoneId;
     }
 
     public static Builder builder() {
@@ -310,6 +315,13 @@ public class DescribeAndroidInstancesRequest extends Request {
         return this.tag;
     }
 
+    /**
+     * @return zoneId
+     */
+    public String getZoneId() {
+        return this.zoneId;
+    }
+
     public static final class Builder extends Request.Builder<DescribeAndroidInstancesRequest, Builder> {
         private java.util.List<String> androidInstanceIds; 
         private String androidInstanceName; 
@@ -334,6 +346,7 @@ public class DescribeAndroidInstancesRequest extends Request {
         private String sortType; 
         private String status; 
         private java.util.List<Tag> tag; 
+        private String zoneId; 
 
         private Builder() {
             super();
@@ -364,6 +377,7 @@ public class DescribeAndroidInstancesRequest extends Request {
             this.sortType = request.sortType;
             this.status = request.status;
             this.tag = request.tag;
+            this.zoneId = request.zoneId;
         } 
 
         /**
@@ -400,7 +414,7 @@ public class DescribeAndroidInstancesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the user assigned to the instance, which is the Wuying convenience user ID.</p>
+         * <p>The ID of the user assigned to the instance, which is the Wuying convenience account ID.</p>
          * 
          * <strong>example:</strong>
          * <p>user</p>
@@ -412,7 +426,7 @@ public class DescribeAndroidInstancesRequest extends Request {
         }
 
         /**
-         * <p>&lt;props=&quot;china&quot;&gt;The region ID. You can call the <a href="https://help.aliyun.com/document_detail/2807298.html">DescribeRegions</a> operation to query the list of regions where different versions of cloud phones (instance edition and matrix edition) are available for purchase.</p>
+         * <p>&lt;props=&quot;china&quot;&gt;The region ID. You can call the <a href="https://help.aliyun.com/document_detail/2807298.html">DescribeRegions</a> operation to query the list of regions where different versions of cloud phones (Instance Edition and Matrix Edition) are available for purchase.</p>
          * <p>&lt;props=&quot;intl&quot;&gt;The region ID. You can call the <a href="https://help.aliyun.com/document_detail/2807298.html">DescribeRegions</a> operation to query the list of regions where cloud phones are available for purchase.</p>
          * 
          * <strong>example:</strong>
@@ -506,7 +520,7 @@ public class DescribeAndroidInstancesRequest extends Request {
         }
 
         /**
-         * <p>The token that specifies the starting position for the next query. An empty value indicates that the query starts from the beginning.</p>
+         * <p>The token that specifies the starting position of the query. If you leave this parameter empty, the query starts from the beginning.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAV3MpHK1AP0pfERHZN5pu6kw9dGL5jves2FS9RLq****</p>
@@ -574,7 +588,7 @@ public class DescribeAndroidInstancesRequest extends Request {
         }
 
         /**
-         * <p>The sale mode.</p>
+         * <p>The sales mode.</p>
          * 
          * <strong>example:</strong>
          * <p>Instance</p>
@@ -586,10 +600,7 @@ public class DescribeAndroidInstancesRequest extends Request {
         }
 
         /**
-         * <p>The sort key used when querying resources.</p>
-         * <p>This parameter must be used together with SortType. Valid values: CreationTime and ExpiredTime.</p>
-         * <p>If you set this parameter to CreationTime, the resources are sorted by creation time. If you set this parameter to ExpiredTime, the resources are sorted by expiration time.</p>
-         * <p>By default, resources are sorted in descending order of creation time.</p>
+         * <p>The sort key used when querying resources. This parameter must be used together with SortType. Valid values: CreationTime and ExpiredTime. A value of CreationTime sorts the results by creation time. A value of ExpiredTime sorts the results by expiration time. By default, the results are sorted in descending order of creation time.</p>
          * 
          * <strong>example:</strong>
          * <p>CreationTime</p>
@@ -603,8 +614,8 @@ public class DescribeAndroidInstancesRequest extends Request {
         /**
          * <p>The sort order. Default value: DESC. Valid values:</p>
          * <ul>
-         * <li>ASC: ascending order</li>
-         * <li>DESC: descending order</li>
+         * <li>ASC: Ascending order.</li>
+         * <li>DESC: Descending order.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -634,6 +645,18 @@ public class DescribeAndroidInstancesRequest extends Request {
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
             this.tag = tag;
+            return this;
+        }
+
+        /**
+         * <p>The zone ID. This parameter is optional. If you specify this parameter, only instances in the specified zone are returned. If you leave this parameter empty, instances are not filtered by zone.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou-b</p>
+         */
+        public Builder zoneId(String zoneId) {
+            this.putQueryParameter("ZoneId", zoneId);
+            this.zoneId = zoneId;
             return this;
         }
 

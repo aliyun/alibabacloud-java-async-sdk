@@ -572,6 +572,9 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
 
             /**
              * <p>The reason for the task status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>任务已完成。</p>
              */
             public Builder reason(String reason) {
                 this.reason = reason;

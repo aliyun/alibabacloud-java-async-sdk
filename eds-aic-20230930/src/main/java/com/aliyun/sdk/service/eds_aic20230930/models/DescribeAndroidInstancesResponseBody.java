@@ -755,6 +755,9 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Cpu")
         private String cpu;
 
+        @com.aliyun.core.annotation.NameInMap("DiskStatus")
+        private String diskStatus;
+
         @com.aliyun.core.annotation.NameInMap("Disks")
         private java.util.List<Disks> disks;
 
@@ -857,6 +860,9 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("UpBandwidthLimit")
         private Integer upBandwidthLimit;
 
+        @com.aliyun.core.annotation.NameInMap("UserDiskId")
+        private String userDiskId;
+
         @com.aliyun.core.annotation.NameInMap("VSwitchId")
         private String vSwitchId;
 
@@ -881,6 +887,7 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
             this.channel = builder.channel;
             this.chargeType = builder.chargeType;
             this.cpu = builder.cpu;
+            this.diskStatus = builder.diskStatus;
             this.disks = builder.disks;
             this.displayConfig = builder.displayConfig;
             this.downBandwidthLimit = builder.downBandwidthLimit;
@@ -915,6 +922,7 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
             this.systemVersion = builder.systemVersion;
             this.tags = builder.tags;
             this.upBandwidthLimit = builder.upBandwidthLimit;
+            this.userDiskId = builder.userDiskId;
             this.vSwitchId = builder.vSwitchId;
             this.zoneId = builder.zoneId;
         }
@@ -1044,6 +1052,13 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
          */
         public String getCpu() {
             return this.cpu;
+        }
+
+        /**
+         * @return diskStatus
+         */
+        public String getDiskStatus() {
+            return this.diskStatus;
         }
 
         /**
@@ -1285,6 +1300,13 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
         }
 
         /**
+         * @return userDiskId
+         */
+        public String getUserDiskId() {
+            return this.userDiskId;
+        }
+
+        /**
          * @return vSwitchId
          */
         public String getVSwitchId() {
@@ -1316,6 +1338,7 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
             private String channel; 
             private String chargeType; 
             private String cpu; 
+            private String diskStatus; 
             private java.util.List<Disks> disks; 
             private DisplayConfig displayConfig; 
             private Integer downBandwidthLimit; 
@@ -1350,6 +1373,7 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
             private String systemVersion; 
             private java.util.List<Tags> tags; 
             private Integer upBandwidthLimit; 
+            private String userDiskId; 
             private String vSwitchId; 
             private String zoneId; 
 
@@ -1374,6 +1398,7 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
                 this.channel = model.channel;
                 this.chargeType = model.chargeType;
                 this.cpu = model.cpu;
+                this.diskStatus = model.diskStatus;
                 this.disks = model.disks;
                 this.displayConfig = model.displayConfig;
                 this.downBandwidthLimit = model.downBandwidthLimit;
@@ -1408,6 +1433,7 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
                 this.systemVersion = model.systemVersion;
                 this.tags = model.tags;
                 this.upBandwidthLimit = model.upBandwidthLimit;
+                this.userDiskId = model.userDiskId;
                 this.vSwitchId = model.vSwitchId;
                 this.zoneId = model.zoneId;
             } 
@@ -1531,7 +1557,7 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user to whom the instance is bound.</p>
+             * <p>The bound user.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -1563,7 +1589,7 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
             /**
              * <p>The order source. Valid values:</p>
              * <ul>
-             * <li>CLOUDPHONE (AI cloud phone)</li>
+             * <li>CLOUDPHONE: AI cloud phone</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1597,6 +1623,17 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The mount status of the data cloud disk. Valid values: IDLE, ATTACHING, ATTACHED, and DETACHING. If the dual-disk feature is not enabled, this parameter is empty.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ATTACHED</p>
+             */
+            public Builder diskStatus(String diskStatus) {
+                this.diskStatus = diskStatus;
+                return this;
+            }
+
+            /**
              * <p>The disk information.</p>
              */
             public Builder disks(java.util.List<Disks> disks) {
@@ -1624,7 +1661,7 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error cause for data backup or restoration failures of the instance.</p>
+             * <p>The error cause for instance data backup and restoration failures.</p>
              * 
              * <strong>example:</strong>
              * <p>FilePathNotFound</p>
@@ -1703,13 +1740,13 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
             /**
              * <p>The network status. Valid values:</p>
              * <ul>
-             * <li><p>INIT: Creating.</p>
+             * <li><p>INIT: The network is being created.</p>
              * </li>
-             * <li><p>UPDATING: Updating.</p>
+             * <li><p>UPDATING: The network is being updated.</p>
              * </li>
-             * <li><p>AVAILABLE: Available.</p>
+             * <li><p>AVAILABLE: The network is available.</p>
              * </li>
-             * <li><p>UNAVAILABLE: Unavailable.</p>
+             * <li><p>UNAVAILABLE: The network is unavailable.</p>
              * </li>
              * </ul>
              * 
@@ -1867,7 +1904,7 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The progress of data backup and restoration for the instance.</p>
+             * <p>The progress of instance data backup and restoration.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1973,6 +2010,17 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
              */
             public Builder upBandwidthLimit(Integer upBandwidthLimit) {
                 this.upBandwidthLimit = upBandwidthLimit;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the mounted data cloud disk, which is prefixed with cpd-. This parameter is empty when no data cloud disk is mounted.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cpd-xxxxxxxx</p>
+             */
+            public Builder userDiskId(String userDiskId) {
+                this.userDiskId = userDiskId;
                 return this;
             }
 

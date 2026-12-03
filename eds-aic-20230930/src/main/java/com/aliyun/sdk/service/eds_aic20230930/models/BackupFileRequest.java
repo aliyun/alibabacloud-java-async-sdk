@@ -217,6 +217,9 @@ public class BackupFileRequest extends Request {
         /**
          * <p>The list of instance IDs.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>acp-bhiqzl82zfebta****</p>
          */
         public Builder androidInstanceIdList(java.util.List<String> androidInstanceIdList) {
             this.putQueryParameter("AndroidInstanceIdList", androidInstanceIdList);
@@ -249,9 +252,9 @@ public class BackupFileRequest extends Request {
         }
 
         /**
-         * <p>The upload address of the backup file.</p>
+         * <p>The upload path for the backup file.</p>
          * <blockquote>
-         * <p>If you upload the backup file to an OSS bucket, call the describeBuckets operation to obtain the bucketName, and select ossObjectList to obtain the key. The key is the folder path in the OSS bucket. Concatenate them into <code>oss://${bucketName}/${key}</code>.</p>
+         * <p>If you upload the file to an OSS bucket, call the describeBuckets operation to obtain the bucketName, and select ossObjectList to obtain the key. The key is the folder path in the OSS bucket. Concatenate them into <code>oss://${bucketName}/${key}</code>.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          */
@@ -262,7 +265,10 @@ public class BackupFileRequest extends Request {
         }
 
         /**
-         * CustomScripts.
+         * <p>The user-defined backup scripts (optional). If this parameter is not specified, all instances use the built-in scripts of the platform, and the behavior remains exactly the same as before. Each item represents a script. If TestInstanceIds is specified, only the instances in the list use this script, and the list must be a subset of AndroidInstanceIdList. If TestInstanceIds is not specified, the script serves as the full fallback script for this task, and at most one item without TestInstanceIds is allowed per task. The array limit is 11. Contact Wuying technical support to use this field.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;OssBucket&quot;:&quot;my-bucket&quot;,&quot;OssObjectKey&quot;:&quot;script/backup.sh&quot;,&quot;OssEndpoint&quot;:&quot;oss-cn-hangzhou-internal.aliyuncs.com&quot;,&quot;OssRegion&quot;:&quot;cn-hangzhou&quot;}]</p>
          */
         public Builder customScripts(java.util.List<CustomScripts> customScripts) {
             this.putQueryParameter("CustomScripts", customScripts);
@@ -283,7 +289,10 @@ public class BackupFileRequest extends Request {
         }
 
         /**
-         * <p>The list of application package names excluded from full instance backup. Matched applications only skip APK collection, and user data is backed up as usual. If this parameter is not specified, no applications are excluded.</p>
+         * <p>The list of application package names excluded from full-instance backup. For matched applications, only APK collection is skipped, and user data is backed up as usual. If this parameter is not specified, no applications are excluded.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>com.android.chrome</p>
          */
         public Builder excludeAppList(java.util.List<String> excludeAppList) {
             this.putQueryParameter("ExcludeAppList", excludeAppList);
@@ -293,6 +302,9 @@ public class BackupFileRequest extends Request {
 
         /**
          * <p>The list of file paths in the Android container to exclude from the backup.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>/data/exclude.txt</p>
          */
         public Builder excludeSourceFilePathList(java.util.List<String> excludeSourceFilePathList) {
             this.putQueryParameter("ExcludeSourceFilePathList", excludeSourceFilePathList);
@@ -301,7 +313,10 @@ public class BackupFileRequest extends Request {
         }
 
         /**
-         * <p>The list of package names of the applications to back up.</p>
+         * <p>The list of application package names to back up.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>com.example.xhs</p>
          */
         public Builder sourceAppList(java.util.List<String> sourceAppList) {
             this.putQueryParameter("SourceAppList", sourceAppList);
@@ -311,6 +326,9 @@ public class BackupFileRequest extends Request {
 
         /**
          * <p>The list of file paths to back up.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>/data</p>
          */
         public Builder sourceFilePathList(java.util.List<String> sourceFilePathList) {
             this.putQueryParameter("SourceFilePathList", sourceFilePathList);
@@ -319,9 +337,9 @@ public class BackupFileRequest extends Request {
         }
 
         /**
-         * <p>The domain name of the backup address.</p>
+         * <p>The domain name of the backup endpoint.</p>
          * <blockquote>
-         * <p>If you upload the backup file to an OSS bucket, call the describeBuckets operation to obtain the bucket. If the Cloud Phone instance and the bucket are in the same region, obtain the intranetEndpoint field. If they are in different regions, obtain the extranetEndpoint field.</p>
+         * <p>If you upload the file to an OSS bucket, call the describeBuckets operation to obtain the bucket. If the cloud phone and the bucket are in the same region, obtain the intranetEndpoint field. If they are in different regions, obtain the extranetEndpoint field.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -444,7 +462,10 @@ public class BackupFileRequest extends Request {
             } 
 
             /**
-             * OssBucket.
+             * <p>The name of the user OSS bucket.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>my-bucket</p>
              */
             public Builder ossBucket(String ossBucket) {
                 this.ossBucket = ossBucket;
@@ -452,7 +473,10 @@ public class BackupFileRequest extends Request {
             }
 
             /**
-             * OssEndpoint.
+             * <p>The internal endpoint of the user OSS, which must end with -internal.aliyuncs.com.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>oss-cn-hangzhou-internal.aliyuncs.com</p>
              */
             public Builder ossEndpoint(String ossEndpoint) {
                 this.ossEndpoint = ossEndpoint;
@@ -460,7 +484,10 @@ public class BackupFileRequest extends Request {
             }
 
             /**
-             * OssObjectKey.
+             * <p>The objectKey of the user OSS, which is the path of the script in the bucket.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>script/backup.sh</p>
              */
             public Builder ossObjectKey(String ossObjectKey) {
                 this.ossObjectKey = ossObjectKey;
@@ -468,7 +495,10 @@ public class BackupFileRequest extends Request {
             }
 
             /**
-             * OssRegion.
+             * <p>The region of the user OSS bucket, which must be the same as the instance region.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou</p>
              */
             public Builder ossRegion(String ossRegion) {
                 this.ossRegion = ossRegion;
@@ -476,7 +506,10 @@ public class BackupFileRequest extends Request {
             }
 
             /**
-             * TestInstanceIds.
+             * <p>Optional. The list of instance IDs bound to this script, which must be a subset of the current AndroidInstanceIdList. If this parameter is not specified, the script serves as the full fallback script for the current task. The maximum number of instance IDs is 100.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;acp-0n4k52uiyon472rq0&quot;]</p>
              */
             public Builder testInstanceIds(java.util.List<String> testInstanceIds) {
                 this.testInstanceIds = testInstanceIds;

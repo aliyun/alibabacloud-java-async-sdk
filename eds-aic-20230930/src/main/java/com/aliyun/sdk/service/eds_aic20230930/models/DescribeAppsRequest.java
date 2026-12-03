@@ -198,9 +198,7 @@ public class DescribeAppsRequest extends Request {
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>my-test</p>
          */
         public Builder appType(String appType) {
             this.putQueryParameter("AppType", appType);

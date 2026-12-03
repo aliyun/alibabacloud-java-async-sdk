@@ -204,7 +204,7 @@ public class DescribeInstanceGroupPriceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The coupon code.</p>
+             * <p>The option code.</p>
              * 
              * <strong>example:</strong>
              * <p>code</p>
@@ -215,10 +215,10 @@ public class DescribeInstanceGroupPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The coupon description.</p>
+             * <p>The promotion description.</p>
              * 
              * <strong>example:</strong>
-             * <p>Regular promotion</p>
+             * <p>Daily promotion</p>
              */
             public Builder promotionDesc(String promotionDesc) {
                 this.promotionDesc = promotionDesc;
@@ -237,10 +237,10 @@ public class DescribeInstanceGroupPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The coupon name.</p>
+             * <p>The promotion name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Regular promotion</p>
+             * <p>Daily promotion</p>
              */
             public Builder promotionName(String promotionName) {
                 this.promotionName = promotionName;
@@ -248,7 +248,7 @@ public class DescribeInstanceGroupPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the promotion is selected.</p>
+             * <p>Specifies whether the promotion is selected.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -357,7 +357,7 @@ public class DescribeInstanceGroupPriceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The currency unit.</p>
+             * <p>The currency.</p>
              * 
              * <strong>example:</strong>
              * <p>CNY</p>
@@ -368,7 +368,7 @@ public class DescribeInstanceGroupPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The discounted price.</p>
+             * <p>The discount price.</p>
              * 
              * <strong>example:</strong>
              * <p>12618.0</p>
@@ -471,7 +471,7 @@ public class DescribeInstanceGroupPriceResponseBody extends TeaModel {
              * <p>The rule description.</p>
              * 
              * <strong>example:</strong>
-             * <p>Regular promotion</p>
+             * <p>Daily promotion</p>
              */
             public Builder description(String description) {
                 this.description = description;

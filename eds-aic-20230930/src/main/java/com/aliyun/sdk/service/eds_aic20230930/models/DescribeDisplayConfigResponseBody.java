@@ -223,7 +223,7 @@ public class DescribeDisplayConfigResponseBody extends TeaModel {
              * </blockquote>
              * 
              * <strong>example:</strong>
-             * <p>null</p>
+             * <p>60</p>
              */
             public Builder fps(Integer fps) {
                 this.fps = fps;

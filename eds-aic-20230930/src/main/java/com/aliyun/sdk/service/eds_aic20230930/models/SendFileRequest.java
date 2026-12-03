@@ -210,6 +210,9 @@ public class SendFileRequest extends Request {
 
         /**
          * <p>The MD5 value of the input file.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cf0bee3e4dcbc0250d9df62c1492****</p>
          */
         public Builder fileMd5(String fileMd5) {
             this.putQueryParameter("FileMd5", fileMd5);

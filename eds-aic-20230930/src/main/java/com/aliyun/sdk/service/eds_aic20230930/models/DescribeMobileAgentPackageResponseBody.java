@@ -469,7 +469,7 @@ public class DescribeMobileAgentPackageResponseBody extends TeaModel {
              * <p>The name of the package specification.</p>
              * 
              * <strong>example:</strong>
-             * <p>Flagship Edition (Custom)</p>
+             * <p>Ultimate Edition (Custom)</p>
              */
             public Builder packageSpecName(String packageSpecName) {
                 this.packageSpecName = packageSpecName;
@@ -518,7 +518,7 @@ public class DescribeMobileAgentPackageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of credits used.</p>
+             * <p>The number of used credits.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>

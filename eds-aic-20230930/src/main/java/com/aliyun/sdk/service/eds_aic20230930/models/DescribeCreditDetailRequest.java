@@ -57,6 +57,10 @@ public class DescribeCreditDetailRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("TaskIds")
     private java.util.List<String> taskIds;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("UserDiskIds")
+    private java.util.List<String> userDiskIds;
+
     private DescribeCreditDetailRequest(Builder builder) {
         super(builder);
         this.agentTypes = builder.agentTypes;
@@ -69,6 +73,7 @@ public class DescribeCreditDetailRequest extends Request {
         this.pageSize = builder.pageSize;
         this.startTime = builder.startTime;
         this.taskIds = builder.taskIds;
+        this.userDiskIds = builder.userDiskIds;
     }
 
     public static Builder builder() {
@@ -154,6 +159,13 @@ public class DescribeCreditDetailRequest extends Request {
         return this.taskIds;
     }
 
+    /**
+     * @return userDiskIds
+     */
+    public java.util.List<String> getUserDiskIds() {
+        return this.userDiskIds;
+    }
+
     public static final class Builder extends Request.Builder<DescribeCreditDetailRequest, Builder> {
         private java.util.List<String> agentTypes; 
         private Long endTime; 
@@ -165,6 +177,7 @@ public class DescribeCreditDetailRequest extends Request {
         private String pageSize; 
         private Long startTime; 
         private java.util.List<String> taskIds; 
+        private java.util.List<String> userDiskIds; 
 
         private Builder() {
             super();
@@ -182,10 +195,11 @@ public class DescribeCreditDetailRequest extends Request {
             this.pageSize = request.pageSize;
             this.startTime = request.startTime;
             this.taskIds = request.taskIds;
+            this.userDiskIds = request.userDiskIds;
         } 
 
         /**
-         * <p>The list of agent types. This parameter is used to filter credit change details by agent type.</p>
+         * <p>The list of agent types used to filter credit change records by agent type.</p>
          */
         public Builder agentTypes(java.util.List<String> agentTypes) {
             this.putQueryParameter("AgentTypes", agentTypes);
@@ -215,7 +229,7 @@ public class DescribeCreditDetailRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return for this request.</p>
+         * <p>The maximum number of entries to return in the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -227,7 +241,7 @@ public class DescribeCreditDetailRequest extends Request {
         }
 
         /**
-         * <p>The token for the next query. If a query does not return all results, the returned NextToken is not empty. You can pass the returned NextToken in the next query to continue the query.</p>
+         * <p>The token for the next query. If the current query does not return all results, the returned NextToken is not empty. You can include the returned NextToken in the next request to continue the query.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAV3MpHK1AP0pfERHZN5pu6kU+SQXzm0H9mu/FiSc****</p>
@@ -284,11 +298,20 @@ public class DescribeCreditDetailRequest extends Request {
         }
 
         /**
-         * <p>The list of task IDs. This parameter is used to filter credit details by task.</p>
+         * <p>The list of task IDs used to filter credit details by task.</p>
          */
         public Builder taskIds(java.util.List<String> taskIds) {
             this.putQueryParameter("TaskIds", taskIds);
             this.taskIds = taskIds;
+            return this;
+        }
+
+        /**
+         * <p>The list of user data cloud disk IDs. Credit details for dual-disk instances are aggregated by disk. This parameter can be used together with InstanceIds.</p>
+         */
+        public Builder userDiskIds(java.util.List<String> userDiskIds) {
+            this.putQueryParameter("UserDiskIds", userDiskIds);
+            this.userDiskIds = userDiskIds;
             return this;
         }
 

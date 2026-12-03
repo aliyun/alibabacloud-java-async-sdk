@@ -119,7 +119,10 @@ public class DescribeJVSInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response object.</p>
+         * <p>The response data object.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[]</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -127,7 +130,7 @@ public class DescribeJVSInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of data entries returned in the current request.</p>
+         * <p>The maximum number of results returned in the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -138,7 +141,7 @@ public class DescribeJVSInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token that specifies the starting position for the current query. If this parameter is left empty, the query starts from the beginning.</p>
+         * <p>The token that indicates the starting position for the current read operation. An empty value indicates that the read starts from the beginning.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAV3MpHK1AP0pfERHZN5pu6kU+SQXzm0H9mu/FiSc****</p>
@@ -344,6 +347,111 @@ public class DescribeJVSInstanceResponseBody extends TeaModel {
 
             public CreditConfig build() {
                 return new CreditConfig(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link DescribeJVSInstanceResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeJVSInstanceResponseBody</p>
+     */
+    public static class DisplayConfig extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Dpi")
+        private Integer dpi;
+
+        @com.aliyun.core.annotation.NameInMap("ResolutionHeight")
+        private Integer resolutionHeight;
+
+        @com.aliyun.core.annotation.NameInMap("ResolutionWidth")
+        private Integer resolutionWidth;
+
+        private DisplayConfig(Builder builder) {
+            this.dpi = builder.dpi;
+            this.resolutionHeight = builder.resolutionHeight;
+            this.resolutionWidth = builder.resolutionWidth;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static DisplayConfig create() {
+            return builder().build();
+        }
+
+        /**
+         * @return dpi
+         */
+        public Integer getDpi() {
+            return this.dpi;
+        }
+
+        /**
+         * @return resolutionHeight
+         */
+        public Integer getResolutionHeight() {
+            return this.resolutionHeight;
+        }
+
+        /**
+         * @return resolutionWidth
+         */
+        public Integer getResolutionWidth() {
+            return this.resolutionWidth;
+        }
+
+        public static final class Builder {
+            private Integer dpi; 
+            private Integer resolutionHeight; 
+            private Integer resolutionWidth; 
+
+            private Builder() {
+            } 
+
+            private Builder(DisplayConfig model) {
+                this.dpi = model.dpi;
+                this.resolutionHeight = model.resolutionHeight;
+                this.resolutionWidth = model.resolutionWidth;
+            } 
+
+            /**
+             * <p>The saved display density of the node, in DPI. The display density is not saved for VMs (instance groups) and is always null. For matrix (CPS) deployments, this value is null if it was never specified.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>480</p>
+             */
+            public Builder dpi(Integer dpi) {
+                this.dpi = dpi;
+                return this;
+            }
+
+            /**
+             * <p>The saved resolution height of the node, in pixels. For historical nodes where no display configuration was ever specified, this value is null.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1280</p>
+             */
+            public Builder resolutionHeight(Integer resolutionHeight) {
+                this.resolutionHeight = resolutionHeight;
+                return this;
+            }
+
+            /**
+             * <p>The saved resolution width of the node, in pixels. For historical nodes where no display configuration was ever specified, this value is null, which indicates the absence of a saved value and does not represent the current running value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>720</p>
+             */
+            public Builder resolutionWidth(Integer resolutionWidth) {
+                this.resolutionWidth = resolutionWidth;
+                return this;
+            }
+
+            public DisplayConfig build() {
+                return new DisplayConfig(this);
             } 
 
         } 
@@ -590,7 +698,7 @@ public class DescribeJVSInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The period of the current credit.</p>
+             * <p>The period to which the current credit belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>day</p>
@@ -623,6 +731,9 @@ public class DescribeJVSInstanceResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("CreditConfig")
         private java.util.List<CreditConfig> creditConfig;
 
+        @com.aliyun.core.annotation.NameInMap("DisplayConfig")
+        private DisplayConfig displayConfig;
+
         @com.aliyun.core.annotation.NameInMap("ExpireTime")
         private String expireTime;
 
@@ -651,6 +762,7 @@ public class DescribeJVSInstanceResponseBody extends TeaModel {
             this.agentVersion = builder.agentVersion;
             this.createTime = builder.createTime;
             this.creditConfig = builder.creditConfig;
+            this.displayConfig = builder.displayConfig;
             this.expireTime = builder.expireTime;
             this.installedSkills = builder.installedSkills;
             this.instanceId = builder.instanceId;
@@ -688,6 +800,13 @@ public class DescribeJVSInstanceResponseBody extends TeaModel {
          */
         public java.util.List<CreditConfig> getCreditConfig() {
             return this.creditConfig;
+        }
+
+        /**
+         * @return displayConfig
+         */
+        public DisplayConfig getDisplayConfig() {
+            return this.displayConfig;
         }
 
         /**
@@ -750,6 +869,7 @@ public class DescribeJVSInstanceResponseBody extends TeaModel {
             private AgentVersion agentVersion; 
             private String createTime; 
             private java.util.List<CreditConfig> creditConfig; 
+            private DisplayConfig displayConfig; 
             private String expireTime; 
             private java.util.List<InstalledSkills> installedSkills; 
             private String instanceId; 
@@ -766,6 +886,7 @@ public class DescribeJVSInstanceResponseBody extends TeaModel {
                 this.agentVersion = model.agentVersion;
                 this.createTime = model.createTime;
                 this.creditConfig = model.creditConfig;
+                this.displayConfig = model.displayConfig;
                 this.expireTime = model.expireTime;
                 this.installedSkills = model.installedSkills;
                 this.instanceId = model.instanceId;
@@ -785,7 +906,7 @@ public class DescribeJVSInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time. The time is in UTC and follows the ISO 8601 standard.</p>
+             * <p>The creation time. The time is displayed in UTC and follows the ISO 8601 standard.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-04-10T01:31:32Z</p>
@@ -796,7 +917,7 @@ public class DescribeJVSInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The credit limit configuration. Subsequent quota configurations overwrite previous ones.</p>
+             * <p>The credit limit configuration. If multiple configurations are delivered, subsequent configurations overwrite previous ones.</p>
              */
             public Builder creditConfig(java.util.List<CreditConfig> creditConfig) {
                 this.creditConfig = creditConfig;
@@ -804,7 +925,18 @@ public class DescribeJVSInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time. The time is in UTC and follows the ISO 8601 standard.</p>
+             * <p>The complete saved display configuration of the node. If the configuration is modified but the node is not restarted, the latest saved value is returned, which may differ from the current running value. Historical values are returned as is. The DPI for VMs (instance groups) is not persisted to the database and is therefore empty.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;Dpi&quot;:480,&quot;ResolutionHeight&quot;:1280,&quot;ResolutionWidth&quot;:720}</p>
+             */
+            public Builder displayConfig(DisplayConfig displayConfig) {
+                this.displayConfig = displayConfig;
+                return this;
+            }
+
+            /**
+             * <p>The expiration time. The time is displayed in UTC and follows the ISO 8601 standard.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-04-10T01:31:32Z</p>
@@ -856,7 +988,7 @@ public class DescribeJVSInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The modification time. The time is in UTC and follows the ISO 8601 standard.</p>
+             * <p>The modification time. The time is displayed in UTC and follows the ISO 8601 standard.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-04-10T01:31:32Z</p>
@@ -878,7 +1010,7 @@ public class DescribeJVSInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The used credit.</p>
+             * <p>The used credits.</p>
              */
             public Builder usedCredit(java.util.List<UsedCredit> usedCredit) {
                 this.usedCredit = usedCredit;

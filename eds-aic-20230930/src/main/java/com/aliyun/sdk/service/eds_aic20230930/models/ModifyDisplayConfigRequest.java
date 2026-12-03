@@ -206,7 +206,7 @@ public class ModifyDisplayConfigRequest extends Request {
              * </blockquote>
              * 
              * <strong>example:</strong>
-             * <p>null</p>
+             * <p>60</p>
              */
             public Builder fps(Integer fps) {
                 this.fps = fps;
