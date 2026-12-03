@@ -3247,6 +3247,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of InvokeDesktopService  InvokeDesktopServiceRequest
+     * @return InvokeDesktopServiceResponse
+     */
+    @Override
+    public CompletableFuture<InvokeDesktopServiceResponse> invokeDesktopService(InvokeDesktopServiceRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("InvokeDesktopService").setMethod(HttpMethod.POST).setPathRegex("/ai/v1/desktop/service/{serviceCode}/invoke").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(InvokeDesktopServiceResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<InvokeDesktopServiceResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of InvokePage  InvokePageRequest
      * @return InvokePageResponse
      */

@@ -21,6 +21,14 @@ public class InvokeSkillRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("AccountContext")
     private AccountContext accountContext;
 
+    @com.aliyun.core.annotation.Header
+    @com.aliyun.core.annotation.NameInMap("Agent-Identity-Token")
+    private String agentIdentityToken;
+
+    @com.aliyun.core.annotation.Header
+    @com.aliyun.core.annotation.NameInMap("Agent-Proof-Token")
+    private String agentProofToken;
+
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("Params")
     private java.util.Map<String, ?> params;
@@ -41,6 +49,8 @@ public class InvokeSkillRequest extends Request {
     private InvokeSkillRequest(Builder builder) {
         super(builder);
         this.accountContext = builder.accountContext;
+        this.agentIdentityToken = builder.agentIdentityToken;
+        this.agentProofToken = builder.agentProofToken;
         this.params = builder.params;
         this.skillId = builder.skillId;
         this.stream = builder.stream;
@@ -65,6 +75,20 @@ public class InvokeSkillRequest extends Request {
      */
     public AccountContext getAccountContext() {
         return this.accountContext;
+    }
+
+    /**
+     * @return agentIdentityToken
+     */
+    public String getAgentIdentityToken() {
+        return this.agentIdentityToken;
+    }
+
+    /**
+     * @return agentProofToken
+     */
+    public String getAgentProofToken() {
+        return this.agentProofToken;
     }
 
     /**
@@ -97,6 +121,8 @@ public class InvokeSkillRequest extends Request {
 
     public static final class Builder extends Request.Builder<InvokeSkillRequest, Builder> {
         private AccountContext accountContext; 
+        private String agentIdentityToken; 
+        private String agentProofToken; 
         private java.util.Map<String, ?> params; 
         private String skillId; 
         private Boolean stream; 
@@ -109,6 +135,8 @@ public class InvokeSkillRequest extends Request {
         private Builder(InvokeSkillRequest request) {
             super(request);
             this.accountContext = request.accountContext;
+            this.agentIdentityToken = request.agentIdentityToken;
+            this.agentProofToken = request.agentProofToken;
             this.params = request.params;
             this.skillId = request.skillId;
             this.stream = request.stream;
@@ -122,6 +150,24 @@ public class InvokeSkillRequest extends Request {
             String accountContextShrink = shrink(accountContext, "AccountContext", "json");
             this.putHeaderParameter("AccountContext", accountContextShrink);
             this.accountContext = accountContext;
+            return this;
+        }
+
+        /**
+         * Agent-Identity-Token.
+         */
+        public Builder agentIdentityToken(String agentIdentityToken) {
+            this.putHeaderParameter("Agent-Identity-Token", agentIdentityToken);
+            this.agentIdentityToken = agentIdentityToken;
+            return this;
+        }
+
+        /**
+         * Agent-Proof-Token.
+         */
+        public Builder agentProofToken(String agentProofToken) {
+            this.putHeaderParameter("Agent-Proof-Token", agentProofToken);
+            this.agentProofToken = agentProofToken;
             return this;
         }
 

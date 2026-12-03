@@ -1086,6 +1086,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<InvokeContainerResponse> invokeContainer(InvokeContainerRequest request);
 
     /**
+     * @param request the request parameters of InvokeDesktopService  InvokeDesktopServiceRequest
+     * @return InvokeDesktopServiceResponse
+     */
+    CompletableFuture<InvokeDesktopServiceResponse> invokeDesktopService(InvokeDesktopServiceRequest request);
+
+    /**
      * @param request the request parameters of InvokePage  InvokePageRequest
      * @return InvokePageResponse
      */
