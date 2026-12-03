@@ -119,7 +119,7 @@ public class SendSmsVerifyCodeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details about the access denial.</p>
+         * <p>The details of the access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -130,7 +130,7 @@ public class SendSmsVerifyCodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response code. If OK is returned, the request is successful. For more information, see <a href="https://help.aliyun.com/zh/pnvs/developer-reference/api-return-code?spm=a2c4g.11174283.0.0.70c5616bkj38Wa">Response codes</a>.</p>
+         * <p>The request status code. A value of OK indicates that the request is successful. For other error codes, refer to <a href="https://www.alibabacloud.com/help/en/pnvs/developer-reference/api-return-code">List of return codes</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -141,7 +141,7 @@ public class SendSmsVerifyCodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -152,7 +152,7 @@ public class SendSmsVerifyCodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned data.</p>
+         * <p>The request result data.</p>
          */
         public Builder model(Model model) {
             this.model = model;
@@ -160,7 +160,10 @@ public class SendSmsVerifyCodeResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CC3BB6D2-2FDF-4321-9DCE-B38165CE4C47</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -170,8 +173,10 @@ public class SendSmsVerifyCodeResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><p><strong>true</strong>: The request is successful.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The request fails.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -278,7 +283,7 @@ public class SendSmsVerifyCodeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The external ID.</p>
+             * <p>The external serial number.</p>
              * 
              * <strong>example:</strong>
              * <p>1231231313</p>
@@ -292,7 +297,7 @@ public class SendSmsVerifyCodeResponseBody extends TeaModel {
              * <p>The request ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>API-reqelekrqkllkkewrlwrjlsdfsdf</p>
+             * <p>a3671ccf-0102-4c8e-8797-a3678e091d09</p>
              */
             public Builder requestId(String requestId) {
                 this.requestId = requestId;
@@ -303,7 +308,7 @@ public class SendSmsVerifyCodeResponseBody extends TeaModel {
              * <p>The verification code.</p>
              * 
              * <strong>example:</strong>
-             * <p>42324</p>
+             * <p>4232</p>
              */
             public Builder verifyCode(String verifyCode) {
                 this.verifyCode = verifyCode;

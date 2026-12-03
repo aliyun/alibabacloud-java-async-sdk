@@ -106,10 +106,12 @@ public class CreateSchemeConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response code.</p>
+         * <p>The status code.</p>
          * <ul>
-         * <li>If OK is returned, the request is successful.</li>
-         * <li>For more information about other error codes, see <a href="https://help.aliyun.com/zh/pnvs/developer-reference/api-return-code?spm=a2c4g.11186623.0.0.5c3a662fbgeAuk">API response codes</a>.</li>
+         * <li><p>A value of OK indicates that the request is successful.</p>
+         * </li>
+         * <li><p>For other error codes, see <a href="https://www.alibabacloud.com/help/en/pnvs/developer-reference/api-return-code">API return codes</a>.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -121,7 +123,7 @@ public class CreateSchemeConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -132,7 +134,7 @@ public class CreateSchemeConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned results.</p>
+         * <p>The returned result.</p>
          */
         public Builder model(Model model) {
             this.model = model;
@@ -151,10 +153,12 @@ public class CreateSchemeConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <p>Indicates whether the request is successful.</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><p><strong>true</strong>: The request is successful.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The request fails.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -211,7 +215,7 @@ public class CreateSchemeConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The service code.</p>
+             * <p>The scheme code.</p>
              * 
              * <strong>example:</strong>
              * <p>FA100000168468035</p>

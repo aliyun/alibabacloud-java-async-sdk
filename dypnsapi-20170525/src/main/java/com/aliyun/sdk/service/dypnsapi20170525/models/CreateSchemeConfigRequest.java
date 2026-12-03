@@ -201,7 +201,7 @@ public class CreateSchemeConfigRequest extends Request {
         } 
 
         /**
-         * <p>The package name. This parameter is required when Platform is set to Android. The name must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).</p>
+         * <p>The package name. This parameter is required when Platform is set to Android. The package name can contain digits, letters, hyphens (-), underscores (_), and periods (.) and must be 1 to 128 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>com.aliyun.android</p>
@@ -213,7 +213,7 @@ public class CreateSchemeConfigRequest extends Request {
         }
 
         /**
-         * <p>The package signature. This parameter is required when Platform is set to Android. The signature must be 32 characters in length and can contain digits and letters.</p>
+         * <p>The package signature. This parameter is required when Platform is set to Android. The signature can contain digits and letters and must be 32 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>dfsfaawklll1*<em><strong>olkweklk</strong></em></p>
@@ -225,10 +225,10 @@ public class CreateSchemeConfigRequest extends Request {
         }
 
         /**
-         * <p>The app name, which can be up to 20 characters in length and can contain letters.</p>
+         * <p>The name of the app for the scheme. The name can contain only Chinese and English letters and must be up to 20 characters in length.</p>
          * 
          * <strong>example:</strong>
-         * <p>Alibaba Cloud Communications</p>
+         * <p>Alibaba Cloud Communication</p>
          */
         public Builder appName(String appName) {
             this.putQueryParameter("AppName", appName);
@@ -237,7 +237,7 @@ public class CreateSchemeConfigRequest extends Request {
         }
 
         /**
-         * <p>The reserved field. HTML5 apps are not supported.</p>
+         * <p>Reserved. H5 schemes are not supported.</p>
          * 
          * <strong>example:</strong>
          * <ul>
@@ -251,7 +251,7 @@ public class CreateSchemeConfigRequest extends Request {
         }
 
         /**
-         * <p>The reserved field. HTML5 apps are not supported.</p>
+         * <p>Reserved. H5 schemes are not supported.</p>
          * 
          * <strong>example:</strong>
          * <ul>
@@ -265,7 +265,7 @@ public class CreateSchemeConfigRequest extends Request {
         }
 
         /**
-         * <p>The bundle ID. This parameter is required when OsType is set to iOS. The bundle ID must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).</p>
+         * <p>The bundle ID. This parameter is required when osType is set to iOS. The bundle ID can contain digits, letters, hyphens (-), underscores (_), and periods (.) and must be 1 to 128 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>com.aliyun.ios</p>
@@ -286,12 +286,7 @@ public class CreateSchemeConfigRequest extends Request {
         }
 
         /**
-         * <p>The app platform.</p>
-         * <p>Valid values:</p>
-         * <ul>
-         * <li>Android</li>
-         * <li>iOS</li>
-         * </ul>
+         * <p>The platform to which the scheme applies.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -322,11 +317,11 @@ public class CreateSchemeConfigRequest extends Request {
         }
 
         /**
-         * <p>The service name, which can be up to 10 characters in length and can contain letters.</p>
+         * <p>The scheme name. The name can contain only Chinese and English letters and must be up to 10 characters in length.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Aliyun</p>
+         * <p>App test scheme</p>
          */
         public Builder schemeName(String schemeName) {
             this.putQueryParameter("SchemeName", schemeName);

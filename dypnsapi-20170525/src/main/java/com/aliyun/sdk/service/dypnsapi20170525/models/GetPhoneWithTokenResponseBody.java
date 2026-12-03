@@ -119,7 +119,7 @@ public class GetPhoneWithTokenResponseBody extends TeaModel {
          * <p>The returned message.</p>
          * 
          * <strong>example:</strong>
-         * <p>Success</p>
+         * <p>请求成功</p>
          */
         public Builder message(String message) {
             this.message = message;

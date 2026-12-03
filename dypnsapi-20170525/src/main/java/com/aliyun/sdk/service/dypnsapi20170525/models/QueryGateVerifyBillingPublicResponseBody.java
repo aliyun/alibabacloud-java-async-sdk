@@ -93,10 +93,12 @@ public class QueryGateVerifyBillingPublicResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response code. Valid values:</p>
+         * <p>The status code. Valid values:</p>
          * <ul>
-         * <li>If OK is returned, the request is successful.</li>
-         * <li>For more information about other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">API response codes</a>.</li>
+         * <li><p>OK: The request is successful.</p>
+         * </li>
+         * <li><p>Other error codes: For more information, see <a href="https://help.aliyun.com/document_detail/85198.html">Server API response codes</a>.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -108,7 +110,7 @@ public class QueryGateVerifyBillingPublicResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The billing information about each verification service.</p>
+         * <p>The billable quantity and amount for each solution code.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -116,7 +118,7 @@ public class QueryGateVerifyBillingPublicResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -261,7 +263,7 @@ public class QueryGateVerifyBillingPublicResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The billable items.</p>
+             * <p>The billable quantity.</p>
              * 
              * <strong>example:</strong>
              * <p>74</p>
@@ -272,7 +274,7 @@ public class QueryGateVerifyBillingPublicResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The fees generated for the verification service. Unitrogen: CNY.</p>
+             * <p>The total billing amount for the solution. Unit: CNY.</p>
              * 
              * <strong>example:</strong>
              * <p>1.48</p>
@@ -283,10 +285,10 @@ public class QueryGateVerifyBillingPublicResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The application name.</p>
+             * <p>The app name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Aliyun</p>
+             * <p>Alibaba Cloud</p>
              */
             public Builder appName(String appName) {
                 this.appName = appName;
@@ -294,10 +296,10 @@ public class QueryGateVerifyBillingPublicResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The verification method.</p>
+             * <p>The authentication method.</p>
              * 
              * <strong>example:</strong>
-             * <p>Verification of local phone number</p>
+             * <p>Local phone number verification</p>
              */
             public Builder itemName(String itemName) {
                 this.itemName = itemName;
@@ -305,7 +307,7 @@ public class QueryGateVerifyBillingPublicResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The service code.</p>
+             * <p>The solution code.</p>
              * 
              * <strong>example:</strong>
              * <p>FC100000038194004</p>
@@ -316,7 +318,7 @@ public class QueryGateVerifyBillingPublicResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The service name.</p>
+             * <p>The solution name.</p>
              * 
              * <strong>example:</strong>
              * <p>Alibaba Cloud Communications</p>
@@ -397,7 +399,7 @@ public class QueryGateVerifyBillingPublicResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The fees generated for all verification services. Unitrogen: CNY.</p>
+             * <p>The total billing amount for the solution. Unit: CNY.</p>
              * 
              * <strong>example:</strong>
              * <p>1234</p>
@@ -408,7 +410,7 @@ public class QueryGateVerifyBillingPublicResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of fees.</p>
+             * <p>The list of billing details.</p>
              */
             public Builder sceneBillingList(java.util.List<SceneBillingList> sceneBillingList) {
                 this.sceneBillingList = sceneBillingList;

@@ -93,10 +93,12 @@ public class VerifySmsCodeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response code.</p>
+         * <p>The status code.</p>
          * <ul>
-         * <li>If OK is returned, the request is successful.</li>
-         * <li>For more information about other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">API response codes</a>.</li>
+         * <li><p>If OK is returned, the request is successful.</p>
+         * </li>
+         * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">Server-side API response codes</a>.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -108,10 +110,12 @@ public class VerifySmsCodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <p>Specifies whether the verification is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><p><strong>true</strong>: The verification is successful.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The verification failed.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -123,10 +127,10 @@ public class VerifySmsCodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
-         * <p>Success</p>
+         * <p>Request succeeded</p>
          */
         public Builder message(String message) {
             this.message = message;

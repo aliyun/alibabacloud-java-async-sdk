@@ -93,10 +93,12 @@ public class GetAuthTokenResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response code.</p>
+         * <p>The status code.</p>
          * <ul>
-         * <li>If OK is returned, the request is successful.</li>
-         * <li>For more information about other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">API response codes</a>.</li>
+         * <li><p>A value of OK indicates that the request is successful.</p>
+         * </li>
+         * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">Server API response codes</a>.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -108,10 +110,10 @@ public class GetAuthTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
-         * <p>Success</p>
+         * <p>The request is successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -130,7 +132,7 @@ public class GetAuthTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response parameters.</p>
+         * <p>The struct.</p>
          */
         public Builder tokenInfo(TokenInfo tokenInfo) {
             this.tokenInfo = tokenInfo;
@@ -198,7 +200,7 @@ public class GetAuthTokenResponseBody extends TeaModel {
             /**
              * <p>The business authentication token.</p>
              * <blockquote>
-             * <p> AccessToken is valid for 10 minutes and can be used repeatedly within its validity period.</p>
+             * <p>The AccessToken is valid for 10 minutes and can be reused within the validity period.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -212,7 +214,7 @@ public class GetAuthTokenResponseBody extends TeaModel {
             /**
              * <p>The API authentication token.</p>
              * <blockquote>
-             * <p> JwtToken is valid for 1 hour and can be used repeatedly within its validity period.</p>
+             * <p>The JwtToken is valid for 1 hour and can be reused within the validity period.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>

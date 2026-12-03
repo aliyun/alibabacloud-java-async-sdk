@@ -131,7 +131,7 @@ public class GetAuthorizationUrlRequest extends Request {
         } 
 
         /**
-         * <p>The authorization end date, which is in the yyyy-MM-dd format. This parameter is required for services of contract type.</p>
+         * <p>The end date of the authorization. This parameter is required for contract-based schemes. Format: yyyy-MM-dd.</p>
          * 
          * <strong>example:</strong>
          * <p>2020–12–28</p>
@@ -183,7 +183,7 @@ public class GetAuthorizationUrlRequest extends Request {
         }
 
         /**
-         * <p>The ID of the authorization scenario. You can view the ID of the authorization scenario on the <strong>Authorization Scenario Management</strong> page in the <strong>Phone Number Verification Service console</strong>.</p>
+         * <p>The ID of the authorization scenario. You can view the authorization scenario ID on the <strong>Authorization Scenario Management</strong> page in the <strong>Phone  Number Verification Service</strong> console.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

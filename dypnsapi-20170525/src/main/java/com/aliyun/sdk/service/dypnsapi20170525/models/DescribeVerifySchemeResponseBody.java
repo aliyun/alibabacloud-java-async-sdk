@@ -93,7 +93,13 @@ public class DescribeVerifySchemeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response code. OK indicates that the request is successful. For more information about other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">API response codes</a>.</p>
+         * <p>The status code.</p>
+         * <ul>
+         * <li><p>A value of OK indicates that the request is successful.</p>
+         * </li>
+         * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">Server API response codes</a>.</p>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -104,7 +110,7 @@ public class DescribeVerifySchemeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -126,7 +132,7 @@ public class DescribeVerifySchemeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response parameters.</p>
+         * <p>The struct.</p>
          */
         public Builder schemeQueryResultDTO(SchemeQueryResultDTO schemeQueryResultDTO) {
             this.schemeQueryResultDTO = schemeQueryResultDTO;
@@ -179,7 +185,7 @@ public class DescribeVerifySchemeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The key generated when you create a service in the console.</p>
+             * <p>The key generated when you create a scheme code in the console.</p>
              * 
              * <strong>example:</strong>
              * <p>ZDMARqPkyQzWVJjB/sB/+fCp5TA4lNsRnY7rEC+HfGsOIOk1Brj8UyXFW2RBYIWqLieCSo8ZypEaEj+h9rLd3FgpXAjGYDfmOperod6jPUUwFHhBObxK+HuKVoi2jOqN7aDOlyPyGcATyq3BDdlf922JmnFLT8Hvnu4qgzzCZk0LXWTb0XVPnm5/fHUGHEA2Q+aTrGkaWcHjmTDqQ7BtvrAIIcJJkCJu4i1aeU++/0EzGWap4mcb2VhKROBs****</p>

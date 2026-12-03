@@ -29,6 +29,9 @@ public class CheckSmsVerifyCodeResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("Model")
     private Model model;
 
+    @com.aliyun.core.annotation.NameInMap("RequestId")
+    private String requestId;
+
     @com.aliyun.core.annotation.NameInMap("Success")
     private Boolean success;
 
@@ -37,6 +40,7 @@ public class CheckSmsVerifyCodeResponseBody extends TeaModel {
         this.code = builder.code;
         this.message = builder.message;
         this.model = builder.model;
+        this.requestId = builder.requestId;
         this.success = builder.success;
     }
 
@@ -81,6 +85,13 @@ public class CheckSmsVerifyCodeResponseBody extends TeaModel {
     }
 
     /**
+     * @return requestId
+     */
+    public String getRequestId() {
+        return this.requestId;
+    }
+
+    /**
      * @return success
      */
     public Boolean getSuccess() {
@@ -92,6 +103,7 @@ public class CheckSmsVerifyCodeResponseBody extends TeaModel {
         private String code; 
         private String message; 
         private Model model; 
+        private String requestId; 
         private Boolean success; 
 
         private Builder() {
@@ -102,11 +114,12 @@ public class CheckSmsVerifyCodeResponseBody extends TeaModel {
             this.code = model.code;
             this.message = model.message;
             this.model = model.model;
+            this.requestId = model.requestId;
             this.success = model.success;
         } 
 
         /**
-         * <p>The details about the access denial.</p>
+         * <p>The details of the access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -117,10 +130,13 @@ public class CheckSmsVerifyCodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response code.</p>
+         * <p>The status code of the API request.</p>
          * <ul>
-         * <li>If OK is returned, the request is successful.</li>
-         * <li>For more information about other error codes, see <a href="https://help.aliyun.com/zh/pnvs/developer-reference/api-return-code?spm=a2c4g.11174283.0.0.70c5616bkj38Wa">Response codes</a>.</li>
+         * <li><p>A value of OK indicates that the request succeeded.</p>
+         * </li>
+         * <li><p>For other error codes, see <a href="https://www.alibabacloud.com/help/en/pnvs/developer-reference/api-return-code">Return codes</a>.
+         * <notice>A successful API request does not mean that the SMS verification code verification succeeded. The verification result is subject only to the return value of the <code>Model.VerifyResult</code> parameter.</notice></p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -132,7 +148,7 @@ public class CheckSmsVerifyCodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -143,7 +159,7 @@ public class CheckSmsVerifyCodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned data.</p>
+         * <p>The request result data.</p>
          */
         public Builder model(Model model) {
             this.model = model;
@@ -151,14 +167,28 @@ public class CheckSmsVerifyCodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CF8854E5-DB21-3E5D-A9B1-DDC752FD7384</p>
+         */
+        public Builder requestId(String requestId) {
+            this.requestId = requestId;
+            return this;
+        }
+
+        /**
+         * <p>Indicates whether the API call succeeded. Valid values:</p>
          * <ul>
-         * <li>true</li>
-         * <li>false</li>
+         * <li><p>true: The API call succeeded.</p>
+         * </li>
+         * <li><p>false: The API call failed.
+         * <notice>A successful API call does not mean that the SMS verification code verification succeeded. The verification result is subject only to the return value of the <code>Model.VerifyResult</code> parameter.</notice></p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>false</p>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -224,7 +254,7 @@ public class CheckSmsVerifyCodeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The external ID.</p>
+             * <p>The external serial number.</p>
              * 
              * <strong>example:</strong>
              * <p>1212312</p>
@@ -235,10 +265,12 @@ public class CheckSmsVerifyCodeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The verification results. Valid values:</p>
+             * <p>The SMS verification code verification result. Valid values:</p>
              * <ul>
-             * <li>PASS: The verification is successful.</li>
-             * <li>UNKNOWN: The verification failed.</li>
+             * <li><p>PASS: The SMS verification code verification succeeded.</p>
+             * </li>
+             * <li><p>UNKNOWN: The SMS verification code verification failed.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>

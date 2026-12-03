@@ -93,7 +93,13 @@ public class DeleteVerifySchemeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request is successful. For more information about other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">API response codes</a>.</p>
+         * <p>The status code.</p>
+         * <ul>
+         * <li><p>A value of OK indicates that the request is successful.</p>
+         * </li>
+         * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">Server API response codes</a>.</p>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -104,7 +110,7 @@ public class DeleteVerifySchemeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -126,10 +132,10 @@ public class DeleteVerifySchemeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The result of the operation. Valid values:</p>
+         * <p>The result. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The verification service is deleted.</li>
-         * <li><strong>false</strong>: The verification service failed to be deleted.</li>
+         * <li><strong>true</strong>: The scheme is deleted.</li>
+         * <li><strong>false</strong>: The scheme fails to be deleted.</li>
          * </ul>
          * 
          * <strong>example:</strong>

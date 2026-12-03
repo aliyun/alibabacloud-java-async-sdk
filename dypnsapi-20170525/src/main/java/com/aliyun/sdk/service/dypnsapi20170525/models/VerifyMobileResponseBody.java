@@ -93,10 +93,12 @@ public class VerifyMobileResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response code.</p>
+         * <p>The status code.</p>
          * <ul>
-         * <li>If OK is returned, the request is successful.</li>
-         * <li>For more information about other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">API response codes</a>.</li>
+         * <li><p>A value of OK indicates that the request is successful.</p>
+         * </li>
+         * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">Server API return codes</a>.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -108,7 +110,7 @@ public class VerifyMobileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response parameters.</p>
+         * <p>The struct.</p>
          */
         public Builder gateVerifyResultDTO(GateVerifyResultDTO gateVerifyResultDTO) {
             this.gateVerifyResultDTO = gateVerifyResultDTO;
@@ -116,10 +118,10 @@ public class VerifyMobileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
-         * <p>Success</p>
+         * <p>The request is successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -196,7 +198,7 @@ public class VerifyMobileResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The verification ID.</p>
+             * <p>The serial number.</p>
              * 
              * <strong>example:</strong>
              * <p>121343241</p>
@@ -207,11 +209,14 @@ public class VerifyMobileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The verification results. Valid values:</p>
+             * <p>The verification result. Valid values:</p>
              * <ul>
-             * <li><strong>PASS: The input phone number is consistent with the phone number that you use.</strong></li>
-             * <li><strong>REJECT: The input phone number is different from the phone number that you use.</strong></li>
-             * <li>**UNKNOWN: The system cannot judge whether the input phone number is consistent with the phone number that you use.</li>
+             * <li><p><strong>PASS</strong>: Consistent.</p>
+             * </li>
+             * <li><p><strong>REJECT</strong>: Inconsistent.</p>
+             * </li>
+             * <li><p><strong>UNKNOWN</strong>: Unable to determine.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>

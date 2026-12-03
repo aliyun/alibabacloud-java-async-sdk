@@ -30,21 +30,9 @@ public class CheckSmsVerifyCodeRequest extends Request {
     private String outId;
 
     @com.aliyun.core.annotation.Query
-    @com.aliyun.core.annotation.NameInMap("OwnerId")
-    private Long ownerId;
-
-    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("PhoneNumber")
     @com.aliyun.core.annotation.Validation(required = true)
     private String phoneNumber;
-
-    @com.aliyun.core.annotation.Query
-    @com.aliyun.core.annotation.NameInMap("ResourceOwnerAccount")
-    private String resourceOwnerAccount;
-
-    @com.aliyun.core.annotation.Query
-    @com.aliyun.core.annotation.NameInMap("ResourceOwnerId")
-    private Long resourceOwnerId;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SchemeName")
@@ -60,10 +48,7 @@ public class CheckSmsVerifyCodeRequest extends Request {
         this.caseAuthPolicy = builder.caseAuthPolicy;
         this.countryCode = builder.countryCode;
         this.outId = builder.outId;
-        this.ownerId = builder.ownerId;
         this.phoneNumber = builder.phoneNumber;
-        this.resourceOwnerAccount = builder.resourceOwnerAccount;
-        this.resourceOwnerId = builder.resourceOwnerId;
         this.schemeName = builder.schemeName;
         this.verifyCode = builder.verifyCode;
     }
@@ -103,31 +88,10 @@ public class CheckSmsVerifyCodeRequest extends Request {
     }
 
     /**
-     * @return ownerId
-     */
-    public Long getOwnerId() {
-        return this.ownerId;
-    }
-
-    /**
      * @return phoneNumber
      */
     public String getPhoneNumber() {
         return this.phoneNumber;
-    }
-
-    /**
-     * @return resourceOwnerAccount
-     */
-    public String getResourceOwnerAccount() {
-        return this.resourceOwnerAccount;
-    }
-
-    /**
-     * @return resourceOwnerId
-     */
-    public Long getResourceOwnerId() {
-        return this.resourceOwnerId;
     }
 
     /**
@@ -148,10 +112,7 @@ public class CheckSmsVerifyCodeRequest extends Request {
         private Long caseAuthPolicy; 
         private String countryCode; 
         private String outId; 
-        private Long ownerId; 
         private String phoneNumber; 
-        private String resourceOwnerAccount; 
-        private Long resourceOwnerId; 
         private String schemeName; 
         private String verifyCode; 
 
@@ -164,19 +125,16 @@ public class CheckSmsVerifyCodeRequest extends Request {
             this.caseAuthPolicy = request.caseAuthPolicy;
             this.countryCode = request.countryCode;
             this.outId = request.outId;
-            this.ownerId = request.ownerId;
             this.phoneNumber = request.phoneNumber;
-            this.resourceOwnerAccount = request.resourceOwnerAccount;
-            this.resourceOwnerId = request.resourceOwnerId;
             this.schemeName = request.schemeName;
             this.verifyCode = request.verifyCode;
         } 
 
         /**
-         * <p>The verification policy for uppercase and lowercase letters of the verification code. Valid values:</p>
+         * <p>The case sensitivity policy for verifying the verification code. Valid values:</p>
          * <ul>
-         * <li>1: The verification policy does not distinguish uppercase and lowercase letters.</li>
-         * <li>2: The verification policy distinguishes uppercase and lowercase letters.</li>
+         * <li>1: Case-insensitive.</li>
+         * <li>2: Case-sensitive.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -201,7 +159,7 @@ public class CheckSmsVerifyCodeRequest extends Request {
         }
 
         /**
-         * <p>The external ID.</p>
+         * <p>The external serial number.</p>
          * 
          * <strong>example:</strong>
          * <p>12123231</p>
@@ -213,20 +171,11 @@ public class CheckSmsVerifyCodeRequest extends Request {
         }
 
         /**
-         * OwnerId.
-         */
-        public Builder ownerId(Long ownerId) {
-            this.putQueryParameter("OwnerId", ownerId);
-            this.ownerId = ownerId;
-            return this;
-        }
-
-        /**
          * <p>The phone number.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>18653529399</p>
+         * <p>186****0000</p>
          */
         public Builder phoneNumber(String phoneNumber) {
             this.putQueryParameter("PhoneNumber", phoneNumber);
@@ -235,28 +184,13 @@ public class CheckSmsVerifyCodeRequest extends Request {
         }
 
         /**
-         * ResourceOwnerAccount.
-         */
-        public Builder resourceOwnerAccount(String resourceOwnerAccount) {
-            this.putQueryParameter("ResourceOwnerAccount", resourceOwnerAccount);
-            this.resourceOwnerAccount = resourceOwnerAccount;
-            return this;
-        }
-
-        /**
-         * ResourceOwnerId.
-         */
-        public Builder resourceOwnerId(Long resourceOwnerId) {
-            this.putQueryParameter("ResourceOwnerId", resourceOwnerId);
-            this.resourceOwnerId = resourceOwnerId;
-            return this;
-        }
-
-        /**
-         * <p>The verification service name. If this parameter is not specified, the default service is used. The name can be up to 20 characters in length.</p>
+         * <p>The scheme name. If you do not specify this parameter, the default value &quot;Default Scheme&quot; is used. The value can be up to 20 characters in length.</p>
+         * <blockquote>
+         * <p>Notice: If the scheme name specified in the send API is not empty, ensure that this parameter is not empty and matches the scheme name in the send API.</notice></p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>Aliyun</p>
+         * <p>Test scheme</p>
          */
         public Builder schemeName(String schemeName) {
             this.putQueryParameter("SchemeName", schemeName);
@@ -266,6 +200,22 @@ public class CheckSmsVerifyCodeRequest extends Request {
 
         /**
          * <p>The verification code.</p>
+         * <blockquote>
+         * <ul>
+         * <li>The TemplateParam field of the SendSmsVerifyCode API can be configured in two ways:</li>
+         * <li><ul>
+         * <li>{&quot;code&quot;:&quot;##code##&quot;,&quot;min&quot;:&quot;5&quot;}</li>
+         * </ul>
+         * </li>
+         * <li><ul>
+         * <li>{&quot;code&quot;:&quot;123456&quot;,&quot;min&quot;:&quot;5&quot;}</li>
+         * </ul>
+         * </li>
+         * <li>{&quot;code&quot;:&quot;##code##&quot;,&quot;min&quot;:&quot;5&quot;}: The verification code is dynamically generated by the API, and the Alibaba Cloud API can complete the verification.</li>
+         * <li>{&quot;code&quot;:&quot;123456&quot;,&quot;min&quot;:&quot;5&quot;}: The verification code is configured by the user and is not dynamically generated by the API. The Alibaba Cloud API cannot verify it.</li>
+         * <li>Pass the corresponding verification code based on your actual situation.</li>
+         * </ul>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

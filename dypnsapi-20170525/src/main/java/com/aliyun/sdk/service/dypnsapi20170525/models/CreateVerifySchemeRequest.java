@@ -356,11 +356,11 @@ public class CreateVerifySchemeRequest extends Request {
         } 
 
         /**
-         * <p>The app name.</p>
+         * <p>The name of the app.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Alibaba Cloud Communications</p>
+         * <p>Alibaba Cloud Communication</p>
          */
         public Builder appName(String appName) {
             this.putQueryParameter("AppName", appName);
@@ -369,10 +369,12 @@ public class CreateVerifySchemeRequest extends Request {
         }
 
         /**
-         * <p>The verification type. You can select multiple types only when the phone number verification is supported. Separate multiple types with commas (,).</p>
+         * <p>The authentication type. By default, this parameter is left empty. You can specify multiple values separated by commas (,) only when phone number authentication is supported. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: phone number verification</li>
-         * <li><strong>2</strong>: SMS verification</li>
+         * <li><p><strong>1</strong>: Phone number authentication.</p>
+         * </li>
+         * <li><p><strong>2</strong>: SMS authentication.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -385,7 +387,7 @@ public class CreateVerifySchemeRequest extends Request {
         }
 
         /**
-         * <p>The bundle ID. This parameter is required when OsType is set to iOS. The bundle ID must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).</p>
+         * <p>The bundle ID. This parameter is required when OsType is set to iOS. The value must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).</p>
          * 
          * <strong>example:</strong>
          * <p>example.aliyundoc.com</p>
@@ -397,7 +399,7 @@ public class CreateVerifySchemeRequest extends Request {
         }
 
         /**
-         * <p>The channel code of China Mobile.</p>
+         * <p>The code for the China Mobile channel. By default, this parameter is left empty.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -409,7 +411,7 @@ public class CreateVerifySchemeRequest extends Request {
         }
 
         /**
-         * <p>The channel code of China Telecom.</p>
+         * <p>The code for the China Telecom channel. By default, this parameter is left empty.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -421,7 +423,7 @@ public class CreateVerifySchemeRequest extends Request {
         }
 
         /**
-         * <p>The channel code of China Unicom.</p>
+         * <p>The code for the China Unicom channel. By default, this parameter is left empty.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -433,7 +435,7 @@ public class CreateVerifySchemeRequest extends Request {
         }
 
         /**
-         * <p>The email address that receives the key.</p>
+         * <p>The email address used to receive the key. By default, this parameter is left empty.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="mailto:username@aliyundoc.com">username@aliyundoc.com</a></p>
@@ -445,7 +447,10 @@ public class CreateVerifySchemeRequest extends Request {
         }
 
         /**
-         * HmAppIdentifier.
+         * <p>The app ID. This parameter is required when OsType is set to <code>Harmony</code>. The value must be a 19-digit number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>57658*********34905</p>
          */
         public Builder hmAppIdentifier(String hmAppIdentifier) {
             this.putQueryParameter("HmAppIdentifier", hmAppIdentifier);
@@ -454,7 +459,10 @@ public class CreateVerifySchemeRequest extends Request {
         }
 
         /**
-         * HmPackageName.
+         * <p>The package name. This parameter is required when OsType is set to <code>Harmony</code>. The value must be 7 to 127 characters in length, start with a letter, and can contain digits, letters, underscores (_), and periods (.).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>com.aliyun.harmonydemo</p>
          */
         public Builder hmPackageName(String hmPackageName) {
             this.putQueryParameter("HmPackageName", hmPackageName);
@@ -463,7 +471,10 @@ public class CreateVerifySchemeRequest extends Request {
         }
 
         /**
-         * HmSignName.
+         * <p>The package signature. This parameter is required when OsType is set to <code>Harmony</code>. The value must be 64 characters in length and can contain digits and letters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>65C0B**********D4E80A135636F9A17AFFB540E4E9D2520DC095B68120EA812</p>
          */
         public Builder hmSignName(String hmSignName) {
             this.putQueryParameter("HmSignName", hmSignName);
@@ -472,12 +483,12 @@ public class CreateVerifySchemeRequest extends Request {
         }
 
         /**
-         * <p>The IP address whitelist.</p>
+         * <p>The IP address whitelist. By default, this parameter is left empty.</p>
          * 
          * <strong>example:</strong>
-         * <p>139.9.167.181
-         * 122.112.210.205
-         * 139.9.172.0/24</p>
+         * <p>139.9.xx.xx
+         * 122.112.xx.xx
+         * 139.9.xx.xx/24</p>
          */
         public Builder ipWhiteList(String ipWhiteList) {
             this.putQueryParameter("IpWhiteList", ipWhiteList);
@@ -486,7 +497,7 @@ public class CreateVerifySchemeRequest extends Request {
         }
 
         /**
-         * <p>The source URL of the HTML5 app page. We recommend that you specify this parameter as a domain name.</p>
+         * <p>The origin address of the H5 scheme page. We recommend that you specify a domain name.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://h5.minexiot.com">https://h5.minexiot.com</a></p>
@@ -498,7 +509,13 @@ public class CreateVerifySchemeRequest extends Request {
         }
 
         /**
-         * <p>The type of the operating system for the terminal. Valid values: iOS and Android.</p>
+         * <p>The type of the terminal operating system. Valid values:</p>
+         * <ul>
+         * <li>iOS</li>
+         * <li>Android</li>
+         * <li>Harmony</li>
+         * <li>Web</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -520,7 +537,7 @@ public class CreateVerifySchemeRequest extends Request {
         }
 
         /**
-         * <p>The package name. This parameter is required when OsType is set to Android. The name must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).</p>
+         * <p>The package name. This parameter is required when OsType is set to Android. The value must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).</p>
          * 
          * <strong>example:</strong>
          * <p>com.aliyun</p>
@@ -532,10 +549,10 @@ public class CreateVerifySchemeRequest extends Request {
         }
 
         /**
-         * <p>The package signature. This parameter is required when OsType is set to Android. The signature must be 32 characters in length and can contain digits and letters.</p>
+         * <p>The package signature. This parameter is required when OsType is set to Android. The value must be 32 characters in length and can contain digits and letters.</p>
          * 
          * <strong>example:</strong>
-         * <p>123aliyun</p>
+         * <p>ecf65**********8ea68eda4c4a084cb</p>
          */
         public Builder packSign(String packSign) {
             this.putQueryParameter("PackSign", packSign);
@@ -562,7 +579,7 @@ public class CreateVerifySchemeRequest extends Request {
         }
 
         /**
-         * <p>The service type.</p>
+         * <p>The scheme type. By default, this parameter is left empty.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -574,11 +591,11 @@ public class CreateVerifySchemeRequest extends Request {
         }
 
         /**
-         * <p>The service name.</p>
+         * <p>The name of the scheme.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Aliyun</p>
+         * <p>One-tap logon authentication scheme</p>
          */
         public Builder schemeName(String schemeName) {
             this.putQueryParameter("SchemeName", schemeName);
@@ -587,10 +604,10 @@ public class CreateVerifySchemeRequest extends Request {
         }
 
         /**
-         * <p>The bound SMS signature. This parameter is valid only when AuthType is set to 2. The signature must be approved.</p>
+         * <p>The bound SMS signature. This parameter takes effect only when AuthType includes 2 (SMS authentication). The signature must be created under the Phone Number Authentication product and approved.</p>
          * 
          * <strong>example:</strong>
-         * <p>Aliyun Test</p>
+         * <p>Alibaba Cloud SMS test dedicated</p>
          */
         public Builder smsSignName(String smsSignName) {
             this.putQueryParameter("SmsSignName", smsSignName);
@@ -599,10 +616,10 @@ public class CreateVerifySchemeRequest extends Request {
         }
 
         /**
-         * <p>The URL of the HTML5 app page.</p>
+         * <p>The URL of the page used for the H5 scheme.</p>
          * 
          * <strong>example:</strong>
-         * <p><a href="https://h5.minexiot.com/index.html">https://h5.minexiot.com/index.html</a></p>
+         * <p><a href="https://h5.minexiot.com/">https://h5.minexiot.com/</a></p>
          */
         public Builder url(String url) {
             this.putQueryParameter("Url", url);

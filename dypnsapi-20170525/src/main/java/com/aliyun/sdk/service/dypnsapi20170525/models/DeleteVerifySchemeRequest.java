@@ -116,7 +116,7 @@ public class DeleteVerifySchemeRequest extends Request {
         } 
 
         /**
-         * <p>The user ID.</p>
+         * <p>The customer ID.</p>
          * 
          * <strong>example:</strong>
          * <p>12345678</p>
@@ -155,7 +155,7 @@ public class DeleteVerifySchemeRequest extends Request {
         }
 
         /**
-         * <p>The service code.</p>
+         * <p>The scheme code. You can obtain the value of this parameter from the SchemeCode response parameter of the <a href="~~CreateVerifyScheme~~">CreateVerifyScheme</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -93,10 +93,10 @@ public class GetMobileResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response code.</p>
+         * <p>The status code.</p>
          * <ul>
-         * <li>If OK is returned, the request is successful.</li>
-         * <li>For more information about other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">API response codes</a>.</li>
+         * <li>A value of OK indicates that the request is successful.</li>
+         * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">Server API response codes</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -108,7 +108,7 @@ public class GetMobileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response parameters.</p>
+         * <p>The struct.</p>
          */
         public Builder getMobileResultDTO(GetMobileResultDTO getMobileResultDTO) {
             this.getMobileResultDTO = getMobileResultDTO;
@@ -116,10 +116,10 @@ public class GetMobileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
-         * <p>Success</p>
+         * <p>Request succeeded</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -183,10 +183,13 @@ public class GetMobileResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The phone number,</p>
+             * <p>The retrieved mobile phone number.</p>
+             * <blockquote>
+             * <p>Notice: The example value of this field is desensitized. An 11-digit plaintext mobile phone number is returned when the number is successfully retrieved.</p>
+             * </blockquote>
              * 
              * <strong>example:</strong>
-             * <p>13900001234</p>
+             * <p>139****1234</p>
              */
             public Builder mobile(String mobile) {
                 this.mobile = mobile;
