@@ -88,7 +88,7 @@ public class GetAIAppJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The output assets.</p>
+         * <p>The output artifacts.</p>
          * 
          * <strong>example:</strong>
          * <p>[
@@ -153,6 +153,9 @@ public class GetAIAppJobResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Status")
         private String status;
 
+        @com.aliyun.core.annotation.NameInMap("Usage")
+        private String usage;
+
         @com.aliyun.core.annotation.NameInMap("UserData")
         private String userData;
 
@@ -166,6 +169,7 @@ public class GetAIAppJobResponseBody extends TeaModel {
             this.nodeResults = builder.nodeResults;
             this.outputs = builder.outputs;
             this.status = builder.status;
+            this.usage = builder.usage;
             this.userData = builder.userData;
             this.version = builder.version;
         }
@@ -221,6 +225,13 @@ public class GetAIAppJobResponseBody extends TeaModel {
         }
 
         /**
+         * @return usage
+         */
+        public String getUsage() {
+            return this.usage;
+        }
+
+        /**
          * @return userData
          */
         public String getUserData() {
@@ -241,6 +252,7 @@ public class GetAIAppJobResponseBody extends TeaModel {
             private String nodeResults; 
             private String outputs; 
             private String status; 
+            private String usage; 
             private String userData; 
             private String version; 
 
@@ -254,6 +266,7 @@ public class GetAIAppJobResponseBody extends TeaModel {
                 this.nodeResults = model.nodeResults;
                 this.outputs = model.outputs;
                 this.status = model.status;
+                this.usage = model.usage;
                 this.userData = model.userData;
                 this.version = model.version;
             } 
@@ -295,7 +308,7 @@ public class GetAIAppJobResponseBody extends TeaModel {
              * <p>The node results of the workflow task. The results are in JSON format and vary based on the workflow configuration.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;Key\&quot;:\&quot;Value\&quot;}</p>
+             * <p>{&quot;Key&quot;:&quot;Value&quot;}</p>
              */
             public Builder nodeResults(String nodeResults) {
                 this.nodeResults = nodeResults;
@@ -306,7 +319,7 @@ public class GetAIAppJobResponseBody extends TeaModel {
              * <p>The task outputs.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;Status\&quot;:\&quot;Success\&quot;}</p>
+             * <p>{&quot;Status&quot;:&quot;Success&quot;}</p>
              */
             public Builder outputs(String outputs) {
                 this.outputs = outputs;
@@ -332,10 +345,21 @@ public class GetAIAppJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom information.</p>
+             * <p>The token consumption of the LLM nodes in the workflow.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;Key\&quot;:\&quot;Value\&quot;}</p>
+             * <p>{&quot;total_token&quot;:&quot;123&quot;}</p>
+             */
+            public Builder usage(String usage) {
+                this.usage = usage;
+                return this;
+            }
+
+            /**
+             * <p>The custom data.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;Key&quot;:&quot;Value&quot;}</p>
              */
             public Builder userData(String userData) {
                 this.userData = userData;
@@ -452,7 +476,7 @@ public class GetAIAppJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The asset ID, which is the media asset ID obtained after registration.</p>
+             * <p>The artifact ID, which is the media asset ID obtained after registration.</p>
              * 
              * <strong>example:</strong>
              * <p>xxxx77i16crgqtn96ip914bmixxxx</p>
@@ -463,7 +487,7 @@ public class GetAIAppJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset name.</p>
+             * <p>The name of the artifact.</p>
              * 
              * <strong>example:</strong>
              * <p>test_00x</p>
@@ -474,7 +498,7 @@ public class GetAIAppJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset status.</p>
+             * <p>The status of the artifact.</p>
              * 
              * <strong>example:</strong>
              * <p>completed</p>
@@ -496,7 +520,7 @@ public class GetAIAppJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset URL.</p>
+             * <p>The URL of the artifact.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://img.alicdn.com/imgextra/i1/O1CN0157aHKQ1LlJ45vCQ8w_!!6000000001339-0-tps-1080-773.jpg">https://img.alicdn.com/imgextra/i1/O1CN0157aHKQ1LlJ45vCQ8w_!!6000000001339-0-tps-1080-773.jpg</a></p>

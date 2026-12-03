@@ -12,22 +12,18 @@ import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
  * 
- * {@link SubmitVideoRenderJobResponseBody} extends {@link TeaModel}
+ * {@link SubmitVideoRemakeRenderJobResponseBody} extends {@link TeaModel}
  *
- * <p>SubmitVideoRenderJobResponseBody</p>
+ * <p>SubmitVideoRemakeRenderJobResponseBody</p>
  */
-public class SubmitVideoRenderJobResponseBody extends TeaModel {
-    @com.aliyun.core.annotation.NameInMap("ErrorCode")
-    private String errorCode;
-
+public class SubmitVideoRemakeRenderJobResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("JobId")
     private String jobId;
 
     @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
-    private SubmitVideoRenderJobResponseBody(Builder builder) {
-        this.errorCode = builder.errorCode;
+    private SubmitVideoRemakeRenderJobResponseBody(Builder builder) {
         this.jobId = builder.jobId;
         this.requestId = builder.requestId;
     }
@@ -36,19 +32,12 @@ public class SubmitVideoRenderJobResponseBody extends TeaModel {
         return new Builder();
     }
 
-    public static SubmitVideoRenderJobResponseBody create() {
+    public static SubmitVideoRemakeRenderJobResponseBody create() {
         return builder().build();
     }
 
     public Builder toBuilder() {
         return new Builder(this);
-    }
-
-    /**
-     * @return errorCode
-     */
-    public String getErrorCode() {
-        return this.errorCode;
     }
 
     /**
@@ -66,35 +55,22 @@ public class SubmitVideoRenderJobResponseBody extends TeaModel {
     }
 
     public static final class Builder {
-        private String errorCode; 
         private String jobId; 
         private String requestId; 
 
         private Builder() {
         } 
 
-        private Builder(SubmitVideoRenderJobResponseBody model) {
-            this.errorCode = model.errorCode;
+        private Builder(SubmitVideoRemakeRenderJobResponseBody model) {
             this.jobId = model.jobId;
             this.requestId = model.requestId;
         } 
 
         /**
-         * <p>The error code. This parameter is returned when the job is in the Failed state.</p>
+         * <p>The ID of the unified video remake task. You can use GetVideoRemakeRenderJob to query the progress and obtain the final video.</p>
          * 
          * <strong>example:</strong>
-         * <p>200</p>
-         */
-        public Builder errorCode(String errorCode) {
-            this.errorCode = errorCode;
-            return this;
-        }
-
-        /**
-         * <p>The job ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>68ca759e798b40b4903b255*******</p>
+         * <p>0123456789abcdef0123456789abcdef</p>
          */
         public Builder jobId(String jobId) {
             this.jobId = jobId;
@@ -102,18 +78,18 @@ public class SubmitVideoRenderJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The tracking identifier for this submission request.</p>
          * 
          * <strong>example:</strong>
-         * <p><strong><strong><strong>3B-0E1A-586A-AC29-742247</strong></strong></strong></p>
+         * <p>12345678-1234-4321-ABCD-123456789012</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
             return this;
         }
 
-        public SubmitVideoRenderJobResponseBody build() {
-            return new SubmitVideoRenderJobResponseBody(this);
+        public SubmitVideoRemakeRenderJobResponseBody build() {
+            return new SubmitVideoRemakeRenderJobResponseBody(this);
         } 
 
     } 

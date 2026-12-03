@@ -521,7 +521,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The profile of the codec.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;ApiKey\&quot;:\&quot;c0358c6e51c1013b446fdeb21a3a5d1c\&quot;,\&quot;AppId\&quot;:\&quot;5b347bfb\&quot;,\&quot;ApiSecret\&quot;:\&quot;a9872e2342952e248727798f642936b6\&quot;}</p>
+             * <p>{&quot;ApiKey&quot;:&quot;c0358c6e51c1013b446fdeb21a3a5d1c&quot;,&quot;AppId&quot;:&quot;5b347bfb&quot;,&quot;ApiSecret&quot;:&quot;a9872e2342952e248727798f642936b6&quot;}</p>
              */
             public Builder profile(String profile) {
                 this.profile = profile;
@@ -1691,7 +1691,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The profile of the codec.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;ApiKey\&quot;:\&quot;c0358c6e51c1013b446fdeb21a3a5d1c\&quot;,\&quot;AppId\&quot;:\&quot;5b347bfb\&quot;,\&quot;ApiSecret\&quot;:\&quot;a9872e2342952e248727798f642936b6\&quot;}</p>
+             * <p>{&quot;ApiKey&quot;:&quot;c0358c6e51c1013b446fdeb21a3a5d1c&quot;,&quot;AppId&quot;:&quot;5b347bfb&quot;,&quot;ApiSecret&quot;:&quot;a9872e2342952e248727798f642936b6&quot;}</p>
              */
             public Builder profile(String profile) {
                 this.profile = profile;

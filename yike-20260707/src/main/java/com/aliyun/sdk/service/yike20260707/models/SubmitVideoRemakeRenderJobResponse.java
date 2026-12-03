@@ -12,11 +12,11 @@ import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
  * 
- * {@link GetVideoRemakeJobResponse} extends {@link TeaModel}
+ * {@link SubmitVideoRemakeRenderJobResponse} extends {@link TeaModel}
  *
- * <p>GetVideoRemakeJobResponse</p>
+ * <p>SubmitVideoRemakeRenderJobResponse</p>
  */
-public class GetVideoRemakeJobResponse extends Response {
+public class SubmitVideoRemakeRenderJobResponse extends Response {
     @com.aliyun.core.annotation.NameInMap("headers")
     private java.util.Map<String, String> headers;
 
@@ -24,16 +24,16 @@ public class GetVideoRemakeJobResponse extends Response {
     private Integer statusCode;
 
     @com.aliyun.core.annotation.NameInMap("body")
-    private GetVideoRemakeJobResponseBody body;
+    private SubmitVideoRemakeRenderJobResponseBody body;
 
-    private GetVideoRemakeJobResponse(BuilderImpl builder) {
+    private SubmitVideoRemakeRenderJobResponse(BuilderImpl builder) {
         super(builder);
         this.headers = builder.headers;
         this.statusCode = builder.statusCode;
         this.body = builder.body;
     }
 
-    public static GetVideoRemakeJobResponse create() {
+    public static SubmitVideoRemakeRenderJobResponse create() {
         return new BuilderImpl().build();
     }
 
@@ -59,35 +59,35 @@ public class GetVideoRemakeJobResponse extends Response {
     /**
      * @return body
      */
-    public GetVideoRemakeJobResponseBody getBody() {
+    public SubmitVideoRemakeRenderJobResponseBody getBody() {
         return this.body;
     }
 
-    public interface Builder extends Response.Builder<GetVideoRemakeJobResponse, Builder> {
+    public interface Builder extends Response.Builder<SubmitVideoRemakeRenderJobResponse, Builder> {
 
         Builder headers(java.util.Map<String, String> headers);
 
         Builder statusCode(Integer statusCode);
 
-        Builder body(GetVideoRemakeJobResponseBody body);
+        Builder body(SubmitVideoRemakeRenderJobResponseBody body);
 
         @Override
-        GetVideoRemakeJobResponse build();
+        SubmitVideoRemakeRenderJobResponse build();
 
     } 
 
     private static final class BuilderImpl
-            extends Response.BuilderImpl<GetVideoRemakeJobResponse, Builder>
+            extends Response.BuilderImpl<SubmitVideoRemakeRenderJobResponse, Builder>
             implements Builder {
         private java.util.Map<String, String> headers; 
         private Integer statusCode; 
-        private GetVideoRemakeJobResponseBody body; 
+        private SubmitVideoRemakeRenderJobResponseBody body; 
 
         private BuilderImpl() {
             super();
         } 
 
-        private BuilderImpl(GetVideoRemakeJobResponse response) {
+        private BuilderImpl(SubmitVideoRemakeRenderJobResponse response) {
             super(response);
             this.headers = response.headers;
             this.statusCode = response.statusCode;
@@ -116,14 +116,14 @@ public class GetVideoRemakeJobResponse extends Response {
          * body.
          */
         @Override
-        public Builder body(GetVideoRemakeJobResponseBody body) {
+        public Builder body(SubmitVideoRemakeRenderJobResponseBody body) {
             this.body = body;
             return this;
         }
 
         @Override
-        public GetVideoRemakeJobResponse build() {
-            return new GetVideoRemakeJobResponse(this);
+        public SubmitVideoRemakeRenderJobResponse build() {
+            return new SubmitVideoRemakeRenderJobResponse(this);
         } 
 
     } 

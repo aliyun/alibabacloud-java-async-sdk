@@ -12,22 +12,18 @@ import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
  * 
- * {@link SubmitRemakeScriptJobResponseBody} extends {@link TeaModel}
+ * {@link SubmitStoryboardScriptGenerateResponseBody} extends {@link TeaModel}
  *
- * <p>SubmitRemakeScriptJobResponseBody</p>
+ * <p>SubmitStoryboardScriptGenerateResponseBody</p>
  */
-public class SubmitRemakeScriptJobResponseBody extends TeaModel {
-    @com.aliyun.core.annotation.NameInMap("ErrorCode")
-    private String errorCode;
-
+public class SubmitStoryboardScriptGenerateResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("JobId")
     private String jobId;
 
     @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
-    private SubmitRemakeScriptJobResponseBody(Builder builder) {
-        this.errorCode = builder.errorCode;
+    private SubmitStoryboardScriptGenerateResponseBody(Builder builder) {
         this.jobId = builder.jobId;
         this.requestId = builder.requestId;
     }
@@ -36,19 +32,12 @@ public class SubmitRemakeScriptJobResponseBody extends TeaModel {
         return new Builder();
     }
 
-    public static SubmitRemakeScriptJobResponseBody create() {
+    public static SubmitStoryboardScriptGenerateResponseBody create() {
         return builder().build();
     }
 
     public Builder toBuilder() {
         return new Builder(this);
-    }
-
-    /**
-     * @return errorCode
-     */
-    public String getErrorCode() {
-        return this.errorCode;
     }
 
     /**
@@ -66,32 +55,19 @@ public class SubmitRemakeScriptJobResponseBody extends TeaModel {
     }
 
     public static final class Builder {
-        private String errorCode; 
         private String jobId; 
         private String requestId; 
 
         private Builder() {
         } 
 
-        private Builder(SubmitRemakeScriptJobResponseBody model) {
-            this.errorCode = model.errorCode;
+        private Builder(SubmitStoryboardScriptGenerateResponseBody model) {
             this.jobId = model.jobId;
             this.requestId = model.requestId;
         } 
 
         /**
-         * <p>The business error code. This parameter is an empty string if the submission is successful.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>&quot;&quot;</p>
-         */
-        public Builder errorCode(String errorCode) {
-            this.errorCode = errorCode;
-            return this;
-        }
-
-        /**
-         * <p>The task ID.</p>
+         * <p>The job ID.</p>
          * 
          * <strong>example:</strong>
          * <p>68ca759e798b40b4903b255********</p>
@@ -112,8 +88,8 @@ public class SubmitRemakeScriptJobResponseBody extends TeaModel {
             return this;
         }
 
-        public SubmitRemakeScriptJobResponseBody build() {
-            return new SubmitRemakeScriptJobResponseBody(this);
+        public SubmitStoryboardScriptGenerateResponseBody build() {
+            return new SubmitStoryboardScriptGenerateResponseBody(this);
         } 
 
     } 

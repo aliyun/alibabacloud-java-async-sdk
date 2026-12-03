@@ -12,11 +12,11 @@ import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
  * 
- * {@link GetRemakeScriptJobResponse} extends {@link TeaModel}
+ * {@link GetStoryboardTaskStatusResponse} extends {@link TeaModel}
  *
- * <p>GetRemakeScriptJobResponse</p>
+ * <p>GetStoryboardTaskStatusResponse</p>
  */
-public class GetRemakeScriptJobResponse extends Response {
+public class GetStoryboardTaskStatusResponse extends Response {
     @com.aliyun.core.annotation.NameInMap("headers")
     private java.util.Map<String, String> headers;
 
@@ -24,16 +24,16 @@ public class GetRemakeScriptJobResponse extends Response {
     private Integer statusCode;
 
     @com.aliyun.core.annotation.NameInMap("body")
-    private GetRemakeScriptJobResponseBody body;
+    private GetStoryboardTaskStatusResponseBody body;
 
-    private GetRemakeScriptJobResponse(BuilderImpl builder) {
+    private GetStoryboardTaskStatusResponse(BuilderImpl builder) {
         super(builder);
         this.headers = builder.headers;
         this.statusCode = builder.statusCode;
         this.body = builder.body;
     }
 
-    public static GetRemakeScriptJobResponse create() {
+    public static GetStoryboardTaskStatusResponse create() {
         return new BuilderImpl().build();
     }
 
@@ -59,35 +59,35 @@ public class GetRemakeScriptJobResponse extends Response {
     /**
      * @return body
      */
-    public GetRemakeScriptJobResponseBody getBody() {
+    public GetStoryboardTaskStatusResponseBody getBody() {
         return this.body;
     }
 
-    public interface Builder extends Response.Builder<GetRemakeScriptJobResponse, Builder> {
+    public interface Builder extends Response.Builder<GetStoryboardTaskStatusResponse, Builder> {
 
         Builder headers(java.util.Map<String, String> headers);
 
         Builder statusCode(Integer statusCode);
 
-        Builder body(GetRemakeScriptJobResponseBody body);
+        Builder body(GetStoryboardTaskStatusResponseBody body);
 
         @Override
-        GetRemakeScriptJobResponse build();
+        GetStoryboardTaskStatusResponse build();
 
     } 
 
     private static final class BuilderImpl
-            extends Response.BuilderImpl<GetRemakeScriptJobResponse, Builder>
+            extends Response.BuilderImpl<GetStoryboardTaskStatusResponse, Builder>
             implements Builder {
         private java.util.Map<String, String> headers; 
         private Integer statusCode; 
-        private GetRemakeScriptJobResponseBody body; 
+        private GetStoryboardTaskStatusResponseBody body; 
 
         private BuilderImpl() {
             super();
         } 
 
-        private BuilderImpl(GetRemakeScriptJobResponse response) {
+        private BuilderImpl(GetStoryboardTaskStatusResponse response) {
             super(response);
             this.headers = response.headers;
             this.statusCode = response.statusCode;
@@ -116,14 +116,14 @@ public class GetRemakeScriptJobResponse extends Response {
          * body.
          */
         @Override
-        public Builder body(GetRemakeScriptJobResponseBody body) {
+        public Builder body(GetStoryboardTaskStatusResponseBody body) {
             this.body = body;
             return this;
         }
 
         @Override
-        public GetRemakeScriptJobResponse build() {
-            return new GetRemakeScriptJobResponse(this);
+        public GetStoryboardTaskStatusResponse build() {
+            return new GetStoryboardTaskStatusResponse(this);
         } 
 
     } 

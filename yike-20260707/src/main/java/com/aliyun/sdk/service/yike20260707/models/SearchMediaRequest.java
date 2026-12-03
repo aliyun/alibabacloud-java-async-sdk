@@ -211,7 +211,7 @@ public class SearchMediaRequest extends Request {
          * <p>The filter conditions. For syntax rules, see <a href="https://www.alibabacloud.com/help/en/ims/developer-reference/media-asset-search-filter-description">Media asset search protocol</a>.</p>
          * 
          * <strong>example:</strong>
-         * <p>title = \&quot;China\&quot; and utcCreate = [\&quot;1693367158561\&quot;,\&quot;1693367158562\&quot;]</p>
+         * <p>title = &quot;China&quot; and utcCreate = [&quot;1693367158561&quot;,&quot;1693367158562&quot;]</p>
          */
         public Builder match(String match) {
             this.putQueryParameter("Match", match);

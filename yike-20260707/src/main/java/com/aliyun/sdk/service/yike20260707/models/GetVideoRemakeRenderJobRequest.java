@@ -12,11 +12,11 @@ import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
  * 
- * {@link GetRemakeScriptJobRequest} extends {@link RequestModel}
+ * {@link GetVideoRemakeRenderJobRequest} extends {@link RequestModel}
  *
- * <p>GetRemakeScriptJobRequest</p>
+ * <p>GetVideoRemakeRenderJobRequest</p>
  */
-public class GetRemakeScriptJobRequest extends Request {
+public class GetVideoRemakeRenderJobRequest extends Request {
     @com.aliyun.core.annotation.Host
     @com.aliyun.core.annotation.NameInMap("RegionId")
     private String regionId;
@@ -25,7 +25,7 @@ public class GetRemakeScriptJobRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("JobId")
     private String jobId;
 
-    private GetRemakeScriptJobRequest(Builder builder) {
+    private GetVideoRemakeRenderJobRequest(Builder builder) {
         super(builder);
         this.regionId = builder.regionId;
         this.jobId = builder.jobId;
@@ -35,7 +35,7 @@ public class GetRemakeScriptJobRequest extends Request {
         return new Builder();
     }
 
-    public static GetRemakeScriptJobRequest create() {
+    public static GetVideoRemakeRenderJobRequest create() {
         return builder().build();
     }
 
@@ -58,7 +58,7 @@ public class GetRemakeScriptJobRequest extends Request {
         return this.jobId;
     }
 
-    public static final class Builder extends Request.Builder<GetRemakeScriptJobRequest, Builder> {
+    public static final class Builder extends Request.Builder<GetVideoRemakeRenderJobRequest, Builder> {
         private String regionId; 
         private String jobId; 
 
@@ -66,14 +66,14 @@ public class GetRemakeScriptJobRequest extends Request {
             super();
         } 
 
-        private Builder(GetRemakeScriptJobRequest request) {
+        private Builder(GetVideoRemakeRenderJobRequest request) {
             super(request);
             this.regionId = request.regionId;
             this.jobId = request.jobId;
         } 
 
         /**
-         * RegionId.
+         * <p>从请求域名映射的地域标识，沿用现有地域路由规则。</p>
          */
         public Builder regionId(String regionId) {
             this.putHostParameter("RegionId", regionId);
@@ -82,10 +82,10 @@ public class GetRemakeScriptJobRequest extends Request {
         }
 
         /**
-         * <p>The task ID returned by SubmitRemakeScriptJob.</p>
+         * <p>Required. The job ID returned by SubmitVideoRemakeRenderJob.</p>
          * 
          * <strong>example:</strong>
-         * <p>68ca759e798b40b4903b255*******</p>
+         * <p>0123456789abcdef0123456789abcdef</p>
          */
         public Builder jobId(String jobId) {
             this.putQueryParameter("JobId", jobId);
@@ -94,8 +94,8 @@ public class GetRemakeScriptJobRequest extends Request {
         }
 
         @Override
-        public GetRemakeScriptJobRequest build() {
-            return new GetRemakeScriptJobRequest(this);
+        public GetVideoRemakeRenderJobRequest build() {
+            return new GetVideoRemakeRenderJobRequest(this);
         } 
 
     } 

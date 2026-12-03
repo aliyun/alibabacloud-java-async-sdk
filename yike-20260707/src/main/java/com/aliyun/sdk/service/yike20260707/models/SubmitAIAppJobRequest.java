@@ -22,6 +22,10 @@ public class SubmitAIAppJobRequest extends Request {
     private String appId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AppVersion")
+    private String appVersion;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ClientToken")
     private String clientToken;
 
@@ -36,6 +40,7 @@ public class SubmitAIAppJobRequest extends Request {
     private SubmitAIAppJobRequest(Builder builder) {
         super(builder);
         this.appId = builder.appId;
+        this.appVersion = builder.appVersion;
         this.clientToken = builder.clientToken;
         this.inputs = builder.inputs;
         this.userData = builder.userData;
@@ -62,6 +67,13 @@ public class SubmitAIAppJobRequest extends Request {
     }
 
     /**
+     * @return appVersion
+     */
+    public String getAppVersion() {
+        return this.appVersion;
+    }
+
+    /**
      * @return clientToken
      */
     public String getClientToken() {
@@ -84,6 +96,7 @@ public class SubmitAIAppJobRequest extends Request {
 
     public static final class Builder extends Request.Builder<SubmitAIAppJobRequest, Builder> {
         private String appId; 
+        private String appVersion; 
         private String clientToken; 
         private String inputs; 
         private String userData; 
@@ -95,6 +108,7 @@ public class SubmitAIAppJobRequest extends Request {
         private Builder(SubmitAIAppJobRequest request) {
             super(request);
             this.appId = request.appId;
+            this.appVersion = request.appVersion;
             this.clientToken = request.clientToken;
             this.inputs = request.inputs;
             this.userData = request.userData;
@@ -113,7 +127,19 @@ public class SubmitAIAppJobRequest extends Request {
         }
 
         /**
-         * <p>Ensures the idempotence of the request. Generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.</p>
+         * <p>The application version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>6414082205852633601002</p>
+         */
+        public Builder appVersion(String appVersion) {
+            this.putQueryParameter("AppVersion", appVersion);
+            this.appVersion = appVersion;
+            return this;
+        }
+
+        /**
+         * <p>Ensures the idempotence of the request. You can generate the value on the client side and ensure that it is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>***<em><strong>20b48fb04</strong></em></p>
@@ -125,7 +151,7 @@ public class SubmitAIAppJobRequest extends Request {
         }
 
         /**
-         * <p>The task inputs.</p>
+         * <p>The task input.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -142,7 +168,7 @@ public class SubmitAIAppJobRequest extends Request {
          * <p>The custom fields.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;Key\&quot;:\&quot;Value\&quot;}</p>
+         * <p>{&quot;Key&quot;:&quot;Value&quot;}</p>
          */
         public Builder userData(String userData) {
             this.putQueryParameter("UserData", userData);

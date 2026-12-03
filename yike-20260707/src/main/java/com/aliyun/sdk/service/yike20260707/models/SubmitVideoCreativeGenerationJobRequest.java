@@ -218,7 +218,7 @@ public class SubmitVideoCreativeGenerationJobRequest extends Request {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;AvatarPortrait\&quot;:\&quot;xxxxxxx\&quot;,\&quot;AvatarVoice\&quot;:\&quot;<a href="https://ice-ai-saas.oss-cn-shanghai.aliyuncs.com/ice-ai-saas-prd/xxxxxxx%5C%5C%22%7D">https://ice-ai-saas.oss-cn-shanghai.aliyuncs.com/ice-ai-saas-prd/xxxxxxx\\&quot;}</a></p>
+         * <p>{&quot;AvatarPortrait&quot;:&quot;xxxxxxx&quot;,&quot;AvatarVoice&quot;:&quot;<a href="https://ice-ai-saas.oss-cn-shanghai.aliyuncs.com/ice-ai-saas-prd/xxxxxxx%5C%22%7D">https://ice-ai-saas.oss-cn-shanghai.aliyuncs.com/ice-ai-saas-prd/xxxxxxx\&quot;}</a></p>
          */
         public Builder avatarData(String avatarData) {
             this.putQueryParameter("AvatarData", avatarData);
@@ -243,7 +243,7 @@ public class SubmitVideoCreativeGenerationJobRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;TextType&quot;:2,&quot;TextContent&quot;:&quot;Today, Beijing held a press conference to announce plans to further optimize the city\&quot;s transportation network, including adding three new subway lines within the next three years....&quot;,&quot;SceneImage&quot;:{&quot;Prompt&quot;:&quot;Real shot of a modern minimalist home kitchen, built-in steam oven and under-counter water purifier, warm white soft lighting, light gray marble countertop with white cabinets, clean and transparent picture with a real life atmosphere, vertical screen composition&quot;,&quot;BackgroundMediaId&quot;:&quot;<media asset ID>&quot;,&quot;BackgroundMediaUrl&quot;:&quot;<a href="https://example.com/bg.jpg%22%7D%7D">https://example.com/bg.jpg&quot;}}</a></p>
+         * <p>{&quot;TextType&quot;:2,&quot;TextContent&quot;:&quot;Today, Beijing held a press conference to announce plans to further optimize the city&quot;s transportation network, including adding three new subway lines within the next three years....&quot;,&quot;SceneImage&quot;:{&quot;Prompt&quot;:&quot;Real shot of a modern minimalist home kitchen, built-in steam oven and under-counter water purifier, warm white soft lighting, light gray marble countertop with white cabinets, clean and transparent picture with a real life atmosphere, vertical screen composition&quot;,&quot;BackgroundMediaId&quot;:&quot;<media asset ID>&quot;,&quot;BackgroundMediaUrl&quot;:&quot;<a href="https://example.com/bg.jpg%22%7D%7D">https://example.com/bg.jpg&quot;}}</a></p>
          */
         public Builder jobParams(String jobParams) {
             this.putQueryParameter("JobParams", jobParams);
@@ -255,7 +255,7 @@ public class SubmitVideoCreativeGenerationJobRequest extends Request {
          * <p>The output language. The value is a JSON array string. Valid values: CN, EN, and YUE. The <code>avatar-broadcast</code> and <code>creator-sales</code> scenes only support Chinese.</p>
          * 
          * <strong>example:</strong>
-         * <p>[\&quot;CN\&quot;,\&quot;EN\&quot;,\&quot;YUE\&quot;]</p>
+         * <p>[&quot;CN&quot;,&quot;EN&quot;,&quot;YUE&quot;]</p>
          */
         public Builder outputLanguages(String outputLanguages) {
             this.putQueryParameter("OutputLanguages", outputLanguages);
@@ -324,7 +324,7 @@ public class SubmitVideoCreativeGenerationJobRequest extends Request {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;Type\&quot;:\&quot;video\&quot;,\&quot;MediaId\&quot;:\&quot;xxxxxxxx\&quot;,\&quot;Action\&quot;:\&quot;match\&quot;}]</p>
+         * <p>[{&quot;Type&quot;:&quot;video&quot;,&quot;MediaId&quot;:&quot;xxxxxxxx&quot;,&quot;Action&quot;:&quot;match&quot;}]</p>
          */
         public Builder userMaterials(String userMaterials) {
             this.putQueryParameter("UserMaterials", userMaterials);

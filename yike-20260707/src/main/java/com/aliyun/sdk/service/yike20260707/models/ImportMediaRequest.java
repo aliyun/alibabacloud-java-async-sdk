@@ -436,7 +436,7 @@ public class ImportMediaRequest extends Request {
          * <p>The configuration for registering the media asset.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;SearchLibName\&quot;:\&quot;AiSaasLib_34140718_MA\&quot;}</p>
+         * <p>{&quot;SearchLibName&quot;:&quot;AiSaasLib_34140718_MA&quot;}</p>
          */
         public Builder registerConfig(String registerConfig) {
             this.putQueryParameter("RegisterConfig", registerConfig);

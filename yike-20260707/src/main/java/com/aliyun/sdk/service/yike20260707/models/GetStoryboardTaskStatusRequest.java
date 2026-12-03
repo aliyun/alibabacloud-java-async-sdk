@@ -12,11 +12,11 @@ import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
  * 
- * {@link GetVideoRemakeJobRequest} extends {@link RequestModel}
+ * {@link GetStoryboardTaskStatusRequest} extends {@link RequestModel}
  *
- * <p>GetVideoRemakeJobRequest</p>
+ * <p>GetStoryboardTaskStatusRequest</p>
  */
-public class GetVideoRemakeJobRequest extends Request {
+public class GetStoryboardTaskStatusRequest extends Request {
     @com.aliyun.core.annotation.Host
     @com.aliyun.core.annotation.NameInMap("RegionId")
     private String regionId;
@@ -25,7 +25,7 @@ public class GetVideoRemakeJobRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("JobId")
     private String jobId;
 
-    private GetVideoRemakeJobRequest(Builder builder) {
+    private GetStoryboardTaskStatusRequest(Builder builder) {
         super(builder);
         this.regionId = builder.regionId;
         this.jobId = builder.jobId;
@@ -35,7 +35,7 @@ public class GetVideoRemakeJobRequest extends Request {
         return new Builder();
     }
 
-    public static GetVideoRemakeJobRequest create() {
+    public static GetStoryboardTaskStatusRequest create() {
         return builder().build();
     }
 
@@ -58,7 +58,7 @@ public class GetVideoRemakeJobRequest extends Request {
         return this.jobId;
     }
 
-    public static final class Builder extends Request.Builder<GetVideoRemakeJobRequest, Builder> {
+    public static final class Builder extends Request.Builder<GetStoryboardTaskStatusRequest, Builder> {
         private String regionId; 
         private String jobId; 
 
@@ -66,7 +66,7 @@ public class GetVideoRemakeJobRequest extends Request {
             super();
         } 
 
-        private Builder(GetVideoRemakeJobRequest request) {
+        private Builder(GetStoryboardTaskStatusRequest request) {
             super(request);
             this.regionId = request.regionId;
             this.jobId = request.jobId;
@@ -82,10 +82,10 @@ public class GetVideoRemakeJobRequest extends Request {
         }
 
         /**
-         * <p>The task ID returned by SubmitVideoRemakeJob.</p>
+         * <p>The job ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>0123456789abcdef0123456789abcdef</p>
+         * <p>68ca759e798b40b4903b255*******</p>
          */
         public Builder jobId(String jobId) {
             this.putQueryParameter("JobId", jobId);
@@ -94,8 +94,8 @@ public class GetVideoRemakeJobRequest extends Request {
         }
 
         @Override
-        public GetVideoRemakeJobRequest build() {
-            return new GetVideoRemakeJobRequest(this);
+        public GetStoryboardTaskStatusRequest build() {
+            return new GetStoryboardTaskStatusRequest(this);
         } 
 
     } 

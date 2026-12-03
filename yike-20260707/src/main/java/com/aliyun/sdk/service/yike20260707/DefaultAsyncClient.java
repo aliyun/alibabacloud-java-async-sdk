@@ -212,6 +212,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of CreateStoryboard  CreateStoryboardRequest
+     * @return CreateStoryboardResponse
+     */
+    @Override
+    public CompletableFuture<CreateStoryboardResponse> createStoryboard(CreateStoryboardRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("CreateStoryboard").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateStoryboardResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateStoryboardResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
@@ -525,18 +543,18 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * @param request the request parameters of GetRemakeScriptJob  GetRemakeScriptJobRequest
-     * @return GetRemakeScriptJobResponse
+     * @param request the request parameters of GetStoryboardTaskStatus  GetStoryboardTaskStatusRequest
+     * @return GetStoryboardTaskStatusResponse
      */
     @Override
-    public CompletableFuture<GetRemakeScriptJobResponse> getRemakeScriptJob(GetRemakeScriptJobRequest request) {
+    public CompletableFuture<GetStoryboardTaskStatusResponse> getStoryboardTaskStatus(GetStoryboardTaskStatusRequest request) {
         try {
             this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetRemakeScriptJob").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetRemakeScriptJobResponse.create());
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetStoryboardTaskStatus").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetStoryboardTaskStatusResponse.create());
             return this.handler.execute(params);
         } catch (Exception e) {
-            CompletableFuture<GetRemakeScriptJobResponse> future = new CompletableFuture<>();
+            CompletableFuture<GetStoryboardTaskStatusResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -623,38 +641,20 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the task status based on the JobId returned by SubmitVideoRemakeJob. Upon completion, returns the download URLs of the JSON files for the video content understanding results and the creative script. If the task fails, returns ErrorCode and ErrorMessage.</p>
+     * <p>Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.</p>
      * 
-     * @param request the request parameters of GetVideoRemakeJob  GetVideoRemakeJobRequest
-     * @return GetVideoRemakeJobResponse
+     * @param request the request parameters of GetVideoRemakeRenderJob  GetVideoRemakeRenderJobRequest
+     * @return GetVideoRemakeRenderJobResponse
      */
     @Override
-    public CompletableFuture<GetVideoRemakeJobResponse> getVideoRemakeJob(GetVideoRemakeJobRequest request) {
+    public CompletableFuture<GetVideoRemakeRenderJobResponse> getVideoRemakeRenderJob(GetVideoRemakeRenderJobRequest request) {
         try {
             this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetVideoRemakeJob").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetVideoRemakeJobResponse.create());
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetVideoRemakeRenderJob").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetVideoRemakeRenderJobResponse.create());
             return this.handler.execute(params);
         } catch (Exception e) {
-            CompletableFuture<GetVideoRemakeJobResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
-     * @param request the request parameters of GetVideoRenderJob  GetVideoRenderJobRequest
-     * @return GetVideoRenderJobResponse
-     */
-    @Override
-    public CompletableFuture<GetVideoRenderJobResponse> getVideoRenderJob(GetVideoRenderJobRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetVideoRenderJob").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetVideoRenderJobResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<GetVideoRenderJobResponse> future = new CompletableFuture<>();
+            CompletableFuture<GetVideoRemakeRenderJobResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -963,21 +963,18 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * <b>description</b> :
-     * <p>This API generates a new voiceover script based on content understanding results and new product or avatar information. It also supports passing custom parameters through the UserData field, which are returned as-is in the callback.</p>
-     * 
-     * @param request the request parameters of SubmitRemakeScriptJob  SubmitRemakeScriptJobRequest
-     * @return SubmitRemakeScriptJobResponse
+     * @param request the request parameters of SubmitStoryboardScriptGenerate  SubmitStoryboardScriptGenerateRequest
+     * @return SubmitStoryboardScriptGenerateResponse
      */
     @Override
-    public CompletableFuture<SubmitRemakeScriptJobResponse> submitRemakeScriptJob(SubmitRemakeScriptJobRequest request) {
+    public CompletableFuture<SubmitStoryboardScriptGenerateResponse> submitStoryboardScriptGenerate(SubmitStoryboardScriptGenerateRequest request) {
         try {
             this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("SubmitRemakeScriptJob").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SubmitRemakeScriptJobResponse.create());
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("SubmitStoryboardScriptGenerate").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SubmitStoryboardScriptGenerateResponse.create());
             return this.handler.execute(params);
         } catch (Exception e) {
-            CompletableFuture<SubmitRemakeScriptJobResponse> future = new CompletableFuture<>();
+            CompletableFuture<SubmitStoryboardScriptGenerateResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1064,38 +1061,20 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Submits the original video and remake information such as new products and characters to asynchronously complete video content understanding and creative script generation. Uses the returned JobId to call GetVideoRemakeJob to query the progress and outputs. Video rendering requires a separate call to SubmitVideoRenderJob.</p>
+     * <p>Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.</p>
      * 
-     * @param request the request parameters of SubmitVideoRemakeJob  SubmitVideoRemakeJobRequest
-     * @return SubmitVideoRemakeJobResponse
+     * @param request the request parameters of SubmitVideoRemakeRenderJob  SubmitVideoRemakeRenderJobRequest
+     * @return SubmitVideoRemakeRenderJobResponse
      */
     @Override
-    public CompletableFuture<SubmitVideoRemakeJobResponse> submitVideoRemakeJob(SubmitVideoRemakeJobRequest request) {
+    public CompletableFuture<SubmitVideoRemakeRenderJobResponse> submitVideoRemakeRenderJob(SubmitVideoRemakeRenderJobRequest request) {
         try {
             this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("SubmitVideoRemakeJob").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SubmitVideoRemakeJobResponse.create());
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("SubmitVideoRemakeRenderJob").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SubmitVideoRemakeRenderJobResponse.create());
             return this.handler.execute(params);
         } catch (Exception e) {
-            CompletableFuture<SubmitVideoRemakeJobResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
-     * @param request the request parameters of SubmitVideoRenderJob  SubmitVideoRenderJobRequest
-     * @return SubmitVideoRenderJobResponse
-     */
-    @Override
-    public CompletableFuture<SubmitVideoRenderJobResponse> submitVideoRenderJob(SubmitVideoRenderJobRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("SubmitVideoRenderJob").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SubmitVideoRenderJobResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<SubmitVideoRenderJobResponse> future = new CompletableFuture<>();
+            CompletableFuture<SubmitVideoRemakeRenderJobResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1103,7 +1082,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to be enabled.</p>
+     * <p>Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to enable.</p>
      * 
      * @param request the request parameters of SubmitVideoTranslationJob  SubmitVideoTranslationJobRequest
      * @return SubmitVideoTranslationJobResponse

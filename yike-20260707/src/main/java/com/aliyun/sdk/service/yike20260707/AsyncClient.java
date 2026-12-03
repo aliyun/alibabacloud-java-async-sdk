@@ -96,6 +96,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateProjectResponse> createProject(CreateProjectRequest request);
 
     /**
+     * @param request the request parameters of CreateStoryboard  CreateStoryboardRequest
+     * @return CreateStoryboardResponse
+     */
+    CompletableFuture<CreateStoryboardResponse> createStoryboard(CreateStoryboardRequest request);
+
+    /**
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
@@ -229,10 +235,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetProjectResponse> getProject(GetProjectRequest request);
 
     /**
-     * @param request the request parameters of GetRemakeScriptJob  GetRemakeScriptJobRequest
-     * @return GetRemakeScriptJobResponse
+     * @param request the request parameters of GetStoryboardTaskStatus  GetStoryboardTaskStatusRequest
+     * @return GetStoryboardTaskStatusResponse
      */
-    CompletableFuture<GetRemakeScriptJobResponse> getRemakeScriptJob(GetRemakeScriptJobRequest request);
+    CompletableFuture<GetStoryboardTaskStatusResponse> getStoryboardTaskStatus(GetStoryboardTaskStatusRequest request);
 
     /**
      * <b>description</b> :
@@ -267,18 +273,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the task status based on the JobId returned by SubmitVideoRemakeJob. Upon completion, returns the download URLs of the JSON files for the video content understanding results and the creative script. If the task fails, returns ErrorCode and ErrorMessage.</p>
+     * <p>Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.</p>
      * 
-     * @param request the request parameters of GetVideoRemakeJob  GetVideoRemakeJobRequest
-     * @return GetVideoRemakeJobResponse
+     * @param request the request parameters of GetVideoRemakeRenderJob  GetVideoRemakeRenderJobRequest
+     * @return GetVideoRemakeRenderJobResponse
      */
-    CompletableFuture<GetVideoRemakeJobResponse> getVideoRemakeJob(GetVideoRemakeJobRequest request);
-
-    /**
-     * @param request the request parameters of GetVideoRenderJob  GetVideoRenderJobRequest
-     * @return GetVideoRenderJobResponse
-     */
-    CompletableFuture<GetVideoRenderJobResponse> getVideoRenderJob(GetVideoRenderJobRequest request);
+    CompletableFuture<GetVideoRemakeRenderJobResponse> getVideoRemakeRenderJob(GetVideoRemakeRenderJobRequest request);
 
     /**
      * <b>description</b> :
@@ -403,13 +403,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<SubmitMediaComprehensionJobResponse> submitMediaComprehensionJob(SubmitMediaComprehensionJobRequest request);
 
     /**
-     * <b>description</b> :
-     * <p>This API generates a new voiceover script based on content understanding results and new product or avatar information. It also supports passing custom parameters through the UserData field, which are returned as-is in the callback.</p>
-     * 
-     * @param request the request parameters of SubmitRemakeScriptJob  SubmitRemakeScriptJobRequest
-     * @return SubmitRemakeScriptJobResponse
+     * @param request the request parameters of SubmitStoryboardScriptGenerate  SubmitStoryboardScriptGenerateRequest
+     * @return SubmitStoryboardScriptGenerateResponse
      */
-    CompletableFuture<SubmitRemakeScriptJobResponse> submitRemakeScriptJob(SubmitRemakeScriptJobRequest request);
+    CompletableFuture<SubmitStoryboardScriptGenerateResponse> submitStoryboardScriptGenerate(SubmitStoryboardScriptGenerateRequest request);
 
     /**
      * <b>description</b> :
@@ -444,22 +441,16 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Submits the original video and remake information such as new products and characters to asynchronously complete video content understanding and creative script generation. Uses the returned JobId to call GetVideoRemakeJob to query the progress and outputs. Video rendering requires a separate call to SubmitVideoRenderJob.</p>
+     * <p>Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.</p>
      * 
-     * @param request the request parameters of SubmitVideoRemakeJob  SubmitVideoRemakeJobRequest
-     * @return SubmitVideoRemakeJobResponse
+     * @param request the request parameters of SubmitVideoRemakeRenderJob  SubmitVideoRemakeRenderJobRequest
+     * @return SubmitVideoRemakeRenderJobResponse
      */
-    CompletableFuture<SubmitVideoRemakeJobResponse> submitVideoRemakeJob(SubmitVideoRemakeJobRequest request);
-
-    /**
-     * @param request the request parameters of SubmitVideoRenderJob  SubmitVideoRenderJobRequest
-     * @return SubmitVideoRenderJobResponse
-     */
-    CompletableFuture<SubmitVideoRenderJobResponse> submitVideoRenderJob(SubmitVideoRenderJobRequest request);
+    CompletableFuture<SubmitVideoRemakeRenderJobResponse> submitVideoRemakeRenderJob(SubmitVideoRemakeRenderJobRequest request);
 
     /**
      * <b>description</b> :
-     * <p>Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to be enabled.</p>
+     * <p>Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to enable.</p>
      * 
      * @param request the request parameters of SubmitVideoTranslationJob  SubmitVideoTranslationJobRequest
      * @return SubmitVideoTranslationJobResponse

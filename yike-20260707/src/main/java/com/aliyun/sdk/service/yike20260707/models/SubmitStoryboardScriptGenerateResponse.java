@@ -12,11 +12,11 @@ import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
  * 
- * {@link GetVideoRenderJobResponse} extends {@link TeaModel}
+ * {@link SubmitStoryboardScriptGenerateResponse} extends {@link TeaModel}
  *
- * <p>GetVideoRenderJobResponse</p>
+ * <p>SubmitStoryboardScriptGenerateResponse</p>
  */
-public class GetVideoRenderJobResponse extends Response {
+public class SubmitStoryboardScriptGenerateResponse extends Response {
     @com.aliyun.core.annotation.NameInMap("headers")
     private java.util.Map<String, String> headers;
 
@@ -24,16 +24,16 @@ public class GetVideoRenderJobResponse extends Response {
     private Integer statusCode;
 
     @com.aliyun.core.annotation.NameInMap("body")
-    private GetVideoRenderJobResponseBody body;
+    private SubmitStoryboardScriptGenerateResponseBody body;
 
-    private GetVideoRenderJobResponse(BuilderImpl builder) {
+    private SubmitStoryboardScriptGenerateResponse(BuilderImpl builder) {
         super(builder);
         this.headers = builder.headers;
         this.statusCode = builder.statusCode;
         this.body = builder.body;
     }
 
-    public static GetVideoRenderJobResponse create() {
+    public static SubmitStoryboardScriptGenerateResponse create() {
         return new BuilderImpl().build();
     }
 
@@ -59,35 +59,35 @@ public class GetVideoRenderJobResponse extends Response {
     /**
      * @return body
      */
-    public GetVideoRenderJobResponseBody getBody() {
+    public SubmitStoryboardScriptGenerateResponseBody getBody() {
         return this.body;
     }
 
-    public interface Builder extends Response.Builder<GetVideoRenderJobResponse, Builder> {
+    public interface Builder extends Response.Builder<SubmitStoryboardScriptGenerateResponse, Builder> {
 
         Builder headers(java.util.Map<String, String> headers);
 
         Builder statusCode(Integer statusCode);
 
-        Builder body(GetVideoRenderJobResponseBody body);
+        Builder body(SubmitStoryboardScriptGenerateResponseBody body);
 
         @Override
-        GetVideoRenderJobResponse build();
+        SubmitStoryboardScriptGenerateResponse build();
 
     } 
 
     private static final class BuilderImpl
-            extends Response.BuilderImpl<GetVideoRenderJobResponse, Builder>
+            extends Response.BuilderImpl<SubmitStoryboardScriptGenerateResponse, Builder>
             implements Builder {
         private java.util.Map<String, String> headers; 
         private Integer statusCode; 
-        private GetVideoRenderJobResponseBody body; 
+        private SubmitStoryboardScriptGenerateResponseBody body; 
 
         private BuilderImpl() {
             super();
         } 
 
-        private BuilderImpl(GetVideoRenderJobResponse response) {
+        private BuilderImpl(SubmitStoryboardScriptGenerateResponse response) {
             super(response);
             this.headers = response.headers;
             this.statusCode = response.statusCode;
@@ -116,14 +116,14 @@ public class GetVideoRenderJobResponse extends Response {
          * body.
          */
         @Override
-        public Builder body(GetVideoRenderJobResponseBody body) {
+        public Builder body(SubmitStoryboardScriptGenerateResponseBody body) {
             this.body = body;
             return this;
         }
 
         @Override
-        public GetVideoRenderJobResponse build() {
-            return new GetVideoRenderJobResponse(this);
+        public SubmitStoryboardScriptGenerateResponse build() {
+            return new SubmitStoryboardScriptGenerateResponse(this);
         } 
 
     } 

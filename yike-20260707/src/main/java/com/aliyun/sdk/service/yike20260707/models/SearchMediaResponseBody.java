@@ -1179,7 +1179,7 @@ public class SearchMediaResponseBody extends TeaModel {
              * <p>The content of the dynamic metadata.</p>
              * 
              * <strong>example:</strong>
-             * <p>&quot;{\&quot;ThirdPartyAssetStatus\&quot;:\&quot;Success\&quot;}&quot;</p>
+             * <p>&quot;{&quot;ThirdPartyAssetStatus&quot;:&quot;Success&quot;}&quot;</p>
              */
             public Builder data(String data) {
                 this.data = data;
