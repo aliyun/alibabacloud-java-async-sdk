@@ -104,7 +104,7 @@ public class ListArtifactsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of results returned on the current page.</p>
+         * <p>The maximum number of results to return.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -115,10 +115,10 @@ public class ListArtifactsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token for the next page of results. This parameter is returned only if more results are available. To retrieve the next page, use this token in the <code>nextToken</code> query parameter of your next request.</p>
+         * <p>The pagination token for the next page. An empty string indicates that no more results are available. To query the next page, pass this value as is in the request for the same directory.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>agents/1234567890123456/test/home/starops/missions/mission-xxx/artifacts/2026-05/05-01/xxxx.md</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -221,7 +221,7 @@ public class ListArtifactsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether the item is a directory. A value of <code>true</code> indicates a directory and <code>false</code> indicates a file.</p>
+             * <p>Specifies whether the artifact is a directory.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -232,7 +232,7 @@ public class ListArtifactsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time the artifact was last modified, in UTC.</p>
+             * <p>The last modified time.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-04-30T16:03:54Z</p>
@@ -243,7 +243,7 @@ public class ListArtifactsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The path of the artifact.</p>
+             * <p>The path.</p>
              * 
              * <strong>example:</strong>
              * <p>missions/mission-xxx/artifacts/2026-05/05-01/xxxx.md</p>
@@ -254,7 +254,7 @@ public class ListArtifactsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the artifact in bytes.</p>
+             * <p>The size.</p>
              * 
              * <strong>example:</strong>
              * <p>21950</p>

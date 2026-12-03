@@ -217,7 +217,7 @@ public class ListDigitalEmployeesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return per page. Default value: 20. Maximum value: 100.</p>
+         * <p>The number of entries per page. Default value: 20. Maximum value: 100.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -244,7 +244,7 @@ public class ListDigitalEmployeesRequest extends Request {
          * <p>The token for the next query.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxxxx</p>
+         * <p>OPqV5N0bjgAu****</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("nextToken", nextToken);
@@ -253,7 +253,7 @@ public class ListDigitalEmployeesRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-ae******ey</p>

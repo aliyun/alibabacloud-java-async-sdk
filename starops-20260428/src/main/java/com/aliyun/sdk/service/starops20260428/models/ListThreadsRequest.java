@@ -157,7 +157,7 @@ public class ListThreadsRequest extends Request {
         }
 
         /**
-         * <p>The filter conditions for the query. If this parameter is not specified, all topics under the instance are queried.</p>
+         * <p>The filter conditions for the query. If you do not specify this parameter, all threads under the instance are queried.</p>
          */
         public Builder filter(java.util.List<Filter> filter) {
             String filterShrink = shrink(filter, "filter", "json");
@@ -167,7 +167,7 @@ public class ListThreadsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to include threads created by mission.</p>
+         * <p>Specifies whether to include threads created by missions.</p>
          */
         public Builder includeMission(Boolean includeMission) {
             this.putQueryParameter("includeMission", includeMission);
@@ -191,7 +191,7 @@ public class ListThreadsRequest extends Request {
          * <p>The pagination token.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxxxx</p>
+         * <p>OPqV5N0bjgAu****</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("nextToken", nextToken);
@@ -212,7 +212,7 @@ public class ListThreadsRequest extends Request {
         }
 
         /**
-         * <p>The session ID.</p>
+         * <p>The thread ID.</p>
          * 
          * <strong>example:</strong>
          * <p>thread-123123</p>
@@ -297,7 +297,7 @@ public class ListThreadsRequest extends Request {
             }
 
             /**
-             * <p>The value to set.</p>
+             * <p>The filter value.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

@@ -72,6 +72,24 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.</p>
+     * 
+     * @param request the request parameters of CreateSatellite  CreateSatelliteRequest
+     * @return CreateSatelliteResponse
+     */
+    CompletableFuture<CreateSatelliteResponse> createSatellite(CreateSatelliteRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Creates an extension configuration, such as a private HTTP MCP server, and a tool execution policy under a specified environment agent.</p>
+     * 
+     * @param request the request parameters of CreateSatelliteExtension  CreateSatelliteExtensionRequest
+     * @return CreateSatelliteExtensionResponse
+     */
+    CompletableFuture<CreateSatelliteExtensionResponse> createSatelliteExtension(CreateSatelliteExtensionRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Creates a thread for a specified digital employee.</p>
      * 
      * @param request the request parameters of CreateThread  CreateThreadRequest
@@ -117,6 +135,24 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.</p>
+     * 
+     * @param request the request parameters of DeleteSatellite  DeleteSatelliteRequest
+     * @return DeleteSatelliteResponse
+     */
+    CompletableFuture<DeleteSatelliteResponse> deleteSatellite(DeleteSatelliteRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes the extension configuration and tool policies under a specified environment agent.</p>
+     * 
+     * @param request the request parameters of DeleteSatelliteExtension  DeleteSatelliteExtensionRequest
+     * @return DeleteSatelliteExtensionResponse
+     */
+    CompletableFuture<DeleteSatelliteExtensionResponse> deleteSatelliteExtension(DeleteSatelliteExtensionRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>This operation deletes a specified thread.</p>
      * 
      * @param request the request parameters of DeleteThread  DeleteThreadRequest
@@ -132,6 +168,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return FetchRemoteMcpToolsResponse
      */
     CompletableFuture<FetchRemoteMcpToolsResponse> fetchRemoteMcpTools(FetchRemoteMcpToolsRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.</p>
+     * 
+     * @param request the request parameters of FetchSatelliteExtensionTools  FetchSatelliteExtensionToolsRequest
+     * @return FetchSatelliteExtensionToolsResponse
+     */
+    CompletableFuture<FetchSatelliteExtensionToolsResponse> fetchSatelliteExtensionTools(FetchSatelliteExtensionToolsRequest request);
 
     /**
      * <b>description</b> :
@@ -195,6 +240,24 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Queries the configuration information and binding token of an environment agent under a specified digital worker.</p>
+     * 
+     * @param request the request parameters of GetSatellite  GetSatelliteRequest
+     * @return GetSatelliteResponse
+     */
+    CompletableFuture<GetSatelliteResponse> getSatellite(GetSatelliteRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.</p>
+     * 
+     * @param request the request parameters of GetSatelliteExtension  GetSatelliteExtensionRequest
+     * @return GetSatelliteExtensionResponse
+     */
+    CompletableFuture<GetSatelliteExtensionResponse> getSatelliteExtension(GetSatelliteExtensionRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Retrieves a session.</p>
      * 
      * @param request the request parameters of GetThread  GetThreadRequest
@@ -213,7 +276,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Lists the artifacts for a specified digital employee.</p>
+     * <p>Lists the artifacts.</p>
      * 
      * @param request the request parameters of ListArtifacts  ListArtifactsRequest
      * @return ListArtifactsResponse
@@ -258,12 +321,57 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Queries the configurations, synchronization progress, and running statuses of all extensions under a specified environment agent.</p>
+     * 
+     * @param request the request parameters of ListSatelliteExtensions  ListSatelliteExtensionsRequest
+     * @return ListSatelliteExtensionsResponse
+     */
+    CompletableFuture<ListSatelliteExtensionsResponse> listSatelliteExtensions(ListSatelliteExtensionsRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.</p>
+     * 
+     * @param request the request parameters of ListSatelliteMachines  ListSatelliteMachinesRequest
+     * @return ListSatelliteMachinesResponse
+     */
+    CompletableFuture<ListSatelliteMachinesResponse> listSatelliteMachines(ListSatelliteMachinesRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.</p>
+     * 
+     * @param request the request parameters of ListSatellites  ListSatellitesRequest
+     * @return ListSatellitesResponse
+     */
+    CompletableFuture<ListSatellitesResponse> listSatellites(ListSatellitesRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Lists sessions.</p>
      * 
      * @param request the request parameters of ListThreads  ListThreadsRequest
      * @return ListThreadsResponse
      */
     CompletableFuture<ListThreadsResponse> listThreads(ListThreadsRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Notifies the machine to immediately reconnect to the specified environment agent extension, refresh the tool catalog, and report the latest status.</p>
+     * 
+     * @param request the request parameters of RecheckSatelliteExtension  RecheckSatelliteExtensionRequest
+     * @return RecheckSatelliteExtensionResponse
+     */
+    CompletableFuture<RecheckSatelliteExtensionResponse> recheckSatelliteExtension(RecheckSatelliteExtensionRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Dissociates the specified machine from the environment proxy.</p>
+     * 
+     * @param request the request parameters of UnbindSatelliteMachine  UnbindSatelliteMachineRequest
+     * @return UnbindSatelliteMachineResponse
+     */
+    CompletableFuture<UnbindSatelliteMachineResponse> unbindSatelliteMachine(UnbindSatelliteMachineRequest request);
 
     /**
      * <b>description</b> :
@@ -297,6 +405,24 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpdateMcpServiceResponse
      */
     CompletableFuture<UpdateMcpServiceResponse> updateMcpService(UpdateMcpServiceRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.</p>
+     * 
+     * @param request the request parameters of UpdateSatellite  UpdateSatelliteRequest
+     * @return UpdateSatelliteResponse
+     */
+    CompletableFuture<UpdateSatelliteResponse> updateSatellite(UpdateSatelliteRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.</p>
+     * 
+     * @param request the request parameters of UpdateSatelliteExtension  UpdateSatelliteExtensionRequest
+     * @return UpdateSatelliteExtensionResponse
+     */
+    CompletableFuture<UpdateSatelliteExtensionResponse> updateSatelliteExtension(UpdateSatelliteExtensionRequest request);
 
     /**
      * <b>description</b> :

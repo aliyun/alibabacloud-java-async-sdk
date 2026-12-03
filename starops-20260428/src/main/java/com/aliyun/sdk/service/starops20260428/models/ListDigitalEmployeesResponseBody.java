@@ -114,7 +114,7 @@ public class ListDigitalEmployeesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of results returned.</p>
+         * <p>The maximum number of returned results.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -128,7 +128,7 @@ public class ListDigitalEmployeesResponseBody extends TeaModel {
          * <p>The token for the next query.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxxx</p>
+         * <p>OPqV5N0bjgAu****</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -253,7 +253,7 @@ public class ListDigitalEmployeesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Model Studio index ID.</p>
+             * <p>The ID of the Model Studio index.</p>
              * 
              * <strong>example:</strong>
              * <p>index-xxxx</p>
@@ -275,7 +275,7 @@ public class ListDigitalEmployeesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Model Studio workspace ID.</p>
+             * <p>The ID of the Model Studio workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>llm-xxxx</p>
@@ -599,7 +599,7 @@ public class ListDigitalEmployeesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time in RFC 3339 format. The time zone is UTC.</p>
+             * <p>The creation time, in RFC 3339 format. The time zone is UTC.</p>
              * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
              * 
              * <strong>example:</strong>
@@ -674,7 +674,7 @@ public class ListDigitalEmployeesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource group ID.</p>
+             * <p>The ID of the resource group.</p>
              * 
              * <strong>example:</strong>
              * <p>rg-ae******ey</p>
@@ -696,7 +696,7 @@ public class ListDigitalEmployeesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the digital employee. Valid values: 0: Normal. 1: Disabled.</p>
+             * <p>The status of the digital employee.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -715,7 +715,7 @@ public class ListDigitalEmployeesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update time in RFC 3339 format. The time zone is UTC.</p>
+             * <p>The update time, in RFC 3339 format. The time zone is UTC.</p>
              * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
              * 
              * <strong>example:</strong>

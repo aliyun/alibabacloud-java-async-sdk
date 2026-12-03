@@ -75,7 +75,7 @@ public class GetArtifactRequest extends Request {
         } 
 
         /**
-         * <p>The name of the Digital Employee.</p>
+         * <p>The name of the digital employee.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class GetArtifactRequest extends Request {
         }
 
         /**
-         * <p>The path to the artifact.</p>
+         * <p>The artifact path.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

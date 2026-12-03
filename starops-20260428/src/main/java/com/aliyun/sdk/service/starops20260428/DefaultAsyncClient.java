@@ -186,6 +186,48 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.</p>
+     * 
+     * @param request the request parameters of CreateSatellite  CreateSatelliteRequest
+     * @return CreateSatelliteResponse
+     */
+    @Override
+    public CompletableFuture<CreateSatelliteResponse> createSatellite(CreateSatelliteRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateSatellite").setMethod(HttpMethod.POST).setPathRegex("/digitalEmployee/{name}/satellites").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateSatelliteResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateSatelliteResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Creates an extension configuration, such as a private HTTP MCP server, and a tool execution policy under a specified environment agent.</p>
+     * 
+     * @param request the request parameters of CreateSatelliteExtension  CreateSatelliteExtensionRequest
+     * @return CreateSatelliteExtensionResponse
+     */
+    @Override
+    public CompletableFuture<CreateSatelliteExtensionResponse> createSatelliteExtension(CreateSatelliteExtensionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateSatelliteExtension").setMethod(HttpMethod.POST).setPathRegex("/digitalEmployee/{name}/satellites/{satelliteId}/extensions").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateSatelliteExtensionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateSatelliteExtensionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Creates a thread for a specified digital employee.</p>
      * 
      * @param request the request parameters of CreateThread  CreateThreadRequest
@@ -303,6 +345,48 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.</p>
+     * 
+     * @param request the request parameters of DeleteSatellite  DeleteSatelliteRequest
+     * @return DeleteSatelliteResponse
+     */
+    @Override
+    public CompletableFuture<DeleteSatelliteResponse> deleteSatellite(DeleteSatelliteRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteSatellite").setMethod(HttpMethod.DELETE).setPathRegex("/digitalEmployee/{name}/satellites/{satelliteId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteSatelliteResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteSatelliteResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes the extension configuration and tool policies under a specified environment agent.</p>
+     * 
+     * @param request the request parameters of DeleteSatelliteExtension  DeleteSatelliteExtensionRequest
+     * @return DeleteSatelliteExtensionResponse
+     */
+    @Override
+    public CompletableFuture<DeleteSatelliteExtensionResponse> deleteSatelliteExtension(DeleteSatelliteExtensionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteSatelliteExtension").setMethod(HttpMethod.DELETE).setPathRegex("/digitalEmployee/{name}/satellites/{satelliteId}/extension/{extensionName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteSatelliteExtensionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteSatelliteExtensionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>This operation deletes a specified thread.</p>
      * 
      * @param request the request parameters of DeleteThread  DeleteThreadRequest
@@ -338,6 +422,27 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<FetchRemoteMcpToolsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.</p>
+     * 
+     * @param request the request parameters of FetchSatelliteExtensionTools  FetchSatelliteExtensionToolsRequest
+     * @return FetchSatelliteExtensionToolsResponse
+     */
+    @Override
+    public CompletableFuture<FetchSatelliteExtensionToolsResponse> fetchSatelliteExtensionTools(FetchSatelliteExtensionToolsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("FetchSatelliteExtensionTools").setMethod(HttpMethod.POST).setPathRegex("/digitalEmployee/{name}/satellites/{satelliteId}/extensionTools").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(FetchSatelliteExtensionToolsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<FetchSatelliteExtensionToolsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -489,6 +594,48 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Queries the configuration information and binding token of an environment agent under a specified digital worker.</p>
+     * 
+     * @param request the request parameters of GetSatellite  GetSatelliteRequest
+     * @return GetSatelliteResponse
+     */
+    @Override
+    public CompletableFuture<GetSatelliteResponse> getSatellite(GetSatelliteRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetSatellite").setMethod(HttpMethod.GET).setPathRegex("/digitalEmployee/{name}/satellites/{satelliteId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetSatelliteResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetSatelliteResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.</p>
+     * 
+     * @param request the request parameters of GetSatelliteExtension  GetSatelliteExtensionRequest
+     * @return GetSatelliteExtensionResponse
+     */
+    @Override
+    public CompletableFuture<GetSatelliteExtensionResponse> getSatelliteExtension(GetSatelliteExtensionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetSatelliteExtension").setMethod(HttpMethod.GET).setPathRegex("/digitalEmployee/{name}/satellites/{satelliteId}/extension/{extensionName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetSatelliteExtensionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetSatelliteExtensionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Retrieves a session.</p>
      * 
      * @param request the request parameters of GetThread  GetThreadRequest
@@ -531,7 +678,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Lists the artifacts for a specified digital employee.</p>
+     * <p>Lists the artifacts.</p>
      * 
      * @param request the request parameters of ListArtifacts  ListArtifactsRequest
      * @return ListArtifactsResponse
@@ -636,6 +783,69 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Queries the configurations, synchronization progress, and running statuses of all extensions under a specified environment agent.</p>
+     * 
+     * @param request the request parameters of ListSatelliteExtensions  ListSatelliteExtensionsRequest
+     * @return ListSatelliteExtensionsResponse
+     */
+    @Override
+    public CompletableFuture<ListSatelliteExtensionsResponse> listSatelliteExtensions(ListSatelliteExtensionsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListSatelliteExtensions").setMethod(HttpMethod.GET).setPathRegex("/digitalEmployee/{name}/satellites/{satelliteId}/extensions").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListSatelliteExtensionsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListSatelliteExtensionsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.</p>
+     * 
+     * @param request the request parameters of ListSatelliteMachines  ListSatelliteMachinesRequest
+     * @return ListSatelliteMachinesResponse
+     */
+    @Override
+    public CompletableFuture<ListSatelliteMachinesResponse> listSatelliteMachines(ListSatelliteMachinesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListSatelliteMachines").setMethod(HttpMethod.GET).setPathRegex("/digitalEmployee/{name}/satellites/{satelliteId}/machines").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListSatelliteMachinesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListSatelliteMachinesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.</p>
+     * 
+     * @param request the request parameters of ListSatellites  ListSatellitesRequest
+     * @return ListSatellitesResponse
+     */
+    @Override
+    public CompletableFuture<ListSatellitesResponse> listSatellites(ListSatellitesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListSatellites").setMethod(HttpMethod.GET).setPathRegex("/digitalEmployee/{name}/satellites").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListSatellitesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListSatellitesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Lists sessions.</p>
      * 
      * @param request the request parameters of ListThreads  ListThreadsRequest
@@ -650,6 +860,48 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ListThreadsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Notifies the machine to immediately reconnect to the specified environment agent extension, refresh the tool catalog, and report the latest status.</p>
+     * 
+     * @param request the request parameters of RecheckSatelliteExtension  RecheckSatelliteExtensionRequest
+     * @return RecheckSatelliteExtensionResponse
+     */
+    @Override
+    public CompletableFuture<RecheckSatelliteExtensionResponse> recheckSatelliteExtension(RecheckSatelliteExtensionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("RecheckSatelliteExtension").setMethod(HttpMethod.POST).setPathRegex("/digitalEmployee/{name}/satellites/{satelliteId}/extension/{extensionName}/recheck").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(RecheckSatelliteExtensionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<RecheckSatelliteExtensionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Dissociates the specified machine from the environment proxy.</p>
+     * 
+     * @param request the request parameters of UnbindSatelliteMachine  UnbindSatelliteMachineRequest
+     * @return UnbindSatelliteMachineResponse
+     */
+    @Override
+    public CompletableFuture<UnbindSatelliteMachineResponse> unbindSatelliteMachine(UnbindSatelliteMachineRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UnbindSatelliteMachine").setMethod(HttpMethod.DELETE).setPathRegex("/digitalEmployee/{name}/satellites/{satelliteId}/machine/{machineId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UnbindSatelliteMachineResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UnbindSatelliteMachineResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -731,6 +983,48 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<UpdateMcpServiceResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.</p>
+     * 
+     * @param request the request parameters of UpdateSatellite  UpdateSatelliteRequest
+     * @return UpdateSatelliteResponse
+     */
+    @Override
+    public CompletableFuture<UpdateSatelliteResponse> updateSatellite(UpdateSatelliteRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateSatellite").setMethod(HttpMethod.PUT).setPathRegex("/digitalEmployee/{name}/satellites/{satelliteId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateSatelliteResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateSatelliteResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.</p>
+     * 
+     * @param request the request parameters of UpdateSatelliteExtension  UpdateSatelliteExtensionRequest
+     * @return UpdateSatelliteExtensionResponse
+     */
+    @Override
+    public CompletableFuture<UpdateSatelliteExtensionResponse> updateSatelliteExtension(UpdateSatelliteExtensionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateSatelliteExtension").setMethod(HttpMethod.PUT).setPathRegex("/digitalEmployee/{name}/satellites/{satelliteId}/extension/{extensionName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateSatelliteExtensionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateSatelliteExtensionResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

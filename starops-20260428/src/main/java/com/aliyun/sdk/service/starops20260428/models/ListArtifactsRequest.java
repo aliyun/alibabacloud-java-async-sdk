@@ -103,7 +103,7 @@ public class ListArtifactsRequest extends Request {
         } 
 
         /**
-         * <p>The name of the digital employee.</p>
+         * <p>The name of the digital worker.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class ListArtifactsRequest extends Request {
         }
 
         /**
-         * <p>The artifact path from which to list artifacts. If this parameter is not specified, artifacts are listed from the root directory.</p>
+         * <p>The artifact path.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -129,7 +129,7 @@ public class ListArtifactsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of results to return. If more results are available, the response includes a <code>nextToken</code> to retrieve the next page.</p>
+         * <p>The maximum number of results to return.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -141,10 +141,10 @@ public class ListArtifactsRequest extends Request {
         }
 
         /**
-         * <p>The token used to retrieve the next page of results. You can obtain this token from the <code>nextToken</code> parameter of a previous response.</p>
+         * <p>The pagination token. Omit this parameter for the first query. To query the next page in the same directory, pass the <code>nextToken</code> value returned in the previous response as is.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>agents/1234567890123456/test/home/starops/missions/mission-xxx/artifacts/2026-05/05-01/xxxx.md</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("nextToken", nextToken);
