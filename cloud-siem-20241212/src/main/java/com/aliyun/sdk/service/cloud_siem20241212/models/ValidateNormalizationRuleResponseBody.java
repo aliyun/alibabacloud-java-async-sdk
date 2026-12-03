@@ -339,7 +339,7 @@ public class ValidateNormalizationRuleResponseBody extends TeaModel {
              * <li>OperationDenied.TheValueLessThanMin: The field value is less than the specified minimum value.</li>
              * <li>OperationDenied.TheValueMoreThanMax: The field value is greater than the specified maximum value.</li>
              * <li>OperationDenied.TheValueNotMatchRegularExpression: The field value fails the regular expression match.</li>
-             * <li>success: The validation passed.</li>
+             * <li>success: Validation passed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -351,7 +351,11 @@ public class ValidateNormalizationRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source of the normalized field. Valid values: preset and custom.</p>
+             * <p>The source of the normalized field. Valid values:</p>
+             * <ul>
+             * <li>preset: Built-in.</li>
+             * <li>custom: Custom.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>preset</p>
@@ -384,7 +388,7 @@ public class ValidateNormalizationRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the normalized field name is built into the system.</p>
+             * <p>Specifies whether the normalized field name is a system built-in name.</p>
              */
             public Builder normalizationFieldReserved(Boolean normalizationFieldReserved) {
                 this.normalizationFieldReserved = normalizationFieldReserved;
@@ -403,7 +407,7 @@ public class ValidateNormalizationRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reason why the normalized field fails the validation.</p>
+             * <p>The reason why the normalized field fails validation.</p>
              * 
              * <strong>example:</strong>
              * <p>OperationDenied.TheValueIsRequired</p>
@@ -427,9 +431,9 @@ public class ValidateNormalizationRuleResponseBody extends TeaModel {
             /**
              * <p>The validation result. Valid values:</p>
              * <ul>
-             * <li>1: The validation passed.</li>
-             * <li>0: A warning is returned.</li>
-             * <li>1: The validation failed.</li>
+             * <li>1: Validation passed.</li>
+             * <li>0: Warning.</li>
+             * <li>1: Validation failed.</li>
              * </ul>
              * 
              * <strong>example:</strong>

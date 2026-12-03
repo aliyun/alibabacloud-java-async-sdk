@@ -184,7 +184,7 @@ public class UpdateDataStorageTtlRequest extends Request {
         }
 
         /**
-         * <p>The name of the Logstore for Threat Analysis.</p>
+         * <p>The name of the user Logstore for Threat Analysis. Valid values are the Logstore names returned in NormalizationLogStores (normalized data Logstores) or SasLogStores (Security Center raw Logstores) by the GetDataStorage operation. You cannot configure the storage duration for record Logstores in RecordLogStores.</p>
          * 
          * <strong>example:</strong>
          * <p>network-activity</p>
@@ -210,8 +210,8 @@ public class UpdateDataStorageTtlRequest extends Request {
         /**
          * <p>The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets are located. Valid values:</p>
          * <ul>
-         * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
-         * <li>ap-southeast-1: The assets are located outside the Chinese mainland.</li>
+         * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
+         * <li>ap-southeast-1: Assets are located outside China.</li>
          * </ul>
          * 
          * <strong>example:</strong>

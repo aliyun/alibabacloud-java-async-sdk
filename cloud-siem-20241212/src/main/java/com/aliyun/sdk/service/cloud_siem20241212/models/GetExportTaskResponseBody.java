@@ -145,7 +145,7 @@ public class GetExportTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The task status. Valid values:</p>
+         * <p>The status of the task. Valid values:</p>
          * <ul>
          * <li>success: The export is successful.</li>
          * <li>exporting: The export is in progress.</li>
@@ -162,7 +162,7 @@ public class GetExportTaskResponseBody extends TeaModel {
         /**
          * <p>The export type. Valid values:</p>
          * <ul>
-         * <li>incident_list: incident list.</li>
+         * <li>incident_list: Event list.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -174,7 +174,7 @@ public class GetExportTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The file name.</p>
+         * <p>The name of the file.</p>
          * 
          * <strong>example:</strong>
          * <p>event_1193842352994186_17344888****.xlsx</p>
@@ -196,7 +196,7 @@ public class GetExportTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The export task ID.</p>
+         * <p>The ID of the export task.</p>
          * 
          * <strong>example:</strong>
          * <p>400185</p>
@@ -207,7 +207,7 @@ public class GetExportTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The download URL of the exported Excel file.</p>
+         * <p>The download link for the exported Excel file.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://cloud-siem-user-dataset.oss-cn-shanghai.aliyuncs.com/export_file/17661858******5/event_17661858******5_175748****.xlsx">https://cloud-siem-user-dataset.oss-cn-shanghai.aliyuncs.com/export_file/17661858******5/event_17661858******5_175748****.xlsx</a></p>
@@ -229,7 +229,7 @@ public class GetExportTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>9AAA9ED9-78F4-5021-86DC-D51C7511****</p>

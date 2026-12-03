@@ -252,7 +252,7 @@ public class ListTrafficStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The user ID that the administrator switches to when viewing from another member\&quot;s perspective.</p>
+         * <p>The user ID that the administrator switches to when viewing from another member&quot;s perspective.</p>
          * 
          * <strong>example:</strong>
          * <p>173326*******</p>

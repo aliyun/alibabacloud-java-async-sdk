@@ -333,7 +333,7 @@ public class ListAlertAggregationsRequest extends Request {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;Type\&quot;:\&quot;cost\&quot;,\&quot;Max\&quot;:\&quot;200\&quot;}</p>
+         * <p>{&quot;Type&quot;:&quot;cost&quot;,&quot;Max&quot;:&quot;200&quot;}</p>
          */
         public Builder queryCondition(String queryCondition) {
             this.putBodyParameter("QueryCondition", queryCondition);

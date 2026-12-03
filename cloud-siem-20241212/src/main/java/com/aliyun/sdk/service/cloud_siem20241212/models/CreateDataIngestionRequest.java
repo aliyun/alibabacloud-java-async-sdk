@@ -255,7 +255,10 @@ public class CreateDataIngestionRequest extends Request {
         } 
 
         /**
-         * CapacityCount.
+         * <p>The number of associated security capabilities.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder capacityCount(Integer capacityCount) {
             this.putBodyParameter("CapacityCount", capacityCount);
@@ -264,7 +267,14 @@ public class CreateDataIngestionRequest extends Request {
         }
 
         /**
-         * DataIngestionMode.
+         * <p>The data ingestion mode. Valid values:</p>
+         * <ul>
+         * <li>realtime</li>
+         * <li>scan</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>realtime</p>
          */
         public Builder dataIngestionMode(String dataIngestionMode) {
             this.putBodyParameter("DataIngestionMode", dataIngestionMode);
@@ -273,7 +283,10 @@ public class CreateDataIngestionRequest extends Request {
         }
 
         /**
-         * DataIngestionStateCode.
+         * <p>The status code of the data ingestion exception.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>UserUnauthorized</p>
          */
         public Builder dataIngestionStateCode(String dataIngestionStateCode) {
             this.putBodyParameter("DataIngestionStateCode", dataIngestionStateCode);
@@ -282,7 +295,14 @@ public class CreateDataIngestionRequest extends Request {
         }
 
         /**
-         * DataIngestionType.
+         * <p>The data ingestion type. Valid values:</p>
+         * <ul>
+         * <li>preset</li>
+         * <li>custom</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>custom</p>
          */
         public Builder dataIngestionType(String dataIngestionType) {
             this.putBodyParameter("DataIngestionType", dataIngestionType);
@@ -291,7 +311,10 @@ public class CreateDataIngestionRequest extends Request {
         }
 
         /**
-         * DataSourceEditable.
+         * <p>Specifies whether the data source can be edited.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder dataSourceEditable(Boolean dataSourceEditable) {
             this.putBodyParameter("DataSourceEditable", dataSourceEditable);
@@ -300,7 +323,12 @@ public class CreateDataIngestionRequest extends Request {
         }
 
         /**
-         * DataSourceId.
+         * <p>The ID of the data source.
+         * Note: This parameter is actually required. If it is not provided, the API returns a 400 error: &quot;The specified DataSourceId is invalid.&quot;.
+         * Before calling this operation, call the CreateDataSource operation to create a data source and obtain the data source ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ds-3g6lyf4eonngyohaq7tr</p>
          */
         public Builder dataSourceId(String dataSourceId) {
             this.putBodyParameter("DataSourceId", dataSourceId);
@@ -309,7 +337,15 @@ public class CreateDataIngestionRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>The language of the response message. Valid values:</p>
+         * <ul>
+         * <li><strong>zh</strong> (default): Chinese.</li>
+         * <li><strong>en</strong>: English.
+         * Note: This parameter is actually required. If it is not provided, the API returns a 400 error: &quot;The specified Lang can not be empty.&quot;.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putBodyParameter("Lang", lang);
@@ -318,7 +354,10 @@ public class CreateDataIngestionRequest extends Request {
         }
 
         /**
-         * NormalizationRuleEditable.
+         * <p>Specifies whether the normalization rule can be edited.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder normalizationRuleEditable(Boolean normalizationRuleEditable) {
             this.putBodyParameter("NormalizationRuleEditable", normalizationRuleEditable);
@@ -327,7 +366,11 @@ public class CreateDataIngestionRequest extends Request {
         }
 
         /**
-         * NormalizationRuleId.
+         * <p>The ID of the normalization rule.
+         * Before calling this operation, call the CreateNormalizationRule operation to create a normalization rule and obtain the normalization rule ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>nr-hdmady54piigkjfv17yp</p>
          */
         public Builder normalizationRuleId(String normalizationRuleId) {
             this.putBodyParameter("NormalizationRuleId", normalizationRuleId);
@@ -336,7 +379,10 @@ public class CreateDataIngestionRequest extends Request {
         }
 
         /**
-         * ProductId.
+         * <p>The ID of the product.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>alibaba_cloud_sas</p>
          */
         public Builder productId(String productId) {
             this.putBodyParameter("ProductId", productId);
@@ -345,7 +391,15 @@ public class CreateDataIngestionRequest extends Request {
         }
 
         /**
-         * RegionId.
+         * <p>The region of the data management center for threat analysis. You must select the region of the management center based on the region where your assets are located. Valid values:</p>
+         * <ul>
+         * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
+         * <li>ap-southeast-1: The assets are located outside China.</li>
+         * <li>cn-shanghai: The actual valid value. RegionId represents the concept of the management center location, which is a different dimension from the API endpoint region (cn-shanghai).</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.putBodyParameter("RegionId", regionId);
@@ -354,7 +408,10 @@ public class CreateDataIngestionRequest extends Request {
         }
 
         /**
-         * RoleFor.
+         * <p>The ID of the user whose perspective the administrator switches to.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>173326*******</p>
          */
         public Builder roleFor(Long roleFor) {
             this.putBodyParameter("RoleFor", roleFor);
@@ -363,7 +420,10 @@ public class CreateDataIngestionRequest extends Request {
         }
 
         /**
-         * ScanDataSourceId.
+         * <p>The ID of the data source in scan mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ds-014frtpy28m5ct2eoyo1</p>
          */
         public Builder scanDataSourceId(String scanDataSourceId) {
             this.putBodyParameter("ScanDataSourceId", scanDataSourceId);
@@ -372,7 +432,10 @@ public class CreateDataIngestionRequest extends Request {
         }
 
         /**
-         * StreamJobId.
+         * <p>The ID of the stream job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>802c0129b6cfd50861d4b25deea29afb</p>
          */
         public Builder streamJobId(String streamJobId) {
             this.putBodyParameter("StreamJobId", streamJobId);
@@ -381,7 +444,10 @@ public class CreateDataIngestionRequest extends Request {
         }
 
         /**
-         * UpdateTime.
+         * <p>The update time. The value is a UNIX timestamp in milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1733269771123</p>
          */
         public Builder updateTime(Long updateTime) {
             this.putBodyParameter("UpdateTime", updateTime);

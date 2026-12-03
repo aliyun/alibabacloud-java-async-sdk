@@ -96,6 +96,14 @@ public class UpdateDetectionRuleRequest extends Request {
     private String detectionRuleStatus;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("DetectionRuleTemplateId")
+    private String detectionRuleTemplateId;
+
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("DetectionRuleTemplateVersion")
+    private String detectionRuleTemplateVersion;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("DetectionRuleType")
     @com.aliyun.core.annotation.Validation(required = true)
     private String detectionRuleType;
@@ -135,6 +143,10 @@ public class UpdateDetectionRuleRequest extends Request {
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("RegionId")
     private String regionId;
+
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("RoleFor")
+    private Long roleFor;
 
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("ScheduleBeginTime")
@@ -181,6 +193,8 @@ public class UpdateDetectionRuleRequest extends Request {
         this.detectionRuleId = builder.detectionRuleId;
         this.detectionRuleName = builder.detectionRuleName;
         this.detectionRuleStatus = builder.detectionRuleStatus;
+        this.detectionRuleTemplateId = builder.detectionRuleTemplateId;
+        this.detectionRuleTemplateVersion = builder.detectionRuleTemplateVersion;
         this.detectionRuleType = builder.detectionRuleType;
         this.entityMappings = builder.entityMappings;
         this.incidentAggregationExpression = builder.incidentAggregationExpression;
@@ -191,6 +205,7 @@ public class UpdateDetectionRuleRequest extends Request {
         this.playbookParameters = builder.playbookParameters;
         this.playbookUuid = builder.playbookUuid;
         this.regionId = builder.regionId;
+        this.roleFor = builder.roleFor;
         this.scheduleBeginTime = builder.scheduleBeginTime;
         this.scheduleExpression = builder.scheduleExpression;
         this.scheduleMaxRetries = builder.scheduleMaxRetries;
@@ -346,6 +361,20 @@ public class UpdateDetectionRuleRequest extends Request {
     }
 
     /**
+     * @return detectionRuleTemplateId
+     */
+    public String getDetectionRuleTemplateId() {
+        return this.detectionRuleTemplateId;
+    }
+
+    /**
+     * @return detectionRuleTemplateVersion
+     */
+    public String getDetectionRuleTemplateVersion() {
+        return this.detectionRuleTemplateVersion;
+    }
+
+    /**
      * @return detectionRuleType
      */
     public String getDetectionRuleType() {
@@ -416,6 +445,13 @@ public class UpdateDetectionRuleRequest extends Request {
     }
 
     /**
+     * @return roleFor
+     */
+    public Long getRoleFor() {
+        return this.roleFor;
+    }
+
+    /**
      * @return scheduleBeginTime
      */
     public Long getScheduleBeginTime() {
@@ -477,6 +513,8 @@ public class UpdateDetectionRuleRequest extends Request {
         private String detectionRuleId; 
         private String detectionRuleName; 
         private String detectionRuleStatus; 
+        private String detectionRuleTemplateId; 
+        private String detectionRuleTemplateVersion; 
         private String detectionRuleType; 
         private String entityMappings; 
         private String incidentAggregationExpression; 
@@ -487,6 +525,7 @@ public class UpdateDetectionRuleRequest extends Request {
         private String playbookParameters; 
         private String playbookUuid; 
         private String regionId; 
+        private Long roleFor; 
         private Long scheduleBeginTime; 
         private String scheduleExpression; 
         private Integer scheduleMaxRetries; 
@@ -519,6 +558,8 @@ public class UpdateDetectionRuleRequest extends Request {
             this.detectionRuleId = request.detectionRuleId;
             this.detectionRuleName = request.detectionRuleName;
             this.detectionRuleStatus = request.detectionRuleStatus;
+            this.detectionRuleTemplateId = request.detectionRuleTemplateId;
+            this.detectionRuleTemplateVersion = request.detectionRuleTemplateVersion;
             this.detectionRuleType = request.detectionRuleType;
             this.entityMappings = request.entityMappings;
             this.incidentAggregationExpression = request.incidentAggregationExpression;
@@ -529,6 +570,7 @@ public class UpdateDetectionRuleRequest extends Request {
             this.playbookParameters = request.playbookParameters;
             this.playbookUuid = request.playbookUuid;
             this.regionId = request.regionId;
+            this.roleFor = request.roleFor;
             this.scheduleBeginTime = request.scheduleBeginTime;
             this.scheduleExpression = request.scheduleExpression;
             this.scheduleMaxRetries = request.scheduleMaxRetries;
@@ -591,6 +633,9 @@ public class UpdateDetectionRuleRequest extends Request {
 
         /**
          * <p>The alert level mapping.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>$alert_level$</p>
          */
         public Builder alertLevelMapping(String alertLevelMapping) {
             this.putBodyParameter("AlertLevelMapping", alertLevelMapping);
@@ -647,7 +692,7 @@ public class UpdateDetectionRuleRequest extends Request {
         }
 
         /**
-         * <p>The list of fields for the alert threshold. Separate multiple fields with commas (,).</p>
+         * <p>The list of alert threshold fields, separated by commas.</p>
          * 
          * <strong>example:</strong>
          * <p>alert_type,ip</p>
@@ -684,6 +729,9 @@ public class UpdateDetectionRuleRequest extends Request {
 
         /**
          * <p>The alerting type mapping.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Abnormal process behavior</p>
          */
         public Builder alertTypeMapping(String alertTypeMapping) {
             this.putBodyParameter("AlertTypeMapping", alertTypeMapping);
@@ -696,17 +744,17 @@ public class UpdateDetectionRuleRequest extends Request {
          * 
          * <strong>example:</strong>
          * <p>*|set session mode=scan;SELECT * FROM log
-         * WHERE schema = \&quot;PROCESS_START_ACTIVITY\&quot;
+         * WHERE schema = &quot;PROCESS_START_ACTIVITY&quot;
          * AND (
-         *     proc_path LIKE \&quot;%/groups\&quot;
+         *     proc_path LIKE &quot;%/groups&quot;
          *     OR (
          *         (
-         *             proc_path LIKE \&quot;%/cat\&quot;
-         *             OR proc_path LIKE \&quot;%/head\&quot;
-         *             OR proc_path LIKE \&quot;%/tail\&quot;
-         *             OR proc_path LIKE \&quot;%/more\&quot;
+         *             proc_path LIKE &quot;%/cat&quot;
+         *             OR proc_path LIKE &quot;%/head&quot;
+         *             OR proc_path LIKE &quot;%/tail&quot;
+         *             OR proc_path LIKE &quot;%/more&quot;
          *         )
-         *         AND cmdline LIKE \&quot;%/etc/group%\&quot;
+         *         AND cmdline LIKE &quot;%/etc/group%&quot;
          *     )
          * )</p>
          */
@@ -778,6 +826,30 @@ public class UpdateDetectionRuleRequest extends Request {
         }
 
         /**
+         * <p>The ID of the detection rule template.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cfw-out-ip_aegis-netstat</p>
+         */
+        public Builder detectionRuleTemplateId(String detectionRuleTemplateId) {
+            this.putBodyParameter("DetectionRuleTemplateId", detectionRuleTemplateId);
+            this.detectionRuleTemplateId = detectionRuleTemplateId;
+            return this;
+        }
+
+        /**
+         * <p>The version of the detection rule template.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>v1.0.0</p>
+         */
+        public Builder detectionRuleTemplateVersion(String detectionRuleTemplateVersion) {
+            this.putBodyParameter("DetectionRuleTemplateVersion", detectionRuleTemplateVersion);
+            this.detectionRuleTemplateVersion = detectionRuleTemplateVersion;
+            return this;
+        }
+
+        /**
          * <p>The type of the detection rule. Valid values:</p>
          * <ul>
          * <li>preset: preset detection rule</li>
@@ -799,7 +871,7 @@ public class UpdateDetectionRuleRequest extends Request {
          * <p>The entity mapping configuration.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;NormalizationSchemaId\&quot;:\&quot;host\&quot;,\&quot;NormalizationFieldMappings\&quot;:[{\&quot;NormalizationFieldName\&quot;:\&quot;uuid\&quot;,\&quot;MappingFieldName\&quot;:\&quot;host\&quot;,\&quot;NormalizationFieldType\&quot;:\&quot;varchar\&quot;}]}]</p>
+         * <p>[{&quot;NormalizationSchemaId&quot;:&quot;host&quot;,&quot;NormalizationFieldMappings&quot;:[{&quot;NormalizationFieldName&quot;:&quot;uuid&quot;,&quot;MappingFieldName&quot;:&quot;host&quot;,&quot;NormalizationFieldType&quot;:&quot;varchar&quot;}]}]</p>
          */
         public Builder entityMappings(String entityMappings) {
             this.putBodyParameter("EntityMappings", entityMappings);
@@ -822,11 +894,11 @@ public class UpdateDetectionRuleRequest extends Request {
         /**
          * <p>The event summaries type. Valid values:</p>
          * <ul>
-         * <li>none: No event is generated.</li>
-         * <li>graph_compute: graph computing (supported by preset rules)</li>
+         * <li>none: No events are generated.</li>
+         * <li>graph_compute: graph computing (supported by predefined rules)</li>
          * <li>expert: expert rule</li>
          * <li>passthrough: alerting pass-through (one-to-one)</li>
-         * <li>window: homogeneous aggregation (window)</li>
+         * <li>window: similar aggregation (window)</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -907,10 +979,10 @@ public class UpdateDetectionRuleRequest extends Request {
         }
 
         /**
-         * <p>The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets reside. Valid values:</p>
+         * <p>The region where the data management center of Threat Analysis is deployed. Select the region based on the region where your assets are deployed. Valid values:</p>
          * <ul>
-         * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
-         * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
+         * <li>cn-hangzhou: Assets are deployed in the Chinese mainland.</li>
+         * <li>ap-southeast-1: Assets are deployed outside the Chinese mainland.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -923,7 +995,19 @@ public class UpdateDetectionRuleRequest extends Request {
         }
 
         /**
-         * <p>The start time of the schedule. The value is a 13-digit timestamp.</p>
+         * <p>The ID of the user whose perspective the administrator switches to.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>113091674488****</p>
+         */
+        public Builder roleFor(Long roleFor) {
+            this.putBodyParameter("RoleFor", roleFor);
+            this.roleFor = roleFor;
+            return this;
+        }
+
+        /**
+         * <p>The start time of the scheduling. The value is a 13-digit timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1733269771123</p>

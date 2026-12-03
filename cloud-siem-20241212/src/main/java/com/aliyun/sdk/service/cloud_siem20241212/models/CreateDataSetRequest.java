@@ -189,7 +189,10 @@ public class CreateDataSetRequest extends Request {
         } 
 
         /**
-         * DataSetDescription.
+         * <p>The description of the dataset.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>lmftest contains ip list</p>
          */
         public Builder dataSetDescription(String dataSetDescription) {
             this.putBodyParameter("DataSetDescription", dataSetDescription);
@@ -198,7 +201,11 @@ public class CreateDataSetRequest extends Request {
         }
 
         /**
+         * <p>The name of the unique key for the dataset.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ip</p>
          */
         public Builder dataSetFieldKeyName(String dataSetFieldKeyName) {
             this.putBodyParameter("DataSetFieldKeyName", dataSetFieldKeyName);
@@ -207,7 +214,11 @@ public class CreateDataSetRequest extends Request {
         }
 
         /**
+         * <p>The name of the uploaded dataset file.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cloudsiem-dataset/1358117679873357_17433*****.csv</p>
          */
         public Builder dataSetFileName(String dataSetFileName) {
             this.putBodyParameter("DataSetFileName", dataSetFileName);
@@ -216,7 +227,11 @@ public class CreateDataSetRequest extends Request {
         }
 
         /**
+         * <p>The name of the dataset.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>lmftest</p>
          */
         public Builder dataSetName(String dataSetName) {
             this.putBodyParameter("DataSetName", dataSetName);
@@ -225,7 +240,14 @@ public class CreateDataSetRequest extends Request {
         }
 
         /**
-         * DataSetStatus.
+         * <p>The status of the dataset. Valid values:</p>
+         * <ul>
+         * <li>0: Deleted.</li>
+         * <li>1: Enabled.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder dataSetStatus(Integer dataSetStatus) {
             this.putBodyParameter("DataSetStatus", dataSetStatus);
@@ -234,7 +256,14 @@ public class CreateDataSetRequest extends Request {
         }
 
         /**
-         * DataSetType.
+         * <p>The type of the dataset. Valid values:</p>
+         * <ul>
+         * <li>custom: Custom.</li>
+         * <li>preset: Preset.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>custom</p>
          */
         public Builder dataSetType(String dataSetType) {
             this.putBodyParameter("DataSetType", dataSetType);
@@ -243,7 +272,7 @@ public class CreateDataSetRequest extends Request {
         }
 
         /**
-         * IpWhitelistRecognizers.
+         * <p>The list of recognizers.</p>
          */
         public Builder ipWhitelistRecognizers(java.util.List<IpWhitelistRecognizers> ipWhitelistRecognizers) {
             this.putBodyParameter("IpWhitelistRecognizers", ipWhitelistRecognizers);
@@ -252,7 +281,15 @@ public class CreateDataSetRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>The language of the response message. Valid values:</p>
+         * <ul>
+         * <li><strong>zh</strong> (default): Chinese.</li>
+         * <li><strong>en</strong>: English.
+         * Note: This parameter is actually required. If you omit this parameter, the API returns a 400 error with the message &quot;The specified Lang can not be empty.&quot;</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putBodyParameter("Lang", lang);
@@ -261,7 +298,14 @@ public class CreateDataSetRequest extends Request {
         }
 
         /**
-         * RegionId.
+         * <p>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
+         * <ul>
+         * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
+         * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.putBodyParameter("RegionId", regionId);
@@ -270,7 +314,10 @@ public class CreateDataSetRequest extends Request {
         }
 
         /**
-         * RoleFor.
+         * <p>The ID of the user whose perspective the administrator assumes.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>113091674488****</p>
          */
         public Builder roleFor(Long roleFor) {
             this.putBodyParameter("RoleFor", roleFor);
@@ -351,7 +398,14 @@ public class CreateDataSetRequest extends Request {
             } 
 
             /**
-             * AutoRecognizeStatus.
+             * <p>The status of automatic recognition. Valid values:</p>
+             * <ul>
+             * <li>enabled: Enabled.</li>
+             * <li>disabled: Disabled.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>enabled</p>
              */
             public Builder autoRecognizeStatus(String autoRecognizeStatus) {
                 this.autoRecognizeStatus = autoRecognizeStatus;
@@ -359,7 +413,21 @@ public class CreateDataSetRequest extends Request {
             }
 
             /**
-             * IpWhitelistRecognizerType.
+             * <p>The type of IP address recognized by the recognizer. Valid values:</p>
+             * <ul>
+             * <li>sas_vulnerability_scanner_ip: IP addresses of the Security Center web vulnerability scanner.</li>
+             * <li>waf_back_source_ip: Back-to-origin IP addresses of Web Application Firewall (WAF).</li>
+             * <li>ddos_back_source_ip: Back-to-origin IP addresses of Anti-DDoS.</li>
+             * <li>esa_back_source_ip: Back-to-origin node IP addresses of Edge Security Acceleration (ESA).</li>
+             * <li>ecs_public_ip: Public IP addresses of Elastic Compute Service (ECS) instances (cloud servers).</li>
+             * <li>slb_public_ip: Public IP addresses of load balancing SLB instances.</li>
+             * <li>vpc_eip: Elastic IP addresses (EIPs).</li>
+             * <li>cdn_back_source_ip: Back-to-origin IP addresses of Alibaba Cloud Content Delivery Network (CDN).</li>
+             * <li>ga_back_source_ip: Back-to-origin IP addresses of Global Accelerator (GA).</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>waf_back_source_ip</p>
              */
             public Builder ipWhitelistRecognizerType(String ipWhitelistRecognizerType) {
                 this.ipWhitelistRecognizerType = ipWhitelistRecognizerType;
@@ -367,7 +435,14 @@ public class CreateDataSetRequest extends Request {
             }
 
             /**
-             * RecognizeScope.
+             * <p>The scope of recognition. Valid values:</p>
+             * <ul>
+             * <li>current_account: Only the current account.</li>
+             * <li>rd_accounts: Multiple accounts.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>current_account</p>
              */
             public Builder recognizeScope(String recognizeScope) {
                 this.recognizeScope = recognizeScope;

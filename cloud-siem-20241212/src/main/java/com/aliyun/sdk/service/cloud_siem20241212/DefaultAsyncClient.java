@@ -156,6 +156,14 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates a data ingestion policy to ingest log data from a data source into threat analysis.
+     * Prerequisites:</p>
+     * <ol>
+     * <li>Call the CreateDataSource operation to create a data source and obtain the data source ID (DataSourceId).</li>
+     * <li>Call the CreateNormalizationRule operation to create a normalization rule and obtain the normalization rule ID (NormalizationRuleId).</li>
+     * </ol>
+     * 
      * @param request the request parameters of CreateDataIngestion  CreateDataIngestionRequest
      * @return CreateDataIngestionResponse
      */
@@ -312,6 +320,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The JsonConfig request parameter involves complex JSON configurations. To simplify this process, we provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * @param request the request parameters of CreateProduct  CreateProductRequest
      * @return CreateProductResponse
      */
@@ -351,6 +362,10 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates a vendor.
+     * Before you begin: Before calling this operation, you must purchase the Cloud SIEM service and have a valid order. If you have not purchased the service or the order has expired, the API returns the error message \&quot;The order doesn\&quot;t exist or is expired.\&quot;. Purchase or renew the service before calling this operation.</p>
+     * 
      * @param request the request parameters of CreateVendor  CreateVendorRequest
      * @return CreateVendorResponse
      */
@@ -369,6 +384,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</p>
+     * 
      * @param request the request parameters of DeleteDataIngestion  DeleteDataIngestionRequest
      * @return DeleteDataIngestionResponse
      */
@@ -423,6 +441,10 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Deletes a specified data source.
+     * Before you begin: The calling account must have a valid subscription to the value-added service for SIEM data source management.</p>
+     * 
      * @param request the request parameters of DeleteDataSource  DeleteDataSourceRequest
      * @return DeleteDataSourceResponse
      */
@@ -460,7 +482,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The JsonConfig request parameter is a complex JSON Configurations. We provide a utility class as a supporting tool to help with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>Deletes a Logstore in a Simple Log Service project.
+     * Before you begin:</p>
+     * <ul>
+     * <li>LogProjectName and LogStoreName are required parameters.</li>
+     * <li>Only channel-type projects are supported. The project name format is aliyun-cloudsiem-channel-{user ID}-{region}. You can obtain the project name by calling ListLogProjects. Logstores in data-type projects cannot be deleted.</li>
+     * <li>The target Logstore must have been created by calling CreateLogStore.</li>
+     * </ul>
      * 
      * @param request the request parameters of DeleteLogStore  DeleteLogStoreRequest
      * @return DeleteLogStoreResponse
@@ -480,6 +508,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * @param request the request parameters of DeleteNormalizationRule  DeleteNormalizationRuleRequest
      * @return DeleteNormalizationRuleResponse
      */
@@ -498,6 +529,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The JsonConfig request parameter involves highly complex JSON Configurations. To help you configure it, we provide a utility class with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * @param request the request parameters of DeleteNormalizationRuleVersion  DeleteNormalizationRuleVersionRequest
      * @return DeleteNormalizationRuleVersionResponse
      */
@@ -537,6 +571,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The JsonConfig request parameter involves complex JSON configurations. We provide a utility class to help you with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * @param request the request parameters of DeleteProduct  DeleteProductRequest
      * @return DeleteProductResponse
      */
@@ -576,6 +613,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</p>
+     * 
      * @param request the request parameters of DeleteVendor  DeleteVendorRequest
      * @return DeleteVendorResponse
      */
@@ -594,6 +634,10 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notifications are subject to frequency and time restrictions.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.</p>
+     * 
      * @param request the request parameters of DisableDataIngestion  DisableDataIngestionRequest
      * @return DisableDataIngestionResponse
      */
@@ -612,6 +656,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</p>
+     * 
      * @param request the request parameters of EnableDataIngestion  EnableDataIngestionRequest
      * @return EnableDataIngestionResponse
      */
@@ -652,7 +699,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The request parameter JsonConfig is a complex JSON configuration. A utility class is provided to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter is a complex JSON configuration. A supporting utility class is provided to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * @param request the request parameters of ExecuteLogQuery  ExecuteLogQueryRequest
      * @return ExecuteLogQueryResponse
@@ -826,7 +873,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, retrieve Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API unchanged. Capacity is measured in GB, and TTL is measured in days. Account UIDs in DeliverySettings are strings. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, and other storage information is still returned.</p>
+     * <p>Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before you update the multi-account configuration, retrieve Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API unchanged. The capacity is measured in GB, and the TTL is measured in days. The account UID in DeliverySettings is specified as a string. If the system fails to read the optional delivery settings, the cause is returned in DeliverySettingsError, and other storage information is still returned.</p>
      * 
      * @param request the request parameters of GetDataStorage  GetDataStorageRequest
      * @return GetDataStorageResponse
@@ -933,7 +980,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The input parameter JsonConfig is a complex JSON configuration string. A utility class is provided to help with specific configuration examples. Refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter contains highly complex JSON configurations. We provide a supporting utility class to assist with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * @param request the request parameters of GetLogTicket  GetLogTicketRequest
      * @return GetLogTicketResponse
@@ -974,6 +1021,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The JsonConfig request parameter is a complex JSON configuration. To simplify this, we provide a utility class with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * @param request the request parameters of GetNormalizationRuleVersion  GetNormalizationRuleVersionRequest
      * @return GetNormalizationRuleVersionResponse
      */
@@ -993,7 +1043,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to assist with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * @param request the request parameters of GetNormalizationSchema  GetNormalizationSchemaRequest
      * @return GetNormalizationSchemaResponse
@@ -1160,6 +1210,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</p>
+     * 
      * @param request the request parameters of ListDataIngestionTemplates  ListDataIngestionTemplatesRequest
      * @return ListDataIngestionTemplatesResponse
      */
@@ -1179,8 +1232,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Notifications are subject to frequency and time restrictions.
-     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.</p>
+     * <p>Notifications are subject to frequency and time limits.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</p>
      * 
      * @param request the request parameters of ListDataIngestions  ListDataIngestionsRequest
      * @return ListDataIngestionsResponse
@@ -1236,6 +1289,10 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notifications are subject to frequency and time restrictions.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</p>
+     * 
      * @param request the request parameters of ListDataSourceTemplates  ListDataSourceTemplatesRequest
      * @return ListDataSourceTemplatesResponse
      */
@@ -1276,7 +1333,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</p>
+     * <p>Notification delivery is subject to frequency and time limits.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</p>
      * 
      * @param request the request parameters of ListDetectionRules  ListDetectionRulesRequest
      * @return ListDetectionRulesResponse
@@ -1318,7 +1376,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves a list of log projects associated with threat detection and response.</p>
+     * <p>This operation retrieves a list of log projects associated with threat analysis.</p>
      * 
      * @param request the request parameters of ListLogProjects  ListLogProjectsRequest
      * @return ListLogProjectsResponse
@@ -1444,6 +1502,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The JsonConfig input parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * @param request the request parameters of ListNormalizationRuleVersions  ListNormalizationRuleVersionsRequest
      * @return ListNormalizationRuleVersionsResponse
      */
@@ -1526,6 +1587,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The input parameter JsonConfig is a highly complex JSON configuration. A utility class with specific configuration examples is provided. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * @param request the request parameters of ListProducts  ListProductsRequest
      * @return ListProductsResponse
      */
@@ -1671,6 +1735,10 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notifications are subject to frequency and time restrictions.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.</p>
+     * 
      * @param request the request parameters of ListVendors  ListVendorsRequest
      * @return ListVendorsResponse
      */
@@ -1887,6 +1955,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notifications are subject to frequency and time limits. A maximum of two notifications are sent to each user per day between 08:00 and 20:00.</p>
+     * 
      * @param request the request parameters of UpdateDataIngestion  UpdateDataIngestionRequest
      * @return UpdateDataIngestionResponse
      */
@@ -1905,6 +1976,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this period.</p>
+     * 
      * @param request the request parameters of UpdateDataIngestionTemplate  UpdateDataIngestionTemplateRequest
      * @return UpdateDataIngestionTemplateResponse
      */
@@ -1923,6 +1997,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notifications are limited by frequency and time. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. Notifications are not sent outside this time range.</p>
+     * 
      * @param request the request parameters of UpdateDataSet  UpdateDataSetRequest
      * @return UpdateDataSetResponse
      */
@@ -1962,6 +2039,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The input parameter JsonConfig is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. Refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * @param request the request parameters of UpdateDataSource  UpdateDataSourceRequest
      * @return UpdateDataSourceResponse
      */
@@ -1980,6 +2060,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The JsonConfig input parameter accepts a complex JSON configuration. To simplify this process, a supporting tool class is available. For more information, see the <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * @param request the request parameters of UpdateDataSourceTemplate  UpdateDataSourceTemplateRequest
      * @return UpdateDataSourceTemplateResponse
      */
@@ -2059,7 +2142,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The JsonConfig request parameter is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, refer to the <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * @param request the request parameters of UpdateDetectionRule  UpdateDetectionRuleRequest
      * @return UpdateDetectionRuleResponse
@@ -2121,6 +2204,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The input parameter JsonConfig is a complex JSON configuration. To help with specific configuration examples, a utility class is provided. Refer to the <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * @param request the request parameters of UpdateProduct  UpdateProductRequest
      * @return UpdateProductResponse
      */
@@ -2160,6 +2246,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</p>
+     * 
      * @param request the request parameters of UpdateVendor  UpdateVendorRequest
      * @return UpdateVendorResponse
      */
@@ -2200,7 +2289,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The input parameter JsonConfig is a complex JSON configuration. We provide a utility class to assist with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter involves complex JSON configurations. To simplify the configuration process, a supporting utility class is provided with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * @param request the request parameters of ValidateNormalizationRule  ValidateNormalizationRuleRequest
      * @return ValidateNormalizationRuleResponse

@@ -143,7 +143,14 @@ public class UpdateDataIngestionTemplateRequest extends Request {
         } 
 
         /**
-         * DataIngestionStatus.
+         * <p>The data accessed state. Valid values:</p>
+         * <ul>
+         * <li>enabled: Enabled.</li>
+         * <li>disabled: Disabled.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>enabled</p>
          */
         public Builder dataIngestionStatus(String dataIngestionStatus) {
             this.putBodyParameter("DataIngestionStatus", dataIngestionStatus);
@@ -152,7 +159,10 @@ public class UpdateDataIngestionTemplateRequest extends Request {
         }
 
         /**
-         * DataIngestionTemplateId.
+         * <p>The ID of the data ingestion template.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>alibaba_cloud_actiontrail_event_ingestion_173326*******</p>
          */
         public Builder dataIngestionTemplateId(String dataIngestionTemplateId) {
             this.putBodyParameter("DataIngestionTemplateId", dataIngestionTemplateId);
@@ -161,7 +171,10 @@ public class UpdateDataIngestionTemplateRequest extends Request {
         }
 
         /**
-         * DataIngestionTemplateName.
+         * <p>The name of the data source template.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>alibaba_cloud_actiontrail_event_ingestion_173326*******</p>
          */
         public Builder dataIngestionTemplateName(String dataIngestionTemplateName) {
             this.putBodyParameter("DataIngestionTemplateName", dataIngestionTemplateName);
@@ -170,7 +183,14 @@ public class UpdateDataIngestionTemplateRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>The language of the response message. Valid values:</p>
+         * <ul>
+         * <li><strong>zh</strong> (default): Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putBodyParameter("Lang", lang);
@@ -179,7 +199,10 @@ public class UpdateDataIngestionTemplateRequest extends Request {
         }
 
         /**
-         * NormalizationRuleId.
+         * <p>The ID of the normalization rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>alibaba_cloud_actiontrail_event_rule</p>
          */
         public Builder normalizationRuleId(String normalizationRuleId) {
             this.putBodyParameter("NormalizationRuleId", normalizationRuleId);
@@ -188,7 +211,14 @@ public class UpdateDataIngestionTemplateRequest extends Request {
         }
 
         /**
-         * RegionId.
+         * <p>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
+         * <ul>
+         * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
+         * <li>ap-southeast-1: Assets are located outside China.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.putBodyParameter("RegionId", regionId);
@@ -197,7 +227,10 @@ public class UpdateDataIngestionTemplateRequest extends Request {
         }
 
         /**
-         * RoleFor.
+         * <p>The ID of the user whose perspective the administrator switches to.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>173326*******</p>
          */
         public Builder roleFor(Long roleFor) {
             this.putBodyParameter("RoleFor", roleFor);

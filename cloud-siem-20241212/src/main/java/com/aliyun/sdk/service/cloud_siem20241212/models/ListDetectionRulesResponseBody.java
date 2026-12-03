@@ -151,7 +151,7 @@ public class ListDetectionRulesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token used to start the next query.</p>
+         * <p>The token for the next query.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAUqcj6VO4E3ECWIrFczs****</p>
@@ -571,6 +571,12 @@ public class ListDetectionRulesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("DetectionRuleStatus")
         private String detectionRuleStatus;
 
+        @com.aliyun.core.annotation.NameInMap("DetectionRuleTemplateId")
+        private String detectionRuleTemplateId;
+
+        @com.aliyun.core.annotation.NameInMap("DetectionRuleTemplateVersion")
+        private String detectionRuleTemplateVersion;
+
         @com.aliyun.core.annotation.NameInMap("DetectionRuleType")
         private String detectionRuleType;
 
@@ -640,6 +646,8 @@ public class ListDetectionRulesResponseBody extends TeaModel {
             this.detectionRuleId = builder.detectionRuleId;
             this.detectionRuleName = builder.detectionRuleName;
             this.detectionRuleStatus = builder.detectionRuleStatus;
+            this.detectionRuleTemplateId = builder.detectionRuleTemplateId;
+            this.detectionRuleTemplateVersion = builder.detectionRuleTemplateVersion;
             this.detectionRuleType = builder.detectionRuleType;
             this.entityMappings = builder.entityMappings;
             this.incidentAggregationExpression = builder.incidentAggregationExpression;
@@ -807,6 +815,20 @@ public class ListDetectionRulesResponseBody extends TeaModel {
         }
 
         /**
+         * @return detectionRuleTemplateId
+         */
+        public String getDetectionRuleTemplateId() {
+            return this.detectionRuleTemplateId;
+        }
+
+        /**
+         * @return detectionRuleTemplateVersion
+         */
+        public String getDetectionRuleTemplateVersion() {
+            return this.detectionRuleTemplateVersion;
+        }
+
+        /**
          * @return detectionRuleType
          */
         public String getDetectionRuleType() {
@@ -939,6 +961,8 @@ public class ListDetectionRulesResponseBody extends TeaModel {
             private String detectionRuleId; 
             private String detectionRuleName; 
             private String detectionRuleStatus; 
+            private String detectionRuleTemplateId; 
+            private String detectionRuleTemplateVersion; 
             private String detectionRuleType; 
             private java.util.List<EntityMappings> entityMappings; 
             private String incidentAggregationExpression; 
@@ -980,6 +1004,8 @@ public class ListDetectionRulesResponseBody extends TeaModel {
                 this.detectionRuleId = model.detectionRuleId;
                 this.detectionRuleName = model.detectionRuleName;
                 this.detectionRuleStatus = model.detectionRuleStatus;
+                this.detectionRuleTemplateId = model.detectionRuleTemplateId;
+                this.detectionRuleTemplateVersion = model.detectionRuleTemplateVersion;
                 this.detectionRuleType = model.detectionRuleType;
                 this.entityMappings = model.entityMappings;
                 this.incidentAggregationExpression = model.incidentAggregationExpression;
@@ -1072,9 +1098,9 @@ public class ListDetectionRulesResponseBody extends TeaModel {
              * <p>The ID of the alert template for the detection rule. Valid values:</p>
              * <ul>
              * <li>ALERT_ACTIVITY: other alerts</li>
-             * <li>EDR_ALERT_ACTIVITY: endpoint detection and response alerts</li>
+             * <li>EDR_ALERT_ACTIVITY: endpoint detection and response (EDR) alerts</li>
              * <li>FIREWALL_ALERT_ACTIVITY: firewall alerts</li>
-             * <li>WAF_ALERT_ACTIVITY: web application firewall alerts</li>
+             * <li>WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1144,7 +1170,7 @@ public class ListDetectionRulesResponseBody extends TeaModel {
              * <p>The alerting type mapping.</p>
              * 
              * <strong>example:</strong>
-             * <p>进程异常行为</p>
+             * <p>Abnormal process behavior</p>
              */
             public Builder alertTypeMapping(String alertTypeMapping) {
                 this.alertTypeMapping = alertTypeMapping;
@@ -1152,7 +1178,7 @@ public class ListDetectionRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time.</p>
+             * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1794302020000</p>
@@ -1167,17 +1193,17 @@ public class ListDetectionRulesResponseBody extends TeaModel {
              * 
              * <strong>example:</strong>
              * <p>*|set session mode=scan;SELECT * FROM log
-             * WHERE schema = \&quot;PROCESS_START_ACTIVITY\&quot;
+             * WHERE schema = &quot;PROCESS_START_ACTIVITY&quot;
              * AND (
-             *     proc_path LIKE \&quot;%/groups\&quot;
+             *     proc_path LIKE &quot;%/groups&quot;
              *     OR (
              *         (
-             *             proc_path LIKE \&quot;%/cat\&quot;
-             *             OR proc_path LIKE \&quot;%/head\&quot;
-             *             OR proc_path LIKE \&quot;%/tail\&quot;
-             *             OR proc_path LIKE \&quot;%/more\&quot;
+             *             proc_path LIKE &quot;%/cat&quot;
+             *             OR proc_path LIKE &quot;%/head&quot;
+             *             OR proc_path LIKE &quot;%/tail&quot;
+             *             OR proc_path LIKE &quot;%/more&quot;
              *         )
-             *         AND cmdline LIKE \&quot;%/etc/group%\&quot;
+             *         AND cmdline LIKE &quot;%/etc/group%&quot;
              *     )
              * )</p>
              */
@@ -1247,6 +1273,28 @@ public class ListDetectionRulesResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The ID of the detection rule template.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cfw-out-ip_aegis-netstat</p>
+             */
+            public Builder detectionRuleTemplateId(String detectionRuleTemplateId) {
+                this.detectionRuleTemplateId = detectionRuleTemplateId;
+                return this;
+            }
+
+            /**
+             * <p>The version of the detection rule template.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>v1.0.0</p>
+             */
+            public Builder detectionRuleTemplateVersion(String detectionRuleTemplateVersion) {
+                this.detectionRuleTemplateVersion = detectionRuleTemplateVersion;
+                return this;
+            }
+
+            /**
              * <p>The type of the detection rule. Valid values:</p>
              * <ul>
              * <li>preset: preset detection rule</li>
@@ -1271,7 +1319,7 @@ public class ListDetectionRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The event aggregation period configuration.</p>
+             * <p>The incident aggregation period configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>5m</p>
@@ -1282,13 +1330,13 @@ public class ListDetectionRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The event aggregation type. Valid values:</p>
+             * <p>The incident aggregation type. Valid values:</p>
              * <ul>
-             * <li>none: no event generation</li>
-             * <li>graph_compute: graph computing (supported by predefined rules)</li>
-             * <li>expert: expert rules</li>
+             * <li>none: no event generated</li>
+             * <li>graph_compute: graph computing (supported by preset rules)</li>
+             * <li>expert: expert rule</li>
              * <li>passthrough: alerting pass-through (one-to-one)</li>
-             * <li>window: similar event aggregation (window)</li>
+             * <li>window: homogeneous aggregation (window)</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1330,7 +1378,7 @@ public class ListDetectionRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom parameters of the playbook.</p>
+             * <p>The user-defined parameters of the playbook.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -1356,7 +1404,7 @@ public class ListDetectionRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the schedule. The value is a 13-digit timestamp.</p>
+             * <p>The start time of the schedule. The value is a 13-digit UNIX timestamp.</p>
              * 
              * <strong>example:</strong>
              * <p>1733269771123</p>
@@ -1378,7 +1426,7 @@ public class ListDetectionRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of retries for a timeout. Valid values: 1 to 100.</p>
+             * <p>The maximum number of retries after a timeout. Valid values: 1 to 100.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1400,7 +1448,7 @@ public class ListDetectionRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The schedule type. Valid values:</p>
+             * <p>The scheduling type. Valid values:</p>
              * <ul>
              * <li>fixed_rate: fixed interval</li>
              * <li>cron: cron expression</li>
@@ -1415,7 +1463,7 @@ public class ListDetectionRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The length of the schedule window.</p>
+             * <p>The length of the scheduling window.</p>
              * 
              * <strong>example:</strong>
              * <p>5m</p>
@@ -1426,7 +1474,7 @@ public class ListDetectionRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update time.</p>
+             * <p>The update time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1794302022000</p>

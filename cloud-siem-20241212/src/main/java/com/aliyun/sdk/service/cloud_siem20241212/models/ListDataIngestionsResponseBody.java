@@ -365,7 +365,7 @@ public class ListDataIngestionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The activation time. This value is a UNIX timestamp in milliseconds.</p>
+             * <p>The activation time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1733269771123</p>
@@ -387,7 +387,7 @@ public class ListDataIngestionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time. This value is a UNIX timestamp in milliseconds.</p>
+             * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1733269771123</p>
@@ -424,7 +424,7 @@ public class ListDataIngestionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the data ingestion mode is editable.</p>
+             * <p>Indicates whether the data ingestion mode can be edited.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -451,7 +451,7 @@ public class ListDataIngestionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error code for the data ingestion exception state.</p>
+             * <p>The data ingestion exception status code.</p>
              * 
              * <strong>example:</strong>
              * <p>UserUnauthorized</p>
@@ -462,7 +462,7 @@ public class ListDataIngestionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The accessed state of data ingestion. Valid values:</p>
+             * <p>The data accessed state. Valid values:</p>
              * <ul>
              * <li>enabled: Enabled.</li>
              * <li>disabled: Disabled.</li>
@@ -503,7 +503,7 @@ public class ListDataIngestionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the data source is editable.</p>
+             * <p>Indicates whether the data source can be edited.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -525,7 +525,7 @@ public class ListDataIngestionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the normalization rule is editable.</p>
+             * <p>Indicates whether the normalization rule can be edited.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -580,7 +580,7 @@ public class ListDataIngestionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update time. This value is a UNIX timestamp in milliseconds.</p>
+             * <p>The update time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1733269771123</p>

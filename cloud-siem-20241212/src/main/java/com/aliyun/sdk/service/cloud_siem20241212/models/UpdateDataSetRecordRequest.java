@@ -158,8 +158,8 @@ public class UpdateDataSetRecordRequest extends Request {
          * <p>The content of the dataset records in JSON array format.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;ip\&quot;:\&quot;1.1.1.1\&quot;,\&quot;userid\&quot;:\&quot;1234\&quot;,\&quot;name\&quot;:\&quot;a12401\&quot;},
-         *  {\&quot;ip\&quot;:\&quot;2.2.2.2\&quot;,\&quot;userid\&quot;:\&quot;33333\&quot;,\&quot;name\&quot;:\&quot;a12401\&quot;}]</p>
+         * <p>[{&quot;ip&quot;:&quot;1.1.1.1&quot;,&quot;userid&quot;:&quot;1234&quot;,&quot;name&quot;:&quot;a12401&quot;},
+         *  {&quot;ip&quot;:&quot;2.2.2.2&quot;,&quot;userid&quot;:&quot;33333&quot;,&quot;name&quot;:&quot;a12401&quot;}]</p>
          */
         public Builder dataSetRecords(String dataSetRecords) {
             this.putBodyParameter("DataSetRecords", dataSetRecords);

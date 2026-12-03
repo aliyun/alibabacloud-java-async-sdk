@@ -658,7 +658,7 @@ public class ListNormalizationRulesResponseBody extends TeaModel {
              * 
              * <strong>example:</strong>
              * <ul>
-             * <li>| pack-fields -include=\&quot;[\s\S]+\&quot; as extend_content</li>
+             * <li>| pack-fields -include=&quot;[\s\S]+&quot; as extend_content</li>
              * </ul>
              */
             public Builder normalizationRuleExpression(String normalizationRuleExpression) {

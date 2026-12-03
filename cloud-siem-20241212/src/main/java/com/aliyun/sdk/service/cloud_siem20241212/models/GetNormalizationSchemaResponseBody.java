@@ -303,7 +303,7 @@ public class GetNormalizationSchemaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the key of a JSON normalization field is required.</p>
+             * <p>Indicates whether the key for a JSON normalization field is required.</p>
              */
             public Builder normalizationFieldRequired(Boolean normalizationFieldRequired) {
                 this.normalizationFieldRequired = normalizationFieldRequired;
@@ -311,7 +311,7 @@ public class GetNormalizationSchemaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the normalization field name is a system built-in name.</p>
+             * <p>Indicates whether the key is a system built-in standard field name.</p>
              */
             public Builder normalizationFieldReserved(Boolean normalizationFieldReserved) {
                 this.normalizationFieldReserved = normalizationFieldReserved;
@@ -319,7 +319,7 @@ public class GetNormalizationSchemaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the key of a JSON normalization field is tokenized.</p>
+             * <p>Indicates whether the key for a JSON normalization field is tokenized.</p>
              */
             public Builder normalizationFieldTokenize(Boolean normalizationFieldTokenize) {
                 this.normalizationFieldTokenize = normalizationFieldTokenize;
@@ -584,11 +584,7 @@ public class GetNormalizationSchemaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source of the normalization field. Valid values:</p>
-             * <ul>
-             * <li>preset: built-in.</li>
-             * <li>custom: custom.</li>
-             * </ul>
+             * <p>The source of the normalization field. Valid values: preset and custom.</p>
              * 
              * <strong>example:</strong>
              * <p>preset</p>
@@ -599,7 +595,7 @@ public class GetNormalizationSchemaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether indexes are created for all keys of a JSON normalization field.</p>
+             * <p>Indicates whether indexes are created for all keys of a JSON normalization field.</p>
              */
             public Builder normalizationFieldJsonIndexAll(Boolean normalizationFieldJsonIndexAll) {
                 this.normalizationFieldJsonIndexAll = normalizationFieldJsonIndexAll;
@@ -626,7 +622,7 @@ public class GetNormalizationSchemaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the field is required.</p>
+             * <p>Indicates whether the field is required.</p>
              */
             public Builder normalizationFieldRequired(Boolean normalizationFieldRequired) {
                 this.normalizationFieldRequired = normalizationFieldRequired;
@@ -634,7 +630,7 @@ public class GetNormalizationSchemaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the normalization field is required.</p>
+             * <p>Indicates whether the normalization field is required.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -645,7 +641,7 @@ public class GetNormalizationSchemaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the normalization field is reserved.</p>
+             * <p>Indicates whether the normalization field is reserved.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -656,7 +652,7 @@ public class GetNormalizationSchemaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the normalization field is tokenized.</p>
+             * <p>Indicates whether the normalization field is tokenized.</p>
              */
             public Builder normalizationFieldTokenize(Boolean normalizationFieldTokenize) {
                 this.normalizationFieldTokenize = normalizationFieldTokenize;
@@ -1013,7 +1009,7 @@ public class GetNormalizationSchemaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the normalized rule category.</p>
+             * <p>The ID of the normalization rule category.</p>
              * 
              * <strong>example:</strong>
              * <p>NETWORK_CATEGORY</p>
@@ -1024,7 +1020,7 @@ public class GetNormalizationSchemaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source of the field. Valid values: normalized: normalized field, native: native field.</p>
+             * <p>The field source. Valid values: normalized: Normalized field, native: Native field.</p>
              * 
              * <strong>example:</strong>
              * <p>native</p>
@@ -1043,7 +1039,7 @@ public class GetNormalizationSchemaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the normalization schema.</p>
+             * <p>The normalization schema description.</p>
              * 
              * <strong>example:</strong>
              * <p>Network 5-Tuple Logs</p>
@@ -1054,11 +1050,7 @@ public class GetNormalizationSchemaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source of the normalization schema. Valid values:</p>
-             * <ul>
-             * <li>preset: predefined.</li>
-             * <li>custom: custom.</li>
-             * </ul>
+             * <p>The source of the normalization schema. Valid values: preset and custom.</p>
              * 
              * <strong>example:</strong>
              * <p>preset</p>
