@@ -40,6 +40,10 @@ public class WebSearchRequest extends Request {
     private java.util.Map<String, ?> reserved;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SearchEngine")
+    private String searchEngine;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("UrlScopeDomains")
     private String urlScopeDomains;
 
@@ -54,6 +58,7 @@ public class WebSearchRequest extends Request {
         this.query = builder.query;
         this.regionId = builder.regionId;
         this.reserved = builder.reserved;
+        this.searchEngine = builder.searchEngine;
         this.urlScopeDomains = builder.urlScopeDomains;
         this.urlScopeMode = builder.urlScopeMode;
     }
@@ -107,6 +112,13 @@ public class WebSearchRequest extends Request {
     }
 
     /**
+     * @return searchEngine
+     */
+    public String getSearchEngine() {
+        return this.searchEngine;
+    }
+
+    /**
      * @return urlScopeDomains
      */
     public String getUrlScopeDomains() {
@@ -126,6 +138,7 @@ public class WebSearchRequest extends Request {
         private String query; 
         private String regionId; 
         private java.util.Map<String, ?> reserved; 
+        private String searchEngine; 
         private String urlScopeDomains; 
         private String urlScopeMode; 
 
@@ -140,6 +153,7 @@ public class WebSearchRequest extends Request {
             this.query = request.query;
             this.regionId = request.regionId;
             this.reserved = request.reserved;
+            this.searchEngine = request.searchEngine;
             this.urlScopeDomains = request.urlScopeDomains;
             this.urlScopeMode = request.urlScopeMode;
         } 
@@ -195,7 +209,7 @@ public class WebSearchRequest extends Request {
         }
 
         /**
-         * <p>This parameter is reserved and does not need to be specified.</p>
+         * <p>Reserved for the system. You do not need to specify this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -204,6 +218,18 @@ public class WebSearchRequest extends Request {
             String reservedShrink = shrink(reserved, "Reserved", "json");
             this.putQueryParameter("Reserved", reservedShrink);
             this.reserved = reserved;
+            return this;
+        }
+
+        /**
+         * <p>The search engine to use. A value of baidu specifies Baidu Search. If this parameter is omitted, the current default search policy of the service is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>baidu</p>
+         */
+        public Builder searchEngine(String searchEngine) {
+            this.putQueryParameter("SearchEngine", searchEngine);
+            this.searchEngine = searchEngine;
             return this;
         }
 
@@ -220,7 +246,7 @@ public class WebSearchRequest extends Request {
         }
 
         /**
-         * <p>The domain name scope mode. Valid values: allowOnly and deny. You must specify both this parameter and UrlScopeDomains or omit both.</p>
+         * <p>The domain name scope mode. Valid values: allowOnly and deny. This parameter must be specified or omitted together with UrlScopeDomains.</p>
          * 
          * <strong>example:</strong>
          * <p>allowOnly</p>
