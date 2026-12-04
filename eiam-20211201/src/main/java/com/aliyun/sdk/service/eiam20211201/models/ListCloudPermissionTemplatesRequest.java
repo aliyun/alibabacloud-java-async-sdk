@@ -260,7 +260,7 @@ public class ListCloudPermissionTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return per page in a paged query. This parameter is used for paging. Default value: 20. Maximum value: 100.</p>
+         * <p>The maximum number of entries to return per page in paging. Default value: 20. Maximum value: 100.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -272,7 +272,7 @@ public class ListCloudPermissionTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The query token, which is the value of the NextToken parameter returned by the previous API call.</p>
+         * <p>The query token. The value is the NextToken parameter value returned by the previous API call.</p>
          * 
          * <strong>example:</strong>
          * <p>NTxxxxxexample</p>

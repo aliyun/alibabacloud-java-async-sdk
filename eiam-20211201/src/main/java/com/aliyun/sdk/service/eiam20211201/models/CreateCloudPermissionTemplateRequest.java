@@ -199,7 +199,7 @@ public class CreateCloudPermissionTemplateRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether users are allowed to apply for the permission template. Default value: true.</p>
+         * <p>Specifies whether users can apply for the template. Default value: true.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -211,7 +211,7 @@ public class CreateCloudPermissionTemplateRequest extends Request {
         }
 
         /**
-         * <p>The applicable scope of the permission template, including the scope type and specified users, groups, or organizational units.</p>
+         * <p>The applicable scope of the permission template, including the scope type and the specified users, groups, or organizational units.</p>
          */
         public Builder applicableScope(ApplicableScope applicableScope) {
             this.putQueryParameter("ApplicableScope", applicableScope);
@@ -220,7 +220,7 @@ public class CreateCloudPermissionTemplateRequest extends Request {
         }
 
         /**
-         * <p>Ensures the idempotence of the request. You can generate a client token on your client to ensure that the value is unique across different requests. The client token can only contain ASCII characters and cannot exceed 64 characters in length.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that the value is unique among different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>client-token-example</p>

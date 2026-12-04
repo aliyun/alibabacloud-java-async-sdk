@@ -113,7 +113,7 @@ public class GetCloudPermissionTemplateRequest extends Request {
         }
 
         /**
-         * <p>The cloud account ID.</p>
+         * <p>The ID of the cloud account.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -126,7 +126,7 @@ public class GetCloudPermissionTemplateRequest extends Request {
         }
 
         /**
-         * <p>The permission template ID.</p>
+         * <p>The ID of the permission template.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

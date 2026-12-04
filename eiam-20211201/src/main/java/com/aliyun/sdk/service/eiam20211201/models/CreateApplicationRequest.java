@@ -35,6 +35,11 @@ public class CreateApplicationRequest extends Request {
     private ApplicationOwner applicationOwner;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ApplicationSceneType")
+    @com.aliyun.core.annotation.Validation(maxLength = 32)
+    private String applicationSceneType;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ApplicationSourceType")
     @com.aliyun.core.annotation.Validation(required = true, maxLength = 64)
     private String applicationSourceType;
@@ -73,6 +78,7 @@ public class CreateApplicationRequest extends Request {
         this.applicationIdentityType = builder.applicationIdentityType;
         this.applicationName = builder.applicationName;
         this.applicationOwner = builder.applicationOwner;
+        this.applicationSceneType = builder.applicationSceneType;
         this.applicationSourceType = builder.applicationSourceType;
         this.applicationTemplateId = builder.applicationTemplateId;
         this.customFields = builder.customFields;
@@ -121,6 +127,13 @@ public class CreateApplicationRequest extends Request {
      */
     public ApplicationOwner getApplicationOwner() {
         return this.applicationOwner;
+    }
+
+    /**
+     * @return applicationSceneType
+     */
+    public String getApplicationSceneType() {
+        return this.applicationSceneType;
     }
 
     /**
@@ -177,6 +190,7 @@ public class CreateApplicationRequest extends Request {
         private String applicationIdentityType; 
         private String applicationName; 
         private ApplicationOwner applicationOwner; 
+        private String applicationSceneType; 
         private String applicationSourceType; 
         private String applicationTemplateId; 
         private java.util.List<CustomFields> customFields; 
@@ -195,6 +209,7 @@ public class CreateApplicationRequest extends Request {
             this.applicationIdentityType = request.applicationIdentityType;
             this.applicationName = request.applicationName;
             this.applicationOwner = request.applicationOwner;
+            this.applicationSceneType = request.applicationSceneType;
             this.applicationSourceType = request.applicationSourceType;
             this.applicationTemplateId = request.applicationTemplateId;
             this.customFields = request.customFields;
@@ -216,8 +231,8 @@ public class CreateApplicationRequest extends Request {
         /**
          * <p>The application identity type. Default value: application. Valid values:</p>
          * <ul>
-         * <li>application: application.</li>
-         * <li>agent: agent.</li>
+         * <li>application: application</li>
+         * <li>agent: agent</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -243,7 +258,7 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The application owner.</p>
+         * <p>The owner of the application.</p>
          */
         public Builder applicationOwner(ApplicationOwner applicationOwner) {
             this.putQueryParameter("ApplicationOwner", applicationOwner);
@@ -252,10 +267,22 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
+         * <p>Common scenarios. Valid values: standard and model_service. Default value: standard. Unknown values are processed as standard. The model_service value requires the application identity to be application, the protocol to be oauth2 or m2m, and M2M to be enabled.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>standard</p>
+         */
+        public Builder applicationSceneType(String applicationSceneType) {
+            this.putQueryParameter("ApplicationSceneType", applicationSceneType);
+            this.applicationSceneType = applicationSceneType;
+            return this;
+        }
+
+        /**
          * <p>The source from which the application is created. Valid values:</p>
          * <ul>
-         * <li>urn:alibaba:idaas:app:source:template: application template.</li>
-         * <li>urn:alibaba:idaas:app:source:standard: standard protocol.</li>
+         * <li>urn:alibaba:idaas:app:source:template: application template</li>
+         * <li>urn:alibaba:idaas:app:source:standard: standard protocol</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -269,7 +296,7 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The application template ID. This parameter is required when the ApplicationSourceType parameter is set to urn:alibaba:idaas:app:source:template.</p>
+         * <p>The ID of the application template. This parameter is required when the ApplicationSourceType parameter is set to urn:alibaba:idaas:app:source:template.</p>
          * 
          * <strong>example:</strong>
          * <p>apt_ramuser_mjqrsi</p>
@@ -281,7 +308,7 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The list of application extension fields.</p>
+         * <p>The list of extended fields for the application.</p>
          */
         public Builder customFields(java.util.List<CustomFields> customFields) {
             this.putQueryParameter("CustomFields", customFields);
@@ -327,10 +354,10 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The single sign-on (SSO) protocol. Valid values:</p>
+         * <p>The single sign-on protocol. Valid values:</p>
          * <ul>
-         * <li>saml2: SAML 2.0 protocol.</li>
-         * <li>oidc: OpenID Connect protocol.</li>
+         * <li>saml2: SAML 2.0 protocol</li>
+         * <li>oidc: OpenID Connect protocol</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -403,7 +430,7 @@ public class CreateApplicationRequest extends Request {
             } 
 
             /**
-             * <p>The list of group IDs.</p>
+             * <p>The list of user group IDs.</p>
              */
             public Builder groupIds(java.util.List<String> groupIds) {
                 this.groupIds = groupIds;
@@ -479,7 +506,7 @@ public class CreateApplicationRequest extends Request {
             } 
 
             /**
-             * <p>The identifier of the application extension field.</p>
+             * <p>The identifier of the extended field.</p>
              * 
              * <strong>example:</strong>
              * <p>agent_type</p>
@@ -490,7 +517,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The value of the application extension field. When FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. When FieldName is set to agentExternalId, enter the relevant value.</p>
+             * <p>The value of the application extension field. If FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. If FieldName is set to agentExternalId, enter the corresponding value.</p>
              * 
              * <strong>example:</strong>
              * <p>bailian</p>

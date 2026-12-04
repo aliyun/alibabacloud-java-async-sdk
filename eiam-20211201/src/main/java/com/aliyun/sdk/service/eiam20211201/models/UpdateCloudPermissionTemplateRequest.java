@@ -220,7 +220,7 @@ public class UpdateCloudPermissionTemplateRequest extends Request {
         }
 
         /**
-         * <p>The idempotency token.</p>
+         * <p>The client token that is used to ensure idempotence.</p>
          * 
          * <strong>example:</strong>
          * <p>client-token-example</p>

@@ -67,7 +67,7 @@ public class GetApplicationResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned application information.</p>
+         * <p>The application information.</p>
          */
         public Builder application(Application application) {
             this.application = application;
@@ -219,7 +219,7 @@ public class GetApplicationResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The identifier of the application custom field.</p>
+             * <p>The identifier of the extended field for the application.</p>
              * 
              * <strong>example:</strong>
              * <p>agent_source_id</p>
@@ -230,7 +230,7 @@ public class GetApplicationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the application custom field. When FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. When FieldName is set to agentExternalId, enter the corresponding value.</p>
+             * <p>The value of the extended field for the application. If FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. If FieldName is set to agentExternalId, enter the relevant value.</p>
              * 
              * <strong>example:</strong>
              * <p>38899</p>
@@ -271,6 +271,10 @@ public class GetApplicationResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("ApplicationOwner")
         private ApplicationOwner applicationOwner;
+
+        @com.aliyun.core.annotation.NameInMap("ApplicationSceneType")
+        @com.aliyun.core.annotation.Validation(maxLength = 32)
+        private String applicationSceneType;
 
         @com.aliyun.core.annotation.NameInMap("ApplicationSourceType")
         private String applicationSourceType;
@@ -345,6 +349,7 @@ public class GetApplicationResponseBody extends TeaModel {
             this.applicationIdentityType = builder.applicationIdentityType;
             this.applicationName = builder.applicationName;
             this.applicationOwner = builder.applicationOwner;
+            this.applicationSceneType = builder.applicationSceneType;
             this.applicationSourceType = builder.applicationSourceType;
             this.applicationTemplateId = builder.applicationTemplateId;
             this.applicationVisibility = builder.applicationVisibility;
@@ -417,6 +422,13 @@ public class GetApplicationResponseBody extends TeaModel {
          */
         public ApplicationOwner getApplicationOwner() {
             return this.applicationOwner;
+        }
+
+        /**
+         * @return applicationSceneType
+         */
+        public String getApplicationSceneType() {
+            return this.applicationSceneType;
         }
 
         /**
@@ -580,6 +592,7 @@ public class GetApplicationResponseBody extends TeaModel {
             private String applicationIdentityType; 
             private String applicationName; 
             private ApplicationOwner applicationOwner; 
+            private String applicationSceneType; 
             private String applicationSourceType; 
             private String applicationTemplateId; 
             private java.util.List<String> applicationVisibility; 
@@ -613,6 +626,7 @@ public class GetApplicationResponseBody extends TeaModel {
                 this.applicationIdentityType = model.applicationIdentityType;
                 this.applicationName = model.applicationName;
                 this.applicationOwner = model.applicationOwner;
+                this.applicationSceneType = model.applicationSceneType;
                 this.applicationSourceType = model.applicationSourceType;
                 this.applicationTemplateId = model.applicationTemplateId;
                 this.applicationVisibility = model.applicationVisibility;
@@ -638,7 +652,7 @@ public class GetApplicationResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The Developer API feature status of the application. Valid values:</p>
+             * <p>The status of the Developer API feature for the application. Valid values:</p>
              * <ul>
              * <li>enabled: Enabled.</li>
              * <li>disabled: Disabled.</li>
@@ -653,7 +667,7 @@ public class GetApplicationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The application creation type.</p>
+             * <p>The creation type of the application.</p>
              * 
              * <strong>example:</strong>
              * <p>user_custom</p>
@@ -675,7 +689,7 @@ public class GetApplicationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The application identity type. Valid values:</p>
+             * <p>The identity type of the application. Valid values:</p>
              * <ul>
              * <li>application: Application.</li>
              * <li>agent: Agent.</li>
@@ -690,10 +704,10 @@ public class GetApplicationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The application name.</p>
+             * <p>The name of the application.</p>
              * 
              * <strong>example:</strong>
-             * <p>SAML Application</p>
+             * <p>SAML application</p>
              */
             public Builder applicationName(String applicationName) {
                 this.applicationName = applicationName;
@@ -701,7 +715,7 @@ public class GetApplicationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The application owner.</p>
+             * <p>The owner of the application.</p>
              */
             public Builder applicationOwner(ApplicationOwner applicationOwner) {
                 this.applicationOwner = applicationOwner;
@@ -709,7 +723,18 @@ public class GetApplicationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source from which the application was created. Valid values:</p>
+             * <p>The common scenarios. A value of standard indicates a standard application, and a value of model_service indicates a model service application. For existing applications, standard is returned.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>standard</p>
+             */
+            public Builder applicationSceneType(String applicationSceneType) {
+                this.applicationSceneType = applicationSceneType;
+                return this;
+            }
+
+            /**
+             * <p>The source from which the application is created. Valid values:</p>
              * <ul>
              * <li>urn:alibaba:idaas:app:source:template: Application template.</li>
              * <li>urn:alibaba:idaas:app:source:standard: Standard protocol.</li>
@@ -724,7 +749,7 @@ public class GetApplicationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The application template ID associated during creation. This value is returned only when the application was created from an application template.</p>
+             * <p>The ID of the application template associated during creation. This value is returned only when the application is created from an application template.</p>
              * 
              * <strong>example:</strong>
              * <p>apt_rpa_tdsxxx</p>
@@ -735,7 +760,7 @@ public class GetApplicationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The application visibility.</p>
+             * <p>The visibility of the application.</p>
              */
             public Builder applicationVisibility(java.util.List<String> applicationVisibility) {
                 this.applicationVisibility = applicationVisibility;
@@ -769,7 +794,7 @@ public class GetApplicationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the application was created, in UNIX timestamp format. Unit: milliseconds.</p>
+             * <p>The time when the application was created. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1649830226000</p>
@@ -780,7 +805,7 @@ public class GetApplicationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of application custom fields.</p>
+             * <p>The list of extended fields for the application.</p>
              */
             public Builder customFields(java.util.List<CustomFields> customFields) {
                 this.customFields = customFields;
@@ -788,7 +813,7 @@ public class GetApplicationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the custom Subject field in the token is enabled. After this feature is enabled, the issued Access Token changes from <clientId> to <clientId>:&lt;client.activeSubjectUrn&gt;, where client.activeSubjectUrn is configured in the attribute mapping of the federated identity credential of the application.</p>
+             * <p>Indicates whether the Subject field in the custom token is enabled. After this feature is enabled, the issued access token changes from <clientld> to <clientld>:&lt;client.activeSubjectUrn&gt;, where client.activeSubjectUrn is configured in the attribute mapping of the federated credential for the application.</p>
              * 
              * <strong>example:</strong>
              * <p>enabled</p>
@@ -799,7 +824,7 @@ public class GetApplicationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The application description.</p>
+             * <p>The description of the application.</p>
              * 
              * <strong>example:</strong>
              * <p>An application for the test environment</p>
@@ -810,11 +835,11 @@ public class GetApplicationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The features supported by the application, returned as a JSON array string. Valid values:</p>
+             * <p>The features supported by the application. The value is returned as a JSON array string. Valid values:</p>
              * <ul>
              * <li>sso: Single sign-on.</li>
              * <li>provision: Account synchronization.</li>
-             * <li>api_invoke: API access.</li>
+             * <li>api_invoke: API publication.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -848,7 +873,7 @@ public class GetApplicationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The M2MClient status.</p>
+             * <p>The status of the M2M client.</p>
              * 
              * <strong>example:</strong>
              * <p>enabled</p>
@@ -859,7 +884,7 @@ public class GetApplicationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ServiceCode of the cloud service that manages the application template.</p>
+             * <p>The service code of the cloud service that manages the application template.</p>
              * 
              * <strong>example:</strong>
              * <p>rpa</p>
@@ -870,7 +895,7 @@ public class GetApplicationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique identifier of the ResourceServer, corresponding to the ResourceServer audience.</p>
+             * <p>The unique identifier of the resource server, which corresponds to the audience of the resource server.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://www.example.com">https://www.example.com</a></p>
@@ -881,7 +906,7 @@ public class GetApplicationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource server source type.</p>
+             * <p>The source type of the resource server.</p>
              * 
              * <strong>example:</strong>
              * <p>urn:cloud:idaas:resourceserver:source:custom</p>
@@ -892,7 +917,7 @@ public class GetApplicationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ResourceServer status.</p>
+             * <p>The status of the resource server.</p>
              * 
              * <strong>example:</strong>
              * <p>enabled</p>
@@ -914,7 +939,7 @@ public class GetApplicationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of capabilities configured through smart configuration.</p>
+             * <p>The list of smart configuration capabilities.</p>
              */
             public Builder smartConfigCapabilities(java.util.List<String> smartConfigCapabilities) {
                 this.smartConfigCapabilities = smartConfigCapabilities;
@@ -939,7 +964,7 @@ public class GetApplicationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The application status. Valid values:</p>
+             * <p>The status of the application. Valid values:</p>
              * <ul>
              * <li>enabled: Enabled.</li>
              * <li>disabled: Disabled.</li>
@@ -954,7 +979,7 @@ public class GetApplicationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the application was last updated, in UNIX timestamp format. Unit: milliseconds.</p>
+             * <p>The time when the application was last updated. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1649830226000</p>

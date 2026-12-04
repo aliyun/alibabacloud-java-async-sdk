@@ -67,7 +67,7 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned result.</p>
+         * <p>The license information.</p>
          */
         public Builder license(License license) {
             this.license = license;
@@ -101,6 +101,10 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ConditionalAccessPolicyLicenseStatus")
         private String conditionalAccessPolicyLicenseStatus;
 
+        @com.aliyun.core.annotation.NameInMap("IdentityGatewayLicenseStatus")
+        @com.aliyun.core.annotation.Validation(maxLength = 8)
+        private String identityGatewayLicenseStatus;
+
         @com.aliyun.core.annotation.NameInMap("M2mApplicationLicenseStatus")
         private String m2mApplicationLicenseStatus;
 
@@ -133,6 +137,7 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
 
         private InstanceLicenseDetail(Builder builder) {
             this.conditionalAccessPolicyLicenseStatus = builder.conditionalAccessPolicyLicenseStatus;
+            this.identityGatewayLicenseStatus = builder.identityGatewayLicenseStatus;
             this.m2mApplicationLicenseStatus = builder.m2mApplicationLicenseStatus;
             this.m2mApplicationQuota = builder.m2mApplicationQuota;
             this.mimApplicationLicenseStatus = builder.mimApplicationLicenseStatus;
@@ -158,6 +163,13 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
          */
         public String getConditionalAccessPolicyLicenseStatus() {
             return this.conditionalAccessPolicyLicenseStatus;
+        }
+
+        /**
+         * @return identityGatewayLicenseStatus
+         */
+        public String getIdentityGatewayLicenseStatus() {
+            return this.identityGatewayLicenseStatus;
         }
 
         /**
@@ -232,6 +244,7 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
 
         public static final class Builder {
             private String conditionalAccessPolicyLicenseStatus; 
+            private String identityGatewayLicenseStatus; 
             private String m2mApplicationLicenseStatus; 
             private Long m2mApplicationQuota; 
             private String mimApplicationLicenseStatus; 
@@ -248,6 +261,7 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
 
             private Builder(InstanceLicenseDetail model) {
                 this.conditionalAccessPolicyLicenseStatus = model.conditionalAccessPolicyLicenseStatus;
+                this.identityGatewayLicenseStatus = model.identityGatewayLicenseStatus;
                 this.m2mApplicationLicenseStatus = model.m2mApplicationLicenseStatus;
                 this.m2mApplicationQuota = model.m2mApplicationQuota;
                 this.mimApplicationLicenseStatus = model.mimApplicationLicenseStatus;
@@ -268,6 +282,17 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
              */
             public Builder conditionalAccessPolicyLicenseStatus(String conditionalAccessPolicyLicenseStatus) {
                 this.conditionalAccessPolicyLicenseStatus = conditionalAccessPolicyLicenseStatus;
+                return this;
+            }
+
+            /**
+             * <p>一级identity_gateway模块状态，enabled表示已开通，disabled表示未开通。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>enabled</p>
+             */
+            public Builder identityGatewayLicenseStatus(String identityGatewayLicenseStatus) {
+                this.identityGatewayLicenseStatus = identityGatewayLicenseStatus;
                 return this;
             }
 
@@ -316,7 +341,7 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The base quota of monthly active PAM users included in the plan, excluding additional purchases. The value is 0 if PAM is not activated.</p>
+             * <p>The base quota of monthly active users for PAM.</p>
              * 
              * <strong>example:</strong>
              * <p>50</p>
@@ -327,7 +352,7 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of additionally purchased monthly active PAM users. The value is 0 if no additional users are purchased or PAM is not activated.</p>
+             * <p>The additional quota of monthly active users purchased for PAM.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -338,7 +363,7 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether pay-as-you-go billing for monthly PAM overages is enabled. Returns false if PAM is not activated or elastic billing is disabled.</p>
+             * <p>Specifies whether elastic billing for PAM is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -360,7 +385,7 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of active subscription users.</p>
+             * <p>The number of active users in the subscription plan.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -645,7 +670,7 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The license status.</p>
+             * <p>The status of the license.</p>
              * 
              * <strong>example:</strong>
              * <p>valid</p>
@@ -667,7 +692,7 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique identifier of the external product corresponding to the license.</p>
+             * <p>The unique identifier of the external commodity corresponding to the license.</p>
              * 
              * <strong>example:</strong>
              * <p>eiam-cn-xxxxx</p>

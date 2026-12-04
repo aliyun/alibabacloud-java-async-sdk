@@ -99,7 +99,7 @@ public class ListApplicationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of items in the list.</p>
+         * <p>The total number of entries in the list.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -133,6 +133,10 @@ public class ListApplicationsResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("ApplicationName")
         private String applicationName;
+
+        @com.aliyun.core.annotation.NameInMap("ApplicationSceneType")
+        @com.aliyun.core.annotation.Validation(maxLength = 32)
+        private String applicationSceneType;
 
         @com.aliyun.core.annotation.NameInMap("ApplicationSourceType")
         private String applicationSourceType;
@@ -187,6 +191,7 @@ public class ListApplicationsResponseBody extends TeaModel {
             this.applicationId = builder.applicationId;
             this.applicationIdentityType = builder.applicationIdentityType;
             this.applicationName = builder.applicationName;
+            this.applicationSceneType = builder.applicationSceneType;
             this.applicationSourceType = builder.applicationSourceType;
             this.applicationTemplateId = builder.applicationTemplateId;
             this.clientId = builder.clientId;
@@ -239,6 +244,13 @@ public class ListApplicationsResponseBody extends TeaModel {
          */
         public String getApplicationName() {
             return this.applicationName;
+        }
+
+        /**
+         * @return applicationSceneType
+         */
+        public String getApplicationSceneType() {
+            return this.applicationSceneType;
         }
 
         /**
@@ -358,6 +370,7 @@ public class ListApplicationsResponseBody extends TeaModel {
             private String applicationId; 
             private String applicationIdentityType; 
             private String applicationName; 
+            private String applicationSceneType; 
             private String applicationSourceType; 
             private String applicationTemplateId; 
             private String clientId; 
@@ -383,6 +396,7 @@ public class ListApplicationsResponseBody extends TeaModel {
                 this.applicationId = model.applicationId;
                 this.applicationIdentityType = model.applicationIdentityType;
                 this.applicationName = model.applicationName;
+                this.applicationSceneType = model.applicationSceneType;
                 this.applicationSourceType = model.applicationSourceType;
                 this.applicationTemplateId = model.applicationTemplateId;
                 this.clientId = model.clientId;
@@ -446,10 +460,21 @@ public class ListApplicationsResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The common scenarios. A value of standard indicates a standard application, and a value of model_service indicates a model service application. For existing applications, standard is returned.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>standard</p>
+             */
+            public Builder applicationSceneType(String applicationSceneType) {
+                this.applicationSceneType = applicationSceneType;
+                return this;
+            }
+
+            /**
              * <p>The source from which the application is created. Valid values:</p>
              * <ul>
-             * <li>urn:alibaba:idaas:app:source:template: application template</li>
-             * <li>urn:alibaba:idaas:app:source:standard: standard protocol</li>
+             * <li>urn:alibaba:idaas:app:source:template: application template.</li>
+             * <li>urn:alibaba:idaas:app:source:standard: standard protocol.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -505,15 +530,15 @@ public class ListApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The features supported by the application, returned as a JSON array string. Valid values:</p>
+             * <p>The features supported by the application. The value is returned as a JSON array string. Valid values:</p>
              * <ul>
-             * <li>sso: single sign-on</li>
-             * <li>slo: single logout</li>
-             * <li>provision: account synchronization</li>
-             * <li>api_invoke: API publication </li>
-             * <li>m2m_client: M2M client</li>
-             * <li>resource_server: resource server</li>
-             * <li>other: other</li>
+             * <li>sso: single sign-on.</li>
+             * <li>slo: single logout.</li>
+             * <li>provision: account synchronization.</li>
+             * <li>api_invoke: API publication. </li>
+             * <li>m2m_client: M2M client capability.</li>
+             * <li>resource_server: API service capability.</li>
+             * <li>other: fallback.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -547,7 +572,7 @@ public class ListApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The service code of the cloud service that manages the application template.</p>
+             * <p>The ServiceCode of the cloud service that manages the application template.</p>
              * 
              * <strong>example:</strong>
              * <p>rpa</p>
@@ -604,10 +629,10 @@ public class ListApplicationsResponseBody extends TeaModel {
             /**
              * <p>The single sign-on (SSO) protocol. Valid values:</p>
              * <ul>
-             * <li>saml2: SAML 2.0 protocol</li>
-             * <li>oidc: OpenID Connect protocol</li>
-             * <li>oauth2/m2m: OAuth 2.0 protocol</li>
-             * <li>oidc+oauth2/m2m: OpenID Connect and OAuth 2.0 protocols</li>
+             * <li>saml2: SAML 2.0 protocol.</li>
+             * <li>oidc: OpenID Connect protocol.</li>
+             * <li>oauth2/m2m: OAuth 2.0 protocol.</li>
+             * <li>oidc+oauth2/m2m: OpenID Connect and OAuth 2.0 protocols.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -621,9 +646,9 @@ public class ListApplicationsResponseBody extends TeaModel {
             /**
              * <p>The status of the application. Valid values:</p>
              * <ul>
-             * <li>enabled: enabled</li>
-             * <li>disabled: disabled</li>
-             * <li>deleted: soft deleted</li>
+             * <li>enabled: enabled.</li>
+             * <li>disabled: disabled.</li>
+             * <li>deleted: soft deleted.</li>
              * </ul>
              * 
              * <strong>example:</strong>

@@ -336,7 +336,7 @@ public class ListApplicationsRequest extends Request {
         }
 
         /**
-         * <p>The application name. Only left-fuzzy matching is supported.</p>
+         * <p>The application name. Only left-side fuzzy matching is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>Ram Account SSO</p>
@@ -360,7 +360,7 @@ public class ListApplicationsRequest extends Request {
         }
 
         /**
-         * <p>The access authorization type of the application. Valid values:</p>
+         * <p>The application access authorization type. Valid values:</p>
          * <ul>
          * <li>authorize_required: Explicit authorization is required for access.</li>
          * <li>default_all: All members have access permissions by default.</li>
@@ -410,7 +410,7 @@ public class ListApplicationsRequest extends Request {
         }
 
         /**
-         * <p>The service code of the cloud service that manages the application template.</p>
+         * <p>The ServiceCode of the cloud service that manages the application template.</p>
          * 
          * <strong>example:</strong>
          * <p>waf</p>
@@ -434,7 +434,7 @@ public class ListApplicationsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The page size.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -470,7 +470,7 @@ public class ListApplicationsRequest extends Request {
         }
 
         /**
-         * <p>The SSO type search condition. You can specify multiple types separated by commas (,). Example: oauth2/m2m,oidc+oauth2/m2m.</p>
+         * <p>The SSO type search condition. Multiple types can be separated by commas (example: oauth2/m2m,oidc+oauth2/m2m).</p>
          * 
          * <strong>example:</strong>
          * <p>oauth2/m2m</p>
@@ -560,7 +560,7 @@ public class ListApplicationsRequest extends Request {
             /**
              * <p>The extended field identifier. Valid values:</p>
              * <ul>
-             * <li>agent_type: The agent type.</li>
+             * <li>agent_type: Agent type.</li>
              * </ul>
              * 
              * <strong>example:</strong>

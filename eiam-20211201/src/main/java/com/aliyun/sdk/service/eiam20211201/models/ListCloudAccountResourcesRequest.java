@@ -196,7 +196,7 @@ public class ListCloudAccountResourcesRequest extends Request {
         }
 
         /**
-         * <p>Fuzzy matches the resource name. This is equivalent to LIKE \&quot;%value%\&quot;.</p>
+         * <p>Fuzzy matches the resource name. This is equivalent to LIKE &quot;%value%&quot;.</p>
          * 
          * <strong>example:</strong>
          * <p>sso</p>

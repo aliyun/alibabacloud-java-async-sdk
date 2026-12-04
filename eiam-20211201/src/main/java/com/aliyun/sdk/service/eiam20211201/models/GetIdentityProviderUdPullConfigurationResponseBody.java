@@ -196,7 +196,7 @@ public class GetIdentityProviderUdPullConfigurationResponseBody extends TeaModel
             } 
 
             /**
-             * <p>The group member attribute name.</p>
+             * <p>The group member identifier.</p>
              * 
              * <strong>example:</strong>
              * <p>group</p>
@@ -207,7 +207,7 @@ public class GetIdentityProviderUdPullConfigurationResponseBody extends TeaModel
             }
 
             /**
-             * <p>The group ObjectClass.</p>
+             * <p>The group object class.</p>
              * 
              * <strong>example:</strong>
              * <p>member</p>
@@ -218,7 +218,7 @@ public class GetIdentityProviderUdPullConfigurationResponseBody extends TeaModel
             }
 
             /**
-             * <p>The custom filter for groups.</p>
+             * <p>The custom group filter.</p>
              * 
              * <strong>example:</strong>
              * <p>(|(cn=test)(group=<a href="mailto:test@test.com">test@test.com</a>))</p>
@@ -229,7 +229,7 @@ public class GetIdentityProviderUdPullConfigurationResponseBody extends TeaModel
             }
 
             /**
-             * <p>The organization ObjectClass.</p>
+             * <p>The organization object class.</p>
              * 
              * <strong>example:</strong>
              * <p>ou,top</p>
@@ -240,7 +240,7 @@ public class GetIdentityProviderUdPullConfigurationResponseBody extends TeaModel
             }
 
             /**
-             * <p>The user ObjectClass.</p>
+             * <p>The user object class.</p>
              * 
              * <strong>example:</strong>
              * <p>ou,top</p>
@@ -251,7 +251,7 @@ public class GetIdentityProviderUdPullConfigurationResponseBody extends TeaModel
             }
 
             /**
-             * <p>The custom filter for users.</p>
+             * <p>The custom user filter.</p>
              * 
              * <strong>example:</strong>
              * <p>(|(cn=test)(mail=<a href="mailto:test@test.com">test@test.com</a>))</p>
@@ -345,10 +345,10 @@ public class GetIdentityProviderUdPullConfigurationResponseBody extends TeaModel
             }
 
             /**
-             * <p>The execution time points. For example, [3, 5] indicates that the task runs once between 3:00 and 4:00 and once between 5:00 and 6:00.</p>
+             * <p>The execution time points. For example, [3, 5] indicates that the task is executed once from 03:00 to 04:00 and once from 05:00 to 06:00.</p>
              * 
              * <strong>example:</strong>
-             * <p>[3,5]</p>
+             * <p>3</p>
              */
             public Builder periodicSyncTimes(Integer periodicSyncTimes) {
                 this.periodicSyncTimes = periodicSyncTimes;
@@ -356,7 +356,7 @@ public class GetIdentityProviderUdPullConfigurationResponseBody extends TeaModel
             }
 
             /**
-             * <p>The periodic synchronization type.</p>
+             * <p>The type.</p>
              * 
              * <strong>example:</strong>
              * <p>cron</p>
@@ -450,7 +450,7 @@ public class GetIdentityProviderUdPullConfigurationResponseBody extends TeaModel
             }
 
             /**
-             * <p>The threshold for the number of deleted organizational units. If the number of deleted organizational units exceeds this value, the synchronization task is terminated.</p>
+             * <p>The threshold for the number of deleted organizations. If the number of deleted organizations exceeds this value, the synchronization task is terminated.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -531,7 +531,7 @@ public class GetIdentityProviderUdPullConfigurationResponseBody extends TeaModel
             } 
 
             /**
-             * <p>The list of source scope nodes.</p>
+             * <p>The list of source synchronization nodes.</p>
              */
             public Builder sourceScopes(java.util.List<String> sourceScopes) {
                 this.sourceScopes = sourceScopes;
@@ -539,7 +539,7 @@ public class GetIdentityProviderUdPullConfigurationResponseBody extends TeaModel
             }
 
             /**
-             * <p>The target scope node.</p>
+             * <p>The target synchronization node.</p>
              * 
              * <strong>example:</strong>
              * <p>ou_asjdfhaskfhw213mnsj33sXXX</p>
@@ -702,10 +702,8 @@ public class GetIdentityProviderUdPullConfigurationResponseBody extends TeaModel
             /**
              * <p>The group synchronization status. Valid values:</p>
              * <ul>
-             * <li><p>disabled: Disabled.</p>
-             * </li>
-             * <li><p>enabled: Enabled.</p>
-             * </li>
+             * <li>disabled: Disabled.</li>
+             * <li>enabled: Enabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -728,12 +726,10 @@ public class GetIdentityProviderUdPullConfigurationResponseBody extends TeaModel
             }
 
             /**
-             * <p>The incremental callback status, which specifies whether to process incremental callback data from the IdP. Valid values:</p>
+             * <p>The incremental callback status, which indicates whether to process incremental callback data from the IdP. Valid values:</p>
              * <ul>
-             * <li><p>disabled: Disabled.</p>
-             * </li>
-             * <li><p>enabled: Enabled.</p>
-             * </li>
+             * <li>disabled: Disabled.</li>
+             * <li>enabled: Enabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -772,12 +768,10 @@ public class GetIdentityProviderUdPullConfigurationResponseBody extends TeaModel
             }
 
             /**
-             * <p>The periodic verification status, which specifies whether to periodically verify data differences between IDaaS and the identity provider. Valid values:</p>
+             * <p>The periodic verification status, which indicates whether to periodically verify data differences between IDaaS and the identity provider. Valid values:</p>
              * <ul>
-             * <li><p>disabled: Disabled.</p>
-             * </li>
-             * <li><p>enabled: Enabled.</p>
-             * </li>
+             * <li>disabled: Disabled.</li>
+             * <li>enabled: Enabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
