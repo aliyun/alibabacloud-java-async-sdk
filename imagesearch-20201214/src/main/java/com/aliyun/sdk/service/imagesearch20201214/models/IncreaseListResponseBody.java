@@ -67,7 +67,7 @@ public class IncreaseListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The information about the batch task.</p>
+         * <p>The returned batch task information.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -248,10 +248,7 @@ public class IncreaseListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the Object Storage Service (OSS) bucket.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>bucketName</p>
+             * BucketName.
              */
             public Builder bucketName(String bucketName) {
                 this.bucketName = bucketName;
@@ -259,10 +256,7 @@ public class IncreaseListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The callback address.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="http://xxxxx">http://xxxxx</a></p>
+             * CallbackAddress.
              */
             public Builder callbackAddress(String callbackAddress) {
                 this.callbackAddress = callbackAddress;
@@ -270,14 +264,7 @@ public class IncreaseListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error code returned.</p>
-             * <ul>
-             * <li>A value of 0 indicates that the operation is successful.</li>
-             * <li>Values other than 0 indicate errors.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * Code.
              */
             public Builder code(String code) {
                 this.code = code;
@@ -285,10 +272,7 @@ public class IncreaseListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The address where you can download the result. The address is valid for 2 hours.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="https://imagesearchname.oss-cn-shanghai.aliyuncs.com/xxx">https://imagesearchname.oss-cn-shanghai.aliyuncs.com/xxx</a></p>
+             * ErrorUrl.
              */
             public Builder errorUrl(String errorUrl) {
                 this.errorUrl = errorUrl;
@@ -296,10 +280,7 @@ public class IncreaseListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the task.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>500</p>
+             * Id.
              */
             public Builder id(Long id) {
                 this.id = id;
@@ -307,10 +288,7 @@ public class IncreaseListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message returned.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>sucess</p>
+             * Msg.
              */
             public Builder msg(String msg) {
                 this.msg = msg;
@@ -318,10 +296,7 @@ public class IncreaseListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The absolute path to the increment.meta file in the bucket. The path must start with a forward slash (/) and cannot end with a forward slash (/).</p>
-             * 
-             * <strong>example:</strong>
-             * <p>/xx/xx</p>
+             * Path.
              */
             public Builder path(String path) {
                 this.path = path;
@@ -329,15 +304,7 @@ public class IncreaseListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the batch task.</p>
-             * <ul>
-             * <li>PROCESSING: in progress</li>
-             * <li>FAIL: failed</li>
-             * <li>SUCCESS: successful</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>SUCCESS</p>
+             * Status.
              */
             public Builder status(String status) {
                 this.status = status;
@@ -345,10 +312,7 @@ public class IncreaseListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the task was created. Unit: milliseconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1629095713000</p>
+             * UtcCreate.
              */
             public Builder utcCreate(String utcCreate) {
                 this.utcCreate = utcCreate;
@@ -356,10 +320,7 @@ public class IncreaseListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the task was updated. Unit: milliseconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1629095760000</p>
+             * UtcModified.
              */
             public Builder utcModified(Long utcModified) {
                 this.utcModified = utcModified;
@@ -506,7 +467,7 @@ public class IncreaseListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>A list of batch tasks.</p>
+             * Increments.
              */
             public Builder increments(Increments increments) {
                 this.increments = increments;
@@ -514,7 +475,7 @@ public class IncreaseListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of the page to return.</p>
+             * <p>The current page number of the returned results.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -525,7 +486,7 @@ public class IncreaseListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of entries to return on each page.</p>
+             * <p>The number of returned entries.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

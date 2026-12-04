@@ -67,7 +67,7 @@ public class DumpMetaListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The information about the task that is used to export metadata.</p>
+         * <p>The metadata export information.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -209,10 +209,10 @@ public class DumpMetaListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error code returned.</p>
+             * <p>The error code. Valid values:</p>
              * <ul>
-             * <li>A value of 0 indicates that the operation is successful.</li>
-             * <li>Values other than 0 indicate errors.</li>
+             * <li>0: The task is successful.</li>
+             * <li>Non-zero: The task failed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -235,7 +235,7 @@ public class DumpMetaListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The address where you can download the metadata. The address is valid for 2 hours.</p>
+             * <p>The download URL of the result. The URL is valid for 2 hours.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://imagesearchname.oss-cn-shanghai.aliyuncs.com/xxx">https://imagesearchname.oss-cn-shanghai.aliyuncs.com/xxx</a></p>
@@ -246,7 +246,7 @@ public class DumpMetaListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message returned.</p>
+             * <p>The error message.</p>
              * 
              * <strong>example:</strong>
              * <p>success</p>
@@ -257,11 +257,11 @@ public class DumpMetaListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the export task.</p>
+             * <p>The status of the task. Valid values:</p>
              * <ul>
-             * <li>PROCESSING: in progress</li>
-             * <li>FAIL: failed</li>
-             * <li>SUCCESS: successful</li>
+             * <li>PROCESSING: The task is being processed.</li>
+             * <li>FAIL: The task failed.</li>
+             * <li>SUCCESS: The task is completed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -380,7 +380,7 @@ public class DumpMetaListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>A list of tasks that are used to export metadata.</p>
+             * <p>The metadata export tasks.</p>
              */
             public Builder dumpMetaList(java.util.List<DumpMetaList> dumpMetaList) {
                 this.dumpMetaList = dumpMetaList;
@@ -388,7 +388,7 @@ public class DumpMetaListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of the page to return.</p>
+             * <p>The current page number.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -399,7 +399,7 @@ public class DumpMetaListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of entries to return on each page.</p>
+             * <p>The number of entries returned on each page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

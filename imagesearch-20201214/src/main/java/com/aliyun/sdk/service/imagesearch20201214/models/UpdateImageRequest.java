@@ -215,9 +215,9 @@ public class UpdateImageRequest extends Request {
         } 
 
         /**
-         * <p>The user-defined content. The value can be up to 4,096 characters in length.</p>
+         * <p>The custom content. The content can be up to 4,096 characters in length.</p>
          * <blockquote>
-         * <p> If you set this parameter, the response includes this parameter and its value. You can add text such as an image description.</p>
+         * <p>This field is returned when you call the &quot;&lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/202282.html">Search by image</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/image-search/latest/updateimage">Search by image</a>&quot; operation. For example, you can add text such as the image description.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -230,7 +230,12 @@ public class UpdateImageRequest extends Request {
         }
 
         /**
-         * <p>The name of the Image Search instance. The name can be up to 20 characters in length.</p>
+         * <p>The name of the Image Search instance. The name can be up to 20 characters in length.
+         * If you have purchased an Image Search instance, log on to the <a href="https://imagesearch.console.aliyun.com/">Image Search console</a> to view the instance name.
+         * If you have not purchased an Image Search instance, refer to <a href="https://help.aliyun.com/document_detail/179178.html">Activate the service</a> and <a href="https://help.aliyun.com/document_detail/66569.html">Create an instance</a>.</p>
+         * <blockquote>
+         * <p>The instance name is not the instance ID. Distinguish between them when using this parameter.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -243,7 +248,7 @@ public class UpdateImageRequest extends Request {
         }
 
         /**
-         * <p>The attribute, which is an integer. The attribute can be used to filter images when you search for images. If you set this parameter, the response includes this parameter and its value.</p>
+         * <p>The integer attribute. This attribute can be used to filter query results and is returned in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -255,7 +260,10 @@ public class UpdateImageRequest extends Request {
         }
 
         /**
-         * IntAttr2.
+         * <p>The integer attribute. This attribute can be used to filter query results and is returned in the response.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder intAttr2(Integer intAttr2) {
             this.putBodyParameter("IntAttr2", intAttr2);
@@ -264,7 +272,10 @@ public class UpdateImageRequest extends Request {
         }
 
         /**
-         * IntAttr3.
+         * <p>The integer attribute. This attribute can be used to filter query results and is returned in the response.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>33</p>
          */
         public Builder intAttr3(Integer intAttr3) {
             this.putQueryParameter("IntAttr3", intAttr3);
@@ -273,7 +284,10 @@ public class UpdateImageRequest extends Request {
         }
 
         /**
-         * IntAttr4.
+         * <p>The integer attribute. This attribute can be used to filter query results and is returned in the response.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>33</p>
          */
         public Builder intAttr4(Integer intAttr4) {
             this.putQueryParameter("IntAttr4", intAttr4);
@@ -282,13 +296,17 @@ public class UpdateImageRequest extends Request {
         }
 
         /**
-         * <p>The name of the image. The name can be up to 512 characters in length.</p>
+         * <p>The image name. The name can be up to 256 characters in length.</p>
          * <blockquote>
          * <ul>
-         * <li>An image is uniquely identified by the values of the ProductId and PicName parameters.</li>
-         * <li>If you add an image whose product ID (ProductId) and image name (PicName) are the same as those of an existing image, the newly added image overwrites the existing image.</li>
+         * <li>An image is uniquely identified by a ProductId and a PicName. The ProductId and PicName cannot be modified.</li>
          * </ul>
          * </blockquote>
+         * <ul>
+         * <li>If you add multiple images with the same ProductId and PicName, the last added image overwrites the previously added images.</li>
+         * <li>If you do not specify PicName, the image information is modified based on the ProductId.</li>
+         * <li>If you specify PicName, the image information is modified based on the ProductId and PicName.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>namexxx.jpg</p>
@@ -300,9 +318,9 @@ public class UpdateImageRequest extends Request {
         }
 
         /**
-         * <p>The ID of the product. The ID can be up to 512 characters in length.</p>
+         * <p>The product ID. The ID can be up to 256 characters in length.</p>
          * <blockquote>
-         * <p> A product may have multiple images.</p>
+         * <p>A product can have multiple images. Customize the parameter value based on your business requirements. Examples: Shirt001 and Pants002.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -316,7 +334,7 @@ public class UpdateImageRequest extends Request {
         }
 
         /**
-         * <p>The attribute, which is a string. The value can be up to 128 characters in length. The attribute can be used to filter images. If you set this parameter, the response includes this parameter and its value.</p>
+         * <p>The string attribute. The attribute can be up to 128 characters in length. This attribute can be used to filter query results and is returned in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>ss</p>
@@ -328,7 +346,10 @@ public class UpdateImageRequest extends Request {
         }
 
         /**
-         * StrAttr2.
+         * <p>The string attribute. The attribute can be up to 128 characters in length. This attribute can be used to filter query results and is returned in the response.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder strAttr2(String strAttr2) {
             this.putBodyParameter("StrAttr2", strAttr2);
@@ -337,7 +358,10 @@ public class UpdateImageRequest extends Request {
         }
 
         /**
-         * StrAttr3.
+         * <p>The string attribute. The attribute can be up to 128 characters in length. This attribute can be used to filter query results and is returned in the response.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ss</p>
          */
         public Builder strAttr3(String strAttr3) {
             this.putQueryParameter("StrAttr3", strAttr3);
@@ -346,7 +370,10 @@ public class UpdateImageRequest extends Request {
         }
 
         /**
-         * StrAttr4.
+         * <p>The string attribute. The attribute can be up to 128 characters in length. This attribute can be used to filter query results and is returned in the response.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ss</p>
          */
         public Builder strAttr4(String strAttr4) {
             this.putQueryParameter("StrAttr4", strAttr4);

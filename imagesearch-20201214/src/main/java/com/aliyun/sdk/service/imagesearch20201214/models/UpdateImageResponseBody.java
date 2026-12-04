@@ -93,10 +93,10 @@ public class UpdateImageResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned.</p>
+         * <p>The error code.</p>
          * <ul>
-         * <li>A value of 0 indicates that the operation is successful.</li>
-         * <li>Values other than 0 indicate errors.</li>
+         * <li>0: Success.</li>
+         * <li>Non-zero: Failure.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -108,7 +108,7 @@ public class UpdateImageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Id of the request</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -119,7 +119,7 @@ public class UpdateImageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>E0845DE6-52AF-4B50-9F15-51ED4044E6AB</p>

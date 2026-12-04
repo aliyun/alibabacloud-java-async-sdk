@@ -145,7 +145,7 @@ public class SearchImageByTextResponseBody extends TeaModel {
         } 
 
         /**
-         * AccessDeniedDetail.
+         * <p>The authentication details.</p>
          */
         public Builder accessDeniedDetail(AccessDeniedDetail accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -153,7 +153,7 @@ public class SearchImageByTextResponseBody extends TeaModel {
         }
 
         /**
-         * Auctions.
+         * <p>The description information of all returned products.</p>
          */
         public Builder auctions(java.util.List<Auctions> auctions) {
             this.auctions = auctions;
@@ -161,7 +161,14 @@ public class SearchImageByTextResponseBody extends TeaModel {
         }
 
         /**
-         * Code.
+         * <p>The error code.</p>
+         * <ul>
+         * <li>0: Success.</li>
+         * <li>Non-zero: Failure.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder code(Integer code) {
             this.code = code;
@@ -169,7 +176,7 @@ public class SearchImageByTextResponseBody extends TeaModel {
         }
 
         /**
-         * Head.
+         * <p>The summary of the search results.</p>
          */
         public Builder head(Head head) {
             this.head = head;
@@ -177,7 +184,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
         }
 
         /**
-         * Msg.
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder msg(String msg) {
             this.msg = msg;
@@ -185,7 +195,7 @@ public class SearchImageByTextResponseBody extends TeaModel {
         }
 
         /**
-         * PicInfo.
+         * <p>All category information.</p>
          */
         public Builder picInfo(PicInfo picInfo) {
             this.picInfo = picInfo;
@@ -193,7 +203,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>B3137727-7D6E-488C-BA21-0E034C38A879</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -201,7 +214,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -332,7 +348,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
             } 
 
             /**
-             * AuthAction.
+             * <p>The action of the authentication request.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>imagesearch:SearchImageByText</p>
              */
             public Builder authAction(String authAction) {
                 this.authAction = authAction;
@@ -340,7 +359,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
             }
 
             /**
-             * AuthPrincipalDisplayName.
+             * <p>The authentication principal information.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>111</p>
              */
             public Builder authPrincipalDisplayName(String authPrincipalDisplayName) {
                 this.authPrincipalDisplayName = authPrincipalDisplayName;
@@ -348,7 +370,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
             }
 
             /**
-             * AuthPrincipalOwnerId.
+             * <p>The Alibaba Cloud account ID of the authentication principal.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>222</p>
              */
             public Builder authPrincipalOwnerId(String authPrincipalOwnerId) {
                 this.authPrincipalOwnerId = authPrincipalOwnerId;
@@ -356,7 +381,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
             }
 
             /**
-             * AuthPrincipalType.
+             * <p>The type of the authentication principal.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SubUser</p>
              */
             public Builder authPrincipalType(String authPrincipalType) {
                 this.authPrincipalType = authPrincipalType;
@@ -364,7 +392,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
             }
 
             /**
-             * EncodedDiagnosticMessage.
+             * <p>The encoded full diagnostic message.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Message</p>
              */
             public Builder encodedDiagnosticMessage(String encodedDiagnosticMessage) {
                 this.encodedDiagnosticMessage = encodedDiagnosticMessage;
@@ -372,7 +403,14 @@ public class SearchImageByTextResponseBody extends TeaModel {
             }
 
             /**
-             * NoPermissionType.
+             * <p>The type of the no-permission error. Valid values:</p>
+             * <ul>
+             * <li>ImplicitDeny: No policy is matched.</li>
+             * <li>ExplicitDeny: A deny policy is explicitly matched.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>ImplicitDeny</p>
              */
             public Builder noPermissionType(String noPermissionType) {
                 this.noPermissionType = noPermissionType;
@@ -380,7 +418,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
             }
 
             /**
-             * PolicyType.
+             * <p>The type of the policy that causes the access denial.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PauseNotify</p>
              */
             public Builder policyType(String policyType) {
                 this.policyType = policyType;
@@ -590,7 +631,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
             } 
 
             /**
-             * CategoryId.
+             * <p>The image category.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>8888888</p>
              */
             public Builder categoryId(Integer categoryId) {
                 this.categoryId = categoryId;
@@ -598,7 +642,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
             }
 
             /**
-             * CustomContent.
+             * <p>The custom content.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>zidingyi</p>
              */
             public Builder customContent(String customContent) {
                 this.customContent = customContent;
@@ -606,7 +653,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
             }
 
             /**
-             * IntAttr.
+             * <p>The integer attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder intAttr(Integer intAttr) {
                 this.intAttr = intAttr;
@@ -614,7 +664,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
             }
 
             /**
-             * IntAttr2.
+             * <p>The integer attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder intAttr2(Integer intAttr2) {
                 this.intAttr2 = intAttr2;
@@ -622,7 +675,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
             }
 
             /**
-             * IntAttr3.
+             * <p>The integer attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder intAttr3(Integer intAttr3) {
                 this.intAttr3 = intAttr3;
@@ -630,7 +686,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
             }
 
             /**
-             * IntAttr4.
+             * <p>The integer attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder intAttr4(Integer intAttr4) {
                 this.intAttr4 = intAttr4;
@@ -638,7 +697,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
             }
 
             /**
-             * PicName.
+             * <p>The image name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2092061_1.jpg</p>
              */
             public Builder picName(String picName) {
                 this.picName = picName;
@@ -646,7 +708,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
             }
 
             /**
-             * ProductId.
+             * <p>The product ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2092061_1</p>
              */
             public Builder productId(String productId) {
                 this.productId = productId;
@@ -654,7 +719,13 @@ public class SearchImageByTextResponseBody extends TeaModel {
             }
 
             /**
-             * Score.
+             * <p>The image similarity score. Valid values: 0 to 1.</p>
+             * <blockquote>
+             * <p>This field is available only after you upgrade the SDK to V3.1.1.</p>
+             * </blockquote>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder score(Float score) {
                 this.score = score;
@@ -662,7 +733,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
             }
 
             /**
-             * StrAttr.
+             * <p>The string attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Sample attribute value</p>
              */
             public Builder strAttr(String strAttr) {
                 this.strAttr = strAttr;
@@ -670,7 +744,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
             }
 
             /**
-             * StrAttr2.
+             * <p>The string attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Sample attribute value</p>
              */
             public Builder strAttr2(String strAttr2) {
                 this.strAttr2 = strAttr2;
@@ -678,7 +755,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
             }
 
             /**
-             * StrAttr3.
+             * <p>The string attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Sample attribute value</p>
              */
             public Builder strAttr3(String strAttr3) {
                 this.strAttr3 = strAttr3;
@@ -686,7 +766,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
             }
 
             /**
-             * StrAttr4.
+             * <p>The string attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Sample attribute value</p>
              */
             public Builder strAttr4(String strAttr4) {
                 this.strAttr4 = strAttr4;
@@ -766,7 +849,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
             } 
 
             /**
-             * DocsFound.
+             * <p>The number of returned results.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
              */
             public Builder docsFound(Integer docsFound) {
                 this.docsFound = docsFound;
@@ -774,7 +860,15 @@ public class SearchImageByTextResponseBody extends TeaModel {
             }
 
             /**
-             * DocsReturn.
+             * <p>The number of matched results in the instance.</p>
+             * <blockquote>
+             * <ul>
+             * <li><strong>[Deprecated]</strong> This field is deprecated.</li>
+             * </ul>
+             * </blockquote>
+             * 
+             * <strong>example:</strong>
+             * <p>10000</p>
              */
             public Builder docsReturn(Integer docsReturn) {
                 this.docsReturn = docsReturn;
@@ -782,7 +876,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
             }
 
             /**
-             * SearchTime.
+             * <p>The time taken for the search, in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>95</p>
              */
             public Builder searchTime(Integer searchTime) {
                 this.searchTime = searchTime;
@@ -849,7 +946,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
             } 
 
             /**
-             * Id.
+             * <p>The category ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>88888888</p>
              */
             public Builder id(Integer id) {
                 this.id = id;
@@ -857,7 +957,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The category name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>other</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -911,7 +1014,7 @@ public class SearchImageByTextResponseBody extends TeaModel {
             } 
 
             /**
-             * AllCategories.
+             * <p>All categories supported by the system.</p>
              */
             public Builder allCategories(java.util.List<AllCategories> allCategories) {
                 this.allCategories = allCategories;

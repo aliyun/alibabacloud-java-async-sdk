@@ -119,7 +119,7 @@ public class CheckImageExistsResponseBody extends TeaModel {
         } 
 
         /**
-         * Auctions.
+         * <p>The description of all returned products.</p>
          */
         public Builder auctions(Auctions auctions) {
             this.auctions = auctions;
@@ -127,7 +127,14 @@ public class CheckImageExistsResponseBody extends TeaModel {
         }
 
         /**
-         * Code.
+         * <p>The error code. Valid values:</p>
+         * <ul>
+         * <li>0: success.</li>
+         * <li>Non-0: failure.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder code(Integer code) {
             this.code = code;
@@ -135,7 +142,10 @@ public class CheckImageExistsResponseBody extends TeaModel {
         }
 
         /**
-         * Exists.
+         * <p>Indicates whether the image exists.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder exists(Boolean exists) {
             this.exists = exists;
@@ -143,7 +153,10 @@ public class CheckImageExistsResponseBody extends TeaModel {
         }
 
         /**
-         * Msg.
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder msg(String msg) {
             this.msg = msg;
@@ -151,7 +164,10 @@ public class CheckImageExistsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>B3137727-7D6E-488C-BA21-0E034C38A879</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +175,10 @@ public class CheckImageExistsResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -355,7 +374,10 @@ public class CheckImageExistsResponseBody extends TeaModel {
             } 
 
             /**
-             * CategoryId.
+             * <p>The image category.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>88888888</p>
              */
             public Builder categoryId(Integer categoryId) {
                 this.categoryId = categoryId;
@@ -363,7 +385,10 @@ public class CheckImageExistsResponseBody extends TeaModel {
             }
 
             /**
-             * CustomContent.
+             * <p>The custom content.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>zidingyi</p>
              */
             public Builder customContent(String customContent) {
                 this.customContent = customContent;
@@ -371,7 +396,10 @@ public class CheckImageExistsResponseBody extends TeaModel {
             }
 
             /**
-             * IntAttr.
+             * <p>The integer attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder intAttr(Integer intAttr) {
                 this.intAttr = intAttr;
@@ -379,7 +407,10 @@ public class CheckImageExistsResponseBody extends TeaModel {
             }
 
             /**
-             * IntAttr2.
+             * <p>The integer attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder intAttr2(Integer intAttr2) {
                 this.intAttr2 = intAttr2;
@@ -387,7 +418,10 @@ public class CheckImageExistsResponseBody extends TeaModel {
             }
 
             /**
-             * IntAttr3.
+             * <p>The integer attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder intAttr3(Integer intAttr3) {
                 this.intAttr3 = intAttr3;
@@ -395,7 +429,10 @@ public class CheckImageExistsResponseBody extends TeaModel {
             }
 
             /**
-             * IntAttr4.
+             * <p>The integer attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder intAttr4(Integer intAttr4) {
                 this.intAttr4 = intAttr4;
@@ -403,7 +440,10 @@ public class CheckImageExistsResponseBody extends TeaModel {
             }
 
             /**
-             * PicName.
+             * <p>The image name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2092061_1.jpg</p>
              */
             public Builder picName(String picName) {
                 this.picName = picName;
@@ -411,7 +451,10 @@ public class CheckImageExistsResponseBody extends TeaModel {
             }
 
             /**
-             * ProductId.
+             * <p>The product ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2092061_1</p>
              */
             public Builder productId(String productId) {
                 this.productId = productId;
@@ -419,7 +462,10 @@ public class CheckImageExistsResponseBody extends TeaModel {
             }
 
             /**
-             * StrAttr.
+             * <p>The string attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test</p>
              */
             public Builder strAttr(String strAttr) {
                 this.strAttr = strAttr;
@@ -427,7 +473,10 @@ public class CheckImageExistsResponseBody extends TeaModel {
             }
 
             /**
-             * StrAttr2.
+             * <p>The string attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test</p>
              */
             public Builder strAttr2(String strAttr2) {
                 this.strAttr2 = strAttr2;
@@ -435,7 +484,10 @@ public class CheckImageExistsResponseBody extends TeaModel {
             }
 
             /**
-             * StrAttr3.
+             * <p>The string attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test</p>
              */
             public Builder strAttr3(String strAttr3) {
                 this.strAttr3 = strAttr3;
@@ -443,7 +495,10 @@ public class CheckImageExistsResponseBody extends TeaModel {
             }
 
             /**
-             * StrAttr4.
+             * <p>The string attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test</p>
              */
             public Builder strAttr4(String strAttr4) {
                 this.strAttr4 = strAttr4;

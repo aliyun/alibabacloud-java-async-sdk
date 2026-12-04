@@ -106,7 +106,7 @@ public class SearchImageByFilterResponseBody extends TeaModel {
         } 
 
         /**
-         * Auctions.
+         * <p>The description information of all returned products.</p>
          */
         public Builder auctions(java.util.List<Auctions> auctions) {
             this.auctions = auctions;
@@ -114,7 +114,14 @@ public class SearchImageByFilterResponseBody extends TeaModel {
         }
 
         /**
-         * Code.
+         * <p>The error code. Valid values:</p>
+         * <ul>
+         * <li>0: The request is successful.</li>
+         * <li>Non-zero: The request fails.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder code(Integer code) {
             this.code = code;
@@ -122,7 +129,10 @@ public class SearchImageByFilterResponseBody extends TeaModel {
         }
 
         /**
-         * Msg.
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder msg(String msg) {
             this.msg = msg;
@@ -130,7 +140,10 @@ public class SearchImageByFilterResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>B3137727-7D6E-488C-BA21-0E034C38A879</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +151,10 @@ public class SearchImageByFilterResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -334,7 +350,10 @@ public class SearchImageByFilterResponseBody extends TeaModel {
             } 
 
             /**
-             * CategoryId.
+             * <p>The image category.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>8888888</p>
              */
             public Builder categoryId(Integer categoryId) {
                 this.categoryId = categoryId;
@@ -342,7 +361,10 @@ public class SearchImageByFilterResponseBody extends TeaModel {
             }
 
             /**
-             * CustomContent.
+             * <p>The custom content.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>zidingyi</p>
              */
             public Builder customContent(String customContent) {
                 this.customContent = customContent;
@@ -350,7 +372,10 @@ public class SearchImageByFilterResponseBody extends TeaModel {
             }
 
             /**
-             * IntAttr.
+             * <p>The integer attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder intAttr(Integer intAttr) {
                 this.intAttr = intAttr;
@@ -358,7 +383,10 @@ public class SearchImageByFilterResponseBody extends TeaModel {
             }
 
             /**
-             * IntAttr2.
+             * <p>The integer attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder intAttr2(Integer intAttr2) {
                 this.intAttr2 = intAttr2;
@@ -366,7 +394,10 @@ public class SearchImageByFilterResponseBody extends TeaModel {
             }
 
             /**
-             * IntAttr3.
+             * <p>The integer attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder intAttr3(Integer intAttr3) {
                 this.intAttr3 = intAttr3;
@@ -374,7 +405,10 @@ public class SearchImageByFilterResponseBody extends TeaModel {
             }
 
             /**
-             * IntAttr4.
+             * <p>The integer attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder intAttr4(Integer intAttr4) {
                 this.intAttr4 = intAttr4;
@@ -382,7 +416,10 @@ public class SearchImageByFilterResponseBody extends TeaModel {
             }
 
             /**
-             * PicName.
+             * <p>The image name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2092061_1.jpg</p>
              */
             public Builder picName(String picName) {
                 this.picName = picName;
@@ -390,7 +427,10 @@ public class SearchImageByFilterResponseBody extends TeaModel {
             }
 
             /**
-             * ProductId.
+             * <p>The product ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2092061_1</p>
              */
             public Builder productId(String productId) {
                 this.productId = productId;
@@ -398,7 +438,10 @@ public class SearchImageByFilterResponseBody extends TeaModel {
             }
 
             /**
-             * StrAttr.
+             * <p>The string attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test</p>
              */
             public Builder strAttr(String strAttr) {
                 this.strAttr = strAttr;
@@ -406,7 +449,10 @@ public class SearchImageByFilterResponseBody extends TeaModel {
             }
 
             /**
-             * StrAttr2.
+             * <p>The string attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test</p>
              */
             public Builder strAttr2(String strAttr2) {
                 this.strAttr2 = strAttr2;
@@ -414,7 +460,10 @@ public class SearchImageByFilterResponseBody extends TeaModel {
             }
 
             /**
-             * StrAttr3.
+             * <p>The string attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test</p>
              */
             public Builder strAttr3(String strAttr3) {
                 this.strAttr3 = strAttr3;
@@ -422,7 +471,10 @@ public class SearchImageByFilterResponseBody extends TeaModel {
             }
 
             /**
-             * StrAttr4.
+             * <p>The string attribute.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test</p>
              */
             public Builder strAttr4(String strAttr4) {
                 this.strAttr4 = strAttr4;

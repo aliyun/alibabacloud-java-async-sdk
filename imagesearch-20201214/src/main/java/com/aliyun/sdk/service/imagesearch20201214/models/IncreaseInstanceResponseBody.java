@@ -80,7 +80,7 @@ public class IncreaseInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The information about the task.</p>
+         * <p>The task execution result.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -179,11 +179,11 @@ public class IncreaseInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the task.</p>
+             * <p>The status of the batch task. Valid values:</p>
              * <ul>
-             * <li>PROCESSING: in progress</li>
-             * <li>FAIL: failed</li>
-             * <li>SUCCESS: successful</li>
+             * <li>PROCESSING: The task is being processed.</li>
+             * <li>FAIL: The task failed.</li>
+             * <li>SUCCESS: The task is completed.</li>
              * </ul>
              * 
              * <strong>example:</strong>

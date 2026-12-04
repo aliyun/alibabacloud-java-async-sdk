@@ -106,10 +106,10 @@ public class DeleteImageResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned.</p>
+         * <p>The error code.</p>
          * <ul>
-         * <li>A value of 0 indicates that the operation is successful.</li>
-         * <li>Values other than 0 indicate errors.</li>
+         * <li>0: Success.</li>
+         * <li>Non-zero: Failure.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -121,7 +121,7 @@ public class DeleteImageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the deleted images.</p>
+         * <p>The deletion result.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -129,7 +129,7 @@ public class DeleteImageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -140,7 +140,7 @@ public class DeleteImageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0703956F-9BCC-48FA-99F7-96C0BF449C69</p>
@@ -207,7 +207,7 @@ public class DeleteImageResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name (PicName) of the deleted image.</p>
+             * <p>The names of the deleted images.</p>
              * 
              * <strong>example:</strong>
              * <p>5555.jpg</p>

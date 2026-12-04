@@ -80,7 +80,7 @@ public class DetailResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details about the instance.</p>
+         * <p>The instance information.</p>
          */
         public Builder instance(Instance instance) {
             this.instance = instance;
@@ -88,7 +88,7 @@ public class DetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>36C43E96-8F68-44AA-B1AF-B1F7AB94A6C1</p>
@@ -246,7 +246,7 @@ public class DetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The capacity of the plan. Unit: × 10,000 images.</p>
+             * <p>The capacity of the service plan. Unit: 10,000.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -257,7 +257,7 @@ public class DetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the instance.</p>
+             * <p>The instance name.</p>
              * 
              * <strong>example:</strong>
              * <p>imagesearchName</p>
@@ -268,7 +268,7 @@ public class DetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of queries per second supported by the plan.</p>
+             * <p>The QPS of the service plan.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -279,7 +279,7 @@ public class DetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the region.</p>
+             * <p>The region information.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-shanghai</p>
@@ -291,7 +291,19 @@ public class DetailResponseBody extends TeaModel {
 
             /**
              * <p>The Image Search model.</p>
-             * <p>0: commodity search. 1: generic image search.</p>
+             * <p>&lt;props=&quot;intl&quot;&gt;Valid values:</p>
+             * <ul>
+             * <li>0: product image search.</li>
+             * <li>1: generic image search.
+             * &lt;props=&quot;china&quot;&gt;Valid values:</li>
+             * <li>0: product image search.</li>
+             * <li>1: generic image search.</li>
+             * <li>2: fabric search.</li>
+             * <li>3 and 7: trademark search.</li>
+             * <li>4: copyright search.</li>
+             * <li>5: furniture search.</li>
+             * <li>6: hardware search.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -313,7 +325,7 @@ public class DetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance was created. Unit: milliseconds.</p>
+             * <p>The creation time of the instance. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1620382716000</p>
