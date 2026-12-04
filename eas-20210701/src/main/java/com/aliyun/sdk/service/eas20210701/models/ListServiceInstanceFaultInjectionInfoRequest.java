@@ -90,7 +90,7 @@ public class ListServiceInstanceFaultInjectionInfoRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the cluster where the resource group resides.</p>
+         * <p>The ID of the cluster to which the resource group belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -103,7 +103,7 @@ public class CloneServiceRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the cluster.</p>
+         * <p>The region where the service is located.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

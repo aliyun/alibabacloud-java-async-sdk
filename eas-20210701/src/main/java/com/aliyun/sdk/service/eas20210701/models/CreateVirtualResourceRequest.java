@@ -87,7 +87,7 @@ public class CreateVirtualResourceRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to disable the retention period of preemptible instances.</p>
+         * <p>Specifies whether to disable the protection period for spot instances.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -99,7 +99,7 @@ public class CreateVirtualResourceRequest extends Request {
         }
 
         /**
-         * <p>The resources in the virtual resource group.</p>
+         * <p>The list of resources included in the virtual resource group.</p>
          */
         public Builder resources(java.util.List<Resources> resources) {
             this.putBodyParameter("Resources", resources);
@@ -231,10 +231,8 @@ public class CreateVirtualResourceRequest extends Request {
             } 
 
             /**
-             * <p>The instance type of the public resource group.</p>
-             * <blockquote>
-             * <p> You must specify one and only one of the InstanceType, ResourceId, and QuotaId parameters.</p>
-             * </blockquote>
+             * <p>The instance type of the public resource group.
+             * <notice>You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice></p>
              * 
              * <strong>example:</strong>
              * <p>ecs.s6-c1m2.xlarge</p>
@@ -245,7 +243,7 @@ public class CreateVirtualResourceRequest extends Request {
             }
 
             /**
-             * <p>The priority of resource scheduling. A greater number indicates a higher priority.</p>
+             * <p>The resource scheduling priority. A larger value indicates a higher scheduling priority.</p>
              * 
              * <strong>example:</strong>
              * <p>6</p>
@@ -256,10 +254,8 @@ public class CreateVirtualResourceRequest extends Request {
             }
 
             /**
-             * <p>The ID of the Lingjun resource quota.</p>
-             * <blockquote>
-             * <p> You must specify one and only one of the InstanceType, ResourceId, and QuotaId parameters.</p>
-             * </blockquote>
+             * <p>The ID of the Lingjun resource quota.
+             * <notice>You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice></p>
              * 
              * <strong>example:</strong>
              * <p>quota185lqxxxxxx</p>
@@ -270,7 +266,7 @@ public class CreateVirtualResourceRequest extends Request {
             }
 
             /**
-             * <p>The region in which the resource resides.</p>
+             * <p>The region where the resource resides.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -281,10 +277,8 @@ public class CreateVirtualResourceRequest extends Request {
             }
 
             /**
-             * <p>The ID of the dedicated resource group. For information about how to obtain the ID of a dedicated resource group, see <a href="https://help.aliyun.com/document_detail/412133.html">ListResources</a>.</p>
-             * <blockquote>
-             * <p> You must specify one and only one of the InstanceType, ResourceId, and QuotaId parameters.</p>
-             * </blockquote>
+             * <p>The ID of the dedicated resource group. For more information about how to query the ID of a dedicated resource group, see <a href="https://help.aliyun.com/document_detail/412133.html">ListResources</a>.
+             * <notice>You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice></p>
              * 
              * <strong>example:</strong>
              * <p>eas-r-g55ieatgg3buxxxxxx</p>
@@ -295,10 +289,8 @@ public class CreateVirtualResourceRequest extends Request {
             }
 
             /**
-             * <p>The maximum price of preemptible instances in a public resource group.</p>
-             * <blockquote>
-             * <p> If you leave this parameter empty, preemptible instances are not used.</p>
-             * </blockquote>
+             * <p>The maximum price for spot instances in the public resource group.
+             * <notice>If this parameter is not specified, spot instances are not used.</notice></p>
              * 
              * <strong>example:</strong>
              * <p>10.05</p>

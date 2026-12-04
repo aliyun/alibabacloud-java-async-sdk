@@ -51,6 +51,10 @@ public class CreateResourceInstancesRequest extends Request {
     private java.util.Map<String, String> labels;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("SystemDiskPerformanceLevel")
+    private String systemDiskPerformanceLevel;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("SystemDiskSize")
     @com.aliyun.core.annotation.Validation(maximum = 2000, minimum = 200)
     private Integer systemDiskSize;
@@ -73,6 +77,7 @@ public class CreateResourceInstancesRequest extends Request {
         this.ecsInstanceCount = builder.ecsInstanceCount;
         this.ecsInstanceType = builder.ecsInstanceType;
         this.labels = builder.labels;
+        this.systemDiskPerformanceLevel = builder.systemDiskPerformanceLevel;
         this.systemDiskSize = builder.systemDiskSize;
         this.userData = builder.userData;
         this.zone = builder.zone;
@@ -141,6 +146,13 @@ public class CreateResourceInstancesRequest extends Request {
     }
 
     /**
+     * @return systemDiskPerformanceLevel
+     */
+    public String getSystemDiskPerformanceLevel() {
+        return this.systemDiskPerformanceLevel;
+    }
+
+    /**
      * @return systemDiskSize
      */
     public Integer getSystemDiskSize() {
@@ -169,6 +181,7 @@ public class CreateResourceInstancesRequest extends Request {
         private Integer ecsInstanceCount; 
         private String ecsInstanceType; 
         private java.util.Map<String, String> labels; 
+        private String systemDiskPerformanceLevel; 
         private Integer systemDiskSize; 
         private String userData; 
         private String zone; 
@@ -186,6 +199,7 @@ public class CreateResourceInstancesRequest extends Request {
             this.ecsInstanceCount = request.ecsInstanceCount;
             this.ecsInstanceType = request.ecsInstanceType;
             this.labels = request.labels;
+            this.systemDiskPerformanceLevel = request.systemDiskPerformanceLevel;
             this.systemDiskSize = request.systemDiskSize;
             this.userData = request.userData;
             this.zone = request.zone;
@@ -251,7 +265,7 @@ public class CreateResourceInstancesRequest extends Request {
         }
 
         /**
-         * <p>The number of instances to create. Valid values: 1 to 100.</p>
+         * <p>The number of new instances to create. Valid values: 1 to 100.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -289,7 +303,19 @@ public class CreateResourceInstancesRequest extends Request {
         }
 
         /**
-         * <p>The size of the system cloud disk. Unit: GiB. Valid values: 200 to 2000. Default value: 200.</p>
+         * <p>The performance level (PL) of the system disk.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PL1</p>
+         */
+        public Builder systemDiskPerformanceLevel(String systemDiskPerformanceLevel) {
+            this.putBodyParameter("SystemDiskPerformanceLevel", systemDiskPerformanceLevel);
+            this.systemDiskPerformanceLevel = systemDiskPerformanceLevel;
+            return this;
+        }
+
+        /**
+         * <p>The size of the system disk. Unit: GiB. Valid values: 200 to 2000. Default value: 200.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>

@@ -210,7 +210,7 @@ public class DescribeBenchmarkTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of instances that you can test.</p>
+         * <p>The number of available stress testing instances.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -221,7 +221,7 @@ public class DescribeBenchmarkTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the operation caller.</p>
+         * <p>The ID of the current caller.</p>
          * 
          * <strong>example:</strong>
          * <p>1640133467****</p>
@@ -232,7 +232,7 @@ public class DescribeBenchmarkTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of instances that you want to test.</p>
+         * <p>The expected number of stress testing instances.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -254,7 +254,7 @@ public class DescribeBenchmarkTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The summary of the execution status of the stress testing task.</p>
          * 
          * <strong>example:</strong>
          * <p>Benchmar task is Running</p>
@@ -265,7 +265,7 @@ public class DescribeBenchmarkTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the Alibaba Cloud account that is used to call the operation.</p>
+         * <p>The Alibaba Cloud account of the current caller.</p>
          * 
          * <strong>example:</strong>
          * <p>1029728669****</p>
@@ -276,7 +276,7 @@ public class DescribeBenchmarkTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The event or reason that causes the current state of the stress testing task.</p>
+         * <p>The event or reason for the current status of the stress testing task.</p>
          * 
          * <strong>example:</strong>
          * <p>RUNNING</p>
@@ -298,7 +298,7 @@ public class DescribeBenchmarkTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the service that you want to test.</p>
+         * <p>The service name for stress testing.</p>
          * 
          * <strong>example:</strong>
          * <p>foo</p>
@@ -309,72 +309,7 @@ public class DescribeBenchmarkTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The state of the stress testing task.</p>
-         * <p>Valid values:</p>
-         * <ul>
-         * <li><p>Creating</p>
-         * <!-- -->
-         * 
-         * <!-- -->
-         * 
-         * <!-- -->
-         * </li>
-         * <li><p>Starting</p>
-         * <!-- -->
-         * 
-         * <!-- -->
-         * 
-         * <!-- -->
-         * </li>
-         * <li><p>DeleteFailed</p>
-         * <!-- -->
-         * 
-         * <!-- -->
-         * 
-         * <!-- -->
-         * </li>
-         * <li><p>Running</p>
-         * <!-- -->
-         * 
-         * <!-- -->
-         * 
-         * <!-- -->
-         * </li>
-         * <li><p>Stopping</p>
-         * <!-- -->
-         * 
-         * <!-- -->
-         * 
-         * <!-- -->
-         * </li>
-         * <li><p>Error</p>
-         * <!-- -->
-         * 
-         * <!-- -->
-         * 
-         * <!-- -->
-         * </li>
-         * <li><p>Updating</p>
-         * <!-- -->
-         * 
-         * <!-- -->
-         * 
-         * <!-- -->
-         * </li>
-         * <li><p>Deleting</p>
-         * <!-- -->
-         * 
-         * <!-- -->
-         * 
-         * <!-- -->
-         * </li>
-         * <li><p>CreateFailed</p>
-         * <!-- -->
-         * 
-         * <!-- -->
-         * 
-         * <!-- --></li>
-         * </ul>
+         * <p>The execution status of the stress testing task.</p>
          * 
          * <strong>example:</strong>
          * <p>Running</p>
@@ -407,7 +342,7 @@ public class DescribeBenchmarkTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token for authentication when a stress testing task is created.</p>
+         * <p>The authentication credential for creating the stress testing task.</p>
          * 
          * <strong>example:</strong>
          * <p>6062787a-9301****</p>

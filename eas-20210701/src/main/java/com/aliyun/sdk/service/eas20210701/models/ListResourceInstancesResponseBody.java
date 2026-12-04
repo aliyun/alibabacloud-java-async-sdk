@@ -114,7 +114,7 @@ public class ListResourceInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the returned machine instance list in the resource group.</p>
+         * <p>The page number of the returned resource group machine list.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -125,7 +125,7 @@ public class ListResourceInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of machines returned on each page.</p>
+         * <p>The number of resource group machines returned on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

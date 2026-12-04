@@ -396,7 +396,7 @@ public class DescribeServiceRolloutResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The partition value. Indicates the number or percentage of old replicas to retain. For example, \&quot;50%\&quot; indicates that 50% of the old replicas are retained.</p>
+             * <p>The partition value. Indicates the number or percentage of old replicas to retain. For example, &quot;50%&quot; indicates that 50% of the old replicas are retained.</p>
              * 
              * <strong>example:</strong>
              * <p>50%</p>

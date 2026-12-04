@@ -144,7 +144,7 @@ public class ListTenantAddonsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The plugin attributes.</p>
+             * <p>The plugin properties.</p>
              * 
              * <strong>example:</strong>
              * <p>{

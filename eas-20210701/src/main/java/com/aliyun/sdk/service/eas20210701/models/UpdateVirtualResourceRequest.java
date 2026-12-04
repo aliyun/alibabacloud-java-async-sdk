@@ -157,7 +157,7 @@ public class UpdateVirtualResourceRequest extends Request {
         /**
          * <p>The list of resources contained in the virtual resource group.</p>
          * <blockquote>
-         * <p>Notice: If specified, the previous data is overwritten.</p>
+         * <p>Notice: If specified, the previous data will be overwritten.</notice></p>
          * </blockquote>
          */
         public Builder resources(java.util.List<Resources> resources) {
@@ -292,7 +292,7 @@ public class UpdateVirtualResourceRequest extends Request {
             /**
              * <p>The instance type of the public resource group.</p>
              * <blockquote>
-             * <p>Notice: You must specify exactly one of the following fields: InstanceType, ResourceId, and QuotaId.</p>
+             * <p>Notice: You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice></p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -304,7 +304,7 @@ public class UpdateVirtualResourceRequest extends Request {
             }
 
             /**
-             * <p>The scheduling priority of the resource. A larger value indicates a higher scheduling priority.</p>
+             * <p>The resource scheduling priority. A larger value indicates a higher scheduling priority.</p>
              * 
              * <strong>example:</strong>
              * <p>6</p>
@@ -317,7 +317,7 @@ public class UpdateVirtualResourceRequest extends Request {
             /**
              * <p>The Lingjun resource quota ID.</p>
              * <blockquote>
-             * <p>Notice: You must specify exactly one of the following fields: InstanceType, ResourceId, and QuotaId.</p>
+             * <p>Notice: You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice></p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -342,7 +342,7 @@ public class UpdateVirtualResourceRequest extends Request {
             /**
              * <p>The ID of the dedicated resource group. For more information about how to query the ID of a dedicated resource group, see <a href="https://help.aliyun.com/document_detail/412133.html">ListResources</a>.</p>
              * <blockquote>
-             * <p>Notice: You must specify exactly one of the following fields: InstanceType, ResourceId, and QuotaId.</p>
+             * <p>Notice: You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice></p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -355,7 +355,7 @@ public class UpdateVirtualResourceRequest extends Request {
 
             /**
              * <p>The maximum price for spot instances in the public resource group.
-             * <notice>If not specified, spot instances are not used.</p>
+             * <notice>If this parameter is not specified, spot instances are not used.</notice></p>
              * 
              * <strong>example:</strong>
              * <p>10.05</p>

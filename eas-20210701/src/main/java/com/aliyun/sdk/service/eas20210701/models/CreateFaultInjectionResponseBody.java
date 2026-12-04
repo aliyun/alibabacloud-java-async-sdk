@@ -67,7 +67,7 @@ public class CreateFaultInjectionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response message.</p>
+         * <p>The message returned in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>Addon prometheus_discovery is successfully reinstalled</p>

@@ -90,7 +90,7 @@ public class DeleteGatewayLabelRequest extends Request {
         } 
 
         /**
-         * <p>The region where the gateway resides.</p>
+         * <p>The region where the gateway is located.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

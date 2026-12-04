@@ -89,7 +89,7 @@ public class DevelopServiceRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the region where the service is deployed.</p>
+         * <p>The ID of the region where the service is located.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class DevelopServiceRequest extends Request {
         }
 
         /**
-         * <p>The service name. For more information about how to query the service name, see <a href="https://help.aliyun.com/document_detail/412109.html">ListServices</a>.</p>
+         * <p>The name of the service. For more information about how to view the service name, see <a href="https://help.aliyun.com/document_detail/412109.html">ListServices</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,11 +115,7 @@ public class DevelopServiceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to exit development mode. Valid values:</p>
-         * <ul>
-         * <li>true: exits development mode.</li>
-         * <li>false (default): enters development mode.</li>
-         * </ul>
+         * <p>Specifies whether to exit development mode.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

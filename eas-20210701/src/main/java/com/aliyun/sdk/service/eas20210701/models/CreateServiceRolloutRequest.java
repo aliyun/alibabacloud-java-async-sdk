@@ -117,7 +117,7 @@ public class CreateServiceRolloutRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the region where the service is deployed. You can call the ListServices operation to obtain a list of available regions.</p>
+         * <p>The region ID. The identifier of the region where the service resides. You can call the ListServices operation to retrieve the list of available regions.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,7 +130,7 @@ public class CreateServiceRolloutRequest extends Request {
         }
 
         /**
-         * <p>The name of the service for which you want to create a rollout policy. The service name must be unique within the same region. You can call the DescribeService operation to obtain the service details.</p>
+         * <p>The service name. The name of the service for which you want to create a rollout policy. The service name must be unique within the same region. You can call the DescribeService operation to retrieve the service details.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -86,7 +86,7 @@ public class DescribeGroupEndpointsRequest extends Request {
         }
 
         /**
-         * <p>The service group name. For more information about how to obtain the service group name, see <a href="https://help.aliyun.com/document_detail/412109.html">ListServices</a>.</p>
+         * <p>The group name. For information about how to obtain the group name, see <a href="https://help.aliyun.com/document_detail/412109.html">ListServices</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -50,6 +50,10 @@ public class CreateResourceRequest extends Request {
     private SelfManagedResourceOptions selfManagedResourceOptions;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("SystemDiskPerformanceLevel")
+    private String systemDiskPerformanceLevel;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("SystemDiskSize")
     @com.aliyun.core.annotation.Validation(maximum = 2000, minimum = 200)
     private Integer systemDiskSize;
@@ -72,6 +76,7 @@ public class CreateResourceRequest extends Request {
         this.resourceName = builder.resourceName;
         this.resourceType = builder.resourceType;
         this.selfManagedResourceOptions = builder.selfManagedResourceOptions;
+        this.systemDiskPerformanceLevel = builder.systemDiskPerformanceLevel;
         this.systemDiskSize = builder.systemDiskSize;
         this.usageMode = builder.usageMode;
         this.zone = builder.zone;
@@ -147,6 +152,13 @@ public class CreateResourceRequest extends Request {
     }
 
     /**
+     * @return systemDiskPerformanceLevel
+     */
+    public String getSystemDiskPerformanceLevel() {
+        return this.systemDiskPerformanceLevel;
+    }
+
+    /**
      * @return systemDiskSize
      */
     public Integer getSystemDiskSize() {
@@ -176,6 +188,7 @@ public class CreateResourceRequest extends Request {
         private String resourceName; 
         private String resourceType; 
         private SelfManagedResourceOptions selfManagedResourceOptions; 
+        private String systemDiskPerformanceLevel; 
         private Integer systemDiskSize; 
         private String usageMode; 
         private String zone; 
@@ -194,6 +207,7 @@ public class CreateResourceRequest extends Request {
             this.resourceName = request.resourceName;
             this.resourceType = request.resourceType;
             this.selfManagedResourceOptions = request.selfManagedResourceOptions;
+            this.systemDiskPerformanceLevel = request.systemDiskPerformanceLevel;
             this.systemDiskSize = request.systemDiskSize;
             this.usageMode = request.usageMode;
             this.zone = request.zone;
@@ -219,10 +233,8 @@ public class CreateResourceRequest extends Request {
          * <p>The billing method. Valid values:</p>
          * <ul>
          * <li>PrePaid: subscription.</li>
-         * <li>PostPaid: pay-as-you-go.<blockquote>
-         * <p>This parameter is required when ResourceType is set to Dedicated.</p>
-         * </blockquote>
-         * </li>
+         * <li>PostPaid: pay-as-you-go.
+         * This parameter is required when ResourceType is set to Dedicated.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -235,10 +247,7 @@ public class CreateResourceRequest extends Request {
         }
 
         /**
-         * <p>The number of instances.</p>
-         * <blockquote>
-         * <p>This parameter is required when ResourceType is set to Dedicated.</p>
-         * </blockquote>
+         * <p>The number of instances. This parameter is required when ResourceType is set to Dedicated.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -250,10 +259,7 @@ public class CreateResourceRequest extends Request {
         }
 
         /**
-         * <p>The ECS instance type.</p>
-         * <blockquote>
-         * <p>This parameter is required when ResourceType is set to Dedicated.</p>
-         * </blockquote>
+         * <p>The instance type, which corresponds to an ECS instance type. This parameter is required when ResourceType is set to Dedicated.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs.c6.8xlarge</p>
@@ -265,7 +271,7 @@ public class CreateResourceRequest extends Request {
         }
 
         /**
-         * <p>The user-defined labels.</p>
+         * <p>The custom labels.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;key&quot;:&quot;value&quot;}</p>
@@ -292,10 +298,8 @@ public class CreateResourceRequest extends Request {
          * <p>The type of the resource group. Valid values:</p>
          * <ul>
          * <li>Dedicated: dedicated resource group.</li>
-         * <li>SelfManaged: self-managed resource group.<blockquote>
-         * <p>To use a self-managed resource group, you must apply to be added to the whitelist.</p>
-         * </blockquote>
-         * </li>
+         * <li>SelfManaged: self-managed resource group.
+         * To use a self-managed resource group, you must apply to be added to the whitelist.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -313,6 +317,18 @@ public class CreateResourceRequest extends Request {
         public Builder selfManagedResourceOptions(SelfManagedResourceOptions selfManagedResourceOptions) {
             this.putBodyParameter("SelfManagedResourceOptions", selfManagedResourceOptions);
             this.selfManagedResourceOptions = selfManagedResourceOptions;
+            return this;
+        }
+
+        /**
+         * <p>The performance level (PL) of the system cloud disk for the instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PL1</p>
+         */
+        public Builder systemDiskPerformanceLevel(String systemDiskPerformanceLevel) {
+            this.putBodyParameter("SystemDiskPerformanceLevel", systemDiskPerformanceLevel);
+            this.systemDiskPerformanceLevel = systemDiskPerformanceLevel;
             return this;
         }
 
@@ -341,7 +357,7 @@ public class CreateResourceRequest extends Request {
         }
 
         /**
-         * <p>The zone to which the instance belongs.</p>
+         * <p>The zone where the instance resides.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai-f</p>
@@ -460,7 +476,7 @@ public class CreateResourceRequest extends Request {
             }
 
             /**
-             * <p>The operator that defines the relationship between the key and the value.</p>
+             * <p>The operator that specifies the relationship between the key and the value.</p>
              * 
              * <strong>example:</strong>
              * <p>Equal</p>
@@ -578,10 +594,7 @@ public class CreateResourceRequest extends Request {
             }
 
             /**
-             * <p>The label key-value pairs for nodes.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>&quot;key1&quot;: &quot;value1&quot;</p>
+             * <p>The collection of label key-value pairs for nodes.</p>
              */
             public Builder nodeMatchLabels(java.util.Map<String, String> nodeMatchLabels) {
                 this.nodeMatchLabels = nodeMatchLabels;
@@ -597,7 +610,7 @@ public class CreateResourceRequest extends Request {
             }
 
             /**
-             * <p>The name of the RAM role to which PAI-EAS-related permissions are granted.</p>
+             * <p>The name of the RAM role that is granted permissions related to PAI-EAS.</p>
              * 
              * <strong>example:</strong>
              * <p>clusterrole</p>

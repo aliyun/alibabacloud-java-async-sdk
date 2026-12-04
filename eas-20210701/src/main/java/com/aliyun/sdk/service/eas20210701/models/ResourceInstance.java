@@ -59,6 +59,9 @@ public class ResourceInstance extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("InstanceStatus")
     private String instanceStatus;
 
+    @com.aliyun.core.annotation.NameInMap("InstanceSystemDiskPerformanceLevel")
+    private String instanceSystemDiskPerformanceLevel;
+
     @com.aliyun.core.annotation.NameInMap("InstanceSystemDiskSize")
     private Integer instanceSystemDiskSize;
 
@@ -113,6 +116,7 @@ public class ResourceInstance extends TeaModel {
         this.instanceName = builder.instanceName;
         this.instancePhase = builder.instancePhase;
         this.instanceStatus = builder.instanceStatus;
+        this.instanceSystemDiskPerformanceLevel = builder.instanceSystemDiskPerformanceLevel;
         this.instanceSystemDiskSize = builder.instanceSystemDiskSize;
         this.instanceTenantIp = builder.instanceTenantIp;
         this.instanceType = builder.instanceType;
@@ -239,6 +243,13 @@ public class ResourceInstance extends TeaModel {
     }
 
     /**
+     * @return instanceSystemDiskPerformanceLevel
+     */
+    public String getInstanceSystemDiskPerformanceLevel() {
+        return this.instanceSystemDiskPerformanceLevel;
+    }
+
+    /**
      * @return instanceSystemDiskSize
      */
     public Integer getInstanceSystemDiskSize() {
@@ -344,6 +355,7 @@ public class ResourceInstance extends TeaModel {
         private String instanceName; 
         private String instancePhase; 
         private String instanceStatus; 
+        private String instanceSystemDiskPerformanceLevel; 
         private Integer instanceSystemDiskSize; 
         private String instanceTenantIp; 
         private String instanceType; 
@@ -376,6 +388,7 @@ public class ResourceInstance extends TeaModel {
             this.instanceName = model.instanceName;
             this.instancePhase = model.instancePhase;
             this.instanceStatus = model.instanceStatus;
+            this.instanceSystemDiskPerformanceLevel = model.instanceSystemDiskPerformanceLevel;
             this.instanceSystemDiskSize = model.instanceSystemDiskSize;
             this.instanceTenantIp = model.instanceTenantIp;
             this.instanceType = model.instanceType;
@@ -414,7 +427,7 @@ public class ResourceInstance extends TeaModel {
         }
 
         /**
-         * <p>The billing method for the instance.</p>
+         * <p>The billing method of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>PrePaid</p>
@@ -425,7 +438,7 @@ public class ResourceInstance extends TeaModel {
         }
 
         /**
-         * <p>The time when the instance was created.</p>
+         * <p>The creation time of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-07-05T22:51:32Z</p>
@@ -436,7 +449,7 @@ public class ResourceInstance extends TeaModel {
         }
 
         /**
-         * <p>The time when the instance expires.</p>
+         * <p>The expiration time of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-08-05T22:51:32Z</p>
@@ -469,7 +482,7 @@ public class ResourceInstance extends TeaModel {
         }
 
         /**
-         * <p>The VRAM size of the instance.</p>
+         * <p>The GPU memory size of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>0G</p>
@@ -491,7 +504,7 @@ public class ResourceInstance extends TeaModel {
         }
 
         /**
-         * <p>The IP address of the instance.</p>
+         * <p>The instance IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>11.227.XX.XX</p>
@@ -524,7 +537,7 @@ public class ResourceInstance extends TeaModel {
         }
 
         /**
-         * <p>The lifecycle phase of the instance.</p>
+         * <p>The instance phase status.</p>
          * 
          * <strong>example:</strong>
          * <p>succeeded</p>
@@ -535,7 +548,7 @@ public class ResourceInstance extends TeaModel {
         }
 
         /**
-         * <p>The status of the instance.</p>
+         * <p>The instance status.</p>
          * 
          * <strong>example:</strong>
          * <p>Ready</p>
@@ -546,7 +559,18 @@ public class ResourceInstance extends TeaModel {
         }
 
         /**
-         * <p>The system disk size of the instance.</p>
+         * <p>The performance level (PL) of the system cloud disk for the instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PL1</p>
+         */
+        public Builder instanceSystemDiskPerformanceLevel(String instanceSystemDiskPerformanceLevel) {
+            this.instanceSystemDiskPerformanceLevel = instanceSystemDiskPerformanceLevel;
+            return this;
+        }
+
+        /**
+         * <p>The system cloud disk size of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -557,10 +581,10 @@ public class ResourceInstance extends TeaModel {
         }
 
         /**
-         * <p>The IP address of the instance in a dedicated network.</p>
+         * <p>The tenant network IP address of the instance.</p>
          * 
          * <strong>example:</strong>
-         * <p>192.168.xx.xx</p>
+         * <p>192.168.XX.XX</p>
          */
         public Builder instanceTenantIp(String instanceTenantIp) {
             this.instanceTenantIp = instanceTenantIp;
@@ -579,7 +603,7 @@ public class ResourceInstance extends TeaModel {
         }
 
         /**
-         * <p>The number of CPUs in use.</p>
+         * <p>The number of CPUs used by the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>2.4</p>
@@ -590,7 +614,7 @@ public class ResourceInstance extends TeaModel {
         }
 
         /**
-         * <p>The number of GPUs in use.</p>
+         * <p>The number of GPUs used by the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -601,7 +625,7 @@ public class ResourceInstance extends TeaModel {
         }
 
         /**
-         * <p>The amount of VRAM in use.</p>
+         * <p>The size of GPU memory used by the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>470M</p>
@@ -612,7 +636,7 @@ public class ResourceInstance extends TeaModel {
         }
 
         /**
-         * <p>The amount of memory in use.</p>
+         * <p>The size of memory used by the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>1000M</p>
@@ -623,7 +647,7 @@ public class ResourceInstance extends TeaModel {
         }
 
         /**
-         * <p>The labels of the instance.</p>
+         * <p>The instance labels.</p>
          */
         public Builder labels(java.util.List<Labels> labels) {
             this.labels = labels;
@@ -631,7 +655,7 @@ public class ResourceInstance extends TeaModel {
         }
 
         /**
-         * <p>The operator who performed the last cordon.</p>
+         * <p>The operator who last cordoned the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>24340xxxxxxxx</p>
@@ -642,7 +666,7 @@ public class ResourceInstance extends TeaModel {
         }
 
         /**
-         * <p>The reason for the last cordon.</p>
+         * <p>The reason why the instance was last cordoned.</p>
          * 
          * <strong>example:</strong>
          * <p>operating</p>
@@ -653,7 +677,7 @@ public class ResourceInstance extends TeaModel {
         }
 
         /**
-         * <p>The region of the instance.</p>
+         * <p>The region to which the instance belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -675,7 +699,7 @@ public class ResourceInstance extends TeaModel {
         }
 
         /**
-         * <p>The zone of the instance.</p>
+         * <p>The zone to which the instance belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou-b</p>
@@ -744,7 +768,7 @@ public class ResourceInstance extends TeaModel {
             } 
 
             /**
-             * <p>The label key.</p>
+             * <p>The key of the instance label.</p>
              * 
              * <strong>example:</strong>
              * <p>key</p>
@@ -755,7 +779,7 @@ public class ResourceInstance extends TeaModel {
             }
 
             /**
-             * <p>The label value.</p>
+             * <p>The value of the instance label.</p>
              * 
              * <strong>example:</strong>
              * <p>value</p>

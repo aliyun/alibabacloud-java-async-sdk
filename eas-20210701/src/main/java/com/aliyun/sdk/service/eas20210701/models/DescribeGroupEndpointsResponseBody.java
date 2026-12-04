@@ -104,7 +104,7 @@ public class DescribeGroupEndpointsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The endpoints of the service group.</p>
+         * <p>The list of group endpoints.</p>
          */
         public Builder endpoints(java.util.List<Endpoints> endpoints) {
             this.endpoints = endpoints;
@@ -112,10 +112,10 @@ public class DescribeGroupEndpointsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message.</p>
+         * <p>The response description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Execution succeeded.</p>
+         * <p>Execution succeeded</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -244,16 +244,12 @@ public class DescribeGroupEndpointsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The backend access ID, which varies based on the value of the EndpointType parameter.</p>
+             * <p>The backend access ID, which depends on the EndpointType:</p>
              * <ul>
-             * <li><p>If you set EndpointType to DefaultGateway, the value of this parameter is default.</p>
-             * </li>
-             * <li><p>If you set EndpointType to PrivateGateway, the value of this parameter is the ID of the dedicated gateway.</p>
-             * </li>
-             * <li><p>If you set EndpointType to Nlb, the value of this parameter is the ID of the NLB instance.</p>
-             * </li>
-             * <li><p>If you set EndpointType to Nacos, the value of this parameter is the ID of the Nacos instance.</p>
-             * </li>
+             * <li>DefaultGateway: default</li>
+             * <li>PrivateGateway: the dedicated gateway ID</li>
+             * <li>Nlb: the NLB instance ID</li>
+             * <li>Nacos: the Nacos instance ID</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -265,16 +261,12 @@ public class DescribeGroupEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The service endpoint type. Valid values:</p>
+             * <p>The access method for the service endpoint. Valid values:</p>
              * <ul>
-             * <li><p>DefaultGateway: the shared gateway.</p>
-             * </li>
-             * <li><p>PrivateGateway: the dedicated gateway.</p>
-             * </li>
-             * <li><p>Nlb: Associate the service with the Network Load Balancer (NLB) instance.</p>
-             * </li>
-             * <li><p>Nacos: Associate the service with the Nacos instance.</p>
-             * </li>
+             * <li>DefaultGateway: shared gateway</li>
+             * <li>PrivateGateway: dedicated gateway</li>
+             * <li>Nlb: attached NLB</li>
+             * <li>Nacos: attached Nacos</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -286,7 +278,7 @@ public class DescribeGroupEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The full endpoint.</p>
+             * <p>The complete access address.</p>
              */
             public Builder internetEndpoints(java.util.List<String> internetEndpoints) {
                 this.internetEndpoints = internetEndpoints;
@@ -294,7 +286,7 @@ public class DescribeGroupEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The full endpoint.</p>
+             * <p>The complete access address.</p>
              */
             public Builder intranetEndpoints(java.util.List<String> intranetEndpoints) {
                 this.intranetEndpoints = intranetEndpoints;
@@ -302,9 +294,9 @@ public class DescribeGroupEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The path type. Valid values:</p>
+             * <p>The address type. Valid values:</p>
              * <ul>
-             * <li>Group: the path of the service group.</li>
+             * <li>Group: service group address</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -316,7 +308,7 @@ public class DescribeGroupEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port number. This parameter takes effect only when you associate the service with an NLB or Nacos instance.</p>
+             * <p>The port. This parameter has a value only when NLB or Nacos is attached.</p>
              * 
              * <strong>example:</strong>
              * <p>8080</p>

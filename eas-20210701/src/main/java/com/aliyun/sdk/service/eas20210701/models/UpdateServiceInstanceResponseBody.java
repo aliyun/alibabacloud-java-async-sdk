@@ -67,7 +67,7 @@ public class UpdateServiceInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The success message.</p>
+         * <p>The success message of the operation.</p>
          * 
          * <strong>example:</strong>
          * <p>instance xxxx isolation updated to true。</p>

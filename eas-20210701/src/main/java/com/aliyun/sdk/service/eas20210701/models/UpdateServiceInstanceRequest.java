@@ -146,7 +146,7 @@ public class UpdateServiceInstanceRequest extends Request {
         } 
 
         /**
-         * <p>The region where the service is deployed.</p>
+         * <p>The region where the service is located.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -199,7 +199,7 @@ public class UpdateServiceInstanceRequest extends Request {
         /**
          * <p>Specifies whether to isolate the service instance. After an instance is isolated, it is no longer managed by the controller, and a new instance is created. The isolated instance is used to preserve the state or for debugging. Note: An isolated instance cannot be unisolated. Valid values:</p>
          * <ul>
-         * <li>true: The instance is isolated.</li>
+         * <li>true: Isolates the instance.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -217,7 +217,7 @@ public class UpdateServiceInstanceRequest extends Request {
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>0</p>
+         * <p>false</p>
          */
         public Builder hibernate(Boolean hibernate) {
             this.putBodyParameter("Hibernate", hibernate);
@@ -226,10 +226,10 @@ public class UpdateServiceInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the instance receives traffic. Valid values:</p>
+         * <p>Specifies whether to receive traffic. Valid values:</p>
          * <ul>
-         * <li>true: The instance receives traffic.</li>
-         * <li>false: The instance does not receive traffic.</li>
+         * <li>true: Receives traffic.</li>
+         * <li>false: Does not receive traffic.</li>
          * </ul>
          * 
          * <strong>example:</strong>

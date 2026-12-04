@@ -157,7 +157,7 @@ public class DeleteServiceInstancesRequest extends Request {
         }
 
         /**
-         * <p>The name of the container in which to restart the process. This parameter is valid only when \<code>SoftRestart\\</code> is set to \<code>true\\</code>.</p>
+         * <p>The name of the container in which to restart the process. This parameter is valid only when `SoftRestart` is set to `true`.</p>
          * 
          * <strong>example:</strong>
          * <p>worker0</p>

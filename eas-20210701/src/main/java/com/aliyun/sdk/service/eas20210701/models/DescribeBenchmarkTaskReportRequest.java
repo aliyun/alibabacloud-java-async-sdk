@@ -89,7 +89,7 @@ public class DescribeBenchmarkTaskReportRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the region where the stress testing task is performed.</p>
+         * <p>The region ID of the stress testing task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class DescribeBenchmarkTaskReportRequest extends Request {
         }
 
         /**
-         * <p>The name of the stress testing task. For more information about how to query the name of a stress testing task, see <a href="https://help.aliyun.com/document_detail/432976.html">ListBenchmarkTask</a>.</p>
+         * <p>The name of the stress testing task. For more information about how to obtain the name of a stress testing task, see <a href="https://help.aliyun.com/document_detail/432976.html">ListBenchmarkTask</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class DescribeBenchmarkTaskReportRequest extends Request {
         }
 
         /**
-         * <p>The report type of the stress testing task. Valid values: RAW and Report.</p>
+         * <p>The type of the report. Valid values: RAW and Report.</p>
          * 
          * <strong>example:</strong>
          * <p>report</p>

@@ -467,7 +467,7 @@ public class Instance extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the instance is removed from active service rotation.</p>
+         * <p>Indicates whether the instance is isolated.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -478,7 +478,7 @@ public class Instance extends TeaModel {
         }
 
         /**
-         * <p>The IP address of the instance in your VPC.</p>
+         * <p>The IP address of the instance in the user VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.1.100</p>
@@ -489,7 +489,7 @@ public class Instance extends TeaModel {
         }
 
         /**
-         * <p>The port number of the instance in your VPC.</p>
+         * <p>The port number of the instance in the user VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>8080</p>
@@ -500,7 +500,7 @@ public class Instance extends TeaModel {
         }
 
         /**
-         * <p>The IP address of the instance\&quot;s host.</p>
+         * <p>The host IP address of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>11.0.XX.XX</p>
@@ -511,7 +511,7 @@ public class Instance extends TeaModel {
         }
 
         /**
-         * <p>The name of the instance\&quot;s host.</p>
+         * <p>The hostname of the host where the instance resides.</p>
          * 
          * <strong>example:</strong>
          * <p>smart-scene-cls-854dbdc99d-****</p>
@@ -566,7 +566,7 @@ public class Instance extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the instance is running the latest version.</p>
+         * <p>Indicates whether the instance is the latest version.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -599,7 +599,7 @@ public class Instance extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the instance accepts traffic.</p>
+         * <p>Indicates whether the instance receives traffic.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -610,7 +610,7 @@ public class Instance extends TeaModel {
         }
 
         /**
-         * <p>The status of the instance when it last exited.</p>
+         * <p>The last exit state of the instance.</p>
          */
         public Builder lastState(java.util.List<java.util.Map<String, ?>> lastState) {
             this.lastState = lastState;
@@ -629,7 +629,7 @@ public class Instance extends TeaModel {
         }
 
         /**
-         * <p>The original price of the spot instance before discounts.</p>
+         * <p>The original price of the spot instance before discount.</p>
          * 
          * <strong>example:</strong>
          * <p>2.2</p>
@@ -640,7 +640,7 @@ public class Instance extends TeaModel {
         }
 
         /**
-         * <p>The number of processes that have started in the instance.</p>
+         * <p>The number of processes that have been started in the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -651,7 +651,7 @@ public class Instance extends TeaModel {
         }
 
         /**
-         * <p>The identifier for the current status of the instance.</p>
+         * <p>The reason for the current state of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>RUNNING</p>
@@ -673,7 +673,7 @@ public class Instance extends TeaModel {
         }
 
         /**
-         * <p>The type of the resource group to which the instance belongs. Valid values include PublicResource and PrivateResource.</p>
+         * <p>The type of the resource group to which the instance belongs, such as PublicResource and PrivateResource.</p>
          * 
          * <strong>example:</strong>
          * <p>PublicResource</p>
@@ -695,7 +695,7 @@ public class Instance extends TeaModel {
         }
 
         /**
-         * <p>The server role of the instance. Valid values include Queue, DataLoader, and Standard.</p>
+         * <p>The service role to which the instance belongs, such as Queue, DataLoader, and Standard.</p>
          * 
          * <strong>example:</strong>
          * <p>Standard</p>
@@ -706,7 +706,7 @@ public class Instance extends TeaModel {
         }
 
         /**
-         * <p>The start time of the instance. (Deprecated. Use StartTime instead.)</p>
+         * <p>The start time of the instance. <strong>[Deprecated]</strong> Use StartTime instead.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-05-27T09:46:05Z</p>
@@ -728,7 +728,7 @@ public class Instance extends TeaModel {
         }
 
         /**
-         * <p>The status of the instance.</p>
+         * <p>The instance status.</p>
          * 
          * <strong>example:</strong>
          * <p>Running</p>
@@ -739,7 +739,7 @@ public class Instance extends TeaModel {
         }
 
         /**
-         * <p>The IP address of the host in the dedicated network.</p>
+         * <p>The IP address of the VPC where the host resides.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.xx.xx</p>
@@ -750,7 +750,7 @@ public class Instance extends TeaModel {
         }
 
         /**
-         * <p>The IP address of the instance in the dedicated network.</p>
+         * <p>The IP address of the VPC where the instance resides.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.xx.xx</p>
@@ -761,7 +761,7 @@ public class Instance extends TeaModel {
         }
 
         /**
-         * <p>The total number of processes for the instance.</p>
+         * <p>The total number of processes in the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -772,7 +772,7 @@ public class Instance extends TeaModel {
         }
 
         /**
-         * <p>The zone where the instance is located.</p>
+         * <p>The zone to which the instance belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai-a</p>

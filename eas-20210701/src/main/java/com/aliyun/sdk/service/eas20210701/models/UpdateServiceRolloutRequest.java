@@ -121,7 +121,7 @@ public class UpdateServiceRolloutRequest extends Request {
          * <ul>
          * <li>Type: string</li>
          * <li>Required: yes</li>
-         * <li>Description: The region ID. The identifier of the region where the service is located.</li>
+         * <li>Description: The region ID. The identifier of the region where the service resides.</li>
          * <li>Example: cn-shanghai</li>
          * </ul>
          * <p>This parameter is required.</p>
@@ -140,7 +140,7 @@ public class UpdateServiceRolloutRequest extends Request {
          * <ul>
          * <li>Type: string</li>
          * <li>Required: yes</li>
-         * <li>Description: The service name. The name of the service whose rollout policy is to be updated.</li>
+         * <li>Description: The service name. The name of the service for which you want to update the rollout policy.</li>
          * <li>Example: my-service</li>
          * </ul>
          * <p>This parameter is required.</p>
@@ -254,7 +254,7 @@ public class UpdateServiceRolloutRequest extends Request {
             } 
 
             /**
-             * <p>The batch size. The number of replicas updated per batch. Integer or percentage formats are supported. Default value: &quot;25%&quot;.</p>
+             * <p>The batch size. The number of replicas to update in each batch. Supports integer or percentage format. Default value: &quot;25%&quot;.</p>
              * 
              * <strong>example:</strong>
              * <p>25%</p>
@@ -326,10 +326,10 @@ public class UpdateServiceRolloutRequest extends Request {
              * <ul>
              * <li>Type: string</li>
              * <li>Required: yes</li>
-             * <li>Description: The partition value. Two formats are supported:<ol>
-             * <li>Integer format: such as &quot;5&quot;, which means retaining 5 old replicas.</li>
-             * <li>Percentage format: such as &quot;50%&quot;, which means retaining 50% of the old replicas.
-             * Adjustment policy:</li>
+             * <li>Description: The partition value. Supports two formats:<ol>
+             * <li>Integer format: such as &quot;5&quot;, which indicates that 5 old replicas are retained.</li>
+             * <li>Percentage format: such as &quot;50%&quot;, which indicates that 50% of the old replicas are retained.
+             * Adjustment strategies:</li>
              * </ol>
              * <ul>
              * <li>Increase the value: Roll back to the old version and increase the proportion of old replicas.</li>

@@ -38,6 +38,10 @@ public class UpdateResourceInstanceRequest extends Request {
     private String action;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("NewDiskPerformanceLevel")
+    private String newDiskPerformanceLevel;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("NewDiskSize")
     private String newDiskSize;
 
@@ -52,6 +56,7 @@ public class UpdateResourceInstanceRequest extends Request {
         this.resourceId = builder.resourceId;
         this.instanceId = builder.instanceId;
         this.action = builder.action;
+        this.newDiskPerformanceLevel = builder.newDiskPerformanceLevel;
         this.newDiskSize = builder.newDiskSize;
         this.reason = builder.reason;
     }
@@ -98,6 +103,13 @@ public class UpdateResourceInstanceRequest extends Request {
     }
 
     /**
+     * @return newDiskPerformanceLevel
+     */
+    public String getNewDiskPerformanceLevel() {
+        return this.newDiskPerformanceLevel;
+    }
+
+    /**
      * @return newDiskSize
      */
     public String getNewDiskSize() {
@@ -116,6 +128,7 @@ public class UpdateResourceInstanceRequest extends Request {
         private String resourceId; 
         private String instanceId; 
         private String action; 
+        private String newDiskPerformanceLevel; 
         private String newDiskSize; 
         private String reason; 
 
@@ -129,12 +142,13 @@ public class UpdateResourceInstanceRequest extends Request {
             this.resourceId = request.resourceId;
             this.instanceId = request.instanceId;
             this.action = request.action;
+            this.newDiskPerformanceLevel = request.newDiskPerformanceLevel;
             this.newDiskSize = request.newDiskSize;
             this.reason = request.reason;
         } 
 
         /**
-         * <p>The region ID of the instance.</p>
+         * <p>The ID of the region where the instance resides.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -173,11 +187,13 @@ public class UpdateResourceInstanceRequest extends Request {
         }
 
         /**
-         * <p>Updates the schedulable behavior of the machine instance in the dedicated resource group. Valid values:</p>
+         * <p>Updates the scheduling behavior of machine instances in a dedicated resource group. Valid values:</p>
          * <ul>
          * <li>Uncordon: Allows services to be scheduled to this instance.</li>
          * <li>Cordon: Prevents services from being scheduled to this instance.</li>
          * <li>Drain: Evicts service instances that are already scheduled to this instance.</li>
+         * <li>ResizeDisk: Expands the system cloud disk.</li>
+         * <li>UpgradeDiskPerformanceLevel: Upgrades the performance level (PL) of the system cloud disk.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -191,7 +207,19 @@ public class UpdateResourceInstanceRequest extends Request {
         }
 
         /**
-         * <p>The size of the system cloud disk after scaling, in GiB.</p>
+         * <p>The performance level (PL) of the system cloud disk after the upgrade. This parameter takes effect only when Action is set to UpgradeDiskPerformanceLevel.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PL2</p>
+         */
+        public Builder newDiskPerformanceLevel(String newDiskPerformanceLevel) {
+            this.putBodyParameter("NewDiskPerformanceLevel", newDiskPerformanceLevel);
+            this.newDiskPerformanceLevel = newDiskPerformanceLevel;
+            return this;
+        }
+
+        /**
+         * <p>The size of the system cloud disk after expansion. Unit: GiB. This parameter takes effect only when Action is set to ResizeDisk.</p>
          * 
          * <strong>example:</strong>
          * <p>500</p>
@@ -203,7 +231,7 @@ public class UpdateResourceInstanceRequest extends Request {
         }
 
         /**
-         * <p>Takes effect when Action is set to Cordon or Drain. Records the reason for the operation.</p>
+         * <p>The reason for the operation. This parameter takes effect only when Action is set to Cordon or Drain.</p>
          * 
          * <strong>example:</strong>
          * <p>Node maintenance</p>

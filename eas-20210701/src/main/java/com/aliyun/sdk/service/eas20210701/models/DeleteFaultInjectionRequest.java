@@ -137,7 +137,7 @@ public class DeleteFaultInjectionRequest extends Request {
         }
 
         /**
-         * <p>The device fault. Valid values: 1. CPU overload fault. 2. Memory load fault. 3. Network fault. 4. Disk read/write hang. 5. Disk fill fault.</p>
+         * <p>The type of device fault. Valid values: 1: CPU overload fault. 2: Memory overload fault. 3: Network fault. 4: Disk read/write hang. 5: Disk fill fault.</p>
          * 
          * <strong>example:</strong>
          * <p>CpuFullloadTask</p>

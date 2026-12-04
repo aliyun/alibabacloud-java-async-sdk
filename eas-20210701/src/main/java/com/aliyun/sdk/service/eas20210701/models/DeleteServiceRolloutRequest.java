@@ -79,7 +79,7 @@ public class DeleteServiceRolloutRequest extends Request {
          * <ul>
          * <li>Type: <code>string</code>  </li>
          * <li>Required: Yes  </li>
-         * <li>Description: The region ID. The identifier of the region where the service is located.  </li>
+         * <li>Description: The region ID. The identifier of the region where the service resides.  </li>
          * <li>Example: <code>cn-shanghai</code></li>
          * </ul>
          * <p>This parameter is required.</p>
@@ -98,7 +98,7 @@ public class DeleteServiceRolloutRequest extends Request {
          * <ul>
          * <li>Type: <code>string</code>  </li>
          * <li>Required: Yes  </li>
-         * <li>Description: The service name. The name of the service whose release policy is to be deleted.  </li>
+         * <li>Description: The service name. The name of the service for which to delete the rollout policy.  </li>
          * <li>Example: <code>my-service</code></li>
          * </ul>
          * <p>This parameter is required.</p>

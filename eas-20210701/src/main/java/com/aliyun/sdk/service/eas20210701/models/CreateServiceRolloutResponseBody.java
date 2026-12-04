@@ -67,7 +67,7 @@ public class CreateServiceRolloutResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response message that describes the result of the request.</p>
+         * <p>The returned message. Describes the request processing result.</p>
          * 
          * <strong>example:</strong>
          * <p>Rollout created successfully</p>
@@ -78,7 +78,7 @@ public class CreateServiceRolloutResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. It is a unique identifier returned for each request and is used for troubleshooting and tracking.</p>
+         * <p>The request ID. The unique identifier returned for each request, used for troubleshooting and tracking.</p>
          * 
          * <strong>example:</strong>
          * <p>40325405-579C-4D82****</p>

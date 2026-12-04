@@ -104,7 +104,7 @@ public class UpdateServiceCronScalerRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the region where the service resides.</p>
+         * <p>The region ID of the service.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,7 +130,7 @@ public class UpdateServiceCronScalerRequest extends Request {
         }
 
         /**
-         * <p>The cron expressions for the dates to be excluded.</p>
+         * <p>The Cron expressions for the times to be excluded.</p>
          */
         public Builder excludeDates(java.util.List<String> excludeDates) {
             this.putBodyParameter("ExcludeDates", excludeDates);
@@ -247,7 +247,7 @@ public class UpdateServiceCronScalerRequest extends Request {
             }
 
             /**
-             * <p>The cron expression for the scaling job. For more information about how to configure a cron expression, see <strong>Supplementary description of request parameters</strong>.</p>
+             * <p>The Cron expression for the scaling job. For more information about how to configure a Cron expression, see <strong>Supplementary request parameter descriptions</strong>.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -259,7 +259,7 @@ public class UpdateServiceCronScalerRequest extends Request {
             }
 
             /**
-             * <p>The target number of instances for the scaling job.</p>
+             * <p>The number of target instances to execute the scaling job.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
