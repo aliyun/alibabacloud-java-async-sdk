@@ -239,7 +239,7 @@ public class ListOperationProcessRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page returned for a paged query during paging.</p>
+         * <p>The page number of the current page displayed during paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -263,7 +263,7 @@ public class ListOperationProcessRequest extends Request {
         }
 
         /**
-         * <p>The Asset instance ID filtered in real-time mode. This parameter takes effect only when Realtime is set to true.</p>
+         * <p>The instance ID of the asset filtered in real-time mode. This parameter takes effect only when Realtime is set to true.</p>
          * 
          * <strong>example:</strong>
          * <p>i-example001</p>
@@ -299,7 +299,13 @@ public class ListOperationProcessRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -359,13 +365,13 @@ public class ListOperationProcessRequest extends Request {
         }
 
         /**
-         * <p>The task types. Valid values:</p>
+         * <p>The task type. Valid values:</p>
          * <ul>
          * <li>CHECK_ALL: Full check.</li>
-         * <li>CHECK_POLICY: Checks executed based on the check items in the configured policy.</li>
-         * <li>CHECK_SCHEDULE: Scheduled checks.</li>
-         * <li>CHECK_ITEM: Checks based on specified check items.</li>
-         * <li>CHECK_INSTANCE: Checks based on specified check items and instances.</li>
+         * <li>CHECK_POLICY: Check executed based on the check items of the configured policy.</li>
+         * <li>CHECK_SCHEDULE: Scheduled check.</li>
+         * <li>CHECK_ITEM: Check executed based on specified check items.</li>
+         * <li>CHECK_INSTANCE: Check executed based on specified check items and instances.</li>
          * </ul>
          */
         public Builder taskTypes(java.util.List<String> taskTypes) {

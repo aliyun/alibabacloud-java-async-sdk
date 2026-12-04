@@ -132,7 +132,7 @@ public class DescribeRiskCheckResultResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of entries returned on the current page.</p>
+         * <p>The number of data entries displayed on the current page during a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -143,7 +143,7 @@ public class DescribeRiskCheckResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the returned page.</p>
+         * <p>The page number of the current page during a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -154,7 +154,7 @@ public class DescribeRiskCheckResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The check items.</p>
+         * <p>The list of check items.</p>
          */
         public Builder list(java.util.List<List> list) {
             this.list = list;
@@ -162,7 +162,7 @@ public class DescribeRiskCheckResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of pages returned.</p>
+         * <p>The total number of returned pages.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -173,7 +173,7 @@ public class DescribeRiskCheckResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries returned per page. Default value: <strong>20</strong>.</p>
+         * <p>The number of check results displayed per page during a paged query. Default value: <strong>20</strong>, which indicates that 20 check results are displayed per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -184,7 +184,7 @@ public class DescribeRiskCheckResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request, which is used to locate and troubleshoot issues.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>AD271C07-4ACE-413D-AA9B-F14FD3B7717F</p>
@@ -195,7 +195,7 @@ public class DescribeRiskCheckResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of returned check results.</p>
          * 
          * <strong>example:</strong>
          * <p>12</p>
@@ -264,10 +264,10 @@ public class DescribeRiskCheckResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The details about the check results.</p>
+             * <p>The details of the check result.</p>
              * 
              * <strong>example:</strong>
-             * <p>{   &quot;type&quot;: &quot;link&quot;,   &quot;value&quot;: &quot;未开启多因素认证，存在风险\n&quot;,   &quot;url&quot;: &quot;https://***.aliyun.com/#/secure\n&quot; }</p>
+             * <p>{   &quot;type&quot;: &quot;link&quot;,   &quot;value&quot;: &quot;Multi-factor authentication is not enabled. Risks exist.\n&quot;,   &quot;url&quot;: &quot;https://***.aliyun.com/#/secure\n&quot; }</p>
              */
             public Builder contentResource(java.util.Map<String, ?> contentResource) {
                 this.contentResource = contentResource;
@@ -275,16 +275,12 @@ public class DescribeRiskCheckResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The title in the details. Valid values:</p>
+             * <p>The title of the detail. Valid values:</p>
              * <ul>
-             * <li><p><strong>bestPractice</strong>: description</p>
-             * </li>
-             * <li><p><strong>influence</strong>: risk</p>
-             * </li>
-             * <li><p><strong>suggestion</strong>: solution</p>
-             * </li>
-             * <li><p><strong>helpResource</strong>: reference</p>
-             * </li>
+             * <li><strong>bestPractice</strong>: Check description</li>
+             * <li><strong>influence</strong>: Threat impact</li>
+             * <li><strong>suggestion</strong>: Solution</li>
+             * <li><strong>helpResource</strong>: Help resource</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -522,7 +518,7 @@ public class DescribeRiskCheckResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp when the last check was performed. Unit: milliseconds.</p>
+             * <p>The timestamp of the latest check, in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1639429164000</p>
@@ -533,7 +529,7 @@ public class DescribeRiskCheckResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the check item. For more information about the check item, see the check item table in the &quot;Response parameters&quot; section of this topic.</p>
+             * <p>The ID of the check item. For more information about the risk check items corresponding to the IDs, see the risk check item table after the response parameters in this topic.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -544,7 +540,7 @@ public class DescribeRiskCheckResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the next check will be performed.</p>
+             * <p>The estimated remaining execution time, in seconds. The value is 0 if the task is not in the running or waiting state.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -555,12 +551,10 @@ public class DescribeRiskCheckResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the risks that are detected based on the check item can be fixed. Valid values:</p>
+             * <p>Specifies whether the check item supports the fix feature. Valid values:</p>
              * <ul>
-             * <li><p><strong>enabled</strong>: yes</p>
-             * </li>
-             * <li><p><strong>disabled</strong>: no</p>
-             * </li>
+             * <li><strong>enabled</strong>: Supported</li>
+             * <li><strong>disabled</strong>: Not supported</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -572,7 +566,7 @@ public class DescribeRiskCheckResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the affected assets.</p>
+             * <p>The affected asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>ECS</p>
@@ -583,7 +577,7 @@ public class DescribeRiskCheckResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>An array that consists of the details about the check item.</p>
+             * <p>The details of the check item.</p>
              */
             public Builder riskItemResources(java.util.List<RiskItemResources> riskItemResources) {
                 this.riskItemResources = riskItemResources;
@@ -593,12 +587,9 @@ public class DescribeRiskCheckResultResponseBody extends TeaModel {
             /**
              * <p>The risk level of the check item. Valid values:</p>
              * <ul>
-             * <li><p><strong>high</strong></p>
-             * </li>
-             * <li><p><strong>medium</strong></p>
-             * </li>
-             * <li><p><strong>low</strong></p>
-             * </li>
+             * <li><strong>high</strong>: High</li>
+             * <li><strong>medium</strong>: Medium</li>
+             * <li><strong>low</strong>: Low</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -610,7 +601,7 @@ public class DescribeRiskCheckResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sequence number in the check results. The check items are sorted based on the sequence number.</p>
+             * <p>The sort order of the check result. This parameter only determines the display order of the check items.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -621,12 +612,10 @@ public class DescribeRiskCheckResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the check item is supported by the edition of Security Center that you purchase. Valid values:</p>
+             * <p>The enabling status of the check item. Valid values:</p>
              * <ul>
-             * <li><p><strong>enabled</strong>: yes</p>
-             * </li>
-             * <li><p><strong>disable</strong>: no</p>
-             * </li>
+             * <li><strong>enabled</strong>: The edition of the service that you use supports the check item.</li>
+             * <li><strong>disable</strong>: The edition of the service that you use does not support the check item.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -638,20 +627,14 @@ public class DescribeRiskCheckResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the check results. Valid values:</p>
+             * <p>The check status of the check item. Valid values:</p>
              * <ul>
-             * <li><p><strong>pass</strong></p>
-             * </li>
-             * <li><p><strong>failed</strong></p>
-             * </li>
-             * <li><p><strong>running</strong></p>
-             * </li>
-             * <li><p><strong>waiting</strong></p>
-             * </li>
-             * <li><p><strong>ignored</strong></p>
-             * </li>
-             * <li><p><strong>falsePositive</strong></p>
-             * </li>
+             * <li><strong>pass</strong>: Passed  </li>
+             * <li><strong>failed</strong>: Failed </li>
+             * <li><strong>running</strong>: Running  </li>
+             * <li><strong>waiting</strong>: Waiting </li>
+             * <li><strong>ignored</strong>: Ignored  </li>
+             * <li><strong>falsePositive</strong>: Marked as false positive</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -685,20 +668,24 @@ public class DescribeRiskCheckResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the check item. Valid values:</p>
+             * <p>The type of the check item. Valid values:
+             * &lt;props=&quot;china&quot;&gt;</p>
              * <ul>
-             * <li><p>Identity authentication and permissions</p>
-             * </li>
-             * <li><p>Network access control</p>
-             * </li>
-             * <li><p>Log audit</p>
-             * </li>
-             * <li><p>Data security</p>
-             * </li>
-             * <li><p>Monitoring and alerting</p>
-             * </li>
-             * <li><p>Basic security protection</p>
-             * </li>
+             * <li>Identity authentication and permissions</li>
+             * <li>Network access control</li>
+             * <li>Log audit</li>
+             * <li>Data security</li>
+             * <li>Monitoring and alerting</li>
+             * <li>Basic security protection</li>
+             * </ul>
+             * <p>&lt;props=&quot;intl&quot;&gt;</p>
+             * <ul>
+             * <li>Identity and permissions</li>
+             * <li>Network access control</li>
+             * <li>Log audit</li>
+             * <li>Data security</li>
+             * <li>Monitoring and alerting</li>
+             * <li>Basic security protection</li>
              * </ul>
              * 
              * <strong>example:</strong>

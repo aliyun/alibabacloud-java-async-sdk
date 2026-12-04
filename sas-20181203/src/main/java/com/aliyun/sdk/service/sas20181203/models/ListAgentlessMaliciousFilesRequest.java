@@ -215,7 +215,7 @@ public class ListAgentlessMaliciousFilesRequest extends Request {
         } 
 
         /**
-         * <p>The page number of the current page in a paged query.</p>
+         * <p>The page number of the current page in a paged query. This parameter is used for paging.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -228,10 +228,10 @@ public class ListAgentlessMaliciousFilesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the alert has been handled. Valid values:</p>
+         * <p>Specifies whether the alert is handled. Valid values:</p>
          * <ul>
-         * <li>Y: handled</li>
-         * <li>N: not handled</li>
+         * <li>Y: Handled.</li>
+         * <li>N: Unhandled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -258,7 +258,7 @@ public class ListAgentlessMaliciousFilesRequest extends Request {
         /**
          * <p>The name of the malicious file to query.</p>
          * <blockquote>
-         * <p>Fuzzy match is supported.</p>
+         * <p>Fuzzy search is supported.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -271,10 +271,10 @@ public class ListAgentlessMaliciousFilesRequest extends Request {
         }
 
         /**
-         * <p>The language type for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English</li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -287,11 +287,11 @@ public class ListAgentlessMaliciousFilesRequest extends Request {
         }
 
         /**
-         * <p>The severity levels. Separate multiple values with commas (,). Valid values:</p>
+         * <p>The urgency levels. Separate multiple values with commas (,). Valid values:</p>
          * <ul>
-         * <li>serious: urgent</li>
-         * <li>suspicious: suspicious</li>
-         * <li>remind: reminder</li>
+         * <li>serious: Urgent.</li>
+         * <li>suspicious: Suspicious.</li>
+         * <li>remind: Reminder.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -319,15 +319,15 @@ public class ListAgentlessMaliciousFilesRequest extends Request {
          * <p>The alerting type.</p>
          * <p>If Lang is set to zh, valid values:</p>
          * <ul>
-         * <li>WebShell: WebShell</li>
-         * <li>恶意软件: malware</li>
-         * <li>恶意脚本: malicious script</li>
+         * <li>WebShell: WebShell.</li>
+         * <li>恶意软件: Malicious software.</li>
+         * <li>恶意脚本: Malicious script.</li>
          * </ul>
          * <p>If Lang is set to en, valid values:</p>
          * <ul>
-         * <li>WebShell: WebShell</li>
-         * <li>Malicious Software: malware</li>
-         * <li>Malicious Script: malicious script</li>
+         * <li>WebShell: WebShell.</li>
+         * <li>Malicious Software: Malicious software.</li>
+         * <li>Malicious Script: Malicious script.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -340,7 +340,7 @@ public class ListAgentlessMaliciousFilesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return per page in a paged query.</p>
+         * <p>The maximum number of entries to return on each page in a paged query. This parameter is used for paging.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -353,7 +353,7 @@ public class ListAgentlessMaliciousFilesRequest extends Request {
         }
 
         /**
-         * <p>The asset information to query. You can set this parameter to the asset name, public IP address, or private IP address. Fuzzy match is supported.</p>
+         * <p>The asset information for the vulnerability query. You can specify the asset name, public IP address, or private IP address. Fuzzy search is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.XX.XX</p>
@@ -365,7 +365,7 @@ public class ListAgentlessMaliciousFilesRequest extends Request {
         }
 
         /**
-         * <p>The file sources.</p>
+         * <p>The source of the file.</p>
          */
         public Builder scanRange(java.util.List<String> scanRange) {
             this.putQueryParameter("ScanRange", scanRange);
@@ -374,7 +374,7 @@ public class ListAgentlessMaliciousFilesRequest extends Request {
         }
 
         /**
-         * <p>The unique identifier of the asset.</p>
+         * <p>The UUID of the asset.</p>
          * 
          * <strong>example:</strong>
          * <p>d2d94e8b-bb25-4744-8004-1e08a53c****</p>

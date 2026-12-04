@@ -311,7 +311,7 @@ public class AddPrivateRegistryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The domain name of the repository.</p>
+             * <p>The domain name of the registry.</p>
              * 
              * <strong>example:</strong>
              * <p>example.com</p>
@@ -374,7 +374,7 @@ public class AddPrivateRegistryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID of the repository.</p>
+             * <p>The region ID of the registry.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -385,7 +385,7 @@ public class AddPrivateRegistryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP address of the repository.</p>
+             * <p>The IP address of the registry.</p>
              * 
              * <strong>example:</strong>
              * <p><code>114.55.**.**</code></p>
@@ -396,7 +396,7 @@ public class AddPrivateRegistryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the image repository. Valid values:</p>
+             * <p>The type of the image registry. Valid values:</p>
              * <ul>
              * <li><strong>harbor</strong>: Harbor environment.</li>
              * <li><strong>quay</strong>: Quay environment.</li>
@@ -411,7 +411,7 @@ public class AddPrivateRegistryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version of the image repository. Default value: <strong>-</strong>. Valid values:</p>
+             * <p>The version of the image registry. Default value: <strong>-</strong>. Valid values:</p>
              * <ul>
              * <li><strong>-</strong>: Default.</li>
              * <li><strong>V1</strong>: Version 1.0.</li>

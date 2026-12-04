@@ -143,7 +143,7 @@ public class ListCheckStandardRequest extends Request {
         } 
 
         /**
-         * <p>The target cloud service instance ID for the check item.</p>
+         * <p>The instance ID of the target cloud service for the check items.</p>
          */
         public Builder instanceIds(java.util.List<String> instanceIds) {
             this.putQueryParameter("InstanceIds", instanceIds);
@@ -152,7 +152,7 @@ public class ListCheckStandardRequest extends Request {
         }
 
         /**
-         * <p>The subtype of the cloud service.</p>
+         * <p>The subtypes of cloud services.</p>
          */
         public Builder instanceSubTypes(java.util.List<String> instanceSubTypes) {
             this.putQueryParameter("InstanceSubTypes", instanceSubTypes);
@@ -161,7 +161,7 @@ public class ListCheckStandardRequest extends Request {
         }
 
         /**
-         * <p>The asset type of the cloud service.</p>
+         * <p>The asset types of cloud services.</p>
          */
         public Builder instanceTypes(java.util.List<String> instanceTypes) {
             this.putQueryParameter("InstanceTypes", instanceTypes);
@@ -186,7 +186,10 @@ public class ListCheckStandardRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -204,7 +207,7 @@ public class ListCheckStandardRequest extends Request {
         }
 
         /**
-         * <p>The list of cloud vendors. Valid values:</p>
+         * <p>The list of cloud providers. Valid values:</p>
          * <ul>
          * <li><strong>ALIYUN</strong>: Alibaba Cloud</li>
          * <li><strong>TENCENT</strong>: Tencent Cloud</li>

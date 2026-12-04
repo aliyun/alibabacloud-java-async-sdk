@@ -132,7 +132,7 @@ public class DescribeBackupFilesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page. Default value: <strong>10</strong>.</p>
+         * <p>The number of backup files to return on each page during paging. Default value: <strong>10</strong>, which indicates that 10 backup files are returned on each page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -145,7 +145,7 @@ public class DescribeBackupFilesRequest extends Request {
         }
 
         /**
-         * <p>The path to the backup file.</p>
+         * <p>The path of the backup file.</p>
          * 
          * <strong>example:</strong>
          * <p>“”</p>
@@ -157,7 +157,10 @@ public class DescribeBackupFilesRequest extends Request {
         }
 
         /**
-         * <p>The hash value of the backup file.</p>
+         * <p>The hash value of the backup file version.</p>
+         * <blockquote>
+         * <p>You can first call the <a href="~~DescribeUserBackupMachines~~">DescribeUserBackupMachines</a> operation to obtain the server UUID, and then call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to query snapshots. You can obtain this parameter from the Snapshots[].SnapshotHash field in the response.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -170,7 +173,10 @@ public class DescribeBackupFilesRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the server to which an anti-ransomware policy is applied.</p>
+         * <p>The UUID of the server protected by the anti-ransomware policy.</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeUserBackupMachines~~">DescribeUserBackupMachines</a> operation to obtain this parameter.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

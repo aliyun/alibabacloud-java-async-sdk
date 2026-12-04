@@ -592,9 +592,12 @@ public class ListInterceptionHistoryResponseBody extends TeaModel {
 
             /**
              * <p>The alert name.</p>
+             * <blockquote>
+             * <p>Notice: The actual data type of this field is String.</notice></p>
+             * </blockquote>
              * 
              * <strong>example:</strong>
-             * <p>Unusual access</p>
+             * <p>Unusual Access</p>
              */
             public Builder interceptionName(Long interceptionName) {
                 this.interceptionName = interceptionName;
@@ -602,12 +605,12 @@ public class ListInterceptionHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The processing type. Valid values:</p>
+             * <p>The action type. Valid values:</p>
              * <ul>
-             * <li><strong>0</strong>: monitor</li>
-             * <li><strong>1</strong>: block</li>
-             * <li><strong>2</strong>: alert</li>
-             * <li><strong>3</strong>: allow</li>
+             * <li><strong>0</strong>: Monitor</li>
+             * <li><strong>1</strong>: Block</li>
+             * <li><strong>2</strong>: Alert</li>
+             * <li><strong>3</strong>: Allow</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -674,12 +677,12 @@ public class ListInterceptionHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The actual processing type that is matched. Valid values:</p>
+             * <p>The actual action type that is triggered. Valid values:</p>
              * <ul>
-             * <li><strong>0</strong>: monitor</li>
-             * <li><strong>1</strong>: block</li>
-             * <li><strong>2</strong>: alert</li>
-             * <li><strong>3</strong>: allow</li>
+             * <li><strong>0</strong>: Monitor</li>
+             * <li><strong>1</strong>: Block</li>
+             * <li><strong>2</strong>: Alert</li>
+             * <li><strong>3</strong>: Allow</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -737,11 +740,11 @@ public class ListInterceptionHistoryResponseBody extends TeaModel {
             /**
              * <p>The risk level. Valid values:</p>
              * <ul>
-             * <li><strong>-1</strong>: unknown</li>
-             * <li><strong>0</strong>: none</li>
-             * <li><strong>1</strong>: low</li>
-             * <li><strong>2</strong>: medium</li>
-             * <li><strong>3</strong>: high</li>
+             * <li><strong>-1</strong>: Unknown</li>
+             * <li><strong>0</strong>: None</li>
+             * <li><strong>1</strong>: Low</li>
+             * <li><strong>2</strong>: Medium</li>
+             * <li><strong>3</strong>: High</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -810,10 +813,10 @@ public class ListInterceptionHistoryResponseBody extends TeaModel {
             /**
              * <p>The processing status. Valid values:</p>
              * <ul>
-             * <li><strong>0</strong>: unhandled</li>
-             * <li><strong>1</strong>: handled</li>
-             * <li><strong>2</strong>: manually handled</li>
-             * <li><strong>3</strong>: ignored</li>
+             * <li><strong>0</strong>: Unhandled</li>
+             * <li><strong>1</strong>: Handled</li>
+             * <li><strong>2</strong>: Manually handled</li>
+             * <li><strong>3</strong>: Ignored</li>
              * </ul>
              * 
              * <strong>example:</strong>

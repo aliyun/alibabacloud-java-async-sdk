@@ -106,7 +106,7 @@ public class GetSensitiveDefineRuleConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code returned by the API request.</p>
+         * <p>The status code returned for the request.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class GetSensitiveDefineRuleConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned data details.</p>
+         * <p>The details of the returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -136,7 +136,7 @@ public class GetSensitiveDefineRuleConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>7E0618A9-D5EF-4220-9471-C42B5E92****</p>
@@ -233,7 +233,7 @@ public class GetSensitiveDefineRuleConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The rule keyword.</p>
+             * <p>The keyword of the rule.</p>
              * 
              * <strong>example:</strong>
              * <p>huaweicloud_ak</p>
@@ -244,7 +244,7 @@ public class GetSensitiveDefineRuleConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The rule name.</p>
+             * <p>The name of the rule.</p>
              * 
              * <strong>example:</strong>
              * <p>huaweicloud_ak</p>
@@ -255,7 +255,7 @@ public class GetSensitiveDefineRuleConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the rule is selected. Valid values:</p>
+             * <p>Specifies whether the rule is selected. Valid values:</p>
              * <ul>
              * <li><strong>true</strong>: Selected.</li>
              * <li><strong>false</strong>: Not selected.</li>
@@ -342,7 +342,7 @@ public class GetSensitiveDefineRuleConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The classification keyword of the check item.</p>
+             * <p>The keyword of the check item category.</p>
              * 
              * <strong>example:</strong>
              * <p>password</p>
@@ -353,7 +353,7 @@ public class GetSensitiveDefineRuleConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The classification name of the check item.</p>
+             * <p>The name of the check item category.</p>
              * 
              * <strong>example:</strong>
              * <p>password</p>
@@ -470,7 +470,7 @@ public class GetSensitiveDefineRuleConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether automatic check is enabled for new rules. This parameter takes effect only for agentless checks. Valid values:</p>
+             * <p>Specifies whether automatic checking is enabled for new rules. This takes effect only for agentless checks. Valid values:</p>
              * <ul>
              * <li><p><strong>0</strong>: Disabled.</p>
              * </li>
@@ -487,7 +487,7 @@ public class GetSensitiveDefineRuleConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom configuration ID.</p>
+             * <p>The ID of the custom configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>44616</p>

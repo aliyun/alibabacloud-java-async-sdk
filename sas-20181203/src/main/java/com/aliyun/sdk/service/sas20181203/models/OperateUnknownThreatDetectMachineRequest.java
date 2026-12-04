@@ -91,8 +91,9 @@ public class OperateUnknownThreatDetectMachineRequest extends Request {
          * <ul>
          * <li><strong>restart_study</strong>: Restarts learning.</li>
          * <li><strong>increment_study</strong>: Performs incremental learning.</li>
-         * <li><strong>change_status</strong>: Modifies the status.</li>
+         * <li><strong>change_status</strong>: Changes the status.</li>
          * </ul>
+         * <p>This parameter is required. If it is not provided, the service returns InvalidOperateType (HTTP 400) with the error message &quot;operateType must not be null!&quot;.</p>
          * 
          * <strong>example:</strong>
          * <p>restart_study</p>
@@ -121,6 +122,8 @@ public class OperateUnknownThreatDetectMachineRequest extends Request {
 
         /**
          * <p>The list of server UUIDs.</p>
+         * <p>This parameter is required. If it is not provided, the service returns InvalidUuid (HTTP 400) with the error message &quot;uuid must not be null!&quot;.</p>
+         * <p>The UUIDs must belong to registered server assets under the current account. You can obtain the UUIDs by calling the DescribeCloudCenterInstances operation. The assets must be connected to intelligent behavior analytics (unknown threat detection). The server verifies that each UUID has a corresponding server record under the current account. You cannot perform operations on assets that are not connected.</p>
          */
         public Builder uuidList(java.util.List<String> uuidList) {
             this.putQueryParameter("UuidList", uuidList);

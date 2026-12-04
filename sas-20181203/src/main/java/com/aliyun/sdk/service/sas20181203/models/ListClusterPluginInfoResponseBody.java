@@ -67,7 +67,7 @@ public class ListClusterPluginInfoResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The information about the plug-in.</p>
+         * <p>The plugin information.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -75,7 +75,7 @@ public class ListClusterPluginInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>0B48AB3C-84FC-424D-A01D-B9270EF46038</p>
@@ -274,7 +274,7 @@ public class ListClusterPluginInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error code returned.</p>
+             * <p>The error code.</p>
              * 
              * <strong>example:</strong>
              * <p>kenerl not support</p>
@@ -285,7 +285,7 @@ public class ListClusterPluginInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message returned.</p>
+             * <p>The error message.</p>
              * 
              * <strong>example:</strong>
              * <p>kenerl not support</p>
@@ -296,10 +296,10 @@ public class ListClusterPluginInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the plug-in is installed. Valid values:</p>
+             * <p>Indicates whether the plugin is installed. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
+             * <li><strong>true</strong>: Installed.</li>
+             * <li><strong>false</strong>: Not installed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -333,7 +333,7 @@ public class ListClusterPluginInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the server.</p>
+             * <p>The hostname of the server.</p>
              * 
              * <strong>example:</strong>
              * <p>npznas05</p>
@@ -344,14 +344,14 @@ public class ListClusterPluginInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the instance. Valid values include:</p>
+             * <p>The machine type of the instance. Valid values include but are not limited to:</p>
              * <ul>
-             * <li><strong>ecs</strong>: Elastic Compute Service (ECS) instance</li>
-             * <li><strong>slb</strong>: Server Load Balancer (SLB) instance</li>
+             * <li><strong>0</strong>: ECS.</li>
+             * <li><strong>1</strong>: SLB.</li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>ECS</p>
+             * <p>0</p>
              */
             public Builder machineType(Long machineType) {
                 this.machineType = machineType;
@@ -361,11 +361,11 @@ public class ListClusterPluginInfoResponseBody extends TeaModel {
             /**
              * <p>Indicates whether the Security Center agent is online. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
+             * <li><strong>true</strong>: Yes.</li>
+             * <li><strong>false</strong>: No.</li>
              * </ul>
              * <blockquote>
-             * <p> If the Security Center agent of the server is offline, Security Center does not protect the server.</p>
+             * <p>If the agent is offline, Security Center cannot provide security protection for the server.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -377,7 +377,7 @@ public class ListClusterPluginInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the plug-in.</p>
+             * <p>The name of the plugin.</p>
              * 
              * <strong>example:</strong>
              * <p>alihips</p>
@@ -388,7 +388,7 @@ public class ListClusterPluginInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version of the plug-in.</p>
+             * <p>The plugin version.</p>
              * 
              * <strong>example:</strong>
              * <p>1.3.1</p>
@@ -506,7 +506,7 @@ public class ListClusterPluginInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the cluster.</p>
+             * <p>The cluster ID.</p>
              * 
              * <strong>example:</strong>
              * <p>c8ca91e0907d94efaba7fb0827eb9****</p>
@@ -528,11 +528,11 @@ public class ListClusterPluginInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the cluster. Valid values:</p>
+             * <p>The running status of the cluster. Valid values:</p>
              * <ul>
-             * <li>1: normal</li>
-             * <li>2: abnormal</li>
-             * <li>3: offline</li>
+             * <li>1: Normal.</li>
+             * <li>2: Abnormal.</li>
+             * <li>3: Offline.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -544,7 +544,7 @@ public class ListClusterPluginInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The plug-ins.</p>
+             * <p>The list of cluster plugins.</p>
              */
             public Builder nodePluginInfoList(java.util.List<NodePluginInfoList> nodePluginInfoList) {
                 this.nodePluginInfoList = nodePluginInfoList;

@@ -119,7 +119,7 @@ public class ModifyCustomBlockRecordRequest extends Request {
         } 
 
         /**
-         * <p>The IP address blocked for brute-force attacks prevention.</p>
+         * <p>The IP address blocked to prevent brute-force attacks.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -132,11 +132,10 @@ public class ModifyCustomBlockRecordRequest extends Request {
         }
 
         /**
-         * <p>The direction in which the server brute-force attacks blocking policy blocks the IP address.</p>
-         * <p>Valid values:</p>
+         * <p>The direction of the IP address blocked by the server policy to prevent brute-force attacks. Valid values:</p>
          * <ul>
-         * <li><strong>in</strong>: inbound</li>
-         * <li><strong>out</strong>: outbound</li>
+         * <li><strong>in</strong>: Inbound.</li>
+         * <li><strong>out</strong>: Outbound.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

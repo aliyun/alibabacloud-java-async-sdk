@@ -60,7 +60,7 @@ public class MarkMonitorAccountsRequest extends Request {
         } 
 
         /**
-         * <p>The list of member account IDs.</p>
+         * <p>The IDs of the member accounts.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

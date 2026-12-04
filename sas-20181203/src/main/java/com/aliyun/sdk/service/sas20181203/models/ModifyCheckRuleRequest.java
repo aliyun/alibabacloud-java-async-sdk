@@ -186,7 +186,7 @@ public class ModifyCheckRuleRequest extends Request {
         } 
 
         /**
-         * <p>The list of instances to add for this rule update. If no instances need to be added, you do not need to specify this parameter.</p>
+         * <p>The list of instances to be added in this rule update. If no instances need to be added, you do not need to specify this parameter.</p>
          */
         public Builder addInstanceList(java.util.List<AddInstanceList> addInstanceList) {
             this.putQueryParameter("AddInstanceList", addInstanceList);
@@ -195,7 +195,7 @@ public class ModifyCheckRuleRequest extends Request {
         }
 
         /**
-         * <p>The list of instances to remove for this rule update. If no instances need to be removed, you do not need to specify this parameter.</p>
+         * <p>The list of instances to be removed in this rule update. If no instances need to be removed, you do not need to specify this parameter.</p>
          */
         public Builder deleteInstanceList(java.util.List<DeleteInstanceList> deleteInstanceList) {
             this.putQueryParameter("DeleteInstanceList", deleteInstanceList);
@@ -204,7 +204,7 @@ public class ModifyCheckRuleRequest extends Request {
         }
 
         /**
-         * <p>The whitelist effective end time.</p>
+         * <p>The end time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM.</p>
          * 
          * <strong>example:</strong>
          * <p>1774915200000</p>
@@ -216,7 +216,7 @@ public class ModifyCheckRuleRequest extends Request {
         }
 
         /**
-         * <p>The whitelist effective start time.</p>
+         * <p>The start time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM.</p>
          * 
          * <strong>example:</strong>
          * <p>1767225600000</p>
@@ -252,7 +252,13 @@ public class ModifyCheckRuleRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -263,7 +269,7 @@ public class ModifyCheckRuleRequest extends Request {
         /**
          * <p>The rule ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/2590599.html">ListCheckRule</a> operation to retrieve this parameter.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/2590599.html">ListCheckRule</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -279,7 +285,7 @@ public class ModifyCheckRuleRequest extends Request {
         /**
          * <p>The rule type. Default value: <strong>WHITE</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>WHITE</strong>: Whitelist.</li>
+         * <li><strong>WHITE</strong>: Adds to the whitelist.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -292,10 +298,10 @@ public class ModifyCheckRuleRequest extends Request {
         }
 
         /**
-         * <p>The effective scope of the rule. Valid values:</p>
+         * <p>The effective scope of the modified rule:</p>
          * <ul>
-         * <li><strong>INSTNACE</strong>: Instance.</li>
-         * <li><strong>ITEM</strong>: Check item.</li>
+         * <li><strong>INSTNACE</strong>: instance.</li>
+         * <li><strong>ITEM</strong>: check item.</li>
          * </ul>
          * 
          * <strong>example:</strong>

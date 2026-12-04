@@ -275,7 +275,7 @@ public class DescribeUniBackupStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID of the database instance.</p>
+             * <p>The ID of the region where the database instance resides.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-shanghai</p>

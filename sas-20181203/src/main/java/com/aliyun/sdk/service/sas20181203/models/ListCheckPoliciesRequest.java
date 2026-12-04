@@ -207,7 +207,8 @@ public class ListCheckPoliciesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the associated parent policy. The dependency hierarchy from lowest to highest is section, requirement, and standard.</p>
+         * <p>The ID of the associated parent policy.
+         * The dependency hierarchy from lowest to highest is section &gt; requirement &gt; standard.</p>
          * 
          * <strong>example:</strong>
          * <p>1000000000002</p>
@@ -235,7 +236,7 @@ public class ListCheckPoliciesRequest extends Request {
         }
 
         /**
-         * <p>The number of check item entries to return per page in a paging query. Default value: <strong>50</strong>.</p>
+         * <p>The number of check item entries displayed per page during paging in a paged query. Default value: <strong>50</strong>, which indicates that 50 check item entries are displayed per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -247,7 +248,7 @@ public class ListCheckPoliciesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the classification setting.</p>
+         * <p>The ID of the added classification setting.</p>
          * 
          * <strong>example:</strong>
          * <p>1000000000001</p>
@@ -259,7 +260,7 @@ public class ListCheckPoliciesRequest extends Request {
         }
 
         /**
-         * <p>The name of the classification setting.</p>
+         * <p>The name of the added classification setting.</p>
          * 
          * <strong>example:</strong>
          * <p>testPolicyName</p>
@@ -273,9 +274,9 @@ public class ListCheckPoliciesRequest extends Request {
         /**
          * <p>The policy type of the custom check item rule. Valid values:</p>
          * <ul>
-         * <li><strong>STANDARD</strong>: Standard.</li>
-         * <li><strong>REQUIREMENT</strong>: Requirement.</li>
-         * <li><strong>SECTION</strong>: Section.</li>
+         * <li><strong>STANDARD</strong>: standard.</li>
+         * <li><strong>REQUIREMENT</strong>: requirement.</li>
+         * <li><strong>SECTION</strong>: section.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -289,7 +290,13 @@ public class ListCheckPoliciesRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -300,10 +307,10 @@ public class ListCheckPoliciesRequest extends Request {
         /**
          * <p>The name of the associated policy category. This parameter is required when PolicyType is set to STANDARD. Valid values:</p>
          * <ul>
-         * <li><strong>AISPM</strong>: AI configuration management (AI-SPM).</li>
-         * <li><strong>IDENTITY_PERMISSION</strong>: Identity and permission management (CIEM).</li>
-         * <li><strong>RISK</strong>: Security risk.</li>
-         * <li><strong>COMPLIANCE</strong>: Compliance risk.</li>
+         * <li><strong>AISPM</strong>: AI security posture management (AI-SPM).</li>
+         * <li><strong>IDENTITY_PERMISSION</strong>: identity and permission management (CIEM).</li>
+         * <li><strong>RISK</strong>: security risk.</li>
+         * <li><strong>COMPLIANCE</strong>: compliance risk.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -254,7 +254,7 @@ public class UpdateCheckItemRequest extends Request {
         /**
          * <p>The ID of the custom check item to be updated.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~ListCheckItems~~">ListCheckItems</a> operation to retrieve this parameter.</p>
+         * <p>You can call the <a href="~~ListCheckItems~~">ListCheckItems</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -268,7 +268,7 @@ public class UpdateCheckItemRequest extends Request {
         }
 
         /**
-         * <p>The definition rule of the custom check item.</p>
+         * <p>The definition rules of the custom check item.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;AssociatedData&quot;:{&quot;ToDataList&quot;:[{&quot;DataName&quot;:&quot;ACS_ECS_Instance&quot;,&quot;PropertyPath&quot;:&quot;InstanceId&quot;,&quot;FromPropertyPath&quot;:&quot;InstanceId&quot;}]},&quot;MatchProperty&quot;:{&quot;Operator&quot;:&quot;AND&quot;,&quot;MatchProperties&quot;:[{&quot;DataName&quot;:&quot;ACS_ECS_Disk&quot;,&quot;PropertyPath&quot;:&quot;InstanceId&quot;,&quot;MatchOperator&quot;:&quot;EQ&quot;,&quot;MatchPropertyValue&quot;:&quot;testId&quot;},{&quot;DataName&quot;:&quot;ACS_ECS_Instance&quot;,&quot;PropertyPath&quot;:&quot;InstanceId&quot;,&quot;MatchOperator&quot;:&quot;EQ&quot;,&quot;MatchPropertyValue&quot;:&quot;testInstanceId&quot;}]}}</p>
@@ -304,7 +304,7 @@ public class UpdateCheckItemRequest extends Request {
         /**
          * <p>The asset subtype of the cloud service.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to retrieve this parameter.</p>
+         * <p>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -319,7 +319,7 @@ public class UpdateCheckItemRequest extends Request {
         /**
          * <p>The asset type of the cloud service.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to retrieve this parameter.</p>
+         * <p>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -332,7 +332,7 @@ public class UpdateCheckItemRequest extends Request {
         }
 
         /**
-         * <p>The remark.</p>
+         * <p>The remarks.</p>
          * 
          * <strong>example:</strong>
          * <p>remark.</p>
@@ -344,7 +344,13 @@ public class UpdateCheckItemRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the resource directory member account (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -355,9 +361,9 @@ public class UpdateCheckItemRequest extends Request {
         /**
          * <p>The risk level of the check item. Valid values:</p>
          * <ul>
-         * <li><strong>HIGH</strong>: High-risk.</li>
-         * <li><strong>MEDIUM</strong>: Medium-risk.</li>
-         * <li><strong>LOW</strong>: Low-risk.</li>
+         * <li><strong>HIGH</strong>: High.</li>
+         * <li><strong>MEDIUM</strong>: Medium.</li>
+         * <li><strong>LOW</strong>: Low.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -396,8 +402,8 @@ public class UpdateCheckItemRequest extends Request {
          * </ul>
          * <blockquote>
          * <ul>
-         * <li>Changing the status from <strong>RELEASE</strong> to <strong>EDIT</strong> clears all history records.</li>
-         * <li>Only check items in the <strong>RELEASE</strong> status can be used for checks.</li>
+         * <li>Changing the status from <strong>Published</strong> to <strong>Editing</strong> purges all historical records.</li>
+         * <li>Only check items in the <strong>Published</strong> state can be used for checks.</li>
          * </ul>
          * </blockquote>
          * 
@@ -413,7 +419,7 @@ public class UpdateCheckItemRequest extends Request {
         /**
          * <p>The cloud asset vendor.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to retrieve the available vendors.</p>
+         * <p>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to query the available vendors.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

@@ -105,9 +105,9 @@ public class DescribeImageRequest extends Request {
         } 
 
         /**
-         * <p>The image instance ID.</p>
+         * <p>The ID of the Container Registry Enterprise Edition instance. The ID is in the cri-xxx format.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeImageInstances~~">DescribeImageInstances</a> operation to obtain this parameter.</p>
+         * <p>You can obtain the instance ID by calling the ListInstance operation of Container Registry. The SAS asset ID returned by DescribeImageInstances is not applicable to this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -121,9 +121,9 @@ public class DescribeImageRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the image.</p>
+         * <p>The region ID of the Container Registry Enterprise Enterprise instance.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeImageInstances~~">DescribeImageInstances</a> operation to obtain this parameter.</p>
+         * <p>The region ID must be the same as the region where the Enterprise Enterprise instance specified by ImageInstanceId is deployed, such as cn-hangzhou.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -137,9 +137,9 @@ public class DescribeImageRequest extends Request {
         }
 
         /**
-         * <p>The image repository ID.</p>
+         * <p>The ID of the Container Registry Enterprise Edition repository. The ID is in the crr-xxx format.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeImageInstances~~">DescribeImageInstances</a> operation to obtain this parameter.</p>
+         * <p>You can obtain the repository ID by calling the ListRepository operation of Container Registry. The repository ID returned by DescribeImageInstances is not applicable to this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -153,9 +153,9 @@ public class DescribeImageRequest extends Request {
         }
 
         /**
-         * <p>The image tag.</p>
+         * <p>The tag of the image in the Container Registry Enterprise Edition repository.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeImageInstances~~">DescribeImageInstances</a> operation to obtain this parameter.</p>
+         * <p>You can obtain the image tag by calling the ListRepoTag operation of Container Registry. The server verifies that the tag exists in the specified repository.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

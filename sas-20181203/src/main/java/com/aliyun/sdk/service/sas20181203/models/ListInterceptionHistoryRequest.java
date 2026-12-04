@@ -196,7 +196,7 @@ public class ListInterceptionHistoryRequest extends Request {
          * <p>The alert name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Unusual access</p>
+         * <p>Abnormal access</p>
          */
         public Builder historyName(String historyName) {
             this.putQueryParameter("HistoryName", historyName);
@@ -205,7 +205,7 @@ public class ListInterceptionHistoryRequest extends Request {
         }
 
         /**
-         * <p>The type of the unusual event.</p>
+         * <p>The type of the abnormal event.</p>
          */
         public Builder interceptionTypes(java.util.List<Integer> interceptionTypes) {
             this.putQueryParameter("InterceptionTypes", interceptionTypes);

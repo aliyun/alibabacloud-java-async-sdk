@@ -129,7 +129,7 @@ public class RemoveCheckResultWhiteListRequest extends Request {
         } 
 
         /**
-         * <p><strong>[Deprecated]</strong>.</p>
+         * <p><strong>[Deprecated]</strong></p>
          * 
          * <strong>example:</strong>
          * <p>Deprecated</p>
@@ -150,7 +150,7 @@ public class RemoveCheckResultWhiteListRequest extends Request {
         }
 
         /**
-         * <p>The set of cloud service instance IDs to be verified.</p>
+         * <p>The instance ID set of the cloud service instances to be authenticated.</p>
          */
         public Builder instanceIds(java.util.List<String> instanceIds) {
             this.putQueryParameter("InstanceIds", instanceIds);
@@ -159,7 +159,13 @@ public class RemoveCheckResultWhiteListRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -183,7 +189,7 @@ public class RemoveCheckResultWhiteListRequest extends Request {
         }
 
         /**
-         * <p><strong>[Deprecated]</strong>.</p>
+         * <p><strong>[Deprecated]</strong></p>
          * 
          * <strong>example:</strong>
          * <p>Deprecated</p>
