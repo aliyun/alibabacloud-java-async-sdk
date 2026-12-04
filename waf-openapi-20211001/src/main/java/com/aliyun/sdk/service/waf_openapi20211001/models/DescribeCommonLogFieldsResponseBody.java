@@ -80,7 +80,7 @@ public class DescribeCommonLogFieldsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of log fields returned.</p>
+         * <p>The list of log fields.</p>
          */
         public Builder logFieldList(java.util.List<LogFieldList> logFieldList) {
             this.logFieldList = logFieldList;
@@ -88,7 +88,7 @@ public class DescribeCommonLogFieldsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>AB0775EB-2594-598A-97E1-51B1*******</p>
@@ -99,7 +99,7 @@ public class DescribeCommonLogFieldsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of log fields returned.</p>
+         * <p>The total number of log fields.</p>
          * 
          * <strong>example:</strong>
          * <p>6</p>
@@ -131,13 +131,18 @@ public class DescribeCommonLogFieldsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("LogKey")
         private String logKey;
 
+        @com.aliyun.core.annotation.NameInMap("LogKeyStatus")
+        private Integer logKeyStatus;
+
         @com.aliyun.core.annotation.NameInMap("Status")
+        @Deprecated
         private Boolean status;
 
         private LogFieldList(Builder builder) {
             this.isDefault = builder.isDefault;
             this.isRequired = builder.isRequired;
             this.logKey = builder.logKey;
+            this.logKeyStatus = builder.logKeyStatus;
             this.status = builder.status;
         }
 
@@ -171,6 +176,13 @@ public class DescribeCommonLogFieldsResponseBody extends TeaModel {
         }
 
         /**
+         * @return logKeyStatus
+         */
+        public Integer getLogKeyStatus() {
+            return this.logKeyStatus;
+        }
+
+        /**
          * @return status
          */
         public Boolean getStatus() {
@@ -181,6 +193,7 @@ public class DescribeCommonLogFieldsResponseBody extends TeaModel {
             private Boolean isDefault; 
             private Boolean isRequired; 
             private String logKey; 
+            private Integer logKeyStatus; 
             private Boolean status; 
 
             private Builder() {
@@ -190,16 +203,15 @@ public class DescribeCommonLogFieldsResponseBody extends TeaModel {
                 this.isDefault = model.isDefault;
                 this.isRequired = model.isRequired;
                 this.logKey = model.logKey;
+                this.logKeyStatus = model.logKeyStatus;
                 this.status = model.status;
             } 
 
             /**
              * <p>Indicates whether the log field is a default field.</p>
              * <ul>
-             * <li><p><strong>true</strong>: The log field is a default field.</p>
-             * </li>
-             * <li><p><strong>false</strong>: The log field is not a default field.</p>
-             * </li>
+             * <li><strong>true</strong>: The log field is a default field.</li>
+             * <li><strong>false</strong>: The log field is not a default field.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -211,12 +223,10 @@ public class DescribeCommonLogFieldsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the log field is required.</p>
+             * <p>Specifies whether the log field is required.</p>
              * <ul>
-             * <li><p><strong>true</strong>: The log field is required.</p>
-             * </li>
-             * <li><p><strong>false</strong>: The log field is not required.</p>
-             * </li>
+             * <li><strong>true</strong>: The log field is required.</li>
+             * <li><strong>false</strong>: The log field is not required.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -228,9 +238,9 @@ public class DescribeCommonLogFieldsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the log field.</p>
+             * <p>The log field.</p>
              * <blockquote>
-             * <p>For more information about the log fields, see <a href="https://help.aliyun.com/zh/waf/web-application-firewall-3-0/user-guide/fields-in-logs?spm=openapi-amp.newDocPublishment.0.0.ccef281fNAb0XR"><strong>Log field descriptions</strong></a>.</p>
+             * <p>For more information about the meanings of specific log fields, see the <strong>WAF official documentation</strong> (<a href="https://www.alibabacloud.com/help/en/waf/web-application-firewall-3-0/user-guide/fields-in-logs"><strong>Log field descriptions</strong></a>).</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -244,18 +254,31 @@ public class DescribeCommonLogFieldsResponseBody extends TeaModel {
             /**
              * <p>The status of the log field. Valid values:</p>
              * <ul>
-             * <li><p><strong>0</strong>: offline.</p>
-             * </li>
-             * <li><p><strong>1</strong>: online or in use.</p>
-             * </li>
-             * <li><p><strong>2</strong>: about to be unpublished.</p>
-             * </li>
-             * <li><p><strong>3</strong>: about to be published.</p>
-             * </li>
+             * <li><strong>0</strong>: offline.</li>
+             * <li><strong>1</strong>: online or in use.</li>
+             * <li><strong>2</strong>: pending offline.</li>
+             * <li><strong>3</strong>: pending online.</li>
              * </ul>
              * 
              * <strong>example:</strong>
              * <p>1</p>
+             */
+            public Builder logKeyStatus(Integer logKeyStatus) {
+                this.logKeyStatus = logKeyStatus;
+                return this;
+            }
+
+            /**
+             * <p>The status of the log field. Valid values:</p>
+             * <ul>
+             * <li><strong>0</strong>: offline.</li>
+             * <li><strong>1</strong>: online or in use.</li>
+             * <li><strong>2</strong>: pending offline.</li>
+             * <li><strong>3</strong>: pending online.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder status(Boolean status) {
                 this.status = status;

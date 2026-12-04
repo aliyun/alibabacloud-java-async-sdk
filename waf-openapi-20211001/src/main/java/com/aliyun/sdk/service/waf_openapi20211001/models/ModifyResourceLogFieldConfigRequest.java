@@ -185,7 +185,7 @@ public class ModifyResourceLogFieldConfigRequest extends Request {
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;request_header\&quot;:\&quot;Ali-Cdn-Real-Ip\&quot;}</p>
+         * <p>{&quot;request_header&quot;:&quot;Ali-Cdn-Real-Ip&quot;}</p>
          */
         public Builder extendConfig(String extendConfig) {
             this.putQueryParameter("ExtendConfig", extendConfig);
@@ -235,7 +235,7 @@ public class ModifyResourceLogFieldConfigRequest extends Request {
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;logType\&quot;:\&quot;blockLog\&quot;,\&quot;rate\&quot;:100},{\&quot;logType\&quot;:\&quot;normalRequestLog\&quot;,\&quot;rate\&quot;:100},{\&quot;logType\&quot;:\&quot;checkLog\&quot;,\&quot;rate\&quot;:100}]</p>
+         * <p>[{&quot;logType&quot;:&quot;blockLog&quot;,&quot;rate&quot;:100},{&quot;logType&quot;:&quot;normalRequestLog&quot;,&quot;rate&quot;:100},{&quot;logType&quot;:&quot;checkLog&quot;,&quot;rate&quot;:100}]</p>
          */
         public Builder logDeliveryStrategy(String logDeliveryStrategy) {
             this.putQueryParameter("LogDeliveryStrategy", logDeliveryStrategy);

@@ -247,7 +247,7 @@ public class ModifyHybridCloudClusterRuleRequest extends Request {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;check_mode\&quot;: \&quot;all\&quot;, \&quot;type\&quot;: \&quot;exact\&quot;, \&quot;substance\&quot;: \&quot;122\&quot;}</p>
+         * <p>{&quot;check_mode&quot;: &quot;all&quot;, &quot;type&quot;: &quot;exact&quot;, &quot;substance&quot;: &quot;122&quot;}</p>
          */
         public Builder ruleConfig(String ruleConfig) {
             this.putQueryParameter("RuleConfig", ruleConfig);

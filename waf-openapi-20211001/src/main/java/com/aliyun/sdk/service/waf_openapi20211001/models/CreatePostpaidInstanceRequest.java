@@ -25,10 +25,15 @@ public class CreatePostpaidInstanceRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("ResourceManagerResourceGroupId")
     private String resourceManagerResourceGroupId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SaleSpec")
+    private SaleSpec saleSpec;
+
     private CreatePostpaidInstanceRequest(Builder builder) {
         super(builder);
         this.regionId = builder.regionId;
         this.resourceManagerResourceGroupId = builder.resourceManagerResourceGroupId;
+        this.saleSpec = builder.saleSpec;
     }
 
     public static Builder builder() {
@@ -58,9 +63,17 @@ public class CreatePostpaidInstanceRequest extends Request {
         return this.resourceManagerResourceGroupId;
     }
 
+    /**
+     * @return saleSpec
+     */
+    public SaleSpec getSaleSpec() {
+        return this.saleSpec;
+    }
+
     public static final class Builder extends Request.Builder<CreatePostpaidInstanceRequest, Builder> {
         private String regionId; 
         private String resourceManagerResourceGroupId; 
+        private SaleSpec saleSpec; 
 
         private Builder() {
             super();
@@ -70,6 +83,7 @@ public class CreatePostpaidInstanceRequest extends Request {
             super(request);
             this.regionId = request.regionId;
             this.resourceManagerResourceGroupId = request.resourceManagerResourceGroupId;
+            this.saleSpec = request.saleSpec;
         } 
 
         /**
@@ -91,7 +105,7 @@ public class CreatePostpaidInstanceRequest extends Request {
         }
 
         /**
-         * <p>The Alibaba Cloud resource group ID.</p>
+         * <p>The ID of the Alibaba Cloud resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfm4gh****wela</p>
@@ -102,6 +116,16 @@ public class CreatePostpaidInstanceRequest extends Request {
             return this;
         }
 
+        /**
+         * <p>The sale features of the instance.</p>
+         */
+        public Builder saleSpec(SaleSpec saleSpec) {
+            String saleSpecShrink = shrink(saleSpec, "SaleSpec", "json");
+            this.putQueryParameter("SaleSpec", saleSpecShrink);
+            this.saleSpec = saleSpec;
+            return this;
+        }
+
         @Override
         public CreatePostpaidInstanceRequest build() {
             return new CreatePostpaidInstanceRequest(this);
@@ -109,4 +133,85 @@ public class CreatePostpaidInstanceRequest extends Request {
 
     } 
 
+    /**
+     * 
+     * {@link CreatePostpaidInstanceRequest} extends {@link TeaModel}
+     *
+     * <p>CreatePostpaidInstanceRequest</p>
+     */
+    public static class SaleSpec extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("LogService")
+        private Boolean logService;
+
+        @com.aliyun.core.annotation.NameInMap("LogStorage")
+        private Double logStorage;
+
+        private SaleSpec(Builder builder) {
+            this.logService = builder.logService;
+            this.logStorage = builder.logStorage;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static SaleSpec create() {
+            return builder().build();
+        }
+
+        /**
+         * @return logService
+         */
+        public Boolean getLogService() {
+            return this.logService;
+        }
+
+        /**
+         * @return logStorage
+         */
+        public Double getLogStorage() {
+            return this.logStorage;
+        }
+
+        public static final class Builder {
+            private Boolean logService; 
+            private Double logStorage; 
+
+            private Builder() {
+            } 
+
+            private Builder(SaleSpec model) {
+                this.logService = model.logService;
+                this.logStorage = model.logStorage;
+            } 
+
+            /**
+             * <p>Specifies whether to enable Log Service.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder logService(Boolean logService) {
+                this.logService = logService;
+                return this;
+            }
+
+            /**
+             * <p>The storage capacity of Log Service.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0.5</p>
+             */
+            public Builder logStorage(Double logStorage) {
+                this.logStorage = logStorage;
+                return this;
+            }
+
+            public SaleSpec build() {
+                return new SaleSpec(this);
+            } 
+
+        } 
+
+    }
 }

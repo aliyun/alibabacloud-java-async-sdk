@@ -188,7 +188,7 @@ public class DescribeDefenseResourcesRequest extends Request {
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;product\&quot;:\&quot;waf\&quot;}</p>
+         * <p>{&quot;product&quot;:&quot;waf&quot;}</p>
          */
         public Builder query(String query) {
             this.putQueryParameter("Query", query);

@@ -458,6 +458,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only WAF editions that support the POC feature can call this operation, such as the Pro, Business, and Enterprise editions of the subscription billing method. The pay-as-you-go edition (<code>default_version</code>) is not supported. Before you call this operation, you can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation and check the <code>Edition</code> response parameter to determine whether the current instance meets the requirements.</p>
+     * 
      * @param request the request parameters of CreatePocFunction  CreatePocFunctionRequest
      * @return CreatePocFunctionResponse
      */
@@ -477,7 +480,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Each Alibaba Cloud account can have only one WAF instance in the same region (the Chinese mainland or outside the Chinese mainland). Before calling this operation, call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to check whether a WAF instance already exists in the region specified by <strong>RegionId</strong>. If a pay-as-you-go instance already exists, call the <a href="https://help.aliyun.com/document_detail/2834183.html">ReleaseInstance</a> operation to release it. If a subscription instance already exists, unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after the existing instance is released or unsubscribed.</p>
+     * <p>Each Alibaba Cloud account can have only one WAF instance in a single region (the Chinese mainland or outside the Chinese mainland). Before you call this operation, call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to check whether a WAF instance already exists in the region specified by <strong>RegionId</strong>. If a pay-as-you-go instance exists, you can call the <a href="https://help.aliyun.com/document_detail/2834183.html">ReleaseInstance</a> operation to release it. If a subscription instance exists, you must unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after you release or unsubscribe from the existing instance.</p>
      * 
      * @param request the request parameters of CreatePostpaidInstance  CreatePostpaidInstanceRequest
      * @return CreatePostpaidInstanceResponse

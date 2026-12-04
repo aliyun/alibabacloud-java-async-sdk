@@ -204,7 +204,7 @@ public class DescribeUserLogFieldConfigResponseBody extends TeaModel {
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;request_header\&quot;:\&quot;Ali-Cdn-Real-Ip\&quot;}</p>
+         * <p>{&quot;request_header&quot;:&quot;Ali-Cdn-Real-Ip&quot;}</p>
          */
         public Builder extendConfig(String extendConfig) {
             this.extendConfig = extendConfig;
@@ -229,7 +229,7 @@ public class DescribeUserLogFieldConfigResponseBody extends TeaModel {
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;logType\&quot;:\&quot;blockLog\&quot;,\&quot;rate\&quot;:100},{\&quot;logType\&quot;:\&quot;normalRequestLog\&quot;,\&quot;rate\&quot;:100},{\&quot;logType\&quot;:\&quot;checkLog\&quot;,\&quot;rate\&quot;:100}]</p>
+         * <p>[{&quot;logType&quot;:&quot;blockLog&quot;,&quot;rate&quot;:100},{&quot;logType&quot;:&quot;normalRequestLog&quot;,&quot;rate&quot;:100},{&quot;logType&quot;:&quot;checkLog&quot;,&quot;rate&quot;:100}]</p>
          */
         public Builder logDeliveryStrategy(String logDeliveryStrategy) {
             this.logDeliveryStrategy = logDeliveryStrategy;

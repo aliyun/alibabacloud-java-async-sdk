@@ -281,7 +281,7 @@ public class CreateDefenseResourceRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;domain\&quot;: \&quot;zhhclb4test096-05111.test.com\&quot;}</p>
+         * <p>{&quot;domain&quot;: &quot;zhhclb4test096-05111.test.com&quot;}</p>
          */
         public Builder detail(String detail) {
             this.putQueryParameter("Detail", detail);
