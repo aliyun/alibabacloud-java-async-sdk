@@ -43,6 +43,11 @@ public class OpenServiceRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private Boolean openBenefits;
 
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("tenantName")
+    @com.aliyun.core.annotation.Validation(maxLength = 128, minLength = 1)
+    private String tenantName;
+
     private OpenServiceRequest(Builder builder) {
         super(builder);
         this.xGWAccess = builder.xGWAccess;
@@ -51,6 +56,7 @@ public class OpenServiceRequest extends Request {
         this.xGWTimestamp = builder.xGWTimestamp;
         this.xRequestId = builder.xRequestId;
         this.openBenefits = builder.openBenefits;
+        this.tenantName = builder.tenantName;
     }
 
     public static Builder builder() {
@@ -108,6 +114,13 @@ public class OpenServiceRequest extends Request {
         return this.openBenefits;
     }
 
+    /**
+     * @return tenantName
+     */
+    public String getTenantName() {
+        return this.tenantName;
+    }
+
     public static final class Builder extends Request.Builder<OpenServiceRequest, Builder> {
         private String xGWAccess; 
         private String xGWNonce; 
@@ -115,6 +128,7 @@ public class OpenServiceRequest extends Request {
         private String xGWTimestamp; 
         private String xRequestId; 
         private Boolean openBenefits; 
+        private String tenantName; 
 
         private Builder() {
             super();
@@ -128,10 +142,11 @@ public class OpenServiceRequest extends Request {
             this.xGWTimestamp = request.xGWTimestamp;
             this.xRequestId = request.xRequestId;
             this.openBenefits = request.openBenefits;
+            this.tenantName = request.tenantName;
         } 
 
         /**
-         * <p>The access key used for legacy tenant signatures. Omit this parameter during staging self-service activation and probing.</p>
+         * <p>The access AK used for legacy tenant signatures. Omit this header during pre-release self-service activation and probing.</p>
          * 
          * <strong>example:</strong>
          * <p>your-gateway-access-key</p>
@@ -143,7 +158,7 @@ public class OpenServiceRequest extends Request {
         }
 
         /**
-         * <p>The random string used for legacy tenant signatures. Regenerate it for each request. Omit this parameter during staging self-service activation and probing.</p>
+         * <p>The request random string used for legacy tenant signatures, regenerated for each request. Omit this header during pre-release self-service activation and probing.</p>
          * 
          * <strong>example:</strong>
          * <p>cbe5a839-2a4e-4992-a621-10f1ba894cd8</p>
@@ -155,7 +170,7 @@ public class OpenServiceRequest extends Request {
         }
 
         /**
-         * <p>The HMAC-SHA256 signature used for legacy tenant signatures, which is a 64-character lowercase hexadecimal string. Omit this parameter during staging self-service activation and probing.</p>
+         * <p>The HMAC-SHA256 signature used for legacy tenant signatures, represented as a 64-character lowercase hexadecimal string. Omit this header during pre-release self-service activation and probing.</p>
          * 
          * <strong>example:</strong>
          * <p>0000000000000000000000000000000000000000000000000000000000000000</p>
@@ -167,7 +182,7 @@ public class OpenServiceRequest extends Request {
         }
 
         /**
-         * <p>The UNIX millisecond timestamp used for legacy tenant signatures. Omit this parameter during staging self-service activation and probing.</p>
+         * <p>The UNIX timestamp in milliseconds used for legacy tenant signatures. Omit this header during pre-release self-service activation and probing.</p>
          * 
          * <strong>example:</strong>
          * <p>1800000000000</p>
@@ -179,7 +194,7 @@ public class OpenServiceRequest extends Request {
         }
 
         /**
-         * <p>The required customer request correlation ID. Exactly one ID is allowed, matching the pattern <code>[A-Za-z0-9._:-]{1,128}</code>. The <code>gw-ingress-</code> reserved prefix cannot be used. This ID is only used to correlate the current call and is not an order ID or idempotency token.</p>
+         * <p>The required customer request correlation ID. Exactly one value is allowed, matching <code>[A-Za-z0-9._:-]{1,128}</code>. The server-reserved prefix <code>gw-ingress-</code> cannot be used. It is used only to correlate this call, and is not an order ID or an idempotency token.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -192,7 +207,7 @@ public class OpenServiceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to activate the service. This is a required JSON boolean value with no default value. Set to <code>false</code> to validate the API, authentication, identity, and request parameters only. A successful validation returns <code>TEST_OK</code> without actual activation. Set to <code>true</code> to initiate service activation. If <code>OPENING</code> is returned, the activation is still in progress. Repeatedly sending <code>true</code> still triggers an activation operation and is not a read-only status query. String values such as <code>true</code> or <code>false</code> are invalid.</p>
+         * <p>Specifies whether to actually activate the service. This is a required JSON Boolean value with no default value. <code>false</code> only verifies the interface, authentication, identity, and request parameters, and returns <code>TEST_OK</code> upon success without actual activation. <code>true</code> initiates service activation; if <code>OPENING</code> is returned, it is still being processed. Repeatedly sending <code>true</code> is still an activation operation, not a read-only status query. The strings <code>&quot;true&quot;</code> and <code>&quot;false&quot;</code> are invalid.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -201,6 +216,18 @@ public class OpenServiceRequest extends Request {
         public Builder openBenefits(Boolean openBenefits) {
             this.putBodyParameter("openBenefits", openBenefits);
             this.openBenefits = openBenefits;
+            return this;
+        }
+
+        /**
+         * <p>The tenant name displayed in the management console during the initial self-service activation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Sample Technology</p>
+         */
+        public Builder tenantName(String tenantName) {
+            this.putBodyParameter("tenantName", tenantName);
+            this.tenantName = tenantName;
             return this;
         }
 
