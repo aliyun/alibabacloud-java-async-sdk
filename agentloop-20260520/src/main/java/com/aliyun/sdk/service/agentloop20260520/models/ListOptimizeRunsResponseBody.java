@@ -147,7 +147,7 @@ public class ListOptimizeRunsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total count.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -479,7 +479,7 @@ public class ListOptimizeRunsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution summary and finite-state information. Complete result references, frozen outputs, and publish receipts can be obtained by calling GetOptimizeRun.</p>
+             * <p>The execution summary and finite-state information. Full result references, frozen outputs, and publish receipts are retrieved by calling GetOptimizeRun.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -578,7 +578,7 @@ public class ListOptimizeRunsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of analysis trajectories.</p>
+             * <p>The number of analyzed trajectories.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -600,7 +600,7 @@ public class ListOptimizeRunsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task type snapshot.</p>
+             * <p>The snapshot of the task type.</p>
              * 
              * <strong>example:</strong>
              * <p>EfficiencyAnalysis</p>

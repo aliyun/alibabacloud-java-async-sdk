@@ -44,6 +44,9 @@ public class GetDatasetResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("schema")
     private java.util.Map<String, IndexKey> schema;
 
+    @com.aliyun.core.annotation.NameInMap("ttlDays")
+    private Integer ttlDays;
+
     @com.aliyun.core.annotation.NameInMap("updateTime")
     private String updateTime;
 
@@ -57,6 +60,7 @@ public class GetDatasetResponseBody extends TeaModel {
         this.regionId = builder.regionId;
         this.requestId = builder.requestId;
         this.schema = builder.schema;
+        this.ttlDays = builder.ttlDays;
         this.updateTime = builder.updateTime;
     }
 
@@ -136,6 +140,13 @@ public class GetDatasetResponseBody extends TeaModel {
     }
 
     /**
+     * @return ttlDays
+     */
+    public Integer getTtlDays() {
+        return this.ttlDays;
+    }
+
+    /**
      * @return updateTime
      */
     public String getUpdateTime() {
@@ -152,6 +163,7 @@ public class GetDatasetResponseBody extends TeaModel {
         private String regionId; 
         private String requestId; 
         private java.util.Map<String, IndexKey> schema; 
+        private Integer ttlDays; 
         private String updateTime; 
 
         private Builder() {
@@ -167,6 +179,7 @@ public class GetDatasetResponseBody extends TeaModel {
             this.regionId = model.regionId;
             this.requestId = model.requestId;
             this.schema = model.schema;
+            this.ttlDays = model.ttlDays;
             this.updateTime = model.updateTime;
         } 
 
@@ -182,7 +195,7 @@ public class GetDatasetResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the resource was created, in RFC 3339 format.</p>
+         * <p>The time when the resource was created in RFC 3339 format.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
          * 
          * <strong>example:</strong>
@@ -251,7 +264,7 @@ public class GetDatasetResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>D17DE39E-6C62-50E3-9EB7-FDE41BB0D43D</p>
@@ -285,7 +298,18 @@ public class GetDatasetResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the resource was last updated, in RFC 3339 format.</p>
+         * <p>The data retention period in days.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>7</p>
+         */
+        public Builder ttlDays(Integer ttlDays) {
+            this.ttlDays = ttlDays;
+            return this;
+        }
+
+        /**
+         * <p>The time when the resource was last updated in RFC 3339 format.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
          * 
          * <strong>example:</strong>

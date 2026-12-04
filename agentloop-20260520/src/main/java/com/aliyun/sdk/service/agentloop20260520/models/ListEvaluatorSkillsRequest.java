@@ -117,7 +117,7 @@ public class ListEvaluatorSkillsRequest extends Request {
         } 
 
         /**
-         * <p>The evaluator name.</p>
+         * <p>The name of the evaluator.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,7 +130,7 @@ public class ListEvaluatorSkillsRequest extends Request {
         }
 
         /**
-         * <p>The AgentSpace name.</p>
+         * <p>The name of the AgentSpace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -143,7 +143,7 @@ public class ListEvaluatorSkillsRequest extends Request {
         }
 
         /**
-         * <p>The custom evaluator version for which to query the list of skills. If omitted, the latestVersion of the evaluator is used.</p>
+         * <p>The version number of the custom evaluator for which to query the skill list. If omitted, the latestVersion of the evaluator is used.</p>
          * 
          * <strong>example:</strong>
          * <p>v2</p>
@@ -155,7 +155,7 @@ public class ListEvaluatorSkillsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of results per page.</p>
+         * <p>The maximum number of items per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

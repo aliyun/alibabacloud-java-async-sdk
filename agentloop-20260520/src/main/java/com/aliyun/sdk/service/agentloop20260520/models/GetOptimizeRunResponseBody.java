@@ -373,7 +373,7 @@ public class GetOptimizeRunResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the execution instance.</p>
+         * <p>The execution instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>or-20260812-0001</p>
@@ -384,7 +384,7 @@ public class GetOptimizeRunResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the optimization task.</p>
+         * <p>The optimization task name.</p>
          * 
          * <strong>example:</strong>
          * <p>efficiency-analysis</p>
@@ -414,7 +414,7 @@ public class GetOptimizeRunResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The initial start time.</p>
+         * <p>The first start time.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-12T10:00:01Z</p>
@@ -436,7 +436,7 @@ public class GetOptimizeRunResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of analysis trajectories.</p>
+         * <p>The number of analyzed trajectories.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -469,7 +469,7 @@ public class GetOptimizeRunResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The end time of the analysis window, in UNIX seconds.</p>
+         * <p>The end time of the analysis window in UNIX seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1786432690000</p>
@@ -480,7 +480,7 @@ public class GetOptimizeRunResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The start time of the analysis window, in UNIX seconds.</p>
+         * <p>The start time of the analysis window in UNIX seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1786432688000</p>

@@ -175,7 +175,7 @@ public class CreateEvaluatorSkillRequest extends Request {
         } 
 
         /**
-         * <p>The name of the evaluator.</p>
+         * <p>The evaluator name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -188,7 +188,7 @@ public class CreateEvaluatorSkillRequest extends Request {
         }
 
         /**
-         * <p>The name of the AgentSpace.</p>
+         * <p>The AgentSpace name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -201,10 +201,10 @@ public class CreateEvaluatorSkillRequest extends Request {
         }
 
         /**
-         * <p>The description of the skill.</p>
+         * <p>The skill description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Read trace context to assist evaluation</p>
+         * <p>Reads trace context to assist evaluation</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("description", description);
@@ -216,7 +216,7 @@ public class CreateEvaluatorSkillRequest extends Request {
          * <p>The display name of the skill.</p>
          * 
          * <strong>example:</strong>
-         * <p>Read Trace Context</p>
+         * <p>Trace Context Loader</p>
          */
         public Builder displayName(String displayName) {
             this.putBodyParameter("displayName", displayName);
@@ -237,7 +237,7 @@ public class CreateEvaluatorSkillRequest extends Request {
         }
 
         /**
-         * <p>The target evaluator version number for creating the skill. If omitted, the latestVersion of the evaluator is used.</p>
+         * <p>The target evaluator version for creating the skill. If omitted, the latestVersion of the evaluator is used.</p>
          * 
          * <strong>example:</strong>
          * <p>v2</p>
@@ -262,7 +262,7 @@ public class CreateEvaluatorSkillRequest extends Request {
         }
 
         /**
-         * <p>The name of the skill.</p>
+         * <p>The skill name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -361,7 +361,7 @@ public class CreateEvaluatorSkillRequest extends Request {
             } 
 
             /**
-             * <p>The content of the skill file.</p>
+             * <p>The skill file content.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -373,7 +373,7 @@ public class CreateEvaluatorSkillRequest extends Request {
             }
 
             /**
-             * <p>The name of the skill file.</p>
+             * <p>The skill file name.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -385,7 +385,7 @@ public class CreateEvaluatorSkillRequest extends Request {
             }
 
             /**
-             * <p>The remark of the file.</p>
+             * <p>The file remark.</p>
              * 
              * <strong>example:</strong>
              * <p>Main skill description</p>

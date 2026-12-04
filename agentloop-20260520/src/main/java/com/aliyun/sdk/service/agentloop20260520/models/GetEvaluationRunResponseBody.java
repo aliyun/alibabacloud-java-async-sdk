@@ -249,7 +249,7 @@ public class GetEvaluationRunResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The creation time. The value is a UNIX timestamp in seconds.</p>
+         * <p>The creation time, specified as a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1782816000</p>
@@ -260,7 +260,7 @@ public class GetEvaluationRunResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The end time of the run data window. The value is a UNIX timestamp in seconds.</p>
+         * <p>The end time of the data window for the run, specified as a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1782902400</p>
@@ -271,7 +271,7 @@ public class GetEvaluationRunResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The start time of the run data window. The value is a UNIX timestamp in seconds.</p>
+         * <p>The start time of the data window for the run, specified as a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1782816000</p>
@@ -282,7 +282,7 @@ public class GetEvaluationRunResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The progress list by evaluator dimension.</p>
+         * <p>The progress list for each evaluator.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;evaluatorName&quot;:&quot;Builtin.agent_task_completion&quot;,&quot;totalCount&quot;:100,&quot;successCount&quot;:96,&quot;failedCount&quot;:4}]</p>
@@ -293,7 +293,7 @@ public class GetEvaluationRunResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The snapshot of the evaluator configuration when the run is created. The value is a JSON string.</p>
+         * <p>The snapshot of the evaluator configuration when the run was created. The value is a JSON string.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;evaluatorRef&quot;:&quot;Builtin.agent_task_completion&quot;}]</p>
@@ -315,7 +315,7 @@ public class GetEvaluationRunResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The snapshot of the evaluator quality scores and coverage for the current run. This field is empty if the feature is not enabled.</p>
+         * <p>The snapshot of evaluator quality scores and coverage for the current run. This field is empty if the feature is not enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -326,7 +326,7 @@ public class GetEvaluationRunResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>3FE4CD1E-FF41-56BE-B590-7A021D9C1524</p>
@@ -337,7 +337,7 @@ public class GetEvaluationRunResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the run.</p>
+         * <p>The run ID.</p>
          * 
          * <strong>example:</strong>
          * <p>eval-run-4fd47f3d7e684e15b1d3d178c6a5b81a</p>
@@ -348,7 +348,7 @@ public class GetEvaluationRunResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the run.</p>
+         * <p>The run name.</p>
          * 
          * <strong>example:</strong>
          * <p>trace_task_completion_eval-backfill</p>
@@ -359,7 +359,7 @@ public class GetEvaluationRunResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of the run.</p>
+         * <p>The run type.</p>
          * 
          * <strong>example:</strong>
          * <p>backfill</p>
@@ -370,7 +370,7 @@ public class GetEvaluationRunResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status of the run.</p>
+         * <p>The run status.</p>
          * 
          * <strong>example:</strong>
          * <p>Running</p>
@@ -392,7 +392,7 @@ public class GetEvaluationRunResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the evaluation task.</p>
+         * <p>The evaluation task ID.</p>
          * 
          * <strong>example:</strong>
          * <p>eval-task-8b36f2e2b1f94f9c91ce7a4b0f6d9c25</p>
@@ -403,7 +403,7 @@ public class GetEvaluationRunResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of evaluated items.</p>
+         * <p>The total number of evaluation items.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -414,7 +414,7 @@ public class GetEvaluationRunResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The update time. The value is a UNIX timestamp in seconds.</p>
+         * <p>The update time, specified as a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1782816600</p>
@@ -509,7 +509,7 @@ public class GetEvaluationRunResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the evaluator.</p>
+             * <p>The evaluator name.</p>
              * 
              * <strong>example:</strong>
              * <p>Builtin.agent_task_completion</p>

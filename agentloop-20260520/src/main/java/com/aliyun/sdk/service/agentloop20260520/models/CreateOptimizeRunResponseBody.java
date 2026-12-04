@@ -80,7 +80,7 @@ public class CreateOptimizeRunResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the created run. You can call the GetOptimizeRun operation to query the subsequent status.</p>
+         * <p>The details of the created run. You can call GetOptimizeRun to query the subsequent status.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;optimizeRunId&quot;:&quot;opr-20261014&quot;,&quot;status&quot;:&quot;Pending&quot;}</p>

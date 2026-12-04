@@ -73,7 +73,7 @@ public class GetOptimizeTaskRequest extends Request {
         } 
 
         /**
-         * <p>The AgentSpace name.</p>
+         * <p>The name of the AgentSpace.</p>
          * 
          * <strong>example:</strong>
          * <p>my-agent-space</p>

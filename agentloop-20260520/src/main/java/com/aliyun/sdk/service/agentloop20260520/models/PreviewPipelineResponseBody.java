@@ -80,7 +80,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>data is a collection of sample rows (maps in an array) and contains only the first N rows (up to 5 rows by default). It does not reflect the complete write plan.</p>
+         * <p>The <code>data</code> field is a collection of sample rows (maps in an array) and contains only the first N rows (up to 5 rows by default). It does not reflect the complete write plan.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;status&quot;:&quot;200&quot;,&quot;method&quot;:&quot;POST&quot;}]</p>
@@ -99,7 +99,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID, which is used to locate the request during troubleshooting.</p>
+         * <p>The request ID used to locate the request during troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M</p>
@@ -402,7 +402,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The Search Processing Language (SPL) statement for aggregation analysis.</p>
+             * <p>The SPL statement for aggregation analysis.</p>
              * 
              * <strong>example:</strong>
              * <ul>
@@ -415,7 +415,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>meta.columnTypes provides a mapping from column names to data types, such as string, long, double, and json.</p>
+             * <p>The <code>meta.columnTypes</code> field provides a mapping from column names to data types, such as string, long, double, and json.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;long&quot;,&quot;string&quot;]</p>
@@ -426,7 +426,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of matched log entries. For Object Storage Service (OSS) sources, the actual number of sample rows is returned.</p>
+             * <p>The number of matched log entries. For OSS sources, the actual number of sample rows is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -514,7 +514,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of returned result rows.</p>
+             * <p>The maximum number of rows returned in the result.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -558,7 +558,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Simple Log Service (SLS) query progress. A value of Complete indicates that the query is completed.</p>
+             * <p>The SLS query progress. A value of Complete indicates that the query is completed.</p>
              * 
              * <strong>example:</strong>
              * <p>Complete</p>
@@ -580,7 +580,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The dataset schema of the final pipeline output. The key is the field name, and the type in the value supports text, long, double, and json. The field order is subject to keys.</p>
+             * <p>The final output dataset schema of the pipeline. The keys are field names, and the type in the values supports text, long, double, and json. The field order is subject to keys.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;status&quot;:{&quot;type&quot;:&quot;long&quot;}}</p>

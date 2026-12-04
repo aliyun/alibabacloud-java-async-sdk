@@ -115,7 +115,7 @@ public class DeleteEvaluatorRequest extends Request {
         }
 
         /**
-         * <p>The version to delete. If this parameter is not specified, the entire evaluator is deleted.</p>
+         * <p>Specifies the version to delete. If this parameter is not specified, the entire evaluator is deleted.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>

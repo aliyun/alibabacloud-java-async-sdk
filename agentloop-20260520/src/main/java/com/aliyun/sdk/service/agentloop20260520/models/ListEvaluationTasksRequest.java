@@ -157,7 +157,7 @@ public class ListEvaluationTasksRequest extends Request {
         } 
 
         /**
-         * <p>The name of the AgentSpace.</p>
+         * <p>The AgentSpace name.</p>
          * 
          * <strong>example:</strong>
          * <p>prod-agentspace</p>
@@ -193,7 +193,7 @@ public class ListEvaluationTasksRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return per page. The default value is 20, and the maximum value is 100.</p>
+         * <p>The number of entries to return per page. The backend default is 20, and the maximum is 100.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -229,7 +229,7 @@ public class ListEvaluationTasksRequest extends Request {
         }
 
         /**
-         * <p>The mode of the evaluation task. If not specified, the backend defaults to batch.</p>
+         * <p>The evaluation task mode. If not specified, the backend defaults to batch.</p>
          * 
          * <strong>example:</strong>
          * <p>batch</p>

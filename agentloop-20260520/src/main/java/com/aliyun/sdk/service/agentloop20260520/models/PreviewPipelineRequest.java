@@ -127,7 +127,7 @@ public class PreviewPipelineRequest extends Request {
         }
 
         /**
-         * <p>The start time of the preview data window, in Unix seconds. For OSS sources, the preview is based on objects or episodes, and the time window is ignored.</p>
+         * <p>The start time of the preview data window, in UNIX seconds. For OSS sources, the preview is based on objects or episodes, and the time window is ignored.</p>
          * 
          * <strong>example:</strong>
          * <p>1735660800</p>
@@ -151,7 +151,7 @@ public class PreviewPipelineRequest extends Request {
         }
 
         /**
-         * <p>The pipeline data source.</p>
+         * <p>The data source of the pipeline.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;type&quot;:&quot;logstore&quot;,&quot;logstore&quot;:{&quot;project&quot;:&quot;my-sls-project&quot;,&quot;logstore&quot;:&quot;agent-logs&quot;},&quot;inputFields&quot;:[{&quot;name&quot;:&quot;question&quot;,&quot;type&quot;:&quot;text&quot;}]}</p>
@@ -163,7 +163,7 @@ public class PreviewPipelineRequest extends Request {
         }
 
         /**
-         * <p>The end time of the preview data window, in Unix seconds. For OSS sources, the preview is based on objects or episodes, and the time window is ignored.</p>
+         * <p>The end time of the preview data window, in UNIX seconds. For OSS sources, the preview is based on objects or episodes, and the time window is ignored.</p>
          * 
          * <strong>example:</strong>
          * <p>1735747200</p>
@@ -247,7 +247,7 @@ public class PreviewPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The node ID.</p>
+             * <p>The ID of the node.</p>
              * 
              * <strong>example:</strong>
              * <p>node-1</p>
@@ -258,7 +258,7 @@ public class PreviewPipelineRequest extends Request {
             }
 
             /**
-             * <p>The node parameters. This is a key-value structure that varies depending on the node type.</p>
+             * <p>The parameters of the node. This is a key-value structure that varies based on the node type.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;ID&quot;:&quot;ID&quot;}</p>
@@ -269,7 +269,7 @@ public class PreviewPipelineRequest extends Request {
             }
 
             /**
-             * <p>The node type.</p>
+             * <p>The type of the node.</p>
              * 
              * <strong>example:</strong>
              * <p>transform</p>
@@ -326,7 +326,7 @@ public class PreviewPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The node list. For non-OSS sources, you must pass a non-empty array. For LeRobot sources, you can pass an empty array to preview directly. For MCAP sources, you must pass an empty array.</p>
+             * <p>The list of nodes. For non-OSS sources, you must pass a non-empty array. For LeRobot sources, you can pass an empty array to preview directly. For MCAP sources, you must pass an empty array.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;id&quot;:&quot;select-fields&quot;,&quot;type&quot;:&quot;project&quot;,&quot;parameters&quot;:{}}]</p>
@@ -409,7 +409,7 @@ public class PreviewPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The name of the source Dataset.</p>
+             * <p>The name of the source dataset.</p>
              * 
              * <strong>example:</strong>
              * <p>my-dataset</p>
@@ -420,7 +420,7 @@ public class PreviewPipelineRequest extends Request {
             }
 
             /**
-             * <p>The data filter condition for the Dataset.</p>
+             * <p>The data filter condition for the dataset.</p>
              * 
              * <strong>example:</strong>
              * <p>status = &quot;pending&quot;</p>
@@ -431,7 +431,7 @@ public class PreviewPipelineRequest extends Request {
             }
 
             /**
-             * <p>The version of the source Dataset.</p>
+             * <p>The version of the source dataset.</p>
              * 
              * <strong>example:</strong>
              * <p>v1</p>
@@ -501,7 +501,7 @@ public class PreviewPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The field name.</p>
+             * <p>The name of the field.</p>
              * 
              * <strong>example:</strong>
              * <p>question</p>
@@ -512,7 +512,7 @@ public class PreviewPipelineRequest extends Request {
             }
 
             /**
-             * <p>The field type. Valid values: text, long, double, and json.</p>
+             * <p>The type of the field. Valid values: text, long, double, and json.</p>
              * 
              * <strong>example:</strong>
              * <p>text</p>
@@ -689,7 +689,7 @@ public class PreviewPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The enrichment column list. This parameter is retained for compatibility. The current implementation outputs a fixed single column <code>agent_trajectory</code>, and this parameter no longer affects the output.</p>
+             * <p>The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a single fixed column agent_trajectory, and this parameter no longer affects the output.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;input&quot;,&quot;output&quot;,&quot;session_id&quot;]</p>
@@ -757,7 +757,7 @@ public class PreviewPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The trajectory enrichment configuration. It mounts trajectory data into the cleaning result by <code>trace_id</code>. When writing to a dataset, it uses the fixed column <code>agent_trajectory</code> to carry the data, where the column value is the trajectory JSON content.</p>
+             * <p>The trajectory enrichment configuration. It mounts trajectory data into the cleaning result by trace_id. When writing to a dataset, it uses the fixed column agent_trajectory to store the trajectory JSON content.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;enabled&quot;:true,&quot;columns&quot;:[&quot;input&quot;,&quot;output&quot;]}</p>
@@ -879,7 +879,7 @@ public class PreviewPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The Dataset datasource config under the current AgentSpace.</p>
+             * <p>The Dataset datasource config in the current AgentSpace.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;dataset&quot;:&quot;my-dataset&quot;,&quot;filter&quot;:&quot;status = &quot;pending&quot;&quot;}</p>
@@ -890,7 +890,7 @@ public class PreviewPipelineRequest extends Request {
             }
 
             /**
-             * <p>The input fields and field types. For OSS sources, the server derives input fields from metadata. Omit <code>source.inputFields</code>.</p>
+             * <p>The input fields and field types. For OSS sources, the server derives the input fields from the metadata. Omit source.inputFields.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;name&quot;:&quot;question&quot;,&quot;type&quot;:&quot;text&quot;}]</p>
@@ -912,7 +912,7 @@ public class PreviewPipelineRequest extends Request {
             }
 
             /**
-             * <p>The OSS data source configuration. When <code>source.type</code> is <code>oss</code>, <code>format</code>, <code>region</code>, <code>roleArn</code>, and <code>uri</code> in <code>source.oss</code> are required. <code>formatOptions</code> can be omitted or passed as an empty object <code>{}</code>. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.</p>
+             * <p>The OSS data source configuration. When source.type is set to oss, format, region, roleArn, and uri in source.oss are required. You can omit formatOptions or pass an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;format&quot;:&quot;lerobot&quot;,&quot;region&quot;:&quot;cn-beijing&quot;,&quot;roleArn&quot;:&quot;acs:ram::1234567890123456:role/oss-reader&quot;,&quot;uri&quot;:&quot;oss://example-bucket/robot-datasets/example/&quot;}</p>
@@ -923,7 +923,7 @@ public class PreviewPipelineRequest extends Request {
             }
 
             /**
-             * <p>The trajectory data configuration. This parameter is optional and takes effect when <code>type</code> is <code>trace</code>. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it by feature.</p>
+             * <p>The trajectory data configuration. This parameter is optional and takes effect only when type is set to trace. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it by feature.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;enrich&quot;:{&quot;enabled&quot;:true,&quot;columns&quot;:[&quot;input&quot;,&quot;output&quot;]}}</p>
@@ -934,7 +934,7 @@ public class PreviewPipelineRequest extends Request {
             }
 
             /**
-             * <p>The data source type. Valid values: <code>logstore</code>, <code>dataset</code>, <code>trace</code>, and <code>oss</code>. <code>trace</code> indicates the trajectory signal-driven processing mode. If <code>oss</code> is selected, specify <code>source.oss</code>.</p>
+             * <p>The type of the data source. Valid values: logstore, dataset, trace, and oss. trace indicates the trajectory signal-driven processing mode. If you select oss, specify source.oss.</p>
              * 
              * <strong>example:</strong>
              * <p>oss</p>

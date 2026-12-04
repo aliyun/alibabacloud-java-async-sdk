@@ -476,7 +476,7 @@ public class GetPipelineRunResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The inline run results. This field is returned only when output.inline is set to true during triggering.</p>
+         * <p>The inline run results. This field is returned only when output.inline is set to true during the trigger.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;outputRows&quot;: 100, &quot;summary&quot;: &quot;processed 100 rows, 92 matched&quot;, &quot;passed&quot;: true}</p>
@@ -532,7 +532,7 @@ public class GetPipelineRunResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The frozen task version number.</p>
+         * <p>The frozen node version number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -962,7 +962,7 @@ public class GetPipelineRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the node is routed to the downstream stage.</p>
+             * <p>Indicates whether the node has been routed to the downstream stage.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1699,7 +1699,7 @@ public class GetPipelineRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The completion event ID.</p>
+             * <p>The completion event identifier.</p>
              * 
              * <strong>example:</strong>
              * <p>evt-001</p>

@@ -99,7 +99,7 @@ public class PausePipelineRequest extends Request {
         }
 
         /**
-         * <p>The name of the pipeline to pause.</p>
+         * <p>The name of the pipeline to be paused.</p>
          * 
          * <strong>example:</strong>
          * <p>my-pipeline</p>

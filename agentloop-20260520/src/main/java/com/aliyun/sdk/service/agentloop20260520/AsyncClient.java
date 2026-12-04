@@ -81,8 +81,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Calls the CreateEvaluationTask operation to create an evaluation task under a specified AgentSpace. The server validates AgentSpace permissions, initializes evaluation result storage, checks task name uniqueness, and asynchronously creates and executes an EvaluationRun based on <code>taskMode</code> and <code>runStrategies</code>.
-     * This operation is applicable to running built-in or custom evaluators on Trace, Dataset, or SLS Log data. It supports two execution strategies: historical backfill and continuous evaluation.</p>
+     * <p>Calls CreateEvaluationTask to create an evaluation task in a specified AgentSpace. The server verifies AgentSpace permissions, initializes evaluation result storage, checks the uniqueness of the task name, and asynchronously creates and executes an EvaluationRun based on taskMode and runStrategies.
+     * This operation is applicable for running built-in or custom evaluators on Trace, Dataset, or SLS Log data. It supports two execution strategies: historical backfill and continuous evaluation.</p>
      * 
      * @param request the request parameters of CreateEvaluationTask  CreateEvaluationTaskRequest
      * @return CreateEvaluationTaskResponse
@@ -297,7 +297,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>If the version parameter is not specified, this operation queries the current dataset. If an existing version number is specified, this operation queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</p>
+     * <p>If the version parameter is not specified, this operation queries the current dataset. If an existing version number is provided, it queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</p>
      * 
      * @param request the request parameters of GetDataset  GetDatasetRequest
      * @return GetDatasetResponse
@@ -366,10 +366,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Calls GetPipelineRun to query the details of a single pipeline run, including the data window, execution status, retry information, run statistics, and fault information.</p>
+     * <p>Invoke GetPipelineRun to query the details of a single pipeline run, including the data window, execute status, retry information, run statistics, and error message of the fault.</p>
      * <ul>
      * <li>For OSS imports, use <code>status</code> to query the run status, and use <code>work_total</code>, <code>work_success</code>, <code>work_failed</code>, and <code>work_skipped</code> under <code>stats</code> to view the processed row counts and results.</li>
-     * <li>If an import fails, check <code>errorCode</code> and <code>errorMessage</code>. The <code>errorMessage</code> can contain the package path or object path, the cause, and up to three failure examples. When only package-level failures occur, <code>work_failed</code> may still be 0.</li>
+     * <li>When an import fails, check <code>errorCode</code> and <code>errorMessage</code>. The <code>errorMessage</code> can contain the package path or object path, the cause, and up to three failure examples. In the case of package-level failures only, <code>work_failed</code> can still be 0.</li>
      * </ul>
      * 
      * @param request the request parameters of GetPipelineRun  GetPipelineRunRequest
@@ -412,7 +412,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can filter datasets by the datasetName substring and labels. The results prioritize favorited datasets and are sorted in descending order of creation time. Do not pass nextToken in the first request. For subsequent requests, use the nextToken returned in the response and keep the filter conditions and page size consistent. Pagination ends when an empty token is returned.</p>
+     * <p>You can filter datasets by a substring of the dataset name and by labels. The results prioritize favorited datasets and are sorted in descending order of creation time. Do not pass nextToken in the first request. For subsequent requests, use the nextToken returned in the response and keep the filter conditions and page size consistent. Pagination ends when an empty token is returned.</p>
      * 
      * @param request the request parameters of ListDatasets  ListDatasetsRequest
      * @return ListDatasetsResponse
@@ -475,7 +475,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Calls ListPipelineRuns to query the pipeline run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.</p>
+     * <p>Calls the ListPipelineRuns operation to query the pipeline run history. You can filter the results by status, trigger type, and time range, and use cursor-based pagination.</p>
      * 
      * @param request the request parameters of ListPipelineRuns  ListPipelineRunsRequest
      * @return ListPipelineRunsResponse
@@ -484,7 +484,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Calls the ListPipelines operation to query a list of pipelines. You can filter pipelines by name, schedule type, and schedule status, and use cursor-based pagination.</p>
+     * <p>Calls ListPipelines to query a list of pipelines. You can filter the results by name, schedule type, and schedule status, and use cursor-based pagination.</p>
      * 
      * @param request the request parameters of ListPipelines  ListPipelinesRequest
      * @return ListPipelinesResponse
@@ -507,11 +507,11 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li><code>agentSpace</code> must be an AgentSpace created under the current account.</li>
-     * <li><code>source.type</code> supports <code>logstore</code>, <code>dataset</code>, <code>trace</code>, and <code>oss</code>. If <code>logstore</code> is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</li>
-     * <li>If <code>oss</code> is selected, configure <code>source.oss</code> and omit <code>source.inputFields</code>. The server derives the schema from the source. For LeRobot, you can pass <code>pipeline.nodes: []</code> to preview directly. For MCAP, you must pass an empty array. OSS preview ignores <code>fromTime</code> and <code>toTime</code>.</li>
-     * <li>For other sources, you must pass a non-empty <code>pipeline.nodes</code> array and provide Unix timestamps in seconds for <code>fromTime</code> and <code>toTime</code>, where <code>fromTime</code> must be less than <code>toTime</code>.</li>
-     * <li>The preview returns up to 5 samples and filters internal fields of the data source. For OSS, up to 5 candidates are tried per batch. Candidates that fail or are filtered by the processing chain also count towards the limit. If the sample is empty but the schema can be derived, <code>meta.schema</code> is still returned.</li>
+     * <li>agentSpace must be an AgentSpace created under the current account.</li>
+     * <li>source.type supports logstore, dataset, trace, and oss. If you select logstore, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</li>
+     * <li>If you select oss, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass an empty array for pipeline.nodes to preview directly. For MCAP, you must pass an empty array. OSS previews ignore fromTime and toTime.</li>
+     * <li>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. The fromTime must be earlier than the toTime.</li>
+     * <li>A preview returns up to 5 samples and filters out internal fields of the data source. For OSS, a batch tries up to 5 candidates. Failed candidates or candidates filtered out by the processing chain also count toward the limit. If no samples are returned but the schema can be derived, meta.schema is still returned.</li>
      * </ul>
      * 
      * @param request the request parameters of PreviewPipeline  PreviewPipelineRequest

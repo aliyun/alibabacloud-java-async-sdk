@@ -89,7 +89,7 @@ public class DeleteContextStoreRequest extends Request {
         } 
 
         /**
-         * <p>The name of the AgentSpace. The length must be 2 to 64 characters.</p>
+         * <p>The name of the AgentSpace. The name must be 2 to 64 characters in length.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class DeleteContextStoreRequest extends Request {
         }
 
         /**
-         * <p>The name of the context store to be deleted. The length must be 2 to 64 characters.</p>
+         * <p>The name of the context store to be deleted. The name must be 2 to 64 characters in length.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class DeleteContextStoreRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to simultaneously delete the memory output dataset (memory type). Default value: false.</p>
+         * <p>Specifies whether to simultaneously delete the memory output dataset of the memory type. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

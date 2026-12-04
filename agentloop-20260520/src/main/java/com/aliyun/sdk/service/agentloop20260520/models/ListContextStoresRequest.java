@@ -143,7 +143,7 @@ public class ListContextStoresRequest extends Request {
         }
 
         /**
-         * <p>The name of the context store used to filter results. Exact match is supported. If you do not specify this parameter, no filtering is applied.</p>
+         * <p>The name of the context store to filter by. Exact match is supported. If this parameter is not specified, no filtering is applied.</p>
          * 
          * <strong>example:</strong>
          * <p>my-context-store</p>
@@ -155,7 +155,7 @@ public class ListContextStoresRequest extends Request {
         }
 
         /**
-         * <p>The type of the context store used to filter results, such as experience or memory. If you do not specify this parameter, no filtering is applied.</p>
+         * <p>The type of the context store to filter by, such as experience or memory. If this parameter is not specified, no filtering is applied.</p>
          * 
          * <strong>example:</strong>
          * <p>experience</p>
@@ -167,7 +167,7 @@ public class ListContextStoresRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of context stores to return in the current request. Default value: 20. Maximum value: 100.</p>
+         * <p>The maximum number of context stores to return in this request. Default value: 20. Maximum value: 100.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -191,7 +191,7 @@ public class ListContextStoresRequest extends Request {
         }
 
         /**
-         * <p>The memory data source type used to filter results. Valid values: manual, trajectory, and dataset. If you do not specify this parameter, no filtering is applied.</p>
+         * <p>The memory data source type to filter by, such as manual, trajectory, or dataset. If this parameter is not specified, no filtering is applied.</p>
          * 
          * <strong>example:</strong>
          * <p>trajectory</p>

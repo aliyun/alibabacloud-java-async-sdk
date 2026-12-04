@@ -80,7 +80,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The pagination token. If no next page exists, this value is empty.</p>
+         * <p>The pagination token. An empty value indicates that no next page is available.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJsYXN0SWQiOjEyMH0=</p>
@@ -102,7 +102,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of tag information.</p>
+         * <p>The list of tag resources.</p>
          * 
          * <strong>example:</strong>
          * <p>[{
@@ -235,7 +235,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag value. If this parameter is omitted, the system matches resources that have the specified key. An empty string exactly matches an empty value. Null values are not allowed.</p>
+             * <p>The tag value.</p>
              * 
              * <strong>example:</strong>
              * <p>value1</p>

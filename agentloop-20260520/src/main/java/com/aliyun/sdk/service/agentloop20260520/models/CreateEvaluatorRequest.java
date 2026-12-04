@@ -246,7 +246,7 @@ public class CreateEvaluatorRequest extends Request {
         } 
 
         /**
-         * <p>The name of the AgentSpace.</p>
+         * <p>The AgentSpace name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -271,10 +271,10 @@ public class CreateEvaluatorRequest extends Request {
         }
 
         /**
-         * <p>The evaluator configuration. For LLM or AGENT evaluators, the configuration typically includes prompt, variables, and outputSchema. For CODE evaluators, it typically includes codeType, faasConfig, variables, and parameters.</p>
+         * <p>The evaluator configuration. LLM and AGENT evaluators typically include prompt, variables, and outputSchema. CODE evaluators typically include codeType, faasConfig, variables, and parameters.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;prompt&quot;:&quot;Please evaluate the task completion&quot;,&quot;variables&quot;:[{&quot;name&quot;:&quot;input&quot;}]}</p>
+         * <p>{&quot;prompt&quot;:&quot;Evaluate task completion&quot;,&quot;variables&quot;:[{&quot;name&quot;:&quot;input&quot;}]}</p>
          */
         public Builder config(java.util.Map<String, ?> config) {
             this.putBodyParameter("config", config);
@@ -283,7 +283,7 @@ public class CreateEvaluatorRequest extends Request {
         }
 
         /**
-         * <p>The description of the evaluator. The description can be up to 256 characters in length.</p>
+         * <p>The evaluator description. It can be up to 256 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>Determines whether the agent completes the user task</p>
@@ -295,7 +295,7 @@ public class CreateEvaluatorRequest extends Request {
         }
 
         /**
-         * <p>The display name. The name can be up to 128 characters in length.</p>
+         * <p>The display name. It can be up to 128 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>Trace task completion</p>
@@ -307,7 +307,7 @@ public class CreateEvaluatorRequest extends Request {
         }
 
         /**
-         * <p>The name of the evaluation metric.</p>
+         * <p>The evaluation metric name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -320,7 +320,7 @@ public class CreateEvaluatorRequest extends Request {
         }
 
         /**
-         * <p>The name of the evaluator. The name cannot start with a system-reserved prefix and can be up to 128 characters in length.</p>
+         * <p>The evaluator name. It cannot start with a system-reserved prefix and can be up to 128 characters in length.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -348,7 +348,7 @@ public class CreateEvaluatorRequest extends Request {
          * <p>The list of business skills for the initial version of a standard agent evaluator.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{&quot;skillName&quot;:&quot;fact-check&quot;,&quot;files&quot;:[{&quot;name&quot;:&quot;SKILL.md&quot;,&quot;content&quot;:&quot;---\nname: fact-check\ndescription: Verify the factual basis in the response\n---\nVerify the facts in the response item by item and list the evidence.&quot;}]}]</p>
+         * <p>[{&quot;skillName&quot;:&quot;fact-check&quot;,&quot;files&quot;:[{&quot;name&quot;:&quot;SKILL.md&quot;,&quot;content&quot;:&quot;---\nname: fact-check\ndescription: 核对回答中的事实依据\n---\n逐项核对回答中的事实，并列出依据。&quot;}]}]</p>
          */
         public Builder skills(java.util.List<Skills> skills) {
             this.putBodyParameter("skills", skills);
@@ -369,7 +369,7 @@ public class CreateEvaluatorRequest extends Request {
         }
 
         /**
-         * <p>The type of the evaluator. <code>LLM</code> indicates an inner join model evaluation tool for large language models, <code>AGENT</code> indicates a StarOps digital employee evaluator, and <code>CODE</code> indicates a code evaluator.</p>
+         * <p>The evaluator type. <code>LLM</code> indicates an inner join large model evaluation evaluator, <code>AGENT</code> indicates a StarOps digital employee evaluator, and <code>CODE</code> indicates a code evaluator.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -407,7 +407,7 @@ public class CreateEvaluatorRequest extends Request {
         }
 
         /**
-         * <p>The idempotency token. CloudSpec declares this query parameter, but the backend does not currently perform idempotency checks.</p>
+         * <p>The idempotency token. CloudSpec declares this query parameter, but the backend does not perform idempotency checks.</p>
          * 
          * <strong>example:</strong>
          * <p>a1b2c3d4-1234-5678-90ab-cdef12345678</p>
@@ -492,7 +492,7 @@ public class CreateEvaluatorRequest extends Request {
             }
 
             /**
-             * <p>The path of the file relative to the root directory of the skill.</p>
+             * <p>The path of the file relative to the skill root directory.</p>
              * 
              * <strong>example:</strong>
              * <p>SKILL.md</p>
@@ -637,7 +637,7 @@ public class CreateEvaluatorRequest extends Request {
              * <p>The complete list of files for the skill. The list must include SKILL.md in the root directory.</p>
              * 
              * <strong>example:</strong>
-             * <p>[{&quot;name&quot;:&quot;SKILL.md&quot;,&quot;content&quot;:&quot;---\nname: fact-check\ndescription: Verify the factual basis in the response\n---\nVerify the facts in the response item by item and list the evidence.&quot;}]</p>
+             * <p>[{&quot;name&quot;:&quot;SKILL.md&quot;,&quot;content&quot;:&quot;---\nname: fact-check\ndescription: 核对回答中的事实依据\n---\n逐项核对回答中的事实，并列出依据。&quot;}]</p>
              */
             public Builder files(java.util.List<Files> files) {
                 this.files = files;
@@ -645,7 +645,7 @@ public class CreateEvaluatorRequest extends Request {
             }
 
             /**
-             * <p>The name of the skill. The name must be unique in the list of skills submitted in this request.</p>
+             * <p>The skill name. It must be unique in the submitted skill list.</p>
              * 
              * <strong>example:</strong>
              * <p>fact-check</p>

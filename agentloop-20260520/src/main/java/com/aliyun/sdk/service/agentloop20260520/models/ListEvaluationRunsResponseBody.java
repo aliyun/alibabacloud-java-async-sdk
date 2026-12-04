@@ -117,7 +117,7 @@ public class ListEvaluationRunsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page used in this request.</p>
+         * <p>The maximum number of results per page used in this request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -150,7 +150,7 @@ public class ListEvaluationRunsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of runs that match the filter conditions.</p>
+         * <p>The total number of runs that meet the conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -349,7 +349,7 @@ public class ListEvaluationRunsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The creation time, in seconds-level UNIX timestamp.</p>
+             * <p>The creation time. The value is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1782816000</p>
@@ -360,7 +360,7 @@ public class ListEvaluationRunsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the data window for this run, in seconds-level UNIX timestamp.</p>
+             * <p>The end time of the data window for this run. The value is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1782902400</p>
@@ -371,7 +371,7 @@ public class ListEvaluationRunsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the data window for this run, in seconds-level UNIX timestamp.</p>
+             * <p>The start time of the data window for this run. The value is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1782816000</p>
@@ -382,7 +382,7 @@ public class ListEvaluationRunsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of failed entries.</p>
+             * <p>The number of failed evaluations.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -437,7 +437,7 @@ public class ListEvaluationRunsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of successful entries.</p>
+             * <p>The number of successful evaluations.</p>
              * 
              * <strong>example:</strong>
              * <p>96</p>
@@ -459,7 +459,7 @@ public class ListEvaluationRunsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of evaluation entries.</p>
+             * <p>The total number of evaluations.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -470,7 +470,7 @@ public class ListEvaluationRunsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update time, in seconds-level UNIX timestamp.</p>
+             * <p>The update time. The value is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1782816600</p>

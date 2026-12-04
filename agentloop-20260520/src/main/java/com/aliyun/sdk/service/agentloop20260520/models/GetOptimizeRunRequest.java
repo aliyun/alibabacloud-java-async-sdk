@@ -87,7 +87,7 @@ public class GetOptimizeRunRequest extends Request {
         } 
 
         /**
-         * <p>The name of the AgentSpace.</p>
+         * <p>The AgentSpace name.</p>
          * 
          * <strong>example:</strong>
          * <p>my-agent-space</p>
@@ -99,7 +99,7 @@ public class GetOptimizeRunRequest extends Request {
         }
 
         /**
-         * <p>The name of the optimization task.</p>
+         * <p>The optimization task name.</p>
          * 
          * <strong>example:</strong>
          * <p>efficiency-analysis</p>
@@ -111,7 +111,7 @@ public class GetOptimizeRunRequest extends Request {
         }
 
         /**
-         * <p>The ID of the execution instance.</p>
+         * <p>The execution instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>or-20260812-0001</p>

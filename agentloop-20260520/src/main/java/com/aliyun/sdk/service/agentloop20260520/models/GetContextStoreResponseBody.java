@@ -201,7 +201,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of the context store, such as experience for experience store and memory for memory store.</p>
+         * <p>The type of the context store, such as experience (experience store) or memory (memory store).</p>
          * 
          * <strong>example:</strong>
          * <p>experience</p>
@@ -235,7 +235,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The region ID of the context store.</p>
+         * <p>The ID of the region where the context store is located.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -246,7 +246,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID, which is used to locate the request during troubleshooting.</p>
+         * <p>The request ID used to locate the request during troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M</p>
@@ -257,7 +257,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status of the context store, such as ACTIVE, INITIALIZING, or FAILED.</p>
+         * <p>The status of the context store. Valid values include ACTIVE, INITIALIZING, and FAILED.</p>
          * 
          * <strong>example:</strong>
          * <p>ACTIVE</p>
@@ -351,7 +351,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether to write item events for candidates dropped during recall. Default value: false.</p>
+             * <p>Specifies whether to write item events for dropped candidates during recall. Default value: false.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -362,7 +362,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The recording method for recalled queries. Valid values: raw (plaintext) and hash (HMAC only). Default value: raw.</p>
+             * <p>The method for recording recalled queries. Valid values: raw (plaintext) and hash (HMAC only). Default value: raw.</p>
              * 
              * <strong>example:</strong>
              * <p>raw</p>
@@ -511,7 +511,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the extraction model. Currently, only qwen3.8-flash is supported, and internal platform credentials are used.</p>
+             * <p>The name of the extraction model. Currently, only qwen3.8-flash is supported, which uses internal platform credentials.</p>
              * 
              * <strong>example:</strong>
              * <p>qwen3.8-flash</p>
@@ -657,7 +657,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable deduplication in event mode. Default value: true.</p>
+             * <p>Specifies whether to deduplicate in event mode. Default value: true.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -668,7 +668,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable human edit protection. Default value: true. When enabled, automatic extraction does not overwrite manually modified memories.</p>
+             * <p>Specifies whether to enable manual edit protection. Default value: true. When enabled, automatic extraction does not overwrite manually modified memories.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -679,7 +679,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The merge key for the upsert mode. Valid values: factKey, semantic, and both. Default value: semantic.</p>
+             * <p>The merge key for upsert. Valid values: factKey, semantic, and both. Default value: semantic.</p>
              * 
              * <strong>example:</strong>
              * <p>semantic</p>
@@ -701,7 +701,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The similarity threshold for semantic merging. Valid values: 0 to 1. Default value: 0.4.</p>
+             * <p>The similarity threshold for semantic merge. Valid values: 0 to 1. Default value: 0.4.</p>
              * 
              * <strong>example:</strong>
              * <p>0.4</p>
@@ -712,7 +712,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of days before memories expire. A value of 0 indicates that memories do not expire.</p>
+             * <p>The number of days before the memory expires. A value of 0 indicates that the memory does not expire.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -885,7 +885,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom extraction instruction. This parameter is required when preset is set to custom. The length must be 1 to 8,000 characters.</p>
+             * <p>The custom extraction instructions. This parameter is required when preset is set to custom. The length must be 1 to 8,000 characters.</p>
              * 
              * <strong>example:</strong>
              * <p>Extract only user product preferences</p>
@@ -896,7 +896,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to execute this policy for new input. Default value: true. Disabling the policy does not delete historical memories.</p>
+             * <p>Specifies whether to execute this policy on new input. Default value: true. Disabling the policy does not delete historical memories.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -948,7 +948,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The independent storage rules for this policy. If omitted, the original value is retained. A new policy uses the default value. Repeatedly confirmed memories refresh the validity period by default.</p>
+             * <p>The independent storage rules for this policy. If omitted, the original value is retained. New policies use the default value. The validity period of repeatedly confirmed memories is refreshed by default.</p>
              */
             public Builder storagePolicy(StoragePolicy storagePolicy) {
                 this.storagePolicy = storagePolicy;
@@ -956,7 +956,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The stable ID of the extraction policy. The ID must start with a letter and can contain only letters, digits, underscores, and hyphens. It can be up to 64 characters in length. The ID is unique within the same context library and remains unchanged when the name or instructions are modified.</p>
+             * <p>The stable extraction policy ID. It must start with a letter and contain only letters, digits, underscores, or hyphens, with a maximum length of 64 characters. It is unique within the same context library and remains unchanged when the name or instructions are modified.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1014,7 +1014,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the extraction model. Currently, only qwen3.8-flash is supported, and internal platform credentials are used.</p>
+             * <p>The name of the extraction model. Currently, only qwen3.8-flash is supported, which uses internal platform credentials.</p>
              * 
              * <strong>example:</strong>
              * <p>qwen3.8-flash</p>
@@ -1134,7 +1134,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom extraction instruction. This parameter is required when preset is set to custom. The length must be 1 to 8,000 characters.</p>
+             * <p>The custom extraction instructions. This parameter is required when preset is set to custom. The length must be 1 to 8,000 characters.</p>
              * 
              * <strong>example:</strong>
              * <p>Extract only user product preferences</p>
@@ -1350,7 +1350,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Simple Log Service (SLS) project where both resources are located, which is the project bound to the AgentSpace.</p>
+             * <p>The Simple Log Service (SLS) project where both resources are located. This is the project bound to the AgentSpace.</p>
              * 
              * <strong>example:</strong>
              * <p>agentloop-xxx</p>
@@ -1479,7 +1479,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The schema version.</p>
+             * <p>The version of the schema.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1678,7 +1678,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The target path for writing, such as metadata.customerTier.</p>
+             * <p>The target write path, such as metadata.customerTier.</p>
              * 
              * <strong>example:</strong>
              * <p>metadata.customerTier</p>
@@ -1689,7 +1689,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The usage of the field. Valid values: extraction-input: Participates in extraction. ignore: Ignored.</p>
+             * <p>The usage of the field. Valid values: extraction-input: participates in extraction. ignore: ignored.</p>
              * 
              * <strong>example:</strong>
              * <p>extraction-input</p>
@@ -1829,7 +1829,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The version consumption mode. Valid values: follow: Consumes data incrementally based on __dataset_seq. fixed: Consumes the specified ACTIVE version in full at once.</p>
+             * <p>The version consumption mode. Valid values: follow: consumes data incrementally based on __dataset_seq. fixed: consumes the specified ACTIVE version in full at once.</p>
              * 
              * <strong>example:</strong>
              * <p>follow</p>
@@ -1840,7 +1840,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The starting __dataset_seq for the follow mode.</p>
+             * <p>The starting __dataset_seq in follow mode.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -1851,7 +1851,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Dataset version specified for the fixed mode.</p>
+             * <p>The Dataset version specified in fixed mode.</p>
              * 
              * <strong>example:</strong>
              * <p>v3</p>
@@ -1992,7 +1992,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The row filter condition.</p>
+             * <p>The row filter conditions.</p>
              */
             public Builder filter(Filter filter) {
                 this.filter = filter;
@@ -2011,7 +2011,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The row schema contract of the Dataset. The value is fixed to MemorySourceV1 in the current phase.</p>
+             * <p>The row schema contract of the Dataset. Currently, this value is fixed as MemorySourceV1.</p>
              * 
              * <strong>example:</strong>
              * <p>MemorySourceV1</p>
@@ -2139,7 +2139,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to exclude degraded trajectories. Default value: false, which indicates that degraded trajectories are included.</p>
+             * <p>Specifies whether to exclude degraded trajectories. The default value is false, which means degraded trajectories are included.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -2290,7 +2290,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The JSONPath of runId. By default, this field is not mapped to prevent memory isolation by a single trajectory.</p>
+             * <p>The JSONPath of runId. By default, this field is not mapped to avoid isolating memory by a single trajectory.</p>
              * 
              * <strong>example:</strong>
              * <p>$.trajectory_id</p>
@@ -2431,7 +2431,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the trajectory Logstore. Default value: agent-trajectory. This parameter cannot be changed after creation.</p>
+             * <p>The name of the trajectory Logstore. The default value is agent-trajectory. This parameter cannot be changed after creation.</p>
              * 
              * <strong>example:</strong>
              * <p>agent-trajectory</p>
@@ -2453,7 +2453,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scope field mapping. Dot paths, array subscripts, and quoted property keys are supported. An empty string indicates no mapping.</p>
+             * <p>The scope field mapping. Supports dot paths, array subscripts, and quoted property keys. An empty string indicates no mapping.</p>
              */
             public Builder scopeMapping(ScopeMapping scopeMapping) {
                 this.scopeMapping = scopeMapping;
@@ -2461,7 +2461,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The default mapping version for trajectory identity. A value of 1 retains legacy rules, and a value of 2 reads user.id or enduser.id from agent attributes. The version is frozen upon creation.</p>
+             * <p>The default mapping version for trajectory identity. Valid values: 1: Retains legacy rules. 2: Reads user.id or enduser.id from agent attributes. The version is frozen upon creation.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -2472,7 +2472,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time for trajectory consumption, in ISO 8601 UTC format. If not specified, the creation time is used by default.</p>
+             * <p>The start time for trajectory consumption, in ISO 8601 UTC format. If this parameter is not specified, the creation time is used by default.</p>
              * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
              * 
              * <strong>example:</strong>
@@ -2543,7 +2543,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The continuous consumption mode, which is fixed to follow.</p>
+             * <p>The continuous consumption mode. The fixed value is follow.</p>
              * 
              * <strong>example:</strong>
              * <p>follow</p>
@@ -2554,7 +2554,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The initial consumed append sequence number, which is a decimal string of a non-negative int64 value. Default value: 0. The __dataset_seq field is used, and the business timestamp is not used as the consumption checkpoint.</p>
+             * <p>The initial consumed append sequence number, which is a decimal string of a non-negative int64. The default value is 0. The __dataset_seq field is used, and the business timestamp is not used as the consumption checkpoint.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -2728,7 +2728,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The AgentSpace where the trace data source is located, which is the same as the AgentSpace to which it belonged upon creation.</p>
+             * <p>The AgentSpace where the trace data source is located, which is the same as the AgentSpace to which it belonged at creation.</p>
              * 
              * <strong>example:</strong>
              * <p>my-agent-space</p>
@@ -2780,7 +2780,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of records read in a single dataset read operation. Valid values: 1 to 1000.</p>
+             * <p>The maximum number of records read from the dataset at a time. Valid values: 1 to 1000.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -2811,7 +2811,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source type, which can be trajectory or dataset. For the experience type, if this parameter is not specified, trajectory is used. If dataset is used, the datasetName, format, and binding at this level are used. The default is manual. If versionPolicy.mode is set to follow, continuous processing is performed and automatically applied to the experience store. For the memory type, if this parameter is not specified, manual is used, meaning only AddContexts writes are allowed. Otherwise, the trajectory or dataset sub-configuration with the same name is used. This parameter cannot be changed after creation.</p>
+             * <p>The source type, which can be trajectory or dataset. For the experience type, if this parameter is not specified, trajectory is used. If Dataset is used, the datasetName, format, and binding at this level are used. By default, it is manual. If versionPolicy.mode is set to follow, continuous processing is performed and automatically applied to the experience store. For the memory type, if this parameter is not specified, it indicates manual (only AddContexts writes). Otherwise, the trajectory or dataset sub-configuration with the same name is used. This parameter cannot be changed after creation.</p>
              * 
              * <strong>example:</strong>
              * <p>dataset</p>
@@ -2822,7 +2822,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The continuous consumption configuration for the native experience store dataset. The default is manual. The follow mode only allows binding.selection.mode=all and consumes data by append sequence number. This parameter cannot be changed after creation.</p>
+             * <p>The continuous consumption configuration for the native experience store dataset. The default value is manual. The follow mode only allows binding.selection.mode=all and consumes data by append sequence number. This configuration cannot be changed after creation.</p>
              */
             public Builder versionPolicy(SourceVersionPolicy versionPolicy) {
                 this.versionPolicy = versionPolicy;
@@ -2954,7 +2954,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The processing progress. For memory trajectory, the format is {processTimeNs, watermarkMs}. For dataset, the format is {seq}. For manual, the format is {}. The seq for experience dataset follow uses an exact int64 decimal string.</p>
+             * <p>The processing progress. For memory trajectory, the value is {processTimeNs, watermarkMs}. For dataset, the value is {seq}. For manual, the value is {}. The seq for experience dataset follow uses an exact int64 decimal string.</p>
              */
             public Builder checkpoint(java.util.Map<String, ?> checkpoint) {
                 this.checkpoint = checkpoint;
@@ -2962,7 +2962,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current reserved sequence window for experience dataset follow, formatted as {after, until, runId}. All sequence numbers are decimal strings. A failure does not advance the submitted checkpoint.</p>
+             * <p>The current reserved sequence window {after, until, runId} for experience dataset follow. All sequence numbers are decimal strings. A failure does not advance the submitted checkpoint.</p>
              */
             public Builder currentWindow(java.util.Map<String, String> currentWindow) {
                 this.currentWindow = currentWindow;
@@ -2970,7 +2970,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last desensitized error message. This field is empty when the status is normal.</p>
+             * <p>The desensitized last error message. This field is empty when the status is normal.</p>
              * 
              * <strong>example:</strong>
              * <p>Data source read timeout</p>
@@ -3160,7 +3160,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable deduplication in event mode. Default value: true.</p>
+             * <p>Specifies whether to deduplicate in event mode. Default value: true.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -3171,7 +3171,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable human edit protection. Default value: true. When enabled, automatic extraction does not overwrite manually modified memories.</p>
+             * <p>Specifies whether to enable manual edit protection. Default value: true. When enabled, automatic extraction does not overwrite manually modified memories.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -3182,7 +3182,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The merge key for the upsert mode. Valid values: factKey, semantic, and both. Default value: semantic.</p>
+             * <p>The merge key for upsert. Valid values: factKey, semantic, and both. Default value: semantic.</p>
              * 
              * <strong>example:</strong>
              * <p>semantic</p>
@@ -3204,7 +3204,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The similarity threshold for semantic merging. Valid values: 0 to 1. Default value: 0.4.</p>
+             * <p>The similarity threshold for semantic merge. Valid values: 0 to 1. Default value: 0.4.</p>
              * 
              * <strong>example:</strong>
              * <p>0.4</p>
@@ -3215,7 +3215,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of days before memories expire. A value of 0 indicates that memories do not expire.</p>
+             * <p>The number of days before the memory expires. A value of 0 indicates that the memory does not expire.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -3514,7 +3514,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The location of the Simple Log Service (SLS) audit logs for the experience store, which is read by the console by using the existing GetLogs permission.</p>
+             * <p>The location of the Simple Log Service (SLS) audit logs for the experience store, which is read by the console by using the existing GetLogs permissions.</p>
              */
             public Builder auditLogStore(AuditLogStore auditLogStore) {
                 this.auditLogStore = auditLogStore;
@@ -3522,7 +3522,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The extraction policies. You can configure 1 to 10 policies. The strategyVersion indicates the snapshot version of the global configuration.</p>
+             * <p>The extraction policies, which can contain 1 to 10 items. The strategyVersion indicates the configuration snapshot version of the entire library.</p>
              */
             public Builder extractionPolicies(java.util.List<ExtractionPolicies> extractionPolicies) {
                 this.extractionPolicies = extractionPolicies;
@@ -3546,7 +3546,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The metadata field mapping. The key is the business field, and the value is the storage field.</p>
+             * <p>The metadata field mapping. The key is the business field and the value is the storage field.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;userId&quot;:&quot;user_id&quot;,&quot;sessionId&quot;:&quot;session_id&quot;}</p>
@@ -3568,7 +3568,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the internal running task associated with the server. Continuous databases use this for read-only viewing of consumption records, while manual databases can run limited mining. This name is not inferred by the client and cannot replace the ingestion and recall criteria of the native experience database.</p>
+             * <p>The name of the internal running task associated with the server. Continuous databases use this for read-only viewing of consumption records, while manual databases can run limited mining. This value is not inferred by the client and cannot replace the ingestion and recall criteria of the native experience database.</p>
              * 
              * <strong>example:</strong>
              * <p>experience-review-library</p>
@@ -3622,7 +3622,7 @@ public class GetContextStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of service names, which are used together with source.agentSpace to locate the trace data source. The list cannot be changed in the current phase.</p>
+             * <p>The list of service names, which are used together with source.agentSpace to locate the trace data source. This value cannot be changed in the current phase.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;order-service&quot;,&quot;payment-service&quot;]</p>

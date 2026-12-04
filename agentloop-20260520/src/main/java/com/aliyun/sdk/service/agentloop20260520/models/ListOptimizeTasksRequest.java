@@ -127,7 +127,7 @@ public class ListOptimizeTasksRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of results to return. Default value: 20. Maximum value: 100.</p>
+         * <p>The maximum number of entries to return. Default value: 20. Maximum value: 100.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

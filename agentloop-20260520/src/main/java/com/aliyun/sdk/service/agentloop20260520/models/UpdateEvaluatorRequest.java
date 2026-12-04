@@ -267,10 +267,10 @@ public class UpdateEvaluatorRequest extends Request {
         }
 
         /**
-         * <p>The configuration for the new version. This parameter is typically required when version is specified.</p>
+         * <p>The configuration for the new version. This parameter is typically required when <code>version</code> is specified.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;prompt&quot;:&quot;Evaluate task completion more strictly&quot;}</p>
+         * <p>{&quot;prompt&quot;:&quot;Please evaluate the task completion more strictly&quot;}</p>
          */
         public Builder config(java.util.Map<String, ?> config) {
             this.putBodyParameter("config", config);
@@ -279,7 +279,7 @@ public class UpdateEvaluatorRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to create a new draft. Set to true to create a new draft, or false to update a specified existing draft. When this parameter is specified, the version status defaults to DRAFT.</p>
+         * <p>Specifies whether to create a new draft. A value of true creates a new draft, and a value of false updates a specified existing draft. When this parameter is specified, the version status defaults to DRAFT.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -294,7 +294,7 @@ public class UpdateEvaluatorRequest extends Request {
          * <p>The description of the evaluator.</p>
          * 
          * <strong>example:</strong>
-         * <p>Determines whether the agent completes the user task</p>
+         * <p>Determines whether the agent has completed the user task</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("description", description);
@@ -306,7 +306,7 @@ public class UpdateEvaluatorRequest extends Request {
          * <p>The display name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Pipeline task completion</p>
+         * <p>Pipeline Task Completion</p>
          */
         public Builder displayName(String displayName) {
             this.putBodyParameter("displayName", displayName);
@@ -330,7 +330,7 @@ public class UpdateEvaluatorRequest extends Request {
          * <p>The complete list of business skills saved for the standard agent evaluator in this request. Pass an empty array to clear the business skills for this version.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{&quot;skillName&quot;:&quot;fact-check&quot;,&quot;files&quot;:[{&quot;name&quot;:&quot;SKILL.md&quot;,&quot;content&quot;:&quot;---\nname: fact-check\ndescription: Verify factual basis in responses\n---\nVerify the facts in the response item by item and list the basis.&quot;}]}]</p>
+         * <p>[{&quot;skillName&quot;:&quot;fact-check&quot;,&quot;files&quot;:[{&quot;name&quot;:&quot;SKILL.md&quot;,&quot;content&quot;:&quot;---\nname: fact-check\ndescription: 核对回答中的事实依据\n---\n逐项核对回答中的事实，并列出依据。&quot;}]}]</p>
          */
         public Builder skills(java.util.List<Skills> skills) {
             this.putBodyParameter("skills", skills);
@@ -451,7 +451,7 @@ public class UpdateEvaluatorRequest extends Request {
              * <strong>example:</strong>
              * <hr>
              * <h2>name: fact-check
-             * description: Verify factual basis in responses</h2>
+             * description: Verify the factual basis in the response</h2>
              * <p>Verify the facts in the response item by item and list the basis</p>
              */
             public Builder content(String content) {
@@ -572,7 +572,7 @@ public class UpdateEvaluatorRequest extends Request {
              * <p>The description of the skill purpose.</p>
              * 
              * <strong>example:</strong>
-             * <p>Verify factual basis in responses</p>
+             * <p>Verify the factual basis in the response</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -583,7 +583,7 @@ public class UpdateEvaluatorRequest extends Request {
              * <p>The display name of the skill.</p>
              * 
              * <strong>example:</strong>
-             * <p>Fact-checking</p>
+             * <p>Fact checking</p>
              */
             public Builder displayName(String displayName) {
                 this.displayName = displayName;
@@ -605,7 +605,7 @@ public class UpdateEvaluatorRequest extends Request {
              * <p>The complete list of files for the skill, which must include SKILL.md in the root directory.</p>
              * 
              * <strong>example:</strong>
-             * <p>[{&quot;name&quot;:&quot;SKILL.md&quot;,&quot;content&quot;:&quot;---\nname: fact-check\ndescription: Verify factual basis in responses\n---\nVerify the facts in the response item by item and list the basis.&quot;}]</p>
+             * <p>[{&quot;name&quot;:&quot;SKILL.md&quot;,&quot;content&quot;:&quot;---\nname: fact-check\ndescription: 核对回答中的事实依据\n---\n逐项核对回答中的事实，并列出依据。&quot;}]</p>
              */
             public Builder files(java.util.List<Files> files) {
                 this.files = files;
@@ -613,7 +613,7 @@ public class UpdateEvaluatorRequest extends Request {
             }
 
             /**
-             * <p>The name of the skill, which must be unique in the list of skills submitted in this request.</p>
+             * <p>The name of the skill, which must be unique within the list of skills submitted in this request.</p>
              * 
              * <strong>example:</strong>
              * <p>fact-check</p>

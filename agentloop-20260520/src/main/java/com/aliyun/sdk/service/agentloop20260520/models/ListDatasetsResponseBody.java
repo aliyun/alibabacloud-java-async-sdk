@@ -125,8 +125,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token for the next page of query results.</p>
-         * <p>If the total number of returned entries exceeds the maxResults limit, the data is truncated. You can use nextToken to query the next page of data.</p>
+         * <p>The token for the next page of query results. If the total number of returned entries exceeds the maxResults limit, the data is truncated. You can use nextToken to query the next page of data.</p>
          * 
          * <strong>example:</strong>
          * <p>umaQfI7x758Ns4TgWrj8yA3fYlnk7dJgsfhMrSViRY8=</p>
@@ -192,6 +191,9 @@ public class ListDatasetsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("regionId")
         private String regionId;
 
+        @com.aliyun.core.annotation.NameInMap("ttlDays")
+        private Integer ttlDays;
+
         @com.aliyun.core.annotation.NameInMap("updateTime")
         private String updateTime;
 
@@ -203,6 +205,7 @@ public class ListDatasetsResponseBody extends TeaModel {
             this.isFavorite = builder.isFavorite;
             this.labels = builder.labels;
             this.regionId = builder.regionId;
+            this.ttlDays = builder.ttlDays;
             this.updateTime = builder.updateTime;
         }
 
@@ -264,6 +267,13 @@ public class ListDatasetsResponseBody extends TeaModel {
         }
 
         /**
+         * @return ttlDays
+         */
+        public Integer getTtlDays() {
+            return this.ttlDays;
+        }
+
+        /**
          * @return updateTime
          */
         public String getUpdateTime() {
@@ -278,6 +288,7 @@ public class ListDatasetsResponseBody extends TeaModel {
             private Boolean isFavorite; 
             private java.util.Map<String, java.util.List<String>> labels; 
             private String regionId; 
+            private Integer ttlDays; 
             private String updateTime; 
 
             private Builder() {
@@ -291,6 +302,7 @@ public class ListDatasetsResponseBody extends TeaModel {
                 this.isFavorite = model.isFavorite;
                 this.labels = model.labels;
                 this.regionId = model.regionId;
+                this.ttlDays = model.ttlDays;
                 this.updateTime = model.updateTime;
             } 
 
@@ -306,7 +318,7 @@ public class ListDatasetsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the resource was created. The time follows the RFC 3339 format.</p>
+             * <p>The time when the resource was created, in RFC 3339 format.</p>
              * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
              * 
              * <strong>example:</strong>
@@ -372,7 +384,18 @@ public class ListDatasetsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the resource was last updated. The time follows the RFC 3339 format.</p>
+             * <p>The data retention period in days.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>7</p>
+             */
+            public Builder ttlDays(Integer ttlDays) {
+                this.ttlDays = ttlDays;
+                return this;
+            }
+
+            /**
+             * <p>The time when the resource was last updated, in RFC 3339 format.</p>
              * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
              * 
              * <strong>example:</strong>

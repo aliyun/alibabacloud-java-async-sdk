@@ -197,10 +197,10 @@ public class GetEvaluatorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the skill purpose.</p>
+             * <p>The skill purpose description.</p>
              * 
              * <strong>example:</strong>
-             * <p>Verify the factual basis in the response</p>
+             * <p>Verifies the factual basis in the response</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -211,7 +211,7 @@ public class GetEvaluatorResponseBody extends TeaModel {
              * <p>The display name of the skill.</p>
              * 
              * <strong>example:</strong>
-             * <p>Fact-checking</p>
+             * <p>Fact checking</p>
              */
             public Builder displayName(String displayName) {
                 this.displayName = displayName;
@@ -219,7 +219,7 @@ public class GetEvaluatorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the skill is enabled in the queried evaluator version.</p>
+             * <p>Specifies whether the skill is enabled in the queried evaluator version.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -363,7 +363,7 @@ public class GetEvaluatorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether this version can be selected when creating an evaluation task or an experiment plan.</p>
+             * <p>Specifies whether this version can be selected when creating an evaluation task or experiment plan.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -374,7 +374,7 @@ public class GetEvaluatorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version status. DRAFT indicates a draft. PUBLISHED indicates that the version is published. OFFLINE indicates that the version is offline.</p>
+             * <p>The version status. DRAFT indicates a draft, PUBLISHED indicates online, and OFFLINE indicates offline.</p>
              * 
              * <strong>example:</strong>
              * <p>PUBLISHED</p>
@@ -697,7 +697,7 @@ public class GetEvaluatorResponseBody extends TeaModel {
              * <p>The current version configuration.</p>
              * 
              * <strong>example:</strong>
-             * <p>{&quot;prompt&quot;:&quot;Evaluate the task completion&quot;}</p>
+             * <p>{&quot;prompt&quot;:&quot;Evaluate the task completion rate&quot;}</p>
              */
             public Builder config(java.util.Map<String, ?> config) {
                 this.config = config;
@@ -705,7 +705,7 @@ public class GetEvaluatorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time. The value is a UNIX timestamp in seconds.</p>
+             * <p>The time when the evaluator was created. The value is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1782816000</p>
@@ -716,7 +716,7 @@ public class GetEvaluatorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current version number.</p>
+             * <p>The currently returned version number.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0.0</p>
@@ -730,7 +730,7 @@ public class GetEvaluatorResponseBody extends TeaModel {
              * <p>The evaluator description.</p>
              * 
              * <strong>example:</strong>
-             * <p>Determines whether the agent completed the user task</p>
+             * <p>Determines whether the agent completes the user task</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -741,7 +741,7 @@ public class GetEvaluatorResponseBody extends TeaModel {
              * <p>The display name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Workflow task completion</p>
+             * <p>Workflow task completion rate</p>
              */
             public Builder displayName(String displayName) {
                 this.displayName = displayName;
@@ -793,7 +793,7 @@ public class GetEvaluatorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether this version can be selected when creating an evaluation task or an experiment plan.</p>
+             * <p>Specifies whether this version can be selected when creating an evaluation task or experiment plan.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -807,7 +807,7 @@ public class GetEvaluatorResponseBody extends TeaModel {
              * <p>The list of business skill summaries for the queried evaluator version.</p>
              * 
              * <strong>example:</strong>
-             * <p>[{&quot;skillName&quot;:&quot;fact-check&quot;,&quot;displayName&quot;:&quot;Fact-checking&quot;,&quot;description&quot;:&quot;Verify the factual basis in the response&quot;,&quot;enable&quot;:true,&quot;currentVersion&quot;:&quot;1770386951147366810&quot;}]</p>
+             * <p>[{&quot;skillName&quot;:&quot;fact-check&quot;,&quot;displayName&quot;:&quot;事实核查&quot;,&quot;description&quot;:&quot;核对回答中的事实依据&quot;,&quot;enable&quot;:true,&quot;currentVersion&quot;:&quot;1770386951147366810&quot;}]</p>
              */
             public Builder skills(java.util.List<Skills> skills) {
                 this.skills = skills;
@@ -815,7 +815,7 @@ public class GetEvaluatorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version status. DRAFT indicates a draft. PUBLISHED indicates that the version is published. OFFLINE indicates that the version is offline.</p>
+             * <p>The version status. DRAFT indicates a draft, PUBLISHED indicates online, and OFFLINE indicates offline.</p>
              * 
              * <strong>example:</strong>
              * <p>PUBLISHED</p>
@@ -837,7 +837,7 @@ public class GetEvaluatorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update time. The value is a UNIX timestamp in seconds.</p>
+             * <p>The time when the evaluator was last updated. The value is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1782816600</p>
@@ -848,7 +848,7 @@ public class GetEvaluatorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of versions.</p>
+             * <p>The version list.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;version&quot;:&quot;1.0.0&quot;}]</p>
