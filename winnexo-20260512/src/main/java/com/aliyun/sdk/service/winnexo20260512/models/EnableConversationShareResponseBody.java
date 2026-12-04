@@ -197,7 +197,7 @@ public class EnableConversationShareResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The result code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</p>
+         * <p>SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -230,7 +230,7 @@ public class EnableConversationShareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the source single-chat session.</p>
+         * <p>The source single-chat session ID.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleSessionId</p>
@@ -274,7 +274,7 @@ public class EnableConversationShareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The relative path for in-site sharing. This value is empty when sharing is disabled.</p>
+         * <p>The relative path for in-site sharing. This field is empty when sharing is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>/10001/share/chat/token</p>
@@ -285,7 +285,7 @@ public class EnableConversationShareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The sharing token. This token is present when sharing is enabled and can be used to access the public sharing preview API operation.</p>
+         * <p>The share token, which is present when sharing is enabled. You can use this token to access the public share preview API operation.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleShareToken</p>
@@ -296,7 +296,7 @@ public class EnableConversationShareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The absolute URL of the current sharing link. This value is empty when sharing is disabled.</p>
+         * <p>The absolute URL of the current share. This field is empty when sharing is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/10001/share/chat/token">https://example.com/10001/share/chat/token</a></p>

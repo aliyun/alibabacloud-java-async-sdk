@@ -258,7 +258,7 @@ public class GetKnowledgeBaseSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The folder ID.</p>
+         * <p>The directory ID.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleDirectoryId</p>
@@ -269,7 +269,7 @@ public class GetKnowledgeBaseSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The full path of the category to which the knowledge item belongs.</p>
+         * <p>The full path of the categorization.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -291,7 +291,7 @@ public class GetKnowledgeBaseSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The last modification time.</p>
+         * <p>The last update time.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -302,7 +302,7 @@ public class GetKnowledgeBaseSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the status code.</p>
+         * <p>The status code description.</p>
          * 
          * <strong>example:</strong>
          * <p>ok</p>
@@ -316,7 +316,7 @@ public class GetKnowledgeBaseSourceResponseBody extends TeaModel {
          * <p>The name.</p>
          * 
          * <strong>example:</strong>
-         * <p>SampleName.pdf</p>
+         * <p>Sample_Name.pdf</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -335,7 +335,7 @@ public class GetKnowledgeBaseSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier on the business system side, that is, the business ID.</p>
+         * <p>The unique identifier on the business system side, which is the business ID.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleSourceId</p>
@@ -346,7 +346,7 @@ public class GetKnowledgeBaseSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The knowledge base ownership type. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).</p>
+         * <p>The ownership type of the knowledge base. Valid values: aliding_kb_doc (AliDing knowledge base document) and normal (common knowledge).</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -357,7 +357,7 @@ public class GetKnowledgeBaseSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The resource tags. This is optional and is a JSON string list, such as [&quot;tagA&quot;,&quot;tagB&quot;].</p>
+         * <p>The resource tags. This parameter is optional and is a JSON string list, such as [&quot;tagA&quot;,&quot;tagB&quot;].</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -370,11 +370,11 @@ public class GetKnowledgeBaseSourceResponseBody extends TeaModel {
         /**
          * <p>The type of the resource source. Valid values:</p>
          * <ul>
-         * <li><p>ExportTaskId: the resource export ID.</p>
+         * <li><p>ExportTaskId: the resource export ID</p>
          * </li>
-         * <li><p>TaskId: the Module execution task ID.</p>
+         * <li><p>TaskId: the Module execution task ID</p>
          * </li>
-         * <li><p>StatePath: the OSS path where the resource state is stored.</p>
+         * <li><p>StatePath: the OSS address where the resource status is stored</p>
          * </li>
          * </ul>
          * 
@@ -389,8 +389,8 @@ public class GetKnowledgeBaseSourceResponseBody extends TeaModel {
         /**
          * <p>The data source status. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: online.</li>
-         * <li><strong>0</strong>: offline.</li>
+         * <li><strong>1</strong>: online</li>
+         * <li><strong>0</strong>: offline</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -117,7 +117,7 @@ public class DeleteTenantDirectoryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The deletion mode that is actually used.</p>
+         * <p>The actual deletion mode used.</p>
          * 
          * <strong>example:</strong>
          * <p>reject</p>
@@ -139,7 +139,7 @@ public class DeleteTenantDirectoryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the status code.</p>
+         * <p>The status code description.</p>
          * 
          * <strong>example:</strong>
          * <p>ok</p>

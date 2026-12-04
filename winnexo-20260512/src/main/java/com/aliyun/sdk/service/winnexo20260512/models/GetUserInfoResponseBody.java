@@ -345,7 +345,7 @@ public class GetUserInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the currently logged-on tenant is the system tenant (tenantId=10000).</p>
+         * <p>Indicates whether the currently logged-on tenant is a system tenant (tenantId=10000).</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -422,7 +422,7 @@ public class GetUserInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The personal profile.</p>
+         * <p>The profile summary.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -474,7 +474,7 @@ public class GetUserInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The current tenant name.</p>
+         * <p>The name of the current tenant.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -487,9 +487,9 @@ public class GetUserInfoResponseBody extends TeaModel {
         /**
          * <p>The tenant type. Valid values:</p>
          * <ul>
-         * <li>user: individual</li>
-         * <li>org: enterprise</li>
-         * <li>group: group</li>
+         * <li>user: Individual.</li>
+         * <li>org: Enterprise.</li>
+         * <li>group: Group.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -642,9 +642,9 @@ public class GetUserInfoResponseBody extends TeaModel {
             /**
              * <p>The tenant type. Valid values:</p>
              * <ul>
-             * <li>user: individual</li>
-             * <li>org: enterprise</li>
-             * <li>group: group</li>
+             * <li>user: Individual.</li>
+             * <li>org: Enterprise.</li>
+             * <li>group: Group.</li>
              * </ul>
              * 
              * <strong>example:</strong>

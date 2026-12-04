@@ -171,7 +171,7 @@ public class CreatePersonalFeishuChatResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The group chat session ID.</p>
+         * <p>The group chat ID.</p>
          * 
          * <strong>example:</strong>
          * <p>oc_abc123</p>
@@ -270,11 +270,11 @@ public class CreatePersonalFeishuChatResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The signing status. Valid values:</p>
+         * <p>The subscription status. Valid values:</p>
          * <ul>
-         * <li>CREATED: Created but not signed.</li>
-         * <li>SUCCESS: Signed successfully.</li>
-         * <li>STOP: Terminated.</li>
+         * <li>CREATED: Created but not subscribed.</li>
+         * <li>SUCCESS: Subscribed.</li>
+         * <li>STOP: Unsubscribed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

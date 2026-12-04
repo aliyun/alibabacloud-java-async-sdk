@@ -180,7 +180,7 @@ public class CreatePersonalAlidingKnowledgeBaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The creation time in ISO 8601 format.</p>
+         * <p>The creation time in ISO8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-11-14T02:18:27Z</p>
@@ -191,7 +191,7 @@ public class CreatePersonalAlidingKnowledgeBaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The knowledge base URL. This echoes the input parameter for the caller to verify alignment.</p>
+         * <p>The knowledge base URL. This parameter echoes the input parameter to facilitate alignment for the caller.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/winnexo/resource">https://example.com/winnexo/resource</a></p>
@@ -202,7 +202,7 @@ public class CreatePersonalAlidingKnowledgeBaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message.</p>
+         * <p>The returned message.</p>
          * 
          * <strong>example:</strong>
          * <p>ok</p>
@@ -224,7 +224,7 @@ public class CreatePersonalAlidingKnowledgeBaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the digital employee (operating object name, optional).</p>
+         * <p>The name of the digital employee, which is the operating object name. This parameter is optional.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -248,8 +248,8 @@ public class CreatePersonalAlidingKnowledgeBaseResponseBody extends TeaModel {
         /**
          * <p>The status. Valid values:</p>
          * <ul>
-         * <li>200: Succeeded.</li>
-         * <li>500: Failed.</li>
+         * <li>200: Success.</li>
+         * <li>500: Failure.</li>
          * </ul>
          * 
          * <strong>example:</strong>

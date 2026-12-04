@@ -96,7 +96,7 @@ public class ListAuthorizedAgentsResponseBody extends TeaModel {
          * <p>The agent names.</p>
          * 
          * <strong>example:</strong>
-         * <p>string_value</p>
+         * <p>[&quot;weather&quot;]</p>
          */
         public Builder agentNames(java.util.List<String> agentNames) {
             this.agentNames = agentNames;
@@ -115,7 +115,7 @@ public class ListAuthorizedAgentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the status code.</p>
+         * <p>The status code description.</p>
          * 
          * <strong>example:</strong>
          * <p>ok</p>

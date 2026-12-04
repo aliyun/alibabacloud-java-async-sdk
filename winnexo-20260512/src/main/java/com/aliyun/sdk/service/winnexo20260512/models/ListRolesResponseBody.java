@@ -104,7 +104,7 @@ public class ListRolesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of MCP cards.</p>
+         * <p>The MCP card list.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -112,7 +112,7 @@ public class ListRolesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The prompt message.</p>
+         * <p>The message.</p>
          * 
          * <strong>example:</strong>
          * <p>ok</p>
@@ -123,7 +123,7 @@ public class ListRolesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request trace ID.</p>
+         * <p>The request tracking ID.</p>
          * 
          * <strong>example:</strong>
          * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -251,7 +251,7 @@ public class ListRolesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the enable/disable operation is allowed. Super administrators and application users cannot be toggled.</p>
+             * <p>Indicates whether the enable or disable operation is allowed. This operation cannot be toggled for super administrators and application users.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>

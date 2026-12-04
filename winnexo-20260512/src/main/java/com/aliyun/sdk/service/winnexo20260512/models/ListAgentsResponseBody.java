@@ -104,7 +104,7 @@ public class ListAgentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of skill cards.</p>
+         * <p>The list of Skill cards.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -112,7 +112,7 @@ public class ListAgentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The prompt message.</p>
+         * <p>The message.</p>
          * 
          * <strong>example:</strong>
          * <p>ok</p>
@@ -240,7 +240,7 @@ public class ListAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the account is activated.</p>
+             * <p>Specifies whether the account is activated.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>

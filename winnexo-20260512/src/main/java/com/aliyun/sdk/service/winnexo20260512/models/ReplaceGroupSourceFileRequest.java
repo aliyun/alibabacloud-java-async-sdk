@@ -204,7 +204,7 @@ public class ReplaceGroupSourceFileRequest extends Request {
         } 
 
         /**
-         * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+         * <p>The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.</p>
          * 
          * <strong>example:</strong>
          * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -216,7 +216,7 @@ public class ReplaceGroupSourceFileRequest extends Request {
         }
 
         /**
-         * <p>The new file name. This parameter is optional. If you do not specify this parameter or set it to an empty string, the original file name is retained.</p>
+         * <p>The new file name. This parameter is optional. If this parameter is not specified or is left empty, the original file name is retained.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -228,7 +228,7 @@ public class ReplaceGroupSourceFileRequest extends Request {
         }
 
         /**
-         * <p>The OSS persistent storage path of the replacement file.</p>
+         * <p>The OSS persistence address of the replaced file.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -241,7 +241,7 @@ public class ReplaceGroupSourceFileRequest extends Request {
         }
 
         /**
-         * <p>The OSS persistent storage path of the replacement file.</p>
+         * <p>The OSS persistence address of the replaced file.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -254,7 +254,7 @@ public class ReplaceGroupSourceFileRequest extends Request {
         }
 
         /**
-         * <p>The file record ID of the replacement file.</p>
+         * <p>The record ID of the replaced file.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -267,7 +267,7 @@ public class ReplaceGroupSourceFileRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to synchronously wait for re-parsing to complete. Default value: false, which means the task is asynchronously enqueued.</p>
+         * <p>Specifies whether to synchronously wait for the re-parsing to complete. Default value: false. If set to false, the task is enqueued asynchronously.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -292,7 +292,7 @@ public class ReplaceGroupSourceFileRequest extends Request {
         }
 
         /**
-         * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -304,7 +304,7 @@ public class ReplaceGroupSourceFileRequest extends Request {
         }
 
         /**
-         * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -329,7 +329,7 @@ public class ReplaceGroupSourceFileRequest extends Request {
         }
 
         /**
-         * <p>The tenant ID. This is a common parameter. In winnexo-cli, pass this parameter explicitly by using <code>--tenant-id</code>.</p>
+         * <p>The tenant ID. This is a common parameter. For winnexo-cli, explicitly pass this parameter by using <code>--tenant-id</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>

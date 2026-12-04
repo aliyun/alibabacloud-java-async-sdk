@@ -195,11 +195,7 @@ public class GetSourceUploadSignatureResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The content type. Valid values:</p>
-         * <ul>
-         * <li>Text</li>
-         * <li>Markdown</li>
-         * </ul>
+         * <p>The message type. Valid values: Text and Markdown.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -232,7 +228,7 @@ public class GetSourceUploadSignatureResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The file record ID (optional, corresponding to settings.file_record_id).</p>
+         * <p>The file record ID. This parameter is optional and corresponds to settings.file_record_id.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleFileRecordId</p>
@@ -254,7 +250,7 @@ public class GetSourceUploadSignatureResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The prompt message.</p>
+         * <p>The message.</p>
          * 
          * <strong>example:</strong>
          * <p>The current zone list is illegal.</p>

@@ -151,7 +151,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The user-visible error message from the unified POP response wrapper.</p>
+         * <p>The user-visible error description from the unified POP response wrapper.</p>
          * 
          * <strong>example:</strong>
          * <p>The requested resource does not exist</p>
@@ -629,7 +629,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of visible nodes in the current graph. This number is not fixed to six.</p>
+             * <p>The total number of visible nodes in the current graph. This number is not fixed at six.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -946,7 +946,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The unique external requirement ID in the space.</p>
+             * <p>The unique external requirement ID within the space.</p>
              * 
              * <strong>example:</strong>
              * <p>REQ-1001</p>
@@ -957,7 +957,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The collaboration space ID.</p>
+             * <p>The ID of the collaboration space.</p>
              * 
              * <strong>example:</strong>
              * <p>cg_20261016_abc123</p>
@@ -968,7 +968,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the logical instance was created. The time is in the ISO 8601 format.</p>
+             * <p>The time when the logical instance was created. The time follows the ISO 8601 standard.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-16T10:30:00+08:00</p>
@@ -979,7 +979,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The first active node. This value is null if the instance is in a terminal state.</p>
+             * <p>The first active node. The value is null if the instance is in a terminal state.</p>
              */
             public Builder currentNode(CurrentNode currentNode) {
                 this.currentNode = currentNode;
@@ -995,7 +995,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the current plan reached a terminal state. This value is null if the plan has not ended.</p>
+             * <p>The time when the current plan reached a terminal state. The value is null if the plan has not ended.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-16T10:30:00+08:00</p>
@@ -1102,7 +1102,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the current plan node started for the first time. This value is null if the node has not been executed.</p>
+             * <p>The time when the current plan node started for the first time. The value is null if the node has not been executed.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-16T10:30:00+08:00</p>
@@ -1135,7 +1135,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the workflow template bound at creation.</p>
+             * <p>The ID of the workflow template bound during creation.</p>
              * 
              * <strong>example:</strong>
              * <p>wft_20261016_abc123</p>

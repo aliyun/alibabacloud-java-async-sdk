@@ -126,7 +126,7 @@ public class GetWorkItemAuditResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request tracking ID.</p>
+         * <p>The request trace ID.</p>
          * 
          * <strong>example:</strong>
          * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -325,7 +325,7 @@ public class GetWorkItemAuditResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of field change details. Each item includes the changed field and its values before and after the change.</p>
+             * <p>The list of field change details. Each item contains the changed field and its values before and after the change.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;field&quot;:&quot;title&quot;,&quot;before&quot;:&quot;Old title&quot;,&quot;after&quot;:&quot;New title&quot;}]</p>
@@ -336,7 +336,7 @@ public class GetWorkItemAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The event description.</p>
+             * <p>The description of the event.</p>
              * 
              * <strong>example:</strong>
              * <p>The work item title is changed to Quarterly Sales Opportunity Review</p>
@@ -358,7 +358,7 @@ public class GetWorkItemAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The audit event type, such as WORK_ITEM_UPDATED or TODO_COMPLETED.</p>
+             * <p>The event type of the audit event, such as WORK_ITEM_UPDATED or TODO_COMPLETED.</p>
              * 
              * <strong>example:</strong>
              * <p>WORK_ITEM_UPDATED</p>
@@ -383,7 +383,7 @@ public class GetWorkItemAuditResponseBody extends TeaModel {
              * <p>The display name of the operator.</p>
              * 
              * <strong>example:</strong>
-             * <p>Zhang San</p>
+             * <p>John Doe</p>
              */
             public Builder operatorName(String operatorName) {
                 this.operatorName = operatorName;
@@ -402,10 +402,10 @@ public class GetWorkItemAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of questions to be confirmed related to the event.</p>
+             * <p>The list of pending questions involved in the event.</p>
              * 
              * <strong>example:</strong>
-             * <p>[{&quot;question&quot;:&quot;Whether to continue execution&quot;}]</p>
+             * <p>[{&quot;question&quot;:&quot;Whether to continue the execution&quot;}]</p>
              */
             public Builder questions(java.util.List<?> questions) {
                 this.questions = questions;
@@ -413,7 +413,7 @@ public class GetWorkItemAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The event result payload as a JSON object. If no result is available, this field is empty.</p>
+             * <p>The result payload of the event, which is a JSON object. If no result is available, this value is empty.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;result&quot;:&quot;ok&quot;}</p>
@@ -424,7 +424,7 @@ public class GetWorkItemAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The event status.</p>
+             * <p>The status of the event.</p>
              * 
              * <strong>example:</strong>
              * <p>ACTIVE</p>
@@ -435,10 +435,10 @@ public class GetWorkItemAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The event title.</p>
+             * <p>The title of the event.</p>
              * 
              * <strong>example:</strong>
-             * <p>Investigate sales opportunities</p>
+             * <p>Investigate sales opportunity</p>
              */
             public Builder title(String title) {
                 this.title = title;
@@ -446,7 +446,7 @@ public class GetWorkItemAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the associated to-do item. If no to-do item is associated, an empty string is returned.</p>
+             * <p>The ID of the associated to-do item. If no to-do item is associated, this value is an empty string.</p>
              * 
              * <strong>example:</strong>
              * <p>todo_20261105_0007</p>

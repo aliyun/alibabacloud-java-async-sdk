@@ -442,7 +442,7 @@ public class UpdateUserInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The profile picture URL of the user.</p>
+             * <p>The user profile picture URL.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://example.com/avatar.png">https://example.com/avatar.png</a></p>
@@ -464,7 +464,7 @@ public class UpdateUserInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the current logged-in tenant is a system tenant.</p>
+             * <p>Indicates whether the current logon tenant is a system tenant.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -475,7 +475,7 @@ public class UpdateUserInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The language preference of the user.</p>
+             * <p>The user language preference.</p>
              * 
              * <strong>example:</strong>
              * <p>string_value</p>
@@ -486,10 +486,10 @@ public class UpdateUserInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the user.</p>
+             * <p>The user name.</p>
              * 
              * <strong>example:</strong>
-             * <p>SampleName.pdf</p>
+             * <p>Sample_Name.pdf</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -497,7 +497,7 @@ public class UpdateUserInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The service description of the user.</p>
+             * <p>The user service description.</p>
              * 
              * <strong>example:</strong>
              * <p>string_value</p>
@@ -508,7 +508,7 @@ public class UpdateUserInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The parsed result of the user service in JSON format.</p>
+             * <p>The user service parsing result in JSON format.</p>
              * 
              * <strong>example:</strong>
              * <p>string_value</p>
@@ -519,7 +519,7 @@ public class UpdateUserInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The role of the user.</p>
+             * <p>The user role.</p>
              * 
              * <strong>example:</strong>
              * <p>string_value</p>
@@ -530,7 +530,7 @@ public class UpdateUserInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The role description of the user.</p>
+             * <p>The user role description.</p>
              * 
              * <strong>example:</strong>
              * <p>string_value</p>
@@ -541,7 +541,7 @@ public class UpdateUserInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The self-introduction of the user.</p>
+             * <p>The user self-introduction.</p>
              * 
              * <strong>example:</strong>
              * <p>string_value</p>
@@ -552,7 +552,7 @@ public class UpdateUserInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the current tenant.</p>
+             * <p>The current tenant ID.</p>
              * 
              * <strong>example:</strong>
              * <p>10000</p>
@@ -571,7 +571,7 @@ public class UpdateUserInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the current tenant.</p>
+             * <p>The current tenant name.</p>
              * 
              * <strong>example:</strong>
              * <p>string_value</p>

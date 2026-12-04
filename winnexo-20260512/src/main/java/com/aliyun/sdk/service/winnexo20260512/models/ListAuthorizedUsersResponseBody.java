@@ -149,7 +149,7 @@ public class ListAuthorizedUsersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the status code.</p>
+         * <p>The status code description.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -383,7 +383,7 @@ public class ListAuthorizedUsersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The authorization expiration timestamp in milliseconds. If this parameter is not specified, the authorization never expires.</p>
+             * <p>The expiration timestamp of the authorization in milliseconds. If not specified, the authorization never expires.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -405,7 +405,7 @@ public class ListAuthorizedUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modification time.</p>
+             * <p>The last update time.</p>
              * 
              * <strong>example:</strong>
              * <p>string_value</p>
@@ -438,10 +438,10 @@ public class ListAuthorizedUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The object type of the authorization target. Valid values:</p>
+             * <p>The authorization object type. Valid values:</p>
              * <ul>
-             * <li>USER</li>
-             * <li>USER_GROUP</li>
+             * <li>USER: User.</li>
+             * <li>USER_GROUP: User group.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -475,22 +475,22 @@ public class ListAuthorizedUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The permission member type. Valid values:</p>
+             * <p>The permission member types. Valid values:</p>
              * <ul>
-             * <li><p><strong>ORG</strong>: enterprise.</p>
+             * <li><p><strong>ORG</strong>: Enterprise.</p>
              * </li>
-             * <li><p><strong>DEPT</strong>: department.</p>
+             * <li><p><strong>DEPT</strong>: Department.</p>
              * </li>
-             * <li><p><strong>TAG</strong>: custom tag.</p>
+             * <li><p><strong>TAG</strong>: Custom tag.</p>
              * </li>
-             * <li><p><strong>CONVERSATION</strong>: conversation.</p>
+             * <li><p><strong>CONVERSATION</strong>: Conversation.</p>
              * </li>
-             * <li><p><strong>USER</strong>: user.</p>
+             * <li><p><strong>USER</strong>: User.</p>
              * </li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>string_value</p>
+             * <p>[&quot;[]&quot;]</p>
              */
             public Builder permissions(java.util.List<String> permissions) {
                 this.permissions = permissions;
@@ -509,7 +509,7 @@ public class ListAuthorizedUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the user group.</p>
+             * <p>The user group name.</p>
              * 
              * <strong>example:</strong>
              * <p>string_value</p>

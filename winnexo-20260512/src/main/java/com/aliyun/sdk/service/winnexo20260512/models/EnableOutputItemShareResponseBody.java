@@ -208,7 +208,7 @@ public class EnableOutputItemShareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the status code.</p>
+         * <p>The status code description.</p>
          * 
          * <strong>example:</strong>
          * <p>Invalid request parameters</p>
@@ -219,7 +219,7 @@ public class EnableOutputItemShareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the output item.</p>
+         * <p>The output item ID.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleOutputItemId</p>
@@ -263,7 +263,7 @@ public class EnableOutputItemShareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when sharing was last enabled.</p>
+         * <p>The time when sharing was most recently enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-11-16T13:00:00+00:00</p>
@@ -274,7 +274,7 @@ public class EnableOutputItemShareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The relative path for in-site sharing. This parameter is empty if sharing is disabled.</p>
+         * <p>The relative path for in-site sharing. This field is empty when sharing is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>/10001/share/output/token</p>
@@ -285,7 +285,7 @@ public class EnableOutputItemShareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The share token. This token is returned when sharing is enabled and can be used to access the public share preview API operation.</p>
+         * <p>The share token, which is present when sharing is enabled. You can use this token to access the public share preview API.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleShareToken</p>
@@ -296,7 +296,7 @@ public class EnableOutputItemShareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The absolute URL of the current share. This parameter is empty if sharing is disabled.</p>
+         * <p>The absolute URL of the current share. This field is empty when sharing is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/10001/share/output/token">https://example.com/10001/share/output/token</a></p>

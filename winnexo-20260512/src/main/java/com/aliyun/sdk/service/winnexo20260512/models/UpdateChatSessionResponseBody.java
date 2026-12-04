@@ -93,7 +93,7 @@ public class UpdateChatSessionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business status code. A value of 200 indicates success. A non-200 value indicates a backend error code (ERR.* / InvalidParameter.*).</p>
+         * <p>The business status code. A value of 200 indicates success. A backend error code such as ERR.* or InvalidParameter.* indicates failure.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -104,7 +104,7 @@ public class UpdateChatSessionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error description. This is empty when the request is successful.</p>
+         * <p>The error description. This field is empty if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -115,7 +115,7 @@ public class UpdateChatSessionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request trace ID.</p>
+         * <p>The request tracking ID.</p>
          * 
          * <strong>example:</strong>
          * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -322,7 +322,7 @@ public class UpdateChatSessionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>会话归档状态 ACTIVE/ARCHIVING/ARCHIVED</p>
+             * <p>The session archiving status. Valid values: ACTIVE, ARCHIVING, and ARCHIVED.</p>
              * 
              * <strong>example:</strong>
              * <p>ACTIVE</p>
@@ -333,7 +333,7 @@ public class UpdateChatSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>会话归档完成时间戳（秒）</p>
+             * <p>The timestamp when the session archiving is completed, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1735689600</p>
@@ -366,7 +366,7 @@ public class UpdateChatSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the creation time exceeds 30 days.</p>
+             * <p>Indicates whether the session has expired, which means the creation time is more than 30 days ago.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -380,7 +380,7 @@ public class UpdateChatSessionResponseBody extends TeaModel {
              * <p>The associated object ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>exampleObjectId</p>
+             * <p>{&quot;source&quot;:&quot;openapi&quot;}</p>
              */
             public Builder metadata(java.util.Map<String, ?> metadata) {
                 this.metadata = metadata;
@@ -388,7 +388,7 @@ public class UpdateChatSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The abstract model name used by the session (quick/standard/flagship).</p>
+             * <p>The abstract model name used by the session, such as quick, standard, or flagship.</p>
              * 
              * <strong>example:</strong>
              * <p>string_value</p>
@@ -421,10 +421,10 @@ public class UpdateChatSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operating object name.</p>
+             * <p>The operation object name.</p>
              * 
              * <strong>example:</strong>
-             * <p>string_value</p>
+             * <p>[&quot;string&quot;]</p>
              */
             public Builder operatingObjectName(java.util.List<String> operatingObjectName) {
                 this.operatingObjectName = operatingObjectName;

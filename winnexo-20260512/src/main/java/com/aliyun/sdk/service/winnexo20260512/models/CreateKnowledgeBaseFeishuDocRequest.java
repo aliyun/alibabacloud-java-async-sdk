@@ -229,7 +229,7 @@ public class CreateKnowledgeBaseFeishuDocRequest extends Request {
         } 
 
         /**
-         * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+         * <p>The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
          * 
          * <strong>example:</strong>
          * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -253,7 +253,7 @@ public class CreateKnowledgeBaseFeishuDocRequest extends Request {
         }
 
         /**
-         * <p>The folder ID.</p>
+         * <p>The directory ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -266,7 +266,7 @@ public class CreateKnowledgeBaseFeishuDocRequest extends Request {
         }
 
         /**
-         * <p>The document URL.</p>
+         * <p>The URL of the document.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -282,7 +282,7 @@ public class CreateKnowledgeBaseFeishuDocRequest extends Request {
          * <p>The mirror name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Enterprise Policy</p>
+         * <p>Enterprise policies</p>
          */
         public Builder name(String name) {
             this.putBodyParameter("name", name);
@@ -291,10 +291,10 @@ public class CreateKnowledgeBaseFeishuDocRequest extends Request {
         }
 
         /**
-         * <p>The meeting notes content (optional). Used for auxiliary analysis.</p>
+         * <p>The content of the meeting notes (optional), which is used for auxiliary analysis.</p>
          * 
          * <strong>example:</strong>
-         * <p>Extract applicable scope and key clauses</p>
+         * <p>Extract the scope of application and key clauses</p>
          */
         public Builder notes(String notes) {
             this.putBodyParameter("notes", notes);
@@ -313,7 +313,7 @@ public class CreateKnowledgeBaseFeishuDocRequest extends Request {
         }
 
         /**
-         * <p>The digital employee name (operating object name, optional).</p>
+         * <p>The name of the digital employee (operating object name, optional).</p>
          * 
          * <strong>example:</strong>
          * <p>Enterprise Knowledge Assistant</p>
@@ -325,7 +325,7 @@ public class CreateKnowledgeBaseFeishuDocRequest extends Request {
         }
 
         /**
-         * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -337,7 +337,7 @@ public class CreateKnowledgeBaseFeishuDocRequest extends Request {
         }
 
         /**
-         * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -349,10 +349,10 @@ public class CreateKnowledgeBaseFeishuDocRequest extends Request {
         }
 
         /**
-         * <p>The resource tags (optional, a JSON string list such as [&quot;tagA&quot;,&quot;tagB&quot;]).</p>
+         * <p>The resource tags (optional). The value is a JSON string list, such as [&quot;tagA&quot;,&quot;tagB&quot;].</p>
          * 
          * <strong>example:</strong>
-         * <p>[&quot;policy&quot;]</p>
+         * <p>[&quot;Policies&quot;]</p>
          */
         public Builder sourceTags(String sourceTags) {
             this.putBodyParameter("sourceTags", sourceTags);
@@ -371,7 +371,7 @@ public class CreateKnowledgeBaseFeishuDocRequest extends Request {
         }
 
         /**
-         * <p>The tenant ID.</p>
+         * <p>The ID of the effective tenant.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -565,7 +565,7 @@ public class CreateKnowledgeBaseFeishuDocRequest extends Request {
             } 
 
             /**
-             * <p>The cron expression for the timed scheduling task.</p>
+             * <p>The cron expression for the timed scheduling node.</p>
              * 
              * <strong>example:</strong>
              * <p>0 * * * *</p>
@@ -576,7 +576,7 @@ public class CreateKnowledgeBaseFeishuDocRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable or disable synchronization.</p>
+             * <p><strong>Enable/Disable</strong></p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -588,7 +588,7 @@ public class CreateKnowledgeBaseFeishuDocRequest extends Request {
             }
 
             /**
-             * <p>The synchronization preset: hourly or daily_2am.</p>
+             * <p>The synchronization preset, such as hourly or daily_2am.</p>
              * 
              * <strong>example:</strong>
              * <p>custom</p>

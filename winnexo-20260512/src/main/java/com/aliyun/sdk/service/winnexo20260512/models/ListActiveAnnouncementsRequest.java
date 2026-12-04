@@ -130,7 +130,7 @@ public class ListActiveAnnouncementsRequest extends Request {
         } 
 
         /**
-         * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+         * <p>The platform application token issued by the console. If specified, the request is executed as the user specified by opsUserId or opsUserCode.</p>
          * 
          * <strong>example:</strong>
          * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -142,7 +142,7 @@ public class ListActiveAnnouncementsRequest extends Request {
         }
 
         /**
-         * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -154,7 +154,7 @@ public class ListActiveAnnouncementsRequest extends Request {
         }
 
         /**
-         * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -166,7 +166,7 @@ public class ListActiveAnnouncementsRequest extends Request {
         }
 
         /**
-         * <p>The page number for paginated queries.</p>
+         * <p>The page number for pagination.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -178,7 +178,7 @@ public class ListActiveAnnouncementsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Default value: 100. Maximum value: 500.</p>
+         * <p>The number of entries per page for pagination. Default value: 100. Maximum value: 500.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -190,7 +190,7 @@ public class ListActiveAnnouncementsRequest extends Request {
         }
 
         /**
-         * <p>The tenant ID. This is a common parameter. If this parameter is not specified, the default tenant of the caller is used.</p>
+         * <p>The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>

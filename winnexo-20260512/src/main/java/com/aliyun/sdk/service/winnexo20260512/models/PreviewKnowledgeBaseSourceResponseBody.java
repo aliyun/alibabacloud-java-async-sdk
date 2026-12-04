@@ -169,7 +169,7 @@ public class PreviewKnowledgeBaseSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The text content. This is used for the CONTENT type.</p>
+         * <p>The text content. This parameter is used for the CONTENT type.</p>
          * 
          * <strong>example:</strong>
          * <p>Sample content</p>
@@ -180,7 +180,7 @@ public class PreviewKnowledgeBaseSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The file name extension. This is used for the OSS_IMM type.</p>
+         * <p>The file name extension. This parameter is used for the OSS_IMM type.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -191,7 +191,7 @@ public class PreviewKnowledgeBaseSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The file name. This is used for the OSS_IMM type.</p>
+         * <p>The file name. This parameter is used for the OSS_IMM type.</p>
          * 
          * <strong>example:</strong>
          * <p>example.pdf</p>
@@ -202,7 +202,7 @@ public class PreviewKnowledgeBaseSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the status code.</p>
+         * <p>The status code description.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -213,7 +213,7 @@ public class PreviewKnowledgeBaseSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The preview type. Valid values: OSS_IMM, IMAGE, AUDIO, VIDEO, HTML, DING_TALK, VOICE_MEETING, CONTENT.</p>
+         * <p>The preview type. Valid values: OSS_IMM, IMAGE, AUDIO, VIDEO, HTML, DING_TALK, VOICE_MEETING, and CONTENT.</p>
          * 
          * <strong>example:</strong>
          * <p>OSS_IMM</p>
@@ -224,7 +224,7 @@ public class PreviewKnowledgeBaseSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The preview URL. This is used for the OSS_IMM, DING_TALK, and VOICE_MEETING types.</p>
+         * <p>The preview URL. This parameter is used for the OSS_IMM, DING_TALK, and VOICE_MEETING types.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/winnexo/resource">https://example.com/winnexo/resource</a></p>
@@ -235,7 +235,7 @@ public class PreviewKnowledgeBaseSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The public download URL of the file.</p>
+         * <p>The public download URL, which is the URL of the downloadable file.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/winnexo/resource">https://example.com/winnexo/resource</a></p>
@@ -246,7 +246,7 @@ public class PreviewKnowledgeBaseSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request trace ID.</p>
+         * <p>The request tracking ID.</p>
          * 
          * <strong>example:</strong>
          * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>

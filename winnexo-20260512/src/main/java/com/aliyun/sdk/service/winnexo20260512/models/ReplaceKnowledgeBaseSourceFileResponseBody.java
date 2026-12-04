@@ -204,7 +204,7 @@ public class ReplaceKnowledgeBaseSourceFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The file record ID of the replacement file.</p>
+         * <p>The ID of the replacement file record.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleFileRecordId</p>
@@ -237,7 +237,7 @@ public class ReplaceKnowledgeBaseSourceFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request trace ID.</p>
+         * <p>The request tracking ID.</p>
          * 
          * <strong>example:</strong>
          * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -270,7 +270,7 @@ public class ReplaceKnowledgeBaseSourceFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The task status. The value Running is returned upon submission.</p>
+         * <p>The task status. The value Running is returned immediately after the task is submitted.</p>
          * 
          * <strong>example:</strong>
          * <p>READY</p>

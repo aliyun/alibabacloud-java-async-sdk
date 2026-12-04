@@ -204,7 +204,7 @@ public class CreateTodoRequest extends Request {
         } 
 
         /**
-         * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+         * <p>The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.</p>
          * 
          * <strong>example:</strong>
          * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -216,11 +216,11 @@ public class CreateTodoRequest extends Request {
         }
 
         /**
-         * <p>The list of platform user IDs of the assignees. You can specify 1 to 100 IDs. Duplicate IDs are automatically removed.</p>
+         * <p>The list of platform user IDs of the assignees. You can specify 1 to 100 IDs. Duplicate IDs are removed.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>43</p>
+         * <p>[&quot;10086&quot;,&quot;10087&quot;]</p>
          */
         public Builder assigneeUserIds(java.util.List<String> assigneeUserIds) {
             String assigneeUserIdsShrink = shrink(assigneeUserIds, "assigneeUserIds", "json");
@@ -242,7 +242,7 @@ public class CreateTodoRequest extends Request {
         }
 
         /**
-         * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -254,7 +254,7 @@ public class CreateTodoRequest extends Request {
         }
 
         /**
-         * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -278,11 +278,11 @@ public class CreateTodoRequest extends Request {
         }
 
         /**
-         * <p>The list of questions.</p>
+         * <p>The list of questions. You can specify 1 to N questions.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>example</p>
+         * <p>[{&quot;question&quot;:&quot;Whether to approve&quot;,&quot;mode&quot;:&quot;SINGLE_CHOICE&quot;,&quot;required&quot;:&quot;true&quot;,&quot;options&quot;:[{&quot;label&quot;:&quot;Approve&quot;,&quot;description&quot;:&quot;Additional description for the option&quot;,&quot;recommended&quot;:&quot;false&quot;}],&quot;allowCustom&quot;:&quot;false&quot;,&quot;customLabel&quot;:&quot;Other&quot;,&quot;customPlaceholder&quot;:&quot;Please specify&quot;,&quot;customMaxLength&quot;:&quot;200&quot;,&quot;placeholder&quot;:&quot;Please enter&quot;,&quot;maxLength&quot;:&quot;500&quot;}]</p>
          */
         public Builder questions(java.util.List<Questions> questions) {
             String questionsShrink = shrink(questions, "questions", "json");
@@ -292,11 +292,11 @@ public class CreateTodoRequest extends Request {
         }
 
         /**
-         * <p>The source context. The value is passed through and stored in the database as-is without validation.</p>
+         * <p>The source context. The value is passed through and stored in the database as-is without verification.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>example</p>
+         * <p>{&quot;source&quot;:&quot;openapi&quot;}</p>
          */
         public Builder sourceContext(java.util.Map<String, ?> sourceContext) {
             String sourceContextShrink = shrink(sourceContext, "sourceContext", "json");
@@ -331,7 +331,7 @@ public class CreateTodoRequest extends Request {
         }
 
         /**
-         * <p>The title of the to-do item. The maximum length is 200 characters.</p>
+         * <p>The title of the to-do item. The title can be up to 200 characters in length.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -417,10 +417,10 @@ public class CreateTodoRequest extends Request {
             } 
 
             /**
-             * <p>The supplementary description of the option.</p>
+             * <p>The additional description of the option.</p>
              * 
              * <strong>example:</strong>
-             * <p>Supplementary description of the option</p>
+             * <p>Additional description for the option</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -428,7 +428,7 @@ public class CreateTodoRequest extends Request {
             }
 
             /**
-             * <p>The option text. This is a reference key.</p>
+             * <p>The text of the option. This is a reference key.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -638,7 +638,7 @@ public class CreateTodoRequest extends Request {
             }
 
             /**
-             * <p>The maximum length of the custom input.</p>
+             * <p>The maximum length of custom input.</p>
              * 
              * <strong>example:</strong>
              * <p>200</p>
@@ -649,7 +649,7 @@ public class CreateTodoRequest extends Request {
             }
 
             /**
-             * <p>The placeholder for the custom input.</p>
+             * <p>The placeholder for custom input.</p>
              * 
              * <strong>example:</strong>
              * <p>Please specify</p>
@@ -683,7 +683,7 @@ public class CreateTodoRequest extends Request {
             }
 
             /**
-             * <p>The list of options for the question. This parameter is required for choice questions. Each option includes the option text (label), supplementary description (description), and whether it is recommended (recommended).</p>
+             * <p>The list of options for the question. This parameter is required for choice questions. Each option includes the option text (label), additional description (description), and whether it is recommended (recommended).</p>
              */
             public Builder options(java.util.List<Options> options) {
                 this.options = options;
@@ -702,11 +702,11 @@ public class CreateTodoRequest extends Request {
             }
 
             /**
-             * <p>The question text. This is a reference key and must be unique within the list.</p>
+             * <p>The text of the question. This is a reference key and must be unique within the list.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>Whether to approve the request</p>
+             * <p>Whether to approve</p>
              */
             public Builder question(String question) {
                 this.question = question;

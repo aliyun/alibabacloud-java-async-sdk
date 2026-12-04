@@ -200,7 +200,7 @@ public class ListUserVisibleKnowledgeBaseContentsRequest extends Request {
         } 
 
         /**
-         * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+         * <p>The platform application token issued by the console. If you specify this parameter, the operation is executed with the user identity specified by opsUserId or opsUserCode.</p>
          * 
          * <strong>example:</strong>
          * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -237,7 +237,7 @@ public class ListUserVisibleKnowledgeBaseContentsRequest extends Request {
         }
 
         /**
-         * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -249,7 +249,7 @@ public class ListUserVisibleKnowledgeBaseContentsRequest extends Request {
         }
 
         /**
-         * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -287,9 +287,9 @@ public class ListUserVisibleKnowledgeBaseContentsRequest extends Request {
         /**
          * <p>The field by which to sort the returned results. Valid values:</p>
          * <ul>
-         * <li>event_time: the event creation time</li>
-         * <li>event_execute_start_time: the event execution start time</li>
-         * <li>event_execute_finish_time: the event execution completion time</li>
+         * <li>event_time: the creation time of the event</li>
+         * <li>event_execute_start_time: the execution start time of the event</li>
+         * <li>event_execute_finish_time: the completion time of the event</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -302,7 +302,7 @@ public class ListUserVisibleKnowledgeBaseContentsRequest extends Request {
         }
 
         /**
-         * <p>Specifies the sort order. This parameter takes effect only when sortBy is specified. Valid values: ASC and DESC. The values are case-insensitive.</p>
+         * <p>Specifies the sort order. This parameter takes effect only when sortBy is specified. Valid values: ASC and DESC (case-insensitive).</p>
          * 
          * <strong>example:</strong>
          * <p>asc</p>
@@ -326,7 +326,7 @@ public class ListUserVisibleKnowledgeBaseContentsRequest extends Request {
         }
 
         /**
-         * <p>The tenant ID. This is a common parameter. For winnexo-cli, it is explicitly passed by using the --tenant-id option.</p>
+         * <p>The tenant ID. This is a common parameter. For winnexo-cli, this parameter is explicitly passed by using the --tenant-id option.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>

@@ -182,7 +182,7 @@ public class CreateGroupAliDingDocResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The folder ID.</p>
+         * <p>The directory ID.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleDirectoryId</p>
@@ -229,7 +229,7 @@ public class CreateGroupAliDingDocResponseBody extends TeaModel {
          * <p>The image name.</p>
          * 
          * <strong>example:</strong>
-         * <p>SampleName.pdf</p>
+         * <p>Sample name.pdf</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -259,7 +259,7 @@ public class CreateGroupAliDingDocResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The original project ID.</p>
+         * <p>The source project ID.</p>
          * 
          * <strong>example:</strong>
          * <p>src_feishu_doc_1</p>
@@ -270,7 +270,7 @@ public class CreateGroupAliDingDocResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The task running status.</p>
+         * <p>The running status of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;observedGeneration&quot;: 7, &quot;servicesInstances&quot;: {}, &quot;observedTime&quot;: &quot;2025-12-17T11:57:07Z&quot;, &quot;servicesWithPendingChanges&quot;: [], &quot;latestEnvironmentDeploymentName&quot;: &quot;manual-1765972627273-k7GZvr&quot;}</p>

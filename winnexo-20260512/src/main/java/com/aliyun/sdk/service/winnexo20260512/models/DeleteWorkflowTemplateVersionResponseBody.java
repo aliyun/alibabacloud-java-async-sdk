@@ -144,7 +144,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
          * <p>All remaining versions after deletion, sorted in descending order by version number.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{&quot;createdByUserId&quot;:1,&quot;description&quot;:&quot;Automatically generate weekly reports&quot;,&quot;gmtCreate&quot;:&quot;2026-10-19T10:00:00+08:00&quot;,&quot;gmtModified&quot;:&quot;2026-10-19T10:00:00+08:00&quot;,&quot;gmtSubmitted&quot;:&quot;2026-10-19T10:00:00+08:00&quot;,&quot;isEffective&quot;:false,&quot;name&quot;:&quot;example&quot;,&quot;sourceVersion&quot;:&quot;v1&quot;,&quot;status&quot;:&quot;DRAFT&quot;,&quot;stepCount&quot;:3,&quot;submittedByUserId&quot;:1,&quot;updatedByUserId&quot;:1,&quot;version&quot;:&quot;v2&quot;,&quot;versionDescription&quot;:&quot;Add a review step&quot;}]</p>
+         * <p>[{&quot;createdByUserId&quot;:1,&quot;description&quot;:&quot;Automatically generate weekly reports&quot;,&quot;gmtCreate&quot;:&quot;2026-10-19T10:00:00+08:00&quot;,&quot;gmtModified&quot;:&quot;2026-10-19T10:00:00+08:00&quot;,&quot;gmtSubmitted&quot;:&quot;2026-10-19T10:00:00+08:00&quot;,&quot;isEffective&quot;:false,&quot;name&quot;:&quot;example&quot;,&quot;sourceVersion&quot;:&quot;v1&quot;,&quot;status&quot;:&quot;DRAFT&quot;,&quot;stepCount&quot;:3,&quot;submittedByUserId&quot;:1,&quot;updatedByUserId&quot;:1,&quot;version&quot;:&quot;v2&quot;,&quot;versionDescription&quot;:&quot;Added approval step&quot;}]</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -152,7 +152,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message.</p>
+         * <p>The error description.</p>
          * 
          * <strong>example:</strong>
          * <p>The requested resource does not exist</p>
@@ -174,7 +174,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the template.</p>
+         * <p>The template ID.</p>
          * 
          * <strong>example:</strong>
          * <p>tpl_example</p>
@@ -399,7 +399,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the user who created the version.</p>
+             * <p>The user ID of the creator of the version.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -410,7 +410,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the template for this version. This can be used for display when version v1 has no version description.</p>
+             * <p>The template description of the version. This can be displayed when v1 has no version description.</p>
              * 
              * <strong>example:</strong>
              * <p>Automatically generate weekly reports</p>
@@ -454,7 +454,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the version is the only current active version.</p>
+             * <p>Indicates whether this is the only current active version.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -465,7 +465,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the template for this version.</p>
+             * <p>The template name of the version.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -476,7 +476,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The submitted version number on which this version is based. This is empty for a newly created v1 version. Saving or submitting a draft retains the original source version.</p>
+             * <p>The submitted version number on which this version is based. This is empty for a newly created v1. Saving or submitting a draft retains the original source version.</p>
              * 
              * <strong>example:</strong>
              * <p>v1</p>
@@ -487,7 +487,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version status. Valid values: DRAFT (draft) and SUBMITTED (submitted).</p>
+             * <p>The version status. Valid values: DRAFT and SUBMITTED.</p>
              * 
              * <strong>example:</strong>
              * <p>DRAFT</p>
@@ -498,7 +498,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of steps in this version.</p>
+             * <p>The number of steps in the version.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -509,7 +509,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user who submitted the version. This is empty for a draft.</p>
+             * <p>The user ID of the user who submitted the version. This is empty for a draft.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -520,7 +520,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user who last modified the version.</p>
+             * <p>The user ID of the last user who modified the version.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -545,7 +545,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
              * <p>The persisted version change description. An empty value indicates that no description is provided.</p>
              * 
              * <strong>example:</strong>
-             * <p>Added an approval step</p>
+             * <p>Added approval step</p>
              */
             public Builder versionDescription(String versionDescription) {
                 this.versionDescription = versionDescription;

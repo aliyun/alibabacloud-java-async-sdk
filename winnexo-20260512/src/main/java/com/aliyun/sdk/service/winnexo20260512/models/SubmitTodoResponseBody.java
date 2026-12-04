@@ -143,7 +143,7 @@ public class SubmitTodoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The completion time in ISO 8601 UTC format. This format differs from other fields formatted in UTC+8.</p>
+         * <p>The completion time in ISO 8601 UTC format. This format differs from other fields that use UTC+8 formatting.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-12T02:00:00Z</p>
@@ -198,7 +198,7 @@ public class SubmitTodoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The answer array. The original text of the question must align with the to-do question.</p>
+         * <p>The answer array. The original text of the question must align with the to-do task question.</p>
          * 
          * <strong>example:</strong>
          * <p>todo_abc123</p>

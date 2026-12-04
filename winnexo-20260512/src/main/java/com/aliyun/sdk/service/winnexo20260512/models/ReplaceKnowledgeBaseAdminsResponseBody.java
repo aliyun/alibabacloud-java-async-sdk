@@ -132,7 +132,7 @@ public class ReplaceKnowledgeBaseAdminsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>业务状态码：成功为 200，失败为后端错误码</p>
+         * <p>The response status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -143,7 +143,7 @@ public class ReplaceKnowledgeBaseAdminsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>知识库创建者</p>
+         * <p>The creator.</p>
          */
         public Builder creator(Creator creator) {
             this.creator = creator;
@@ -151,7 +151,7 @@ public class ReplaceKnowledgeBaseAdminsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>已配置的知识库根目录业务 ID</p>
+         * <p>The folder ID.</p>
          * 
          * <strong>example:</strong>
          * <p>kb_001</p>
@@ -162,7 +162,7 @@ public class ReplaceKnowledgeBaseAdminsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>用户组展开和去重后的有效审批人</p>
+         * <p>The effective approvers after user groups are expanded and deduplicated.</p>
          */
         public Builder effectiveApprovers(java.util.List<EffectiveApprovers> effectiveApprovers) {
             this.effectiveApprovers = effectiveApprovers;
@@ -170,7 +170,7 @@ public class ReplaceKnowledgeBaseAdminsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>错误描述，成功时为空</p>
+         * <p>The returned message.</p>
          * 
          * <strong>example:</strong>
          * <p>ok</p>
@@ -181,7 +181,7 @@ public class ReplaceKnowledgeBaseAdminsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>配置完成后的管理员主体列表，包含创建者</p>
+         * <p>The configured administrator principals.</p>
          */
         public Builder principals(java.util.List<Principals> principals) {
             this.principals = principals;
@@ -189,7 +189,7 @@ public class ReplaceKnowledgeBaseAdminsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>请求追踪 ID</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -297,7 +297,7 @@ public class ReplaceKnowledgeBaseAdminsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>是否为不可移除的创建者</p>
+             * <p>The mutable property.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -308,7 +308,7 @@ public class ReplaceKnowledgeBaseAdminsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>用户 ID 或用户组 ID</p>
+             * <p>The principal ID.</p>
              * 
              * <strong>example:</strong>
              * <p>10001</p>
@@ -319,10 +319,10 @@ public class ReplaceKnowledgeBaseAdminsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>主体显示名称，无法解析时为空</p>
+             * <p>The principal name.</p>
              * 
              * <strong>example:</strong>
-             * <p>张三</p>
+             * <p>Zhang San</p>
              */
             public Builder principalName(String principalName) {
                 this.principalName = principalName;
@@ -330,7 +330,7 @@ public class ReplaceKnowledgeBaseAdminsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>主体类型：USER 或 USER_GROUP</p>
+             * <p>The principal type.</p>
              * 
              * <strong>example:</strong>
              * <p>USER</p>
@@ -341,7 +341,7 @@ public class ReplaceKnowledgeBaseAdminsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>权限来源：CREATOR 或 DIRECT</p>
+             * <p>The content of the readme file.</p>
              * 
              * <strong>example:</strong>
              * <p>CREATOR</p>
@@ -424,7 +424,7 @@ public class ReplaceKnowledgeBaseAdminsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>产生该审批权限的主体 ID 列表</p>
+             * <p>The list of principal IDs that grant the permissions.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;10001&quot;,&quot;group-1&quot;]</p>
@@ -435,7 +435,7 @@ public class ReplaceKnowledgeBaseAdminsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>有效审批用户 ID</p>
+             * <p>The user ID.</p>
              * 
              * <strong>example:</strong>
              * <p>10001</p>
@@ -446,10 +446,10 @@ public class ReplaceKnowledgeBaseAdminsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>租户内显示名称，无法解析时为空</p>
+             * <p>The username.</p>
              * 
              * <strong>example:</strong>
-             * <p>张三</p>
+             * <p>Zhang San</p>
              */
             public Builder userName(String userName) {
                 this.userName = userName;
@@ -555,7 +555,7 @@ public class ReplaceKnowledgeBaseAdminsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>是否为不可移除的创建者</p>
+             * <p>The mutable property.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -566,7 +566,7 @@ public class ReplaceKnowledgeBaseAdminsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>用户 ID 或用户组 ID</p>
+             * <p>The employee ID of the person in charge. An empty value indicates that the person in charge is not modified.</p>
              * 
              * <strong>example:</strong>
              * <p>10001</p>
@@ -577,10 +577,10 @@ public class ReplaceKnowledgeBaseAdminsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>主体显示名称，无法解析时为空</p>
+             * <p>The principal name.</p>
              * 
              * <strong>example:</strong>
-             * <p>张三</p>
+             * <p>Zhang San</p>
              */
             public Builder principalName(String principalName) {
                 this.principalName = principalName;
@@ -588,7 +588,7 @@ public class ReplaceKnowledgeBaseAdminsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>主体类型：USER 或 USER_GROUP</p>
+             * <p>The principal type.</p>
              * 
              * <strong>example:</strong>
              * <p>USER</p>
@@ -599,7 +599,8 @@ public class ReplaceKnowledgeBaseAdminsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>权限来源：CREATOR 或 DIRECT</p>
+             * <p>The source of the knowledge base.</p>
+             * <p><strong>XMD</strong> represents a service group knowledge base.</p>
              * 
              * <strong>example:</strong>
              * <p>CREATOR</p>

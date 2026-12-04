@@ -295,7 +295,7 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The node dependency edges. Each item contains from and to fields that reference stable step IDs. An explicit empty array indicates no dependencies.</p>
+         * <p>The node dependency edges. Each item contains from and to fields that reference stable stepIds. An explicit empty array indicates no dependencies.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;from&quot;:&quot;collect&quot;,&quot;to&quot;:&quot;deliver&quot;}]</p>
@@ -339,7 +339,7 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The optional canvas layout, indexed by step ID. This only affects the display and does not determine dependencies.</p>
+         * <p>The optional canvas layout, indexed by stepId. This affects only the display and does not determine dependencies.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;collect&quot;:{&quot;x&quot;:0,&quot;y&quot;:0},&quot;review&quot;:{&quot;x&quot;:240,&quot;y&quot;:0}}</p>
@@ -350,7 +350,7 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message.</p>
+         * <p>The error description.</p>
          * 
          * <strong>example:</strong>
          * <p>The requested resource does not exist</p>
@@ -364,7 +364,7 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
          * <p>The name of the template.</p>
          * 
          * <strong>example:</strong>
-         * <p>Customer complaint handling process</p>
+         * <p>Customer Complaint Handling Process</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -438,7 +438,11 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The version status. Valid values: DRAFT: Draft. SUBMITTED: Submitted.</p>
+         * <p>The version status. Valid values:</p>
+         * <ul>
+         * <li>DRAFT: Draft.</li>
+         * <li>SUBMITTED: Submitted.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>SUBMITTED</p>
@@ -638,7 +642,7 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
              * <p>The name of the step.</p>
              * 
              * <strong>example:</strong>
-             * <p>Customer complaint handling process</p>
+             * <p>Customer Complaint Handling Process</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -657,7 +661,11 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The owner type. Valid values: MEMBER: Human. AGENT: Agent.</p>
+             * <p>The owner type. Valid values:</p>
+             * <ul>
+             * <li>MEMBER: Human.</li>
+             * <li>AGENT: Agent.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>MEMBER</p>
@@ -679,7 +687,7 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the output is manually reviewed. Default value: false. This feature can only be enabled for digital workers, and review to-do items are automatically sent to the owner.</p>
+             * <p>Specifies whether to manually review the output. Default value: false. This can be enabled only for digital workers. Review tasks are automatically sent to the owner.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -693,7 +701,7 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
              * <p>The list of user IDs of the reviewers.</p>
              * 
              * <strong>example:</strong>
-             * <p>example</p>
+             * <p>[10086]</p>
              */
             public Builder reviewerUserIds(java.util.List<Long> reviewerUserIds) {
                 this.reviewerUserIds = reviewerUserIds;
@@ -701,7 +709,7 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sort order of the step.</p>
+             * <p>The order of the step.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -723,7 +731,7 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The structured segment array for the step instructions. Supports text, mention, skill, app, files, and web_search. The fields and nested attachments of each segment are preserved as returned by the backend.</p>
+             * <p>The array of structured segments for the step instructions. Supports text, mention, skill, app, files, and web_search. The fields and nested attachments of each segment are preserved as returned by the backend.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;type&quot;:&quot;text&quot;,&quot;content&quot;:&quot;Organize input materials&quot;}]</p>

@@ -159,7 +159,7 @@ public class ListAliDingMinutesRequest extends Request {
         } 
 
         /**
-         * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+         * <p>The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.</p>
          * 
          * <strong>example:</strong>
          * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -171,7 +171,7 @@ public class ListAliDingMinutesRequest extends Request {
         }
 
         /**
-         * <p>The cursor for the paged query. Set this parameter to 0 for the first request. For subsequent requests, set this parameter to the <strong>nextCursor</strong> value returned in the previous response. For more information about paging, see the response parameters.</p>
+         * <p>The cursor for paging. Set the value to 0 for the first request, and then use the <strong>nextCursor</strong> value returned in the response parameter for subsequent requests.</p>
          * 
          * <strong>example:</strong>
          * <p>opaque-next-cursor</p>
@@ -183,7 +183,7 @@ public class ListAliDingMinutesRequest extends Request {
         }
 
         /**
-         * <p>The actual end timestamp of the live session, in milliseconds.</p>
+         * <p>The actual end timestamp of the live stream, in milliseconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -196,7 +196,7 @@ public class ListAliDingMinutesRequest extends Request {
         }
 
         /**
-         * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -208,7 +208,7 @@ public class ListAliDingMinutesRequest extends Request {
         }
 
         /**
-         * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+         * <p>The proxy user ID, which is the Winnexo platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -232,7 +232,7 @@ public class ListAliDingMinutesRequest extends Request {
         }
 
         /**
-         * <p>The query start time. This value is a UNIX timestamp in seconds.</p>
+         * <p>The start time of the query. The value is a UNIX timestamp in seconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -245,7 +245,7 @@ public class ListAliDingMinutesRequest extends Request {
         }
 
         /**
-         * <p>The tenant ID. This is a common parameter. Pass it explicitly through the winnexo-cli --tenant-id option.</p>
+         * <p>The tenant ID. This is a common parameter and is explicitly passed by using the --tenant-id option in winnexo-cli.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>

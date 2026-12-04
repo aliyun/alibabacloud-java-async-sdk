@@ -182,10 +182,10 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The entries on the current page. The entryType determines the effective fields: WORK_ITEM maps to item, and TASK_GROUP maps to aggregation fields.</p>
+         * <p>The entries on the current page. The entryType field determines which fields take effect: item for WORK_ITEM, and aggregation fields for TASK_GROUP.</p>
          * 
          * <strong>example:</strong>
-         * <p>example</p>
+         * <p>[{&quot;entryType&quot;:&quot;WORK_ITEM&quot;,&quot;hasMoreChildren&quot;:false,&quot;item&quot;:{&quot;acceptanceCriteria&quot;:&quot;example&quot;,&quot;appliedStatusVersion&quot;:1,&quot;attachments&quot;:[{&quot;attachmentId&quot;:&quot;example&quot;,&quot;contentType&quot;:&quot;example&quot;,&quot;refUrl&quot;:&quot;example&quot;,&quot;resourceId&quot;:&quot;example&quot;,&quot;resourceKind&quot;:&quot;example&quot;,&quot;sizeBytes&quot;:1,&quot;title&quot;:&quot;example&quot;}],&quot;businessStatus&quot;:&quot;PROCESSING&quot;,&quot;canDelete&quot;:false,&quot;canManage&quot;:false,&quot;canManageVisibility&quot;:false,&quot;canRename&quot;:false,&quot;collaborationGroupId&quot;:&quot;example&quot;,&quot;collaboratorUserIds&quot;:[10001],&quot;conversationId&quot;:&quot;example&quot;,&quot;createdAt&quot;:&quot;example&quot;,&quot;createdByUserId&quot;:1,&quot;creationType&quot;:&quot;DEFAULT&quot;,&quot;currentPlanId&quot;:&quot;example&quot;,&quot;currentRevision&quot;:1,&quot;currentRunId&quot;:&quot;example&quot;,&quot;currentRunSeq&quot;:1,&quot;currentStepName&quot;:&quot;example&quot;,&quot;description&quot;:&quot;example&quot;,&quot;inputVersion&quot;:1,&quot;itemType&quot;:&quot;WORKFLOW&quot;,&quot;lastProcessingAt&quot;:&quot;example&quot;,&quot;legacyTopic&quot;:false,&quot;memberUserIds&quot;:[10001],&quot;modifiedAt&quot;:&quot;example&quot;,&quot;ownerUserId&quot;:1,&quot;pinned&quot;:false,&quot;priority&quot;:&quot;HIGH&quot;,&quot;progressCompleted&quot;:1,&quot;progressTotal&quot;:1,&quot;sourceExecutionId&quot;:&quot;example&quot;,&quot;sourceTaskId&quot;:&quot;example&quot;,&quot;sourceTaskName&quot;:&quot;example&quot;,&quot;sourceTriggerKey&quot;:&quot;example&quot;,&quot;sourceType&quot;:&quot;example&quot;,&quot;title&quot;:&quot;example&quot;,&quot;triggerTimezone&quot;:&quot;example&quot;,&quot;triggeredAt&quot;:&quot;example&quot;,&quot;version&quot;:1,&quot;visibility&quot;:&quot;example&quot;,&quot;visibilitySource&quot;:&quot;SELF&quot;,&quot;workItemId&quot;:&quot;example&quot;,&quot;workflowStatus&quot;:&quot;example&quot;,&quot;workflowTemplateIds&quot;:[&quot;tpl_example&quot;]},&quot;items&quot;:[{&quot;acceptanceCriteria&quot;:&quot;example&quot;,&quot;appliedStatusVersion&quot;:1,&quot;attachments&quot;:[{&quot;attachmentId&quot;:&quot;example&quot;,&quot;contentType&quot;:&quot;example&quot;,&quot;refUrl&quot;:&quot;example&quot;,&quot;resourceId&quot;:&quot;example&quot;,&quot;resourceKind&quot;:&quot;example&quot;,&quot;sizeBytes&quot;:1,&quot;title&quot;:&quot;example&quot;}],&quot;businessStatus&quot;:&quot;PROCESSING&quot;,&quot;canDelete&quot;:false,&quot;canManage&quot;:false,&quot;canManageVisibility&quot;:false,&quot;canRename&quot;:false,&quot;collaborationGroupId&quot;:&quot;example&quot;,&quot;collaboratorUserIds&quot;:[10001],&quot;conversationId&quot;:&quot;example&quot;,&quot;createdAt&quot;:&quot;example&quot;,&quot;createdByUserId&quot;:1,&quot;creationType&quot;:&quot;DEFAULT&quot;,&quot;currentPlanId&quot;:&quot;example&quot;,&quot;currentRevision&quot;:1,&quot;currentRunId&quot;:&quot;example&quot;,&quot;currentRunSeq&quot;:1,&quot;currentStepName&quot;:&quot;example&quot;,&quot;description&quot;:&quot;example&quot;,&quot;inputVersion&quot;:1,&quot;itemType&quot;:&quot;WORKFLOW&quot;,&quot;lastProcessingAt&quot;:&quot;example&quot;,&quot;legacyTopic&quot;:false,&quot;memberUserIds&quot;:[10001],&quot;modifiedAt&quot;:&quot;example&quot;,&quot;ownerUserId&quot;:1,&quot;pinned&quot;:false,&quot;priority&quot;:&quot;HIGH&quot;,&quot;progressCompleted&quot;:1,&quot;progressTotal&quot;:1,&quot;sourceExecutionId&quot;:&quot;example&quot;,&quot;sourceTaskId&quot;:&quot;example&quot;,&quot;sourceTaskName&quot;:&quot;example&quot;,&quot;sourceTriggerKey&quot;:&quot;example&quot;,&quot;sourceType&quot;:&quot;example&quot;,&quot;title&quot;:&quot;example&quot;,&quot;triggerTimezone&quot;:&quot;example&quot;,&quot;triggeredAt&quot;:&quot;example&quot;,&quot;version&quot;:1,&quot;visibility&quot;:&quot;example&quot;,&quot;visibilitySource&quot;:&quot;SELF&quot;,&quot;workItemId&quot;:&quot;example&quot;,&quot;workflowStatus&quot;:&quot;example&quot;,&quot;workflowTemplateIds&quot;:[&quot;tpl_example&quot;]}],&quot;latestWorkItemAt&quot;:&quot;example&quot;,&quot;matchedWorkItemCount&quot;:1,&quot;sourceTaskId&quot;:&quot;example&quot;,&quot;taskName&quot;:&quot;example&quot;}]</p>
          */
         public Builder entries(java.util.List<Entries> entries) {
             this.entries = entries;
@@ -237,10 +237,10 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of items in the visible pool by personal scope.</p>
+         * <p>The counts of items in the visible pool by personal scope.</p>
          * 
          * <strong>example:</strong>
-         * <p>example</p>
+         * <p>{&quot;ASSIGNED_TO_ME&quot;:2,&quot;CREATED_BY_ME&quot;:1,&quot;WAITING_FOR_ME&quot;:0}</p>
          */
         public Builder scopeCounts(java.util.Map<String, ?> scopeCounts) {
             this.scopeCounts = scopeCounts;
@@ -248,10 +248,10 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of items in the visible pool by business status.</p>
+         * <p>The counts of items in the visible pool by business status.</p>
          * 
          * <strong>example:</strong>
-         * <p>example</p>
+         * <p>{&quot;PROCESSING&quot;:2}</p>
          */
         public Builder statusCounts(java.util.Map<String, ?> statusCounts) {
             this.statusCounts = statusCounts;
@@ -426,7 +426,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The access URL of the attachment (prefixed with an OpenAPI 302 redirect).</p>
+             * <p>The access URL of the attachment, which is prefixed with an OpenAPI 302 redirect.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -437,7 +437,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The attachment resource ID.</p>
+             * <p>The resource ID of the attachment.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -448,7 +448,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The attachment resource type.</p>
+             * <p>The resource type of the attachment.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -459,7 +459,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The attachment size in bytes.</p>
+             * <p>The size of the attachment in bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -470,7 +470,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The attachment title.</p>
+             * <p>The title of the attachment.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -1124,7 +1124,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
              * <p>The list of input attachments.</p>
              * 
              * <strong>example:</strong>
-             * <p>example</p>
+             * <p>[{&quot;attachmentId&quot;:&quot;example&quot;,&quot;contentType&quot;:&quot;example&quot;,&quot;refUrl&quot;:&quot;example&quot;,&quot;resourceId&quot;:&quot;example&quot;,&quot;resourceKind&quot;:&quot;example&quot;,&quot;sizeBytes&quot;:1,&quot;title&quot;:&quot;example&quot;}]</p>
              */
             public Builder attachments(java.util.List<Attachments> attachments) {
                 this.attachments = attachments;
@@ -1132,7 +1132,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The business status (seven states).</p>
+             * <p>The business status, which includes seven states.</p>
              * 
              * <strong>example:</strong>
              * <p>PROCESSING</p>
@@ -1201,7 +1201,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
              * <p>The list of user IDs of the collaborators.</p>
              * 
              * <strong>example:</strong>
-             * <p>example</p>
+             * <p>[10001]</p>
              */
             public Builder collaboratorUserIds(java.util.List<Long> collaboratorUserIds) {
                 this.collaboratorUserIds = collaboratorUserIds;
@@ -1209,7 +1209,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The associated conversation ID.</p>
+             * <p>The ID of the associated conversation.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -1363,10 +1363,10 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of user IDs of visible members.</p>
+             * <p>The list of user IDs of the visible members.</p>
              * 
              * <strong>example:</strong>
-             * <p>example</p>
+             * <p>[10001]</p>
              */
             public Builder memberUserIds(java.util.List<Long> memberUserIds) {
                 this.memberUserIds = memberUserIds;
@@ -1396,7 +1396,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pinned status for the caller.</p>
+             * <p>The personal pinning status for the caller.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1440,7 +1440,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task execution ID.</p>
+             * <p>The execution ID of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -1451,7 +1451,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task source ID.</p>
+             * <p>The source ID of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -1462,7 +1462,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task source name.</p>
+             * <p>The source name of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -1473,7 +1473,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task trigger key.</p>
+             * <p>The trigger key of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -1484,7 +1484,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task source type.</p>
+             * <p>The source type of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -1517,7 +1517,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task trigger time, in ISO 8601 format.</p>
+             * <p>The trigger time of the task, in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -1572,7 +1572,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The workflow status projection (four states).</p>
+             * <p>The four-state projection of the workflow status.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -1583,10 +1583,10 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of bound workflow template IDs.</p>
+             * <p>The list of IDs of the bound workflow templates.</p>
              * 
              * <strong>example:</strong>
-             * <p>example</p>
+             * <p>[&quot;tpl_example&quot;]</p>
              */
             public Builder workflowTemplateIds(java.util.List<String> workflowTemplateIds) {
                 this.workflowTemplateIds = workflowTemplateIds;
@@ -1740,7 +1740,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The access URL of the attachment (prefixed with an OpenAPI 302 redirect).</p>
+             * <p>The access URL of the attachment, which is prefixed with an OpenAPI 302 redirect.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -1751,7 +1751,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The attachment resource ID.</p>
+             * <p>The resource ID of the attachment.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -1762,7 +1762,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The attachment resource type.</p>
+             * <p>The resource type of the attachment.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -1773,7 +1773,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The attachment size in bytes.</p>
+             * <p>The size of the attachment in bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1784,7 +1784,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The attachment title.</p>
+             * <p>The title of the attachment.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -2438,7 +2438,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
              * <p>The list of input attachments.</p>
              * 
              * <strong>example:</strong>
-             * <p>example</p>
+             * <p>[{&quot;attachmentId&quot;:&quot;example&quot;,&quot;contentType&quot;:&quot;example&quot;,&quot;refUrl&quot;:&quot;example&quot;,&quot;resourceId&quot;:&quot;example&quot;,&quot;resourceKind&quot;:&quot;example&quot;,&quot;sizeBytes&quot;:1,&quot;title&quot;:&quot;example&quot;}]</p>
              */
             public Builder attachments(java.util.List<ItemsAttachments> attachments) {
                 this.attachments = attachments;
@@ -2446,7 +2446,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The business status (seven states).</p>
+             * <p>The business status, which includes seven states.</p>
              * 
              * <strong>example:</strong>
              * <p>PROCESSING</p>
@@ -2515,7 +2515,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
              * <p>The list of user IDs of the collaborators.</p>
              * 
              * <strong>example:</strong>
-             * <p>example</p>
+             * <p>[10001]</p>
              */
             public Builder collaboratorUserIds(java.util.List<Long> collaboratorUserIds) {
                 this.collaboratorUserIds = collaboratorUserIds;
@@ -2523,7 +2523,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The associated conversation ID.</p>
+             * <p>The ID of the associated conversation.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -2677,10 +2677,10 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of user IDs of visible members.</p>
+             * <p>The list of user IDs of the visible members.</p>
              * 
              * <strong>example:</strong>
-             * <p>example</p>
+             * <p>[10001]</p>
              */
             public Builder memberUserIds(java.util.List<Long> memberUserIds) {
                 this.memberUserIds = memberUserIds;
@@ -2710,7 +2710,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pinned status for the caller.</p>
+             * <p>The personal pinning status for the caller.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -2754,7 +2754,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task execution ID.</p>
+             * <p>The execution ID of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -2765,7 +2765,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task source ID.</p>
+             * <p>The source ID of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -2776,7 +2776,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task source name.</p>
+             * <p>The source name of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -2787,7 +2787,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task trigger key.</p>
+             * <p>The trigger key of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -2798,7 +2798,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task source type.</p>
+             * <p>The source type of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -2831,7 +2831,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task trigger time, in ISO 8601 format.</p>
+             * <p>The trigger time of the task, in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -2886,7 +2886,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The workflow status projection (four states).</p>
+             * <p>The four-state projection of the workflow status.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -2897,10 +2897,10 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of bound workflow template IDs.</p>
+             * <p>The list of IDs of the bound workflow templates.</p>
              * 
              * <strong>example:</strong>
-             * <p>example</p>
+             * <p>[&quot;tpl_example&quot;]</p>
              */
             public Builder workflowTemplateIds(java.util.List<String> workflowTemplateIds) {
                 this.workflowTemplateIds = workflowTemplateIds;
@@ -3056,7 +3056,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether more child items are available.</p>
+             * <p>Indicates whether there are more child items to be displayed.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -3070,7 +3070,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
              * <p>The content of a regular work item row.</p>
              * 
              * <strong>example:</strong>
-             * <p>example</p>
+             * <p>{&quot;acceptanceCriteria&quot;:&quot;example&quot;,&quot;appliedStatusVersion&quot;:1,&quot;attachments&quot;:[{&quot;attachmentId&quot;:&quot;example&quot;,&quot;contentType&quot;:&quot;example&quot;,&quot;refUrl&quot;:&quot;example&quot;,&quot;resourceId&quot;:&quot;example&quot;,&quot;resourceKind&quot;:&quot;example&quot;,&quot;sizeBytes&quot;:1,&quot;title&quot;:&quot;example&quot;}],&quot;businessStatus&quot;:&quot;PROCESSING&quot;,&quot;canDelete&quot;:false,&quot;canManage&quot;:false,&quot;canManageVisibility&quot;:false,&quot;canRename&quot;:false,&quot;collaborationGroupId&quot;:&quot;example&quot;,&quot;collaboratorUserIds&quot;:[10001],&quot;conversationId&quot;:&quot;example&quot;,&quot;createdAt&quot;:&quot;example&quot;,&quot;createdByUserId&quot;:1,&quot;creationType&quot;:&quot;DEFAULT&quot;,&quot;currentPlanId&quot;:&quot;example&quot;,&quot;currentRevision&quot;:1,&quot;currentRunId&quot;:&quot;example&quot;,&quot;currentRunSeq&quot;:1,&quot;currentStepName&quot;:&quot;example&quot;,&quot;description&quot;:&quot;example&quot;,&quot;inputVersion&quot;:1,&quot;itemType&quot;:&quot;WORKFLOW&quot;,&quot;lastProcessingAt&quot;:&quot;example&quot;,&quot;legacyTopic&quot;:false,&quot;memberUserIds&quot;:[10001],&quot;modifiedAt&quot;:&quot;example&quot;,&quot;ownerUserId&quot;:1,&quot;pinned&quot;:false,&quot;priority&quot;:&quot;HIGH&quot;,&quot;progressCompleted&quot;:1,&quot;progressTotal&quot;:1,&quot;sourceExecutionId&quot;:&quot;example&quot;,&quot;sourceTaskId&quot;:&quot;example&quot;,&quot;sourceTaskName&quot;:&quot;example&quot;,&quot;sourceTriggerKey&quot;:&quot;example&quot;,&quot;sourceType&quot;:&quot;example&quot;,&quot;title&quot;:&quot;example&quot;,&quot;triggerTimezone&quot;:&quot;example&quot;,&quot;triggeredAt&quot;:&quot;example&quot;,&quot;version&quot;:1,&quot;visibility&quot;:&quot;example&quot;,&quot;visibilitySource&quot;:&quot;SELF&quot;,&quot;workItemId&quot;:&quot;example&quot;,&quot;workflowStatus&quot;:&quot;example&quot;,&quot;workflowTemplateIds&quot;:[&quot;tpl_example&quot;]}</p>
              */
             public Builder item(Item item) {
                 this.item = item;
@@ -3081,7 +3081,7 @@ public class QueryWorkItemFeedResponseBody extends TeaModel {
              * <p>The latest five work items in the task aggregation row.</p>
              * 
              * <strong>example:</strong>
-             * <p>example</p>
+             * <p>[{&quot;acceptanceCriteria&quot;:&quot;example&quot;,&quot;appliedStatusVersion&quot;:1,&quot;attachments&quot;:[{&quot;attachmentId&quot;:&quot;example&quot;,&quot;contentType&quot;:&quot;example&quot;,&quot;refUrl&quot;:&quot;example&quot;,&quot;resourceId&quot;:&quot;example&quot;,&quot;resourceKind&quot;:&quot;example&quot;,&quot;sizeBytes&quot;:1,&quot;title&quot;:&quot;example&quot;}],&quot;businessStatus&quot;:&quot;PROCESSING&quot;,&quot;canDelete&quot;:false,&quot;canManage&quot;:false,&quot;canManageVisibility&quot;:false,&quot;canRename&quot;:false,&quot;collaborationGroupId&quot;:&quot;example&quot;,&quot;collaboratorUserIds&quot;:[10001],&quot;conversationId&quot;:&quot;example&quot;,&quot;createdAt&quot;:&quot;example&quot;,&quot;createdByUserId&quot;:1,&quot;creationType&quot;:&quot;DEFAULT&quot;,&quot;currentPlanId&quot;:&quot;example&quot;,&quot;currentRevision&quot;:1,&quot;currentRunId&quot;:&quot;example&quot;,&quot;currentRunSeq&quot;:1,&quot;currentStepName&quot;:&quot;example&quot;,&quot;description&quot;:&quot;example&quot;,&quot;inputVersion&quot;:1,&quot;itemType&quot;:&quot;WORKFLOW&quot;,&quot;lastProcessingAt&quot;:&quot;example&quot;,&quot;legacyTopic&quot;:false,&quot;memberUserIds&quot;:[10001],&quot;modifiedAt&quot;:&quot;example&quot;,&quot;ownerUserId&quot;:1,&quot;pinned&quot;:false,&quot;priority&quot;:&quot;HIGH&quot;,&quot;progressCompleted&quot;:1,&quot;progressTotal&quot;:1,&quot;sourceExecutionId&quot;:&quot;example&quot;,&quot;sourceTaskId&quot;:&quot;example&quot;,&quot;sourceTaskName&quot;:&quot;example&quot;,&quot;sourceTriggerKey&quot;:&quot;example&quot;,&quot;sourceType&quot;:&quot;example&quot;,&quot;title&quot;:&quot;example&quot;,&quot;triggerTimezone&quot;:&quot;example&quot;,&quot;triggeredAt&quot;:&quot;example&quot;,&quot;version&quot;:1,&quot;visibility&quot;:&quot;example&quot;,&quot;visibilitySource&quot;:&quot;SELF&quot;,&quot;workItemId&quot;:&quot;example&quot;,&quot;workflowStatus&quot;:&quot;example&quot;,&quot;workflowTemplateIds&quot;:[&quot;tpl_example&quot;]}]</p>
              */
             public Builder items(java.util.List<Items> items) {
                 this.items = items;

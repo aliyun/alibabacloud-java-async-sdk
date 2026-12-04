@@ -146,7 +146,7 @@ public class GetGraphSchemaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The graph name.</p>
+         * <p>The name of the graph.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -158,7 +158,7 @@ public class GetGraphSchemaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status code description.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>ok</p>
@@ -180,7 +180,7 @@ public class GetGraphSchemaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The active QueryAgent registered schema ID corresponding to the graph. The value is null if not yet registered.</p>
+         * <p>The ID of the active QueryAgent registered schema that corresponds to the graph. The value is null if the schema is not registered.</p>
          * 
          * <strong>example:</strong>
          * <p>schema_123456</p>
@@ -203,7 +203,7 @@ public class GetGraphSchemaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The raw YAML text of the Graph Schema trimmed by READ permissions, retaining $ref references within the authorized subgraph.</p>
+         * <p>The raw YAML text of the graph schema, trimmed based on READ permissions. The $ref references within the authorized subgraph are retained.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

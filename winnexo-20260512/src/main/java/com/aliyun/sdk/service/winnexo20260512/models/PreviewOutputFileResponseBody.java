@@ -354,7 +354,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The modification time in ISO8601 format.</p>
+         * <p>The modification time in ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-11-16T13:00:00+00:00</p>
@@ -390,7 +390,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
          * <p>The message.</p>
          * 
          * <strong>example:</strong>
-         * <p>Invalid request parameters</p>
+         * <p>Invalid request parameter</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -637,9 +637,9 @@ public class PreviewOutputFileResponseBody extends TeaModel {
             /**
              * <p>The signing status. Valid values:</p>
              * <ul>
-             * <li>CREATED: created but not signed</li>
-             * <li>SUCCESS: signed successfully</li>
-             * <li>STOP: terminated</li>
+             * <li>CREATED: Created but not signed.</li>
+             * <li>SUCCESS: Signed.</li>
+             * <li>STOP: Terminated.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -762,7 +762,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the version can be opened in a browser.</p>
+             * <p>Specifies whether the version can be opened in a browser.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -773,7 +773,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the version can be downloaded.</p>
+             * <p>Specifies whether the version can be downloaded.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -784,7 +784,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the course can be edited or deleted.</p>
+             * <p>Specifies whether the course can be edited or deleted.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -795,7 +795,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the version can be restored to the latest version.</p>
+             * <p>Specifies whether the version can be restored to the latest version.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -806,7 +806,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the version can be saved as knowledge.</p>
+             * <p>Specifies whether the version can be saved as knowledge.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -817,7 +817,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the version can be shared.</p>
+             * <p>Specifies whether the version can be shared.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1002,7 +1002,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the model supports multiple tool calls in a single response.</p>
+             * <p>Specifies whether the model supports initiating multiple tool calls in a single response.</p>
              */
             public Builder capabilities(Capabilities capabilities) {
                 this.capabilities = capabilities;
@@ -1032,7 +1032,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the current latest version.</p>
+             * <p>The ID of the latest version.</p>
              * 
              * <strong>example:</strong>
              * <p>exampleLatestVersionId</p>

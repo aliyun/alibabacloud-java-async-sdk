@@ -169,7 +169,7 @@ public class ListChatSessionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether more pages are available.</p>
+         * <p>Indicates whether there is a next page.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -180,7 +180,7 @@ public class ListChatSessionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the status code.</p>
+         * <p>The status code description.</p>
          * 
          * <strong>example:</strong>
          * <p>ok</p>
@@ -202,7 +202,7 @@ public class ListChatSessionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page. Default value: 10.</p>
+         * <p>The number of entries returned per page. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -227,7 +227,7 @@ public class ListChatSessionsResponseBody extends TeaModel {
          * <p>The list of sessions.</p>
          * 
          * <strong>example:</strong>
-         * <p>{}</p>
+         * <p>[&quot;[]&quot;]</p>
          */
         public Builder sessions(java.util.List<?> sessions) {
             this.sessions = sessions;

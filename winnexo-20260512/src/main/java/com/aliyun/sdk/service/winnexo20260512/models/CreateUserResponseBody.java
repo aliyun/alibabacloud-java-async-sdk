@@ -198,7 +198,7 @@ public class CreateUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The user ID in the WINNEXO platform.</p>
+         * <p>The WINNEXO platform user ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

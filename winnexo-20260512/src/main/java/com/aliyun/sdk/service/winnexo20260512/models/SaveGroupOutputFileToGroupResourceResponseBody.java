@@ -242,10 +242,10 @@ public class SaveGroupOutputFileToGroupResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error description (internationalized based on the request locale), returned when the operation fails.</p>
+             * <p>The error description, returned when the operation fails. The description is internationalized based on the requested locale.</p>
              * 
              * <strong>example:</strong>
-             * <p>Group output does not exist</p>
+             * <p>The group deliverable does not exist</p>
              */
             public Builder errorMessage(String errorMessage) {
                 this.errorMessage = errorMessage;
@@ -253,7 +253,7 @@ public class SaveGroupOutputFileToGroupResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The output item ID.</p>
+             * <p>The deliverable detail ID.</p>
              * 
              * <strong>example:</strong>
              * <p>item-1</p>
@@ -264,7 +264,7 @@ public class SaveGroupOutputFileToGroupResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sourceId of the newly created resource, returned when the operation is successful.</p>
+             * <p>The source ID of the newly created resource, returned when the operation is successful.</p>
              * 
              * <strong>example:</strong>
              * <p>exampleSourceId</p>

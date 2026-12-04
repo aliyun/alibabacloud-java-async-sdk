@@ -690,7 +690,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
          * <p>The list of input attachments.</p>
          * 
          * <strong>example:</strong>
-         * <p>example</p>
+         * <p>[{&quot;attachmentId&quot;:&quot;example&quot;,&quot;contentType&quot;:&quot;example&quot;,&quot;refUrl&quot;:&quot;example&quot;,&quot;resourceId&quot;:&quot;example&quot;,&quot;resourceKind&quot;:&quot;example&quot;,&quot;sizeBytes&quot;:1,&quot;title&quot;:&quot;example&quot;}]</p>
          */
         public Builder attachments(java.util.List<Attachments> attachments) {
             this.attachments = attachments;
@@ -709,7 +709,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the caller can delete the item.</p>
+         * <p>Indicates whether the caller can delete the work item.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -720,7 +720,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the caller can manage the item.</p>
+         * <p>Indicates whether the caller can manage the work item.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -731,7 +731,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the visibility scope can be adjusted independently.</p>
+         * <p>Indicates whether the visibility scope can be adjusted independently.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -742,7 +742,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the caller can rename the item.</p>
+         * <p>Indicates whether the caller can rename the work item.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -764,7 +764,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The collaboration space ID.</p>
+         * <p>The collaboration workspace ID.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -775,10 +775,10 @@ public class PauseWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of user IDs of collaborators.</p>
+         * <p>The list of user IDs of the collaborators.</p>
          * 
          * <strong>example:</strong>
-         * <p>example</p>
+         * <p>[10001]</p>
          */
         public Builder collaboratorUserIds(java.util.List<Long> collaboratorUserIds) {
             this.collaboratorUserIds = collaboratorUserIds;
@@ -797,7 +797,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The creation time (ISO8601).</p>
+         * <p>The creation time, in ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -819,7 +819,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The creation source. Valid values: DEFAULT and TASK.</p>
+         * <p>The creation source. Valid values: DEFAULT, TASK.</p>
          * 
          * <strong>example:</strong>
          * <p>DEFAULT</p>
@@ -918,7 +918,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the item last entered the processing state (ISO8601).</p>
+         * <p>The time when the work item last entered the processing state, in ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -929,7 +929,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the topic is a free exploration topic during the compatibility period.</p>
+         * <p>Indicates whether the topic is a free exploration topic during the compatibility period.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -943,7 +943,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
          * <p>The list of user IDs of visible members.</p>
          * 
          * <strong>example:</strong>
-         * <p>example</p>
+         * <p>[10001]</p>
          */
         public Builder memberUserIds(java.util.List<Long> memberUserIds) {
             this.memberUserIds = memberUserIds;
@@ -962,7 +962,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The modification time (ISO8601).</p>
+         * <p>The modification time, in ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -984,7 +984,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The personal pinning status for the caller.</p>
+         * <p>The personal pin status of the caller.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1039,7 +1039,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The execution ID of the task.</p>
+         * <p>The task execution ID.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -1050,7 +1050,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The source ID of the task.</p>
+         * <p>The task source ID.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -1061,7 +1061,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The source name of the task.</p>
+         * <p>The task source name.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -1072,7 +1072,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The trigger key of the task.</p>
+         * <p>The task trigger key.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -1083,7 +1083,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The source type of the task.</p>
+         * <p>The task source type.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -1116,7 +1116,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The trigger time of the task (ISO8601).</p>
+         * <p>The task trigger time, in ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -1149,7 +1149,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The source of the visibility scope. Valid values: SELF, TASK, and TEMPLATE.</p>
+         * <p>The visibility scope source. Valid values: SELF, TASK, TEMPLATE.</p>
          * 
          * <strong>example:</strong>
          * <p>SELF</p>
@@ -1182,10 +1182,10 @@ public class PauseWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of IDs of bound workflow templates.</p>
+         * <p>The list of bound workflow template IDs.</p>
          * 
          * <strong>example:</strong>
-         * <p>example</p>
+         * <p>[&quot;tpl_example&quot;]</p>
          */
         public Builder workflowTemplateIds(java.util.List<String> workflowTemplateIds) {
             this.workflowTemplateIds = workflowTemplateIds;
@@ -1338,7 +1338,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The access endpoint of the attachment (prefixed with an OpenAPI 302 redirect).</p>
+             * <p>The access URL of the attachment (OpenAPI 302 redirect).</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -1349,7 +1349,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource ID of the attachment.</p>
+             * <p>The attachment resource ID.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -1360,7 +1360,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource type of the attachment.</p>
+             * <p>The attachment resource type.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -1371,7 +1371,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the attachment in bytes.</p>
+             * <p>The attachment size in bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1382,7 +1382,7 @@ public class PauseWorkItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The title of the attachment.</p>
+             * <p>The attachment title.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>

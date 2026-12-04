@@ -141,7 +141,7 @@ public class DeleteChatSessionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the session is hard-deleted.</p>
+         * <p>Indicates whether the session is hard deleted.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

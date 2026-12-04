@@ -161,7 +161,7 @@ public class BatchRemoveOperatingObjectFavoritesRequest extends Request {
         } 
 
         /**
-         * <p>The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
+         * <p>The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.</p>
          * 
          * <strong>example:</strong>
          * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -173,7 +173,7 @@ public class BatchRemoveOperatingObjectFavoritesRequest extends Request {
         }
 
         /**
-         * <p>The graph name.</p>
+         * <p>The name of the graph.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -190,7 +190,7 @@ public class BatchRemoveOperatingObjectFavoritesRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>contract-001</p>
+         * <p>[&quot;contract-001&quot;,&quot;contract-002&quot;]</p>
          */
         public Builder objectIds(java.util.List<String> objectIds) {
             String objectIdsShrink = shrink(objectIds, "objectIds", "json");
@@ -213,7 +213,7 @@ public class BatchRemoveOperatingObjectFavoritesRequest extends Request {
         }
 
         /**
-         * <p>The operating object name.</p>
+         * <p>The name of the operating object.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -226,7 +226,7 @@ public class BatchRemoveOperatingObjectFavoritesRequest extends Request {
         }
 
         /**
-         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+         * <p>The identifier of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -238,7 +238,7 @@ public class BatchRemoveOperatingObjectFavoritesRequest extends Request {
         }
 
         /**
-         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+         * <p>The identifier of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -250,7 +250,7 @@ public class BatchRemoveOperatingObjectFavoritesRequest extends Request {
         }
 
         /**
-         * <p>The tenant ID. This is a common parameter. For winnexo-cli, it is explicitly passed by using the --tenant-id option.</p>
+         * <p>The tenant ID. This is a common parameter. If you use winnexo-cli, explicitly specify this parameter by using --tenant-id.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>

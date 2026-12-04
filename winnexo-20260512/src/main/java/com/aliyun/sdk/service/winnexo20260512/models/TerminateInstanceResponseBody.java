@@ -165,7 +165,7 @@ public class TerminateInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message.</p>
+         * <p>The error description.</p>
          * 
          * <strong>example:</strong>
          * <p>The requested resource does not exist</p>
@@ -176,7 +176,7 @@ public class TerminateInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request tracking ID.</p>
+         * <p>The request trace ID.</p>
          * 
          * <strong>example:</strong>
          * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -198,7 +198,7 @@ public class TerminateInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the termination was successful. A value of true indicates success. If the termination fails, the error code and message are returned.</p>
+         * <p>Indicates whether the termination was successful. A value of true indicates success. If the termination fails, the error details are returned in the code and message fields.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

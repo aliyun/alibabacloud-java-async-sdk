@@ -169,7 +169,7 @@ public class ListChatMessageContentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether there is a next page.</p>
+         * <p>Indicates whether there is a next page.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -210,7 +210,7 @@ public class ListChatMessageContentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of data records returned in this request.</p>
+         * <p>The maximum number of data records returned in the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -232,7 +232,7 @@ public class ListChatMessageContentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the original project.</p>
+         * <p>The original project ID.</p>
          * 
          * <strong>example:</strong>
          * <p>source-chat-1</p>
@@ -455,7 +455,7 @@ public class ListChatMessageContentsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the attachment.</p>
+             * <p>The attachment ID.</p>
              * 
              * <strong>example:</strong>
              * <p>file-1</p>
@@ -466,7 +466,7 @@ public class ListChatMessageContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of characters in the content.</p>
+             * <p>The total number of characters in the full content.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -529,10 +529,10 @@ public class ListChatMessageContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The failure summary of the asynchronous task. This parameter is not returned if no failure information is available. You can use the taskId and requestId to troubleshoot the issue.</p>
+             * <p>The failure summary of the asynchronous task. This parameter is not returned if no failure information is available. You can use taskId and requestId for troubleshooting.</p>
              * 
              * <strong>example:</strong>
-             * <p>Scheduling failed</p>
+             * <p>Scheduling failure</p>
              */
             public Builder failureReason(String failureReason) {
                 this.failureReason = failureReason;
@@ -543,7 +543,7 @@ public class ListChatMessageContentsResponseBody extends TeaModel {
              * <p>The new file name. This parameter is optional. If you do not specify this parameter or specify an empty string, the original file name is retained.</p>
              * 
              * <strong>example:</strong>
-             * <p>Weekly_Report.pdf</p>
+             * <p>Weekly report.pdf</p>
              */
             public Builder fileName(String fileName) {
                 this.fileName = fileName;
@@ -551,7 +551,7 @@ public class ListChatMessageContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the standard package instance is found.</p>
+             * <p>Indicates whether the standard package instance is found.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -562,7 +562,7 @@ public class ListChatMessageContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the message.</p>
+             * <p>The message ID.</p>
              * 
              * <strong>example:</strong>
              * <p>msg-1</p>
@@ -573,7 +573,7 @@ public class ListChatMessageContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the attachment.</p>
+             * <p>The attachment type.</p>
              * 
              * <strong>example:</strong>
              * <p>doc</p>
@@ -584,7 +584,7 @@ public class ListChatMessageContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the data source. Valid values:</p>
+             * <p>The data source status. Valid values:</p>
              * <ul>
              * <li><strong>1</strong>: Online.</li>
              * <li><strong>0</strong>: Offline.</li>
@@ -599,7 +599,7 @@ public class ListChatMessageContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the scan result is truncated.</p>
+             * <p>Indicates whether the scan result is truncated.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -763,7 +763,7 @@ public class ListChatMessageContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the message.</p>
+             * <p>The message ID.</p>
              * 
              * <strong>example:</strong>
              * <p>msg-1</p>
@@ -780,7 +780,7 @@ public class ListChatMessageContentsResponseBody extends TeaModel {
              * <li><strong>ACTIONCARD</strong>: Card message.</li>
              * </ul>
              * <blockquote>
-             * <p>Message buttons cannot be used in Markdown messages.</p>
+             * <p>Markdown messages do not support message buttons.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -792,7 +792,7 @@ public class ListChatMessageContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the service record.</p>
+             * <p>The service record ID.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>

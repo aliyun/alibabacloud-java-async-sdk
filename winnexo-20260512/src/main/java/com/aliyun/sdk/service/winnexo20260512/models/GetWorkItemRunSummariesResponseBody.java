@@ -104,7 +104,7 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The execution summaries generated for the current plan and current turn. Previous summaries are not returned until new summaries are generated for affected nodes that are re-run.</p>
+         * <p>The run summaries generated for the current plan and current turn. Old summaries are not returned until new summaries are generated for rerun affected nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;attemptId&quot;:&quot;attempt_1&quot;,&quot;planId&quot;:&quot;plan_v3&quot;,&quot;nodeKey&quot;:&quot;query.amount&quot;,&quot;nodeStatus&quot;:&quot;COMPLETED&quot;}]</p>
@@ -195,7 +195,7 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the tool.</p>
+             * <p>The tool name.</p>
              * 
              * <strong>example:</strong>
              * <p>Sales Analysis Assistant</p>
@@ -497,7 +497,7 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the node attempt.</p>
+             * <p>The node attempt ID.</p>
              * 
              * <strong>example:</strong>
              * <p>attempt_1</p>
@@ -508,7 +508,7 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sequence number of the node attempt, starting from 1.</p>
+             * <p>The node attempt sequence number, starting from 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -519,7 +519,7 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the executor.</p>
+             * <p>The executor ID.</p>
              * 
              * <strong>example:</strong>
              * <p>agent_1001</p>
@@ -530,7 +530,7 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the executor.</p>
+             * <p>The executor name.</p>
              * 
              * <strong>example:</strong>
              * <p>Sales Analysis Assistant</p>
@@ -552,7 +552,7 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the node, in ISO 8601 format.</p>
+             * <p>The end time of the node, in ISO8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-11-05T08:05:00Z</p>
@@ -574,7 +574,7 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the node.</p>
+             * <p>The node name.</p>
              * 
              * <strong>example:</strong>
              * <p>Query sales amount</p>
@@ -607,7 +607,7 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution result of the node, as a JSON object.</p>
+             * <p>The node execution result, as a JSON object.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;rows&quot;:3}</p>
@@ -618,10 +618,10 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The content of the execution summary. This field is empty if the summary is not generated.</p>
+             * <p>The body of the run summary. This field is empty if the summary is not generated.</p>
              * 
              * <strong>example:</strong>
-             * <p>Completed the sales amount query, returning a total of 3 rows of data</p>
+             * <p>Sales amount query completed, returning 3 rows of data</p>
              */
             public Builder runSummary(Object runSummary) {
                 this.runSummary = runSummary;
@@ -629,7 +629,7 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reason for the execution summary failure. This field is empty if the generation is successful.</p>
+             * <p>The reason for the run summary failure. This field is empty if the generation is successful.</p>
              * 
              * <strong>example:</strong>
              * <p>Model invocation timed out</p>
@@ -640,7 +640,7 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The generation time of the execution summary, in ISO 8601 format.</p>
+             * <p>The generation time of the run summary, in ISO8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-11-05T08:06:00Z</p>
@@ -651,7 +651,7 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of data sources referenced in the execution summary.</p>
+             * <p>The list of data sources referenced by the run summary.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;name&quot;:&quot;report.md&quot;}]</p>
@@ -662,7 +662,7 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The generation status of the execution summary, such as COMPLETED, FAILED, or PROCESSING.</p>
+             * <p>The generation status of the run summary, such as COMPLETED, FAILED, or PROCESSING.</p>
              * 
              * <strong>example:</strong>
              * <p>COMPLETED</p>
@@ -673,7 +673,7 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of tools used in the execution summary.</p>
+             * <p>The list of tools used by the run summary.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;type&quot;:&quot;SKILL&quot;,&quot;name&quot;:&quot;sql_query&quot;}]</p>
@@ -684,7 +684,7 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the node, in ISO 8601 format.</p>
+             * <p>The start time of the node, in ISO8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-11-05T08:00:00Z</p>
@@ -695,7 +695,7 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sequence number of the node turn, starting from 1.</p>
+             * <p>The node turn sequence number, starting from 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

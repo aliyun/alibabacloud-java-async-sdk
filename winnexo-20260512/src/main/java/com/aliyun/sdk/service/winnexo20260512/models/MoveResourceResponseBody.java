@@ -165,7 +165,7 @@ public class MoveResourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The source directory ID, which echoes the input parameter.</p>
+         * <p>The source directory ID, which is echoed back from the request parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleSourceDirectoryId</p>
@@ -176,7 +176,7 @@ public class MoveResourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The resource ID, which echoes the input parameter.</p>
+         * <p>The resource ID, which is echoed back from the request parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>2000627</p>
@@ -187,7 +187,7 @@ public class MoveResourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -198,7 +198,7 @@ public class MoveResourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The target directory ID.</p>
+         * <p>The destination directory ID.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleTargetDirectoryId</p>

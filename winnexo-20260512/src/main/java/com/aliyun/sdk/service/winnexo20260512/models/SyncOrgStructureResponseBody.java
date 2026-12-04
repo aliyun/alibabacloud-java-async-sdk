@@ -106,7 +106,7 @@ public class SyncOrgStructureResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).</p>
+         * <p>The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.* or InvalidParameter.*.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class SyncOrgStructureResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error description. This value is empty when the request is successful.</p>
+         * <p>The error description. This field is empty when the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -128,7 +128,7 @@ public class SyncOrgStructureResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request trace ID.</p>
+         * <p>The request tracking ID.</p>
          * 
          * <strong>example:</strong>
          * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -150,7 +150,7 @@ public class SyncOrgStructureResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The asynchronous synchronization task ID, used for polling the status through querySyncResult.</p>
+         * <p>The ID of the asynchronous synchronization task. You can use this ID to poll the status by calling querySyncResult.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

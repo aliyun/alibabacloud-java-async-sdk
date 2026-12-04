@@ -182,7 +182,7 @@ public class CreateGroupFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The folder ID.</p>
+         * <p>The directory ID.</p>
          * 
          * <strong>example:</strong>
          * <p>dir_example</p>
@@ -204,7 +204,7 @@ public class CreateGroupFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The project group ID.</p>
+         * <p>The group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>group_example</p>
@@ -229,7 +229,7 @@ public class CreateGroupFileResponseBody extends TeaModel {
          * <p>The image name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Project Files</p>
+         * <p>Project Materials</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -270,11 +270,11 @@ public class CreateGroupFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The signing status. Valid values:</p>
+         * <p>The signing status.</p>
          * <ul>
          * <li>CREATED: Created but not signed.</li>
-         * <li>SUCCESS: Signed successfully.</li>
-         * <li>STOP: Terminated.</li>
+         * <li>SUCCESS: Signing succeeded.</li>
+         * <li>STOP: Unsigned (terminated).</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -169,7 +169,7 @@ public class CreatePersonalDingtalkMinutesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The directory ID.</p>
+         * <p>The folder ID.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleDirectoryId</p>
@@ -235,7 +235,7 @@ public class CreatePersonalDingtalkMinutesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique ID on the business system side, that is, the business ID.</p>
+         * <p>The unique identifier on the business system side, which is the business ID.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleSourceId</p>

@@ -184,7 +184,7 @@ public class CreateGroupFeishuChatResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The DingTalk group chat session ID.</p>
+         * <p>The group chat ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cidxxxxxxxx</p>
@@ -283,7 +283,7 @@ public class CreateGroupFeishuChatResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The original project ID.</p>
+         * <p>The source project ID.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleSourceId</p>

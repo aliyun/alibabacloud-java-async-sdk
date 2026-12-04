@@ -117,7 +117,7 @@ public class DeleteSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the deletion is successful.</p>
+         * <p>Indicates whether the thread was deleted.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -128,7 +128,7 @@ public class DeleteSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the status code.</p>
+         * <p>The status code description.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>

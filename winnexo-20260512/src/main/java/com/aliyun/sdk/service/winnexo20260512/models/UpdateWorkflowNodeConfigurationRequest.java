@@ -203,7 +203,7 @@ public class UpdateWorkflowNodeConfigurationRequest extends Request {
         } 
 
         /**
-         * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+         * <p>The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.</p>
          * 
          * <strong>example:</strong>
          * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -215,7 +215,7 @@ public class UpdateWorkflowNodeConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The ID of the collaboration workspace.</p>
+         * <p>The collaboration workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -228,7 +228,7 @@ public class UpdateWorkflowNodeConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The executor of the node. If this parameter is omitted, the current value is retained. If this parameter is set to null, the default value is restored. You must modify at least one of the owner, model, or executor.</p>
+         * <p>The executor of the node. If this parameter is omitted, the current value is retained. If this parameter is set to null, the default value is restored. You must modify at least one of the owner, model, and executor.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;type&quot;:&quot;AGENT&quot;,&quot;id&quot;:&quot;agent_1001&quot;}</p>
@@ -267,7 +267,7 @@ public class UpdateWorkflowNodeConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The model mode. The quick value is normalized to standard. If this parameter is omitted, the current value is retained. If this parameter is set to null, the default value is restored.</p>
+         * <p>The model mode. The value quick is normalized to standard. If this parameter is omitted, the current value is retained. If this parameter is set to null, the default value is restored.</p>
          * 
          * <strong>example:</strong>
          * <p>standard</p>
@@ -292,7 +292,7 @@ public class UpdateWorkflowNodeConfigurationRequest extends Request {
         }
 
         /**
-         * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -304,7 +304,7 @@ public class UpdateWorkflowNodeConfigurationRequest extends Request {
         }
 
         /**
-         * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -402,7 +402,7 @@ public class UpdateWorkflowNodeConfigurationRequest extends Request {
             } 
 
             /**
-             * <p>The executor ID. If the type is USER, the value is a string representing a positive integer platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.</p>
+             * <p>The ID of the executor. If the type is USER, the value is a string representing a positive integer platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -414,7 +414,7 @@ public class UpdateWorkflowNodeConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The executor type. Valid values: USER (a human user) and AGENT (a digital worker).</p>
+             * <p>The type of the executor. Valid values: USER for a human user and AGENT for a digital worker.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

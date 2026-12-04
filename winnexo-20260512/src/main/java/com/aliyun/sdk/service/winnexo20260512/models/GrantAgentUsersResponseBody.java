@@ -104,7 +104,7 @@ public class GrantAgentUsersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of authorization records processed in this request, including both newly created and updated records.</p>
+         * <p>The number of authorization records processed in this request, including newly created and updated records.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -115,7 +115,7 @@ public class GrantAgentUsersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the status code.</p>
+         * <p>The status code description.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>

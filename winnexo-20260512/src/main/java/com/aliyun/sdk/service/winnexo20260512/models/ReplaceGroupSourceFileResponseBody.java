@@ -171,7 +171,7 @@ public class ReplaceGroupSourceFileResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).</p>
+         * <p>The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.* or InvalidParameter.*.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -182,7 +182,7 @@ public class ReplaceGroupSourceFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The OSS persistent storage path of the replacement file.</p>
+         * <p>The OSS persistence address of the replaced file.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://example/new.txt</p>
@@ -193,7 +193,7 @@ public class ReplaceGroupSourceFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The OSS persistent storage path of the replacement file.</p>
+         * <p>The OSS persistence address of the replaced file.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/new.txt">https://example.com/new.txt</a></p>
@@ -204,7 +204,7 @@ public class ReplaceGroupSourceFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The file record ID of the replacement file.</p>
+         * <p>The record ID of the replaced file.</p>
          * 
          * <strong>example:</strong>
          * <p>file_example</p>
@@ -229,7 +229,7 @@ public class ReplaceGroupSourceFileResponseBody extends TeaModel {
          * <p>The image name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Project resources</p>
+         * <p>Project materials</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -237,7 +237,7 @@ public class ReplaceGroupSourceFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request trace ID.</p>
+         * <p>The request tracking ID.</p>
          * 
          * <strong>example:</strong>
          * <p>E68654BD-F7BA-5837-8686-5645D739A47C</p>

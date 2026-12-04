@@ -104,7 +104,7 @@ public class ExportWorkflowTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error description.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>The requested resource does not exist</p>
@@ -129,7 +129,7 @@ public class ExportWorkflowTemplateResponseBody extends TeaModel {
          * <p>The simplified template definition that can be re-imported.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;name&quot;:&quot;Customer Complaint Handling Process&quot;,&quot;schemaVersion&quot;:2}</p>
+         * <p>{&quot;name&quot;:&quot;Customer complaint handling process&quot;,&quot;schemaVersion&quot;:2}</p>
          */
         public Builder template(Template template) {
             this.template = template;
@@ -323,10 +323,10 @@ public class ExportWorkflowTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The step name.</p>
+             * <p>The name of the step.</p>
              * 
              * <strong>example:</strong>
-             * <p>Customer Complaint Handling Process</p>
+             * <p>Customer complaint handling process</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -345,11 +345,7 @@ public class ExportWorkflowTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The owner type. Valid values:</p>
-             * <ul>
-             * <li>MEMBER: Human.</li>
-             * <li>AGENT: Agent.</li>
-             * </ul>
+             * <p>The type of the owner. Valid values: MEMBER (human) and AGENT (agent).</p>
              * 
              * <strong>example:</strong>
              * <p>MEMBER</p>
@@ -371,7 +367,7 @@ public class ExportWorkflowTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to manually review the output. Default value: false. This can only be enabled for digital workers, and review tasks are automatically sent to the owner.</p>
+             * <p>Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital workers. When enabled, review tasks are automatically assigned to the owner.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -382,10 +378,10 @@ public class ExportWorkflowTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of user IDs of the reviewers.</p>
+             * <p>The list of user IDs for the reviewers.</p>
              * 
              * <strong>example:</strong>
-             * <p>example</p>
+             * <p>[10001]</p>
              */
             public Builder reviewerUserIds(java.util.List<Long> reviewerUserIds) {
                 this.reviewerUserIds = reviewerUserIds;
@@ -393,7 +389,7 @@ public class ExportWorkflowTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The step order.</p>
+             * <p>The sort order of the step.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -404,7 +400,7 @@ public class ExportWorkflowTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The step processing instructions.</p>
+             * <p>The processing instructions for the step.</p>
              * 
              * <strong>example:</strong>
              * <p>Collect customer information and submit it to the owner for review</p>
@@ -415,7 +411,7 @@ public class ExportWorkflowTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>An ordered array of segments. Supports text, mention, skill, app, files, and web_search. Preserves reference identities and order.</p>
+             * <p>An ordered array of segments that supports text, mention, skill, app, files, and web_search. This field preserves the referenced identities and order.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;type&quot;:&quot;text&quot;,&quot;content&quot;:&quot;Organize input materials&quot;}]</p>
@@ -426,7 +422,7 @@ public class ExportWorkflowTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The step ID.</p>
+             * <p>The ID of the step.</p>
              * 
              * <strong>example:</strong>
              * <p>collect</p>
@@ -548,7 +544,7 @@ public class ExportWorkflowTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The template description.</p>
+             * <p>The description of the template.</p>
              * 
              * <strong>example:</strong>
              * <p>Standard process for handling customer complaints</p>
@@ -559,7 +555,7 @@ public class ExportWorkflowTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The node dependency edges. Each item contains from and to fields that reference stable step IDs.</p>
+             * <p>The node dependency edges. Each item contains from and to fields that reference stable stepIds.</p>
              * 
              * <strong>example:</strong>
              * <p>[]</p>
@@ -570,7 +566,7 @@ public class ExportWorkflowTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The optional canvas layout, indexed by step ID. This only affects the display and does not determine dependencies.</p>
+             * <p>The optional canvas layout, indexed by stepId. This field only affects the display and does not determine dependencies.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;collect&quot;:{&quot;x&quot;:0,&quot;y&quot;:0},&quot;review&quot;:{&quot;x&quot;:240,&quot;y&quot;:0}}</p>
@@ -581,10 +577,10 @@ public class ExportWorkflowTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The template name.</p>
+             * <p>The name of the template.</p>
              * 
              * <strong>example:</strong>
-             * <p>Customer Complaint Handling Process</p>
+             * <p>Customer complaint handling process</p>
              */
             public Builder name(String name) {
                 this.name = name;

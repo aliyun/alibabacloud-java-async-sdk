@@ -117,7 +117,7 @@ public class ResolveWorkItemArtifactAccessResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The short-term signed download URL of the artifact. You can send a GET request directly to this URL before it expires.</p>
+         * <p>The short-term signed download URL for the artifact. You can send a GET request to this URL before it expires.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -139,7 +139,7 @@ public class ResolveWorkItemArtifactAccessResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message.</p>
+         * <p>The error description.</p>
          * 
          * <strong>example:</strong>
          * <p>The requested resource does not exist</p>
@@ -150,7 +150,7 @@ public class ResolveWorkItemArtifactAccessResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request trace ID.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>

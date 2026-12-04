@@ -338,7 +338,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The artifacts: saved node work records and artifacts.</p>
+         * <p>The artifacts. These include the saved node work records and artifacts.</p>
          * 
          * <strong>example:</strong>
          * <p>[]</p>
@@ -371,7 +371,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>会话归档状态 ACTIVE/ARCHIVING/ARCHIVED</p>
+         * <p>The conversation archive status. Valid values: ACTIVE, ARCHIVING, and ARCHIVED.</p>
          * 
          * <strong>example:</strong>
          * <p>ACTIVE</p>
@@ -382,7 +382,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>会话归档完成时间戳（秒）</p>
+         * <p>The timestamp when the conversation archiving is completed, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1735689600</p>
@@ -393,7 +393,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The node conversation ID. This parameter is empty if no conversation is created.</p>
+         * <p>The node conversation ID. This parameter is empty if the conversation is not created.</p>
          * 
          * <strong>example:</strong>
          * <p>conversation_example</p>
@@ -404,7 +404,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the current node conversation can continue to receive input.</p>
+         * <p>Indicates whether the current node conversation accepts further input.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -451,7 +451,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
          * <p>The display name of the node, which shares the same source as the node list.</p>
          * 
          * <strong>example:</strong>
-         * <p>Query signed amount</p>
+         * <p>Query signed contract amount</p>
          */
         public Builder nodeName(String nodeName) {
             this.nodeName = nodeName;
@@ -459,7 +459,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The node type. The actual enum value is returned.</p>
+         * <p>The node type. The actual enumeration value is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>AGENT</p>
@@ -492,7 +492,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether there are pending follow-up turns to be dispatched.</p>
+         * <p>Indicates whether a follow-up turn is pending dispatch.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -503,7 +503,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The run log: saved node work records and artifacts.</p>
+         * <p>The run log. This includes the saved node work records and artifacts.</p>
          * 
          * <strong>example:</strong>
          * <p>[]</p>
@@ -525,7 +525,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The node running status. The actual enum value is returned.</p>
+         * <p>The node running status. The actual enumeration value is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>RUNNING</p>
@@ -679,7 +679,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The registered artifact ID. This parameter may be empty for artifacts derived only from the result summary.</p>
+             * <p>The registered artifact ID. This value may be empty only for artifacts from the result summary.</p>
              * 
              * <strong>example:</strong>
              * <p>artifact_example</p>
@@ -701,7 +701,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The stable reference of the artifact, including kind, id, and url. The URL of a registered artifact is a re-authentication entry point and can be empty.</p>
+             * <p>The stable reference of the artifact, which includes the kind, ID, and URL. The registered artifact URL serves as the re-authentication entry point and can be empty.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;kind&quot;:&quot;INLINE&quot;,&quot;id&quot;:&quot;amount_report&quot;,&quot;url&quot;:&quot;inline://amount_report&quot;}</p>
@@ -715,7 +715,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
              * <p>The artifact summary, excluding inline content.</p>
              * 
              * <strong>example:</strong>
-             * <p>Signed amount statistics completed</p>
+             * <p>Signed contract amount statistics completed</p>
              */
             public Builder summary(String summary) {
                 this.summary = summary;
@@ -726,7 +726,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
              * <p>The display title of the artifact.</p>
              * 
              * <strong>example:</strong>
-             * <p>Signed amount statistics report</p>
+             * <p>Signed contract amount statistical report</p>
              */
             public Builder title(String title) {
                 this.title = title;
@@ -843,7 +843,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, or ARTIFACT.</p>
+             * <p>The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.</p>
              * 
              * <strong>example:</strong>
              * <p>REPLY</p>
@@ -854,7 +854,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved original record content. Tool invocation and artifact metadata are JSON strings.</p>
+             * <p>The saved original record content. Tool invoke and artifact metadata are JSON character strings.</p>
              * 
              * <strong>example:</strong>
              * <p>Data query for this turn completed</p>
@@ -865,7 +865,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time taken for this work record, in milliseconds. The value is 0 for artifact records.</p>
+             * <p>The time consumed by this work record, in milliseconds. The value is 0 for artifact records.</p>
              * 
              * <strong>example:</strong>
              * <p>1200</p>
@@ -876,7 +876,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The key of the parent node, not the conversation ID.</p>
+             * <p>The key of the associated node. This is not the conversation ID.</p>
              * 
              * <strong>example:</strong>
              * <p>query.amount</p>
@@ -887,7 +887,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.</p>
+             * <p>The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-14T08:00:00Z</p>
@@ -996,7 +996,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, or ARTIFACT.</p>
+             * <p>The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.</p>
              * 
              * <strong>example:</strong>
              * <p>SKILL_CALL</p>
@@ -1007,7 +1007,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved original record content. Tool invocation and artifact metadata are JSON strings.</p>
+             * <p>The saved original record content. Tool invoke and artifact metadata are JSON character strings.</p>
              * 
              * <strong>example:</strong>
              * <p>Data query for this turn completed</p>
@@ -1018,7 +1018,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time taken for this work record, in milliseconds. The value is 0 for artifact records.</p>
+             * <p>The time consumed by this work record, in milliseconds. The value is 0 for artifact records.</p>
              * 
              * <strong>example:</strong>
              * <p>1200</p>
@@ -1029,7 +1029,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The key of the parent node, not the conversation ID.</p>
+             * <p>The key of the associated node. This is not the conversation ID.</p>
              * 
              * <strong>example:</strong>
              * <p>query.amount</p>
@@ -1040,7 +1040,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.</p>
+             * <p>The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-14T08:00:00Z</p>
@@ -1149,7 +1149,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, or ARTIFACT.</p>
+             * <p>The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.</p>
              * 
              * <strong>example:</strong>
              * <p>THINK</p>
@@ -1160,7 +1160,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved original record content. Tool invocation and artifact metadata are JSON strings.</p>
+             * <p>The saved original record content. Tool invoke and artifact metadata are JSON character strings.</p>
              * 
              * <strong>example:</strong>
              * <p>Data query for this turn completed</p>
@@ -1171,7 +1171,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time taken for this work record, in milliseconds. The value is 0 for artifact records.</p>
+             * <p>The time consumed by this work record, in milliseconds. The value is 0 for artifact records.</p>
              * 
              * <strong>example:</strong>
              * <p>1200</p>
@@ -1182,7 +1182,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The key of the parent node, not the conversation ID.</p>
+             * <p>The key of the associated node. This is not the conversation ID.</p>
              * 
              * <strong>example:</strong>
              * <p>query.amount</p>
@@ -1193,7 +1193,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.</p>
+             * <p>The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-14T08:00:00Z</p>
@@ -1302,7 +1302,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, or ARTIFACT.</p>
+             * <p>The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.</p>
              * 
              * <strong>example:</strong>
              * <p>TOOL_CALL</p>
@@ -1313,7 +1313,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved original record content. Tool invocation and artifact metadata are JSON strings.</p>
+             * <p>The saved original record content. Tool invoke and artifact metadata are JSON character strings.</p>
              * 
              * <strong>example:</strong>
              * <p>Data query for this turn completed</p>
@@ -1324,7 +1324,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time taken for this work record, in milliseconds. The value is 0 for artifact records.</p>
+             * <p>The time consumed by this work record, in milliseconds. The value is 0 for artifact records.</p>
              * 
              * <strong>example:</strong>
              * <p>1200</p>
@@ -1335,7 +1335,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The key of the parent node, not the conversation ID.</p>
+             * <p>The key of the associated node. This is not the conversation ID.</p>
              * 
              * <strong>example:</strong>
              * <p>query.amount</p>
@@ -1346,7 +1346,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.</p>
+             * <p>The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-14T08:00:00Z</p>
@@ -1455,7 +1455,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The artifacts: saved node work records and artifacts.</p>
+             * <p>The artifacts. These include the saved node work records and artifacts.</p>
              * 
              * <strong>example:</strong>
              * <p>[]</p>
@@ -1466,7 +1466,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The replies: saved node work records and artifacts.</p>
+             * <p>The replies. These include the saved node work records and artifacts.</p>
              * 
              * <strong>example:</strong>
              * <p>[]</p>
@@ -1477,7 +1477,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The skill calls: saved node work records and artifacts.</p>
+             * <p>The skill calls. These include the saved node work records and artifacts.</p>
              * 
              * <strong>example:</strong>
              * <p>[]</p>
@@ -1488,7 +1488,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The thoughts: saved node work records and artifacts.</p>
+             * <p>The thoughts. These include the saved node work records and artifacts.</p>
              * 
              * <strong>example:</strong>
              * <p>[]</p>
@@ -1499,7 +1499,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tool calls: saved node work records and artifacts.</p>
+             * <p>The tool calls. These include the saved node work records and artifacts.</p>
              * 
              * <strong>example:</strong>
              * <p>[]</p>
@@ -1621,7 +1621,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The registered artifact ID. This parameter may be empty for artifacts derived only from the result summary.</p>
+             * <p>The registered artifact ID. This value may be empty only for artifacts from the result summary.</p>
              * 
              * <strong>example:</strong>
              * <p>artifact_example</p>
@@ -1643,7 +1643,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The stable reference of the artifact, including kind, id, and url. The URL of a registered artifact is a re-authentication entry point and can be empty.</p>
+             * <p>The stable reference of the artifact, which includes the kind, ID, and URL. The registered artifact URL serves as the re-authentication entry point and can be empty.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;kind&quot;:&quot;INLINE&quot;,&quot;id&quot;:&quot;amount_report&quot;,&quot;url&quot;:&quot;inline://amount_report&quot;}</p>
@@ -1657,7 +1657,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
              * <p>The artifact summary, excluding inline content.</p>
              * 
              * <strong>example:</strong>
-             * <p>Signed amount statistics completed</p>
+             * <p>Signed contract amount statistics completed</p>
              */
             public Builder summary(String summary) {
                 this.summary = summary;
@@ -1668,7 +1668,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
              * <p>The display title of the artifact.</p>
              * 
              * <strong>example:</strong>
-             * <p>Signed amount statistics report</p>
+             * <p>Signed contract amount statistical report</p>
              */
             public Builder title(String title) {
                 this.title = title;
@@ -1785,7 +1785,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, or ARTIFACT.</p>
+             * <p>The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.</p>
              * 
              * <strong>example:</strong>
              * <p>REPLY</p>
@@ -1796,7 +1796,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved original record content. Tool invocation and artifact metadata are JSON strings.</p>
+             * <p>The saved original record content. Tool invoke and artifact metadata are JSON character strings.</p>
              * 
              * <strong>example:</strong>
              * <p>Data query for this turn completed</p>
@@ -1807,7 +1807,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time taken for this work record, in milliseconds. The value is 0 for artifact records.</p>
+             * <p>The time consumed by this work record, in milliseconds. The value is 0 for artifact records.</p>
              * 
              * <strong>example:</strong>
              * <p>1200</p>
@@ -1818,7 +1818,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The key of the parent node, not the conversation ID.</p>
+             * <p>The key of the associated node. This is not the conversation ID.</p>
              * 
              * <strong>example:</strong>
              * <p>query.amount</p>
@@ -1829,7 +1829,7 @@ public class GetNodeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.</p>
+             * <p>The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-14T08:00:00Z</p>

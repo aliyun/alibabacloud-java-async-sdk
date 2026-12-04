@@ -208,7 +208,7 @@ public class DisableOutputItemShareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the status code.</p>
+         * <p>The status code description.</p>
          * 
          * <strong>example:</strong>
          * <p>Invalid request parameters</p>
@@ -263,7 +263,7 @@ public class DisableOutputItemShareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when sharing was most recently enabled, in ISO 8601 format.</p>
+         * <p>The ISO 8601 time when sharing was most recently enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-11-16T13:00:00+00:00</p>
@@ -274,7 +274,7 @@ public class DisableOutputItemShareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The relative path for internal sharing. This value is empty when sharing is disabled.</p>
+         * <p>The relative path for in-site sharing. Empty when sharing is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -285,7 +285,7 @@ public class DisableOutputItemShareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The sharing token. This token exists when sharing is enabled and can be used to access the public sharing preview API operation.</p>
+         * <p>The share token, which exists when sharing is enabled. You can use this token to access the public share preview API.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -296,7 +296,7 @@ public class DisableOutputItemShareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The current absolute sharing URL. This value is empty when sharing is disabled.</p>
+         * <p>The current absolute share URL. Empty when sharing is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>

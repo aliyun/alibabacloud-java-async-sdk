@@ -687,10 +687,10 @@ public class GetWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of input attachments.</p>
+         * <p>The list of attachments.</p>
          * 
          * <strong>example:</strong>
-         * <p>example</p>
+         * <p>[{&quot;attachmentId&quot;:&quot;example&quot;,&quot;contentType&quot;:&quot;example&quot;,&quot;refUrl&quot;:&quot;example&quot;,&quot;resourceId&quot;:&quot;example&quot;,&quot;resourceKind&quot;:&quot;example&quot;,&quot;sizeBytes&quot;:1,&quot;title&quot;:&quot;example&quot;}]</p>
          */
         public Builder attachments(java.util.List<Attachments> attachments) {
             this.attachments = attachments;
@@ -698,7 +698,7 @@ public class GetWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The business status (seven states).</p>
+         * <p>The business status, which consists of seven states.</p>
          * 
          * <strong>example:</strong>
          * <p>PROCESSING</p>
@@ -778,7 +778,7 @@ public class GetWorkItemResponseBody extends TeaModel {
          * <p>The list of user IDs of the collaborators.</p>
          * 
          * <strong>example:</strong>
-         * <p>example</p>
+         * <p>[10001]</p>
          */
         public Builder collaboratorUserIds(java.util.List<Long> collaboratorUserIds) {
             this.collaboratorUserIds = collaboratorUserIds;
@@ -786,7 +786,7 @@ public class GetWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the associated session.</p>
+         * <p>The ID of the associated conversation.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -819,7 +819,7 @@ public class GetWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The creation source. Valid values: DEFAULT, TASK.</p>
+         * <p>The creation source. Valid values: DEFAULT and TASK.</p>
          * 
          * <strong>example:</strong>
          * <p>DEFAULT</p>
@@ -929,7 +929,7 @@ public class GetWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether it is a legacy free exploration topic.</p>
+         * <p>Indicates whether the work item is a legacy free exploration topic during the compatibility period.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -943,7 +943,7 @@ public class GetWorkItemResponseBody extends TeaModel {
          * <p>The list of user IDs of the visible members.</p>
          * 
          * <strong>example:</strong>
-         * <p>example</p>
+         * <p>[10001]</p>
          */
         public Builder memberUserIds(java.util.List<Long> memberUserIds) {
             this.memberUserIds = memberUserIds;
@@ -984,7 +984,7 @@ public class GetWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The personal pin status for the caller.</p>
+         * <p>The pin status for the caller.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1127,7 +1127,7 @@ public class GetWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The optimistic version number.</p>
+         * <p>The optimistic lock version number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1149,7 +1149,7 @@ public class GetWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The source of the visibility scope. Valid values: SELF, TASK, TEMPLATE.</p>
+         * <p>The source of the visibility scope. Valid values: SELF, TASK, and TEMPLATE.</p>
          * 
          * <strong>example:</strong>
          * <p>SELF</p>
@@ -1171,7 +1171,7 @@ public class GetWorkItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The four-state projection of the workflow status.</p>
+         * <p>The workflow status projection, which consists of four states.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -1185,7 +1185,7 @@ public class GetWorkItemResponseBody extends TeaModel {
          * <p>The list of IDs of the bound workflow templates.</p>
          * 
          * <strong>example:</strong>
-         * <p>example</p>
+         * <p>[&quot;tpl_example&quot;]</p>
          */
         public Builder workflowTemplateIds(java.util.List<String> workflowTemplateIds) {
             this.workflowTemplateIds = workflowTemplateIds;
@@ -1338,7 +1338,7 @@ public class GetWorkItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The access URL for the attachment (prefixed with an OpenAPI 302 redirect).</p>
+             * <p>The access URL of the attachment, which is prefixed with an OpenAPI 302 redirect.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>

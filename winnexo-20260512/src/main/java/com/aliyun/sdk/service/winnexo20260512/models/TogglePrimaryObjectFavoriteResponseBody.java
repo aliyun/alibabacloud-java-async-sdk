@@ -117,7 +117,7 @@ public class TogglePrimaryObjectFavoriteResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of follows by the user for the specified object type.</p>
+         * <p>The total number of follows for the user for this object type.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -128,7 +128,7 @@ public class TogglePrimaryObjectFavoriteResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the status code.</p>
+         * <p>The status code description.</p>
          * 
          * <strong>example:</strong>
          * <p>ok</p>
@@ -253,7 +253,7 @@ public class TogglePrimaryObjectFavoriteResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the status code.</p>
+             * <p>The status code description.</p>
              * 
              * <strong>example:</strong>
              * <p>string_value</p>
@@ -264,7 +264,7 @@ public class TogglePrimaryObjectFavoriteResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the aligned object: target ID or KR ID.</p>
+             * <p>The ID of the aligned object, which is the objective ID or KR ID.</p>
              * 
              * <strong>example:</strong>
              * <p>exampleObjectId</p>

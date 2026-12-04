@@ -156,7 +156,7 @@ public class OfflineAnnouncementResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the status was changed.</p>
+         * <p>Indicates whether a change was made.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -189,7 +189,7 @@ public class OfflineAnnouncementResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The prompt message.</p>
+         * <p>The message.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -211,7 +211,7 @@ public class OfflineAnnouncementResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data source status after re-parsing.</p>
+         * <p>The status of the re-parsed data source.</p>
          * 
          * <strong>example:</strong>
          * <p>OFFLINE</p>
@@ -222,7 +222,7 @@ public class OfflineAnnouncementResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The user who performed the update.</p>
+         * <p>The updater.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>

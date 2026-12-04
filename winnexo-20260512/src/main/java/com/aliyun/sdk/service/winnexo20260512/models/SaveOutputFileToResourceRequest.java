@@ -144,7 +144,7 @@ public class SaveOutputFileToResourceRequest extends Request {
         } 
 
         /**
-         * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+         * <p>The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
          * 
          * <strong>example:</strong>
          * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -156,7 +156,7 @@ public class SaveOutputFileToResourceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the target personal folder. If not specified, the user&quot;s default folder is automatically resolved.</p>
+         * <p>The ID of the target personal directory. If not provided, the default directory of the user is automatically resolved.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleDirectoryId</p>
@@ -172,7 +172,7 @@ public class SaveOutputFileToResourceRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>string_value</p>
+         * <p>[&quot;string_value&quot;]</p>
          */
         public Builder itemIds(java.util.List<String> itemIds) {
             String itemIdsShrink = shrink(itemIds, "itemIds", "json");
@@ -182,11 +182,7 @@ public class SaveOutputFileToResourceRequest extends Request {
         }
 
         /**
-         * <p>The save mode. Valid values:</p>
-         * <ul>
-         * <li>link: Links the resource to the output in a 1:1 idempotent manner. Edits to the output are synchronized to the resource.</li>
-         * <li>copy: Creates a snapshot copy. No limit on the number of copies.</li>
-         * </ul>
+         * <p>The save mode. Valid values: link (1:1 idempotent, where edits to the output are synchronized to the resource) and copy (unlimited copies, which creates a snapshot).</p>
          * 
          * <strong>example:</strong>
          * <p>link</p>
@@ -198,7 +194,7 @@ public class SaveOutputFileToResourceRequest extends Request {
         }
 
         /**
-         * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -210,7 +206,7 @@ public class SaveOutputFileToResourceRequest extends Request {
         }
 
         /**
-         * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -222,7 +218,7 @@ public class SaveOutputFileToResourceRequest extends Request {
         }
 
         /**
-         * <p>The tenant ID. This is a common parameter. In winnexo-cli, pass it explicitly with --tenant-id.</p>
+         * <p>The tenant ID. This is a common parameter. For winnexo-cli, pass it explicitly by using --tenant-id.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>

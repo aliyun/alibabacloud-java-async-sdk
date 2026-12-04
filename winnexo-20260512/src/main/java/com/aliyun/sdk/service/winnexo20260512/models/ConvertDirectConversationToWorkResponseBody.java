@@ -232,7 +232,7 @@ public class ConvertDirectConversationToWorkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of converted conversation turns.</p>
+         * <p>The number of converted session rounds.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -276,7 +276,7 @@ public class ConvertDirectConversationToWorkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether retries are supported.</p>
+         * <p>Indicates whether retries are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -331,7 +331,7 @@ public class ConvertDirectConversationToWorkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The cutoff message sequence number for the conversion.</p>
+         * <p>The message sequence number up to which the conversion is performed.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>

@@ -157,7 +157,7 @@ public class CreateUserWithGroupsResponseBody extends TeaModel {
          * <p>The display name of the user.</p>
          * 
          * <strong>example:</strong>
-         * <p>Zhang San</p>
+         * <p>John Doe</p>
          */
         public Builder displayName(String displayName) {
             this.displayName = displayName;

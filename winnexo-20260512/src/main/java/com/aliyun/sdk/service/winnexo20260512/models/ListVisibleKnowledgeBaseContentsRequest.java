@@ -201,7 +201,7 @@ public class ListVisibleKnowledgeBaseContentsRequest extends Request {
         } 
 
         /**
-         * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+         * <p>The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
          * 
          * <strong>example:</strong>
          * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -226,7 +226,7 @@ public class ListVisibleKnowledgeBaseContentsRequest extends Request {
         }
 
         /**
-         * <p>The name of the digital employee (operating object name).</p>
+         * <p>The name of the digital employee, which is the name of the operating object.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -239,7 +239,7 @@ public class ListVisibleKnowledgeBaseContentsRequest extends Request {
         }
 
         /**
-         * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -251,7 +251,7 @@ public class ListVisibleKnowledgeBaseContentsRequest extends Request {
         }
 
         /**
-         * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -263,7 +263,7 @@ public class ListVisibleKnowledgeBaseContentsRequest extends Request {
         }
 
         /**
-         * <p>The page number of the results to return. Default value: 1. Minimum value: 1. Maximum value: 200.</p>
+         * <p>The page number of the returned results. Default value: 1. Minimum value: 1. Maximum value: 200.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -275,7 +275,7 @@ public class ListVisibleKnowledgeBaseContentsRequest extends Request {
         }
 
         /**
-         * <p>The page size. Maximum value: 100.</p>
+         * <p>The number of entries per page. Maximum value: 100.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -287,11 +287,11 @@ public class ListVisibleKnowledgeBaseContentsRequest extends Request {
         }
 
         /**
-         * <p>The field by which to sort the results. Valid values:</p>
+         * <p>The field by which the returned results are sorted. Valid values:</p>
          * <ul>
-         * <li>event_time: event creation time</li>
-         * <li>event_execute_start_time: event execution time</li>
-         * <li>event_execute_finish_time: event completion time</li>
+         * <li>event_time: The time when the event was created.</li>
+         * <li>event_execute_start_time: The time when the event execution started.</li>
+         * <li>event_execute_finish_time: The time when the event execution was completed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -304,7 +304,7 @@ public class ListVisibleKnowledgeBaseContentsRequest extends Request {
         }
 
         /**
-         * <p>The sort order. This parameter takes effect only when sortBy is specified. Valid values: ASC, DESC (case-insensitive).</p>
+         * <p>The sort order. This parameter takes effect only when the sort field is specified. Valid values: ASC and DESC. The values are case-insensitive.</p>
          * 
          * <strong>example:</strong>
          * <p>desc</p>
@@ -319,7 +319,7 @@ public class ListVisibleKnowledgeBaseContentsRequest extends Request {
          * <p>The list of service source types.</p>
          * 
          * <strong>example:</strong>
-         * <p>string_value</p>
+         * <p>[&quot;K8S,SAE_K8S_SERVICE,FC3,VIP,DNS,AI,AGENT,CloudFlow,MSE_NACOS&quot;]</p>
          */
         public Builder sourceTypes(java.util.List<String> sourceTypes) {
             String sourceTypesShrink = shrink(sourceTypes, "sourceTypes", "json");

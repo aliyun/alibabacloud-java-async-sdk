@@ -143,7 +143,7 @@ public class RenameSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The last modified time in ISO 8601 format.</p>
+         * <p>The last modified time in ISO8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -154,7 +154,7 @@ public class RenameSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the status code.</p>
+         * <p>The status code description.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -176,7 +176,7 @@ public class RenameSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request trace ID.</p>
+         * <p>The request tracking ID.</p>
          * 
          * <strong>example:</strong>
          * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>

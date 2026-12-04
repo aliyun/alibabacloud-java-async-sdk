@@ -93,7 +93,7 @@ public class SaveGroupOutputFileToPersonalResourceResponseBody extends TeaModel 
         } 
 
         /**
-         * <p>SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</p>
+         * <p>The result code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -104,7 +104,7 @@ public class SaveGroupOutputFileToPersonalResourceResponseBody extends TeaModel 
         }
 
         /**
-         * <p>The description of the status code.</p>
+         * <p>The status code description.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -115,7 +115,7 @@ public class SaveGroupOutputFileToPersonalResourceResponseBody extends TeaModel 
         }
 
         /**
-         * <p>The request trace ID.</p>
+         * <p>The request tracking ID.</p>
          * 
          * <strong>example:</strong>
          * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -231,7 +231,7 @@ public class SaveGroupOutputFileToPersonalResourceResponseBody extends TeaModel 
             } 
 
             /**
-             * <p>The business error code (i18n key) returned upon failure.</p>
+             * <p>The business error code (i18n key), returned when the operation fails.</p>
              * 
              * <strong>example:</strong>
              * <p>ERR.Robject.UserOutput.ItemNotFound</p>
@@ -242,10 +242,10 @@ public class SaveGroupOutputFileToPersonalResourceResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The error description returned upon failure. The description is internationalized based on the request locale.</p>
+             * <p>The error description, returned when the operation fails. The description is internationalized based on the requested locale.</p>
              * 
              * <strong>example:</strong>
-             * <p>Group output does not exist</p>
+             * <p>The group deliverable does not exist</p>
              */
             public Builder errorMessage(String errorMessage) {
                 this.errorMessage = errorMessage;
@@ -253,7 +253,7 @@ public class SaveGroupOutputFileToPersonalResourceResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The output item ID.</p>
+             * <p>The deliverable detail ID.</p>
              * 
              * <strong>example:</strong>
              * <p>item-1</p>
@@ -264,7 +264,7 @@ public class SaveGroupOutputFileToPersonalResourceResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The sourceId of the newly created resource, returned upon success.</p>
+             * <p>The source ID of the newly created resource, returned when the operation is successful.</p>
              * 
              * <strong>example:</strong>
              * <p>exampleSourceId</p>

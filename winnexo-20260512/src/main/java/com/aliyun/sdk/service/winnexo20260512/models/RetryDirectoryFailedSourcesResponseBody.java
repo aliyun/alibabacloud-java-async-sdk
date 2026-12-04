@@ -169,7 +169,7 @@ public class RetryDirectoryFailedSourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the enterprise knowledge base folder. Failed resources in subfolders are recursively included.</p>
+         * <p>The enterprise knowledge base directory ID, which recursively includes failed resources in subdirectories.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleDirectoryId</p>
@@ -194,7 +194,7 @@ public class RetryDirectoryFailedSourcesResponseBody extends TeaModel {
          * <p>The list of source IDs that have been re-enqueued.</p>
          * 
          * <strong>example:</strong>
-         * <p>string_value</p>
+         * <p>[&quot;ID&quot;]</p>
          */
         public Builder enqueuedIds(java.util.List<String> enqueuedIds) {
             this.enqueuedIds = enqueuedIds;
@@ -202,7 +202,7 @@ public class RetryDirectoryFailedSourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of failed resources in the folder.</p>
+         * <p>The total number of failed resources in the directory.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -213,7 +213,7 @@ public class RetryDirectoryFailedSourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of failed data source IDs.</p>
+         * <p>The list of failed data sources.</p>
          */
         public Builder failedSources(java.util.List<FailedSources> failedSources) {
             this.failedSources = failedSources;
@@ -232,7 +232,7 @@ public class RetryDirectoryFailedSourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request trace ID.</p>
+         * <p>The request tracking ID.</p>
          * 
          * <strong>example:</strong>
          * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -243,7 +243,7 @@ public class RetryDirectoryFailedSourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of resources skipped because they are not in FAILED status.</p>
+         * <p>The number of skipped resources that are not in the FAILED state.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

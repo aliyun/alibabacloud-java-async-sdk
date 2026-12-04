@@ -125,10 +125,10 @@ public class GetScheduledTaskPushOptionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The hint displayed when no third-party accounts are bound.</p>
+         * <p>The prompt message displayed when no third-party account is bound.</p>
          * 
          * <strong>example:</strong>
-         * <p>No push channels are available</p>
+         * <p>No push channels available</p>
          */
         public Builder emptyHint(String emptyHint) {
             this.emptyHint = emptyHint;
@@ -136,7 +136,7 @@ public class GetScheduledTaskPushOptionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message.</p>
+         * <p>The message.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -231,7 +231,7 @@ public class GetScheduledTaskPushOptionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The external IM group ID.</p>
+             * <p>The ID of the external IM group.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -243,10 +243,10 @@ public class GetScheduledTaskPushOptionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The external IM group name.</p>
+             * <p>The name of the external IM group.</p>
              * 
              * <strong>example:</strong>
-             * <p>Project Collaboration Group</p>
+             * <p>Project collaboration group</p>
              */
             public Builder imGroupName(String imGroupName) {
                 this.imGroupName = imGroupName;
@@ -254,7 +254,7 @@ public class GetScheduledTaskPushOptionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The binding record ID of the IM group.</p>
+             * <p>The ID of the IM group binding record.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -354,10 +354,10 @@ public class GetScheduledTaskPushOptionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The reason why the option is grayed out.</p>
+             * <p>The reason why the option is disabled.</p>
              * 
              * <strong>example:</strong>
-             * <p>No push channel is bound</p>
+             * <p>No push channel bound</p>
              */
             public Builder disabledReason(String disabledReason) {
                 this.disabledReason = disabledReason;
@@ -365,7 +365,7 @@ public class GetScheduledTaskPushOptionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the feature is enabled. This parameter is optional when type is set to web_search.</p>
+             * <p>Specifies whether the feature is enabled. This parameter is available when type is set to web_search.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -393,7 +393,7 @@ public class GetScheduledTaskPushOptionsResponseBody extends TeaModel {
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>Group Chatbot</p>
+             * <p>Group chatbot</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -502,10 +502,10 @@ public class GetScheduledTaskPushOptionsResponseBody extends TeaModel {
             /**
              * <p>The notification method. Valid values:</p>
              * <ul>
-             * <li><strong>hdm_alarm_sms</strong>: SMS.</li>
-             * <li><strong>dingtalk</strong>: DingTalk chatbot.</li>
-             * <li><strong>hdm_alarm_sms_and_email</strong>: SMS and email.</li>
-             * <li><strong>hdm_alarm_sms,dingtalk</strong>: SMS and DingTalk chatbot.</li>
+             * <li><strong>hdm_alarm_sms</strong>: SMS</li>
+             * <li><strong>dingtalk</strong>: DingTalk chatbot</li>
+             * <li><strong>hdm_alarm_sms_and_email</strong>: SMS and email</li>
+             * <li><strong>hdm_alarm_sms,dingtalk</strong>: SMS and DingTalk chatbot</li>
              * </ul>
              * <p>This parameter is required.</p>
              * 
@@ -518,7 +518,7 @@ public class GetScheduledTaskPushOptionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The optional IM groups bound to this channel for the collaboration group. This value is empty when querying personal tasks.</p>
+             * <p>The optional IM groups bound to this channel for the collaboration group. This parameter is empty when querying personal tasks.</p>
              */
             public Builder imGroups(java.util.List<ImGroups> imGroups) {
                 this.imGroups = imGroups;
@@ -526,7 +526,7 @@ public class GetScheduledTaskPushOptionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The supported methods: HEAD, GET, POST, PUT, DELETE, PATCH, OPTIONS.</p>
+             * <p>The supported methods: HEAD, GET, POST, PUT, DELETE, PATCH, and OPTIONS.</p>
              */
             public Builder methods(java.util.List<Methods> methods) {
                 this.methods = methods;

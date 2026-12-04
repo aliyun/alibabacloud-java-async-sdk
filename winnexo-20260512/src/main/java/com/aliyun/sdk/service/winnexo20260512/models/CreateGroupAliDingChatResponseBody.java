@@ -184,7 +184,7 @@ public class CreateGroupAliDingChatResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The session ID, typically used for JSSDK.</p>
+         * <p>The chat ID, typically used for JSSDK.</p>
          * 
          * <strong>example:</strong>
          * <p>cidxxxxxxxx</p>
@@ -250,10 +250,10 @@ public class CreateGroupAliDingChatResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The bot name.</p>
+         * <p>The name of the bot.</p>
          * 
          * <strong>example:</strong>
-         * <p>CustomerProjectGroup</p>
+         * <p>Customer Project Group</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -283,7 +283,7 @@ public class CreateGroupAliDingChatResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier on the business system side, that is, the business ID.</p>
+         * <p>The unique identifier in the business system, which is the business ID.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleSourceId</p>
@@ -297,7 +297,7 @@ public class CreateGroupAliDingChatResponseBody extends TeaModel {
          * <p>The signing status. Valid values:</p>
          * <ul>
          * <li>CREATED: Created but not signed.</li>
-         * <li>SUCCESS: Signed.</li>
+         * <li>SUCCESS: Signed successfully.</li>
          * <li>STOP: Terminated.</li>
          * </ul>
          * 

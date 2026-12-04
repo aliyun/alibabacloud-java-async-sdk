@@ -159,7 +159,7 @@ public class SendWorkItemMessageRequest extends Request {
         } 
 
         /**
-         * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+         * <p>The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
          * 
          * <strong>example:</strong>
          * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -171,7 +171,7 @@ public class SendWorkItemMessageRequest extends Request {
         }
 
         /**
-         * <p>The ID of the collaboration space.</p>
+         * <p>The collaboration space ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -188,7 +188,7 @@ public class SendWorkItemMessageRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Compile a list of next steps based on the previous discussion</p>
+         * <p>Compile a list of next steps based on our recent discussion</p>
          */
         public Builder content(String content) {
             this.putBodyParameter("content", content);
@@ -197,7 +197,7 @@ public class SendWorkItemMessageRequest extends Request {
         }
 
         /**
-         * <p>The conversation ID returned by the API operation for creating a free exploration. You must specify at least one of this parameter and workItemId. If both are specified, they must match.</p>
+         * <p>The conversation ID returned when creating a free exploration session. You must specify at least one of workItemId and conversationId. If both are specified, they must be consistent.</p>
          * 
          * <strong>example:</strong>
          * <p>01234567-89ab-4def-8123-456789abcdef</p>
@@ -209,7 +209,7 @@ public class SendWorkItemMessageRequest extends Request {
         }
 
         /**
-         * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -221,7 +221,7 @@ public class SendWorkItemMessageRequest extends Request {
         }
 
         /**
-         * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -245,7 +245,7 @@ public class SendWorkItemMessageRequest extends Request {
         }
 
         /**
-         * <p>The ID of the free exploration work item. This parameter is compatible with the legacy-topic:<conversationId> format. You must specify at least one of workItemId and conversationId. If both are specified, they must point to the same session.</p>
+         * <p>The free exploration work item ID. This parameter is compatible with the legacy-topic:<conversationId> format. You must specify at least one of workItemId and conversationId. If both are specified, they must point to the same session.</p>
          * 
          * <strong>example:</strong>
          * <p>wi_0123456789abcdef0123456789abcdef</p>

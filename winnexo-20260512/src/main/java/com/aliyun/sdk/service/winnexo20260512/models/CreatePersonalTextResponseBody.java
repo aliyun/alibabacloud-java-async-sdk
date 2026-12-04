@@ -158,7 +158,7 @@ public class CreatePersonalTextResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</p>
+         * <p>The response code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -180,7 +180,7 @@ public class CreatePersonalTextResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The creation time in ISO 8601 format.</p>
+         * <p>The creation time in ISO8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-05-22 18:18:56</p>
@@ -224,7 +224,7 @@ public class CreatePersonalTextResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The travel scale of the partner.</p>
+         * <p>The business travel scale of the partner.</p>
          * 
          * <strong>example:</strong>
          * <p>read:user,read:repo,write:repo,read:org,read:group</p>
@@ -246,16 +246,12 @@ public class CreatePersonalTextResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The filter status.</p>
+         * <p>The filter status. Valid values:</p>
          * <ul>
-         * <li><p>0: All.</p>
-         * </li>
-         * <li><p>1: Unconfirmed.</p>
-         * </li>
-         * <li><p>3: Ignored.</p>
-         * </li>
-         * <li><p>4: Rejected.</p>
-         * </li>
+         * <li>0: All.</li>
+         * <li>1: Unconfirmed.</li>
+         * <li>3: Ignored.</li>
+         * <li>4: Rejected.</li>
          * </ul>
          * 
          * <strong>example:</strong>

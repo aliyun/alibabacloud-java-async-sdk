@@ -105,7 +105,7 @@ public class RevertGraphDraftResourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The prompt message.</p>
+         * <p>The message.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -116,7 +116,7 @@ public class RevertGraphDraftResourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request trace ID.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -127,7 +127,7 @@ public class RevertGraphDraftResourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the draft is actually revoked (true / false).</p>
+         * <p>Indicates whether the draft was actually reverted.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

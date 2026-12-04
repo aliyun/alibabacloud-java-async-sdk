@@ -364,7 +364,7 @@ public class GetScheduledTaskExecutionDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The completion time (ISO 8601).</p>
+         * <p>The completion time (ISO8601).</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -375,7 +375,7 @@ public class GetScheduledTaskExecutionDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The complete execution content.</p>
+         * <p>The full execution content.</p>
          * 
          * <strong>example:</strong>
          * <p>Sample content</p>
@@ -386,7 +386,7 @@ public class GetScheduledTaskExecutionDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the actual session used for this task execution.</p>
+         * <p>The actual session ID used for this task execution.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleConversationId</p>
@@ -449,7 +449,7 @@ public class GetScheduledTaskExecutionDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The creation time (ISO 8601).</p>
+         * <p>The creation time (ISO8601).</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -512,7 +512,7 @@ public class GetScheduledTaskExecutionDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -534,7 +534,7 @@ public class GetScheduledTaskExecutionDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The start time (ISO 8601).</p>
+         * <p>The start time (ISO8601).</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>

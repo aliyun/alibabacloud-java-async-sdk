@@ -242,7 +242,7 @@ public class QueryWorkItemFeedRequest extends Request {
         } 
 
         /**
-         * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+         * <p>The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
          * 
          * <strong>example:</strong>
          * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -254,10 +254,10 @@ public class QueryWorkItemFeedRequest extends Request {
         }
 
         /**
-         * <p>The business status filter (seven states).</p>
+         * <p>The business status filter that supports seven states.</p>
          * 
          * <strong>example:</strong>
-         * <p>example</p>
+         * <p>[&quot;PROCESSING&quot;]</p>
          */
         public Builder businessStatuses(java.util.List<String> businessStatuses) {
             String businessStatusesShrink = shrink(businessStatuses, "businessStatuses", "json");
@@ -280,7 +280,7 @@ public class QueryWorkItemFeedRequest extends Request {
         }
 
         /**
-         * <p>The pagination cursor. Use the nextCursor value from the previous response.</p>
+         * <p>The pagination cursor. Obtain the value from the nextCursor field in the previous response.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -295,7 +295,7 @@ public class QueryWorkItemFeedRequest extends Request {
          * <p>The work item type filter.</p>
          * 
          * <strong>example:</strong>
-         * <p>example</p>
+         * <p>[&quot;WORKFLOW&quot;]</p>
          */
         public Builder itemTypes(java.util.List<String> itemTypes) {
             String itemTypesShrink = shrink(itemTypes, "itemTypes", "json");
@@ -317,7 +317,7 @@ public class QueryWorkItemFeedRequest extends Request {
         }
 
         /**
-         * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -329,7 +329,7 @@ public class QueryWorkItemFeedRequest extends Request {
         }
 
         /**
-         * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -356,7 +356,7 @@ public class QueryWorkItemFeedRequest extends Request {
          * <p>The priority filter.</p>
          * 
          * <strong>example:</strong>
-         * <p>example</p>
+         * <p>[&quot;HIGH&quot;]</p>
          */
         public Builder priorities(java.util.List<String> priorities) {
             String prioritiesShrink = shrink(priorities, "priorities", "json");
@@ -378,7 +378,7 @@ public class QueryWorkItemFeedRequest extends Request {
         }
 
         /**
-         * <p>The ID of the source task. If specified, the flat sub-items of the task are returned.</p>
+         * <p>The ID of the source task. If specified, the flat child items of the task are returned.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>

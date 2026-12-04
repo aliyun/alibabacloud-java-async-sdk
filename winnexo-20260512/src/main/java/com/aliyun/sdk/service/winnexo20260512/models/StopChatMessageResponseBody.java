@@ -156,7 +156,7 @@ public class StopChatMessageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The reason for stopping.</p>
+         * <p>The termination reason.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>

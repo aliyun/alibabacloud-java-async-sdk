@@ -158,7 +158,7 @@ public class ClearOperatingObjectFavoritesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code. SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</p>
+         * <p>The status code. A value of SUCCESS indicates success. If the request fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -169,7 +169,7 @@ public class ClearOperatingObjectFavoritesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The graph name. You can call listGraphs to obtain the value.</p>
+         * <p>The name of the graph. You can call listGraphs to obtain the graph name.</p>
          * 
          * <strong>example:</strong>
          * <p>crm</p>
@@ -180,7 +180,7 @@ public class ClearOperatingObjectFavoritesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status code description.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>ok</p>
@@ -202,7 +202,7 @@ public class ClearOperatingObjectFavoritesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The digital employee name (operating object name, optional).</p>
+         * <p>The name of the digital employee, which is the name of the operating object. This parameter is optional.</p>
          * 
          * <strong>example:</strong>
          * <p>customer_assistant</p>
@@ -213,7 +213,7 @@ public class ClearOperatingObjectFavoritesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of remaining followed objects within the specified scope.</p>
+         * <p>The number of remaining subscribed objects in the exact scope.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -224,7 +224,7 @@ public class ClearOperatingObjectFavoritesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of physical follow records that were actually deleted.</p>
+         * <p>The number of physical subscription records that are actually deleted.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -246,7 +246,7 @@ public class ClearOperatingObjectFavoritesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the remaining record count has been verified as zero within the same transaction.</p>
+         * <p>Specifies whether the remaining records have been verified to be zero within the same transaction.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

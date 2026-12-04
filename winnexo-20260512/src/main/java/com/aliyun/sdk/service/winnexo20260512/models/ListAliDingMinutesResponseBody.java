@@ -130,7 +130,7 @@ public class ListAliDingMinutesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether more pages are available.</p>
+         * <p>Indicates whether there is a next page.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -141,7 +141,7 @@ public class ListAliDingMinutesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The location clusters.</p>
+         * <p>The location clustering.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -149,7 +149,7 @@ public class ListAliDingMinutesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the status code.</p>
+         * <p>The status code description.</p>
          * 
          * <strong>example:</strong>
          * <p>ok</p>
@@ -308,7 +308,7 @@ public class ListAliDingMinutesResponseBody extends TeaModel {
              * <p>The name of the creator.</p>
              * 
              * <strong>example:</strong>
-             * <p>John Doe</p>
+             * <p>Zhang San</p>
              */
             public Builder creatorName(String creatorName) {
                 this.creatorName = creatorName;
@@ -338,7 +338,7 @@ public class ListAliDingMinutesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DingTalk meeting minutes ID.</p>
+             * <p>The ID of the DingTalk meeting transcript.</p>
              * 
              * <strong>example:</strong>
              * <p>76327569643231383535353939365f3436383537393431335f32</p>
@@ -360,7 +360,7 @@ public class ListAliDingMinutesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task status. Running is returned upon submission.</p>
+             * <p>The task status. The value Running is returned immediately after the task is submitted.</p>
              * 
              * <strong>example:</strong>
              * <p>FINISHED</p>
@@ -374,7 +374,7 @@ public class ListAliDingMinutesResponseBody extends TeaModel {
              * <p>The title of the scheduled meeting.</p>
              * 
              * <strong>example:</strong>
-             * <p>Weekly Project Meeting</p>
+             * <p>Project weekly meeting</p>
              */
             public Builder title(String title) {
                 this.title = title;

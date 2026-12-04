@@ -156,7 +156,7 @@ public class RunSkillResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The task creation time in ISO 8601 UTC format.</p>
+         * <p>The time when the task was created, in ISO 8601 UTC format.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -189,7 +189,7 @@ public class RunSkillResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The asynchronous task ID, used for querying with getSkillRun.</p>
+         * <p>The asynchronous task ID, which is used to query the task by calling getSkillRun.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleRunId</p>
@@ -200,7 +200,7 @@ public class RunSkillResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The skill code that was actually executed.</p>
+         * <p>The code of the executed skill.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -222,7 +222,7 @@ public class RunSkillResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The task status. Returns Running immediately upon submission.</p>
+         * <p>The task status. The value Running is returned immediately upon submission.</p>
          * 
          * <strong>example:</strong>
          * <p>READY</p>

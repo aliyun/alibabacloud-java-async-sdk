@@ -151,7 +151,7 @@ public class ListUserVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status code description.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -340,7 +340,7 @@ public class ListUserVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user ID of the timesheet submitter.</p>
+             * <p>The user ID of the submitter.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -739,7 +739,7 @@ public class ListUserVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
              * <p>The description of the to-do card type.</p>
              * 
              * <strong>example:</strong>
-             * <p>Product materials and user instructions</p>
+             * <p>Product materials and instructions</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -813,7 +813,7 @@ public class ListUserVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the resource has a pending knowledge base submission record.</p>
+             * <p>Indicates whether the resource has a pending knowledge base submission record for approval.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -854,7 +854,7 @@ public class ListUserVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The visibility mode of the knowledge base for digital employees.</p>
+             * <p>The visibility mode of the knowledge base for digital workers.</p>
              * 
              * <strong>example:</strong>
              * <p>PUBLIC</p>
@@ -865,7 +865,7 @@ public class ListUserVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the item is read-only.</p>
+             * <p>Indicates whether the resource is read-only.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>

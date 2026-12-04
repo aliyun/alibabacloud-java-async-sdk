@@ -106,7 +106,7 @@ public class ExecuteScheduledTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>业务状态码：成功为 200，失败为后端错误码</p>
+         * <p>The business status code. A value of 200 indicates success, and other values indicate backend error codes.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class ExecuteScheduledTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>执行记录 ID</p>
+         * <p>The execution record ID.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleExecutionId</p>
@@ -128,7 +128,7 @@ public class ExecuteScheduledTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>错误描述，成功时为空</p>
+         * <p>The error description. This field is empty if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>ok</p>
@@ -139,7 +139,7 @@ public class ExecuteScheduledTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>请求追踪 ID</p>
+         * <p>The request tracking ID.</p>
          * 
          * <strong>example:</strong>
          * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -150,7 +150,7 @@ public class ExecuteScheduledTaskResponseBody extends TeaModel {
         }
 
         /**
-         * taskExecution.
+         * <p>The task execution metadata. This metadata can be passed through to the Chat pipeline to continue execution.</p>
          */
         public Builder taskExecution(TaskExecution taskExecution) {
             this.taskExecution = taskExecution;
@@ -359,7 +359,7 @@ public class ExecuteScheduledTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>任务 AUTO 偏好：none=默认、performance=效果优先、credit=成本优先</p>
+             * <p>The AUTO preference for the task.</p>
              * 
              * <strong>example:</strong>
              * <p>none</p>
@@ -370,7 +370,10 @@ public class ExecuteScheduledTaskResponseBody extends TeaModel {
             }
 
             /**
-             * billingId.
+             * <p>The billing ID used for the Chat callback to end billing. The format is BL-{tenantId}-{32-character hexadecimal string}. This field may be empty.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>BL-10000-0123456789abcdef0123456789abcdef</p>
              */
             public Builder billingId(String billingId) {
                 this.billingId = billingId;
@@ -378,7 +381,10 @@ public class ExecuteScheduledTaskResponseBody extends TeaModel {
             }
 
             /**
-             * collaborationGroupId.
+             * <p>The ID of the collaboration group to which the task belongs. An empty value indicates a personal task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>exampleCollaborationGroupId</p>
              */
             public Builder collaborationGroupId(String collaborationGroupId) {
                 this.collaborationGroupId = collaborationGroupId;
@@ -386,7 +392,7 @@ public class ExecuteScheduledTaskResponseBody extends TeaModel {
             }
 
             /**
-             * enableWebSearch.
+             * <p>Indicates whether web search is enabled.</p>
              */
             public Builder enableWebSearch(Boolean enableWebSearch) {
                 this.enableWebSearch = enableWebSearch;
@@ -394,7 +400,7 @@ public class ExecuteScheduledTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>执行记录 ID</p>
+             * <p>The execution record ID.</p>
              * 
              * <strong>example:</strong>
              * <p>exampleExecutionId</p>
@@ -405,7 +411,7 @@ public class ExecuteScheduledTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>执行模型档位</p>
+             * <p>The execution model tier. Valid values: flagship, standard, and quick.</p>
              * 
              * <strong>example:</strong>
              * <p>auto</p>
@@ -416,7 +422,7 @@ public class ExecuteScheduledTaskResponseBody extends TeaModel {
             }
 
             /**
-             * operatingObjectName.
+             * <p>The list of digital employee names.</p>
              */
             public Builder operatingObjectName(java.util.List<String> operatingObjectName) {
                 this.operatingObjectName = operatingObjectName;
@@ -424,7 +430,7 @@ public class ExecuteScheduledTaskResponseBody extends TeaModel {
             }
 
             /**
-             * skillCodes.
+             * <p>The list of associated skill codes.</p>
              */
             public Builder skillCodes(java.util.List<String> skillCodes) {
                 this.skillCodes = skillCodes;
@@ -432,7 +438,10 @@ public class ExecuteScheduledTaskResponseBody extends TeaModel {
             }
 
             /**
-             * taskId.
+             * <p>The task ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>exampleTaskId</p>
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;
@@ -440,7 +449,10 @@ public class ExecuteScheduledTaskResponseBody extends TeaModel {
             }
 
             /**
-             * taskName.
+             * <p>The task name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Daily Sales Data Summary</p>
              */
             public Builder taskName(String taskName) {
                 this.taskName = taskName;
@@ -448,7 +460,10 @@ public class ExecuteScheduledTaskResponseBody extends TeaModel {
             }
 
             /**
-             * taskUnderstand.
+             * <p>The task understanding content.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Summarize daily sales data and generate a report</p>
              */
             public Builder taskUnderstand(String taskUnderstand) {
                 this.taskUnderstand = taskUnderstand;
@@ -456,7 +471,10 @@ public class ExecuteScheduledTaskResponseBody extends TeaModel {
             }
 
             /**
-             * tenantId.
+             * <p>The ID of the tenant to which the task belongs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10000</p>
              */
             public Builder tenantId(String tenantId) {
                 this.tenantId = tenantId;
@@ -464,7 +482,10 @@ public class ExecuteScheduledTaskResponseBody extends TeaModel {
             }
 
             /**
-             * userId.
+             * <p>The ID of the user who owns the task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10001</p>
              */
             public Builder userId(String userId) {
                 this.userId = userId;

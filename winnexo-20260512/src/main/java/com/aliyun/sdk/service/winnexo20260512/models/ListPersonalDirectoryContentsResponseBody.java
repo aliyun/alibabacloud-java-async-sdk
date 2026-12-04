@@ -162,7 +162,7 @@ public class ListPersonalDirectoryContentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -173,7 +173,7 @@ public class ListPersonalDirectoryContentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries returned per page. Default value: 10.</p>
+         * <p>The number of items returned per page. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -290,7 +290,7 @@ public class ListPersonalDirectoryContentsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The bound object ID.</p>
+             * <p>The ID of the bound object.</p>
              * 
              * <strong>example:</strong>
              * <p>exampleObjectId</p>
@@ -301,7 +301,7 @@ public class ListPersonalDirectoryContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The object name.</p>
+             * <p>The name of the object.</p>
              * 
              * <strong>example:</strong>
              * <p>string_value</p>
@@ -312,7 +312,7 @@ public class ListPersonalDirectoryContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The bound object type, such as customer or project.</p>
+             * <p>The object type of the attached object, such as customer or project.</p>
              * 
              * <strong>example:</strong>
              * <p>string_value</p>
@@ -323,7 +323,7 @@ public class ListPersonalDirectoryContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the object type, such as &quot;Customer&quot;, resolved from the graph schema. The value is null when there is a cache miss.</p>
+             * <p>The display name of the object type, such as &quot;Customer&quot;. This name is parsed from the graph schema. If the cache is missing, the value is null.</p>
              * 
              * <strong>example:</strong>
              * <p>string_value</p>
@@ -606,7 +606,7 @@ public class ListPersonalDirectoryContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modification time.</p>
+             * <p>The last update time.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -658,7 +658,7 @@ public class ListPersonalDirectoryContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of resources with the FAILED status. This parameter is returned only when the top-level KB directory is listed.</p>
+             * <p>The number of resources in the FAILED state. This parameter is returned only when the top-level directory list of the knowledge base is queried.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -669,7 +669,7 @@ public class ListPersonalDirectoryContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The knowledge base (KB) ownership type. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).</p>
+             * <p>The ownership type of the knowledge base. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).</p>
              * 
              * <strong>example:</strong>
              * <p>string_value</p>
@@ -680,7 +680,7 @@ public class ListPersonalDirectoryContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of resources with the READY status. This parameter is returned only when the top-level KB directory is listed.</p>
+             * <p>The number of resources in the READY state. This parameter is returned only when the top-level directory list of the knowledge base is queried.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -691,7 +691,7 @@ public class ListPersonalDirectoryContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource status. This parameter has a value only when itemType is resource.</p>
+             * <p>The resource status. This parameter has a value only when itemType is set to resource.</p>
              * 
              * <strong>example:</strong>
              * <p>string_value</p>
@@ -702,7 +702,7 @@ public class ListPersonalDirectoryContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of resources under the directory and its subdirectories. This parameter is returned only when the top-level KB directory is listed.</p>
+             * <p>The total number of resources in the directory and its subdirectories. This parameter is returned only when the top-level directory list of the knowledge base is queried.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

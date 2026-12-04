@@ -235,7 +235,7 @@ public class PreviewPersonalSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The public download URL of the file.</p>
+         * <p>The public download URL, which is the URL of the downloadable file.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/winnexo/resource">https://example.com/winnexo/resource</a></p>
@@ -246,7 +246,7 @@ public class PreviewPersonalSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request trace ID.</p>
+         * <p>The request tracking ID.</p>
          * 
          * <strong>example:</strong>
          * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>

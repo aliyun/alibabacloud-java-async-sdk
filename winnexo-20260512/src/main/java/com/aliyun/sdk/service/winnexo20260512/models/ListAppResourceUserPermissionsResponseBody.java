@@ -173,7 +173,7 @@ public class ListAppResourceUserPermissionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The permission filter.</p>
+         * <p>The permission point filter.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -277,7 +277,7 @@ public class ListAppResourceUserPermissionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The permission filter.</p>
+             * <p>The permission point filter.</p>
              */
             public Builder permissions(java.util.List<String> permissions) {
                 this.permissions = permissions;

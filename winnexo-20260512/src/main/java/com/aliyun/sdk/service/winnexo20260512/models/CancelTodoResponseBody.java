@@ -141,7 +141,7 @@ public class CancelTodoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message.</p>
+         * <p>The error description.</p>
          * 
          * <strong>example:</strong>
          * <p>The requested resource does not exist</p>
@@ -152,7 +152,7 @@ public class CancelTodoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The request tracking ID.</p>
          * 
          * <strong>example:</strong>
          * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -174,7 +174,7 @@ public class CancelTodoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the canceled to-do item. This parameter is empty if the to-do item is located by workItemId.</p>
+         * <p>The ID of the canceled to-do item. This field is empty when the to-do item is located by workItemId.</p>
          * 
          * <strong>example:</strong>
          * <p>todo_abc123</p>

@@ -112,7 +112,7 @@ public class ListGraphSchemasResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The prompt message.</p>
+         * <p>The message.</p>
          * 
          * <strong>example:</strong>
          * <p>ok</p>
@@ -303,7 +303,7 @@ public class ListGraphSchemasResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The currently active schema version number. The value is 0.0.0 for a quick-created placeholder graph.</p>
+             * <p>The version number of the current active schema. For quick-created placeholder graphs, the value is 0.0.0.</p>
              * 
              * <strong>example:</strong>
              * <p>0.0.0</p>
@@ -314,7 +314,7 @@ public class ListGraphSchemasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The business description of the graph. An empty string is returned if this parameter is not configured.</p>
+             * <p>The business description of the graph. If not configured, an empty string is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>Customer domain semantic graph</p>
@@ -336,7 +336,7 @@ public class ListGraphSchemasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The graph name.</p>
+             * <p>The name of the graph.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -360,7 +360,7 @@ public class ListGraphSchemasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the graph contains a draft.</p>
+             * <p>Specifies whether a draft is included.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -372,7 +372,7 @@ public class ListGraphSchemasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether this is the default group.</p>
+             * <p>Specifies whether it is the default group.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -384,7 +384,7 @@ public class ListGraphSchemasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of object types. The value falls back to 0 if parsing fails.</p>
+             * <p>The number of object_type objects. If parsing fails, the default value is 0.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -396,7 +396,7 @@ public class ListGraphSchemasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of relations. The value falls back to 0 if parsing fails.</p>
+             * <p>The number of relations. If parsing fails, the default value is 0.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -408,7 +408,7 @@ public class ListGraphSchemasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of semantic tags. An empty array [] is returned if this parameter is not configured.</p>
+             * <p>The list of semantic tags. If not configured, an empty array [] is returned.</p>
              * <p>This parameter is required.</p>
              */
             public Builder semanticTags(java.util.List<String> semanticTags) {

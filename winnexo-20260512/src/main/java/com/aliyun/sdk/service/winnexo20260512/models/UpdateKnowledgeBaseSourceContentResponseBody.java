@@ -181,7 +181,7 @@ public class UpdateKnowledgeBaseSourceContentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier on the business system side, that is, the business ID.</p>
+         * <p>The unique identifier on the business system side, which is the business ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -205,7 +205,7 @@ public class UpdateKnowledgeBaseSourceContentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The task running status.</p>
+         * <p>The running status of the task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
