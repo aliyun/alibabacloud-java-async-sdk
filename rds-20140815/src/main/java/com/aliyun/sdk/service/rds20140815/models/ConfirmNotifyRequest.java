@@ -75,7 +75,7 @@ public class ConfirmNotifyRequest extends Request {
         } 
 
         /**
-         * <p>The Alibaba Cloud account ID of the user who confirms the notification. You can also set this parameter to <strong>0</strong>, which indicates that the notification is automatically confirmed by the system.</p>
+         * <p>The Alibaba Cloud account ID of the user who confirms the notification. You can also specify <strong>0</strong> to indicate that the notification is automatically confirmed by the system.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

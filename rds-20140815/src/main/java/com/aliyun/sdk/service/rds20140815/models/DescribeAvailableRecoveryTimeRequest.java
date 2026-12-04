@@ -157,7 +157,7 @@ public class DescribeAvailableRecoveryTimeRequest extends Request {
         }
 
         /**
-         * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
+         * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rm-uf6wjk5****</p>
@@ -190,7 +190,7 @@ public class DescribeAvailableRecoveryTimeRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmy****</p>

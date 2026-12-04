@@ -146,7 +146,7 @@ public class ModifyDBInstanceNetworkExpireTimeRequest extends Request {
         } 
 
         /**
-         * <p>The number of days for the classic network endpoint reservation. Valid values: <strong>1 to 120</strong>. Unit: days.</p>
+         * <p>The number of days to retain the classic network endpoint. Valid values: <strong>1 to 120</strong>. Unit: days.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -159,9 +159,9 @@ public class ModifyDBInstanceNetworkExpireTimeRequest extends Request {
         }
 
         /**
-         * <p>The classic network connectivity endpoint to be extended. Two types of classic network endpoints are supported:</p>
+         * <p>The classic network endpoint to be extended. Classic network endpoints are of the following types:</p>
          * <ul>
-         * <li>Classic network internal network endpoint</li>
+         * <li>Classic network internal endpoint</li>
          * <li>Classic network read/write splitting endpoint</li>
          * </ul>
          * <p>This parameter is required.</p>
@@ -176,7 +176,7 @@ public class ModifyDBInstanceNetworkExpireTimeRequest extends Request {
         }
 
         /**
-         * <p>The instance ID. You can call DescribeDBInstances to obtain the instance ID.</p>
+         * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

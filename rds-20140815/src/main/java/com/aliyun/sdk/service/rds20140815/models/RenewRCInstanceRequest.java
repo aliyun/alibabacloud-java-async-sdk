@@ -275,11 +275,11 @@ public class RenewRCInstanceRequest extends Request {
         /**
          * <p>Specifies whether to enable automatic payment. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Automatic payment is enabled. Make sure that your account balance is sufficient.</li>
-         * <li><strong>false</strong>: Only an order is generated. No payment is made.</li>
+         * <li><strong>true</strong>: enables automatic payment. Make sure that your account balance is sufficient.</li>
+         * <li><strong>false</strong>: generates an unpaid order without deducting fees.</li>
          * </ul>
          * <blockquote>
-         * <p>Default value: true. If your payment method has insufficient balance, set AutoPay to false. In this case, an unpaid order is generated. You can log on to the ApsaraDB RDS console to pay for the order.</p>
+         * <p>Default value: true. If the balance of your payment method is insufficient, you can change the AutoPay Settings to false to generate an unpaid order. Then, you can log on to the ApsaraDB RDS console to complete the payment.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -292,10 +292,10 @@ public class RenewRCInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable auto-renewal. Valid values:</p>
+         * <p>Specifies whether to enable auto-renewal for the instance. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Auto-renewal is enabled.</li>
-         * <li><strong>false</strong> (default): Auto-renewal is disabled.</li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong> (default): no.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -308,10 +308,10 @@ public class RenewRCInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to use coupons. Valid values:</p>
+         * <p>Specifies whether to use vouchers. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong> (default): Coupons are used.</li>
-         * <li><strong>false</strong>: Coupons are not used.</li>
+         * <li><strong>true</strong> (default): uses vouchers.</li>
+         * <li><strong>false</strong>: does not use vouchers.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -324,10 +324,10 @@ public class RenewRCInstanceRequest extends Request {
         }
 
         /**
-         * <p>The additional information about the order.</p>
+         * <p>The additional information of the order.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;promotion_input_param\&quot;:\&quot;{\\\&quot;promotionFilter\\\&quot;:{},\\\&quot;promotionOptionCode\\\&quot;:\\\&quot;youhui_quan\\\&quot;}\&quot;}</p>
+         * <p>{&quot;promotion_input_param&quot;:&quot;{\&quot;promotionFilter\&quot;:{},\&quot;promotionOptionCode\&quot;:\&quot;youhui_quan\&quot;}&quot;}</p>
          */
         public Builder businessInfo(String businessInfo) {
             this.putQueryParameter("BusinessInfo", businessInfo);
@@ -336,7 +336,7 @@ public class RenewRCInstanceRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotency of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>ETnLKlblzczshOTUbOC****</p>
@@ -384,7 +384,7 @@ public class RenewRCInstanceRequest extends Request {
         }
 
         /**
-         * <p>The billing method of the target instance. Only <strong>Prepaid</strong> (upfront, subscription) is supported.</p>
+         * <p>The billing method of the target instance. Only <strong>Prepaid</strong> (subscription) is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>Prepaid</p>
@@ -396,10 +396,10 @@ public class RenewRCInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to use annual subscription. Valid values:</p>
+         * <p>Specifies whether to align the subscription period. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Annual subscription is used.</li>
-         * <li><strong>false</strong> (default): Annual subscription is not used.</li>
+         * <li><strong>true</strong>: aligns the subscription period.</li>
+         * <li><strong>false</strong> (default): does not align the subscription period.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -458,7 +458,7 @@ public class RenewRCInstanceRequest extends Request {
         }
 
         /**
-         * <p>The unit of the renewal duration specified by the <strong>UsedTime</strong> parameter. Valid values:</p>
+         * <p>The unit of the subscription duration, which is the unit of the <strong>UsedTime</strong> parameter. Valid values:</p>
          * <ul>
          * <li><strong>1</strong>: year</li>
          * <li><strong>2</strong> (default): month</li>
@@ -475,10 +475,10 @@ public class RenewRCInstanceRequest extends Request {
         }
 
         /**
-         * <p>The subscription duration. Valid values:</p>
+         * <p>Specifies the subscription duration. Valid values:</p>
          * <ul>
-         * <li>If <strong>TimeType</strong> is set to <strong>1</strong> (year), the valid values of UsedTime are <strong>1 to 5</strong>.</li>
-         * <li>If <strong>TimeType</strong> is set to <strong>2</strong> (month), the valid values of UsedTime are <strong>1 to 11</strong>.</li>
+         * <li>If the <strong>TimeType</strong> parameter is set to <strong>1</strong> (year), valid values are <strong>1</strong> to <strong>5</strong>.</li>
+         * <li>If the <strong>TimeType</strong> parameter is set to <strong>2</strong> (month), valid values are <strong>1</strong> to <strong>11</strong>.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

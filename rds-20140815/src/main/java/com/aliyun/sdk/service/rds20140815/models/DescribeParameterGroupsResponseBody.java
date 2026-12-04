@@ -88,7 +88,7 @@ public class DescribeParameterGroupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>D4A23265-C5B6-42E1-98A0-EFA1EB42E723</p>
@@ -101,9 +101,9 @@ public class DescribeParameterGroupsResponseBody extends TeaModel {
         /**
          * <p><strong>[Deprecated]</strong> Indicates whether the specified region has parameter templates. Valid values:</p>
          * <ul>
-         * <li>true: No parameter templates exist.</li>
-         * <li>false: Parameter templates exist.<blockquote>
-         * <p>Warning: This parameter is deprecated and is not recommended.</p>
+         * <li>true: The region does not have parameter templates.</li>
+         * <li>false: The region has parameter templates.<blockquote>
+         * <p>Warning: This parameter is deprecated. We recommend that you do not use it.</p>
          * </blockquote>
          * </li>
          * </ul>

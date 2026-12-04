@@ -116,7 +116,7 @@ public class DescribeBackupDatabaseRequest extends Request {
         } 
 
         /**
-         * <p>The backup set ID.</p>
+         * <p>The ID of the backup set.</p>
          * 
          * <strong>example:</strong>
          * <p>9026xxxx</p>

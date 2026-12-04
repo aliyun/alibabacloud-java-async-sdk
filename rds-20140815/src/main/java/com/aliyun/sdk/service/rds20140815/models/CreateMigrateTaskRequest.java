@@ -219,7 +219,7 @@ public class CreateMigrateTaskRequest extends Request {
         /**
          * <p>The type of the cloud migration task. Valid values:</p>
          * <ul>
-         * <li><strong>FULL</strong>: restores data by using a full backup file. This value is applicable to the first migration or full data recovery scenarios.</li>
+         * <li><strong>FULL</strong>: restores data by using a full backup file. This value is applicable to initial migration or full data recovery scenarios.</li>
          * <li><strong>UPDF</strong>: restores incremental data by using an incremental backup file or log file. This value is applicable to incremental synchronization scenarios based on an existing full backup.</li>
          * </ul>
          * <p>This parameter is required.</p>
@@ -251,7 +251,7 @@ public class CreateMigrateTaskRequest extends Request {
         }
 
         /**
-         * <p>The instance ID. You can call the DescribeDBInstances operation to query the ID.</p>
+         * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -313,10 +313,10 @@ public class CreateMigrateTaskRequest extends Request {
         }
 
         /**
-         * <p>The ID of the migration task. Valid values:</p>
+         * <p>The migration task ID. Valid values:</p>
          * <ul>
-         * <li>If <strong>BackupMode</strong> is set to <strong>FULL</strong>, leave this parameter empty. This ensures compatibility with SQL Server 2008 R2.</li>
-         * <li>If <strong>BackupMode</strong> is set to <strong>UPDF</strong>, set this parameter to the ID of the corresponding FULL task. You can call the DescribeMigrateTasks operation to query the ID.</li>
+         * <li>If <strong>BackupMode</strong> is set to <strong>FULL</strong>, leave this parameter empty (compatible with SQL Server 2008 R2).</li>
+         * <li>If <strong>BackupMode</strong> is set to <strong>UPDF</strong>, set this parameter to the ID of the corresponding FULL task. You can call the DescribeMigrateTasks operation to query the task ID.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -329,7 +329,7 @@ public class CreateMigrateTaskRequest extends Request {
         }
 
         /**
-         * <p>The shared URL of the backup file in OSS. The URL must be encoded. If multiple URLs exist, separate them with vertical bars (|) and then encode the string before passing it as the parameter value.</p>
+         * <p>The shared URL of the backup file in OSS. The URL must be encoded. If multiple URLs exist, separate them with vertical bars (|) and encode the string before passing it as the parameter value.</p>
          * <blockquote>
          * <p>This parameter is required for SQL Server 2008 R2.</p>
          * </blockquote>
@@ -344,14 +344,14 @@ public class CreateMigrateTaskRequest extends Request {
         }
 
         /**
-         * <p>The components of the OSS file. The value consists of the following three parts separated by colons (:):</p>
+         * <p>The components of the OSS object. The value consists of the following three parts separated by colons (:):</p>
          * <ul>
          * <li><strong>OSS endpoint</strong>: oss-ap-southeast-1.aliyuncs.com.</li>
          * <li><strong>OSS bucket name</strong>: rdsmssqlsingapore.</li>
          * <li><strong>Backup file name in OSS</strong>: autotest_2008R2_TestMigration_FULL.bak.</li>
          * </ul>
          * <blockquote>
-         * <p>This parameter is required for SQL Server versions later than 2008 R2.</p>
+         * <p>This parameter is required for SQL Server versions later than SQL Server 2008 R2.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

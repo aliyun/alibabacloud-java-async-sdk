@@ -156,7 +156,7 @@ public class AttachWhitelistTemplateToInstanceRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID. For more information about resource groups, see What is a resource group.</p>
+         * <p>The ID of the resource group. For more information about resource groups, see What is a resource group?</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmy*****</p>

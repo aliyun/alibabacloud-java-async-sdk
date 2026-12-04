@@ -102,11 +102,11 @@ public class StopRCInstanceRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to force a shutdown. Valid values:</p>
+         * <p>Specifies whether to force shutdown. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: Forces a shutdown.</p>
+         * <li><p><strong>true</strong>: Forces the instance to shut down.</p>
          * </li>
-         * <li><p><strong>false</strong> (default): Performs a normal shutdown.</p>
+         * <li><p><strong>false</strong> (default): Shuts down the instance normally.</p>
          * </li>
          * </ul>
          * 
@@ -147,14 +147,14 @@ public class StopRCInstanceRequest extends Request {
         /**
          * <p>The stop mode configured when the instance is stopped. Valid values:</p>
          * <ul>
-         * <li><p>StopCharging: Economical mode. After economical mode is enabled:</p>
+         * <li><p>StopCharging: economical mode. After economical mode is enabled:</p>
          * <ul>
          * <li>Billing for compute resources is suspended.</li>
          * <li>Billing for the system cloud disk and data cloud disks continues.</li>
-         * <li>Because compute resources are reclaimed, the instance may fail to start due to insufficient inventory. Try again later or change the instance type.</li>
+         * <li>Because compute resources are reclaimed, the instance may fail to start due to insufficient resources. In this case, try again later or change the instance type.</li>
          * </ul>
          * </li>
-         * <li><p>KeepCharging: Standard mode. The instance continues to be billed after it is stopped.</p>
+         * <li><p>KeepCharging: standard mode. The instance continues to be billed after it is stopped.</p>
          * </li>
          * </ul>
          * 

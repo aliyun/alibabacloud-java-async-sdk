@@ -130,7 +130,7 @@ public class DeleteDBInstanceRequest extends Request {
         } 
 
         /**
-         * <p>The instance ID. You can call DescribeDBInstances to query the instance ID.</p>
+         * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -163,12 +163,12 @@ public class DeleteDBInstanceRequest extends Request {
         /**
          * <p>The data retention policy for archived backups after the instance is released. Valid values:</p>
          * <ul>
-         * <li><strong>None</strong>: No archived backups are retained.</li>
-         * <li><strong>Lastest</strong>: Only the last archived backup is retained.</li>
-         * <li><strong>All</strong>: All archived backups are retained.</li>
+         * <li><strong>None</strong>: Does not retain archived backups.</li>
+         * <li><strong>Lastest</strong>: Retains only the last archived backup.</li>
+         * <li><strong>All</strong>: Retains all archived backups.</li>
          * </ul>
          * <blockquote>
-         * <p>This parameter is supported only for ApsaraDB RDS for MySQL instances with Premium Local SSDs.</p>
+         * <p>This parameter is supported only for ApsaraDB RDS for MySQL instance with Premium Local SSDs.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

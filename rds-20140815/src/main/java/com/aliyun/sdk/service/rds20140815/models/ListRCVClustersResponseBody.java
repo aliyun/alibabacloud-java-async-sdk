@@ -101,6 +101,9 @@ public class ListRCVClustersResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("DashboardPublicEndpointExpireTime")
         private String dashboardPublicEndpointExpireTime;
 
+        @com.aliyun.core.annotation.NameInMap("DashboardPublicSourceCidrIps")
+        private String dashboardPublicSourceCidrIps;
+
         @com.aliyun.core.annotation.NameInMap("DashboardUsername")
         private String dashboardUsername;
 
@@ -116,6 +119,7 @@ public class ListRCVClustersResponseBody extends TeaModel {
         private MysqlOperator(Builder builder) {
             this.dashboardPublicEndpoint = builder.dashboardPublicEndpoint;
             this.dashboardPublicEndpointExpireTime = builder.dashboardPublicEndpointExpireTime;
+            this.dashboardPublicSourceCidrIps = builder.dashboardPublicSourceCidrIps;
             this.dashboardUsername = builder.dashboardUsername;
             this.dashboardVpcEndpoint = builder.dashboardVpcEndpoint;
             this.deployTime = builder.deployTime;
@@ -142,6 +146,13 @@ public class ListRCVClustersResponseBody extends TeaModel {
          */
         public String getDashboardPublicEndpointExpireTime() {
             return this.dashboardPublicEndpointExpireTime;
+        }
+
+        /**
+         * @return dashboardPublicSourceCidrIps
+         */
+        public String getDashboardPublicSourceCidrIps() {
+            return this.dashboardPublicSourceCidrIps;
         }
 
         /**
@@ -175,6 +186,7 @@ public class ListRCVClustersResponseBody extends TeaModel {
         public static final class Builder {
             private String dashboardPublicEndpoint; 
             private String dashboardPublicEndpointExpireTime; 
+            private String dashboardPublicSourceCidrIps; 
             private String dashboardUsername; 
             private String dashboardVpcEndpoint; 
             private String deployTime; 
@@ -186,6 +198,7 @@ public class ListRCVClustersResponseBody extends TeaModel {
             private Builder(MysqlOperator model) {
                 this.dashboardPublicEndpoint = model.dashboardPublicEndpoint;
                 this.dashboardPublicEndpointExpireTime = model.dashboardPublicEndpointExpireTime;
+                this.dashboardPublicSourceCidrIps = model.dashboardPublicSourceCidrIps;
                 this.dashboardUsername = model.dashboardUsername;
                 this.dashboardVpcEndpoint = model.dashboardVpcEndpoint;
                 this.deployTime = model.deployTime;
@@ -205,6 +218,14 @@ public class ListRCVClustersResponseBody extends TeaModel {
              */
             public Builder dashboardPublicEndpointExpireTime(String dashboardPublicEndpointExpireTime) {
                 this.dashboardPublicEndpointExpireTime = dashboardPublicEndpointExpireTime;
+                return this;
+            }
+
+            /**
+             * DashboardPublicSourceCidrIps.
+             */
+            public Builder dashboardPublicSourceCidrIps(String dashboardPublicSourceCidrIps) {
+                this.dashboardPublicSourceCidrIps = dashboardPublicSourceCidrIps;
                 return this;
             }
 

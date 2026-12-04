@@ -116,7 +116,7 @@ public class DetachGadInstanceMemberRequest extends Request {
         }
 
         /**
-         * <p>The ID of the ApsaraDB RDS instance that corresponds to the unit node you want to remove. You can call DescribeGadInstances to query the instance ID.</p>
+         * <p>The ID of the ApsaraDB RDS instance that serves as the unit node to be removed. You can call the DescribeGadInstances operation to query the instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -129,7 +129,7 @@ public class DetachGadInstanceMemberRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the central node in the cluster. You can call DescribeGadInstances to query the region ID.</p>
+         * <p>The region ID of the central node in the cluster. You can call the DescribeGadInstances operation to query the region ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -141,7 +141,7 @@ public class DetachGadInstanceMemberRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID. You can call DescribeDBInstanceAttribute to query the resource group ID.</p>
+         * <p>The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmy****</p>

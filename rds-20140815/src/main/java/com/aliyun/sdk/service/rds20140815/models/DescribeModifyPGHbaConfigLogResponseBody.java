@@ -93,7 +93,10 @@ public class DescribeModifyPGHbaConfigLogResponseBody extends TeaModel {
         } 
 
         /**
-         * DBInstanceId.
+         * <p>The instance ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>pgm-bp1lymyn1v3i****</p>
          */
         public Builder DBInstanceId(String DBInstanceId) {
             this.DBInstanceId = DBInstanceId;
@@ -109,7 +112,10 @@ public class DescribeModifyPGHbaConfigLogResponseBody extends TeaModel {
         }
 
         /**
-         * LogItemCount.
+         * <p>The number of history records.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder logItemCount(Integer logItemCount) {
             this.logItemCount = logItemCount;
@@ -117,7 +123,10 @@ public class DescribeModifyPGHbaConfigLogResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>6D797E6B-E157-510C-A27F-6F9E6DA40633</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

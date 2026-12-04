@@ -67,7 +67,7 @@ public class UpgradeDBInstanceEngineVersionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>65BDA532-28AF-4122-AA39-B382721EEE64</p>
@@ -78,7 +78,7 @@ public class UpgradeDBInstanceEngineVersionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The task ID.</p>
+         * <p>The ID of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>10254125</p>

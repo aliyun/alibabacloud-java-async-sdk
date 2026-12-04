@@ -121,11 +121,11 @@ public class DetachWhitelistTemplateToInstanceResponseBody extends TeaModel {
         /**
          * <p>The response code. Valid values:</p>
          * <ul>
-         * <li><strong>200</strong>: Normal.</li>
-         * <li><strong>400</strong>: Client fault.</li>
-         * <li><strong>401</strong>: Failed to authenticate.</li>
-         * <li><strong>404</strong>: The requested page is not found.</li>
-         * <li><strong>500</strong>: Server fault.</li>
+         * <li><strong>200</strong>: normal</li>
+         * <li><strong>400</strong>: client fault</li>
+         * <li><strong>401</strong>: authentication failed</li>
+         * <li><strong>404</strong>: requested page not found</li>
+         * <li><strong>500</strong>: server fault</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -147,9 +147,9 @@ public class DetachWhitelistTemplateToInstanceResponseBody extends TeaModel {
         /**
          * <p>The HTTP status code. Valid values:</p>
          * <ul>
-         * <li><strong>200</strong>: Successful.</li>
-         * <li><strong>400</strong>: Client error.</li>
-         * <li><strong>500</strong>: Server error.</li>
+         * <li><strong>200</strong>: normal</li>
+         * <li><strong>400</strong>: client error</li>
+         * <li><strong>500</strong>: server error</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -185,8 +185,8 @@ public class DetachWhitelistTemplateToInstanceResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request was successful.</li>
-         * <li><strong>false</strong>: The request failed.</li>
+         * <li><strong>true</strong>: successful</li>
+         * <li><strong>false</strong>: failed</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -245,8 +245,8 @@ public class DetachWhitelistTemplateToInstanceResponseBody extends TeaModel {
             /**
              * <p>The returned status. Valid values:</p>
              * <ul>
-             * <li><strong>ok</strong>: Successful.</li>
-             * <li><strong>error</strong>: Failed.</li>
+             * <li><strong>ok</strong>: normal return</li>
+             * <li><strong>error</strong>: error return</li>
              * </ul>
              * 
              * <strong>example:</strong>

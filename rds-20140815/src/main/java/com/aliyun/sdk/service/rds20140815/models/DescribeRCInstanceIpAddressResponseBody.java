@@ -272,7 +272,7 @@ public class DescribeRCInstanceIpAddressResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The basic protection Mitigation Threshold for the assets that are assigned public IP addresses. Unit: Mbit/s.</p>
+             * <p>The basic DDoS mitigation threshold of the assets that are assigned public IP addresses. Unit: Mbit/s.</p>
              * 
              * <strong>example:</strong>
              * <p>5200</p>
@@ -283,7 +283,7 @@ public class DescribeRCInstanceIpAddressResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The traffic scrubbing threshold for the assets that are assigned public IP addresses. Unit: Mbit/s.</p>
+             * <p>The traffic scrubbing threshold of the assets that are assigned public IP addresses. Unit: Mbit/s.</p>
              * 
              * <strong>example:</strong>
              * <p>300</p>
@@ -294,7 +294,7 @@ public class DescribeRCInstanceIpAddressResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The packet rate scrubbing threshold for the assets that are assigned public IP addresses. Unit: pps.</p>
+             * <p>The packet count scrubbing threshold of the assets that are assigned public IP addresses. Unit: pps.</p>
              * 
              * <strong>example:</strong>
              * <p>70000</p>
@@ -305,7 +305,7 @@ public class DescribeRCInstanceIpAddressResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The burstable Mitigation Threshold for the assets that are assigned public IP addresses. Unit: Mbit/s.</p>
+             * <p>The burstable DDoS mitigation threshold of the assets that are assigned public IP addresses. Unit: Mbit/s.</p>
              * 
              * <strong>example:</strong>
              * <p>12310</p>
@@ -343,7 +343,7 @@ public class DescribeRCInstanceIpAddressResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP version of the instance. Valid values:</p>
+             * <p>The IP protocol version of the instance. Valid values:</p>
              * <ul>
              * <li><strong>v4</strong></li>
              * <li><strong>v6</strong></li>
@@ -358,7 +358,7 @@ public class DescribeRCInstanceIpAddressResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the public IP asset is attached to Anti-DDoS Origin. Valid values:</p>
+             * <p>Indicates whether the asset that is assigned a public IP address is bound to Anti-DDoS Origin. Valid values:</p>
              * <ul>
              * <li><strong>true</strong>: Yes.</li>
              * <li><strong>false</strong>: No.</li>
@@ -373,7 +373,7 @@ public class DescribeRCInstanceIpAddressResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether best-effort protection is enabled for the assets that are assigned public IP addresses in Anti-DDoS Origin. Valid values:</p>
+             * <p>Indicates whether the asset that is assigned a public IP address is protected by the best-effort protection feature of Anti-DDoS Origin. Valid values:</p>
              * <ul>
              * <li><strong>0</strong>: Best-effort protection is disabled.</li>
              * <li><strong>1</strong>: Best-effort protection is enabled.</li>
@@ -497,7 +497,7 @@ public class DescribeRCInstanceIpAddressResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The instance ID of the RDS Custom instance.</p>
+             * <p>The instance ID of the Custom instance.</p>
              * 
              * <strong>example:</strong>
              * <p>rc-kti8hw44yy0x53******</p>
@@ -521,8 +521,8 @@ public class DescribeRCInstanceIpAddressResponseBody extends TeaModel {
             /**
              * <p>The DDoS mitigation status of the instance. Valid values:</p>
              * <ul>
-             * <li><strong>normal</strong>: Normal.</li>
-             * <li><strong>abnormal</strong>: Under attack.</li>
+             * <li><strong>normal</strong>: Normal</li>
+             * <li><strong>abnormal</strong>: Under attack</li>
              * </ul>
              * 
              * <strong>example:</strong>

@@ -114,7 +114,7 @@ public class DescribeDBInstanceProxyConfigurationResponseBody extends TeaModel {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;check_interval_seconds\&quot;:\&quot;0\&quot;,\&quot;max_failed_login_attempts\&quot;:\&quot;0\&quot;,\&quot;blocking_seconds\&quot;:\&quot;0\&quot;,\&quot;status\&quot;:\&quot;Disable\&quot;}</p>
+         * <p>{&quot;check_interval_seconds&quot;:&quot;0&quot;,&quot;max_failed_login_attempts&quot;:&quot;0&quot;,&quot;blocking_seconds&quot;:&quot;0&quot;,&quot;status&quot;:&quot;Disable&quot;}</p>
          */
         public Builder attacksProtectionConfiguration(String attacksProtectionConfiguration) {
             this.attacksProtectionConfiguration = attacksProtectionConfiguration;
@@ -132,7 +132,7 @@ public class DescribeDBInstanceProxyConfigurationResponseBody extends TeaModel {
          * </code></pre>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;status\&quot;:\&quot;Disable\&quot;}</p>
+         * <p>{&quot;status&quot;:&quot;Disable&quot;}</p>
          */
         public Builder persistentConnectionsConfiguration(String persistentConnectionsConfiguration) {
             this.persistentConnectionsConfiguration = persistentConnectionsConfiguration;
@@ -161,7 +161,7 @@ public class DescribeDBInstanceProxyConfigurationResponseBody extends TeaModel {
          * </code></pre>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;status\&quot;:\&quot;Enable\&quot;}</p>
+         * <p>{&quot;status&quot;:&quot;Enable&quot;}</p>
          */
         public Builder transparentSwitchConfiguration(String transparentSwitchConfiguration) {
             this.transparentSwitchConfiguration = transparentSwitchConfiguration;

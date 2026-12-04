@@ -130,7 +130,7 @@ public class DescribeDBInstancePerformanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The end time of the query. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format (UTC).</p>
+         * <p>The end time of the query. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time is in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2012-06-19T15:00Z</p>
@@ -171,7 +171,7 @@ public class DescribeDBInstancePerformanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The start time of the query. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format (UTC).</p>
+         * <p>The start time of the query. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time is in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2012-06-10T15:00Z</p>

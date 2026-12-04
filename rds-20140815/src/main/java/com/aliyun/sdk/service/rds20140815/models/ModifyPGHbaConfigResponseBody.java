@@ -54,7 +54,10 @@ public class ModifyPGHbaConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>458E0781-C46C-55F5-A0E5-1DD284B28A3F</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

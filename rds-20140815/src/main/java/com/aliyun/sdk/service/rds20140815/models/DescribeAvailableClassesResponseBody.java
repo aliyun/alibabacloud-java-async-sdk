@@ -67,7 +67,7 @@ public class DescribeAvailableClassesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of available instance specifications.</p>
+         * <p>The available instance types for the instance.</p>
          */
         public Builder DBInstanceClasses(java.util.List<DBInstanceClasses> DBInstanceClasses) {
             this.DBInstanceClasses = DBInstanceClasses;
@@ -179,7 +179,7 @@ public class DescribeAvailableClassesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum step size for adjusting the storage space. The storage space increases in fixed increments of 5 GB.</p>
+             * <p>The minimum step size for adjusting the storage space. The storage space increases in increments of 5 GB.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -249,7 +249,7 @@ public class DescribeAvailableClassesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The instance specification.</p>
+             * <p>The instance type.</p>
              * 
              * <strong>example:</strong>
              * <p>rds.mysql.c1.large</p>
@@ -260,7 +260,7 @@ public class DescribeAvailableClassesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance storage range.</p>
+             * <p>The instance storage space range.</p>
              */
             public Builder DBInstanceStorageRange(DBInstanceStorageRange DBInstanceStorageRange) {
                 this.DBInstanceStorageRange = DBInstanceStorageRange;

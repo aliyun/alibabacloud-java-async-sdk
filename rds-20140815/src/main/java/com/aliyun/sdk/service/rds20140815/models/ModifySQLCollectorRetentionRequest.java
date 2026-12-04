@@ -182,7 +182,7 @@ public class ModifySQLCollectorRetentionRequest extends Request {
         }
 
         /**
-         * <p>The log retention period of SQL Explorer. Valid values:</p>
+         * <p>The SQL Explorer log retention period. Valid values:</p>
          * <ul>
          * <li>30: 30 days.</li>
          * <li>180: 180 days.</li>
@@ -202,7 +202,7 @@ public class ModifySQLCollectorRetentionRequest extends Request {
         }
 
         /**
-         * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
+         * <p>The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -233,7 +233,7 @@ public class ModifySQLCollectorRetentionRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the ID.</p>
+         * <p>The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to obtain the resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmy****</p>

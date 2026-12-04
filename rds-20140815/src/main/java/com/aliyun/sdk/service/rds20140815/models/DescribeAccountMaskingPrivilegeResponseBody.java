@@ -179,7 +179,7 @@ public class DescribeAccountMaskingPrivilegeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account name.</p>
+             * <p>The name of the account.</p>
              * 
              * <strong>example:</strong>
              * <p>rds</p>
@@ -236,7 +236,7 @@ public class DescribeAccountMaskingPrivilegeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of user encryption or masking permissions.</p>
+             * <p>The list of encryption or data masking permissions for the user.</p>
              */
             public Builder userPrivilege(java.util.List<UserPrivilege> userPrivilege) {
                 this.userPrivilege = userPrivilege;

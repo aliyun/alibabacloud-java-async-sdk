@@ -106,10 +106,10 @@ public class DescribeDBInstanceConnectivityResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The connectivity diagnostic error code. Valid values:</p>
+         * <p>The error code for the connection diagnosis. Valid values:</p>
          * <ul>
          * <li><strong>SRC_IP_NOT_IN_USER_WHITELIST</strong>: The source IP address is not added to the whitelist.</li>
-         * <li><strong>CONNECTION_ABNORMAL</strong>: The connection is abnormal.</li>
+         * <li><strong>CONNECTION_ABNORMAL</strong>: The connection is normal.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -121,7 +121,7 @@ public class DescribeDBInstanceConnectivityResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The connectivity diagnostic error message.</p>
+         * <p>The error message for the connection diagnosis.</p>
          * 
          * <strong>example:</strong>
          * <p>Src ip:39.106.64.59 not in user whitelist</p>
@@ -132,7 +132,7 @@ public class DescribeDBInstanceConnectivityResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The connectivity diagnostic result. Valid values:</p>
+         * <p>The result of the connection diagnosis. Valid values:</p>
          * <ul>
          * <li><strong>Success</strong></li>
          * <li><strong>Failed</strong></li>

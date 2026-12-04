@@ -106,7 +106,7 @@ public class CheckBackupEncryptionAuthorizedResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ARN of the backup encryption service-linked role.</p>
+         * <p>The ARN of the service-linked role for backup encryption.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::1139916************:role/AliyunServiceRoleForRdsBackupEncryption</p>

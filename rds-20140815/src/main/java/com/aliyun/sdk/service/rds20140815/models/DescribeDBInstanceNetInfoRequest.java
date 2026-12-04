@@ -184,7 +184,7 @@ public class DescribeDBInstanceNetInfoRequest extends Request {
         }
 
         /**
-         * <p>The instance ID. You can call the DescribeDBInstances operation to query the ID.</p>
+         * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -219,7 +219,7 @@ public class DescribeDBInstanceNetInfoRequest extends Request {
          * <p>The reserved parameter. You do not need to configure this parameter.</p>
          * 
          * <strong>example:</strong>
-         * <p>test</p>
+         * <p>1</p>
          */
         public Builder flag(Integer flag) {
             this.putQueryParameter("Flag", flag);
@@ -228,7 +228,7 @@ public class DescribeDBInstanceNetInfoRequest extends Request {
         }
 
         /**
-         * <p>The name of the group to which the general-purpose ApsaraDB RDS for MySQL instance in the dedicated cluster belongs.</p>
+         * <p>The name of the group to which the general-purpose ApsaraDB RDS for MySQL instance in a dedicated cluster belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>rgc-2ze****</p>

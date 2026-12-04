@@ -215,7 +215,7 @@ public class DescribeBackupTasksRequest extends Request {
         }
 
         /**
-         * <p>The backup pattern. Valid values:</p>
+         * <p>The backup mode. Valid values:</p>
          * <ul>
          * <li><strong>Automated</strong>: automatic backup</li>
          * <li><strong>Manual</strong>: manual backup</li>
@@ -231,7 +231,7 @@ public class DescribeBackupTasksRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. It cannot contain non-ASCII characters.</p>
+         * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>ETnLKlblzczshOTUbOCz****</p>

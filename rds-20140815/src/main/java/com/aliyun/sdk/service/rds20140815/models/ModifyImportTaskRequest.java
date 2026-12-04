@@ -119,7 +119,7 @@ public class ModifyImportTaskRequest extends Request {
         } 
 
         /**
-         * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
+         * <p>The ID of the instance. You can call the DescribeDBInstances operation to query the instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -132,7 +132,7 @@ public class ModifyImportTaskRequest extends Request {
         }
 
         /**
-         * <p>The operation to perform. Valid values:</p>
+         * <p>Valid values:</p>
          * <ul>
          * <li>RETRY_IMPORT: Retries the import.</li>
          * <li>CANCEL: Cancels the task.</li>

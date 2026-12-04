@@ -99,7 +99,7 @@ public class DescribeSecurityGroupConfigurationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>87BDAE8C-ACB0-4A26-BBCC-7D1DD31D630D</p>

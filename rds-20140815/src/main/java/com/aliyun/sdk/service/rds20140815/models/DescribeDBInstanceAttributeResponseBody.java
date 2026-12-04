@@ -1181,6 +1181,9 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ColdDataEnabled")
         private Boolean coldDataEnabled;
 
+        @com.aliyun.core.annotation.NameInMap("ColdDataType")
+        private String coldDataType;
+
         @com.aliyun.core.annotation.NameInMap("Collation")
         private String collation;
 
@@ -1440,6 +1443,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
             this.canTempUpgrade = builder.canTempUpgrade;
             this.category = builder.category;
             this.coldDataEnabled = builder.coldDataEnabled;
+            this.coldDataType = builder.coldDataType;
             this.collation = builder.collation;
             this.compressionMode = builder.compressionMode;
             this.compressionRatio = builder.compressionRatio;
@@ -1614,6 +1618,13 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
          */
         public Boolean getColdDataEnabled() {
             return this.coldDataEnabled;
+        }
+
+        /**
+         * @return coldDataType
+         */
+        public String getColdDataType() {
+            return this.coldDataType;
         }
 
         /**
@@ -2203,6 +2214,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
             private Boolean canTempUpgrade; 
             private String category; 
             private Boolean coldDataEnabled; 
+            private String coldDataType; 
             private String collation; 
             private String compressionMode; 
             private String compressionRatio; 
@@ -2302,6 +2314,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
                 this.canTempUpgrade = model.canTempUpgrade;
                 this.category = model.category;
                 this.coldDataEnabled = model.coldDataEnabled;
+                this.coldDataType = model.coldDataType;
                 this.collation = model.collation;
                 this.compressionMode = model.compressionMode;
                 this.compressionRatio = model.compressionRatio;
@@ -2479,6 +2492,14 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
              */
             public Builder coldDataEnabled(Boolean coldDataEnabled) {
                 this.coldDataEnabled = coldDataEnabled;
+                return this;
+            }
+
+            /**
+             * ColdDataType.
+             */
+            public Builder coldDataType(String coldDataType) {
+                this.coldDataType = coldDataType;
                 return this;
             }
 

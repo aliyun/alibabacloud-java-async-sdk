@@ -189,7 +189,7 @@ public class DescribeDBInstanceSwitchLogRequest extends Request {
         } 
 
         /**
-         * <p>The instance ID. You can call DescribeDBInstances to obtain the instance ID.</p>
+         * <p>The instance ID. You can call the DescribeDBInstances operation to query the ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rm-uf6wjk5****</p>
@@ -232,7 +232,7 @@ public class DescribeDBInstanceSwitchLogRequest extends Request {
         }
 
         /**
-         * <p>The page number. Valid values: values greater than 0 and not exceeding the maximum value of Integer.
+         * <p>The page number. Valid values: integers greater than 0 and up to the maximum value of the Integer data type.
          * Default value: 1.</p>
          * 
          * <strong>example:</strong>
@@ -245,7 +245,7 @@ public class DescribeDBInstanceSwitchLogRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Maximum value: 100. Default value: 30.</p>
+         * <p>The number of entries per page. Valid values: integers less than or equal to 100. Default value: 30.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -257,7 +257,7 @@ public class DescribeDBInstanceSwitchLogRequest extends Request {
         }
 
         /**
-         * <p>The region ID. You can call DescribeRegions to obtain the region ID.</p>
+         * <p>The region ID. You can call the DescribeRegions operation to query the region ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>

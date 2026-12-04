@@ -117,7 +117,7 @@ public class DescribeSupportOnlineResizeDiskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response dataset.</p>
+         * <p>The response result set.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -154,7 +154,7 @@ public class DescribeSupportOnlineResizeDiskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful.</p>
+         * <p>Indicates whether the request was successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

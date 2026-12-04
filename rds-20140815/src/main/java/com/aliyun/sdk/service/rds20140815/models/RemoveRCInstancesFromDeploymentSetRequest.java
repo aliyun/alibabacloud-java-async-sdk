@@ -116,7 +116,7 @@ public class RemoveRCInstancesFromDeploymentSetRequest extends Request {
         }
 
         /**
-         * <p>The region ID. You can call the DescribeRegions operation to query the region ID.</p>
+         * <p>The region ID. You can call the DescribeRegions operation to obtain the region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

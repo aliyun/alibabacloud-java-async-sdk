@@ -157,7 +157,7 @@ public class DescribeAccountMaskingPrivilegeRequest extends Request {
         }
 
         /**
-         * <p>The database name.</p>
+         * <p>The name of the database.</p>
          * 
          * <strong>example:</strong>
          * <p>myDB</p>
@@ -208,7 +208,7 @@ public class DescribeAccountMaskingPrivilegeRequest extends Request {
         }
 
         /**
-         * <p>The account name. You can specify a specific account to query.</p>
+         * <p>The name of the account. You can specify an account to query.</p>
          * 
          * <strong>example:</strong>
          * <p>rds</p>

@@ -103,7 +103,7 @@ public class UpgradeDBInstanceMajorVersionPrecheckRequest extends Request {
         } 
 
         /**
-         * <p>The instance ID. You can call DescribeDBInstances to query the instance ID.</p>
+         * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -125,7 +125,7 @@ public class UpgradeDBInstanceMajorVersionPrecheckRequest extends Request {
         }
 
         /**
-         * <p>The major engine version of the target instance. The version must be later than the current major engine version of the instance.</p>
+         * <p>The major engine version of the target instance. The value must be greater than the major engine version of the current instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -125,7 +125,7 @@ public class DescribeSQLLogReportListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of SQL log running reports on the current page.</p>
+         * <p>The number of SQL log operation reports on the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -147,7 +147,7 @@ public class DescribeSQLLogReportListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>

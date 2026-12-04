@@ -80,7 +80,7 @@ public class DescribeActionEventPolicyResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status of the historical events feature.</p>
+         * <p>Indicates whether the event history feature is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>

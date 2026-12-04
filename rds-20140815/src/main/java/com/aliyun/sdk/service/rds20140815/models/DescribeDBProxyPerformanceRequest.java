@@ -204,7 +204,7 @@ public class DescribeDBProxyPerformanceRequest extends Request {
         } 
 
         /**
-         * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
+         * <p>The instance ID. You can call the DescribeDBInstances operation to query the ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -217,7 +217,7 @@ public class DescribeDBProxyPerformanceRequest extends Request {
         }
 
         /**
-         * <p>A reserved parameter. You do not need to specify this parameter.</p>
+         * <p>The reserved parameter. You do not need to configure this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>normal</p>
@@ -245,15 +245,13 @@ public class DescribeDBProxyPerformanceRequest extends Request {
         }
 
         /**
-         * <p>The aggregation dimension. You cannot specify both service and server at the same time. Valid values:</p>
+         * <p>The aggregation dimension. Valid values:</p>
          * <ul>
-         * <li><p>service: aggregates monitoring metrics by proxy endpoint.</p>
-         * </li>
-         * <li><p>node: aggregates monitoring metrics by proxy node.</p>
-         * </li>
-         * <li><p>server: aggregates monitoring metrics by database node.</p>
-         * </li>
+         * <li>service: aggregates monitoring metrics by proxy endpoint.</li>
+         * <li>node: aggregates monitoring metrics by proxy node.</li>
+         * <li>server: aggregates monitoring metrics by database node.</li>
          * </ul>
+         * <p>You cannot specify both service and server at the same time.</p>
          * 
          * <strong>example:</strong>
          * <p>service,node
@@ -267,7 +265,7 @@ public class DescribeDBProxyPerformanceRequest extends Request {
         }
 
         /**
-         * <p>The end time of the query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
+         * <p>The end time of the query. The end time must be later than or equal to the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -292,7 +290,7 @@ public class DescribeDBProxyPerformanceRequest extends Request {
          * <li><strong>Maxscale_MemUsage</strong>: memory utilization</li>
          * <li><strong>Maxscale_CpuUsage</strong>: CPU utilization</li>
          * </ul>
-         * <p>To query multiple performance metrics, separate the metrics with commas (,). You can query up to six performance metrics at a time.</p>
+         * <p>To query multiple performance metrics, separate them with commas (,). You can query up to six performance metrics at a time.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -314,7 +312,7 @@ public class DescribeDBProxyPerformanceRequest extends Request {
         }
 
         /**
-         * <p>The region ID. You can call the DescribeRegions operation to query the region ID.</p>
+         * <p>The region ID. You can call the DescribeRegions operation to query the ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

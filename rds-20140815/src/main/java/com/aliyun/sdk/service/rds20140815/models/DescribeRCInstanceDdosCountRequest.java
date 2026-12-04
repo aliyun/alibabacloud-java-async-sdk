@@ -111,7 +111,7 @@ public class DescribeRCInstanceDdosCountRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the RDS Custom instance.</p>
+         * <p>The region ID of the Custom instance.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-beijing</p>

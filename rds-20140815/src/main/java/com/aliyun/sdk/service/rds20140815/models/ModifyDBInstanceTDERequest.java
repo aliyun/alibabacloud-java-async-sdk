@@ -232,13 +232,13 @@ public class ModifyDBInstanceTDERequest extends Request {
          * <p>The certificate file.</p>
          * <p>Format:</p>
          * <ul>
-         * <li>Public endpoint: <code>oss-&lt;region ID&gt;.aliyuncs.com:&lt;bucket name&gt;:&lt;certificate file name with extension&gt;</code></li>
-         * <li>Internal network address: <code>oss-&lt;region ID&gt;-internal.aliyuncs.com:&lt;bucket name&gt;:&lt;certificate file name with extension&gt;</code></li>
+         * <li>Public endpoint: <code>oss-&lt;region ID&gt;.aliyuncs.com:&lt;bucket name&gt;:&lt;certificate file name (with extension)&gt;</code></li>
+         * <li>Internal endpoint: <code>oss-&lt;region ID&gt;-internal.aliyuncs.com:&lt;bucket name&gt;:&lt;certificate file name (with extension)&gt;</code></li>
          * </ul>
          * <blockquote>
          * <ul>
-         * <li>This parameter is active only for SQL Server 2019 Standard Edition, SQL Server 2022 Standard Edition, SQL Server 2025 Standard Edition, and SQL Server Enterprise instance.</li>
-         * <li>You can call the <a href="https://help.aliyun.com/document_detail/26243.html">DescribeRegions</a> operation to query active region IDs.</li>
+         * <li>This parameter is available only for instances that run SQL Server 2019 Standard Edition, SQL Server 2022 Standard Edition, SQL Server 2025 Standard Edition, or SQL Server Enterprise Edition.</li>
+         * <li>You can call the <a href="https://help.aliyun.com/document_detail/26243.html">DescribeRegions</a> operation to query available region IDs.</li>
          * </ul>
          * </blockquote>
          * 
@@ -252,7 +252,7 @@ public class ModifyDBInstanceTDERequest extends Request {
         }
 
         /**
-         * <p>The instance ID. You can call the DescribeDBInstances operation to query the ID.</p>
+         * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -265,9 +265,9 @@ public class ModifyDBInstanceTDERequest extends Request {
         }
 
         /**
-         * <p>The names of the databases for which you want to enable TDE. You can specify multiple database names separated by commas (,). A maximum of 50 database names can be specified.</p>
+         * <p>The names of the databases for which you want to enable TDE. You can specify multiple database names separated by commas (,). You can specify up to 50 database names.</p>
          * <blockquote>
-         * <p>This parameter is required and active only for SQL Server 2019 Standard Edition, SQL Server 2022 Standard Edition, SQL Server 2025 Standard Edition, and SQL Server Enterprise instance.</p>
+         * <p>This parameter is available only for instances that run SQL Server 2019 Standard Edition, SQL Server 2022 Standard Edition, SQL Server 2025 Standard Edition, or SQL Server Enterprise Edition. This parameter is required.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -282,7 +282,7 @@ public class ModifyDBInstanceTDERequest extends Request {
         /**
          * <p>The ID of the custom key.</p>
          * <blockquote>
-         * <p>This parameter is available only for RDS MySQL or RDS PostgreSQL instances.</p>
+         * <p>This parameter is available only for MySQL or PostgreSQL instances.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -298,7 +298,7 @@ public class ModifyDBInstanceTDERequest extends Request {
          * <p>Specifies whether to rotate the key. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: Rotates the key.</li>
-         * <li><strong>false</strong>: Does not rotate the key. This is the default value.</li>
+         * <li><strong>false</strong> (default): Does not rotate the key.</li>
          * </ul>
          * <blockquote>
          * <p>This parameter is applicable only to RDS PostgreSQL instances.</p>
@@ -332,9 +332,9 @@ public class ModifyDBInstanceTDERequest extends Request {
         }
 
         /**
-         * <p>The password of the certificate.</p>
+         * <p>The certificate password.</p>
          * <blockquote>
-         * <p>This parameter is active only for SQL Server 2019 Standard Edition, SQL Server 2022 Standard Edition, SQL Server 2025 Standard Edition, and SQL Server Enterprise instance.</p>
+         * <p>This parameter is available only for instances that run SQL Server 2019 Standard Edition, SQL Server 2022 Standard Edition, SQL Server 2025 Standard Edition, or SQL Server Enterprise Edition.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -350,13 +350,13 @@ public class ModifyDBInstanceTDERequest extends Request {
          * <p>The private key file.</p>
          * <p>Format:</p>
          * <ul>
-         * <li>Public endpoint: <code>oss-&lt;region ID&gt;.aliyuncs.com:&lt;bucket name&gt;:&lt;private key file name with extension&gt;</code></li>
-         * <li>Internal network address: <code>oss-&lt;region ID&gt;-internal.aliyuncs.com:&lt;bucket name&gt;:&lt;private key file name with extension&gt;</code></li>
+         * <li>Public endpoint: <code>oss-&lt;region ID&gt;.aliyuncs.com:&lt;bucket name&gt;:&lt;private key file name (with extension)&gt;</code></li>
+         * <li>Internal endpoint: <code>oss-&lt;region ID&gt;-internal.aliyuncs.com:&lt;bucket name&gt;:&lt;private key file name (with extension)&gt;</code></li>
          * </ul>
          * <blockquote>
          * <ul>
-         * <li>This parameter is active only for SQL Server 2019 Standard Edition, SQL Server 2022 Standard Edition, SQL Server 2025 Standard Edition, and SQL Server Enterprise instance.</li>
-         * <li>You can call the <a href="https://help.aliyun.com/document_detail/26243.html">DescribeRegions</a> operation to query active region IDs.</li>
+         * <li>This parameter is available only for instances that run SQL Server 2019 Standard Edition, SQL Server 2022 Standard Edition, SQL Server 2025 Standard Edition, or SQL Server Enterprise Edition.</li>
+         * <li>You can call the <a href="https://help.aliyun.com/document_detail/26243.html">DescribeRegions</a> operation to query available region IDs.</li>
          * </ul>
          * </blockquote>
          * 
@@ -388,9 +388,9 @@ public class ModifyDBInstanceTDERequest extends Request {
         }
 
         /**
-         * <p>The global resource descriptor of the role, which is used to specify the role. For details, see <a href="https://help.aliyun.com/document_detail/93689.html">RAM role overview</a>.</p>
+         * <p>The global resource descriptor of the role, which is used to specify the specific role. For more information, see <a href="https://help.aliyun.com/document_detail/93689.html">RAM role overview</a>.</p>
          * <blockquote>
-         * <p>This parameter is active only for ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL instances.</p>
+         * <p>This parameter is available only for MySQL and PostgreSQL instances.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

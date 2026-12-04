@@ -231,7 +231,7 @@ public class DescibeImportsFromDatabaseRequest extends Request {
         } 
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.</p>
          * 
          * <strong>example:</strong>
          * <p>ETnLKlblzczshOTUbOCz*******</p>
@@ -243,7 +243,7 @@ public class DescibeImportsFromDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The instance ID. You can call DescribeDBInstances to query the instance ID.</p>
+         * <p>The ID of the instance. You can call the DescribeDBInstances operation to query the instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -256,7 +256,7 @@ public class DescibeImportsFromDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The end time of the query. Format: <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z (UTC).</p>
+         * <p>The end time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -269,7 +269,7 @@ public class DescibeImportsFromDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The database engine. Set the value to <strong>MySQL</strong>.</p>
+         * <p>The database engine type. Valid value: <strong>MySQL</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -312,7 +312,7 @@ public class DescibeImportsFromDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The page number. Valid values: any non-zero positive integer that does not exceed the maximum value of the Integer data type.</p>
+         * <p>The page number. Valid values: any integer greater than 0 and less than or equal to the maximum integer value.</p>
          * <p>Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
@@ -343,7 +343,7 @@ public class DescibeImportsFromDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID. You can call DescribeDBInstanceAttribute to query the resource group ID.</p>
+         * <p>The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmy*****</p>
@@ -373,7 +373,7 @@ public class DescibeImportsFromDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The start time of the query. Format: <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z (UTC).</p>
+         * <p>The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

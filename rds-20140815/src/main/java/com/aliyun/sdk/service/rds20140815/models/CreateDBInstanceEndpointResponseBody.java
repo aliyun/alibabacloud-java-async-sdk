@@ -75,7 +75,7 @@ public class CreateDBInstanceEndpointResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>C8E88DED-533F-4B3C-9207-731FBF394CCA</p>
@@ -168,7 +168,7 @@ public class CreateDBInstanceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoint ID of the instance.</p>
+             * <p>The ID of the endpoint for the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>ep-****</p>

@@ -123,7 +123,7 @@ public class DescribeWhitelistTemplateResponseBody extends TeaModel {
          * <ul>
          * <li><strong>200</strong>: Normal.</li>
          * <li><strong>400</strong>: Client fault.</li>
-         * <li><strong>401</strong>: Failed to authenticate during identity verification.</li>
+         * <li><strong>401</strong>: Authentication failed.</li>
          * <li><strong>404</strong>: The requested page is not found.</li>
          * <li><strong>500</strong>: Server fault.</li>
          * </ul>
@@ -172,7 +172,7 @@ public class DescribeWhitelistTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>ED169A3E-1657-4104-82AB-24EA8CD0DB75</p>
@@ -183,10 +183,10 @@ public class DescribeWhitelistTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request was successful.</li>
-         * <li><strong>false</strong>: The request failed.</li>
+         * <li><strong>true</strong>: Successful.</li>
+         * <li><strong>false</strong>: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

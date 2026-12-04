@@ -93,7 +93,7 @@ public class DescribeSecretsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The page number of the query result.</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

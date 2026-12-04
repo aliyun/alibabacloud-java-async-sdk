@@ -80,7 +80,7 @@ public class DescribeRenewalPriceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The pricing information.</p>
+         * <p>The price information.</p>
          */
         public Builder priceInfo(PriceInfo priceInfo) {
             this.priceInfo = priceInfo;
@@ -88,7 +88,7 @@ public class DescribeRenewalPriceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>DC9F4EF6-D038-4405-B497-1F48E722C9F2</p>
@@ -200,7 +200,7 @@ public class DescribeRenewalPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the request was successful.</p>
+             * <p>Indicates whether the request is successful.</p>
              * 
              * <strong>example:</strong>
              * <p>Success</p>
@@ -560,7 +560,7 @@ public class DescribeRenewalPriceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The pricing information.</p>
+             * <p>The promotion information.</p>
              */
             public Builder activityInfo(ActivityInfo activityInfo) {
                 this.activityInfo = activityInfo;

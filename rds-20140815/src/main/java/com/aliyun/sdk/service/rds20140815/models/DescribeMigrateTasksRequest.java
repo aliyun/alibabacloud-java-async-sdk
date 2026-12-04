@@ -176,7 +176,7 @@ public class DescribeMigrateTasksRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the instance. You can call the DescribeDBInstances operation to obtain the instance ID.</p>
+         * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -189,7 +189,7 @@ public class DescribeMigrateTasksRequest extends Request {
         }
 
         /**
-         * <p>The end time of the query. The end time must be later than the start time. Format: <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z (UTC time).</p>
+         * <p>The end time of the query. The end time must be later than the start time. Specify the time in the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -211,7 +211,7 @@ public class DescribeMigrateTasksRequest extends Request {
         }
 
         /**
-         * <p>The page number. Valid values: any positive integer up to the maximum value of the Integer type.</p>
+         * <p>The page number. Valid values: any positive integer.</p>
          * <p>Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
@@ -236,7 +236,7 @@ public class DescribeMigrateTasksRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group.</p>
+         * <p>The resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmy****</p>
@@ -266,7 +266,7 @@ public class DescribeMigrateTasksRequest extends Request {
         }
 
         /**
-         * <p>The start time of the query. Format: <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z (UTC time).</p>
+         * <p>The start time of the query. Specify the time in the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -260,7 +260,7 @@ public class ModifyRCInstanceChargeTypeRequest extends Request {
          * <p>The reserved parameter. This parameter is not supported.</p>
          * 
          * <strong>example:</strong>
-         * <p>None</p>
+         * <p>true</p>
          */
         public Builder autoPay(Boolean autoPay) {
             this.putQueryParameter("AutoPay", autoPay);
@@ -271,8 +271,8 @@ public class ModifyRCInstanceChargeTypeRequest extends Request {
         /**
          * <p>Specifies whether to enable auto-renewal. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: enables auto-renewal (default)</li>
-         * <li><strong>false</strong>: disables auto-renewal</li>
+         * <li><strong>true</strong>: enabled (default)</li>
+         * <li><strong>false</strong>: disabled</li>
          * </ul>
          * <blockquote>
          * <ul>
@@ -361,7 +361,7 @@ public class ModifyRCInstanceChargeTypeRequest extends Request {
          * <p>The reserved parameter. This parameter is not supported.</p>
          * 
          * <strong>example:</strong>
-         * <p>None</p>
+         * <p>PrePaid</p>
          */
         public Builder instanceChargeType(String instanceChargeType) {
             this.putQueryParameter("InstanceChargeType", instanceChargeType);
@@ -411,10 +411,10 @@ public class ModifyRCInstanceChargeTypeRequest extends Request {
         }
 
         /**
-         * <p>Specifies the subscription period unit. Valid values:</p>
+         * <p>The subscription period of the subscription instance. Valid values:</p>
          * <ul>
-         * <li><strong>Year</strong>: year</li>
-         * <li><strong>Month</strong>: month</li>
+         * <li><strong>Year</strong>: yearly subscription</li>
+         * <li><strong>Month</strong>: monthly subscription</li>
          * </ul>
          * <blockquote>
          * <p>This parameter is required if <strong>PayType</strong> is set to <strong>Prepaid</strong>.</p>
@@ -455,7 +455,7 @@ public class ModifyRCInstanceChargeTypeRequest extends Request {
         }
 
         /**
-         * <p>Specifies the subscription duration. Valid values:</p>
+         * <p>The subscription duration. Valid values:</p>
          * <ul>
          * <li>If the <strong>Period</strong> parameter is set to <strong>Year</strong>, the value of UsedTime ranges from <strong>1</strong> to <strong>5</strong>.</li>
          * <li>If the <strong>Period</strong> parameter is set to <strong>Month</strong>, the value of UsedTime ranges from <strong>1</strong> to <strong>11</strong>.</li>

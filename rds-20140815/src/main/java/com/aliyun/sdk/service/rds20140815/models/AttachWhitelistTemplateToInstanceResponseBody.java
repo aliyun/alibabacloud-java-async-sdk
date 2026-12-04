@@ -121,11 +121,11 @@ public class AttachWhitelistTemplateToInstanceResponseBody extends TeaModel {
         /**
          * <p>The response code. Valid values:</p>
          * <ul>
-         * <li><strong>200</strong>: Normal.</li>
-         * <li><strong>400</strong>: Client error.</li>
-         * <li><strong>401</strong>: Authentication failed.</li>
-         * <li><strong>404</strong>: Requested page not found.</li>
-         * <li><strong>500</strong>: Server error.</li>
+         * <li><strong>200</strong>: Normal</li>
+         * <li><strong>400</strong>: client error</li>
+         * <li><strong>401</strong>: authentication failed</li>
+         * <li><strong>404</strong>: requested page not found</li>
+         * <li><strong>500</strong>: server error</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -147,9 +147,9 @@ public class AttachWhitelistTemplateToInstanceResponseBody extends TeaModel {
         /**
          * <p>The HTTP status code. Valid values:</p>
          * <ul>
-         * <li><strong>200</strong>: Normal.</li>
-         * <li><strong>400</strong>: Client error.</li>
-         * <li><strong>500</strong>: Server error.</li>
+         * <li><strong>200</strong>: normal</li>
+         * <li><strong>400</strong>: client error</li>
+         * <li><strong>500</strong>: server error</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -172,7 +172,7 @@ public class AttachWhitelistTemplateToInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>08A3B71B-FE08-4B03-974F-CC7EA6DB1828</p>
@@ -185,8 +185,8 @@ public class AttachWhitelistTemplateToInstanceResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request was successful.</li>
-         * <li><strong>false</strong>: The request failed.</li>
+         * <li><strong>true</strong>: successful</li>
+         * <li><strong>false</strong>: failed</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -243,10 +243,10 @@ public class AttachWhitelistTemplateToInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The returned status. Valid values:</p>
+             * <p>The return status. Valid values:</p>
              * <ul>
-             * <li><strong>ok</strong>: Normal.</li>
-             * <li><strong>error</strong>: Error.</li>
+             * <li><strong>ok</strong>: normal response</li>
+             * <li><strong>error</strong>: error response</li>
              * </ul>
              * 
              * <strong>example:</strong>

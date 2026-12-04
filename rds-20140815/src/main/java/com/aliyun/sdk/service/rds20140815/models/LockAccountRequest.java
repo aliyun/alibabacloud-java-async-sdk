@@ -117,7 +117,7 @@ public class LockAccountRequest extends Request {
         } 
 
         /**
-         * <p>The name of the account to lock. You can lock only one account at a time.</p>
+         * <p>The name of the account to be locked. You can lock only one account at a time.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,7 +130,7 @@ public class LockAccountRequest extends Request {
         }
 
         /**
-         * <p>The instance ID. You can call DescribeDBInstances to query the instance ID.</p>
+         * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

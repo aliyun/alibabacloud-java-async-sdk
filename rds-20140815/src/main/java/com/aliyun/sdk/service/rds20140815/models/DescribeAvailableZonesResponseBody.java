@@ -212,7 +212,7 @@ public class DescribeAvailableZonesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of available storage types.</p>
+             * <p>The list of supported storage types.</p>
              */
             public Builder supportedStorageTypes(java.util.List<SupportedStorageTypes> supportedStorageTypes) {
                 this.supportedStorageTypes = supportedStorageTypes;
@@ -279,7 +279,7 @@ public class DescribeAvailableZonesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of available instance editions.</p>
+             * <p>The list of supported instance editions.</p>
              */
             public Builder supportedCategorys(java.util.List<SupportedCategorys> supportedCategorys) {
                 this.supportedCategorys = supportedCategorys;
@@ -357,7 +357,7 @@ public class DescribeAvailableZonesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The database engine.</p>
+             * <p>The database engine type.</p>
              * 
              * <strong>example:</strong>
              * <p>MySQL</p>
@@ -368,7 +368,7 @@ public class DescribeAvailableZonesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of available database engine versions.</p>
+             * <p>The list of supported database engine versions.</p>
              */
             public Builder supportedEngineVersions(java.util.List<SupportedEngineVersions> supportedEngineVersions) {
                 this.supportedEngineVersions = supportedEngineVersions;
@@ -459,7 +459,7 @@ public class DescribeAvailableZonesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of available database engines.</p>
+             * <p>The list of supported database engine types.</p>
              */
             public Builder supportedEngines(java.util.List<SupportedEngines> supportedEngines) {
                 this.supportedEngines = supportedEngines;

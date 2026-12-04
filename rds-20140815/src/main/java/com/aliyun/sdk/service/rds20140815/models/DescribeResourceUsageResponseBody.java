@@ -249,7 +249,7 @@ public class DescribeResourceUsageResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The storage space occupied by archive backups. Unit: bytes.</p>
+         * <p>The storage space occupied by archived backups. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -260,7 +260,7 @@ public class DescribeResourceUsageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total storage space occupied by data backups, excluding archive backups. Unit: bytes.</p>
+         * <p>The total storage space occupied by data backups, excluding archived backups. Unit: bytes.</p>
          * <blockquote>
          * <p>For <strong>SQL Server</strong> instances, this parameter indicates the total size of physical backups and snapshot backups.</p>
          * </blockquote>
@@ -274,7 +274,7 @@ public class DescribeResourceUsageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The storage space occupied by snapshot backups of <strong>SQL Server</strong> instances. Unit: bytes. A value of 0 indicates that no data is available.</p>
+         * <p>The storage space occupied by snapshot backups for <strong>SQL Server</strong> instances. Unit: bytes. A value of 0 indicates that no data is available.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -285,7 +285,7 @@ public class DescribeResourceUsageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total storage space occupied by log backups, excluding archive backups. Unit: bytes.</p>
+         * <p>The total storage space occupied by log backups, excluding archived backups. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>45145563</p>
@@ -376,7 +376,7 @@ public class DescribeResourceUsageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The database engine.</p>
+         * <p>The database engine type.</p>
          * 
          * <strong>example:</strong>
          * <p>MySQL</p>
@@ -398,7 +398,7 @@ public class DescribeResourceUsageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The storage space occupied by backups that you are billed for after the free quota is deducted. Unit: bytes.</p>
+         * <p>The storage space occupied by backups that are billed after the free quota is deducted. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

@@ -127,7 +127,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token. If the response is paginated, you can pass this value to the <strong>NextToken</strong> parameter in the next call to retrieve the next page.</p>
+         * <p>The pagination token. If the response is paginated, you can pass this value to the <strong>NextToken</strong> parameter in the next call to retrieve the next page of results.</p>
          * 
          * <strong>example:</strong>
          * <p>o7PORW5o2TJg****</p>
@@ -329,6 +329,9 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ColdDataEnabled")
         private Boolean coldDataEnabled;
 
+        @com.aliyun.core.annotation.NameInMap("ColdDataType")
+        private String coldDataType;
+
         @com.aliyun.core.annotation.NameInMap("ConnectionMode")
         private String connectionMode;
 
@@ -493,6 +496,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             this.burstingEnabled = builder.burstingEnabled;
             this.category = builder.category;
             this.coldDataEnabled = builder.coldDataEnabled;
+            this.coldDataType = builder.coldDataType;
             this.connectionMode = builder.connectionMode;
             this.connectionString = builder.connectionString;
             this.createTime = builder.createTime;
@@ -602,6 +606,13 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
          */
         public Boolean getColdDataEnabled() {
             return this.coldDataEnabled;
+        }
+
+        /**
+         * @return coldDataType
+         */
+        public String getColdDataType() {
+            return this.coldDataType;
         }
 
         /**
@@ -976,6 +987,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             private Boolean burstingEnabled; 
             private String category; 
             private Boolean coldDataEnabled; 
+            private String coldDataType; 
             private String connectionMode; 
             private String connectionString; 
             private String createTime; 
@@ -1040,6 +1052,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
                 this.burstingEnabled = model.burstingEnabled;
                 this.category = model.category;
                 this.coldDataEnabled = model.coldDataEnabled;
+                this.coldDataType = model.coldDataType;
                 this.connectionMode = model.connectionMode;
                 this.connectionString = model.connectionString;
                 this.createTime = model.createTime;
@@ -1147,6 +1160,14 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
              */
             public Builder coldDataEnabled(Boolean coldDataEnabled) {
                 this.coldDataEnabled = coldDataEnabled;
+                return this;
+            }
+
+            /**
+             * ColdDataType.
+             */
+            public Builder coldDataType(String coldDataType) {
+                this.coldDataType = coldDataType;
                 return this;
             }
 

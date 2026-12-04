@@ -93,7 +93,7 @@ public class GetDBInstanceTopologyResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>An internal parameter. You can ignore this parameter.</p>
+         * <p>The internal parameter. You can ignore this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -112,7 +112,7 @@ public class GetDBInstanceTopologyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>An internal parameter. You can ignore this parameter.</p>
+         * <p>The internal parameter. You can ignore this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -240,7 +240,7 @@ public class GetDBInstanceTopologyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network endpoint type of the instance. Valid values:</p>
+             * <p>The type of the network endpoint for the instance. Valid values:</p>
              * <ul>
              * <li><strong>vpc</strong>: internal endpoint.</li>
              * <li><strong>public</strong>: public endpoint.</li>
@@ -390,7 +390,7 @@ public class GetDBInstanceTopologyResponseBody extends TeaModel {
             /**
              * <p>The ID of the dedicated cluster.</p>
              * <blockquote>
-             * <p>An empty value is returned for instances that are not deployed in a dedicated cluster.</p>
+             * <p>An empty value is returned for instances that do not belong to a dedicated cluster.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -404,7 +404,7 @@ public class GetDBInstanceTopologyResponseBody extends TeaModel {
             /**
              * <p>The ID of the host in the dedicated cluster.</p>
              * <blockquote>
-             * <p>An empty value is returned for instances that are not deployed in a dedicated cluster.</p>
+             * <p>An empty value is returned for instances that do not belong to a dedicated cluster.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -418,7 +418,7 @@ public class GetDBInstanceTopologyResponseBody extends TeaModel {
             /**
              * <p>The unique identifier of the instance.</p>
              * <blockquote>
-             * <p><strong>-1</strong> is returned for instances that are not deployed in a dedicated cluster.</p>
+             * <p><strong>-1</strong> is returned for instances that do not belong to a dedicated cluster.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -430,7 +430,7 @@ public class GetDBInstanceTopologyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The role of the node. Valid values:</p>
+             * <p>The node type. Valid values:</p>
              * <ul>
              * <li><strong>Master</strong>: primary node.</li>
              * <li><strong>Slave</strong>: secondary node.</li>

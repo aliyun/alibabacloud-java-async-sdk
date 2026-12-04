@@ -140,7 +140,7 @@ public class DeleteParameterGroupRequest extends Request {
         }
 
         /**
-         * <p>The parameter template ID. You can call the DescribeParameterGroups operation to query the parameter template ID.</p>
+         * <p>The ID of the parameter template. You can call the DescribeParameterGroups operation to query parameter template IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -153,7 +153,7 @@ public class DeleteParameterGroupRequest extends Request {
         }
 
         /**
-         * <p>The region ID. You can call the DescribeRegions operation to query the region ID.</p>
+         * <p>The region ID. You can call the DescribeRegions operation to query region IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -166,7 +166,7 @@ public class DeleteParameterGroupRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.</p>
+         * <p>The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmy****</p>

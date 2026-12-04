@@ -108,7 +108,7 @@ public class AuthorizeBackupEncryptionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message.</p>
+         * <p>The error message returned by the API.</p>
          * 
          * <strong>example:</strong>
          * <p>create backup encrypt service linked role error.</p>

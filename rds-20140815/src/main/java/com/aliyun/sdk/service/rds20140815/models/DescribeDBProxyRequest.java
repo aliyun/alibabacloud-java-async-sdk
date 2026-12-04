@@ -157,7 +157,7 @@ public class DescribeDBProxyRequest extends Request {
         }
 
         /**
-         * <p>This parameter is deprecated. You do not need to configure it.</p>
+         * <p>Deprecated. You do not need to configure this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>normal</p>

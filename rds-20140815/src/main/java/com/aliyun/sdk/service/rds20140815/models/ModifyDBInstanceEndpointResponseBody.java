@@ -67,7 +67,7 @@ public class ModifyDBInstanceEndpointResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of returned fields.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -144,7 +144,7 @@ public class ModifyDBInstanceEndpointResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the endpoint.</p>
+             * <p>The endpoint ID of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>ep-****</p>

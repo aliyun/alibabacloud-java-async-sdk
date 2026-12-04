@@ -159,10 +159,10 @@ public class DescribeAllWhitelistTemplateRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to enable fuzzy match. Valid values:</p>
+         * <p>Specifies whether to enable fuzzy search. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Enabled.</li>
-         * <li><strong>false</strong>: Disabled.</li>
+         * <li><strong>true</strong>: enables fuzzy search.</li>
+         * <li><strong>false</strong>: disables fuzzy search.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -188,7 +188,7 @@ public class DescribeAllWhitelistTemplateRequest extends Request {
         }
 
         /**
-         * <p>The current page number.</p>
+         * <p>The page number.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -243,7 +243,7 @@ public class DescribeAllWhitelistTemplateRequest extends Request {
         }
 
         /**
-         * <p>The name of the whitelist template. Specify this parameter for fuzzy match. You can call the DescribeWhitelistTemplate operation to obtain the template name.</p>
+         * <p>The name of the whitelist template. Specify this parameter to perform a fuzzy search. You can call the DescribeWhitelistTemplate operation to obtain the template name.</p>
          * 
          * <strong>example:</strong>
          * <p>template</p>

@@ -146,9 +146,9 @@ public class ModifyAccountDescriptionRequest extends Request {
         } 
 
         /**
-         * <p>The description of the account. The description must be 2 to 256 characters in length. It must start with a Chinese character or a letter and can contain digits, Chinese characters, letters, underscores (_), and hyphens (-).</p>
+         * <p>The account description. It must be 2 to 256 characters in length. It must start with a Chinese character or an English letter and can contain digits, Chinese characters, English letters, underscores (_), and hyphens (-).</p>
          * <blockquote>
-         * <p>The description cannot start with http:// or https://.</p>
+         * <p>It cannot start with http:// or https://.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -162,7 +162,7 @@ public class ModifyAccountDescriptionRequest extends Request {
         }
 
         /**
-         * <p>The account name. You can call DescribeAccounts to obtain the account name.</p>
+         * <p>The name of the account. You can call the DescribeAccounts operation to query the account name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -175,7 +175,7 @@ public class ModifyAccountDescriptionRequest extends Request {
         }
 
         /**
-         * <p>The instance ID. You can call DescribeDBInstances to obtain the instance ID.</p>
+         * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

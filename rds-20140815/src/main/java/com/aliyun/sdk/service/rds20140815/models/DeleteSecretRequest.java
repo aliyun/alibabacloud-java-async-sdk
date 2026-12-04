@@ -187,7 +187,7 @@ public class DeleteSecretRequest extends Request {
         } 
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.</p>
          * 
          * <strong>example:</strong>
          * <p>ETnLKlblzczshOTUbOCz*****</p>
@@ -216,7 +216,7 @@ public class DeleteSecretRequest extends Request {
         /**
          * <p>The database engine type.</p>
          * <blockquote>
-         * <p>This parameter currently supports only the value MySQL.</p>
+         * <p>Currently, only MySQL is supported.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -282,9 +282,9 @@ public class DeleteSecretRequest extends Request {
         }
 
         /**
-         * <p>The user credential of the Data API account that has been created. You can call the createSecret operation to query the value of this parameter.</p>
+         * <p>The ARN of the user credential for the created Data API account. You can call the CreateSecret operation to obtain the value of this parameter.</p>
          * <blockquote>
-         * <p>You must specify either <strong>SecretName</strong> or this parameter.</p>
+         * <p>You must specify either this parameter or <strong>SecretName</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -300,7 +300,7 @@ public class DeleteSecretRequest extends Request {
          * <p>The name of the user credential.</p>
          * <blockquote>
          * <ul>
-         * <li>You must specify either <strong>SecretArn</strong> or this parameter.</li>
+         * <li>You must specify either this parameter or <strong>SecretArn</strong>.</li>
          * <li>This parameter must be specified together with <strong>DbInstanceId</strong>.</li>
          * </ul>
          * </blockquote>

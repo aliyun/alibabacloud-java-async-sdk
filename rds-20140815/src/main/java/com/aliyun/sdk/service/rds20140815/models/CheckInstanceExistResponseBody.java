@@ -67,10 +67,10 @@ public class CheckInstanceExistResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether the specified instance exists. Valid values:</p>
+         * <p>Indicates whether the target instance exists. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Target instance exists.</li>
-         * <li><strong>false</strong>: Target instance does not exist.</li>
+         * <li><strong>true</strong>: The instance exists.</li>
+         * <li><strong>false</strong>: The instance does not exist.</li>
          * </ul>
          * 
          * <strong>example:</strong>

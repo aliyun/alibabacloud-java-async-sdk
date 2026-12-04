@@ -189,8 +189,8 @@ public class ModifyBackupPolicyResponseBody extends TeaModel {
          * <li><strong>0</strong>: no compression.</li>
          * <li><strong>1</strong>: zlib compression.</li>
          * <li><strong>2</strong>: parallel zlib compression.</li>
-         * <li><strong>4</strong>: quicklz compression. Database and table restoration is enabled.</li>
-         * <li><strong>8</strong>: quicklz compression for MySQL 8.0. Database and table restoration is not supported.</li>
+         * <li><strong>4</strong>: QuickLZ compression. Database and table restoration is enabled.</li>
+         * <li><strong>8</strong>: QuickLZ compression for ApsaraDB RDS for MySQL 8.0. Database and table restoration is not supported.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -213,13 +213,13 @@ public class ModifyBackupPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether log backup is enabled. Valid values:</p>
+         * <p>Specifies whether instance log backup is enabled. Valid values:</p>
          * <ul>
          * <li><strong>1</strong>: enabled.</li>
          * <li><strong>0</strong>: disabled.</li>
          * </ul>
          * <blockquote>
-         * <p>Log backup is enabled by default and cannot be disabled for ApsaraDB RDS for SQL Server instances.</p>
+         * <p>Instance log backup is enabled by default and cannot be disabled for ApsaraDB RDS for SQL Server instances.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -247,7 +247,7 @@ public class ModifyBackupPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether binary log files are unconditionally deleted when the storage usage of the <strong>ApsaraDB RDS for MySQL</strong> instance exceeds 80% or the remaining storage is less than 5 GB.</p>
+         * <p>Indicates whether binary log files are unconditionally deleted when the storage usage of the <strong>ApsaraDB RDS for MySQL</strong> instance exceeds 80% or the remaining storage space is less than 5 GB.</p>
          * 
          * <strong>example:</strong>
          * <p>Disable</p>
@@ -269,7 +269,7 @@ public class ModifyBackupPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of hours for which log backups are retained locally on the <strong>ApsaraDB RDS for MySQL</strong> instance.</p>
+         * <p>The number of hours for which instance log backups are retained locally on the <strong>ApsaraDB RDS for MySQL</strong> instance.</p>
          * 
          * <strong>example:</strong>
          * <p>18</p>
@@ -280,7 +280,7 @@ public class ModifyBackupPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum usage of the local binary log loop space for the <strong>ApsaraDB RDS for MySQL</strong> instance.</p>
+         * <p>The maximum loop space usage of the binary log on the <strong>ApsaraDB RDS for MySQL</strong> instance.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>

@@ -159,7 +159,7 @@ public class RebuildDBInstanceRequest extends Request {
         } 
 
         /**
-         * <p>The instance ID in the dedicated cluster.</p>
+         * <p>The ID of the instance in the dedicated cluster.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -172,7 +172,7 @@ public class RebuildDBInstanceRequest extends Request {
         }
 
         /**
-         * <p>The dedicated cluster ID. You can call DescribeDedicatedHostGroups to query the dedicated cluster ID.</p>
+         * <p>The ID of the dedicated cluster. You can call the DescribeDedicatedHostGroups operation to obtain the dedicated cluster ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -185,10 +185,7 @@ public class RebuildDBInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the host on which the secondary instance is to be rebuilt.</p>
-         * <blockquote>
-         * <p>If you do not specify this parameter, the secondary instance is preferentially rebuilt on the original host. If the original host does not have sufficient space, the system selects a host that does not contain the primary instance. If no host with sufficient space is found, an insufficient space error is returned.</p>
-         * </blockquote>
+         * <p>The ID of the host on which you want to rebuild the secondary instance. If you do not specify this parameter, the system preferentially rebuilds the secondary instance on the original host. If the original host does not have sufficient storage space, the system selects a host that does not contain the primary instance. If sufficient storage space is still unavailable, an insufficient storage space error is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>i-bpxxxxxxx</p>
@@ -209,7 +206,7 @@ public class RebuildDBInstanceRequest extends Request {
         }
 
         /**
-         * <p>The type of secondary instance to rebuild. Valid values:</p>
+         * <p>The type of the secondary instance that you want to rebuild. Valid values:</p>
          * <ul>
          * <li><strong>FOLLOWER</strong>: secondary node.</li>
          * <li><strong>LOG</strong>: log node.</li>
@@ -225,7 +222,7 @@ public class RebuildDBInstanceRequest extends Request {
         }
 
         /**
-         * <p>The region ID. You can call DescribeRegions to query the region ID.</p>
+         * <p>The region ID. You can call the DescribeRegions operation to obtain the region ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>

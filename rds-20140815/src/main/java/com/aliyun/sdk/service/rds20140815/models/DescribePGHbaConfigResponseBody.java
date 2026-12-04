@@ -132,7 +132,10 @@ public class DescribePGHbaConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * DBInstanceId.
+         * <p>The instance ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rm-bp1****</p>
          */
         public Builder DBInstanceId(String DBInstanceId) {
             this.DBInstanceId = DBInstanceId;
@@ -148,7 +151,10 @@ public class DescribePGHbaConfigResponseBody extends TeaModel {
         }
 
         /**
-         * HbaModifyTime.
+         * <p>The time when the pg_hba.conf file was last modified.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2021-11-25T06:00:40Z</p>
          */
         public Builder hbaModifyTime(String hbaModifyTime) {
             this.hbaModifyTime = hbaModifyTime;
@@ -156,7 +162,15 @@ public class DescribePGHbaConfigResponseBody extends TeaModel {
         }
 
         /**
-         * LastModifyStatus.
+         * <p>The status of the last modification to the pg_hba.conf file. Valid values:</p>
+         * <ul>
+         * <li><strong>success</strong>: The modification succeeded.</li>
+         * <li><strong>setting</strong>: The modification is in progress.</li>
+         * <li><strong>failed</strong>: The modification failed.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder lastModifyStatus(String lastModifyStatus) {
             this.lastModifyStatus = lastModifyStatus;
@@ -164,7 +178,10 @@ public class DescribePGHbaConfigResponseBody extends TeaModel {
         }
 
         /**
-         * ModifyStatusReason.
+         * <p>The reason for the last modification status of the pg_hba.conf file.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>The specified users (testuser) is not exist.</p>
          */
         public Builder modifyStatusReason(String modifyStatusReason) {
             this.modifyStatusReason = modifyStatusReason;
@@ -172,7 +189,10 @@ public class DescribePGHbaConfigResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>A147A124-A147-5CCF-9609-B73C028848DF</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

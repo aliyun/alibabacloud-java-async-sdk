@@ -176,7 +176,7 @@ public class CreateDBInstanceReplicationRequest extends Request {
         }
 
         /**
-         * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
+         * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -202,7 +202,7 @@ public class CreateDBInstanceReplicationRequest extends Request {
         }
 
         /**
-         * <p>The password of the primary database used to authenticate the replication user. The password must be Base64-encoded in advance.</p>
+         * <p>The password of the primary database, which is used to authenticate the replication user. The password must be Base64-encoded in advance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -215,7 +215,7 @@ public class CreateDBInstanceReplicationRequest extends Request {
         }
 
         /**
-         * <p>The port number of the primary database. Typically, the port is 3306 for MySQL.</p>
+         * <p>The port number of the primary database, which is typically 3306 for MySQL.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -228,7 +228,7 @@ public class CreateDBInstanceReplicationRequest extends Request {
         }
 
         /**
-         * <p>The username of the primary database used to establish a replication connection.</p>
+         * <p>The username of the primary database, which is used to establish a replication connection.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

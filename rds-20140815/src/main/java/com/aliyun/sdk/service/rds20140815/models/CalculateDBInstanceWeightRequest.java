@@ -74,7 +74,7 @@ public class CalculateDBInstanceWeightRequest extends Request {
         } 
 
         /**
-         * <p>Instance ID of the primary instance. You can call the DescribeDBInstances operation to query instance ID.</p>
+         * <p>Instance ID of the primary instance. You can call the DescribeDBInstances operation to obtain instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

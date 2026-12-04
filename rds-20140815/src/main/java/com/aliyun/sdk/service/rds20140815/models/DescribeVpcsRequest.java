@@ -255,7 +255,7 @@ public class DescribeVpcsRequest extends Request {
         }
 
         /**
-         * <p>The cloud product type.</p>
+         * <p>The cloud service type.</p>
          * 
          * <strong>example:</strong>
          * <p>rds</p>

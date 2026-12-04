@@ -207,7 +207,7 @@ public class UpdateUserBackupFileRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the ID.</p>
+         * <p>The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmy****</p>

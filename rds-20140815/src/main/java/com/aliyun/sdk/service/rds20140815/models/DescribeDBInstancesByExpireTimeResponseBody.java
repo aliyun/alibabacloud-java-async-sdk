@@ -114,7 +114,7 @@ public class DescribeDBInstancesByExpireTimeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number. Valid values: an integer greater than <strong>0</strong> and less than or equal to the maximum value of the Integer data type.</p>
+         * <p>The page number. Valid values: any integer greater than <strong>0</strong> and up to the maximum value of the Integer type.</p>
          * <p>Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
@@ -137,7 +137,7 @@ public class DescribeDBInstancesByExpireTimeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>1AD222E9-E606-4A42-BF6D-8A4442913CEF</p>

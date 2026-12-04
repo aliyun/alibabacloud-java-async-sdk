@@ -189,7 +189,7 @@ public class DescribeModifyParameterLogRequest extends Request {
         }
 
         /**
-         * <p>The end time of the query. Format: <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z (UTC).</p>
+         * <p>The end time of the query. Format: <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z (UTC time).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -220,7 +220,7 @@ public class DescribeModifyParameterLogRequest extends Request {
         }
 
         /**
-         * <p>The page number. Valid values: any integer greater than 0 that does not exceed the maximum value of Integer.</p>
+         * <p>The page number. Valid values: greater than 0 and no more than the maximum value of the Integer type.</p>
          * <p>Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
@@ -269,7 +269,7 @@ public class DescribeModifyParameterLogRequest extends Request {
         }
 
         /**
-         * <p>The start time of the query. Format: <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z (UTC).</p>
+         * <p>The start time of the query. Format: <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z (UTC time).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -90,7 +90,7 @@ public class DescribeDBInstanceNetInfoForChannelResponseBody extends TeaModel {
         /**
          * <p>The network type of the instance. Valid values:</p>
          * <ul>
-         * <li><strong>VPC</strong>: virtual private cloud (VPC).</li>
+         * <li><strong>VPC</strong>: VPC.</li>
          * <li><strong>Classic</strong>: classic network.</li>
          * </ul>
          * 
@@ -103,7 +103,7 @@ public class DescribeDBInstanceNetInfoForChannelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>61DF1F28-F409-50C0-B90A-CCE82D44****</p>

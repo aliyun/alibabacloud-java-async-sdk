@@ -118,7 +118,7 @@ public class SwitchDBInstanceVpcRequest extends Request {
         } 
 
         /**
-         * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
+         * <p>The instance ID. You can call the DescribeDBInstances operation to query the ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,9 +131,9 @@ public class SwitchDBInstanceVpcRequest extends Request {
         }
 
         /**
-         * <p>The private IP address of the instance. The IP address must be within the CIDR block of the vSwitch specified by the <strong>VSwitchId</strong> parameter.</p>
+         * <p>The private IP address of the instance. The IP address must fall within the CIDR block of the vSwitch specified by the <strong>VSwitchId</strong> parameter.</p>
          * <blockquote>
-         * <p>You can call the DescribeVSwitches operation to query the CIDR block of the vSwitch.</p>
+         * <p>You can call the DescribeVSwitches operation to query the CIDR block of the destination vSwitch.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -157,7 +157,7 @@ public class SwitchDBInstanceVpcRequest extends Request {
         /**
          * <p>The VPC ID.</p>
          * <blockquote>
-         * <p>The VPC and the ApsaraDB RDS instance must be in the same region.</p>
+         * <p>The VPC must reside in the same region as the ApsaraDB RDS instance.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -173,7 +173,7 @@ public class SwitchDBInstanceVpcRequest extends Request {
         /**
          * <p>The vSwitch ID.</p>
          * <blockquote>
-         * <p>The vSwitch and the ApsaraDB RDS instance must be in the same zone.</p>
+         * <p>The vSwitch must reside in the same zone as the ApsaraDB RDS instance.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

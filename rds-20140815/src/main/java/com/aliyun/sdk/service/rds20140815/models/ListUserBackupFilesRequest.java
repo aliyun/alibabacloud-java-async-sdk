@@ -186,7 +186,7 @@ public class ListUserBackupFilesRequest extends Request {
         } 
 
         /**
-         * <p>Queries target user backups by user backup ID.</p>
+         * <p>The ID of the user backup.</p>
          * 
          * <strong>example:</strong>
          * <p>b-kwwvr7v8t7of****</p>
@@ -198,9 +198,9 @@ public class ListUserBackupFilesRequest extends Request {
         }
 
         /**
-         * <p>Queries target user backups by comment.</p>
+         * <p>The comment of the user backup.</p>
          * <blockquote>
-         * <p>You can enter a partial comment of the target user backup for fuzzy match.</p>
+         * <p>You can enter a partial comment of the target user backup for a fuzzy match.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -213,7 +213,7 @@ public class ListUserBackupFilesRequest extends Request {
         }
 
         /**
-         * <p>Queries target user backups by the OSS download URL of the user backup file. For more information about how to obtain the OSS download URL of a user backup file, see <a href="https://help.aliyun.com/document_detail/39607.html">Obtain the URL of an uploaded object</a>.</p>
+         * <p>The OSS download URL of the user backup file. For more information about how to obtain the OSS download URL of a user backup file, see <a href="https://help.aliyun.com/document_detail/39607.html">Obtain the URL of an uploaded object</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>https://<strong><strong>.oss-ap-</strong></strong>.aliyuncs.com/backup_qp.xb</p>
@@ -247,7 +247,7 @@ public class ListUserBackupFilesRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.</p>
+         * <p>The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmy****</p>
@@ -277,12 +277,12 @@ public class ListUserBackupFilesRequest extends Request {
         }
 
         /**
-         * <p>Queries target user backups by the status of the user backup file. Valid values:</p>
+         * <p>The status of the user backup file. Valid values:</p>
          * <ul>
          * <li><strong>Importing</strong>: The backup is being imported.</li>
          * <li><strong>Failed</strong>: The import failed.</li>
-         * <li><strong>CheckSuccess</strong>: The verification passed.</li>
-         * <li><strong>BackupSuccess</strong>: The import succeeded.</li>
+         * <li><strong>CheckSuccess</strong>: The verification is successful.</li>
+         * <li><strong>BackupSuccess</strong>: The import is successful.</li>
          * <li><strong>Deleted</strong>: The backup is deleted.</li>
          * </ul>
          * 
@@ -296,7 +296,7 @@ public class ListUserBackupFilesRequest extends Request {
         }
 
         /**
-         * <p>Queries target user backups by tag.</p>
+         * <p>The tags of the user backup.</p>
          * 
          * <strong>example:</strong>
          * <p>key1:value1</p>

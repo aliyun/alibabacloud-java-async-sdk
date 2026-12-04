@@ -88,7 +88,7 @@ public class DescribeCharacterSetNameResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of the database engine.</p>
+         * <p>The database engine type.</p>
          * 
          * <strong>example:</strong>
          * <p>mysql</p>

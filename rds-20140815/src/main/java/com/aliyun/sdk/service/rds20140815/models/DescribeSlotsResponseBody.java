@@ -67,7 +67,7 @@ public class DescribeSlotsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>76AF0609-4195-5DFC-BC78-3AD76FF872BB</p>
@@ -78,7 +78,7 @@ public class DescribeSlotsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of replication slots for the instance.</p>
+         * <p>The list of replication slots of the instance.</p>
          */
         public Builder slots(java.util.List<Slots> slots) {
             this.slots = slots;
@@ -233,7 +233,7 @@ public class DescribeSlotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The plugin used by the replication slot.</p>
+             * <p>The plug-in used by the replication slot.</p>
              * 
              * <strong>example:</strong>
              * <p>test_decoding</p>
@@ -257,8 +257,8 @@ public class DescribeSlotsResponseBody extends TeaModel {
             /**
              * <p>The status of the replication slot. Valid values:</p>
              * <ul>
-             * <li>ACTIVE: active</li>
-             * <li>INACTIVE: inactive</li>
+             * <li>ACTIVE: Active.</li>
+             * <li>INACTIVE: Inactive.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -272,8 +272,8 @@ public class DescribeSlotsResponseBody extends TeaModel {
             /**
              * <p>The type of the replication slot. Valid values:</p>
              * <ul>
-             * <li>physical: physical</li>
-             * <li>logical: logical</li>
+             * <li>physical: Physical.</li>
+             * <li>logical: Logical.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -285,7 +285,7 @@ public class DescribeSlotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The latency of the logical subscription for the subscriber that corresponds to the current replication slot, in seconds.</p>
+             * <p>The logical subscription latency of the subscriber corresponding to the replication slot. Unit: seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -296,7 +296,7 @@ public class DescribeSlotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the replication slot is temporary. Valid values:</p>
+             * <p>Specifies whether the replication slot is temporary. Valid values:</p>
              * <ul>
              * <li>true: Yes.</li>
              * <li>false: No.</li>
@@ -311,7 +311,7 @@ public class DescribeSlotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The volume of accumulated logs in the replication slot.</p>
+             * <p>The amount of accumulated logs in the replication slot.</p>
              * 
              * <strong>example:</strong>
              * <p>16 MB</p>

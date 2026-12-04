@@ -67,7 +67,7 @@ public class CheckAccountNameAvailableResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>5E4AA101-1EE5-41C0-AE6D-0F066331AC1C</p>
@@ -78,7 +78,7 @@ public class CheckAccountNameAvailableResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmy****</p>

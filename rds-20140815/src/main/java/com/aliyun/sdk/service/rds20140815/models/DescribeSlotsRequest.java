@@ -144,7 +144,7 @@ public class DescribeSlotsRequest extends Request {
         } 
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can generate the token on your client. Make sure that the token is unique among different requests. The ClientToken parameter supports only ASCII characters.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can generate the token on your client and ensure that it is unique across different requests. The client token supports only ASCII characters.</p>
          * 
          * <strong>example:</strong>
          * <p>ETnLKlblzczshOTUbOC****</p>
@@ -156,7 +156,7 @@ public class DescribeSlotsRequest extends Request {
         }
 
         /**
-         * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
+         * <p>The ID of the instance. You can call the DescribeDBInstances operation to query the instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -187,7 +187,7 @@ public class DescribeSlotsRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID. This parameter can be left empty.</p>
+         * <p>The ID of the resource group. This parameter can be left empty.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmy****</p>

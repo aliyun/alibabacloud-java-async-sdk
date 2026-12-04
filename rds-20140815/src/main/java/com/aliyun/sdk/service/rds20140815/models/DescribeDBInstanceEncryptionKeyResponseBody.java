@@ -182,7 +182,7 @@ public class DescribeDBInstanceEncryptionKeyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The estimated time when the key is deleted. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).</p>
+         * <p>The scheduled deletion time of the key. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2022-05-08T08:14:16Z</p>
@@ -479,7 +479,7 @@ public class DescribeDBInstanceEncryptionKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The estimated time when the key is deleted. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).</p>
+             * <p>The scheduled deletion time of the key. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).</p>
              * 
              * <strong>example:</strong>
              * <p>2022-05-08T08:14:16Z</p>
@@ -575,10 +575,10 @@ public class DescribeDBInstanceEncryptionKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The usage of the key:</p>
+             * <p>The usage scenario of the key. Valid values:</p>
              * <ul>
-             * <li><strong>TDE</strong>: transparent data encryption.</li>
-             * <li><strong>DiskEncryption</strong>: cloud disk encryption.</li>
+             * <li><strong>TDE</strong>: transparent data encryption</li>
+             * <li><strong>DiskEncryption</strong>: cloud disk encryption</li>
              * </ul>
              * 
              * <strong>example:</strong>

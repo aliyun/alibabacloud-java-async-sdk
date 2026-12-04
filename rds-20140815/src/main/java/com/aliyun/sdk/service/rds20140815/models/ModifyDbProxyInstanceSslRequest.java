@@ -133,7 +133,7 @@ public class ModifyDbProxyInstanceSslRequest extends Request {
         } 
 
         /**
-         * <p>A reserved parameter. No configuration is required.</p>
+         * <p>A reserved parameter. You do not need to specify this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>normal</p>
@@ -187,7 +187,7 @@ public class ModifyDbProxyInstanceSslRequest extends Request {
          * <p>The operation to perform on Secure Sockets Layer (SSL) encryption. Valid values:</p>
          * <ul>
          * <li>0: Disables Secure Sockets Layer (SSL) encryption.</li>
-         * <li>1: Enables Secure Sockets Layer (SSL) encryption or modifies the Secure Sockets Layer (SSL) encryption endpoint.</li>
+         * <li>1: Enables Secure Sockets Layer (SSL) encryption or modifies the endpoint for Secure Sockets Layer (SSL) encryption.</li>
          * <li>2: Updates the certificate validity period.</li>
          * </ul>
          * <blockquote>

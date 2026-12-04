@@ -159,7 +159,7 @@ public class ReleaseInstanceConnectionRequest extends Request {
         }
 
         /**
-         * <p>The instance ID. You can call DescribeDBInstances to query the instance ID.</p>
+         * <p>The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -174,8 +174,8 @@ public class ReleaseInstanceConnectionRequest extends Request {
         /**
          * <p>The network type of the instance. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: VPC</li>
-         * <li><strong>1</strong>: classic network</li>
+         * <li><strong>0</strong>: VPC.</li>
+         * <li><strong>1</strong>: Classic network.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

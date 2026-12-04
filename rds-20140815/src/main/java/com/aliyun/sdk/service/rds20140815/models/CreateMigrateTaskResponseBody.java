@@ -145,7 +145,7 @@ public class CreateMigrateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the database.</p>
+         * <p>The database name.</p>
          * 
          * <strong>example:</strong>
          * <p>test02</p>
@@ -156,7 +156,7 @@ public class CreateMigrateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the migration task.</p>
+         * <p>The migration task ID.</p>
          * 
          * <strong>example:</strong>
          * <p>564563****</p>

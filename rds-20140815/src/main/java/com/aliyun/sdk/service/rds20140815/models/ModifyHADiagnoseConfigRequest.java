@@ -184,10 +184,10 @@ public class ModifyHADiagnoseConfigRequest extends Request {
         }
 
         /**
-         * <p>The availability check method of the instance. Valid values:</p>
+         * <p>The availability detection method of the instance. Valid values:</p>
          * <ul>
-         * <li><strong>SHORT</strong>: Short connection.</li>
-         * <li><strong>LONG</strong>: Long connection.</li>
+         * <li><strong>SHORT</strong>: short connection</li>
+         * <li><strong>LONG</strong>: long connection</li>
          * </ul>
          * 
          * <strong>example:</strong>

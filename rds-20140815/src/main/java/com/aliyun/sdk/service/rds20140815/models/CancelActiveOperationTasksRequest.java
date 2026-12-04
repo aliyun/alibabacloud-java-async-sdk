@@ -130,7 +130,7 @@ public class CancelActiveOperationTasksRequest extends Request {
         } 
 
         /**
-         * <p>The list of IDs for batch cancellation. Separate multiple IDs with commas (,). Specify no more than 25 IDs at a time.</p>
+         * <p>The IDs of the tasks to be canceled in batches. Separate multiple IDs with commas (,). We recommend that you specify up to 25 IDs at a time.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

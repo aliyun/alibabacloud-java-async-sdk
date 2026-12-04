@@ -525,10 +525,10 @@ public class DescribeDBInstancesRequest extends Request {
         } 
 
         /**
-         * <p>The instance series. Valid values:</p>
+         * <p>The instance edition. Valid values:</p>
          * <ul>
          * <li><strong>Basic</strong>: Basic Edition</li>
-         * <li><strong>HighAvailability</strong>: high availability series</li>
+         * <li><strong>HighAvailability</strong>: High-availability Edition</li>
          * <li><strong>cluster</strong>: Cluster Edition</li>
          * <li><strong>serverless_basic</strong>: Serverless</li>
          * </ul>
@@ -572,7 +572,7 @@ public class DescribeDBInstancesRequest extends Request {
         }
 
         /**
-         * <p>The endpoint of the instance. You can use the endpoint to query the corresponding instance.</p>
+         * <p>The endpoint of the instance. You can use this endpoint to query the corresponding instance.</p>
          * 
          * <strong>example:</strong>
          * <p>rm-uf6wjk5****.mysql.rds.aliyuncs.com</p>
@@ -584,7 +584,7 @@ public class DescribeDBInstancesRequest extends Request {
         }
 
         /**
-         * <p>The instance type. For more information, see <a href="https://help.aliyun.com/document_detail/26312.html">Instance types</a>.</p>
+         * <p>The instance specifications. For more information, see <a href="https://help.aliyun.com/document_detail/26312.html">Instance specifications</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>rds.mys2.small</p>
@@ -724,8 +724,8 @@ public class DescribeDBInstancesRequest extends Request {
         /**
          * <p>Specifies whether to return the instance edition information. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: no</li>
-         * <li><strong>1</strong>: yes</li>
+         * <li><strong>0</strong>: The instance edition information is not returned.</li>
+         * <li><strong>1</strong>: The instance edition information is returned.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -755,7 +755,7 @@ public class DescribeDBInstancesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page. Valid values: <strong>1</strong> to <strong>100</strong>.</p>
+         * <p>The number of entries per page. Valid values: <strong>1</strong> to <strong>100</strong>.</p>
          * <p>Default value: <strong>30</strong>.</p>
          * <blockquote>
          * <p>If you specify this parameter, the <strong>PageSize</strong> and <strong>PageNumber</strong> parameters become invalid.</p>
@@ -771,7 +771,7 @@ public class DescribeDBInstancesRequest extends Request {
         }
 
         /**
-         * <p>The pagination token. The value is the <strong>NextToken</strong> parameter value returned from the previous call to the <strong>DescribeDBInstances</strong> operation. If the results are displayed across multiple pages, you can pass this value in the next call to display the next page.</p>
+         * <p>The pagination token. The value is the <strong>NextToken</strong> parameter value returned from the previous call to the <strong>DescribeDBInstances</strong> operation. If the results are paginated, you can pass this value in the next call to retrieve the next page of results.</p>
          * 
          * <strong>example:</strong>
          * <p>o7PORW5o2TJg****</p>
@@ -801,7 +801,7 @@ public class DescribeDBInstancesRequest extends Request {
         }
 
         /**
-         * <p>The page number. Valid values: any integer greater than 0 and less than or equal to the maximum value of the Integer type.</p>
+         * <p>The page number. Valid values: any integer greater than 0 and less than or equal to the maximum integer value.</p>
          * <p>Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
@@ -843,10 +843,10 @@ public class DescribeDBInstancesRequest extends Request {
         }
 
         /**
-         * <p>Reserved parameter. You do not need to configure this parameter.</p>
+         * <p>This parameter is reserved and does not need to be configured.</p>
          * 
          * <strong>example:</strong>
-         * <p>test</p>
+         * <p>false</p>
          */
         public Builder queryAutoRenewal(Boolean queryAutoRenewal) {
             this.putQueryParameter("QueryAutoRenewal", queryAutoRenewal);
@@ -855,7 +855,7 @@ public class DescribeDBInstancesRequest extends Request {
         }
 
         /**
-         * <p>The region ID. You can call the DescribeRegions operation to obtain the region ID.</p>
+         * <p>The region ID. You can call the DescribeRegions operation to query the region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -898,7 +898,7 @@ public class DescribeDBInstancesRequest extends Request {
         }
 
         /**
-         * <p>The search key. You can perform a fuzzy search based on the instance ID or instance description.</p>
+         * <p>The search key. You can perform a fuzzy search based on the instance ID or description.</p>
          * 
          * <strong>example:</strong>
          * <p>rm-uf6w</p>
@@ -910,7 +910,7 @@ public class DescribeDBInstancesRequest extends Request {
         }
 
         /**
-         * <p>The tags that are added to the instances to be queried, including TagKey and TagValue. You can specify up to 5 tags in a single request. Format: {&quot;key1&quot;:&quot;value1&quot;,&quot;key2&quot;:&quot;value2&quot;...}. If an instance matches any of the specified tags, the instance information is returned.</p>
+         * <p>The tags that are bound to the instances you want to query, including TagKey and TagValue. You can specify up to 5 tag key-value pairs at a time in the following format: {&quot;key1&quot;:&quot;value1&quot;,&quot;key2&quot;:&quot;value2&quot;...}. If an instance matches any of the specified tags, the instance information is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;key1&quot;:&quot;value1&quot;}</p>
@@ -958,7 +958,7 @@ public class DescribeDBInstancesRequest extends Request {
         }
 
         /**
-         * <p><strong>[Deprecated]</strong> You do not need to configure this parameter.</p>
+         * <p>This parameter is deprecated and does not need to be configured.</p>
          * 
          * <strong>example:</strong>
          * <p>API</p>

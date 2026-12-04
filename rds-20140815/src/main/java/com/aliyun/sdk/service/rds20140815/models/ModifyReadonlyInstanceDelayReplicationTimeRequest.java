@@ -131,7 +131,7 @@ public class ModifyReadonlyInstanceDelayReplicationTimeRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the read-only instance. You can call DescribeDBInstances to query the instance ID.</p>
+         * <p>Instance ID of the read-only instance. You can call the DescribeDBInstances operation to query instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -166,7 +166,7 @@ public class ModifyReadonlyInstanceDelayReplicationTimeRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group. You can call DescribeDBInstanceAttribute to query the resource group ID.</p>
+         * <p>The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmy****</p>

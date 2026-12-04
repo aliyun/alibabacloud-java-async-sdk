@@ -256,7 +256,7 @@ public class DescribeResourceDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The storage capacity.</p>
+         * <p>The disk capacity.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -300,7 +300,7 @@ public class DescribeResourceDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The whitelist group specifications.</p>
+         * <p>The whitelist group specifications of the ApsaraDB RDS instance.</p>
          */
         public Builder rdsEcsSecurityGroupRel(java.util.List<RdsEcsSecurityGroupRel> rdsEcsSecurityGroupRel) {
             this.rdsEcsSecurityGroupRel = rdsEcsSecurityGroupRel;
@@ -341,12 +341,12 @@ public class DescribeResourceDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The <a href="https://help.aliyun.com/document_detail/43185.html">IP address whitelist</a> of the instance. Separate multiple entries with commas (,). Duplicate entries are not allowed. You can add up to 1,000 entries. The following two formats are supported:</p>
+         * <p>The <a href="https://help.aliyun.com/document_detail/43185.html">IP address whitelist</a> of the instance. Separate multiple entries with commas (,). Duplicate entries are not allowed. You can add up to 1,000 entries. The following formats are supported:</p>
          * <ul>
-         * <li>IP address format, such as 10.10.XX.XX.</li>
-         * <li>CIDR format, such as 10.10.XX.XX/24. In this format, 24 indicates the length of the prefix in the IP address, and the value ranges from 1 to 32.</li>
+         * <li>IP addresses, such as 10.10.XX.XX.</li>
+         * <li>CIDR blocks, such as 10.10.XX.XX/24. In this example, 24 indicates the length of the prefix in the Classless Inter-Domain Routing (CIDR) block. The prefix length ranges from 1 to 32.</li>
          * </ul>
-         * <p>If this parameter is not specified, the default whitelist of the original instance is used.</p>
+         * <p>If you do not specify this parameter, the default whitelist of the original instance is used.</p>
          * 
          * <strong>example:</strong>
          * <p>172.16.1.14,172.16.1.13,172.16.1.44,172.16.1.43,172.16.1.74,172.16.1.73</p>
@@ -427,7 +427,7 @@ public class DescribeResourceDetailsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The security group name.</p>
+             * <p>The name of the security group.</p>
              * 
              * <strong>example:</strong>
              * <p>test_switch</p>

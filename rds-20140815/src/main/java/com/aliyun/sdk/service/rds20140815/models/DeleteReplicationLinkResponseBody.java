@@ -93,7 +93,7 @@ public class DeleteReplicationLinkResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The instance ID of the disaster recovery instance.</p>
+         * <p>The ID of the disaster recovery instance.</p>
          * 
          * <strong>example:</strong>
          * <p>PostgreSQL：pgm-bp1trqb4p1******
@@ -105,7 +105,7 @@ public class DeleteReplicationLinkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1EFCFB59-7152-19C4-8C53-F887D107AFD3</p>
@@ -116,7 +116,7 @@ public class DeleteReplicationLinkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the task.</p>
+         * <p>The task ID.</p>
          * 
          * <strong>example:</strong>
          * <p>159****</p>
@@ -127,7 +127,7 @@ public class DeleteReplicationLinkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the task.</p>
+         * <p>The task name.</p>
          * 
          * <strong>example:</strong>
          * <p>zbtest</p>

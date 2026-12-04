@@ -146,7 +146,7 @@ public class CopyDatabaseBetweenInstancesRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the backup set of the source instance. When you copy a database based on a backup set, you can call the DescribeBackups operation to query the backup set ID.</p>
+         * <p>The ID of the backup set of the source instance. When you copy a database based on a backup set, you can call the DescribeBackups operation to query the ID of the backup set.</p>
          * <blockquote>
          * <p>When you call this operation, you must specify either <strong>BackupId</strong> or <strong>RestoreTime</strong>.</p>
          * </blockquote>
@@ -161,7 +161,7 @@ public class CopyDatabaseBetweenInstancesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the source instance. You can call the DescribeDBInstances operation to query the instance ID.</p>
+         * <p>Instance ID of the source instance. You can call the DescribeDBInstances operation to query instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -174,13 +174,13 @@ public class CopyDatabaseBetweenInstancesRequest extends Request {
         }
 
         /**
-         * <p>The names of the databases to be copied. Specify the names in the following format: <code>{&quot;Source database name&quot;:&quot;Target database name&quot;}</code>. Separate multiple databases with commas (,). Examples:</p>
+         * <p>The list of names of the databases to be copied. Specify the names in the following format: <code>{&quot;Name of the database in the source instance&quot;:&quot;Name of the database in the target instance&quot;}</code>. Separate multiple databases with commas (,). Examples:</p>
          * <ul>
          * <li>Copy a single database: <code>{&quot;zhttest&quot;:&quot;zhttest&quot;}</code></li>
          * <li>Copy multiple databases: <code>{&quot;zhttest01&quot;:&quot;zhttest01&quot;,&quot;zhttest02&quot;:&quot;zhttest02&quot;}</code></li>
          * </ul>
          * <blockquote>
-         * <p>The name of the database in the target instance can be different from that in the source instance. However, before copying, make sure that the target instance does not contain a database with the same name.</p>
+         * <p>The name of the database in the target instance can be different from that in the source instance. However, before you copy the database, make sure that the target instance does not contain a database with the same name.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -218,10 +218,10 @@ public class CopyDatabaseBetweenInstancesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the replication of users and permissions. Valid values:</p>
+         * <p>Specifies whether to copy users and permissions. Valid values:</p>
          * <ul>
-         * <li><strong>YES</strong>: Enables the replication of users and permissions. If the target instance contains a user with the same name as a user in the source instance, the permissions of the source user are added to the target user.</li>
-         * <li><strong>NO</strong>: Disables the replication of users and permissions. This is the default value.</li>
+         * <li><strong>YES</strong>: Copies users and permissions. If the target instance contains a user that has the same name as a user in the source instance, the permissions of the user in the source instance are added to the user in the target instance.</li>
+         * <li><strong>NO</strong>: Does not copy users and permissions. This is the default value.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -234,7 +234,7 @@ public class CopyDatabaseBetweenInstancesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the target instance. You can call the DescribeDBInstances operation to query the instance ID.</p>
+         * <p>The ID of the target instance. You can invoke the DescribeDBInstances operation to query the instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

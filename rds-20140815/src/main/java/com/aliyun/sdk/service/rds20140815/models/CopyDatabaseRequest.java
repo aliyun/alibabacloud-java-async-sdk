@@ -157,7 +157,7 @@ public class CopyDatabaseRequest extends Request {
         } 
 
         /**
-         * <p>The instance name. <strong>This parameter is required</strong>.</p>
+         * <p>The name of the instance. <strong>This parameter is required.</strong></p>
          * 
          * <strong>example:</strong>
          * <p>rm-wz9s06u4drm******</p>
@@ -169,7 +169,7 @@ public class CopyDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The destination database name. <strong>This parameter is required</strong>.</p>
+         * <p>The name of the destination database. <strong>This parameter is required.</strong></p>
          * 
          * <strong>example:</strong>
          * <p>db2***</p>
@@ -190,7 +190,7 @@ public class CopyDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The reserved account.</p>
+         * <p>Specifies whether to retain the accounts.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -202,7 +202,7 @@ public class CopyDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmy*****</p>
@@ -232,7 +232,7 @@ public class CopyDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The source database name. <strong>This parameter is required</strong>.</p>
+         * <p>The name of the source database. <strong>This parameter is required.</strong></p>
          * 
          * <strong>example:</strong>
          * <p>db1***</p>

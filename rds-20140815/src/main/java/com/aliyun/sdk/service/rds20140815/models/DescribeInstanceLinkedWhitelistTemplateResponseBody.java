@@ -186,7 +186,7 @@ public class DescribeInstanceLinkedWhitelistTemplateResponseBody extends TeaMode
          * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: The request is successful.</li>
-         * <li><strong>false</strong>: The request failed.</li>
+         * <li><strong>false</strong>: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -420,7 +420,7 @@ public class DescribeInstanceLinkedWhitelistTemplateResponseBody extends TeaMode
             }
 
             /**
-             * <p>The paginated whitelist template information.</p>
+             * <p>The information about the whitelist templates returned in pages.</p>
              */
             public Builder templates(java.util.List<Templates> templates) {
                 this.templates = templates;

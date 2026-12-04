@@ -648,7 +648,7 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the disk was attached.</p>
+             * <p>The time when the cloud disk was attached.</p>
              * 
              * <strong>example:</strong>
              * <p>2017-12-05T2340:00Z</p>
@@ -659,11 +659,11 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether burstable performance is enabled. Valid values:</p>
+             * <p>Specifies whether bursting is enabled. Valid values:</p>
              * <ul>
              * <li>true: Yes.</li>
              * <li>false: No.
-             * This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see ESSD AutoPL cloud disks.</li>
+             * This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see ESSD AutoPL disks.</li>
              * </ul>
              */
             public Builder burstingEnabled(Boolean burstingEnabled) {
@@ -672,12 +672,12 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The disk category. Valid values:</p>
+             * <p>The category of the cloud disk. Valid values:</p>
              * <ul>
-             * <li><strong>cloud_efficiency</strong>: Ultra cloud disk.</li>
-             * <li><strong>cloud_ssd</strong>: Standard SSD cloud disk.</li>
-             * <li><strong>cloud_essd</strong>: ESSD cloud disk.</li>
-             * <li><strong>cloud_auto</strong>: Premium performance disk.</li>
+             * <li><strong>cloud_efficiency</strong>: ultra disk</li>
+             * <li><strong>cloud_ssd</strong>: standard SSD</li>
+             * <li><strong>cloud_essd</strong>: ESSD</li>
+             * <li><strong>cloud_auto</strong>: premium performance disk</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -689,7 +689,7 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the cloud disk was created. The time follows the ISO 8601 standard and is displayed in UTC.</p>
+             * <p>The time when the cloud disk was created. The time is displayed in UTC and follows the ISO 8601 standard.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-10-22T02:41:37Z</p>
@@ -700,7 +700,7 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether automatic snapshots are deleted along with the cloud disk. Valid values:</p>
+             * <p>Specifies whether to delete automatic snapshots when the cloud disk is released. Valid values:</p>
              * <ul>
              * <li>true: Deletes the snapshots on the cloud disk.</li>
              * <li>false: Retains the snapshots on the cloud disk.</li>
@@ -715,10 +715,10 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the disk is released when the instance is released. Valid values:</p>
+             * <p>Specifies whether to release the cloud disk when the instance is released. Valid values:</p>
              * <ul>
-             * <li>true: The disk is released when the instance is released.</li>
-             * <li>false: The disk is retained when the instance is released.</li>
+             * <li>true: Releases the cloud disk when the instance is released.</li>
+             * <li>false: Retains the cloud disk when the instance is released.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -730,7 +730,7 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The disk description.</p>
+             * <p>The description of the cloud disk.</p>
              * 
              * <strong>example:</strong>
              * <p>zd_test</p>
@@ -741,7 +741,7 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mount point of the disk.</p>
+             * <p>The mount point of the cloud disk.</p>
              * 
              * <strong>example:</strong>
              * <p>/dev/xvda</p>
@@ -752,8 +752,8 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The billing method of the disk.</p>
-             * <p>Only <strong>PostPaid</strong> (pay-as-you-go) is supported.</p>
+             * <p>The billing method of the cloud disk.</p>
+             * <p>Only <strong>PostPaid</strong> is supported: pay-as-you-go.</p>
              * 
              * <strong>example:</strong>
              * <p>PostPaid</p>
@@ -764,7 +764,7 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The disk ID.</p>
+             * <p>The cloud disk ID.</p>
              * 
              * <strong>example:</strong>
              * <p>rcd-wz9f3peueu5npsl****</p>
@@ -775,7 +775,7 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The disk name.</p>
+             * <p>The cloud disk name.</p>
              * 
              * <strong>example:</strong>
              * <p>fvt-ecs-bcfb3627</p>
@@ -786,10 +786,10 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the cloud disk is encrypted. Valid values:</p>
+             * <p>Specifies whether to filter only encrypted cloud disks. Valid values:</p>
              * <ul>
              * <li>true: Yes.</li>
-             * <li>false: No.</li>
+             * <li>false (default): No.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -812,8 +812,8 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The provisioned read and write IOPS of the ESSD AutoPL cloud disk. Valid values: 0 to min{50,000, 1,000 × capacity - baseline performance}. Baseline performance = min{1,800 + 50 × capacity, 50,000}.</p>
-             * <p>This parameter is supported only when Category is set to cloud_auto.</p>
+             * <p>The provisioned read and write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline performance}. Baseline performance = min{1,800 + 50 × Capacity, 50,000}.
+             * This parameter is supported only when Category is set to cloud_auto.</p>
              * 
              * <strong>example:</strong>
              * <p>4000</p>
@@ -824,7 +824,7 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the image used to create the RDS Custom instance. This parameter has a value only if the cloud disk was created from an image. Otherwise, the value is empty. The value remains unchanged throughout the lifecycle of the cloud disk.</p>
+             * <p>The ID of the image used to create the RDS Custom instance. This parameter has a value only if the cloud disk was created from an image. Otherwise, this parameter is empty. The value remains unchanged throughout the lifecycle of the cloud disk.</p>
              * 
              * <strong>example:</strong>
              * <p>m-2zeb24dw6wripjn2****</p>
@@ -846,12 +846,12 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The performance level of the ESSD cloud disk (not standard SSD). Valid values:</p>
+             * <p>The performance level of the ESSD. Valid values:</p>
              * <ul>
-             * <li>PL0: A single disk can deliver up to 10,000 random read/write IOPS.</li>
-             * <li>PL1: A single disk can deliver up to 50,000 random read/write IOPS.</li>
-             * <li>PL2: A single disk can deliver up to 100,000 random read/write IOPS.</li>
-             * <li>PL3: A single disk can deliver up to 1,000,000 random read/write IOPS.</li>
+             * <li>PL0: up to 10,000 random read/write IOPS per disk</li>
+             * <li>PL1: up to 50,000 random read/write IOPS per disk</li>
+             * <li>PL2: up to 100,000 random read/write IOPS per disk</li>
+             * <li>PL3: up to 1,000,000 random read/write IOPS per disk</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -863,7 +863,7 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the disk is removable.</p>
+             * <p>Specifies whether the cloud disk is detachable.</p>
              */
             public Builder portable(Boolean portable) {
                 this.portable = portable;
@@ -882,7 +882,7 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the resource group to which the disk belongs.</p>
+             * <p>The ID of the resource group to which the cloud disk belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>rg-aekzescnje5khnq</p>
@@ -893,7 +893,7 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The serial number of the disk.</p>
+             * <p>The serial number of the cloud disk.</p>
              * 
              * <strong>example:</strong>
              * <p>bp18um4r4f2fve2****</p>
@@ -904,7 +904,7 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The disk size. Unit: GiB.</p>
+             * <p>The size of the cloud disk. Unit: GiB.</p>
              * 
              * <strong>example:</strong>
              * <p>60</p>
@@ -915,8 +915,7 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the snapshot used to create the cloud disk.</p>
-             * <p>If no snapshot was specified when the cloud disk was created, the value is empty. The value remains unchanged throughout the lifecycle of the cloud disk.</p>
+             * <p>The ID of the snapshot used to create the cloud disk. If no snapshot was specified when the cloud disk was created, this parameter is empty. The value remains unchanged throughout the lifecycle of the cloud disk.</p>
              * 
              * <strong>example:</strong>
              * <p>rcds-bp67acfmxazb4p****</p>
@@ -927,10 +926,10 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The disk status. Valid values:</p>
+             * <p>The cloud disk status. Valid values:</p>
              * <ul>
              * <li>In_use: In use.</li>
-             * <li>Available: Available.</li>
+             * <li>Available: Unattached.</li>
              * <li>Attaching: Attaching.</li>
              * <li>Detaching: Detaching.</li>
              * <li>Creating: Creating.</li>
@@ -946,7 +945,7 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the dedicated block storage cluster to which the cloud disk belongs. If the cloud disk is in a public cloud block storage cluster, the value is empty.</p>
+             * <p>The ID of the dedicated block storage cluster to which the cloud disk belongs. If the cloud disk is in a public cloud block storage cluster, this parameter is empty.</p>
              * 
              * <strong>example:</strong>
              * <p>dbsc-cn-zvp2rl601****</p>
@@ -968,7 +967,7 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tags.</p>
+             * <p>The list of tags.</p>
              */
             public Builder tag(java.util.List<Tag> tag) {
                 this.tag = tag;
@@ -976,7 +975,7 @@ public class DescribeRCDisksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The disk type. Valid values:</p>
+             * <p>The cloud disk type. Valid values:</p>
              * <ul>
              * <li>system: System cloud disk.</li>
              * <li>data: Data cloud disk.</li>

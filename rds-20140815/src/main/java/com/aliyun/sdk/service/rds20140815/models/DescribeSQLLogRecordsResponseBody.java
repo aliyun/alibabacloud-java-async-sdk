@@ -125,7 +125,7 @@ public class DescribeSQLLogRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of SQL audit logs on the current page.</p>
+         * <p>The number of SQL Audit logs on the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>

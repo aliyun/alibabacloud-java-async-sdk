@@ -308,7 +308,7 @@ public class DescribeActiveOperationTasksRequest extends Request {
          * <p>The task level. Default value: all. Valid values:</p>
          * <ul>
          * <li><strong>all</strong>: all tasks.</li>
-         * <li><strong>S0</strong>: exception recovery tasks.</li>
+         * <li><strong>S0</strong>: exception fix tasks.</li>
          * <li><strong>S1</strong>: system O&amp;M tasks.</li>
          * </ul>
          * 
@@ -322,7 +322,7 @@ public class DescribeActiveOperationTasksRequest extends Request {
         }
 
         /**
-         * <p>The database engine. Default value: all. Valid values: mysql, pgsql, mssql, and others.</p>
+         * <p>The database engine. Default value: all. Valid values include mysql, pgsql, and mssql.</p>
          * 
          * <strong>example:</strong>
          * <p>all</p>
@@ -400,7 +400,7 @@ public class DescribeActiveOperationTasksRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the pending event. You can call the DescribeRegions operation to query the region ID.</p>
+         * <p>The region ID of the pending event. You can call the DescribeRegions operation to obtain the region ID.</p>
          * <blockquote>
          * <p>A value of <strong>all</strong> specifies all region IDs.</p>
          * </blockquote>
@@ -446,7 +446,7 @@ public class DescribeActiveOperationTasksRequest extends Request {
          * <ul>
          * <li><strong>-1</strong>: all tasks.</li>
          * <li><strong>3</strong>: pending tasks.</li>
-         * <li><strong>4</strong>: tasks in progress.</li>
+         * <li><strong>4</strong>: in-progress tasks.</li>
          * <li><strong>5</strong>: successfully completed tasks.</li>
          * <li><strong>6</strong>: failed tasks.</li>
          * <li><strong>7</strong>: canceled tasks.</li>
@@ -464,9 +464,9 @@ public class DescribeActiveOperationTasksRequest extends Request {
         /**
          * <p>The task type. Valid values:</p>
          * <ul>
-         * <li><strong>rds_apsaradb_ha</strong>: primary and secondary node switch.</li>
+         * <li><strong>rds_apsaradb_ha</strong>: primary/secondary node switch.</li>
          * <li><strong>rds_apsaradb_transfer</strong>: instance migration.</li>
-         * <li><strong>rds_apsaradb_upgrade</strong>: minor engine version update.</li>
+         * <li><strong>rds_apsaradb_upgrade</strong>: minor version update.</li>
          * <li><strong>rds_apsaradb_maxscale</strong>: proxy minor version upgrade.</li>
          * <li><strong>all</strong>: all task types.</li>
          * </ul>

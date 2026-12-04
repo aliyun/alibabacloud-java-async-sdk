@@ -187,7 +187,7 @@ public class ModifyADInfoRequest extends Request {
         } 
 
         /**
-         * <p>The username of the Active Directory (AD) domain.</p>
+         * <p>The username of the AD domain account.</p>
          * 
          * <strong>example:</strong>
          * <p>test_account</p>
@@ -199,7 +199,7 @@ public class ModifyADInfoRequest extends Request {
         }
 
         /**
-         * <p>The Domain Name System (DNS) name of the Active Directory (AD) domain.</p>
+         * <p>The Domain Name System (DNS) name of the AD domain.</p>
          * 
          * <strong>example:</strong>
          * <p>example.com</p>
@@ -211,7 +211,7 @@ public class ModifyADInfoRequest extends Request {
         }
 
         /**
-         * <p>The password of the Active Directory (AD) domain.</p>
+         * <p>The password of the AD domain account.</p>
          * 
          * <strong>example:</strong>
          * <p>test_password</p>
@@ -223,7 +223,7 @@ public class ModifyADInfoRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the Active Directory (AD) domain.</p>
+         * <p>The IP address of the AD domain.</p>
          * 
          * <strong>example:</strong>
          * <p>47.100.XX.XX</p>
@@ -235,7 +235,7 @@ public class ModifyADInfoRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.</p>
+         * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the token on the client side. The token must be unique across different requests. It can be up to 64 ASCII characters in length and cannot contain non-ASCII characters.</p>
          * 
          * <strong>example:</strong>
          * <p>ETnLKlblzczshOTUbOCz****</p>

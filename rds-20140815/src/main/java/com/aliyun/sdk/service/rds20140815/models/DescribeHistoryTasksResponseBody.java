@@ -114,7 +114,7 @@ public class DescribeHistoryTasksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the query result.</p>
+         * <p>The page number of the returned page.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -136,7 +136,7 @@ public class DescribeHistoryTasksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique request ID. If you encounter any issues, provide this request ID for troubleshooting.</p>
+         * <p>The unique ID of the request. If you encounter any issues, provide this request ID to the technical support team for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>5CD61041-35F7-10F7-BE94-33A48B22****</p>
@@ -450,7 +450,7 @@ public class DescribeHistoryTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The allowed operation information. In actual use, the operation action is matched in this information based on currentStepName and status. If no action is matched, the current status of the task does not support the operation. Example:</p>
+             * <p>The information about allowed operations. During actual use, the operation action is matched in this information based on currentStepName and status. If no action is matched, the current task status does not support the operation. Example:</p>
              * <pre><code>  &quot;steps&quot;: [
              *     {
              *       &quot;step_name&quot;: &quot;exec_task&quot;, // The step name, which matches currentStepName.
@@ -480,7 +480,7 @@ public class DescribeHistoryTasksResponseBody extends TeaModel {
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;steps\&quot;:[{\&quot;action_info\&quot;:{\&quot;Waiting\&quot;:[\&quot;modifySwitchTime\&quot;]},\&quot;step_name\&quot;:\&quot;exec_task\&quot;}]}</p>
+             * <p>{&quot;steps&quot;:[{&quot;action_info&quot;:{&quot;Waiting&quot;:[&quot;modifySwitchTime&quot;]},&quot;step_name&quot;:&quot;exec_task&quot;}]}</p>
              */
             public Builder actionInfo(String actionInfo) {
                 this.actionInfo = actionInfo;
@@ -514,7 +514,7 @@ public class DescribeHistoryTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the current step. If this parameter is empty, the task has not started.</p>
+             * <p>The name of the currently executed step. If this parameter is empty, the task has not started.</p>
              * 
              * <strong>example:</strong>
              * <p>exec_task</p>
@@ -602,10 +602,10 @@ public class DescribeHistoryTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cause of the current task.</p>
+             * <p>The reason why the current task was initiated.</p>
              * 
              * <strong>example:</strong>
-             * <hr>
+             * <p>The user initiated an instance configuration change</p>
              */
             public Builder reasonCode(String reasonCode) {
                 this.reasonCode = reasonCode;
@@ -649,9 +649,9 @@ public class DescribeHistoryTasksResponseBody extends TeaModel {
              * <p>The task status. Valid values:</p>
              * <ul>
              * <li>Scheduled: Pending execution.</li>
-             * <li>Running: Running.</li>
-             * <li>Succeed: Succeeded.</li>
-             * <li>Failed: Failed.</li>
+             * <li>Running: Executing.</li>
+             * <li>Succeed: Executed successfully.</li>
+             * <li>Failed: Execution failed.</li>
              * <li>Cancelling: Cancelling.</li>
              * <li>Canceled: Canceled.</li>
              * <li>Waiting: Waiting for the scheduled time.</li>
@@ -669,7 +669,7 @@ public class DescribeHistoryTasksResponseBody extends TeaModel {
              * <p>The task details.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;callerUid\&quot;:\&quot;test\&quot;}</p>
+             * <p>{&quot;callerUid&quot;:&quot;test&quot;}</p>
              */
             public Builder taskDetail(String taskDetail) {
                 this.taskDetail = taskDetail;

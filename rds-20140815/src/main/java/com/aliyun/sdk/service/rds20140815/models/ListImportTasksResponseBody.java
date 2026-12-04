@@ -93,7 +93,7 @@ public class ListImportTasksResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>None.</p>
+         * <p>The list of import tasks.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;

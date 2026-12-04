@@ -87,13 +87,13 @@ public class DescribeGadInstancesRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the GAD cluster.</p>
+         * <p>The ID of the ApsaraDB RDS global active database cluster.</p>
          * <ul>
-         * <li>If you do not specify this parameter, the IDs of all GAD clusters under the current account are returned.</li>
+         * <li>If you do not specify this parameter, the IDs of all clusters under the current account are returned.</li>
          * <li>If you specify this parameter, the details of the specified cluster are returned.</li>
          * </ul>
          * <blockquote>
-         * <p>You can leave this parameter empty in the first call to obtain the IDs of all GAD clusters under the current account, and then specify a cluster ID to view the details of the cluster.</p>
+         * <p>You can leave this parameter empty in the first call to obtain the IDs of all clusters under the current account, and then specify a cluster ID to view the details of the cluster.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -118,7 +118,7 @@ public class DescribeGadInstancesRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmy****</p>

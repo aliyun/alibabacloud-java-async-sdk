@@ -119,7 +119,7 @@ public class DescribeDBInstanceSwitchLogResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The instance name.</p>
+         * <p>The name of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>rm-uf6wjk5****</p>
@@ -149,7 +149,7 @@ public class DescribeDBInstanceSwitchLogResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of entries returned per page.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>

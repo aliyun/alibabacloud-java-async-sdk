@@ -158,10 +158,10 @@ public class ModifyInstanceCrossBackupPolicyResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether the overall cross-region backup feature is enabled. Valid values:</p>
+         * <p>The status of the overall cross-region backup switch. Valid values:</p>
          * <ul>
-         * <li><strong>Disable</strong>: The feature is disabled.</li>
-         * <li><strong>Enable</strong>: The feature is enabled.</li>
+         * <li><strong>Disable</strong>: disabled.</li>
+         * <li><strong>Enable</strong>: enabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -173,7 +173,7 @@ public class ModifyInstanceCrossBackupPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the destination region for cross-region backup.</p>
+         * <p>The ID of the destination region for cross-region backups.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>
@@ -184,7 +184,7 @@ public class ModifyInstanceCrossBackupPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The retention type of cross-region backups. Default value: <strong>1</strong>, which indicates that all backups are retained.</p>
+         * <p>The retention type for cross-region backups. Default value: <strong>1</strong>, which indicates that all backups are retained.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -206,10 +206,10 @@ public class ModifyInstanceCrossBackupPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether cross-region log backup is enabled. Valid values:</p>
+         * <p>The status of the cross-region log backup switch. Valid values:</p>
          * <ul>
-         * <li><strong>Disable</strong>: Cross-region log backup is disabled.</li>
-         * <li><strong>Enable</strong>: Cross-region log backup is enabled.</li>
+         * <li><strong>Disable</strong>: disabled.</li>
+         * <li><strong>Enable</strong>: enabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -232,7 +232,7 @@ public class ModifyInstanceCrossBackupPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>50A6059D-6DBB-46C6-A851-1EE93C9013CF</p>
@@ -254,7 +254,7 @@ public class ModifyInstanceCrossBackupPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The retention period of cross-region backups. Valid values: <strong>7 to 1825</strong>. Unit: days.</p>
+         * <p>The number of days to retain cross-region backups. Valid values: <strong>7 to 1825</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>15</p>

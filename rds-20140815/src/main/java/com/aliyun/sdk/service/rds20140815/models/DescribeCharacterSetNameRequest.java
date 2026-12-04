@@ -145,7 +145,7 @@ public class DescribeCharacterSetNameRequest extends Request {
         } 
 
         /**
-         * <p>The type of the database engine. Valid values:</p>
+         * <p>The database engine type. Valid values:</p>
          * <ul>
          * <li><strong>mysql</strong>: MySQL</li>
          * <li><strong>mssql</strong>: SQL Server</li>
@@ -182,7 +182,7 @@ public class DescribeCharacterSetNameRequest extends Request {
         }
 
         /**
-         * <p>The region ID. You can call DescribeRegions to query the region ID.</p>
+         * <p>The region ID. You can call the DescribeRegions operation to query the region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -195,7 +195,7 @@ public class DescribeCharacterSetNameRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID. You can call DescribeDBInstanceAttribute to query the resource group ID.</p>
+         * <p>The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmy*****</p>

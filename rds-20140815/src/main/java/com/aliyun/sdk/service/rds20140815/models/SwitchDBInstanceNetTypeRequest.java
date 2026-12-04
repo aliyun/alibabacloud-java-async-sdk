@@ -173,7 +173,7 @@ public class SwitchDBInstanceNetTypeRequest extends Request {
         } 
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must ensure that the value is unique across different requests. The value can contain a maximum of 64 ASCII characters and cannot contain non-ASCII characters.</p>
          * 
          * <strong>example:</strong>
          * <p>ETnLKlblzczshOTUbOCz****</p>
@@ -185,7 +185,7 @@ public class SwitchDBInstanceNetTypeRequest extends Request {
         }
 
         /**
-         * <p>The prefix of the custom endpoint. The prefix must start with a lowercase letter and can contain lowercase letters and digits. The prefix must be 8 to 64 characters in length. The complete endpoint is in the format of prefix.engine.rds.aliyuncs.com. Example: test1234.mysql.rds.aliyuncs.com.</p>
+         * <p>The prefix of the custom endpoint. The prefix must be 8 to 64 characters in length and can contain letters and digits. It must start with a lowercase letter. The complete endpoint is in the following format: Prefix.EngineName.rds.aliyuncs.com. Example: test1234.mysql.rds.aliyuncs.com.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -200,8 +200,8 @@ public class SwitchDBInstanceNetTypeRequest extends Request {
         /**
          * <p>The type of the endpoint. Valid values:</p>
          * <ul>
-         * <li><strong>Normal</strong>: standard endpoint.</li>
-         * <li><strong>ReadWriteSplitting</strong>: read/write splitting connection.</li>
+         * <li><strong>Normal</strong>: regular endpoint</li>
+         * <li><strong>ReadWriteSplitting</strong>: read/write splitting connection</li>
          * </ul>
          * <p>By default, all endpoints are returned.</p>
          * 
@@ -215,7 +215,7 @@ public class SwitchDBInstanceNetTypeRequest extends Request {
         }
 
         /**
-         * <p>The instance ID. You can call DescribeDBInstances to query the instance ID.</p>
+         * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

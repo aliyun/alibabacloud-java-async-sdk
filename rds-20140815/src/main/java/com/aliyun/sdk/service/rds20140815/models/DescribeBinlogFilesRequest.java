@@ -176,7 +176,7 @@ public class DescribeBinlogFilesRequest extends Request {
         } 
 
         /**
-         * <p>The instance ID. You can call DescribeDBInstances to query the instance ID.</p>
+         * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -190,7 +190,7 @@ public class DescribeBinlogFilesRequest extends Request {
 
         /**
          * <p>The end time of the query. The end time must be later than the start time.</p>
-         * <p>Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</p>
+         * <p>Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC time).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -221,7 +221,7 @@ public class DescribeBinlogFilesRequest extends Request {
         }
 
         /**
-         * <p>The page number. Valid values: any integer greater than 0 that does not exceed the maximum value of Integer.</p>
+         * <p>The page number. Valid values: any positive integer up to the maximum value of the Integer type.</p>
          * <p>Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
@@ -267,7 +267,7 @@ public class DescribeBinlogFilesRequest extends Request {
 
         /**
          * <p>The start time of the query.</p>
-         * <p>Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</p>
+         * <p>Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC time).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

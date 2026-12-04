@@ -156,7 +156,7 @@ public class DescribeModifyParameterLogResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The database engine type.</p>
+         * <p>The database engine.</p>
          * 
          * <strong>example:</strong>
          * <p>mysql</p>
@@ -208,7 +208,7 @@ public class DescribeModifyParameterLogResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>C8E88DED-533F-4B3C-9207-731FBF394CCA</p>

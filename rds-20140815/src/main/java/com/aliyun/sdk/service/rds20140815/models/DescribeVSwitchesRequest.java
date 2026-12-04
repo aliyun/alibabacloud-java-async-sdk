@@ -215,7 +215,7 @@ public class DescribeVSwitchesRequest extends Request {
         /**
          * <p>The ID of the dedicated cluster. You can call the DescribeDedicatedHostGroups operation to query the ID. This parameter is used to query the details of all vSwitches in the VPC to which the dedicated cluster belongs.</p>
          * <blockquote>
-         * <p>You must specify either this parameter or <strong>VpcId</strong>.</p>
+         * <p>You must specify this parameter or <strong>VpcId</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -282,7 +282,7 @@ public class DescribeVSwitchesRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-bp67acfmxazb4p****</p>
@@ -321,9 +321,9 @@ public class DescribeVSwitchesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the VPC to which the vSwitches belong.</p>
+         * <p>The ID of the VPC to which the vSwitch belongs.</p>
          * <blockquote>
-         * <p>You must specify either this parameter or <strong>DedicatedHostGroupId</strong>.</p>
+         * <p>You must specify this parameter or <strong>DedicatedHostGroupId</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -336,7 +336,7 @@ public class DescribeVSwitchesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the zone to which the vSwitch belongs. You can call the DescribeAvailableZones operation to query the zone ID. This parameter is used to filter the results and return only the vSwitches in the specified zone.</p>
+         * <p>The ID of the zone to which the vSwitch belongs. You can call the DescribeAvailableZones operation to query the zone ID. This parameter is used to filter the query results and return only the details of vSwitches in the specified zone.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou-k</p>

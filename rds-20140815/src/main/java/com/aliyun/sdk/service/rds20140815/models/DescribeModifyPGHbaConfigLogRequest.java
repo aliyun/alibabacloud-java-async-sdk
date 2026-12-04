@@ -172,7 +172,10 @@ public class DescribeModifyPGHbaConfigLogRequest extends Request {
         } 
 
         /**
-         * ClientToken.
+         * <p>The reserved parameter. You do not need to configure this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -181,7 +184,11 @@ public class DescribeModifyPGHbaConfigLogRequest extends Request {
         }
 
         /**
+         * <p>The instance ID. You can call DescribeDBInstances to obtain the instance ID.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>pgm-bp1lymyn1v3i****</p>
          */
         public Builder DBInstanceId(String DBInstanceId) {
             this.putQueryParameter("DBInstanceId", DBInstanceId);
@@ -190,7 +197,10 @@ public class DescribeModifyPGHbaConfigLogRequest extends Request {
         }
 
         /**
-         * EndTime.
+         * <p>The end time of the query. Format: yyyy-MM-ddTHH:mmZ (UTC).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2021-11-25T06:00:40Z</p>
          */
         public Builder endTime(String endTime) {
             this.putQueryParameter("EndTime", endTime);
@@ -217,7 +227,10 @@ public class DescribeModifyPGHbaConfigLogRequest extends Request {
         }
 
         /**
-         * ResourceGroupId.
+         * <p>The resource group ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-acfmy****</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.putQueryParameter("ResourceGroupId", resourceGroupId);
@@ -244,7 +257,10 @@ public class DescribeModifyPGHbaConfigLogRequest extends Request {
         }
 
         /**
-         * StartTime.
+         * <p>The start time of the query. Format: yyyy-MM-ddTHH:mmZ (UTC).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2021-11-25T05:00:40Z</p>
          */
         public Builder startTime(String startTime) {
             this.putQueryParameter("StartTime", startTime);

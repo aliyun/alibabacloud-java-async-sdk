@@ -116,7 +116,7 @@ public class ActivateMigrationTargetInstanceRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the target instance. You can invoke the DescribeDBInstances operation to query the instance ID.</p>
+         * <p>The instance ID of the target instance. You can call the DescribeDBInstances operation to query the instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -129,7 +129,7 @@ public class ActivateMigrationTargetInstanceRequest extends Request {
         }
 
         /**
-         * <p>Set the value to 1, which specifies a forced switchover.</p>
+         * <p>Set the value to 1 to force the switchover.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -150,7 +150,7 @@ public class ActivateMigrationTargetInstanceRequest extends Request {
         }
 
         /**
-         * <p>The reserved parameter. This parameter does not take effect.</p>
+         * <p>Reserved parameter. This parameter does not take effect.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-02-25T06:57:41Z</p>
@@ -162,8 +162,7 @@ public class ActivateMigrationTargetInstanceRequest extends Request {
         }
 
         /**
-         * <p>The switchover time mode for cloud migration.</p>
-         * <p>Set the value to 0, which specifies an immediate switchover.</p>
+         * <p>The switchover mode for cloud migration. Set the value to 0, which indicates an immediate switchover.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

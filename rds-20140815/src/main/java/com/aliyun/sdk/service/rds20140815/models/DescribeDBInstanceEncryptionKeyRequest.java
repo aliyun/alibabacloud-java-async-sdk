@@ -213,7 +213,7 @@ public class DescribeDBInstanceEncryptionKeyRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the instance. You can call the DescribeRegions operation to query the region ID.</p>
+         * <p>The region ID of the instance. You can call the DescribeRegions operation to obtain the region ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -252,7 +252,7 @@ public class DescribeDBInstanceEncryptionKeyRequest extends Request {
         }
 
         /**
-         * <p>The ID of the destination region. You can call the DescribeRegions operation to query the region ID.</p>
+         * <p>The ID of the destination region. You can call the DescribeRegions operation to obtain the region ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-qingdao</p>

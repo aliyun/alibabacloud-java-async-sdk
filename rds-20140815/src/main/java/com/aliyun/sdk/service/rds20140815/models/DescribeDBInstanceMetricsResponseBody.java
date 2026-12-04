@@ -112,7 +112,7 @@ public class DescribeDBInstanceMetricsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>318C3754-F6D0-54BB-A55C-23EAA04708B7</p>
@@ -286,7 +286,7 @@ public class DescribeDBInstanceMetricsResponseBody extends TeaModel {
              * <p>The description of the enhanced metric.</p>
              * 
              * <strong>example:</strong>
-             * <p>sys CPU usage, sys CPU usage / total CPU capacity</p>
+             * <p>sys CPU utilization, sys CPU used / total CPU</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -296,8 +296,8 @@ public class DescribeDBInstanceMetricsResponseBody extends TeaModel {
             /**
              * <p>The category of the enhanced metric. Valid values:</p>
              * <ul>
-             * <li><strong>os</strong>: operating system metrics.</li>
-             * <li><strong>db</strong>: database metrics.</li>
+             * <li><strong>os</strong>: Operating system metrics.</li>
+             * <li><strong>db</strong>: Database metrics.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -323,7 +323,7 @@ public class DescribeDBInstanceMetricsResponseBody extends TeaModel {
              * <p>The name of the group to which the enhanced metric belongs.</p>
              * 
              * <strong>example:</strong>
-             * <p>CPU usage</p>
+             * <p>CPU utilization</p>
              */
             public Builder groupKeyType(String groupKeyType) {
                 this.groupKeyType = groupKeyType;
@@ -331,11 +331,11 @@ public class DescribeDBInstanceMetricsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The statistical method for the enhanced metric. Valid values:</p>
+             * <p>The statistical method of the enhanced metric. Valid values:</p>
              * <ul>
-             * <li><strong>avg</strong>: average value.</li>
-             * <li><strong>min</strong>: minimum value.</li>
-             * <li><strong>max</strong>: maximum value.</li>
+             * <li><strong>avg</strong>: Average value.</li>
+             * <li><strong>min</strong>: Minimum value.</li>
+             * <li><strong>max</strong>: Maximum value.</li>
              * </ul>
              * 
              * <strong>example:</strong>

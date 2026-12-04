@@ -67,7 +67,7 @@ public class DescribeGadInstancesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of GAD clusters.</p>
+         * <p>The list of ApsaraDB RDS global active database clusters.</p>
          */
         public Builder gadInstances(java.util.List<GadInstances> gadInstances) {
             this.gadInstances = gadInstances;
@@ -233,13 +233,13 @@ public class DescribeGadInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The JSON array that contains the Data Transmission Service (DTS) synchronization information.</p>
+             * <p>The JSON array that contains Data Transmission Service (DTS) synchronization information.</p>
              * <blockquote>
              * <p>Each unit node (secondary node) synchronizes data with the central node (primary node) through DTS. This parameter contains the DTS synchronization link ID and request ID.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;dtsInstanceId\&quot;:\&quot;dtsm9t107c****\&quot;,\&quot;dtsRequestId\&quot;:\&quot;190F0C6C-4BE6-5676-989B-DBDE6D34CD9C\&quot;}</p>
+             * <p>{&quot;dtsInstanceId&quot;:&quot;dtsm9t107c****&quot;,&quot;dtsRequestId&quot;:&quot;190F0C6C-4BE6-5676-989B-DBDE6D34CD9C&quot;}</p>
              */
             public Builder dtsInstance(String dtsInstance) {
                 this.dtsInstance = dtsInstance;
@@ -283,7 +283,7 @@ public class DescribeGadInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource group ID.</p>
+             * <p>The ID of the resource group.</p>
              * 
              * <strong>example:</strong>
              * <p>rg-acfmy****</p>
@@ -294,10 +294,10 @@ public class DescribeGadInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The role of the node in the GAD cluster. Valid values:</p>
+             * <p>The node type in the ApsaraDB RDS global active database cluster. Valid values:</p>
              * <ul>
-             * <li><strong>CENTRAL</strong>: the central node, which is the only primary node in the cluster. All unit nodes synchronize data from this node.</li>
-             * <li><strong>UNIT</strong>: the unit node. A cluster can have up to 10 unit nodes, and all unit nodes synchronize data from the central node.</li>
+             * <li><strong>CENTRAL</strong>: The central node, which is the only primary node in the cluster. All unit nodes synchronize data from this node.</li>
+             * <li><strong>UNIT</strong>: The unit node. A cluster can contain up to 10 unit nodes, and all unit nodes synchronize data from the central node.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -311,8 +311,8 @@ public class DescribeGadInstancesResponseBody extends TeaModel {
             /**
              * <p>The status of the node. Valid values:</p>
              * <ul>
-             * <li><strong>activation</strong>: running</li>
-             * <li><strong>creating</strong>: being created</li>
+             * <li><strong>activation</strong>: The node is running.</li>
+             * <li><strong>creating</strong>: The node is being created.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -478,7 +478,7 @@ public class DescribeGadInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the GAD cluster.</p>
+             * <p>The ID of the ApsaraDB RDS global active database cluster.</p>
              * 
              * <strong>example:</strong>
              * <p>gad-rm-bp1npi2j8****</p>
@@ -500,7 +500,7 @@ public class DescribeGadInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database engine of the GAD cluster.</p>
+             * <p>The database engine of the ApsaraDB RDS global active database cluster.</p>
              * <blockquote>
              * <p>Only <strong>mysql</strong> is supported.</p>
              * </blockquote>
@@ -516,9 +516,9 @@ public class DescribeGadInstancesResponseBody extends TeaModel {
             /**
              * <p>The status of the cluster. Valid values:</p>
              * <ul>
-             * <li><strong>activation</strong>: running</li>
-             * <li><strong>creating</strong>: being created</li>
-             * <li><strong>replica_adding</strong>: adding nodes</li>
+             * <li><strong>activation</strong>: The cluster is running.</li>
+             * <li><strong>creating</strong>: The cluster is being created.</li>
+             * <li><strong>replica_adding</strong>: Nodes are being added to the cluster.</li>
              * </ul>
              * 
              * <strong>example:</strong>

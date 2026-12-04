@@ -232,8 +232,7 @@ public class CreateDBInstanceEndpointRequest extends Request {
         }
 
         /**
-         * <p>The prefix of the internal endpoint.</p>
-         * <p>When you create an endpoint, an internal endpoint is automatically created. This parameter specifies the prefix of the internal endpoint.</p>
+         * <p>The prefix of the internal endpoint. Creating an endpoint automatically creates an internal endpoint. This parameter specifies the prefix of the internal endpoint.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -258,7 +257,7 @@ public class CreateDBInstanceEndpointRequest extends Request {
         }
 
         /**
-         * <p>The endpoint type. Valid values:</p>
+         * <p>The type of the endpoint. Valid values:</p>
          * <ul>
          * <li><p>Primary: the read/write endpoint of the instance.</p>
          * </li>
@@ -277,7 +276,7 @@ public class CreateDBInstanceEndpointRequest extends Request {
         }
 
         /**
-         * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
+         * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -290,7 +289,7 @@ public class CreateDBInstanceEndpointRequest extends Request {
         }
 
         /**
-         * <p>The list of nodes associated with the endpoint.</p>
+         * <p>The list of node information for the endpoint.</p>
          * <p>This parameter is required.</p>
          */
         public Builder nodeItems(java.util.List<NodeItems> nodeItems) {
@@ -301,8 +300,7 @@ public class CreateDBInstanceEndpointRequest extends Request {
         }
 
         /**
-         * <p>The port number for the internal network connection. You can specify a custom port number when you create an internal network connection.</p>
-         * <p>Valid values: 3000 to 5999.</p>
+         * <p>The port number for the internal connection. You can specify a custom port number when you create an internal connection. Valid values: 3000 to 5999.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -315,7 +313,7 @@ public class CreateDBInstanceEndpointRequest extends Request {
         }
 
         /**
-         * <p>The IP address for the internal network connection.</p>
+         * <p>The IP address for the internal connection.</p>
          * 
          * <strong>example:</strong>
          * <p>172.16.XX.XX</p>
@@ -327,7 +325,7 @@ public class CreateDBInstanceEndpointRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.</p>
+         * <p>The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmy****</p>
@@ -348,7 +346,7 @@ public class CreateDBInstanceEndpointRequest extends Request {
         }
 
         /**
-         * <p>The ID of the vSwitch for the internal network connection.</p>
+         * <p>The vSwitch ID for the internal connection.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -361,7 +359,7 @@ public class CreateDBInstanceEndpointRequest extends Request {
         }
 
         /**
-         * <p>The ID of the VPC for the internal network connection.</p>
+         * <p>The VPC ID for the internal connection.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -448,7 +446,7 @@ public class CreateDBInstanceEndpointRequest extends Request {
             } 
 
             /**
-             * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
+             * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -460,7 +458,7 @@ public class CreateDBInstanceEndpointRequest extends Request {
             }
 
             /**
-             * <p>The node ID.</p>
+             * <p>The ID of the node.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -472,8 +470,7 @@ public class CreateDBInstanceEndpointRequest extends Request {
             }
 
             /**
-             * <p>The current weight of the node. Read traffic is distributed based on this value.</p>
-             * <p>Valid values: 0 to 100.</p>
+             * <p>The current weight of the node. Read traffic is distributed based on this value. Valid values: 0 to 100.</p>
              * 
              * <strong>example:</strong>
              * <p>50</p>

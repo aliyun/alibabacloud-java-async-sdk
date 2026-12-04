@@ -93,7 +93,7 @@ public class RenewRCInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The instance ID of the RDS Custom instance.</p>
+         * <p>The RDS Custom instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rc-dh2jf9n6j4s14926****</p>
@@ -104,7 +104,7 @@ public class RenewRCInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The order ID.</p>
+         * <p>The order IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>23202700556****</p>
@@ -115,7 +115,7 @@ public class RenewRCInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The order ID.</p>
+         * <p>The order IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>23202700556****</p>

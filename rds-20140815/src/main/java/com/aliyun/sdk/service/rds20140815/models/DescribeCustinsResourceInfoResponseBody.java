@@ -483,7 +483,7 @@ public class DescribeCustinsResourceInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of I/O requests per second.</p>
+             * <p>The maximum number of I/O operations per second.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -549,7 +549,7 @@ public class DescribeCustinsResourceInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of I/O requests per second.</p>
+             * <p>The maximum number of I/O operations per second.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -560,7 +560,7 @@ public class DescribeCustinsResourceInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of I/O requests per second.</p>
+             * <p>The maximum number of I/O operations per second.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -571,7 +571,7 @@ public class DescribeCustinsResourceInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum adjustable ratio for the memory.</p>
+             * <p>The maximum adjustable ratio for memory.</p>
              * 
              * <strong>example:</strong>
              * <p>60</p>
@@ -648,7 +648,7 @@ public class DescribeCustinsResourceInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of I/O requests per second.</p>
+             * <p>The maximum number of I/O operations per second.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>

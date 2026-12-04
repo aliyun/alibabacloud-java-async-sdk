@@ -133,7 +133,7 @@ public class DeleteDBProxyEndpointAddressRequest extends Request {
         /**
          * <p>The network type of the database proxy endpoint that you want to delete. Valid values:</p>
          * <ul>
-         * <li><strong>Public</strong>: public network</li>
+         * <li><strong>Public</strong>: Internet</li>
          * <li><strong>VPC</strong>: internal network (VPC)</li>
          * <li><strong>Classic</strong>: internal network (classic network)</li>
          * </ul>
@@ -156,7 +156,7 @@ public class DeleteDBProxyEndpointAddressRequest extends Request {
         }
 
         /**
-         * <p>The ID of the database proxy endpoint. You can call the DescribeDBProxyEndpoint operation to query the ID.</p>
+         * <p>The ID of the database proxy endpoint. You can call the DescribeDBProxyEndpoint operation to query the endpoint ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -169,7 +169,7 @@ public class DeleteDBProxyEndpointAddressRequest extends Request {
         }
 
         /**
-         * <p><strong>[Deprecated]</strong> This parameter is deprecated. You do not need to configure it.</p>
+         * <p><strong>[Deprecated]</strong> This parameter is deprecated and does not need to be configured.</p>
          * 
          * <strong>example:</strong>
          * <p>normal</p>
