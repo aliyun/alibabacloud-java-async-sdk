@@ -82,7 +82,10 @@ public class DedicatedIpPoolDeleteRequest extends Request {
         }
 
         /**
-         * Id.
+         * <p>The ID of the IP pool.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>55xxxcff-ff22-4c00-854b-8997xxxxxx3a</p>
          */
         public Builder id(String id) {
             this.putQueryParameter("Id", id);

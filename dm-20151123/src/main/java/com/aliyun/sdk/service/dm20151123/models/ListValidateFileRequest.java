@@ -140,6 +140,7 @@ public class ListValidateFileRequest extends Request {
         }
 
         /**
+         * <p>The end time. The time is in UTC and follows the RFC 3339 format.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -152,7 +153,10 @@ public class ListValidateFileRequest extends Request {
         }
 
         /**
-         * FileKeyword.
+         * <p>A keyword in the file name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>keyword</p>
          */
         public Builder fileKeyword(String fileKeyword) {
             this.putQueryParameter("FileKeyword", fileKeyword);
@@ -161,7 +165,10 @@ public class ListValidateFileRequest extends Request {
         }
 
         /**
-         * Page.
+         * <p>The page number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder page(Integer page) {
             this.putQueryParameter("Page", page);
@@ -170,7 +177,10 @@ public class ListValidateFileRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -179,6 +189,7 @@ public class ListValidateFileRequest extends Request {
         }
 
         /**
+         * <p>The start time. The time is in UTC and follows the RFC 3339 format.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

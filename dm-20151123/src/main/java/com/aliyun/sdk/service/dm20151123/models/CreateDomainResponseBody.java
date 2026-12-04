@@ -67,7 +67,7 @@ public class CreateDomainResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Domain ID</p>
+         * <p>The domain name ID.</p>
          * 
          * <strong>example:</strong>
          * <p>158910</p>
@@ -78,7 +78,7 @@ public class CreateDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>B49AD828-25D1-488C-90B7-8853C1944486</p>

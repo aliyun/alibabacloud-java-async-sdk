@@ -67,7 +67,10 @@ public class ConfigSetCancelRelationFromAddressResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>01A1570A-760E-5A3A-9F97-89C2FCFCDC10</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -75,7 +78,10 @@ public class ConfigSetCancelRelationFromAddressResponseBody extends TeaModel {
         }
 
         /**
-         * Result.
+         * <p>The request result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder result(Boolean result) {
             this.result = result;

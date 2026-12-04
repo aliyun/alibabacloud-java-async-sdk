@@ -201,7 +201,7 @@ public class SenderStatisticsByTagNameAndBatchIDRequest extends Request {
         } 
 
         /**
-         * <p>Sending address. If not filled, it represents all addresses.</p>
+         * <p>The sender address. If you do not specify this parameter, all addresses are included.</p>
          * 
          * <strong>example:</strong>
          * <p>xxx</p>
@@ -213,7 +213,10 @@ public class SenderStatisticsByTagNameAndBatchIDRequest extends Request {
         }
 
         /**
-         * DedicatedIp.
+         * <p>For users with dedicated IP addresses, the dedicated IP address for which you want to query data. If you do not specify this parameter, data for all dedicated IP addresses is queried.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>xxx.xxx.xxx.xxx</p>
          */
         public Builder dedicatedIp(String dedicatedIp) {
             this.putQueryParameter("DedicatedIp", dedicatedIp);
@@ -222,7 +225,10 @@ public class SenderStatisticsByTagNameAndBatchIDRequest extends Request {
         }
 
         /**
-         * DedicatedIpPoolId.
+         * <p>For users with dedicated IP addresses, the ID of the dedicated IP pool for which you want to query data. If you do not specify this parameter, data for all dedicated IP pools is queried.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>xxx</p>
          */
         public Builder dedicatedIpPoolId(String dedicatedIpPoolId) {
             this.putQueryParameter("DedicatedIpPoolId", dedicatedIpPoolId);
@@ -231,7 +237,10 @@ public class SenderStatisticsByTagNameAndBatchIDRequest extends Request {
         }
 
         /**
-         * Domain.
+         * <p>The sender domain name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dmdomain.com</p>
          */
         public Builder domain(String domain) {
             this.putQueryParameter("Domain", domain);
@@ -240,7 +249,7 @@ public class SenderStatisticsByTagNameAndBatchIDRequest extends Request {
         }
 
         /**
-         * <p>End time, which cannot exceed 7 days from the start time, in the format yyyy-MM-dd.</p>
+         * <p>The end time. The time span between the start time and the end time cannot exceed 31 days. Format: yyyy-MM-dd.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -253,7 +262,18 @@ public class SenderStatisticsByTagNameAndBatchIDRequest extends Request {
         }
 
         /**
-         * Esp.
+         * <p>For users with dedicated IP addresses, the email service provider (ESP) for which you want to query data. Valid values:</p>
+         * <ul>
+         * <li>gmail.com</li>
+         * <li>yahoo.com</li>
+         * <li>outlook.com</li>
+         * <li>icloud.com</li>
+         * <li>others: data for ESPs other than the preceding ones.</li>
+         * </ul>
+         * <p>If you do not specify this parameter, data for all ESPs is queried.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gmail.com</p>
          */
         public Builder esp(String esp) {
             this.putQueryParameter("Esp", esp);
@@ -289,7 +309,7 @@ public class SenderStatisticsByTagNameAndBatchIDRequest extends Request {
         }
 
         /**
-         * <p>Start time, in the format yyyy-MM-dd.</p>
+         * <p>The start time. The time cannot be more than 90 days in the past. Format: yyyy-MM-dd.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -302,7 +322,7 @@ public class SenderStatisticsByTagNameAndBatchIDRequest extends Request {
         }
 
         /**
-         * <p>Email tag. If not filled, it represents all tags.</p>
+         * <p>The email tag. If you do not specify this parameter, all tags are included.</p>
          * 
          * <strong>example:</strong>
          * <p>xxx</p>

@@ -97,10 +97,10 @@ public class DedicatedIpPoolCreateRequest extends Request {
         }
 
         /**
-         * <p>Purchased IP instance IDs, separated by commas; derived from the IP purchase instance IDs returned by the DedicatedIpNonePoolList interface.</p>
+         * <p>Instance IDs of the purchased IP instances. Separate multiple IDs with commas (,). You can obtain instance IDs from the response of the DedicatedIpNonePoolList operation.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx,xxx</p>
+         * <p>dmipsg15cdc5517xxxxxx696b25f47xxx86271,dmipsg15cdc5517xxxxxx696b25f47xxx86272</p>
          */
         public Builder buyResourceIds(String buyResourceIds) {
             this.putQueryParameter("BuyResourceIds", buyResourceIds);
@@ -109,11 +109,10 @@ public class DedicatedIpPoolCreateRequest extends Request {
         }
 
         /**
-         * <p>IP pool name;
-         * Length should be 1-50 characters, allowing English letters, numbers, _, and -. The name cannot be modified after the IP pool is created.</p>
+         * <p>The name of the IP address pool. The name must be 1 to 50 characters in length and can contain letters, digits, underscores (_), and hyphens (-). The name cannot be modified after the IP address pool is created.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>demo-ip-pool</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("Name", name);

@@ -82,7 +82,10 @@ public class ConfigSetDetailRequest extends Request {
         }
 
         /**
-         * Id.
+         * <p>The ID of the configuration set. This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba</p>
          */
         public Builder id(String id) {
             this.putQueryParameter("Id", id);

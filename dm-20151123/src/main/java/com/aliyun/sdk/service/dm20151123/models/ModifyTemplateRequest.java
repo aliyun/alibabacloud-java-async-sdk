@@ -216,7 +216,10 @@ public class ModifyTemplateRequest extends Request {
         } 
 
         /**
-         * FromType.
+         * <p>The source channel through which the user connects. Default value: 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder fromType(Integer fromType) {
             this.putQueryParameter("FromType", fromType);
@@ -234,7 +237,10 @@ public class ModifyTemplateRequest extends Request {
         }
 
         /**
-         * Remark.
+         * <p>The remarks or application description for the SMS template. This parameter is required only when the templatetype is SMS. Maximum length: 100 characters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>for verification</p>
          */
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
@@ -261,7 +267,10 @@ public class ModifyTemplateRequest extends Request {
         }
 
         /**
-         * SmsContent.
+         * <p>The body content of the SMS template. This parameter is required only when the templatetype is SMS. Length: 2 to 400 characters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>hello {name}</p>
          */
         public Builder smsContent(String smsContent) {
             this.putQueryParameter("SmsContent", smsContent);
@@ -270,7 +279,10 @@ public class ModifyTemplateRequest extends Request {
         }
 
         /**
-         * SmsType.
+         * <p>The business type of the SMS template. This parameter is required only when the templatetype is SMS.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder smsType(Integer smsType) {
             this.putQueryParameter("SmsType", smsType);
@@ -279,6 +291,7 @@ public class ModifyTemplateRequest extends Request {
         }
 
         /**
+         * <p>The template ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -291,6 +304,7 @@ public class ModifyTemplateRequest extends Request {
         }
 
         /**
+         * <p>The template name. Maximum length: 30 characters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -303,7 +317,10 @@ public class ModifyTemplateRequest extends Request {
         }
 
         /**
-         * TemplateNickName.
+         * <p>The nickname of the template or the alias of the sender. This parameter is required only when the templatetype is email. Maximum length: 30 characters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Lisa Gao</p>
          */
         public Builder templateNickName(String templateNickName) {
             this.putQueryParameter("TemplateNickName", templateNickName);
@@ -312,7 +329,10 @@ public class ModifyTemplateRequest extends Request {
         }
 
         /**
-         * TemplateSubject.
+         * <p>The subject of the email template. This parameter is required only when the templatetype is email. Maximum length: 256 characters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>REAL&quot;EN OPEN TONNAGE</p>
          */
         public Builder templateSubject(String templateSubject) {
             this.putQueryParameter("TemplateSubject", templateSubject);
@@ -321,7 +341,10 @@ public class ModifyTemplateRequest extends Request {
         }
 
         /**
-         * TemplateText.
+         * <p>The body content of the email. This parameter is required only when the templatetype is email. Maximum size: 1 MB.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>hello {name}</p>
          */
         public Builder templateText(String templateText) {
             this.putQueryParameter("TemplateText", templateText);

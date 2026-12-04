@@ -117,7 +117,10 @@ public class DeleteTemplateRequest extends Request {
         } 
 
         /**
-         * FromType.
+         * <p>The channel through which the user accesses the service. Default value: 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder fromType(Integer fromType) {
             this.putQueryParameter("FromType", fromType);
@@ -153,6 +156,7 @@ public class DeleteTemplateRequest extends Request {
         }
 
         /**
+         * <p>The template ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

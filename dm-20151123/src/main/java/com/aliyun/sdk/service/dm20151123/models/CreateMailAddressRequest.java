@@ -145,11 +145,11 @@ public class CreateMailAddressRequest extends Request {
         } 
 
         /**
-         * <p>Sender&quot;s email address</p>
+         * <p>The sender address.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p><a href="mailto:test1@example.com">test1@example.com</a></p>
+         * <p>account@domain</p>
          */
         public Builder accountName(String accountName) {
             this.putQueryParameter("AccountName", accountName);
@@ -158,7 +158,12 @@ public class CreateMailAddressRequest extends Request {
         }
 
         /**
-         * AddressType.
+         * <p>The type of the address to create. Valid values:
+         * EXTERNAL: The domain name to which the address belongs is not created in the system.
+         * INTERNAL: The domain name to which the address belongs is already created in the system.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>EXTERNAL</p>
          */
         public Builder addressType(String addressType) {
             this.putQueryParameter("AddressType", addressType);
@@ -176,10 +181,10 @@ public class CreateMailAddressRequest extends Request {
         }
 
         /**
-         * <p>Reply-to address</p>
+         * <p>The reply address.</p>
          * 
          * <strong>example:</strong>
-         * <p><a href="mailto:test2@example.com">test2@example.com</a></p>
+         * <p>test1***@example.net</p>
          */
         public Builder replyAddress(String replyAddress) {
             this.putQueryParameter("ReplyAddress", replyAddress);
@@ -206,11 +211,11 @@ public class CreateMailAddressRequest extends Request {
         }
 
         /**
-         * <p>Type of sending. Values:</p>
+         * <p>The sending type. Valid values:</p>
          * <ul>
-         * <li><p>batch: Bulk emails</p>
+         * <li><p>batch: Batch emails.</p>
          * </li>
-         * <li><p>trigger: Triggered emails</p>
+         * <li><p>trigger: Triggered emails.</p>
          * </li>
          * </ul>
          * <p>This parameter is required.</p>

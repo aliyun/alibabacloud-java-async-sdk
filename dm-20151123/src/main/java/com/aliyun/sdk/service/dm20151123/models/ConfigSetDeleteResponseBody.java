@@ -54,7 +54,10 @@ public class ConfigSetDeleteResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>01A012AB-BDE6-57FD-AE7D-74E8599D0DB0</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

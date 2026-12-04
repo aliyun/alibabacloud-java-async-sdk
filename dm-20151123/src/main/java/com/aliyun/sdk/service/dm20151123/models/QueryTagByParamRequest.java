@@ -130,7 +130,7 @@ public class QueryTagByParamRequest extends Request {
         } 
 
         /**
-         * <p>Tag name, length 1-50, defaults to all tags if not specified.</p>
+         * <p>The tag name. The length must be 1 to 50 characters. Default value: all tags.</p>
          * 
          * <strong>example:</strong>
          * <p>1aTag</p>
@@ -151,7 +151,7 @@ public class QueryTagByParamRequest extends Request {
         }
 
         /**
-         * <p>Page number</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -163,7 +163,7 @@ public class QueryTagByParamRequest extends Request {
         }
 
         /**
-         * <p>Page size</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

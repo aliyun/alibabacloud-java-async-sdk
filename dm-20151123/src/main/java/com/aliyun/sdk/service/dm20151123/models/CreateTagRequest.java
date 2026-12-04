@@ -143,7 +143,7 @@ public class CreateTagRequest extends Request {
         }
 
         /**
-         * <p>Tag description</p>
+         * <p>The description of the tag.</p>
          * 
          * <strong>example:</strong>
          * <p>test description</p>
@@ -155,7 +155,7 @@ public class CreateTagRequest extends Request {
         }
 
         /**
-         * <p>Tag name. Limitations: 1-50 characters, allowing English letters, numbers, and underscores.</p>
+         * <p>The name of the tag. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

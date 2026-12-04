@@ -93,7 +93,7 @@ public class ListBlockSendingResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>A list of data about unsubscribes or spam reports.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -101,7 +101,10 @@ public class ListBlockSendingResponseBody extends TeaModel {
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>50</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.maxResults = maxResults;
@@ -109,7 +112,10 @@ public class ListBlockSendingResponseBody extends TeaModel {
         }
 
         /**
-         * NextToken.
+         * <p>The token to retrieve the next page of results. An empty string indicates that no more data is available.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>xxxxyyyy</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -117,7 +123,10 @@ public class ListBlockSendingResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -222,7 +231,10 @@ public class ListBlockSendingResponseBody extends TeaModel {
             } 
 
             /**
-             * BlockEmail.
+             * <p>The recipient email address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="mailto:xxxx@rcpt.com">xxxx@rcpt.com</a></p>
              */
             public Builder blockEmail(String blockEmail) {
                 this.blockEmail = blockEmail;
@@ -230,7 +242,10 @@ public class ListBlockSendingResponseBody extends TeaModel {
             }
 
             /**
-             * BlockTime.
+             * <p>The time the block was initiated.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1723259364</p>
              */
             public Builder blockTime(Integer blockTime) {
                 this.blockTime = blockTime;
@@ -238,7 +253,20 @@ public class ListBlockSendingResponseBody extends TeaModel {
             }
 
             /**
-             * Reason.
+             * <p>The reason for the block. The value is a bitset. The meaning of each bit is as follows:</p>
+             * <ul>
+             * <li><p>0: The reason is not specified.</p>
+             * </li>
+             * <li><p>1: The recipient is not interested in the content.</p>
+             * </li>
+             * <li><p>2: The content is repetitive.</p>
+             * </li>
+             * <li><p>3: The content is sent too frequently.</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder reason(Integer reason) {
                 this.reason = reason;
@@ -246,7 +274,10 @@ public class ListBlockSendingResponseBody extends TeaModel {
             }
 
             /**
-             * SendTime.
+             * <p>The time the email was sent.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1723249364</p>
              */
             public Builder sendTime(Integer sendTime) {
                 this.sendTime = sendTime;
@@ -254,7 +285,10 @@ public class ListBlockSendingResponseBody extends TeaModel {
             }
 
             /**
-             * SenderEmail.
+             * <p>The sender email address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="mailto:xxxx@sender.com">xxxx@sender.com</a></p>
              */
             public Builder senderEmail(String senderEmail) {
                 this.senderEmail = senderEmail;

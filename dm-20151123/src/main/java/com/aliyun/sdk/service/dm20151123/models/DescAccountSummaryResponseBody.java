@@ -288,7 +288,7 @@ public class DescAccountSummaryResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Daily quota</p>
+         * <p>The daily quota.</p>
          * 
          * <strong>example:</strong>
          * <p>2000</p>
@@ -299,7 +299,7 @@ public class DescAccountSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>remaining amount of daily free quota</p>
+         * <p>The remaining daily free quota.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -310,7 +310,7 @@ public class DescAccountSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Dayu status (deprecated, retained for compatibility reasons.)</p>
+         * <p>The status of Dayu. This parameter is deprecated and retained for compatibility.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -321,7 +321,7 @@ public class DescAccountSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Number of domains</p>
+         * <p>The number of domain names.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -332,7 +332,7 @@ public class DescAccountSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Effective time</p>
+         * <p>The effective period.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -343,7 +343,16 @@ public class DescAccountSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * IpChannelType.
+         * <p>The type of the outbound IP channel.</p>
+         * <ol>
+         * <li><p>backup: A backup IP channel that is not actively maintained. Customers using this channel are advised to purchase a dedicated IP for better stability.</p>
+         * </li>
+         * <li><p>normal: A normal IP channel that is continuously maintained by the email delivery team to ensure stable and reliable service.</p>
+         * </li>
+         * </ol>
+         * 
+         * <strong>example:</strong>
+         * <p>normal</p>
          */
         public Builder ipChannelType(String ipChannelType) {
             this.ipChannelType = ipChannelType;
@@ -351,7 +360,7 @@ public class DescAccountSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Number of sending addresses</p>
+         * <p>The number of sender addresses.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -362,7 +371,7 @@ public class DescAccountSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Maximum level</p>
+         * <p>The maximum reputation level.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -373,7 +382,7 @@ public class DescAccountSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Monthly quota</p>
+         * <p>The monthly quota.</p>
          * 
          * <strong>example:</strong>
          * <p>60000</p>
@@ -384,7 +393,7 @@ public class DescAccountSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Credit level</p>
+         * <p>The reputation level.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -395,7 +404,7 @@ public class DescAccountSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Number of recipients</p>
+         * <p>The number of recipients.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -406,7 +415,7 @@ public class DescAccountSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Remaining amount of total free quota</p>
+         * <p>The remaining free quota.</p>
          * 
          * <strong>example:</strong>
          * <p>1910</p>
@@ -417,7 +426,7 @@ public class DescAccountSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>82B295BB-7E69-491F-9896-ECEAFF09E1A4</p>
@@ -428,7 +437,7 @@ public class DescAccountSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Deprecated, retained for compatibility reasons.</p>
+         * <p>This parameter is deprecated. It is retained for compatibility.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -439,7 +448,7 @@ public class DescAccountSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Deprecated, retained for compatibility reasons.</p>
+         * <p>This parameter is deprecated. It is retained for compatibility.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -450,7 +459,7 @@ public class DescAccountSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Deprecated, retained for compatibility reasons.</p>
+         * <p>This parameter is deprecated. It is retained for compatibility.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -461,7 +470,7 @@ public class DescAccountSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Number of tags</p>
+         * <p>The number of tags.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -472,7 +481,7 @@ public class DescAccountSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Number of templates</p>
+         * <p>The number of templates.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -483,11 +492,7 @@ public class DescAccountSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>User status:
-         * 1 Frozen
-         * 2 In arrears
-         * 4 Restricted from sending
-         * 8 Logically deleted</p>
+         * <p>The status of the user. Valid values: 0: Normal. 1: Freeze. 2: Overdue payment. 4: Outbound messages are restricted. 8: The user is logically deleted.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

@@ -106,7 +106,7 @@ public class QueryTagByParamResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Current page number</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -117,7 +117,7 @@ public class QueryTagByParamResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Page size</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -128,7 +128,7 @@ public class QueryTagByParamResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>10A1AD70-E48E-476D-98D9-39BD92193837</p>
@@ -139,7 +139,7 @@ public class QueryTagByParamResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Total count</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -150,7 +150,7 @@ public class QueryTagByParamResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Data records</p>
+         * data.
          */
         public Builder data(Data data) {
             this.data = data;
@@ -229,10 +229,7 @@ public class QueryTagByParamResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Tag description</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test description</p>
+             * TagDescription.
              */
             public Builder tagDescription(String tagDescription) {
                 this.tagDescription = tagDescription;
@@ -240,10 +237,7 @@ public class QueryTagByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Tag ID</p>
-             * 
-             * <strong>example:</strong>
-             * <p>52366</p>
+             * TagId.
              */
             public Builder tagId(String tagId) {
                 this.tagId = tagId;
@@ -251,10 +245,7 @@ public class QueryTagByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Tag name</p>
-             * 
-             * <strong>example:</strong>
-             * <p>hellopal</p>
+             * TagName.
              */
             public Builder tagName(String tagName) {
                 this.tagName = tagName;

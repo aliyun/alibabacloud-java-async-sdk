@@ -54,7 +54,7 @@ public class DeleteIpfilterByEdmIdResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Request ID.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>E3DFF97B-00CF-5333-8125-3D6819471984</p>

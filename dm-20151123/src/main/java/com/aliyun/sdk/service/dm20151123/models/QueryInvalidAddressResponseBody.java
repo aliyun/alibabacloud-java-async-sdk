@@ -93,7 +93,7 @@ public class QueryInvalidAddressResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Next request starting position.</p>
+         * <p>The starting position for the next request.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -104,7 +104,7 @@ public class QueryInvalidAddressResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>95A7D497-F8DD-4834-B81E-C1783236E55F</p>
@@ -115,7 +115,7 @@ public class QueryInvalidAddressResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Total count.</p>
+         * <p>The total number of records.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -126,7 +126,7 @@ public class QueryInvalidAddressResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Records.</p>
+         * data.
          */
         public Builder data(Data data) {
             this.data = data;
@@ -205,10 +205,7 @@ public class QueryInvalidAddressResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Update time.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2021-04-28T17:11Z</p>
+             * LastUpdateTime.
              */
             public Builder lastUpdateTime(String lastUpdateTime) {
                 this.lastUpdateTime = lastUpdateTime;
@@ -216,10 +213,7 @@ public class QueryInvalidAddressResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Recipient address.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="mailto:toaddress@example.com">toaddress@example.com</a></p>
+             * ToAddress.
              */
             public Builder toAddress(String toAddress) {
                 this.toAddress = toAddress;
@@ -227,10 +221,7 @@ public class QueryInvalidAddressResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Update time (in timestamp format).</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1619601108</p>
+             * UtcLastUpdateTime.
              */
             public Builder utcLastUpdateTime(Long utcLastUpdateTime) {
                 this.utcLastUpdateTime = utcLastUpdateTime;

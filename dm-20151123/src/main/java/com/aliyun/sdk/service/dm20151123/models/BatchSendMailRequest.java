@@ -299,7 +299,7 @@ public class BatchSendMailRequest extends Request {
         } 
 
         /**
-         * <p>The sending address configured in the management console.</p>
+         * <p>The sender address configured in the console.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -312,9 +312,10 @@ public class BatchSendMailRequest extends Request {
         }
 
         /**
+         * <p>Valid values:</p>
          * <ul>
-         * <li>0: Random account</li>
-         * <li>1: Sending address</li>
+         * <li>0: Random account.</li>
+         * <li>1: Sender address.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -328,9 +329,10 @@ public class BatchSendMailRequest extends Request {
         }
 
         /**
+         * <p>Specifies whether to enable data tracking. Valid values:</p>
          * <ul>
-         * <li>1: Enable data tracking function</li>
-         * <li>0 (default): Disable data tracking function</li>
+         * <li>1: Enabled.</li>
+         * <li>0: Disabled. This is the default value.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -343,7 +345,28 @@ public class BatchSendMailRequest extends Request {
         }
 
         /**
-         * DomainAuth.
+         * <p>Specifies whether to enable domain-level authentication. Valid values:</p>
+         * <ul>
+         * <li><p>true: Enables domain-level authentication.</p>
+         * </li>
+         * <li><p>false: Disables domain-level authentication.</p>
+         * </li>
+         * </ul>
+         * <p>This parameter is used only for domain-level authentication. Ignore this parameter for sender address-level authentication.</p>
+         * <ol>
+         * <li><p>Create the address <a href="mailto:domain-auth-created-by-system@example.com">domain-auth-created-by-system@example.com</a> in the console. Keep the prefix before @ fixed and use your own domain name as the suffix.</p>
+         * </li>
+         * <li></li>
+         * </ol>
+         * <p><strong>API scenario</strong></p>
+         * <p>If AccountName is set to the domain name, the recipient sees <a href="mailto:domain-auth-created-by-system@example.com">domain-auth-created-by-system@example.com</a> as the sender.</p>
+         * <p>If AccountName is set to a custom sender address of the domain name, the recipient sees the custom sender address as the sender.</p>
+         * <p><strong>SMTP scenario</strong></p>
+         * <p>a. Call the ModifyPWByDomain operation to set the domain name password.</p>
+         * <p>b. Use the domain name and the set password for authentication. Pass a custom address, such as <a href="mailto:user@example.com">user@example.com</a>, as the actual sender in the mailfrom parameter. The recipient sees <a href="mailto:user@example.com">user@example.com</a> as the sender.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder domainAuth(Boolean domainAuth) {
             this.putQueryParameter("DomainAuth", domainAuth);
@@ -352,14 +375,29 @@ public class BatchSendMailRequest extends Request {
         }
 
         /**
-         * <p>Currently, the standard fields that can be added to the email header are Message-ID, List-Unsubscribe, and List-Unsubscribe-Post. Standard fields will overwrite the existing values in the email header, while non-standard fields must start with X-User- and will be appended to the email header. Currently, up to 10 headers can be passed in JSON format, and both standard and non-standard fields must comply with the syntax requirements for headers.</p>
+         * <p>The email header settings.</p>
+         * <p>Both standard and non-standard fields must comply with the syntax requirements for headers in the standard. For API email sending, you can pass up to 10 headers through the headers field. Headers that exceed the limit are ignored. SMTP has no limit.</p>
+         * <ol>
+         * <li>Standard fields</li>
+         * </ol>
+         * <p>Message-ID, List-Unsubscribe, and List-Unsubscribe-Post.</p>
+         * <p>Standard fields overwrite the original values in the email header.</p>
+         * <ol start="2">
+         * <li>Non-standard fields</li>
+         * </ol>
+         * <p>Case-insensitive.</p>
+         * <p>a. Starts with X-User-: Not pushed to EventBridge (EB) or Message Service (MNS). This is required only for the API. SMTP allows any custom prefix.</p>
+         * <p>b. Starts with X-User-Notify-: Pushed to EB and MNS. Supported by both the API and SMTP.</p>
+         * <p>When pushed to EB or MNS, the header field includes these fields.</p>
          * 
          * <strong>example:</strong>
          * <p>{
-         *   &quot;Message-ID&quot;: &quot;<a href="mailto:msg0001@example.com">msg0001@example.com</a>&quot;,
-         *   &quot;X-User-UID1&quot;: &quot;UID-1-000001&quot;,
-         *   &quot;X-User-UID2&quot;: &quot;UID-2-000001&quot;
-         * }</p>
+         *       &quot;Message-ID&quot;: &quot;<a href="mailto:d52ce63e-a0d5-4f95-b6a9-e1256a44f5fb@example.net">d52ce63e-a0d5-4f95-b6a9-e1256a44f5fb@example.net</a>&quot;,
+         *       &quot;X-User-UID1&quot;: &quot;UID-1-000001&quot;,
+         *       &quot;X-User-UID2&quot;: &quot;UID-2-000001&quot;,
+         *       &quot;X-User-Notify-UID1&quot;: &quot;UID-3-000001&quot;,
+         *       &quot;X-User-Notify-UID2&quot;: &quot;UID-4-000001&quot;</p>
+         * <p>}</p>
          */
         public Builder headers(String headers) {
             this.putQueryParameter("Headers", headers);
@@ -368,10 +406,10 @@ public class BatchSendMailRequest extends Request {
         }
 
         /**
-         * <p>dedicated IP pool ID. Users who have purchased an dedicated IP can use this parameter to specify the outgoing IP for this send operation.</p>
+         * <p>The ID of the independent IP address pool. Users who have purchased independent IP addresses can use this parameter to specify the outbound IP address for this email sending.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>e4xxxxxe-4xx0-4xx3-8xxa-74cxxxxx1cef</p>
          */
         public Builder ipPoolId(String ipPoolId) {
             this.putQueryParameter("IpPoolId", ipPoolId);
@@ -389,7 +427,7 @@ public class BatchSendMailRequest extends Request {
         }
 
         /**
-         * Receivers.
+         * <p>The recipient list. The number of recipients cannot exceed 100. This parameter and ReceiversName are mutually exclusive. If both Receivers and ReceiversName are specified, ReceiversName takes precedence. Example: [{&quot;To&quot;:[&quot;<a href="mailto:Jackie@example.com">Jackie@example.com</a>&quot;],&quot;TemplateData&quot;:{&quot;UserName&quot;:&quot;Jackie&quot;}},{&quot;To&quot;:[&quot;<a href="mailto:Tom@example.com">Tom@example.com</a>&quot;],&quot;TemplateData&quot;:{&quot;UserName&quot;:&quot;Tom&quot;}}]</p>
          */
         public Builder receivers(java.util.List<Receivers> receivers) {
             String receiversShrink = shrink(receivers, "Receivers", "json");
@@ -399,7 +437,10 @@ public class BatchSendMailRequest extends Request {
         }
 
         /**
-         * <p>The name of the recipient list that has been created and uploaded with recipients. Note: The recipient list should not be deleted until at least 10 minutes after the task is triggered, otherwise it may cause sending failure.</p>
+         * <p>The name of the pre-created recipient list to which recipients have been uploaded.</p>
+         * <p>Note:</p>
+         * <p>The number of recipients in the list must not exceed the remaining daily quota. Otherwise, the email sending fails.</p>
+         * <p>The recipient list must not be deleted for at least 10 minutes after the task is triggered. Otherwise, the email sending may fail.</p>
          * 
          * <strong>example:</strong>
          * <p>test2</p>
@@ -411,7 +452,7 @@ public class BatchSendMailRequest extends Request {
         }
 
         /**
-         * <p>Reply address</p>
+         * <p>The reply-to address.</p>
          * 
          * <strong>example:</strong>
          * <p>test2***@example.net</p>
@@ -423,10 +464,10 @@ public class BatchSendMailRequest extends Request {
         }
 
         /**
-         * <p>Alias for the reply address</p>
+         * <p>The alias of the reply-to address.</p>
          * 
          * <strong>example:</strong>
-         * <p>Lucy</p>
+         * <p>Xiaohong</p>
          */
         public Builder replyAddressAlias(String replyAddressAlias) {
             this.putQueryParameter("ReplyAddressAlias", replyAddressAlias);
@@ -453,7 +494,7 @@ public class BatchSendMailRequest extends Request {
         }
 
         /**
-         * <p>Email tag name.</p>
+         * <p>The name of the email tag.</p>
          * 
          * <strong>example:</strong>
          * <p>test3</p>
@@ -465,7 +506,7 @@ public class BatchSendMailRequest extends Request {
         }
 
         /**
-         * TemplateContent.
+         * <p>The custom email content. You can directly specify the content to send without creating a template in advance. This parameter and TemplateName are mutually exclusive. If both TemplateContent and TemplateName are specified, TemplateName takes precedence.</p>
          */
         public Builder templateContent(TemplateContent templateContent) {
             String templateContentShrink = shrink(templateContent, "TemplateContent", "json");
@@ -475,7 +516,7 @@ public class BatchSendMailRequest extends Request {
         }
 
         /**
-         * <p>The name of the template that has been created and approved in advance.</p>
+         * <p>The name of the pre-created and approved template.</p>
          * 
          * <strong>example:</strong>
          * <p>test1</p>
@@ -487,13 +528,13 @@ public class BatchSendMailRequest extends Request {
         }
 
         /**
-         * <p>Filtering level. Refer to the <a href="https://help.aliyun.com/document_detail/2689048.html">Unsubscribe Function Link Generation and Filtering Mechanism</a> document.</p>
+         * <p>The filtering level. For more information, see <a href="https://help.aliyun.com/document_detail/2689048.html">Unsubscribe link generation and filtering mechanism</a>. Valid values:</p>
          * <ul>
-         * <li>disabled: No filtering</li>
-         * <li>default: Use the default strategy, bulk addresses use sender address-level filtering</li>
-         * <li>mailfrom: Sender address-level filtering</li>
-         * <li>mailfrom_domain: Sender domain-level filtering</li>
-         * <li>edm_id: Account-level filtering</li>
+         * <li>disabled: Does not filter.</li>
+         * <li>default: Uses the default policy. Bulk addresses are filtered at the sender address level.</li>
+         * <li>mailfrom: Filtered at the sender address level.</li>
+         * <li>mailfrom_domain: Filtered at the sender domain name level.</li>
+         * <li>edm_id: Filtered at the account level.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -506,14 +547,10 @@ public class BatchSendMailRequest extends Request {
         }
 
         /**
-         * <p>The type of generated unsubscribe link. Refer to the <a href="https://help.aliyun.com/document_detail/2689048.html">Unsubscribe Function Link Generation and Filtering Mechanism</a> document.</p>
+         * <p>The type of the generated unsubscribe link. For more information, see <a href="https://help.aliyun.com/document_detail/2689048.html">Unsubscribe link generation and filtering mechanism</a>. Valid values:</p>
          * <ul>
-         * <li>disabled: Do not generate</li>
-         * <li>default: Use the default strategy: Generate an unsubscribe link when a bulk-type sending address sends to specific domains, such as those containing keywords like &quot;gmail&quot;, &quot;yahoo&quot;,
-         * &quot;google&quot;, &quot;aol.com&quot;, &quot;hotmail&quot;,
-         * &quot;outlook&quot;, &quot;ymail.com&quot;, etc.</li>
-         * <li>zh-cn: Generate, for future content preparation</li>
-         * <li>en-us: Generate, for future content preparation</li>
+         * <li>disabled: Does not generate an unsubscribe link.</li>
+         * <li>default: Uses the default policy. An unsubscribe link is generated when a bulk sender address sends emails to specific domain names, such as those containing the keywords &quot;gmail&quot;, &quot;yahoo&quot;, &quot;google&quot;, &quot;aol.com&quot;, &quot;hotmail&quot;, &quot;outlook&quot;, and &quot;ymail.com&quot;. The display language is automatically identified based on the recipient&quot;s browser settings.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -585,7 +622,7 @@ public class BatchSendMailRequest extends Request {
             } 
 
             /**
-             * TemplateData.
+             * <p>The email template parameters, which are of the JSON map data type.</p>
              */
             public Builder templateData(java.util.Map<String, String> templateData) {
                 this.templateData = templateData;
@@ -593,7 +630,7 @@ public class BatchSendMailRequest extends Request {
             }
 
             /**
-             * To.
+             * <p>The recipient list, which is an array.</p>
              */
             public Builder to(java.util.List<String> to) {
                 this.to = to;
@@ -686,7 +723,10 @@ public class BatchSendMailRequest extends Request {
             } 
 
             /**
-             * Alias.
+             * <p>The display name of the sender.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Jackie</p>
              */
             public Builder alias(String alias) {
                 this.alias = alias;
@@ -694,7 +734,10 @@ public class BatchSendMailRequest extends Request {
             }
 
             /**
-             * HtmlBody.
+             * <p>The HTML body of the email. Note: HtmlBody and TextBody are for different types of email content. You must specify one of them. The new SDK limits the Body parameter to approximately 8 MB (Java 1.4.0 and later, Python 3 1.4.0 and later, PHP 1.4.0 and later).</p>
+             * 
+             * <strong>example:</strong>
+             * <h1>10% off storewide, today only</h1>
              */
             public Builder htmlBody(String htmlBody) {
                 this.htmlBody = htmlBody;
@@ -702,7 +745,10 @@ public class BatchSendMailRequest extends Request {
             }
 
             /**
-             * Subject.
+             * <p>The subject of the email.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Black Friday, exclusive discounts are here</p>
              */
             public Builder subject(String subject) {
                 this.subject = subject;
@@ -710,7 +756,10 @@ public class BatchSendMailRequest extends Request {
             }
 
             /**
-             * TextBody.
+             * <p>The text body of the email. Note: HtmlBody and TextBody are for different types of email content. You must specify one of them. The new SDK limits the Body parameter to approximately 8 MB (Java 1.4.0 and later, Python 3 1.4.0 and later, PHP 1.4.0 and later).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10% off storewide, today only</p>
              */
             public Builder textBody(String textBody) {
                 this.textBody = textBody;

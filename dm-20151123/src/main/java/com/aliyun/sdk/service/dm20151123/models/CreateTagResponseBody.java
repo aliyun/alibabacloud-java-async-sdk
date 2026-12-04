@@ -67,7 +67,7 @@ public class CreateTagResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Request ID</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>10A1AD70-E48E-476D-98D9-39BD92193837</p>
@@ -78,7 +78,7 @@ public class CreateTagResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Tag ID</p>
+         * <p>The ID of the tag.</p>
          * 
          * <strong>example:</strong>
          * <p>91141</p>

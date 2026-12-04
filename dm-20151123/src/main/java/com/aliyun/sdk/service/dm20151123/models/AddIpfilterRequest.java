@@ -102,13 +102,13 @@ public class AddIpfilterRequest extends Request {
         } 
 
         /**
-         * <p>IP Address/IP Range/IP Segment</p>
+         * <p>The IP address, IP address range, or CIDR block.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx.xxx.xxx.xxx
-         * xxx.xxx.xxx.xxx-xxx.xxx.xxx.xxx
-         * xxx.xxx.xxx.xxx/xxx</p>
+         * <p>Single IP: xxx.xxx.xxx.xxx
+         * IP range: xxx.xxx.xxx.xxx-xxx.xxx.xxx.xxx
+         * CIDR: xxx.xxx.xxx.xxx/xxx</p>
          */
         public Builder ipAddress(String ipAddress) {
             this.putQueryParameter("IpAddress", ipAddress);

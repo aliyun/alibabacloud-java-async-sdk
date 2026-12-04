@@ -129,7 +129,7 @@ public class ApproveReplyMailAddressRequest extends Request {
         }
 
         /**
-         * <p>Email address Ticket credential, part of the string in the verification email&quot;s URL.</p>
+         * <p>The ticket credential for the email address, which is a partial string included in the URL of the verification email.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

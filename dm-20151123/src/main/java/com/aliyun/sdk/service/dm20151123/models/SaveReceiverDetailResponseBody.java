@@ -93,7 +93,7 @@ public class SaveReceiverDetailResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>List of recipient addresses that failed to upload.</p>
+         * Data.
          */
         public Builder data(Data data) {
             this.data = data;
@@ -101,7 +101,7 @@ public class SaveReceiverDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Number of errors.</p>
+         * <p>The number of errors.</p>
          * 
          * <strong>example:</strong>
          * <p>638</p>
@@ -112,7 +112,7 @@ public class SaveReceiverDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>10A1AD70-E48E-476D-98D9-39BD92193837</p>
@@ -123,7 +123,7 @@ public class SaveReceiverDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Number of successes.</p>
+         * <p>The number of successful records.</p>
          * 
          * <strong>example:</strong>
          * <p>274</p>
@@ -192,10 +192,7 @@ public class SaveReceiverDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Recipient address.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="mailto:test@example.com">test@example.com</a></p>
+             * Email.
              */
             public Builder email(String email) {
                 this.email = email;

@@ -82,7 +82,10 @@ public class GetValidateFileRequest extends Request {
         }
 
         /**
-         * FileId.
+         * <p>The file ID returned after the task is submitted.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>xxxx-xxxx-xxxx-xxxx</p>
          */
         public Builder fileId(String fileId) {
             this.putQueryParameter("FileId", fileId);

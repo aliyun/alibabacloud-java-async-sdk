@@ -134,7 +134,10 @@ public class ValidateEmailResponseBody extends TeaModel {
         } 
 
         /**
-         * DomainPart.
+         * <p>The domain part of the email address parsed through syntax validation. The value is converted to lowercase.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>yyy.com</p>
          */
         public Builder domainPart(String domainPart) {
             this.domainPart = domainPart;
@@ -142,7 +145,10 @@ public class ValidateEmailResponseBody extends TeaModel {
         }
 
         /**
-         * IsFreeMail.
+         * <p>Indicates whether the address is a free email address.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder isFreeMail(Boolean isFreeMail) {
             this.isFreeMail = isFreeMail;
@@ -150,7 +156,10 @@ public class ValidateEmailResponseBody extends TeaModel {
         }
 
         /**
-         * LocalPart.
+         * <p>The local part of the email address parsed through syntax validation. The value is converted to lowercase and the plus sign part is removed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>xxx</p>
          */
         public Builder localPart(String localPart) {
             this.localPart = localPart;
@@ -158,7 +167,10 @@ public class ValidateEmailResponseBody extends TeaModel {
         }
 
         /**
-         * Provider.
+         * <p>The email provider category of the address.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Gmail</p>
          */
         public Builder provider(String provider) {
             this.provider = provider;
@@ -166,7 +178,10 @@ public class ValidateEmailResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>xxxx-xxxx-xxxx-xxxx</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -174,6 +189,7 @@ public class ValidateEmailResponseBody extends TeaModel {
         }
 
         /**
+         * <p>The status of the validated email address.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -185,6 +201,7 @@ public class ValidateEmailResponseBody extends TeaModel {
         }
 
         /**
+         * <p>The substatus of the validated email address, which provides a detailed description of the status.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

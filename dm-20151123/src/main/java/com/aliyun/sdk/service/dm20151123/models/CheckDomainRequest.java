@@ -102,7 +102,7 @@ public class CheckDomainRequest extends Request {
         } 
 
         /**
-         * <p>Domain ID.</p>
+         * <p>The domain name ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

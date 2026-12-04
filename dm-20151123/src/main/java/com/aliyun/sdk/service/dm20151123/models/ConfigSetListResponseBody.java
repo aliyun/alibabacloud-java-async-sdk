@@ -119,7 +119,7 @@ public class ConfigSetListResponseBody extends TeaModel {
         } 
 
         /**
-         * ConfigSets.
+         * <p>The list of configuration sets.</p>
          */
         public Builder configSets(java.util.List<ConfigSets> configSets) {
             this.configSets = configSets;
@@ -127,7 +127,10 @@ public class ConfigSetListResponseBody extends TeaModel {
         }
 
         /**
-         * CurrentPage.
+         * <p>The current page number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder currentPage(Integer currentPage) {
             this.currentPage = currentPage;
@@ -135,7 +138,10 @@ public class ConfigSetListResponseBody extends TeaModel {
         }
 
         /**
-         * HasMore.
+         * <p>Indicates whether a next page exists.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder hasMore(Boolean hasMore) {
             this.hasMore = hasMore;
@@ -143,7 +149,10 @@ public class ConfigSetListResponseBody extends TeaModel {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -151,7 +160,10 @@ public class ConfigSetListResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>019FE96C-7299-5447-AAEA-AC5629849EEF</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +171,10 @@ public class ConfigSetListResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCounts.
+         * <p>The total number of entries that meet the request conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
          */
         public Builder totalCounts(Integer totalCounts) {
             this.totalCounts = totalCounts;
@@ -225,7 +240,10 @@ public class ConfigSetListResponseBody extends TeaModel {
             } 
 
             /**
-             * IpPoolId.
+             * <p>The ID of the associated IP pool.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>55xxxcff-ff22-4c00-854b-8997xxxxxx3a</p>
              */
             public Builder ipPoolId(String ipPoolId) {
                 this.ipPoolId = ipPoolId;
@@ -233,7 +251,10 @@ public class ConfigSetListResponseBody extends TeaModel {
             }
 
             /**
-             * IpPoolName.
+             * <p>The name of the associated IP pool.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>demo-ip-pool</p>
              */
             public Builder ipPoolName(String ipPoolName) {
                 this.ipPoolName = ipPoolName;
@@ -313,7 +334,14 @@ public class ConfigSetListResponseBody extends TeaModel {
             } 
 
             /**
-             * Enabled.
+             * <p>Specifies whether the address validation feature is enabled.</p>
+             * <ul>
+             * <li>true: Enabled. This corresponds to the BASIC_ONLY mode of the ValidateEmail operation.</li>
+             * <li>false: Disabled.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -321,7 +349,7 @@ public class ConfigSetListResponseBody extends TeaModel {
             }
 
             /**
-             * ForbiddenStatusList.
+             * <p>The list of primary recipient address validation statuses to block. Before sending, the system pre-validates the recipient address. Emails whose primary validation status matches a status in this list are rejected.</p>
              */
             public Builder forbiddenStatusList(java.util.List<String> forbiddenStatusList) {
                 this.forbiddenStatusList = forbiddenStatusList;
@@ -329,7 +357,7 @@ public class ConfigSetListResponseBody extends TeaModel {
             }
 
             /**
-             * ForbiddenSubStatusList.
+             * <p>The list of secondary recipient address validation statuses to block. This provides finer-grained blocking control than primary statuses and takes effect as a union with ForbiddenStatusList. An email is blocked if its status matches any status in either list.</p>
              */
             public Builder forbiddenSubStatusList(java.util.List<String> forbiddenSubStatusList) {
                 this.forbiddenSubStatusList = forbiddenSubStatusList;
@@ -461,7 +489,10 @@ public class ConfigSetListResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>This is a sample configuration set</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -469,7 +500,7 @@ public class ConfigSetListResponseBody extends TeaModel {
             }
 
             /**
-             * FromAddresses.
+             * <p>The list of associated sender addresses.</p>
              */
             public Builder fromAddresses(java.util.List<String> fromAddresses) {
                 this.fromAddresses = fromAddresses;
@@ -477,7 +508,10 @@ public class ConfigSetListResponseBody extends TeaModel {
             }
 
             /**
-             * Id.
+             * <p>The ID of the configuration set.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba</p>
              */
             public Builder id(String id) {
                 this.id = id;
@@ -485,7 +519,7 @@ public class ConfigSetListResponseBody extends TeaModel {
             }
 
             /**
-             * IpPool.
+             * <p>The IP pool.</p>
              */
             public Builder ipPool(IpPool ipPool) {
                 this.ipPool = ipPool;
@@ -493,7 +527,14 @@ public class ConfigSetListResponseBody extends TeaModel {
             }
 
             /**
-             * IsPublicChannelBackoff.
+             * <p>Specifies whether to fall back to the public channel when an issue occurs with the associated dedicated IP pool.</p>
+             * <ul>
+             * <li>true (fallback): During each delivery, the system excludes dedicated IPs that are throttled or blocklisted by the destination mailbox provider and prioritizes other available IPs in the pool. If all IPs in the pool are throttled or blocklisted by the provider, the system automatically switches to the public channel to ensure delivery success. The system automatically resumes using dedicated IPs after the throttling or blocklisting is lifted.</li>
+             * <li>false (no fallback): The system uses only the associated dedicated IP pool. If IPs in the pool are throttled or blocklisted, the system continues to use them, which may cause delivery failures or delays but ensures that the sender IP is always your dedicated IP.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder isPublicChannelBackoff(Boolean isPublicChannelBackoff) {
                 this.isPublicChannelBackoff = isPublicChannelBackoff;
@@ -501,7 +542,10 @@ public class ConfigSetListResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the configuration set.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>demo-config</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -509,7 +553,7 @@ public class ConfigSetListResponseBody extends TeaModel {
             }
 
             /**
-             * ValidationOption.
+             * <p>The address validation feature options.</p>
              */
             public Builder validationOption(ValidationOption validationOption) {
                 this.validationOption = validationOption;

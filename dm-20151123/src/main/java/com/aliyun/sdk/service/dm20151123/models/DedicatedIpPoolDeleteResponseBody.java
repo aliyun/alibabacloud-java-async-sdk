@@ -54,7 +54,10 @@ public class DedicatedIpPoolDeleteResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>01A17B26-BE4F-59BA-BBDC-55ED3C2D9612</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

@@ -80,7 +80,7 @@ public class SenderStatisticsDetailByParamResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Used for pagination. If there are more results, set this returned value to the NextStart in the next request.</p>
+         * <p>The offset for pagination. If more results are available, set the return value to the NextStart parameter in the next request.</p>
          * 
          * <strong>example:</strong>
          * <p>90f0243616#203#a***@example.net-1658817689#a***@example.net.247141122178</p>
@@ -91,7 +91,7 @@ public class SenderStatisticsDetailByParamResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>B5AB8EBB-EE64-4BB2-B085-B92CC5DEDC41</p>
@@ -102,7 +102,7 @@ public class SenderStatisticsDetailByParamResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Detailed records</p>
+         * data.
          */
         public Builder data(Data data) {
             this.data = data;
@@ -298,10 +298,7 @@ public class SenderStatisticsDetailByParamResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Sending address</p>
-             * 
-             * <strong>example:</strong>
-             * <p>s***@example.net</p>
+             * AccountName.
              */
             public Builder accountName(String accountName) {
                 this.accountName = accountName;
@@ -325,11 +322,7 @@ public class SenderStatisticsDetailByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Detailed classification of error reasons: - SendOk - SmtpNxBox
-             * etc.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>SendOk</p>
+             * ErrorClassification.
              */
             public Builder errorClassification(String errorClassification) {
                 this.errorClassification = errorClassification;
@@ -353,10 +346,7 @@ public class SenderStatisticsDetailByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Update time</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2021-04-28T17:11Z</p>
+             * LastUpdateTime.
              */
             public Builder lastUpdateTime(String lastUpdateTime) {
                 this.lastUpdateTime = lastUpdateTime;
@@ -364,10 +354,7 @@ public class SenderStatisticsDetailByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Delivery detail information</p>
-             * 
-             * <strong>example:</strong>
-             * <p>250 Send Mail OK</p>
+             * Message.
              */
             public Builder message(String message) {
                 this.message = message;
@@ -375,10 +362,7 @@ public class SenderStatisticsDetailByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Delivery status: 0 Success, 2 Invalid Address, 3 Spam, 4 Other Failures</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * Status.
              */
             public Builder status(Integer status) {
                 this.status = status;
@@ -386,10 +370,7 @@ public class SenderStatisticsDetailByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Email subject</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test subject</p>
+             * Subject.
              */
             public Builder subject(String subject) {
                 this.subject = subject;
@@ -397,10 +378,7 @@ public class SenderStatisticsDetailByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Recipient address</p>
-             * 
-             * <strong>example:</strong>
-             * <p>b***@example.net</p>
+             * ToAddress.
              */
             public Builder toAddress(String toAddress) {
                 this.toAddress = toAddress;
@@ -408,10 +386,7 @@ public class SenderStatisticsDetailByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>UTC formatted update time</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1619601108</p>
+             * UtcLastUpdateTime.
              */
             public Builder utcLastUpdateTime(String utcLastUpdateTime) {
                 this.utcLastUpdateTime = utcLastUpdateTime;

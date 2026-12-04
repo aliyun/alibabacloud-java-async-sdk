@@ -31,11 +31,7 @@ public final class DefaultAsyncClient implements AsyncClient {
         this.version = "2015-11-23";
         this.endpointRule = "regional";
         this.endpointMap = CommonUtil.buildMap(
-            new TeaPair("ap-southeast-1", "dm.ap-southeast-1.aliyuncs.com"),
-            new TeaPair("ap-southeast-2", "dm.ap-southeast-2.aliyuncs.com"),
-            new TeaPair("cn-hangzhou", "dm.aliyuncs.com"),
-            new TeaPair("us-east-1", "dm.us-east-1.aliyuncs.com"),
-            new TeaPair("eu-central-1", "dm.eu-central-1.aliyuncs.com")
+            new TeaPair("cn-hangzhou", "dm.aliyuncs.com")
         );
         this.REQUEST = TeaRequest.create().setProduct(product).setEndpointRule(endpointRule).setEndpointMap(endpointMap).setVersion(version);
     }
@@ -154,9 +150,10 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * @param request the request parameters of CheckReplyToMailAddress  CheckReplyToMailAddressRequest
+     * @deprecated OpenAPI CheckReplyToMailAddress is deprecated  * @param request  the request parameters of CheckReplyToMailAddress  CheckReplyToMailAddressRequest
      * @return CheckReplyToMailAddressResponse
      */
+    @Deprecated
     @Override
     public CompletableFuture<CheckReplyToMailAddressResponse> checkReplyToMailAddress(CheckReplyToMailAddressRequest request) {
         try {
@@ -370,6 +367,15 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>The <strong>templateType</strong> field specifies the type of the template to create. A value of 0 indicates an email template.</li>
+     * <li>For an email template, you must specify <code>templateSubject</code> (email subject), <code>templateNickName</code> (sender nickname), and <code>templateText</code> (HTML body of the email).</li>
+     * <li>The template name (<code>templateName</code>) must be unique within the same account.</li>
+     * <li>The default status of a newly created template is Pending Review.</li>
+     * </ul>
+     * 
      * @param request the request parameters of CreateTemplate  CreateTemplateRequest
      * @return CreateTemplateResponse
      */
@@ -748,6 +754,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries template information.</p>
+     * 
      * @param request the request parameters of DescTemplate  DescTemplateRequest
      * @return DescTemplateResponse
      */
@@ -1000,6 +1009,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries data about unsubscribes or spam reports.</p>
+     * 
      * @param request the request parameters of ListBlockSending  ListBlockSendingRequest
      * @return ListBlockSendingResponse
      */
@@ -1163,7 +1175,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Retrieve deduplicated invalid address information. If an email is sent to the same invalid address multiple times, only the first occurrence will be recorded. The query should be based on the time when the address was first classified as invalid.</p>
+     * <p>Retrieves deduplicated invalid address information. If multiple emails are sent to the same invalid address, only the first occurrence is recorded. You must query based on the time when the address was first classified as invalid.</p>
      * 
      * @param request the request parameters of QueryInvalidAddress  QueryInvalidAddressRequest
      * @return QueryInvalidAddressResponse
@@ -1273,6 +1285,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the template list information by using paging.</p>
+     * 
      * @param request the request parameters of QueryTemplateByParam  QueryTemplateByParamRequest
      * @return QueryTemplateByParamResponse
      */

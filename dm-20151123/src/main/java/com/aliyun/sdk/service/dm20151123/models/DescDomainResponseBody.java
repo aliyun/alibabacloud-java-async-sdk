@@ -444,7 +444,11 @@ public class DescDomainResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>CNAME verification flag, 0 for success, 1 for failure.</p>
+         * <p>The CNAME verification status. Valid values:</p>
+         * <ul>
+         * <li>0: Successful.</li>
+         * <li>1: Failed.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -455,7 +459,11 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the CNAME host record has been modified, 1 for modified (reverting to the original value also counts as modification), 0 for not modified.</p>
+         * <p>Indicates whether the host record of the CNAME record is modified. Valid values:</p>
+         * <ul>
+         * <li>1: Modified. Changing the value back to the original value is also considered a modification.</li>
+         * <li>0: Not modified.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -466,7 +474,7 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Custom part of the CNAME host record</p>
+         * <p>The custom part of the CNAME host record.</p>
          * 
          * <strong>example:</strong>
          * <p>dmtrace</p>
@@ -477,7 +485,7 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Creation time</p>
+         * <p>The creation time in ISO 8601 UTC format, accurate to the minute.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-03-19T12:49Z</p>
@@ -488,8 +496,10 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Whether it is the default domain,</p>
-         * <p>Value: 0 No (this field is deprecated)</p>
+         * <p>Indicates whether the domain name is the default domain name. Valid values:</p>
+         * <ul>
+         * <li>0: No. <strong>[Deprecated]</strong></li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -500,7 +510,11 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>DKIM verification flag, indicating whether the DKIM record set by the user in DNS has passed validation, 0: Passed, 1: Not passed</p>
+         * <p>The DKIM verification status, which indicates whether the DKIM record configured in DNS has passed the verification. Valid values:</p>
+         * <ul>
+         * <li>0: Passed.</li>
+         * <li>1: Failed.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -511,7 +525,7 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>DKIM public key value, the value that users need to set for the DKIM record in DNS</p>
+         * <p>The DKIM public key value, which is the value of the DKIM record that you need to configure in DNS.</p>
          * 
          * <strong>example:</strong>
          * <p>v=DKIM1; k=rsa; p=MIGfMA0GCSqGSI...</p>
@@ -522,7 +536,7 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>DKIM host record, the key that the user needs to set in the DNS for the DKIM record</p>
+         * <p>The DKIM host record, which is the key of the DKIM record that you need to configure in DNS.</p>
          * 
          * <strong>example:</strong>
          * <p>aliyun-cn-hangzhou._domainkey.hangzhou26</p>
@@ -533,7 +547,10 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * DkimRsaLength.
+         * <p>The length of the RSA key used for DKIM, such as 1024 or 2048.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1024</p>
          */
         public Builder dkimRsaLength(Integer dkimRsaLength) {
             this.dkimRsaLength = dkimRsaLength;
@@ -541,7 +558,11 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>DMARC verification flag, indicating whether the DMARC record set by the user in DNS has passed validation, 0: Passed, 1: Not passed</p>
+         * <p>The DMARC verification status, which indicates whether the DMARC record configured in DNS has passed the verification. Valid values:</p>
+         * <ul>
+         * <li>0: Passed.</li>
+         * <li>1: Failed.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -552,10 +573,10 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>DMARC host record value</p>
+         * <p>The DMARC host record value.</p>
          * 
          * <strong>example:</strong>
-         * <p>_dmarc.xxx</p>
+         * <p>_dmarc.example</p>
          */
         public Builder dmarcHostRecord(String dmarcHostRecord) {
             this.dmarcHostRecord = dmarcHostRecord;
@@ -563,7 +584,7 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>DMARC record value</p>
+         * <p>The DMARC record value.</p>
          * 
          * <strong>example:</strong>
          * <p>v=DMARC1;p=none;rua=mailto:<a href="mailto:dmarc_report@service.aliyun.com">dmarc_report@service.aliyun.com</a></p>
@@ -574,7 +595,7 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>DMARC record value resolved through the public domain name</p>
+         * <p>The DMARC record value resolved through the public domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>v=DMARC1;p=none;rua=mailto:<a href="mailto:dmarc_report@service.aliyun.com">dmarc_report@service.aliyun.com</a></p>
@@ -585,7 +606,7 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>MX record value resolved from the public network domain</p>
+         * <p>The MX record value resolved through the public domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>mx01.dm.aliyun.com</p>
@@ -596,10 +617,10 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>SPF record value resolved from the public network domain</p>
+         * <p>The SPF record value resolved through the public domain name.</p>
          * 
          * <strong>example:</strong>
-         * <p>v=xxxx</p>
+         * <p>v=spf1 include:spf1.dm.aliyun.com -all</p>
          */
         public Builder dnsSpf(String dnsSpf) {
             this.dnsSpf = dnsSpf;
@@ -607,7 +628,7 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Ownership record value resolved from the public network domain</p>
+         * <p>The ownership record value resolved through the public domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>0c40d5f125af4e42892a</p>
@@ -618,7 +639,7 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Domain ID</p>
+         * <p>The domain name ID.</p>
          * 
          * <strong>example:</strong>
          * <p>158910</p>
@@ -629,7 +650,7 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Domain name</p>
+         * <p>The domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>test.example.net</p>
@@ -640,10 +661,10 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Domain status. Indicates whether the verification was successful, with values:</p>
+         * <p>The domain name status, which indicates whether the verification is successful. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Available, verified successfully</li>
-         * <li><strong>1</strong>: Unavailable, verification failed</li>
+         * <li><strong>0</strong>: Available. The verification is successful.</li>
+         * <li><strong>1</strong>: Unavailable. The verification fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -655,7 +676,7 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Ownership record provided by the email push console</p>
+         * <p>The ownership record provided by the DirectMail console.</p>
          * 
          * <strong>example:</strong>
          * <p>0c40d5f125af4e42892a</p>
@@ -666,7 +687,10 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * DomainVersion.
+         * <p>The domain name version. A value of 0 indicates the legacy version, and a value of 1 indicates the new version. The configuration items required to pass the verification vary based on the version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder domainVersion(Integer domainVersion) {
             this.domainVersion = domainVersion;
@@ -674,10 +698,10 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Host record</p>
+         * <p>The host record.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>example</p>
          */
         public Builder hostRecord(String hostRecord) {
             this.hostRecord = hostRecord;
@@ -685,7 +709,7 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Filing status. <strong>1</strong> indicates filed, <strong>0</strong> indicates not filed.</p>
+         * <p>The ICP filing status. A value of <strong>1</strong> indicates that the domain name is filed. A value of <strong>0</strong> indicates that the domain name is not filed.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -696,7 +720,11 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>MX verification flag, 0 for success, 1 for failure.</p>
+         * <p>The MX verification status. Valid values:</p>
+         * <ul>
+         * <li>0: Successful.</li>
+         * <li>1: Failed.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -707,7 +735,7 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>MX record value provided by the email push console</p>
+         * <p>The MX record value provided by the DirectMail console.</p>
          * 
          * <strong>example:</strong>
          * <p>mx01.dm.aliyun.com</p>
@@ -718,7 +746,7 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>51B74264-46B4-43C8-A9A0-6B8E8BC04F34</p>
@@ -729,7 +757,11 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>SPF verification flag, 0 for success, 1 for failure.</p>
+         * <p>The SPF verification status. Valid values:</p>
+         * <ul>
+         * <li>0: Successful.</li>
+         * <li>1: Failed.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -740,7 +772,7 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>SPF record value provided by the email push console</p>
+         * <p>The SPF record value provided by the DirectMail console.</p>
          * 
          * <strong>example:</strong>
          * <p>include:spf1.dm.aliyun.com</p>
@@ -751,7 +783,7 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>SPF record. Previously, the SPF display content needed to be calculated by the calling end based on the spfRecord in the response. The new field spfRecordV2 replaces spfRecord, and the calling end can directly display this field after obtaining it;</p>
+         * <p>The SPF record. Previously, the SPF display content needed to be calculated by the client based on the spfRecord field in the response. The new spfRecordV2 field replaces spfRecord, and the client can directly display the value of this field.</p>
          * 
          * <strong>example:</strong>
          * <p>v=spf1 include:spf1.dm.aliyun.com -all</p>
@@ -762,7 +794,7 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Primary domain</p>
+         * <p>The primary domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>example.com</p>
@@ -773,7 +805,7 @@ public class DescDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>CNAME record value provided by the email push console</p>
+         * <p>The CNAME record value provided by the DirectMail console.</p>
          * 
          * <strong>example:</strong>
          * <p>tracedm.aliyuncs.com</p>

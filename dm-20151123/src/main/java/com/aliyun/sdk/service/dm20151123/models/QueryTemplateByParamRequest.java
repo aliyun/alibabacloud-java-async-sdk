@@ -160,7 +160,10 @@ public class QueryTemplateByParamRequest extends Request {
         } 
 
         /**
-         * FromType.
+         * <p><strong>[Deprecated]</strong> This parameter is deprecated and retained only for backward compatibility.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Abandoned, historical reasons for compatibility</p>
          */
         public Builder fromType(Integer fromType) {
             this.putQueryParameter("FromType", fromType);
@@ -169,7 +172,10 @@ public class QueryTemplateByParamRequest extends Request {
         }
 
         /**
-         * KeyWord.
+         * <p>Specifies the keyword for the template name. By default, a paging query is performed for all templates.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder keyWord(String keyWord) {
             this.putQueryParameter("KeyWord", keyWord);
@@ -187,7 +193,10 @@ public class QueryTemplateByParamRequest extends Request {
         }
 
         /**
-         * PageNo.
+         * <p>The current page number. Default value: 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNo(Integer pageNo) {
             this.putQueryParameter("PageNo", pageNo);
@@ -196,7 +205,10 @@ public class QueryTemplateByParamRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries per page. Default value: 20.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -223,7 +235,10 @@ public class QueryTemplateByParamRequest extends Request {
         }
 
         /**
-         * Status.
+         * <p><strong>[Deprecated]</strong> This parameter is deprecated and retained only for backward compatibility.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Abandoned, historical reasons for compatibility</p>
          */
         public Builder status(Integer status) {
             this.putQueryParameter("Status", status);

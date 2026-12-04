@@ -150,7 +150,7 @@ public class QueryReceiverDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Detailed information</p>
+         * data.
          */
         public Builder data(Data data) {
             this.data = data;
@@ -242,10 +242,7 @@ public class QueryReceiverDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Creation Time</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2019-09-29T13:28Z</p>
+             * CreateTime.
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -253,10 +250,7 @@ public class QueryReceiverDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Content</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{&quot;Domains&quot;: [&quot;a.example.net&quot;, &quot;b.example.net&quot;, &quot;c.example.net&quot;, &quot;d.example.net&quot;]}</p>
+             * Data.
              */
             public Builder data(String data) {
                 this.data = data;
@@ -264,10 +258,7 @@ public class QueryReceiverDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Recipient address</p>
-             * 
-             * <strong>example:</strong>
-             * <p>a***@example.net</p>
+             * Email.
              */
             public Builder email(String email) {
                 this.email = email;
@@ -275,10 +266,7 @@ public class QueryReceiverDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Creation time in UTC format</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1569734892</p>
+             * UtcCreateTime.
              */
             public Builder utcCreateTime(Long utcCreateTime) {
                 this.utcCreateTime = utcCreateTime;

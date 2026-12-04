@@ -56,9 +56,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CheckDomainResponse> checkDomain(CheckDomainRequest request);
 
     /**
-     * @param request the request parameters of CheckReplyToMailAddress  CheckReplyToMailAddressRequest
+     * @deprecated OpenAPI CheckReplyToMailAddress is deprecated  * @param request  the request parameters of CheckReplyToMailAddress  CheckReplyToMailAddressRequest
      * @return CheckReplyToMailAddressResponse
      */
+    @Deprecated
     CompletableFuture<CheckReplyToMailAddressResponse> checkReplyToMailAddress(CheckReplyToMailAddressRequest request);
 
     /**
@@ -128,6 +129,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateTagResponse> createTag(CreateTagRequest request);
 
     /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>The <strong>templateType</strong> field specifies the type of the template to create. A value of 0 indicates an email template.</li>
+     * <li>For an email template, you must specify <code>templateSubject</code> (email subject), <code>templateNickName</code> (sender nickname), and <code>templateText</code> (HTML body of the email).</li>
+     * <li>The template name (<code>templateName</code>) must be unique within the same account.</li>
+     * <li>The default status of a newly created template is Pending Review.</li>
+     * </ul>
+     * 
      * @param request the request parameters of CreateTemplate  CreateTemplateRequest
      * @return CreateTemplateResponse
      */
@@ -254,6 +264,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescDomainResponse> descDomain(DescDomainRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Queries template information.</p>
+     * 
      * @param request the request parameters of DescTemplate  DescTemplateRequest
      * @return DescTemplateResponse
      */
@@ -338,6 +351,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetValidationQuotaResponse> getValidationQuota(GetValidationQuotaRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Queries data about unsubscribes or spam reports.</p>
+     * 
      * @param request the request parameters of ListBlockSending  ListBlockSendingRequest
      * @return ListBlockSendingResponse
      */
@@ -393,7 +409,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Retrieve deduplicated invalid address information. If an email is sent to the same invalid address multiple times, only the first occurrence will be recorded. The query should be based on the time when the address was first classified as invalid.</p>
+     * <p>Retrieves deduplicated invalid address information. If multiple emails are sent to the same invalid address, only the first occurrence is recorded. You must query based on the time when the address was first classified as invalid.</p>
      * 
      * @param request the request parameters of QueryInvalidAddress  QueryInvalidAddressRequest
      * @return QueryInvalidAddressResponse
@@ -431,6 +447,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<QueryTaskByParamResponse> queryTaskByParam(QueryTaskByParamRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Queries the template list information by using paging.</p>
+     * 
      * @param request the request parameters of QueryTemplateByParam  QueryTemplateByParamRequest
      * @return QueryTemplateByParamResponse
      */

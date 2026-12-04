@@ -116,10 +116,10 @@ public class DeleteIpfilterByEdmIdRequest extends Request {
         } 
 
         /**
-         * <p>Deprecated, kept for historical compatibility.</p>
+         * <p><strong>[Deprecated]</strong> Retained for backward compatibility.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>0</p>
          */
         public Builder fromType(Integer fromType) {
             this.putQueryParameter("FromType", fromType);
@@ -128,7 +128,7 @@ public class DeleteIpfilterByEdmIdRequest extends Request {
         }
 
         /**
-         * <p>Record ID</p>
+         * <p>The record ID.</p>
          * 
          * <strong>example:</strong>
          * <p>10120</p>

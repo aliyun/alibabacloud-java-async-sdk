@@ -96,7 +96,10 @@ public class ConfigSetDeleteRequest extends Request {
         }
 
         /**
-         * Ids.
+         * <p>The IDs of the configuration sets. Separate multiple IDs with commas. Required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba</p>
          */
         public Builder ids(String ids) {
             this.putQueryParameter("Ids", ids);
@@ -105,7 +108,10 @@ public class ConfigSetDeleteRequest extends Request {
         }
 
         /**
-         * IsForce.
+         * <p>Specifies whether to force delete the sender address associate.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder isForce(Boolean isForce) {
             this.putQueryParameter("IsForce", isForce);

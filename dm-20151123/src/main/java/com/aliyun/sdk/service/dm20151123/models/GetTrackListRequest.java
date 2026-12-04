@@ -299,9 +299,9 @@ public class GetTrackListRequest extends Request {
         } 
 
         /**
-         * <p>Sender address.</p>
+         * <p>The sender address.</p>
          * <blockquote>
-         * <p>If not filled, it represents all addresses; if TagName is provided, this parameter must not be empty.</p>
+         * <p>If you do not specify this parameter, all addresses are queried. If TagName is specified, this parameter cannot be empty.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -314,7 +314,10 @@ public class GetTrackListRequest extends Request {
         }
 
         /**
-         * ConfigSetId.
+         * <p>The configuration set ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba</p>
          */
         public Builder configSetId(String configSetId) {
             this.putQueryParameter("ConfigSetId", configSetId);
@@ -323,7 +326,10 @@ public class GetTrackListRequest extends Request {
         }
 
         /**
-         * DedicatedIp.
+         * <p>The dedicated IP address. This parameter is applicable to users with dedicated IP addresses. If you do not specify this parameter, data of all dedicated IP addresses is queried by default.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>115.124.21.89</p>
          */
         public Builder dedicatedIp(String dedicatedIp) {
             this.putQueryParameter("DedicatedIp", dedicatedIp);
@@ -332,7 +338,10 @@ public class GetTrackListRequest extends Request {
         }
 
         /**
-         * DedicatedIpPoolId.
+         * <p>The ID of the dedicated IP address pool. This parameter is applicable to users with dedicated IP addresses. If you do not specify this parameter, data of all dedicated IP address pools is queried by default.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>55xxxcff-ff22-4c00-854b-8997xxxxxx3a</p>
          */
         public Builder dedicatedIpPoolId(String dedicatedIpPoolId) {
             this.putQueryParameter("DedicatedIpPoolId", dedicatedIpPoolId);
@@ -341,7 +350,10 @@ public class GetTrackListRequest extends Request {
         }
 
         /**
-         * Domain.
+         * <p>The sender domain name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dmdomain.com</p>
          */
         public Builder domain(String domain) {
             this.putQueryParameter("Domain", domain);
@@ -350,7 +362,7 @@ public class GetTrackListRequest extends Request {
         }
 
         /**
-         * <p>End time, the span between start and end time cannot exceed 7 days. Format: yyyy-MM-dd.</p>
+         * <p>The end time. The time span between the start time and the end time cannot exceed 7 days. Format: yyyy-MM-dd.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -363,7 +375,18 @@ public class GetTrackListRequest extends Request {
         }
 
         /**
-         * Esp.
+         * <p>The Email Service Provider (ESP). This parameter is applicable to users with dedicated IP addresses. Valid values:</p>
+         * <ul>
+         * <li>gmail.com</li>
+         * <li>yahoo.com</li>
+         * <li>outlook.com</li>
+         * <li>icloud.com</li>
+         * <li>others: other ESPs not listed above.</li>
+         * </ul>
+         * <p>If you do not specify this parameter, data of all ESPs is queried by default.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gmail.com</p>
          */
         public Builder esp(String esp) {
             this.putQueryParameter("Esp", esp);
@@ -372,10 +395,10 @@ public class GetTrackListRequest extends Request {
         }
 
         /**
-         * <p>For the first query, set to 0; for subsequent queries, fixed at 1. 1 indicates pagination in ascending order by time. (This field is deprecated)</p>
+         * <p><strong>[Deprecated]</strong> Set to 0 for the first query and 1 for subsequent queries. A value of 1 indicates paging in chronological order.</p>
          * 
          * <strong>example:</strong>
-         * <p>(This field is deprecated)</p>
+         * <p><strong>[Deprecated]</strong></p>
          */
         public Builder offset(String offset) {
             this.putQueryParameter("Offset", offset);
@@ -384,10 +407,10 @@ public class GetTrackListRequest extends Request {
         }
 
         /**
-         * <p>Used for pagination. Not set for the first query, but for subsequent queries, it should be set to the value of OffsetCreateTime from the previous response. (This field is deprecated)</p>
+         * <p><strong>[Deprecated]</strong> Used for pagination. Do not set this parameter for the first query. For subsequent queries, set this parameter to the value of OffsetCreateTime in the previous response.</p>
          * 
          * <strong>example:</strong>
-         * <p>(This field is deprecated)</p>
+         * <p><strong>[Deprecated]</strong></p>
          */
         public Builder offsetCreateTime(String offsetCreateTime) {
             this.putQueryParameter("OffsetCreateTime", offsetCreateTime);
@@ -396,10 +419,10 @@ public class GetTrackListRequest extends Request {
         }
 
         /**
-         * <p>(This field is deprecated)</p>
+         * <p><strong>[Deprecated]</strong></p>
          * 
          * <strong>example:</strong>
-         * <p>(This field is deprecated)</p>
+         * <p><strong>[Deprecated]</strong></p>
          */
         public Builder offsetCreateTimeDesc(String offsetCreateTimeDesc) {
             this.putQueryParameter("OffsetCreateTimeDesc", offsetCreateTimeDesc);
@@ -417,7 +440,7 @@ public class GetTrackListRequest extends Request {
         }
 
         /**
-         * <p>Page number</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -429,7 +452,7 @@ public class GetTrackListRequest extends Request {
         }
 
         /**
-         * <p>Page size</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -459,7 +482,7 @@ public class GetTrackListRequest extends Request {
         }
 
         /**
-         * <p>Start time, which cannot be earlier than 30 days. Format: yyyy-MM-dd.</p>
+         * <p>The start time. The time cannot be earlier than 30 days ago. Format: yyyy-MM-dd.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -472,7 +495,7 @@ public class GetTrackListRequest extends Request {
         }
 
         /**
-         * <p>Tag name</p>
+         * <p>The tag name.</p>
          * 
          * <strong>example:</strong>
          * <p>tagname</p>
@@ -484,10 +507,10 @@ public class GetTrackListRequest extends Request {
         }
 
         /**
-         * <p>(This field is deprecated)</p>
+         * <p><strong>[Deprecated]</strong></p>
          * 
          * <strong>example:</strong>
-         * <p>(This field is deprecated)</p>
+         * <p><strong>[Deprecated]</strong></p>
          */
         public Builder total(String total) {
             this.putQueryParameter("Total", total);

@@ -116,7 +116,7 @@ public class DescDomainRequest extends Request {
         } 
 
         /**
-         * <p>Domain ID. Can be obtained through QueryDomainByParam.</p>
+         * <p>The domain name ID. You can call the QueryDomainByParam operation to obtain the ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -138,7 +138,7 @@ public class DescDomainRequest extends Request {
         }
 
         /**
-         * <p>Determines whether to perform real-time DNS resolution</p>
+         * <p>Specifies whether real-time DNS resolution is required.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

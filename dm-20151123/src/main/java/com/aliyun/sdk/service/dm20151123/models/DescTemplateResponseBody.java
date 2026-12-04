@@ -184,7 +184,10 @@ public class DescTemplateResponseBody extends TeaModel {
         } 
 
         /**
-         * CreateTime.
+         * <p>The time when the template was created.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2025-11-14T13:28Z</p>
          */
         public Builder createTime(String createTime) {
             this.createTime = createTime;
@@ -192,7 +195,10 @@ public class DescTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * Remark.
+         * <p>Deprecated. Retained for backward compatibility.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Abandoned, historical reasons for compatibility</p>
          */
         public Builder remark(String remark) {
             this.remark = remark;
@@ -200,7 +206,10 @@ public class DescTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>95xxx5F</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -208,7 +217,10 @@ public class DescTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * SmsContent.
+         * <p>Deprecated. Retained for backward compatibility.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Abandoned, historical reasons for compatibility</p>
          */
         public Builder smsContent(String smsContent) {
             this.smsContent = smsContent;
@@ -216,7 +228,10 @@ public class DescTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * SmsType.
+         * <p>Deprecated. Retained for backward compatibility.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Abandoned, historical reasons for compatibility</p>
          */
         public Builder smsType(String smsType) {
             this.smsType = smsType;
@@ -224,7 +239,10 @@ public class DescTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * TemplateName.
+         * <p>The template name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test1</p>
          */
         public Builder templateName(String templateName) {
             this.templateName = templateName;
@@ -232,7 +250,10 @@ public class DescTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * TemplateNickName.
+         * <p>Deprecated. Retained for backward compatibility.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Abandoned, historical reasons for compatibility</p>
          */
         public Builder templateNickName(String templateNickName) {
             this.templateNickName = templateNickName;
@@ -240,7 +261,16 @@ public class DescTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * TemplateStatus.
+         * <p>The template status. Valid values:</p>
+         * <ul>
+         * <li>0: draft.</li>
+         * <li>1: pending review.</li>
+         * <li>2: approved.</li>
+         * <li>3: rejected.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder templateStatus(String templateStatus) {
             this.templateStatus = templateStatus;
@@ -248,7 +278,10 @@ public class DescTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * TemplateSubject.
+         * <p>The template subject, which is used to compose the email subject.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder templateSubject(String templateSubject) {
             this.templateSubject = templateSubject;
@@ -256,7 +289,10 @@ public class DescTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * TemplateText.
+         * <p>The template content.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder templateText(String templateText) {
             this.templateText = templateText;
@@ -264,7 +300,10 @@ public class DescTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * TemplateType.
+         * <p>Deprecated. Retained for backward compatibility.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Abandoned, historical reasons for compatibility</p>
          */
         public Builder templateType(String templateType) {
             this.templateType = templateType;

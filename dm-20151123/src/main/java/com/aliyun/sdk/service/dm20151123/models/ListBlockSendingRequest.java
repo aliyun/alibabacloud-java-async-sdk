@@ -167,7 +167,10 @@ public class ListBlockSendingRequest extends Request {
         }
 
         /**
-         * BeginTime.
+         * <p>The start of the time range to query blocked emails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1763973206</p>
          */
         public Builder beginTime(Integer beginTime) {
             this.putQueryParameter("BeginTime", beginTime);
@@ -176,7 +179,10 @@ public class ListBlockSendingRequest extends Request {
         }
 
         /**
-         * BlockEmail.
+         * <p>The recipient email address.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="mailto:xxxx@rcpt.com">xxxx@rcpt.com</a></p>
          */
         public Builder blockEmail(String blockEmail) {
             this.putQueryParameter("BlockEmail", blockEmail);
@@ -185,6 +191,13 @@ public class ListBlockSendingRequest extends Request {
         }
 
         /**
+         * <p>The type of block.</p>
+         * <ul>
+         * <li><p>UNSUB: Unsubscribe</p>
+         * </li>
+         * <li><p>REPORT: Spam report</p>
+         * </li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -197,7 +210,10 @@ public class ListBlockSendingRequest extends Request {
         }
 
         /**
-         * EndTime.
+         * <p>The end of the time range to query blocked emails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1764146006</p>
          */
         public Builder endTime(Integer endTime) {
             this.putQueryParameter("EndTime", endTime);
@@ -206,7 +222,11 @@ public class ListBlockSendingRequest extends Request {
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries to return.<br>
+         * Valid values: 1 to 500.<br></p>
+         * 
+         * <strong>example:</strong>
+         * <p>50</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -215,7 +235,10 @@ public class ListBlockSendingRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The token used to start the query. If you do not specify this parameter, the query starts from the beginning of the results.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>xxxxxyyyyyy</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -224,7 +247,10 @@ public class ListBlockSendingRequest extends Request {
         }
 
         /**
-         * SenderEmail.
+         * <p>The sender email address.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="mailto:xxxx@sender.com">xxxx@sender.com</a></p>
          */
         public Builder senderEmail(String senderEmail) {
             this.putQueryParameter("SenderEmail", senderEmail);

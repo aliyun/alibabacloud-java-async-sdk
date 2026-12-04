@@ -119,7 +119,7 @@ public class DedicatedIpPoolListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Current page</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -130,7 +130,7 @@ public class DedicatedIpPoolListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Whether there is a next page</p>
+         * <p>Indicates whether more pages are available.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -141,7 +141,7 @@ public class DedicatedIpPoolListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>List of IP pools</p>
+         * <p>The list of IP pools.</p>
          */
         public Builder ipPools(java.util.List<IpPools> ipPools) {
             this.ipPools = ipPools;
@@ -149,7 +149,7 @@ public class DedicatedIpPoolListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Page size</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -160,10 +160,10 @@ public class DedicatedIpPoolListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>01A0AD1B-88B4-5A4F-88CE-110A1220F303</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -171,7 +171,7 @@ public class DedicatedIpPoolListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Total number of data under the current request conditions</p>
+         * <p>The total number of entries that match the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -253,10 +253,10 @@ public class DedicatedIpPoolListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Instance purchase ID</p>
+             * <p>The instance ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>dmipsg15cdc5517xxxxxx696b25f47xxx8627f</p>
              */
             public Builder id(String id) {
                 this.id = id;
@@ -264,10 +264,10 @@ public class DedicatedIpPoolListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>IP address</p>
+             * <p>The IP address.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>172.20.2.246</p>
              */
             public Builder ip(String ip) {
                 this.ip = ip;
@@ -275,7 +275,10 @@ public class DedicatedIpPoolListResponseBody extends TeaModel {
             }
 
             /**
-             * ZoneId.
+             * <p>The zone ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>us-east-1b</p>
              */
             public Builder zoneId(String zoneId) {
                 this.zoneId = zoneId;
@@ -381,7 +384,7 @@ public class DedicatedIpPoolListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Creation time</p>
+             * <p>The time when the IP pool was created. The time follows the ISO 8601 standard in UTC and is accurate to seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-05-23T07:41:43Z</p>
@@ -392,10 +395,10 @@ public class DedicatedIpPoolListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>IP pool ID</p>
+             * <p>The ID of the IP pool.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>55xxxcff-ff22-4c00-854b-8997xxxxxx3a</p>
              */
             public Builder id(String id) {
                 this.id = id;
@@ -403,7 +406,7 @@ public class DedicatedIpPoolListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Number of source IP addresses</p>
+             * <p>The number of source IP addresses.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -414,7 +417,7 @@ public class DedicatedIpPoolListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>List of IPs</p>
+             * <p>The list of IP addresses.</p>
              */
             public Builder ips(java.util.List<Ips> ips) {
                 this.ips = ips;
@@ -422,10 +425,10 @@ public class DedicatedIpPoolListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>IP pool name</p>
+             * <p>The name of the IP pool.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>demo-ip-pool</p>
              */
             public Builder name(String name) {
                 this.name = name;

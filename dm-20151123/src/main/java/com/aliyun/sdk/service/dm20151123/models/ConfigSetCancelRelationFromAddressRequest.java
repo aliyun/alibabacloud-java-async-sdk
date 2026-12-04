@@ -96,7 +96,10 @@ public class ConfigSetCancelRelationFromAddressRequest extends Request {
         }
 
         /**
-         * FromAddress.
+         * <p>The sender address. Required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="mailto:test@example.com">test@example.com</a></p>
          */
         public Builder fromAddress(String fromAddress) {
             this.putQueryParameter("FromAddress", fromAddress);
@@ -105,7 +108,10 @@ public class ConfigSetCancelRelationFromAddressRequest extends Request {
         }
 
         /**
-         * Id.
+         * <p>The ID of the configuration set. Required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba</p>
          */
         public Builder id(String id) {
             this.putQueryParameter("Id", id);

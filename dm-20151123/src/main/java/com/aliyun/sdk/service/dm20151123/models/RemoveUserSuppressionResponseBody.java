@@ -54,7 +54,10 @@ public class RemoveUserSuppressionResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1A846D66-5EC7-551B-9687-5BF1963DCFC1</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

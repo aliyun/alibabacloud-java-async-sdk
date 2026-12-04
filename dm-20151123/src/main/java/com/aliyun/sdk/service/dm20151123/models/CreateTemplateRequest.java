@@ -216,7 +216,10 @@ public class CreateTemplateRequest extends Request {
         } 
 
         /**
-         * FromType.
+         * <p><strong>[Deprecated]</strong> This parameter is deprecated and retained for backward compatibility.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder fromType(Integer fromType) {
             this.putQueryParameter("FromType", fromType);
@@ -234,7 +237,10 @@ public class CreateTemplateRequest extends Request {
         }
 
         /**
-         * Remark.
+         * <p><strong>[Deprecated]</strong> This parameter is deprecated and retained for backward compatibility.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Abandoned, historical reasons for compatibility</p>
          */
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
@@ -261,7 +267,10 @@ public class CreateTemplateRequest extends Request {
         }
 
         /**
-         * SmsContent.
+         * <p><strong>[Deprecated]</strong> This parameter is deprecated and retained for backward compatibility.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Abandoned, historical reasons for compatibility</p>
          */
         public Builder smsContent(String smsContent) {
             this.putQueryParameter("SmsContent", smsContent);
@@ -270,7 +279,10 @@ public class CreateTemplateRequest extends Request {
         }
 
         /**
-         * SmsType.
+         * <p><strong>[Deprecated]</strong> This parameter is deprecated and retained for backward compatibility.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder smsType(Integer smsType) {
             this.putQueryParameter("SmsType", smsType);
@@ -279,10 +291,11 @@ public class CreateTemplateRequest extends Request {
         }
 
         /**
+         * <p>The template name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>001 Condom Manufacturer J48</p>
+         * <p>template name</p>
          */
         public Builder templateName(String templateName) {
             this.putQueryParameter("TemplateName", templateName);
@@ -291,7 +304,10 @@ public class CreateTemplateRequest extends Request {
         }
 
         /**
-         * TemplateNickName.
+         * <p>The sender nickname.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Tom</p>
          */
         public Builder templateNickName(String templateNickName) {
             this.putQueryParameter("TemplateNickName", templateNickName);
@@ -300,7 +316,10 @@ public class CreateTemplateRequest extends Request {
         }
 
         /**
-         * TemplateSubject.
+         * <p>The email subject.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>subject test</p>
          */
         public Builder templateSubject(String templateSubject) {
             this.putQueryParameter("TemplateSubject", templateSubject);
@@ -309,7 +328,10 @@ public class CreateTemplateRequest extends Request {
         }
 
         /**
-         * TemplateText.
+         * <p>The email body.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder templateText(String templateText) {
             this.putQueryParameter("TemplateText", templateText);
@@ -318,7 +340,10 @@ public class CreateTemplateRequest extends Request {
         }
 
         /**
-         * TemplateType.
+         * <p>The templatetype.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder templateType(Integer templateType) {
             this.putQueryParameter("TemplateType", templateType);

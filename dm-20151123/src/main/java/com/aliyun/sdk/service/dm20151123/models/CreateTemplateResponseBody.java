@@ -78,7 +78,10 @@ public class CreateTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * TemplateId.
+         * <p>The template ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>415366</p>
          */
         public Builder templateId(Integer templateId) {
             this.templateId = templateId;

@@ -144,10 +144,10 @@ public class QueryMailAddressByParamRequest extends Request {
         } 
 
         /**
-         * <p>Email address, length 1-60, supports numbers, letters, ., -, @.</p>
+         * <p>The email address. The value must be 1 to 60 characters in length and can contain digits, letters, periods (.), hyphens (-), and at signs (@).</p>
          * 
          * <strong>example:</strong>
-         * <p><a href="mailto:sender@example.com">sender@example.com</a></p>
+         * <p>account@domain</p>
          */
         public Builder keyWord(String keyWord) {
             this.putQueryParameter("KeyWord", keyWord);
@@ -165,7 +165,7 @@ public class QueryMailAddressByParamRequest extends Request {
         }
 
         /**
-         * <p>Current page number, default: 1</p>
+         * <p>The page number. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -177,7 +177,7 @@ public class QueryMailAddressByParamRequest extends Request {
         }
 
         /**
-         * <p>Page size, default: 10</p>
+         * <p>The number of entries per page. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -207,10 +207,10 @@ public class QueryMailAddressByParamRequest extends Request {
         }
 
         /**
-         * <p>Sending address type. Values:</p>
+         * <p>The type of the sender address. Valid values:</p>
          * <ul>
-         * <li>batch: bulk email</li>
-         * <li>trigger: triggered email</li>
+         * <li>batch: bulk email.</li>
+         * <li>trigger: triggered email.</li>
          * </ul>
          * 
          * <strong>example:</strong>

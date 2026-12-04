@@ -110,10 +110,10 @@ public class DedicatedIpPoolUpdateRequest extends Request {
         }
 
         /**
-         * <p>Purchased IP instance IDs, separated by commas; sourced from the DedicatedIpNonePoolList API&quot;s returned IP purchase instance IDs</p>
+         * <p>Instance IDs of the purchased IP instances. Separate multiple IDs with commas. Instance IDs are returned by the DedicatedIpNonePoolList operation.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx,xxx</p>
+         * <p>dmipsg15cdc5517xxxxxx696b25f47xxx86271,dmipsg15cdc5517xxxxxx696b25f47xxx86272</p>
          */
         public Builder buyResourceIds(String buyResourceIds) {
             this.putQueryParameter("BuyResourceIds", buyResourceIds);
@@ -122,10 +122,10 @@ public class DedicatedIpPoolUpdateRequest extends Request {
         }
 
         /**
-         * <p>IP pool ID</p>
+         * <p>The ID of the IP address pool.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>55xxxcff-ff22-4c00-854b-8997xxxxxx3a</p>
          */
         public Builder id(String id) {
             this.putQueryParameter("Id", id);
@@ -134,7 +134,7 @@ public class DedicatedIpPoolUpdateRequest extends Request {
         }
 
         /**
-         * <p>Whether to change the associated IP, enter true</p>
+         * <p>Specifies whether to update the associated IP addresses. Set the value to true.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

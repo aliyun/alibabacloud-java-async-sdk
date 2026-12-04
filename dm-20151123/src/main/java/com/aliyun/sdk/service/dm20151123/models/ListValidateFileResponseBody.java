@@ -132,7 +132,7 @@ public class ListValidateFileResponseBody extends TeaModel {
         } 
 
         /**
-         * Files.
+         * <p>The list of files.</p>
          */
         public Builder files(java.util.List<Files> files) {
             this.files = files;
@@ -140,7 +140,10 @@ public class ListValidateFileResponseBody extends TeaModel {
         }
 
         /**
-         * HasNext.
+         * <p>Indicates whether a next page of data exists.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder hasNext(Boolean hasNext) {
             this.hasNext = hasNext;
@@ -148,7 +151,10 @@ public class ListValidateFileResponseBody extends TeaModel {
         }
 
         /**
-         * Page.
+         * <p>The page number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder page(Integer page) {
             this.page = page;
@@ -156,7 +162,10 @@ public class ListValidateFileResponseBody extends TeaModel {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -164,7 +173,10 @@ public class ListValidateFileResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10A1AD70-E48E-476D-98D9-39BD92193837</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -172,7 +184,10 @@ public class ListValidateFileResponseBody extends TeaModel {
         }
 
         /**
-         * TotalPages.
+         * <p>The total number of pages.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder totalPages(Integer totalPages) {
             this.totalPages = totalPages;
@@ -180,7 +195,10 @@ public class ListValidateFileResponseBody extends TeaModel {
         }
 
         /**
-         * TotalSize.
+         * <p>The total number of entries.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
          */
         public Builder totalSize(Integer totalSize) {
             this.totalSize = totalSize;
@@ -402,7 +420,10 @@ public class ListValidateFileResponseBody extends TeaModel {
             } 
 
             /**
-             * CatchAllNum.
+             * <p>The number of addresses with the validation result &quot;CatchAll&quot;.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder catchAllNum(String catchAllNum) {
                 this.catchAllNum = catchAllNum;
@@ -410,7 +431,10 @@ public class ListValidateFileResponseBody extends TeaModel {
             }
 
             /**
-             * CompleteTime.
+             * <p>The time when the task was completed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2000-01-01T00:00:00Z</p>
              */
             public Builder completeTime(String completeTime) {
                 this.completeTime = completeTime;
@@ -418,7 +442,10 @@ public class ListValidateFileResponseBody extends TeaModel {
             }
 
             /**
-             * DoNotMailNum.
+             * <p>The number of addresses with the validation result &quot;DoNotMail&quot;.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder doNotMailNum(String doNotMailNum) {
                 this.doNotMailNum = doNotMailNum;
@@ -426,7 +453,10 @@ public class ListValidateFileResponseBody extends TeaModel {
             }
 
             /**
-             * FileId.
+             * <p>The file ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>29c8d740-6a15-4e93-b057-f1025a7c9d36</p>
              */
             public Builder fileId(String fileId) {
                 this.fileId = fileId;
@@ -434,7 +464,10 @@ public class ListValidateFileResponseBody extends TeaModel {
             }
 
             /**
-             * FileName.
+             * <p>The file name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test.csv</p>
              */
             public Builder fileName(String fileName) {
                 this.fileName = fileName;
@@ -442,7 +475,10 @@ public class ListValidateFileResponseBody extends TeaModel {
             }
 
             /**
-             * InvalidNum.
+             * <p>The number of addresses with the validation result &quot;Invalid&quot;.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>4</p>
              */
             public Builder invalidNum(String invalidNum) {
                 this.invalidNum = invalidNum;
@@ -450,7 +486,10 @@ public class ListValidateFileResponseBody extends TeaModel {
             }
 
             /**
-             * IsDownloadable.
+             * <p>Indicates whether the result can be downloaded.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder isDownloadable(Boolean isDownloadable) {
                 this.isDownloadable = isDownloadable;
@@ -458,7 +497,10 @@ public class ListValidateFileResponseBody extends TeaModel {
             }
 
             /**
-             * Percentage.
+             * <p>The task execution progress.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100%</p>
              */
             public Builder percentage(String percentage) {
                 this.percentage = percentage;
@@ -466,7 +508,10 @@ public class ListValidateFileResponseBody extends TeaModel {
             }
 
             /**
-             * ProcessedNum.
+             * <p>The number of addresses that have been validated.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
              */
             public Builder processedNum(String processedNum) {
                 this.processedNum = processedNum;
@@ -474,7 +519,10 @@ public class ListValidateFileResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The status of the task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>completed</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -482,7 +530,10 @@ public class ListValidateFileResponseBody extends TeaModel {
             }
 
             /**
-             * TotalNum.
+             * <p>The number of addresses to validate in the task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
              */
             public Builder totalNum(String totalNum) {
                 this.totalNum = totalNum;
@@ -490,7 +541,10 @@ public class ListValidateFileResponseBody extends TeaModel {
             }
 
             /**
-             * UnknownNum.
+             * <p>The number of addresses with the validation result &quot;Unknown&quot;.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder unknownNum(String unknownNum) {
                 this.unknownNum = unknownNum;
@@ -498,7 +552,10 @@ public class ListValidateFileResponseBody extends TeaModel {
             }
 
             /**
-             * UploadTime.
+             * <p>The time when the file was submitted.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2000-01-01T00:00:00Z</p>
              */
             public Builder uploadTime(String uploadTime) {
                 this.uploadTime = uploadTime;
@@ -506,7 +563,10 @@ public class ListValidateFileResponseBody extends TeaModel {
             }
 
             /**
-             * ValidNum.
+             * <p>The number of addresses with the validation result &quot;Valid&quot;.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
              */
             public Builder validNum(String validNum) {
                 this.validNum = validNum;

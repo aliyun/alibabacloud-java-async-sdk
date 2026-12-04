@@ -119,7 +119,7 @@ public class DedicatedIpListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Current page</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -130,7 +130,7 @@ public class DedicatedIpListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Whether there is a next page</p>
+         * <p>Indicates whether more pages are available.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -141,7 +141,7 @@ public class DedicatedIpListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>IP list</p>
+         * <p>The list of IP addresses.</p>
          */
         public Builder ips(java.util.List<Ips> ips) {
             this.ips = ips;
@@ -149,7 +149,7 @@ public class DedicatedIpListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Page size</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -160,10 +160,10 @@ public class DedicatedIpListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>3F6950C8-BF20-5E72-9D01-3DF908520C01</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -171,7 +171,7 @@ public class DedicatedIpListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Total amount of purchased IP data</p>
+         * <p>The total number of purchased IP addresses.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -253,7 +253,7 @@ public class DedicatedIpListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Whether auto-renewal is enabled</p>
+             * <p>Indicates whether auto-renewal is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -264,7 +264,7 @@ public class DedicatedIpListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Whether an email has been sent</p>
+             * <p>Indicates whether emails have been sent.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -275,7 +275,10 @@ public class DedicatedIpListResponseBody extends TeaModel {
             }
 
             /**
-             * LastWarmUpTypeChangedTime.
+             * <p>The time when the warm-up status was changed. The time is in the ISO 8601 standard in UTC and accurate to milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2025-08-07T07:23:49.329Z</p>
              */
             public Builder lastWarmUpTypeChangedTime(String lastWarmUpTypeChangedTime) {
                 this.lastWarmUpTypeChangedTime = lastWarmUpTypeChangedTime;
@@ -459,7 +462,7 @@ public class DedicatedIpListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Expiration time</p>
+             * <p>The expiration time. The time is in the ISO 8601 standard in UTC and accurate to seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-06-12T09:19:20Z</p>
@@ -470,10 +473,10 @@ public class DedicatedIpListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>IP ID, consistent with the purchased instance ID</p>
+             * <p>The IP address ID, which is the same as the purchased instance ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>dmipsg15cdc5517xxxxxx696b25f47xxx8627f</p>
              */
             public Builder id(String id) {
                 this.id = id;
@@ -481,10 +484,10 @@ public class DedicatedIpListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Purchased instance ID</p>
+             * <p>The purchased instance ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>dmipsg15cdc5517xxxxxx696b25f47xxx8627f</p>
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -492,10 +495,10 @@ public class DedicatedIpListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>IP address</p>
+             * <p>IP</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>121.77.140.211</p>
              */
             public Builder ip(String ip) {
                 this.ip = ip;
@@ -503,7 +506,7 @@ public class DedicatedIpListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Extended information</p>
+             * <p>The extended information.</p>
              */
             public Builder ipExt(IpExt ipExt) {
                 this.ipExt = ipExt;
@@ -511,10 +514,10 @@ public class DedicatedIpListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Name of the IP pool</p>
+             * <p>The name of the IP pool to which the IP address belongs.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>demo-ip-pool</p>
              */
             public Builder ipPoolName(String ipPoolName) {
                 this.ipPoolName = ipPoolName;
@@ -522,7 +525,7 @@ public class DedicatedIpListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Purchase time</p>
+             * <p>The time when the IP address was purchased. The time is in the ISO 8601 standard in UTC and accurate to seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-05-12T09:19:20Z</p>
@@ -533,7 +536,7 @@ public class DedicatedIpListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>IP status</p>
+             * <p>The status of the IP address.</p>
              * 
              * <strong>example:</strong>
              * <p>sold</p>
@@ -544,7 +547,7 @@ public class DedicatedIpListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Warm-up status</p>
+             * <p>The warm-up status.</p>
              * 
              * <strong>example:</strong>
              * <p>finish</p>
@@ -555,7 +558,7 @@ public class DedicatedIpListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Warm-up method</p>
+             * <p>The warm-up method.</p>
              * 
              * <strong>example:</strong>
              * <p>cusSelfManager</p>
@@ -566,7 +569,20 @@ public class DedicatedIpListResponseBody extends TeaModel {
             }
 
             /**
-             * ZoneId.
+             * <p>The zone ID of the IP address.</p>
+             * <ul>
+             * <li>ap-southeast-1a</li>
+             * <li>ap-southeast-1b</li>
+             * <li>cn-hangzhou-k</li>
+             * <li>cn-shanghai-l</li>
+             * <li>eu-central-1a</li>
+             * <li>eu-central-1b</li>
+             * <li>us-east-1a</li>
+             * <li>us-east-1b</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>ap-southeast-1a</p>
              */
             public Builder zoneId(String zoneId) {
                 this.zoneId = zoneId;

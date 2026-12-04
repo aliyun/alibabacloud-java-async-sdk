@@ -138,7 +138,10 @@ public class ConfigSetCreateRequest extends Request {
         }
 
         /**
-         * Description.
+         * <p>The description of the configuration set. The description can be up to 50 characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>This is a sample configuration set</p>
          */
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
@@ -147,7 +150,10 @@ public class ConfigSetCreateRequest extends Request {
         }
 
         /**
-         * IpPoolId.
+         * <p>The ID of the associated IP pool. This parameter is optional.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>55xxxcff-ff22-4c00-854b-899xxxxxxe3a</p>
          */
         public Builder ipPoolId(String ipPoolId) {
             this.putQueryParameter("IpPoolId", ipPoolId);
@@ -156,7 +162,11 @@ public class ConfigSetCreateRequest extends Request {
         }
 
         /**
-         * IsPublicChannelBackoff.
+         * <p>Specifies whether to fall back to the public channel when an issue occurs with the associated dedicated IP pool.</p>
+         * <ul>
+         * <li>true: Falls back to the public channel. During each delivery attempt, the system excludes dedicated IPs that are throttled or blacklisted by the target mailbox provider and prioritizes other available IPs in the pool. If all IPs in the pool are throttled or blacklisted by the mailbox provider, the system automatically uses the public channel to ensure the delivery success rate. The system automatically resumes using dedicated IPs after the throttling or blacklisting is lifted.</li>
+         * <li>false: Does not fall back to the public channel. The system uses only the associated dedicated IP pool. If IPs in the pool are throttled or blacklisted, the system continues to use them, which may cause delivery failures or delays but ensures that the sender IP is always your dedicated IP.</li>
+         * </ul>
          */
         public Builder isPublicChannelBackoff(Boolean isPublicChannelBackoff) {
             this.putQueryParameter("IsPublicChannelBackoff", isPublicChannelBackoff);
@@ -165,7 +175,10 @@ public class ConfigSetCreateRequest extends Request {
         }
 
         /**
-         * Name.
+         * <p>The name of the configuration set. This parameter is required. The name can be up to 50 characters in length and must be unique.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>demo-config</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("Name", name);
@@ -174,7 +187,7 @@ public class ConfigSetCreateRequest extends Request {
         }
 
         /**
-         * ValidationOption.
+         * <p>The options for the email address validation feature.</p>
          */
         public Builder validationOption(ValidationOption validationOption) {
             String validationOptionShrink = shrink(validationOption, "ValidationOption", "json");
@@ -256,7 +269,11 @@ public class ConfigSetCreateRequest extends Request {
             } 
 
             /**
-             * Enabled.
+             * <p>Specifies whether to enable the email address validation feature.</p>
+             * <ul>
+             * <li>true: Enables the feature. This is equivalent to the BASIC_ONLY mode of the ValidateEmail operation.</li>
+             * <li>false: Disables the feature.</li>
+             * </ul>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -264,7 +281,7 @@ public class ConfigSetCreateRequest extends Request {
             }
 
             /**
-             * ForbiddenStatusList.
+             * <p>The list of primary validation statuses for recipient addresses to block. The system pre-validates recipient addresses before sending emails. Emails with a primary validation status in this list are rejected.</p>
              */
             public Builder forbiddenStatusList(java.util.List<String> forbiddenStatusList) {
                 this.forbiddenStatusList = forbiddenStatusList;
@@ -272,7 +289,7 @@ public class ConfigSetCreateRequest extends Request {
             }
 
             /**
-             * ForbiddenSubStatusList.
+             * <p>The list of sub-validation statuses for recipient addresses to block. This list provides finer-grained blocking control than the primary status list. It takes effect as a union with ForbiddenStatusList. An email is blocked if its status matches any value in either list.</p>
              */
             public Builder forbiddenSubStatusList(java.util.List<String> forbiddenSubStatusList) {
                 this.forbiddenSubStatusList = forbiddenSubStatusList;

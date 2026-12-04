@@ -82,7 +82,10 @@ public class DeleteValidateFileRequest extends Request {
         }
 
         /**
-         * FileId.
+         * <p>The file ID returned by the submitted task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>xxxx-xxxx-xxxx-xxxx</p>
          */
         public Builder fileId(String fileId) {
             this.putQueryParameter("FileId", fileId);

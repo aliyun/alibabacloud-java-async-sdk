@@ -67,7 +67,10 @@ public class GetValidateFileResponseBody extends TeaModel {
         } 
 
         /**
-         * FileUrl.
+         * <p>The download URL of the result file.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://xxxxxx/yyy">https://xxxxxx/yyy</a></p>
          */
         public Builder fileUrl(String fileUrl) {
             this.fileUrl = fileUrl;
@@ -75,7 +78,10 @@ public class GetValidateFileResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>yyyy-yyyy-yyyy-yyyy</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

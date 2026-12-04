@@ -106,7 +106,7 @@ public class QueryMailAddressByParamResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Current page number</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -117,7 +117,7 @@ public class QueryMailAddressByParamResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Page size</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -128,7 +128,7 @@ public class QueryMailAddressByParamResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>95A7D497-F8DD-4834-B81E-C1783236E55F</p>
@@ -139,7 +139,7 @@ public class QueryMailAddressByParamResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Total count</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -150,7 +150,7 @@ public class QueryMailAddressByParamResponseBody extends TeaModel {
         }
 
         /**
-         * <p>List of sending addresses</p>
+         * data.
          */
         public Builder data(Data data) {
             this.data = data;
@@ -411,10 +411,7 @@ public class QueryMailAddressByParamResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Sending address</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="mailto:sender@example.com">sender@example.com</a></p>
+             * AccountName.
              */
             public Builder accountName(String accountName) {
                 this.accountName = accountName;
@@ -422,10 +419,7 @@ public class QueryMailAddressByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Account status, frozen: 1, normal: 0.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * AccountStatus.
              */
             public Builder accountStatus(String accountStatus) {
                 this.accountStatus = accountStatus;
@@ -457,10 +451,7 @@ public class QueryMailAddressByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Creation time</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2019-09-29T13:28Z</p>
+             * CreateTime.
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -468,10 +459,7 @@ public class QueryMailAddressByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Daily quota limit</p>
-             * 
-             * <strong>example:</strong>
-             * <p>10000</p>
+             * DailyCount.
              */
             public Builder dailyCount(String dailyCount) {
                 this.dailyCount = dailyCount;
@@ -479,10 +467,7 @@ public class QueryMailAddressByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Daily quota</p>
-             * 
-             * <strong>example:</strong>
-             * <p>100</p>
+             * DailyReqCount.
              */
             public Builder dailyReqCount(String dailyReqCount) {
                 this.dailyReqCount = dailyReqCount;
@@ -490,10 +475,7 @@ public class QueryMailAddressByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Domain status, 0 indicates normal, 1 indicates abnormal.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * DomainStatus.
              */
             public Builder domainStatus(String domainStatus) {
                 this.domainStatus = domainStatus;
@@ -501,10 +483,7 @@ public class QueryMailAddressByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Sending address ID</p>
-             * 
-             * <strong>example:</strong>
-             * <p>12122</p>
+             * MailAddressId.
              */
             public Builder mailAddressId(String mailAddressId) {
                 this.mailAddressId = mailAddressId;
@@ -520,10 +499,7 @@ public class QueryMailAddressByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Monthly quota limit</p>
-             * 
-             * <strong>example:</strong>
-             * <p>300000</p>
+             * MonthCount.
              */
             public Builder monthCount(String monthCount) {
                 this.monthCount = monthCount;
@@ -531,10 +507,7 @@ public class QueryMailAddressByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Monthly quota</p>
-             * 
-             * <strong>example:</strong>
-             * <p>20000</p>
+             * MonthReqCount.
              */
             public Builder monthReqCount(String monthReqCount) {
                 this.monthReqCount = monthReqCount;
@@ -542,10 +515,7 @@ public class QueryMailAddressByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Reply address</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="mailto:test@example.com">test@example.com</a></p>
+             * ReplyAddress.
              */
             public Builder replyAddress(String replyAddress) {
                 this.replyAddress = replyAddress;
@@ -553,10 +523,7 @@ public class QueryMailAddressByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Reply address status</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * ReplyStatus.
              */
             public Builder replyStatus(String replyStatus) {
                 this.replyStatus = replyStatus;
@@ -572,14 +539,7 @@ public class QueryMailAddressByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Sending address type. Values:</p>
-             * <ul>
-             * <li>batch: bulk email</li>
-             * <li>trigger: triggered email</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>batch</p>
+             * Sendtype.
              */
             public Builder sendtype(String sendtype) {
                 this.sendtype = sendtype;

@@ -67,7 +67,7 @@ public class DedicatedIpNonePoolListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Information on IPs not added to the IP pool</p>
+         * <p>The information about the IP addresses that are not added to the IP pool.</p>
          */
         public Builder ips(java.util.List<Ips> ips) {
             this.ips = ips;
@@ -75,10 +75,10 @@ public class DedicatedIpNonePoolListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>53A4BD94-03B9-5D53-B8D7-19F200908C81</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -157,10 +157,10 @@ public class DedicatedIpNonePoolListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Purchased instance ID</p>
+             * <p>The instance ID of the purchased instance.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>dmipsg15cdc5517xxxxxx696b25f47xxx8627f</p>
              */
             public Builder id(String id) {
                 this.id = id;
@@ -168,10 +168,10 @@ public class DedicatedIpNonePoolListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>IP address</p>
+             * <p>The IP address.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>172.20.2.246</p>
              */
             public Builder ip(String ip) {
                 this.ip = ip;
@@ -179,7 +179,10 @@ public class DedicatedIpNonePoolListResponseBody extends TeaModel {
             }
 
             /**
-             * ZoneId.
+             * <p>The zone ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ap-southeast-1a</p>
              */
             public Builder zoneId(String zoneId) {
                 this.zoneId = zoneId;

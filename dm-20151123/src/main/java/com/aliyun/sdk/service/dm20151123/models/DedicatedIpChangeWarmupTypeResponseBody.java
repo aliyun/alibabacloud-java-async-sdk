@@ -54,10 +54,10 @@ public class DedicatedIpChangeWarmupTypeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Request ID</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>265120FF-FA90-51D8-9C75-9F2498941A9E</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

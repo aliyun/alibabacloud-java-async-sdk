@@ -67,10 +67,10 @@ public class CheckDomainResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Domain status. Indicates whether the verification was successful, with values as follows:</p>
+         * <p>The domain name status. Indicates whether the verification is successful. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Available, verified successfully</li>
-         * <li><strong>1</strong>: Unavailable, verification failed</li>
+         * <li><strong>1</strong>: Unavailable. The verification failed.</li>
+         * <li><strong>Other than 1</strong>: Available. The verification succeeded. For historical reasons, the actual returned value may be 0, 2, 3, or 4. Any value other than 1 indicates that the verification succeeded.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -82,7 +82,7 @@ public class CheckDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>F0B82E83-A1D9-4FE6-97D2-F4B231F80B02</p>

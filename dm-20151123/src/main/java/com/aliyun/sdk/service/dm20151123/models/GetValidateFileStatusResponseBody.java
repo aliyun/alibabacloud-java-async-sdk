@@ -223,7 +223,10 @@ public class GetValidateFileStatusResponseBody extends TeaModel {
         } 
 
         /**
-         * CatchAllNum.
+         * <p>The number of catch-all addresses.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder catchAllNum(String catchAllNum) {
             this.catchAllNum = catchAllNum;
@@ -231,7 +234,10 @@ public class GetValidateFileStatusResponseBody extends TeaModel {
         }
 
         /**
-         * CompleteTime.
+         * <p>The task completion time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2000-01-01T00:00:00Z</p>
          */
         public Builder completeTime(String completeTime) {
             this.completeTime = completeTime;
@@ -239,7 +245,10 @@ public class GetValidateFileStatusResponseBody extends TeaModel {
         }
 
         /**
-         * DoNotMailNum.
+         * <p>The number of do-not-mail addresses.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder doNotMailNum(String doNotMailNum) {
             this.doNotMailNum = doNotMailNum;
@@ -247,7 +256,10 @@ public class GetValidateFileStatusResponseBody extends TeaModel {
         }
 
         /**
-         * FileId.
+         * <p>The file ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>xxxx-xxxx-xxxx-xxxx</p>
          */
         public Builder fileId(String fileId) {
             this.fileId = fileId;
@@ -255,7 +267,10 @@ public class GetValidateFileStatusResponseBody extends TeaModel {
         }
 
         /**
-         * FileName.
+         * <p>The file name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>file.txt</p>
          */
         public Builder fileName(String fileName) {
             this.fileName = fileName;
@@ -263,7 +278,10 @@ public class GetValidateFileStatusResponseBody extends TeaModel {
         }
 
         /**
-         * InvalidNum.
+         * <p>The number of invalid addresses.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder invalidNum(String invalidNum) {
             this.invalidNum = invalidNum;
@@ -271,7 +289,10 @@ public class GetValidateFileStatusResponseBody extends TeaModel {
         }
 
         /**
-         * Percentage.
+         * <p>The task completion percentage.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100%</p>
          */
         public Builder percentage(String percentage) {
             this.percentage = percentage;
@@ -279,7 +300,10 @@ public class GetValidateFileStatusResponseBody extends TeaModel {
         }
 
         /**
-         * ProcessedNum.
+         * <p>The number of processed addresses.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder processedNum(String processedNum) {
             this.processedNum = processedNum;
@@ -287,7 +311,10 @@ public class GetValidateFileStatusResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>yyyy-yyyy-yyyy-yyyy</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -295,7 +322,10 @@ public class GetValidateFileStatusResponseBody extends TeaModel {
         }
 
         /**
-         * Status.
+         * <p>The task status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>completed</p>
          */
         public Builder status(String status) {
             this.status = status;
@@ -303,7 +333,10 @@ public class GetValidateFileStatusResponseBody extends TeaModel {
         }
 
         /**
-         * TotalNum.
+         * <p>The total number of addresses in the file.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder totalNum(String totalNum) {
             this.totalNum = totalNum;
@@ -311,7 +344,10 @@ public class GetValidateFileStatusResponseBody extends TeaModel {
         }
 
         /**
-         * UnknownNum.
+         * <p>The number of unknown addresses.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder unknownNum(String unknownNum) {
             this.unknownNum = unknownNum;
@@ -319,7 +355,10 @@ public class GetValidateFileStatusResponseBody extends TeaModel {
         }
 
         /**
-         * UploadTime.
+         * <p>The upload time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2000-01-01T00:00:00Z</p>
          */
         public Builder uploadTime(String uploadTime) {
             this.uploadTime = uploadTime;
@@ -327,7 +366,10 @@ public class GetValidateFileStatusResponseBody extends TeaModel {
         }
 
         /**
-         * ValidNum.
+         * <p>The number of valid addresses.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4</p>
          */
         public Builder validNum(String validNum) {
             this.validNum = validNum;

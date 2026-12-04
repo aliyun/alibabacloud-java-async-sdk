@@ -54,7 +54,10 @@ public class DeleteValidateFileResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>yyyy-yyyy-yyyy-yyyy</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

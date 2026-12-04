@@ -67,7 +67,10 @@ public class ConfigSetUpdateResponseBody extends TeaModel {
         } 
 
         /**
-         * Id.
+         * <p>The ID of the configuration set.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba</p>
          */
         public Builder id(String id) {
             this.id = id;
@@ -75,7 +78,10 @@ public class ConfigSetUpdateResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>01A17B27-D521-50DB-872A-2C4C786A304E</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

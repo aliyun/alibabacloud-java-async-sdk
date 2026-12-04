@@ -138,7 +138,10 @@ public class DedicatedIpPoolListRequest extends Request {
         }
 
         /**
-         * All.
+         * <p>Specifies whether to query all data.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder all(Boolean all) {
             this.putQueryParameter("All", all);
@@ -147,10 +150,10 @@ public class DedicatedIpPoolListRequest extends Request {
         }
 
         /**
-         * <p>Search keyword for the name</p>
+         * <p>The keyword used to search by name.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>demo</p>
          */
         public Builder keyword(String keyword) {
             this.putQueryParameter("Keyword", keyword);
@@ -159,7 +162,7 @@ public class DedicatedIpPoolListRequest extends Request {
         }
 
         /**
-         * <p>Page index, starting from 1</p>
+         * <p>The page number, starting from 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -171,7 +174,7 @@ public class DedicatedIpPoolListRequest extends Request {
         }
 
         /**
-         * <p>Number of items per page</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -183,7 +186,10 @@ public class DedicatedIpPoolListRequest extends Request {
         }
 
         /**
-         * PoolId.
+         * <p>The ID of the IP pool.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>44fb3ec8-1f87-42e4-866d-e23dad9e7c9a</p>
          */
         public Builder poolId(String poolId) {
             this.putQueryParameter("PoolId", poolId);

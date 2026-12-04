@@ -106,7 +106,7 @@ public class ListUserSuppressionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Returned results.</p>
+         * Data.
          */
         public Builder data(Data data) {
             this.data = data;
@@ -255,10 +255,7 @@ public class ListUserSuppressionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Email address or domain name</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="mailto:test@example.net">test@example.net</a></p>
+             * Address.
              */
             public Builder address(String address) {
                 this.address = address;
@@ -266,10 +263,7 @@ public class ListUserSuppressionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Creation time, timestamp, accurate to the second.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1715667435</p>
+             * CreateTime.
              */
             public Builder createTime(Integer createTime) {
                 this.createTime = createTime;
@@ -277,10 +271,7 @@ public class ListUserSuppressionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Last bounce hit time, timestamp, accurate to the second.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1715667451</p>
+             * LastBounceTime.
              */
             public Builder lastBounceTime(Integer lastBounceTime) {
                 this.lastBounceTime = lastBounceTime;
@@ -288,10 +279,7 @@ public class ListUserSuppressionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Invalid address ID</p>
-             * 
-             * <strong>example:</strong>
-             * <p>59511</p>
+             * SuppressionId.
              */
             public Builder suppressionId(Integer suppressionId) {
                 this.suppressionId = suppressionId;
@@ -299,14 +287,7 @@ public class ListUserSuppressionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Source of entry, invalid address type</p>
-             * <ul>
-             * <li>system</li>
-             * <li>user</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>user</p>
+             * Type.
              */
             public Builder type(String type) {
                 this.type = type;

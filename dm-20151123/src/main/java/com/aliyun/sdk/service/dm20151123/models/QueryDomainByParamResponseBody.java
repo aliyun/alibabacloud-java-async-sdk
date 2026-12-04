@@ -150,7 +150,7 @@ public class QueryDomainByParamResponseBody extends TeaModel {
         }
 
         /**
-         * <p>List of domains</p>
+         * data.
          */
         public Builder data(Data data) {
             this.data = data;
@@ -333,10 +333,7 @@ public class QueryDomainByParamResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Track verification</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * CnameAuthStatus.
              */
             public Builder cnameAuthStatus(String cnameAuthStatus) {
                 this.cnameAuthStatus = cnameAuthStatus;
@@ -344,10 +341,7 @@ public class QueryDomainByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>CName verification status, success: 0; failure: 1</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * ConfirmStatus.
              */
             public Builder confirmStatus(String confirmStatus) {
                 this.confirmStatus = confirmStatus;
@@ -355,10 +349,7 @@ public class QueryDomainByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Creation time</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2019-09-29T13:28Z</p>
+             * CreateTime.
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -366,10 +357,7 @@ public class QueryDomainByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Domain ID</p>
-             * 
-             * <strong>example:</strong>
-             * <p>158923</p>
+             * DomainId.
              */
             public Builder domainId(String domainId) {
                 this.domainId = domainId;
@@ -377,10 +365,7 @@ public class QueryDomainByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Domain name</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example.com</p>
+             * DomainName.
              */
             public Builder domainName(String domainName) {
                 this.domainName = domainName;
@@ -388,10 +373,7 @@ public class QueryDomainByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Domain record</p>
-             * 
-             * <strong>example:</strong>
-             * <p>6bd86901b9fe4618a046</p>
+             * DomainRecord.
              */
             public Builder domainRecord(String domainRecord) {
                 this.domainRecord = domainRecord;
@@ -399,14 +381,7 @@ public class QueryDomainByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Domain status.</p>
-             * <ul>
-             * <li>0: Available, verified</li>
-             * <li>1: Unavailable, verification failed</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * DomainStatus.
              */
             public Builder domainStatus(String domainStatus) {
                 this.domainStatus = domainStatus;
@@ -414,14 +389,7 @@ public class QueryDomainByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>ICP filing status.</p>
-             * <ul>
-             * <li>1 indicates filed</li>
-             * <li>0 indicates not filed</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * IcpStatus.
              */
             public Builder icpStatus(String icpStatus) {
                 this.icpStatus = icpStatus;
@@ -429,10 +397,7 @@ public class QueryDomainByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>MX authentication status, success: 0, failure: 1.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * MxAuthStatus.
              */
             public Builder mxAuthStatus(String mxAuthStatus) {
                 this.mxAuthStatus = mxAuthStatus;
@@ -440,10 +405,7 @@ public class QueryDomainByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>SPF authentication status, success: 0, failure: 1.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * SpfAuthStatus.
              */
             public Builder spfAuthStatus(String spfAuthStatus) {
                 this.spfAuthStatus = spfAuthStatus;
@@ -451,10 +413,7 @@ public class QueryDomainByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Creation time in UTC format.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1569734892</p>
+             * UtcCreateTime.
              */
             public Builder utcCreateTime(Long utcCreateTime) {
                 this.utcCreateTime = utcCreateTime;

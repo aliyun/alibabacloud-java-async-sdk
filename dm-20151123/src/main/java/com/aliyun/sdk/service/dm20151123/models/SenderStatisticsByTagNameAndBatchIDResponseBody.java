@@ -80,7 +80,7 @@ public class SenderStatisticsByTagNameAndBatchIDResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Request ID</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>10A1AD70-E48E-476D-98D9-39BD92193837</p>
@@ -91,7 +91,7 @@ public class SenderStatisticsByTagNameAndBatchIDResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Total count</p>
+         * <p>The total number of records.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -102,7 +102,7 @@ public class SenderStatisticsByTagNameAndBatchIDResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Data records</p>
+         * data.
          */
         public Builder data(Data data) {
             this.data = data;
@@ -233,10 +233,7 @@ public class SenderStatisticsByTagNameAndBatchIDResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Creation time</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2021-07-02</p>
+             * CreateTime.
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -244,10 +241,7 @@ public class SenderStatisticsByTagNameAndBatchIDResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Failure count</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * faildCount.
              */
             public Builder faildCount(String faildCount) {
                 this.faildCount = faildCount;
@@ -255,10 +249,7 @@ public class SenderStatisticsByTagNameAndBatchIDResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Request count</p>
-             * 
-             * <strong>example:</strong>
-             * <p>4</p>
+             * requestCount.
              */
             public Builder requestCount(String requestCount) {
                 this.requestCount = requestCount;
@@ -266,10 +257,7 @@ public class SenderStatisticsByTagNameAndBatchIDResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Success rate</p>
-             * 
-             * <strong>example:</strong>
-             * <p>100.00%</p>
+             * succeededPercent.
              */
             public Builder succeededPercent(String succeededPercent) {
                 this.succeededPercent = succeededPercent;
@@ -277,10 +265,7 @@ public class SenderStatisticsByTagNameAndBatchIDResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Success count</p>
-             * 
-             * <strong>example:</strong>
-             * <p>4</p>
+             * successCount.
              */
             public Builder successCount(String successCount) {
                 this.successCount = successCount;
@@ -288,10 +273,7 @@ public class SenderStatisticsByTagNameAndBatchIDResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Invalid count</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * unavailableCount.
              */
             public Builder unavailableCount(String unavailableCount) {
                 this.unavailableCount = unavailableCount;
@@ -299,10 +281,7 @@ public class SenderStatisticsByTagNameAndBatchIDResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Unavailability rate</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0%</p>
+             * unavailablePercent.
              */
             public Builder unavailablePercent(String unavailablePercent) {
                 this.unavailablePercent = unavailablePercent;

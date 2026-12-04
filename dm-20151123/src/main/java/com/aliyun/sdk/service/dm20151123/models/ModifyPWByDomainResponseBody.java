@@ -107,7 +107,7 @@ public class ModifyPWByDomainResponseBody extends TeaModel {
          * <p>Description of the status code</p>
          * 
          * <strong>example:</strong>
-         * <p>test</p>
+         * <p>Request succeeded.</p>
          */
         public Builder message(String message) {
             this.message = message;

@@ -67,10 +67,10 @@ public class BatchSendMailResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Event ID</p>
+         * <p>The event ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>600000353132708528</p>
          */
         public Builder envId(String envId) {
             this.envId = envId;
@@ -78,7 +78,7 @@ public class BatchSendMailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>12D086F6-8F31-4658-84C1-006DED011A85</p>

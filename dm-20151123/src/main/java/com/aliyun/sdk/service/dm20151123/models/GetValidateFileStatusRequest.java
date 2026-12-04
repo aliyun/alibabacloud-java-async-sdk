@@ -83,6 +83,7 @@ public class GetValidateFileStatusRequest extends Request {
         }
 
         /**
+         * <p>The file ID returned after you submit the file for validation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

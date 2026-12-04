@@ -128,7 +128,12 @@ public class RemoveUserSuppressionRequest extends Request {
         }
 
         /**
-         * SuppressionIds.
+         * <p>The IDs of the invalid addresses.</p>
+         * <p>Separate multiple values with commas (,).</p>
+         * <p>You can call the ListUserSuppression operation to obtain the suppression ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>59511</p>
          */
         public Builder suppressionIds(String suppressionIds) {
             this.putQueryParameter("SuppressionIds", suppressionIds);

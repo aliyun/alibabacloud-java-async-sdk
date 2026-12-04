@@ -150,7 +150,7 @@ public class GetIpfilterListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Data records</p>
+         * data.
          */
         public Builder data(Data data) {
             this.data = data;
@@ -229,10 +229,7 @@ public class GetIpfilterListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>timestamp</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1653547140</p>
+             * CreateTime.
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -240,10 +237,7 @@ public class GetIpfilterListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Record ID</p>
-             * 
-             * <strong>example:</strong>
-             * <p>10083</p>
+             * Id.
              */
             public Builder id(String id) {
                 this.id = id;
@@ -251,12 +245,7 @@ public class GetIpfilterListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>IP address/IP range/IP segment</p>
-             * 
-             * <strong>example:</strong>
-             * <p>xxx.xxx.xxx.xxx
-             * xxx.xxx.xxx.xxx-xxx.xxx.xxx.xxx
-             * xxx.xxx.xxx.xxx/xxx</p>
+             * IpAddress.
              */
             public Builder ipAddress(String ipAddress) {
                 this.ipAddress = ipAddress;

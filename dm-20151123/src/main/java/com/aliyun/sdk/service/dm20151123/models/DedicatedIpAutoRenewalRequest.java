@@ -98,7 +98,7 @@ public class DedicatedIpAutoRenewalRequest extends Request {
         }
 
         /**
-         * <p>Whether to enable auto-renewal</p>
+         * <p>Specifies whether to enable auto-renewal.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -111,11 +111,11 @@ public class DedicatedIpAutoRenewalRequest extends Request {
         }
 
         /**
-         * <p>Purchase instance ID, separated by English commas if multiple.</p>
+         * <p>The purchased instance IDs. Separate multiple instance IDs with commas.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx,xxx</p>
+         * <p>dmipsg15cdc5517xxxxxx696b25f47xxx86271,dmipsg15cdc5517xxxxxx696b25f47xxx86272</p>
          */
         public Builder buyResourceIds(String buyResourceIds) {
             this.putQueryParameter("BuyResourceIds", buyResourceIds);

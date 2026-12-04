@@ -106,7 +106,7 @@ public class QueryReceiverByParamResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Used for pagination. If there are more results, set this returned value to the NextStart in the next request.</p>
+         * <p>A token indicating that more results are available. To get the next page of results, include this token in the NextStart parameter of your next request.</p>
          * 
          * <strong>example:</strong>
          * <p>6aec200853#102#1638894326#<a href="mailto:test@example.com">test@example.com</a></p>
@@ -117,7 +117,7 @@ public class QueryReceiverByParamResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Number of items displayed per page.</p>
+         * <p>The number of entries returned per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -128,7 +128,7 @@ public class QueryReceiverByParamResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>10A1AD70-E48E-476D-98D9-39BD92193837</p>
@@ -139,7 +139,7 @@ public class QueryReceiverByParamResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Total count</p>
+         * <p>The total count.</p>
          * 
          * <strong>example:</strong>
          * <p>15</p>
@@ -150,7 +150,7 @@ public class QueryReceiverByParamResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Detailed information of the recipient list</p>
+         * data.
          */
         public Builder data(Data data) {
             this.data = data;
@@ -294,10 +294,7 @@ public class QueryReceiverByParamResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Total number of recipient addresses</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3</p>
+             * Count.
              */
             public Builder count(String count) {
                 this.count = count;
@@ -305,10 +302,7 @@ public class QueryReceiverByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Creation time</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2019-09-29T13:28Z</p>
+             * CreateTime.
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -316,10 +310,7 @@ public class QueryReceiverByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Description</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Description</p>
+             * Desc.
              */
             public Builder desc(String desc) {
                 this.desc = desc;
@@ -327,10 +318,7 @@ public class QueryReceiverByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Recipient list ID</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0c910a7143044b1e116719eb678907b3</p>
+             * ReceiverId.
              */
             public Builder receiverId(String receiverId) {
                 this.receiverId = receiverId;
@@ -338,10 +326,7 @@ public class QueryReceiverByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Recipient list alias</p>
-             * 
-             * <strong>example:</strong>
-             * <p>10***@example.com</p>
+             * ReceiversAlias.
              */
             public Builder receiversAlias(String receiversAlias) {
                 this.receiversAlias = receiversAlias;
@@ -349,10 +334,7 @@ public class QueryReceiverByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Recipient list name</p>
-             * 
-             * <strong>example:</strong>
-             * <p>TKP000442-333</p>
+             * ReceiversName.
              */
             public Builder receiversName(String receiversName) {
                 this.receiversName = receiversName;
@@ -360,14 +342,7 @@ public class QueryReceiverByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>List status. Values:</p>
-             * <ul>
-             * <li>0: Uploading</li>
-             * <li>1: Upload completed</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * ReceiversStatus.
              */
             public Builder receiversStatus(String receiversStatus) {
                 this.receiversStatus = receiversStatus;
@@ -375,10 +350,7 @@ public class QueryReceiverByParamResponseBody extends TeaModel {
             }
 
             /**
-             * <p>UTC formatted creation time</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1569734892</p>
+             * UtcCreateTime.
              */
             public Builder utcCreateTime(Long utcCreateTime) {
                 this.utcCreateTime = utcCreateTime;

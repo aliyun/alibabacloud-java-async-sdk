@@ -80,7 +80,10 @@ public class GetValidationQuotaResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>xxxx-xxxx-xxxx-xxxx</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -88,7 +91,10 @@ public class GetValidationQuotaResponseBody extends TeaModel {
         }
 
         /**
-         * TotalQuota.
+         * <p>The total available quota.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder totalQuota(Integer totalQuota) {
             this.totalQuota = totalQuota;
@@ -96,7 +102,10 @@ public class GetValidationQuotaResponseBody extends TeaModel {
         }
 
         /**
-         * UsedQuota.
+         * <p>The used quota.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder usedQuota(Integer usedQuota) {
             this.usedQuota = usedQuota;

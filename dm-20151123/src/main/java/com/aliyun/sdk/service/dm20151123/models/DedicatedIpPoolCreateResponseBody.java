@@ -67,10 +67,10 @@ public class DedicatedIpPoolCreateResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>IP pool ID</p>
+         * <p>The ID of the IP address pool.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>b4f9e2a1-6c30-4d85-a072-1e9c5f407b63</p>
          */
         public Builder id(String id) {
             this.id = id;
@@ -78,10 +78,10 @@ public class DedicatedIpPoolCreateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>10A1AD70-E48E-476D-98D9-39BD92193837</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

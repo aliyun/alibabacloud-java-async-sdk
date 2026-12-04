@@ -96,10 +96,10 @@ public class DedicatedIpChangeWarmupTypeRequest extends Request {
         }
 
         /**
-         * <p>Dedicated IP ID</p>
+         * <p>The ID of the independent IP address, which is the same as the ID of the purchased instance.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>dmipsg15cdc5517xxxxxx696b25f47xxx8627f</p>
          */
         public Builder id(String id) {
             this.putQueryParameter("Id", id);
@@ -108,7 +108,7 @@ public class DedicatedIpChangeWarmupTypeRequest extends Request {
         }
 
         /**
-         * <p>Warmup method</p>
+         * <p>The warm-up method.</p>
          * 
          * <strong>example:</strong>
          * <p>sysCusStream</p>

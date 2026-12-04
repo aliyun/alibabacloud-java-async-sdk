@@ -113,11 +113,11 @@ public class UnblockSendingRequest extends Request {
         }
 
         /**
-         * <p>Blacklisted recipient&quot;s email address</p>
+         * <p>The blacklisted recipient address.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p><a href="mailto:recipient@example.com">recipient@example.com</a></p>
+         * <p><a href="mailto:recipient@yyy.com">recipient@yyy.com</a></p>
          */
         public Builder blockEmail(String blockEmail) {
             this.putQueryParameter("BlockEmail", blockEmail);
@@ -126,10 +126,12 @@ public class UnblockSendingRequest extends Request {
         }
 
         /**
-         * <p>Blacklist type</p>
+         * <p>The blacklist type.</p>
          * <ul>
-         * <li>UNSUB: Unsubscribe</li>
-         * <li>REPORT: Report</li>
+         * <li><p>UNSUB: Unsubscribe</p>
+         * </li>
+         * <li><p>REPORT: Complaint</p>
+         * </li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -143,11 +145,11 @@ public class UnblockSendingRequest extends Request {
         }
 
         /**
-         * <p>Sender&quot;s email address</p>
+         * <p>The sender address.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p><a href="mailto:sender@example.com">sender@example.com</a></p>
+         * <p><a href="mailto:sender@xxx.com">sender@xxx.com</a></p>
          */
         public Builder senderEmail(String senderEmail) {
             this.putQueryParameter("SenderEmail", senderEmail);

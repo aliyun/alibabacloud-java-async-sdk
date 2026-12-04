@@ -117,7 +117,10 @@ public class DescTemplateRequest extends Request {
         } 
 
         /**
-         * FromType.
+         * <p>Deprecated. Retained for backward compatibility.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder fromType(Integer fromType) {
             this.putQueryParameter("FromType", fromType);
@@ -153,6 +156,7 @@ public class DescTemplateRequest extends Request {
         }
 
         /**
+         * <p>The template ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

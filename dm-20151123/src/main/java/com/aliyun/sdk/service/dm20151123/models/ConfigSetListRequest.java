@@ -124,7 +124,10 @@ public class ConfigSetListRequest extends Request {
         }
 
         /**
-         * All.
+         * <p>Specifies whether to query all configuration sets. Optional.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder all(Boolean all) {
             this.putQueryParameter("All", all);
@@ -133,7 +136,10 @@ public class ConfigSetListRequest extends Request {
         }
 
         /**
-         * Keyword.
+         * <p>The keyword used to search by name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>demo</p>
          */
         public Builder keyword(String keyword) {
             this.putQueryParameter("Keyword", keyword);
@@ -142,7 +148,10 @@ public class ConfigSetListRequest extends Request {
         }
 
         /**
-         * PageIndex.
+         * <p>The page number. Pages start from 1. Required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageIndex(String pageIndex) {
             this.putQueryParameter("PageIndex", pageIndex);
@@ -151,7 +160,10 @@ public class ConfigSetListRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries per page. Required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(String pageSize) {
             this.putQueryParameter("PageSize", pageSize);

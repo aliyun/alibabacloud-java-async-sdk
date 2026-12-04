@@ -216,11 +216,11 @@ public class SendTestByTemplateRequest extends Request {
         } 
 
         /**
-         * <p>Sender address, with a maximum length of 60 characters</p>
+         * <p>The sender address. Maximum length: 60 characters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p><a href="mailto:test@example.com">test@example.com</a></p>
+         * <p>Account+@+domain</p>
          */
         public Builder accountName(String accountName) {
             this.putQueryParameter("AccountName", accountName);
@@ -229,7 +229,7 @@ public class SendTestByTemplateRequest extends Request {
         }
 
         /**
-         * <p>Birthday, with a maximum length of 30 characters</p>
+         * <p>The birthday. Maximum length: 30 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>2000/01/01</p>
@@ -241,11 +241,11 @@ public class SendTestByTemplateRequest extends Request {
         }
 
         /**
-         * <p>Recipient address, with a maximum length of 60 characters</p>
+         * <p>The recipient email address. Maximum length: 60 characters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p><a href="mailto:test1@example.com">test1@example.com</a></p>
+         * <p>Account+@+domain</p>
          */
         public Builder email(String email) {
             this.putQueryParameter("Email", email);
@@ -254,10 +254,10 @@ public class SendTestByTemplateRequest extends Request {
         }
 
         /**
-         * <p>Gender, with a maximum length of 30 characters</p>
+         * <p>The gender. Maximum length: 30 characters.</p>
          * 
          * <strong>example:</strong>
-         * <p>doctor</p>
+         * <p>Mr.</p>
          */
         public Builder gender(String gender) {
             this.putQueryParameter("Gender", gender);
@@ -266,7 +266,7 @@ public class SendTestByTemplateRequest extends Request {
         }
 
         /**
-         * <p>Mobile, with a maximum length of 30 characters</p>
+         * <p>The mobile number. Maximum length: 30 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>1380000****</p>
@@ -278,10 +278,10 @@ public class SendTestByTemplateRequest extends Request {
         }
 
         /**
-         * <p>NickName, with a maximum length of 30 characters</p>
+         * <p>The nickname. Maximum length: 30 characters.</p>
          * 
          * <strong>example:</strong>
-         * <p>LC</p>
+         * <p>Nickname</p>
          */
         public Builder nickName(String nickName) {
             this.putQueryParameter("NickName", nickName);
@@ -317,7 +317,7 @@ public class SendTestByTemplateRequest extends Request {
         }
 
         /**
-         * <p>Template ID</p>
+         * <p>The template ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -330,7 +330,10 @@ public class SendTestByTemplateRequest extends Request {
         }
 
         /**
-         * TemplateParams.
+         * <p>The custom parameters, formatted as a JSON string.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;age&quot;:&quot;20&quot;,&quot;nickName&quot;:&quot;tom&quot;}</p>
          */
         public Builder templateParams(String templateParams) {
             this.putQueryParameter("TemplateParams", templateParams);
@@ -339,10 +342,10 @@ public class SendTestByTemplateRequest extends Request {
         }
 
         /**
-         * <p>UserName, with a maximum length of 30 characters</p>
+         * <p>The user name. Maximum length: 30 characters.</p>
          * 
          * <strong>example:</strong>
-         * <p>Lucy</p>
+         * <p>John</p>
          */
         public Builder userName(String userName) {
             this.putQueryParameter("UserName", userName);

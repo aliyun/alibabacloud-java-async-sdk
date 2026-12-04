@@ -110,10 +110,10 @@ public class DedicatedIpListRequest extends Request {
         }
 
         /**
-         * <p>IP search keyword</p>
+         * <p>The keyword used to search for IP addresses.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>192.0.2</p>
          */
         public Builder keyword(String keyword) {
             this.putQueryParameter("Keyword", keyword);
@@ -122,7 +122,7 @@ public class DedicatedIpListRequest extends Request {
         }
 
         /**
-         * <p>Pagination index, starting from 1</p>
+         * <p>The page number. Pages start from 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -134,7 +134,7 @@ public class DedicatedIpListRequest extends Request {
         }
 
         /**
-         * <p>Page size</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

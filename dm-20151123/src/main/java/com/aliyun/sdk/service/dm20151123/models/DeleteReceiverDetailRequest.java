@@ -119,7 +119,7 @@ public class DeleteReceiverDetailRequest extends Request {
          * <p>The single recipient to be deleted from the recipient list</p>
          * 
          * <strong>example:</strong>
-         * <p><a href="mailto:test@example.com">test@example.com</a></p>
+         * <p>Account+@+domain</p>
          */
         public Builder email(String email) {
             this.putQueryParameter("Email", email);

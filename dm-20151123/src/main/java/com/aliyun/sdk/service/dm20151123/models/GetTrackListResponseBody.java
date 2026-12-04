@@ -145,10 +145,10 @@ public class GetTrackListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Used for pagination. Not set for the first query, but for subsequent queries, it should be set to the value of OffsetCreateTime from the previous response. (This field is deprecated)</p>
+         * <p><strong>[Deprecated]</strong> Used for pagination. Do not set this parameter for the first query. For subsequent queries, set this parameter to the value of OffsetCreateTime in the previous response.</p>
          * 
          * <strong>example:</strong>
-         * <p>(This field is deprecated)</p>
+         * <p><strong>[Deprecated]</strong></p>
          */
         public Builder offsetCreateTime(String offsetCreateTime) {
             this.offsetCreateTime = offsetCreateTime;
@@ -156,10 +156,10 @@ public class GetTrackListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>(This field is deprecated)</p>
+         * <p><strong>[Deprecated]</strong></p>
          * 
          * <strong>example:</strong>
-         * <p>(This field is deprecated)</p>
+         * <p><strong>[Deprecated]</strong></p>
          */
         public Builder offsetCreateTimeDesc(String offsetCreateTimeDesc) {
             this.offsetCreateTimeDesc = offsetCreateTimeDesc;
@@ -167,7 +167,7 @@ public class GetTrackListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Current page number</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -178,7 +178,7 @@ public class GetTrackListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Number of items per page</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -189,7 +189,7 @@ public class GetTrackListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>10A1AD70-E48E-476D-98D9-39BD92193837</p>
@@ -200,7 +200,7 @@ public class GetTrackListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Total number of items</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -211,7 +211,10 @@ public class GetTrackListResponseBody extends TeaModel {
         }
 
         /**
-         * TotalPages.
+         * <p>The total number of pages.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder totalPages(Integer totalPages) {
             this.totalPages = totalPages;
@@ -219,7 +222,7 @@ public class GetTrackListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Tracking data records</p>
+         * data.
          */
         public Builder data(Data data) {
             this.data = data;
@@ -389,10 +392,7 @@ public class GetTrackListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Creation time</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2019-09-29T13:28Z</p>
+             * CreateTime.
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -400,10 +400,7 @@ public class GetTrackListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Click count</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * RcptClickCount.
              */
             public Builder rcptClickCount(String rcptClickCount) {
                 this.rcptClickCount = rcptClickCount;
@@ -411,10 +408,7 @@ public class GetTrackListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Click rate</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * RcptClickRate.
              */
             public Builder rcptClickRate(String rcptClickRate) {
                 this.rcptClickRate = rcptClickRate;
@@ -422,10 +416,7 @@ public class GetTrackListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Number of Opens</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * RcptOpenCount.
              */
             public Builder rcptOpenCount(String rcptOpenCount) {
                 this.rcptOpenCount = rcptOpenCount;
@@ -433,10 +424,7 @@ public class GetTrackListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Open rate</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * RcptOpenRate.
              */
             public Builder rcptOpenRate(String rcptOpenRate) {
                 this.rcptOpenRate = rcptOpenRate;
@@ -444,10 +432,7 @@ public class GetTrackListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Unique click count</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * RcptUniqueClickCount.
              */
             public Builder rcptUniqueClickCount(String rcptUniqueClickCount) {
                 this.rcptUniqueClickCount = rcptUniqueClickCount;
@@ -455,10 +440,7 @@ public class GetTrackListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Unique click rate</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * RcptUniqueClickRate.
              */
             public Builder rcptUniqueClickRate(String rcptUniqueClickRate) {
                 this.rcptUniqueClickRate = rcptUniqueClickRate;
@@ -466,10 +448,7 @@ public class GetTrackListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Unique open count</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * RcptUniqueOpenCount.
              */
             public Builder rcptUniqueOpenCount(String rcptUniqueOpenCount) {
                 this.rcptUniqueOpenCount = rcptUniqueOpenCount;
@@ -477,10 +456,7 @@ public class GetTrackListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Unique open rate</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * RcptUniqueOpenRate.
              */
             public Builder rcptUniqueOpenRate(String rcptUniqueOpenRate) {
                 this.rcptUniqueOpenRate = rcptUniqueOpenRate;
@@ -488,10 +464,7 @@ public class GetTrackListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Total number</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * TotalNumber.
              */
             public Builder totalNumber(String totalNumber) {
                 this.totalNumber = totalNumber;
