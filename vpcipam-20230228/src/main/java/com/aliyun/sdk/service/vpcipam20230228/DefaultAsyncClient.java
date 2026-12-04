@@ -862,6 +862,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of UpdateIpamResourceCidr  UpdateIpamResourceCidrRequest
+     * @return UpdateIpamResourceCidrResponse
+     */
+    @Override
+    public CompletableFuture<UpdateIpamResourceCidrResponse> updateIpamResourceCidr(UpdateIpamResourceCidrRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("UpdateIpamResourceCidr").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateIpamResourceCidrResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateIpamResourceCidrResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
      * <ul>
      * <li>You can add or remove operating regions only for custom resource discovery instances.</li>

@@ -386,6 +386,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateIpamPoolAllocationResponse> updateIpamPoolAllocation(UpdateIpamPoolAllocationRequest request);
 
     /**
+     * @param request the request parameters of UpdateIpamResourceCidr  UpdateIpamResourceCidrRequest
+     * @return UpdateIpamResourceCidrResponse
+     */
+    CompletableFuture<UpdateIpamResourceCidrResponse> updateIpamResourceCidr(UpdateIpamResourceCidrRequest request);
+
+    /**
      * <b>description</b> :
      * <ul>
      * <li>You can add or remove operating regions only for custom resource discovery instances.</li>
