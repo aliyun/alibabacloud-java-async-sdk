@@ -158,7 +158,7 @@ public class DescribeVbrHaResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The time when the VBR was created. The time is displayed in the ISO 8601 standard in UTC. The format is YYYY-MM-DDThh:mm:ss.</p>
+         * <p>The creation time of the VBR. The time is displayed in ISO 8601 standard in the UTC time zone. Format: YYYY-MM-DDThh:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-06-08T12:20:55</p>
@@ -170,7 +170,7 @@ public class DescribeVbrHaResponseBody extends TeaModel {
 
         /**
          * <p>The description of the VBR failover group.</p>
-         * <p>The description must be 2 to 256 characters in length and must start with a letter or a Chinese character. It cannot start with <code>http://</code> or <code>https://</code>.</p>
+         * <p>The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>desc</p>
@@ -227,7 +227,7 @@ public class DescribeVbrHaResponseBody extends TeaModel {
         /**
          * <p>The status of the VBR failover group. Valid values:</p>
          * <ul>
-         * <li><p><strong>Creating</strong>: being created.</p>
+         * <li><p><strong>Creating</strong>: The failover group is being created.</p>
          * </li>
          * <li><p><strong>Active</strong>: Normal.</p>
          * </li>
