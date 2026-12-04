@@ -105,6 +105,9 @@ public class AssumeUserInfo extends TeaModel {
 
         /**
          * <p>The ID of the assumed user.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123456***</p>
          */
         public Builder id(String id) {
             this.id = id;
@@ -115,7 +118,7 @@ public class AssumeUserInfo extends TeaModel {
          * <p>The temporary security token.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>CAISggJ1q6Ft5B2yf***************aAaDf+bmceH2MNtNe9XtmTXJytadQ2T0RT8uOA+4kSypOPxSHjdjmnQjbdA/Q9MyNtTErQ/m45RNsg==</p>
          */
         public Builder securityToken(String securityToken) {
             this.securityToken = securityToken;
@@ -124,6 +127,9 @@ public class AssumeUserInfo extends TeaModel {
 
         /**
          * <p>The identity type of the assumed user.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>C</p>
          */
         public Builder type(String type) {
             this.type = type;

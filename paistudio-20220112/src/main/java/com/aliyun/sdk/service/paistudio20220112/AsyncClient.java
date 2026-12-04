@@ -293,6 +293,19 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>This operation is used only in scenarios where the selection of storage access points is managed through RAM PassRole permission management in Machine Learning Platform for AI (PAI). The account must be added to the whitelist for the PAI:EnableBMCPFSRoleAndAccessPointSelection feature. The backend checks the activation status for each request.
+     * The caller must have the pai:ListStorageAccessPoints API call permission and the ram:PassRole permission for the RoleArn specified in the request. The RoleArn must belong to the current authenticated account, and the role must trust PAI. The PassRole permission of the current caller is also checked when an access point cache hit occurs.
+     * The required parameters are FileSystemId and RoleArn. The optional AccessPointName parameter performs a case-insensitive literal substring match against the access point name (Description) and AccessPointId. A match on either field returns the access point.
+     * The default value of PageNumber is 1. The default value of PageSize is 100, and the valid range is 1 to 100. The response returns RequestId, TotalCount, PageNumber, PageSize, and AccessPoints. Each access point includes the corresponding NAS details, the ARN alias, and CanWrite, which indicates whether the role has the nas:ClientWrite permission.
+     * The results are used for page display and may be retrieved from a short-term cache. They do not replace permission verification during actual mounting or writing.</p>
+     * 
+     * @param request the request parameters of ListStorageAccessPoints  ListStorageAccessPointsRequest
+     * @return ListStorageAccessPointsResponse
+     */
+    CompletableFuture<ListStorageAccessPointsResponse> listStorageAccessPoints(ListStorageAccessPointsRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Specify at least one of the following parameters to query for resources.</p>
      * <ul>
      * <li>ResourceId.N</li>
