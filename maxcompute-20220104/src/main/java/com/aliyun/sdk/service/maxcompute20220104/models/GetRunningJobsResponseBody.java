@@ -114,10 +114,11 @@ public class GetRunningJobsResponseBody extends TeaModel {
         }
 
         /**
+         * <p>The business error code or a null value.</p>
          * <ul>
-         * <li><p>If the value of success was false, an error code was returned.</p>
+         * <li><p>If success is false, a business error code is returned.</p>
          * </li>
-         * <li><p>If the value of success was true, a null value was returned.</p>
+         * <li><p>If success is true, a null value is returned.</p>
          * </li>
          * </ul>
          * 
@@ -141,7 +142,7 @@ public class GetRunningJobsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. If this parameter was not empty and the value of this parameter was not 200, the request failed.</p>
+         * <p>The HTTP status code. If the value is not empty and is not 200, the request failed.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -152,7 +153,7 @@ public class GetRunningJobsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0bc3b4ab16684833172127321e2c25</p>
@@ -312,7 +313,7 @@ public class GetRunningJobsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The compute unit (CU) snapshot proportion of the job.</p>
+             * <p>The CU snapshot ratio of the job.</p>
              * 
              * <strong>example:</strong>
              * <p>0.45</p>
@@ -334,7 +335,7 @@ public class GetRunningJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account that submits the job.</p>
+             * <p>The account that submitted the job.</p>
              * 
              * <strong>example:</strong>
              * <p>ALIYUN$<a href="mailto:xxx@test.aliyunid.com">xxx@test.aliyunid.com</a></p>
@@ -345,7 +346,7 @@ public class GetRunningJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The memory snapshot proportion of the job.</p>
+             * <p>The memory snapshot ratio of the job.</p>
              * 
              * <strong>example:</strong>
              * <p>0.45</p>
@@ -356,7 +357,7 @@ public class GetRunningJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The progress of the job.</p>
+             * <p>The job progress.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -367,7 +368,7 @@ public class GetRunningJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the MaxCompute project.</p>
+             * <p>The MaxCompute project name.</p>
              * 
              * <strong>example:</strong>
              * <p>project_20221021123044_981b</p>
@@ -378,7 +379,7 @@ public class GetRunningJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nickname of the quota that is used by the job.</p>
+             * <p>The quota nickname used by the job.</p>
              * 
              * <strong>example:</strong>
              * <p>my_quota</p>
@@ -389,7 +390,8 @@ public class GetRunningJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job starts to run.</p>
+             * <p>The start time of the job.
+             * The value is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1689746864</p>
@@ -400,7 +402,8 @@ public class GetRunningJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job is submitted.</p>
+             * <p>The submission time of the job.
+             * The value is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1689746864</p>
@@ -496,7 +499,7 @@ public class GetRunningJobsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The page number.</p>
+             * <p>The current page number.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -518,7 +521,7 @@ public class GetRunningJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of jobs in the running state.</p>
+             * <p>The list of running jobs.</p>
              */
             public Builder runningJobInfoList(java.util.List<RunningJobInfoList> runningJobInfoList) {
                 this.runningJobInfoList = runningJobInfoList;

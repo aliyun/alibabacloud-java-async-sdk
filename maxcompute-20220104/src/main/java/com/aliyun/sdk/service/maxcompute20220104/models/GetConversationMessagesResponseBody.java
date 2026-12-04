@@ -440,6 +440,12 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("turnId")
         private String turnId;
 
+        @com.aliyun.core.annotation.NameInMap("workflowDraft")
+        private java.util.Map<String, ?> workflowDraft;
+
+        @com.aliyun.core.annotation.NameInMap("workflowExecution")
+        private java.util.Map<String, ?> workflowExecution;
+
         @com.aliyun.core.annotation.NameInMap("workflowId")
         private String workflowId;
 
@@ -450,6 +456,8 @@ public class GetConversationMessagesResponseBody extends TeaModel {
             this.skillName = builder.skillName;
             this.status = builder.status;
             this.turnId = builder.turnId;
+            this.workflowDraft = builder.workflowDraft;
+            this.workflowExecution = builder.workflowExecution;
             this.workflowId = builder.workflowId;
         }
 
@@ -504,6 +512,20 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         }
 
         /**
+         * @return workflowDraft
+         */
+        public java.util.Map<String, ?> getWorkflowDraft() {
+            return this.workflowDraft;
+        }
+
+        /**
+         * @return workflowExecution
+         */
+        public java.util.Map<String, ?> getWorkflowExecution() {
+            return this.workflowExecution;
+        }
+
+        /**
          * @return workflowId
          */
         public String getWorkflowId() {
@@ -517,6 +539,8 @@ public class GetConversationMessagesResponseBody extends TeaModel {
             private String skillName; 
             private String status; 
             private String turnId; 
+            private java.util.Map<String, ?> workflowDraft; 
+            private java.util.Map<String, ?> workflowExecution; 
             private String workflowId; 
 
             private Builder() {
@@ -529,6 +553,8 @@ public class GetConversationMessagesResponseBody extends TeaModel {
                 this.skillName = model.skillName;
                 this.status = model.status;
                 this.turnId = model.turnId;
+                this.workflowDraft = model.workflowDraft;
+                this.workflowExecution = model.workflowExecution;
                 this.workflowId = model.workflowId;
             } 
 
@@ -608,6 +634,28 @@ public class GetConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The workflow plan draft saved for the current conversation turn. The plan field contains the collected configurations, the missing field lists the parameters that still need to be provided, and the planVersion field identifies the saved plan version.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;workflowId&quot;:&quot;text-dedup&quot;,&quot;stage&quot;:&quot;plan&quot;,&quot;plan&quot;:{&quot;project&quot;:&quot;demo_project&quot;,&quot;schema&quot;:&quot;default&quot;,&quot;mode&quot;:&quot;training&quot;},&quot;missing&quot;:[&quot;table&quot;,&quot;id&quot;,&quot;text&quot;],&quot;planVersion&quot;:&quot;pv-example&quot;}</p>
+             */
+            public Builder workflowDraft(java.util.Map<String, ?> workflowDraft) {
+                this.workflowDraft = workflowDraft;
+                return this;
+            }
+
+            /**
+             * <p>The workflow execution information for the current conversation turn. The executionId field identifies the current execution, the planVersion field associates the plan used, the action field indicates the executed operation, and the status field indicates whether the execution is accepted, started, or succeeded.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;executionId&quot;:&quot;run-0123456789abcdef0123456789abcdef&quot;,&quot;planVersion&quot;:&quot;pv-example&quot;,&quot;action&quot;:&quot;sample&quot;,&quot;status&quot;:&quot;started&quot;}</p>
+             */
+            public Builder workflowExecution(java.util.Map<String, ?> workflowExecution) {
+                this.workflowExecution = workflowExecution;
+                return this;
+            }
+
+            /**
              * <p>The ID of the Solutions workflow associated with the command.</p>
              * 
              * <strong>example:</strong>
@@ -665,6 +713,12 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("turnId")
         private String turnId;
 
+        @com.aliyun.core.annotation.NameInMap("workflowResult")
+        private java.util.Map<String, ?> workflowResult;
+
+        @com.aliyun.core.annotation.NameInMap("workflowResultVersion")
+        private Integer workflowResultVersion;
+
         private Messages(Builder builder) {
             this.answerPresentation = builder.answerPresentation;
             this.blocks = builder.blocks;
@@ -677,6 +731,8 @@ public class GetConversationMessagesResponseBody extends TeaModel {
             this.status = builder.status;
             this.timeline = builder.timeline;
             this.turnId = builder.turnId;
+            this.workflowResult = builder.workflowResult;
+            this.workflowResultVersion = builder.workflowResultVersion;
         }
 
         public static Builder builder() {
@@ -764,6 +820,20 @@ public class GetConversationMessagesResponseBody extends TeaModel {
             return this.turnId;
         }
 
+        /**
+         * @return workflowResult
+         */
+        public java.util.Map<String, ?> getWorkflowResult() {
+            return this.workflowResult;
+        }
+
+        /**
+         * @return workflowResultVersion
+         */
+        public Integer getWorkflowResultVersion() {
+            return this.workflowResultVersion;
+        }
+
         public static final class Builder {
             private java.util.Map<String, ?> answerPresentation; 
             private java.util.List<Blocks> blocks; 
@@ -776,6 +846,8 @@ public class GetConversationMessagesResponseBody extends TeaModel {
             private String status; 
             private java.util.List<java.util.Map<String, ?>> timeline; 
             private String turnId; 
+            private java.util.Map<String, ?> workflowResult; 
+            private Integer workflowResultVersion; 
 
             private Builder() {
             } 
@@ -792,6 +864,8 @@ public class GetConversationMessagesResponseBody extends TeaModel {
                 this.status = model.status;
                 this.timeline = model.timeline;
                 this.turnId = model.turnId;
+                this.workflowResult = model.workflowResult;
+                this.workflowResultVersion = model.workflowResultVersion;
             } 
 
             /**
@@ -914,6 +988,28 @@ public class GetConversationMessagesResponseBody extends TeaModel {
              */
             public Builder turnId(String turnId) {
                 this.turnId = turnId;
+                return this;
+            }
+
+            /**
+             * <p>The workflow stage result associated with the current message. The workflowId field identifies the workflow, and the stage field identifies the stage. The remaining fields are determined by the workflow and stage. For example, during the planning stage of text deduplication, the collected configurations and the parameters that still need to be provided are returned.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;workflowId&quot;:&quot;text-dedup&quot;,&quot;stage&quot;:&quot;plan&quot;,&quot;plan&quot;:{&quot;project&quot;:&quot;demo_project&quot;,&quot;schema&quot;:&quot;default&quot;,&quot;mode&quot;:&quot;training&quot;},&quot;missing&quot;:[&quot;table&quot;,&quot;id&quot;,&quot;text&quot;]}</p>
+             */
+            public Builder workflowResult(java.util.Map<String, ?> workflowResult) {
+                this.workflowResult = workflowResult;
+                return this;
+            }
+
+            /**
+             * <p>The data format version of the workflow result, which is used to parse the workflowResult field. The current version is 1.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
+             */
+            public Builder workflowResultVersion(Integer workflowResultVersion) {
+                this.workflowResultVersion = workflowResultVersion;
                 return this;
             }
 

@@ -131,12 +131,10 @@ public class GetRunningJobsRequest extends Request {
         } 
 
         /**
-         * <p>The time when the query starts. This parameter specifies the time when a job is submitted.</p>
+         * <p>The start time of the query. This time refers to the submission time of the job.</p>
          * <ul>
-         * <li><p>The time range that is specified by the <strong>from</strong> and <strong>to</strong> request parameters is a closed interval. The start time and end time are included in the range. If the value of <strong>from</strong> is the same as the value of <strong>to</strong>, the time range is invalid, and a null value is returned.</p>
-         * </li>
-         * <li><p>The value is a UNIX timestamp that represents the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
-         * </li>
+         * <li>The time range defined by the <strong>from</strong> and <strong>to</strong> request parameters is a closed interval, which means it includes both the start time and the end time. If the values of <strong>from</strong> and <strong>to</strong> are the same, the interval is invalid and the function returns an empty result.</li>
+         * <li>The value is a UNIX timestamp that represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -172,7 +170,7 @@ public class GetRunningJobsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Default value: 10. Maximum value: 20.</p>
+         * <p>The number of entries to return on each page. Default value: 10. Maximum value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -184,7 +182,7 @@ public class GetRunningJobsRequest extends Request {
         }
 
         /**
-         * <p>The list of nicknames of quotas that are used by jobs.</p>
+         * <p>The list of quota nicknames used by the jobs.</p>
          */
         public Builder quotaNicknameList(java.util.List<String> quotaNicknameList) {
             String quotaNicknameListShrink = shrink(quotaNicknameList, "quotaNicknameList", "simple");
@@ -194,12 +192,10 @@ public class GetRunningJobsRequest extends Request {
         }
 
         /**
-         * <p>The time when the query ends. This parameter specifies the time when a job is submitted.</p>
+         * <p>The end time of the query. This time refers to the submission time of the job.</p>
          * <ul>
-         * <li><p>The time interval that is specified by the <strong>from</strong> and <strong>to</strong> request parameters is a closed interval. The start time and end time are included in the interval. If the value of <strong>from</strong> is the same as the value of <strong>to</strong>, the interval is invalid, and a null value is returned.</p>
-         * </li>
-         * <li><p>The value is a UNIX timestamp that represents the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
-         * </li>
+         * <li>The time range defined by the <strong>from</strong> and <strong>to</strong> request parameters is a closed interval, which means it includes both the start time and the end time. If the values of <strong>from</strong> and <strong>to</strong> are the same, the interval is invalid and the function returns an empty result.</li>
+         * <li>The value is a UNIX timestamp that represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

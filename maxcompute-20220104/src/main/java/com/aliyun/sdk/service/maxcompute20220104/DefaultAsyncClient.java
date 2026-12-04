@@ -96,6 +96,78 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of AddImage  AddImageRequest
+     * @return AddImageResponse
+     */
+    @Override
+    public CompletableFuture<AddImageResponse> addImage(AddImageRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("AddImage").setMethod(HttpMethod.POST).setPathRegex("/api/v1/images").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(AddImageResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<AddImageResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of AddMyFocusResource  AddMyFocusResourceRequest
+     * @return AddMyFocusResourceResponse
+     */
+    @Override
+    public CompletableFuture<AddMyFocusResourceResponse> addMyFocusResource(AddMyFocusResourceRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("AddMyFocusResource").setMethod(HttpMethod.POST).setPathRegex("/api/v1/myFocusResource").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(AddMyFocusResourceResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<AddMyFocusResourceResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of AddTenantUsers  AddTenantUsersRequest
+     * @return AddTenantUsersResponse
+     */
+    @Override
+    public CompletableFuture<AddTenantUsersResponse> addTenantUsers(AddTenantUsersRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("AddTenantUsers").setMethod(HttpMethod.POST).setPathRegex("/api/v1/tenants/users").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(AddTenantUsersResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<AddTenantUsersResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ApplyAutoCluster  ApplyAutoClusterRequest
+     * @return ApplyAutoClusterResponse
+     */
+    @Override
+    public CompletableFuture<ApplyAutoClusterResponse> applyAutoCluster(ApplyAutoClusterRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ApplyAutoCluster").setMethod(HttpMethod.PUT).setPathRegex("/api/v1/projects/{project}/tables/{table}/autoCluster").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ApplyAutoClusterResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ApplyAutoClusterResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
      * <p>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>
      * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs.</p>
@@ -182,6 +254,42 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of CheckRamRole  CheckRamRoleRequest
+     * @return CheckRamRoleResponse
+     */
+    @Override
+    public CompletableFuture<CheckRamRoleResponse> checkRamRole(CheckRamRoleRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CheckRamRole").setMethod(HttpMethod.GET).setPathRegex("/api/v1/ramRole/{roleName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CheckRamRoleResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CheckRamRoleResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of CheckTunnelAdditional  CheckTunnelAdditionalRequest
+     * @return CheckTunnelAdditionalResponse
+     */
+    @Override
+    public CompletableFuture<CheckTunnelAdditionalResponse> checkTunnelAdditional(CheckTunnelAdditionalRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CheckTunnelAdditional").setMethod(HttpMethod.GET).setPathRegex("/api/v1/tunnel/additional/check").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CheckTunnelAdditionalResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CheckTunnelAdditionalResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
      * <p>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>
      * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of elastic reserved CUs in MaxCompute.</p>
@@ -205,6 +313,81 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<CreateComputeQuotaPlanResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of CreateCrossRegionReplication  CreateCrossRegionReplicationRequest
+     * @return CreateCrossRegionReplicationResponse
+     */
+    @Override
+    public CompletableFuture<CreateCrossRegionReplicationResponse> createCrossRegionReplication(CreateCrossRegionReplicationRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateCrossRegionReplication").setMethod(HttpMethod.POST).setPathRegex("/api/v1/crossRegionReplications").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateCrossRegionReplicationResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateCrossRegionReplicationResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of CreateDisasterRecovery  CreateDisasterRecoveryRequest
+     * @return CreateDisasterRecoveryResponse
+     */
+    @Override
+    public CompletableFuture<CreateDisasterRecoveryResponse> createDisasterRecovery(CreateDisasterRecoveryRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateDisasterRecovery").setMethod(HttpMethod.POST).setPathRegex("/api/v1/disasterRecoveries").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateDisasterRecoveryResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateDisasterRecoveryResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.</p>
+     * 
+     * @param request the request parameters of CreateLivyServer  CreateLivyServerRequest
+     * @return CreateLivyServerResponse
+     */
+    @Override
+    public CompletableFuture<CreateLivyServerResponse> createLivyServer(CreateLivyServerRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateLivyServer").setMethod(HttpMethod.POST).setPathRegex("/api/v1/livyserver").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateLivyServerResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateLivyServerResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of CreateMaterializedView  CreateMaterializedViewRequest
+     * @return CreateMaterializedViewResponse
+     */
+    @Override
+    public CompletableFuture<CreateMaterializedViewResponse> createMaterializedView(CreateMaterializedViewRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateMaterializedView").setMethod(HttpMethod.POST).setPathRegex("/api/v2/projects/{projectName}/materializedViews").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateMaterializedViewResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateMaterializedViewResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -305,6 +488,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of CreateNetworkLink  CreateNetworkLinkRequest
+     * @return CreateNetworkLinkResponse
+     */
+    @Override
+    public CompletableFuture<CreateNetworkLinkResponse> createNetworkLink(CreateNetworkLinkRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateNetworkLink").setMethod(HttpMethod.POST).setPathRegex("/api/v1/tenants/networklinks").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateNetworkLinkResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateNetworkLinkResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of CreatePackage  CreatePackageRequest
      * @return CreatePackageResponse
      */
@@ -380,6 +581,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of CreateQuotaRoutingRule  CreateQuotaRoutingRuleRequest
+     * @return CreateQuotaRoutingRuleResponse
+     */
+    @Override
+    public CompletableFuture<CreateQuotaRoutingRuleResponse> createQuotaRoutingRule(CreateQuotaRoutingRuleRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateQuotaRoutingRule").setMethod(HttpMethod.POST).setPathRegex("/api/v1/quotaRoutingRules").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateQuotaRoutingRuleResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateQuotaRoutingRuleResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of CreateRole  CreateRoleRequest
      * @return CreateRoleResponse
      */
@@ -398,6 +617,63 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of CreateSchema  CreateSchemaRequest
+     * @return CreateSchemaResponse
+     */
+    @Override
+    public CompletableFuture<CreateSchemaResponse> createSchema(CreateSchemaRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateSchema").setMethod(HttpMethod.POST).setPathRegex("/api/v1/projects/{projectName}/schemas/{schemaName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateSchemaResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateSchemaResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p><em>Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0">pricing</a> of MaxCompute before you use this operation.</em>*</p>
+     * 
+     * @param request the request parameters of CreateSparkSession  CreateSparkSessionRequest
+     * @return CreateSparkSessionResponse
+     */
+    @Override
+    public CompletableFuture<CreateSparkSessionResponse> createSparkSession(CreateSparkSessionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateSparkSession").setMethod(HttpMethod.POST).setPathRegex("/api/v1/livyserver/sparksessions").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateSparkSessionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateSparkSessionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of CreateTenantRole  CreateTenantRoleRequest
+     * @return CreateTenantRoleResponse
+     */
+    @Override
+    public CompletableFuture<CreateTenantRoleResponse> createTenantRole(CreateTenantRoleRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateTenantRole").setMethod(HttpMethod.POST).setPathRegex("/api/v1/tenants/roles/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateTenantRoleResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateTenantRoleResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of DeleteComputeQuotaPlan  DeleteComputeQuotaPlanRequest
      * @return DeleteComputeQuotaPlanResponse
      */
@@ -410,6 +686,81 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<DeleteComputeQuotaPlanResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of DeleteCrossRegionReplication  DeleteCrossRegionReplicationRequest
+     * @return DeleteCrossRegionReplicationResponse
+     */
+    @Override
+    public CompletableFuture<DeleteCrossRegionReplicationResponse> deleteCrossRegionReplication(DeleteCrossRegionReplicationRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteCrossRegionReplication").setMethod(HttpMethod.DELETE).setPathRegex("/api/v1/crossRegionReplications/{projectName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteCrossRegionReplicationResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteCrossRegionReplicationResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of DeleteDisasterRecovery  DeleteDisasterRecoveryRequest
+     * @return DeleteDisasterRecoveryResponse
+     */
+    @Override
+    public CompletableFuture<DeleteDisasterRecoveryResponse> deleteDisasterRecovery(DeleteDisasterRecoveryRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteDisasterRecovery").setMethod(HttpMethod.DELETE).setPathRegex("/api/v1/disasterRecoveries/{projectName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteDisasterRecoveryResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteDisasterRecoveryResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups for Data Transmission Service and elastic reserved compute resources.</p>
+     * 
+     * @param request the request parameters of DeleteLivyServer  DeleteLivyServerRequest
+     * @return DeleteLivyServerResponse
+     */
+    @Override
+    public CompletableFuture<DeleteLivyServerResponse> deleteLivyServer(DeleteLivyServerRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteLivyServer").setMethod(HttpMethod.DELETE).setPathRegex("/api/v1/livyserver/{livyServerName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteLivyServerResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteLivyServerResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of DeleteMaterializedView  DeleteMaterializedViewRequest
+     * @return DeleteMaterializedViewResponse
+     */
+    @Override
+    public CompletableFuture<DeleteMaterializedViewResponse> deleteMaterializedView(DeleteMaterializedViewRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteMaterializedView").setMethod(HttpMethod.DELETE).setPathRegex("/api/v2/projects/{projectName}/materializedViews/{name}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteMaterializedViewResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteMaterializedViewResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -527,6 +878,276 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of DeleteSchema  DeleteSchemaRequest
+     * @return DeleteSchemaResponse
+     */
+    @Override
+    public CompletableFuture<DeleteSchemaResponse> deleteSchema(DeleteSchemaRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteSchema").setMethod(HttpMethod.DELETE).setPathRegex("/api/v1/projects/{projectName}/schemas/{schemaName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteSchemaResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteSchemaResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of DescribeRegions  DescribeRegionsRequest
+     * @return DescribeRegionsResponse
+     */
+    @Override
+    public CompletableFuture<DescribeRegionsResponse> describeRegions(DescribeRegionsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DescribeRegions").setMethod(HttpMethod.GET).setPathRegex("/api/v1/spi/regions").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeRegionsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DescribeRegionsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ExistLxResources  ExistLxResourcesRequest
+     * @return ExistLxResourcesResponse
+     */
+    @Override
+    public CompletableFuture<ExistLxResourcesResponse> existLxResources(ExistLxResourcesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ExistLxResources").setMethod(HttpMethod.GET).setPathRegex("/api/v1/lxResources/{commodityCode}/exist").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ExistLxResourcesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ExistLxResourcesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetAclAuthInfo  GetAclAuthInfoRequest
+     * @return GetAclAuthInfoResponse
+     */
+    @Override
+    public CompletableFuture<GetAclAuthInfoResponse> getAclAuthInfo(GetAclAuthInfoRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetAclAuthInfo").setMethod(HttpMethod.POST).setPathRegex("/api/v1/projects/{projectName}/auth").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAclAuthInfoResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAclAuthInfoResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetAutoClusterEstimatedUtility  GetAutoClusterEstimatedUtilityRequest
+     * @return GetAutoClusterEstimatedUtilityResponse
+     */
+    @Override
+    public CompletableFuture<GetAutoClusterEstimatedUtilityResponse> getAutoClusterEstimatedUtility(GetAutoClusterEstimatedUtilityRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetAutoClusterEstimatedUtility").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/autoCluster/estimatedUtility").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAutoClusterEstimatedUtilityResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAutoClusterEstimatedUtilityResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetAutoClusterEstimatedUtilityByProject  GetAutoClusterEstimatedUtilityByProjectRequest
+     * @return GetAutoClusterEstimatedUtilityByProjectResponse
+     */
+    @Override
+    public CompletableFuture<GetAutoClusterEstimatedUtilityByProjectResponse> getAutoClusterEstimatedUtilityByProject(GetAutoClusterEstimatedUtilityByProjectRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetAutoClusterEstimatedUtilityByProject").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/{project}/autoCluster/estimatedUtility").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAutoClusterEstimatedUtilityByProjectResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAutoClusterEstimatedUtilityByProjectResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetAutoClusterInfo  GetAutoClusterInfoRequest
+     * @return GetAutoClusterInfoResponse
+     */
+    @Override
+    public CompletableFuture<GetAutoClusterInfoResponse> getAutoClusterInfo(GetAutoClusterInfoRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetAutoClusterInfo").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/{project}/tables/{table}/autoCluster/info").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAutoClusterInfoResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAutoClusterInfoResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetAutoClusterSuggestion  GetAutoClusterSuggestionRequest
+     * @return GetAutoClusterSuggestionResponse
+     */
+    @Override
+    public CompletableFuture<GetAutoClusterSuggestionResponse> getAutoClusterSuggestion(GetAutoClusterSuggestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetAutoClusterSuggestion").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/{project}/tables/{table}/autoCluster/suggestion").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAutoClusterSuggestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAutoClusterSuggestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetAutoClusterUtility  GetAutoClusterUtilityRequest
+     * @return GetAutoClusterUtilityResponse
+     */
+    @Override
+    public CompletableFuture<GetAutoClusterUtilityResponse> getAutoClusterUtility(GetAutoClusterUtilityRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetAutoClusterUtility").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/autoCluster/utility").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAutoClusterUtilityResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAutoClusterUtilityResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetAutoClusterUtilityByProject  GetAutoClusterUtilityByProjectRequest
+     * @return GetAutoClusterUtilityByProjectResponse
+     */
+    @Override
+    public CompletableFuture<GetAutoClusterUtilityByProjectResponse> getAutoClusterUtilityByProject(GetAutoClusterUtilityByProjectRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetAutoClusterUtilityByProject").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/{project}/autoCluster/utility").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAutoClusterUtilityByProjectResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAutoClusterUtilityByProjectResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetAutoMvDetail  GetAutoMvDetailRequest
+     * @return GetAutoMvDetailResponse
+     */
+    @Override
+    public CompletableFuture<GetAutoMvDetailResponse> getAutoMvDetail(GetAutoMvDetailRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetAutoMvDetail").setMethod(HttpMethod.GET).setPathRegex("/api/v2/projects/{project}/autoMv/{name}/detail").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAutoMvDetailResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAutoMvDetailResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetAutoMvUtility  GetAutoMvUtilityRequest
+     * @return GetAutoMvUtilityResponse
+     */
+    @Override
+    public CompletableFuture<GetAutoMvUtilityResponse> getAutoMvUtility(GetAutoMvUtilityRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetAutoMvUtility").setMethod(HttpMethod.GET).setPathRegex("/api/v2/projects/autoMv/utility").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAutoMvUtilityResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAutoMvUtilityResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetAutoMvUtilityByProject  GetAutoMvUtilityByProjectRequest
+     * @return GetAutoMvUtilityByProjectResponse
+     */
+    @Override
+    public CompletableFuture<GetAutoMvUtilityByProjectResponse> getAutoMvUtilityByProject(GetAutoMvUtilityByProjectRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetAutoMvUtilityByProject").setMethod(HttpMethod.GET).setPathRegex("/api/v2/projects/{project}/autoMv/utility").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAutoMvUtilityByProjectResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAutoMvUtilityByProjectResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetAutoMvUtilityTrend  GetAutoMvUtilityTrendRequest
+     * @return GetAutoMvUtilityTrendResponse
+     */
+    @Override
+    public CompletableFuture<GetAutoMvUtilityTrendResponse> getAutoMvUtilityTrend(GetAutoMvUtilityTrendRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetAutoMvUtilityTrend").setMethod(HttpMethod.GET).setPathRegex("/api/v2/projects/autoMv/trend").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAutoMvUtilityTrendResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAutoMvUtilityTrendResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetAutoMvUtilityTrendByProject  GetAutoMvUtilityTrendByProjectRequest
+     * @return GetAutoMvUtilityTrendByProjectResponse
+     */
+    @Override
+    public CompletableFuture<GetAutoMvUtilityTrendByProjectResponse> getAutoMvUtilityTrendByProject(GetAutoMvUtilityTrendByProjectRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetAutoMvUtilityTrendByProject").setMethod(HttpMethod.GET).setPathRegex("/api/v2/projects/{project}/autoMv/trend").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAutoMvUtilityTrendByProjectResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAutoMvUtilityTrendByProjectResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of GetComputeEffectivePlan  GetComputeEffectivePlanRequest
      * @return GetComputeEffectivePlanResponse
      */
@@ -599,6 +1220,186 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of GetCrossRegionReplicationTrends  GetCrossRegionReplicationTrendsRequest
+     * @return GetCrossRegionReplicationTrendsResponse
+     */
+    @Override
+    public CompletableFuture<GetCrossRegionReplicationTrendsResponse> getCrossRegionReplicationTrends(GetCrossRegionReplicationTrendsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetCrossRegionReplicationTrends").setMethod(HttpMethod.GET).setPathRegex("/api/v1/crossRegionReplications/{projectName}/repTrends").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetCrossRegionReplicationTrendsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetCrossRegionReplicationTrendsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetEcsQuotaUsage  GetEcsQuotaUsageRequest
+     * @return GetEcsQuotaUsageResponse
+     */
+    @Override
+    public CompletableFuture<GetEcsQuotaUsageResponse> getEcsQuotaUsage(GetEcsQuotaUsageRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetEcsQuotaUsage").setMethod(HttpMethod.GET).setPathRegex("/api/v1/quotas/ecs/{nickname}/usage").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetEcsQuotaUsageResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetEcsQuotaUsageResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetEffectivePlan  GetEffectivePlanRequest
+     * @return GetEffectivePlanResponse
+     */
+    @Override
+    public CompletableFuture<GetEffectivePlanResponse> getEffectivePlan(GetEffectivePlanRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetEffectivePlan").setMethod(HttpMethod.GET).setPathRegex("/api/v1/quotas/{nickname}/effectivePlan/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetEffectivePlanResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetEffectivePlanResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetExistUserResourceRegion  GetExistUserResourceRegionRequest
+     * @return GetExistUserResourceRegionResponse
+     */
+    @Override
+    public CompletableFuture<GetExistUserResourceRegionResponse> getExistUserResourceRegion(GetExistUserResourceRegionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetExistUserResourceRegion").setMethod(HttpMethod.GET).setPathRegex("/api/v1/userResources/regions").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetExistUserResourceRegionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetExistUserResourceRegionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetFunctionInfo  GetFunctionInfoRequest
+     * @return GetFunctionInfoResponse
+     */
+    @Override
+    public CompletableFuture<GetFunctionInfoResponse> getFunctionInfo(GetFunctionInfoRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetFunctionInfo").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/{projectName}/functions/{functionName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetFunctionInfoResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetFunctionInfoResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetIfSupportMultiAz  GetIfSupportMultiAzRequest
+     * @return GetIfSupportMultiAzResponse
+     */
+    @Override
+    public CompletableFuture<GetIfSupportMultiAzResponse> getIfSupportMultiAz(GetIfSupportMultiAzRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetIfSupportMultiAz").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/multiAz/support").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetIfSupportMultiAzResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetIfSupportMultiAzResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetImage  GetImageRequest
+     * @return GetImageResponse
+     */
+    @Override
+    public CompletableFuture<GetImageResponse> getImage(GetImageRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetImage").setMethod(HttpMethod.GET).setPathRegex("/api/v1/images/{name}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetImageResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetImageResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetJobAnalyzeQuotaDistribution  GetJobAnalyzeQuotaDistributionRequest
+     * @return GetJobAnalyzeQuotaDistributionResponse
+     */
+    @Override
+    public CompletableFuture<GetJobAnalyzeQuotaDistributionResponse> getJobAnalyzeQuotaDistribution(GetJobAnalyzeQuotaDistributionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetJobAnalyzeQuotaDistribution").setMethod(HttpMethod.GET).setPathRegex("/api/v1/jobs/analyze/quota/distribution").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetJobAnalyzeQuotaDistributionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetJobAnalyzeQuotaDistributionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetJobAnalyzeQuotaUsage  GetJobAnalyzeQuotaUsageRequest
+     * @return GetJobAnalyzeQuotaUsageResponse
+     */
+    @Override
+    public CompletableFuture<GetJobAnalyzeQuotaUsageResponse> getJobAnalyzeQuotaUsage(GetJobAnalyzeQuotaUsageRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetJobAnalyzeQuotaUsage").setMethod(HttpMethod.GET).setPathRegex("/api/v1/jobs/analyze/quota/usage").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetJobAnalyzeQuotaUsageResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetJobAnalyzeQuotaUsageResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetJobCount  GetJobCountRequest
+     * @return GetJobCountResponse
+     */
+    @Override
+    public CompletableFuture<GetJobCountResponse> getJobCount(GetJobCountRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetJobCount").setMethod(HttpMethod.GET).setPathRegex("/api/v1/jobs/count").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetJobCountResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetJobCountResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of GetJobInfo  GetJobInfoRequest
      * @return GetJobInfoResponse
      */
@@ -617,6 +1418,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of GetJobLogView  GetJobLogViewRequest
+     * @return GetJobLogViewResponse
+     */
+    @Override
+    public CompletableFuture<GetJobLogViewResponse> getJobLogView(GetJobLogViewRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetJobLogView").setMethod(HttpMethod.GET).setPathRegex("/api/v1/jobs/{instanceId}/logView").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetJobLogViewResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetJobLogViewResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of GetJobResourceUsage  GetJobResourceUsageRequest
      * @return GetJobResourceUsageResponse
      */
@@ -629,6 +1448,46 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GetJobResourceUsageResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetJobSummaryByPreCompute  GetJobSummaryByPreComputeRequest
+     * @return GetJobSummaryByPreComputeResponse
+     */
+    @Override
+    public CompletableFuture<GetJobSummaryByPreComputeResponse> getJobSummaryByPreCompute(GetJobSummaryByPreComputeRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetJobSummaryByPreCompute").setMethod(HttpMethod.POST).setPathRegex("/api/v1/jobs/summarizeByPreCompute").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetJobSummaryByPreComputeResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetJobSummaryByPreComputeResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and pricing of exclusive resource groups and elastic reserved compute resources for data transfer &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>.</p>
+     * 
+     * @param request the request parameters of GetLivyServer  GetLivyServerRequest
+     * @return GetLivyServerResponse
+     */
+    @Override
+    public CompletableFuture<GetLivyServerResponse> getLivyServer(GetLivyServerRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetLivyServer").setMethod(HttpMethod.GET).setPathRegex("/api/v1/livyserver/{livyServerName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetLivyServerResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetLivyServerResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -664,6 +1523,78 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GetLogviewDownloadUrlResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetMaterializedView  GetMaterializedViewRequest
+     * @return GetMaterializedViewResponse
+     */
+    @Override
+    public CompletableFuture<GetMaterializedViewResponse> getMaterializedView(GetMaterializedViewRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetMaterializedView").setMethod(HttpMethod.GET).setPathRegex("/api/v2/projects/{projectName}/materializedViews/{name}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetMaterializedViewResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetMaterializedViewResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetMaterializedViewsUtility  GetMaterializedViewsUtilityRequest
+     * @return GetMaterializedViewsUtilityResponse
+     */
+    @Override
+    public CompletableFuture<GetMaterializedViewsUtilityResponse> getMaterializedViewsUtility(GetMaterializedViewsUtilityRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetMaterializedViewsUtility").setMethod(HttpMethod.GET).setPathRegex("/api/v2/projects/materializedViewsUtility").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetMaterializedViewsUtilityResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetMaterializedViewsUtilityResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetMaterializedViewsUtilityByProject  GetMaterializedViewsUtilityByProjectRequest
+     * @return GetMaterializedViewsUtilityByProjectResponse
+     */
+    @Override
+    public CompletableFuture<GetMaterializedViewsUtilityByProjectResponse> getMaterializedViewsUtilityByProject(GetMaterializedViewsUtilityByProjectRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetMaterializedViewsUtilityByProject").setMethod(HttpMethod.GET).setPathRegex("/api/v2/projects/{projectName}/materializedViewsUtility").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetMaterializedViewsUtilityByProjectResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetMaterializedViewsUtilityByProjectResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetMetric  GetMetricRequest
+     * @return GetMetricResponse
+     */
+    @Override
+    public CompletableFuture<GetMetricResponse> getMetric(GetMetricRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetMetric").setMethod(HttpMethod.GET).setPathRegex("/api/v1/observations/metric/{category}/{metric}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetMetricResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetMetricResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -870,6 +1801,78 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of GetMvRecommendation  GetMvRecommendationRequest
+     * @return GetMvRecommendationResponse
+     */
+    @Override
+    public CompletableFuture<GetMvRecommendationResponse> getMvRecommendation(GetMvRecommendationRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetMvRecommendation").setMethod(HttpMethod.GET).setPathRegex("/api/v2/mvRecommendations/{id}/projects").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetMvRecommendationResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetMvRecommendationResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetMvRecommendationsUtility  GetMvRecommendationsUtilityRequest
+     * @return GetMvRecommendationsUtilityResponse
+     */
+    @Override
+    public CompletableFuture<GetMvRecommendationsUtilityResponse> getMvRecommendationsUtility(GetMvRecommendationsUtilityRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetMvRecommendationsUtility").setMethod(HttpMethod.GET).setPathRegex("/api/v2/projects/mvRecommendationsUtility").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetMvRecommendationsUtilityResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetMvRecommendationsUtilityResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetMvRecommendationsUtilityByProject  GetMvRecommendationsUtilityByProjectRequest
+     * @return GetMvRecommendationsUtilityByProjectResponse
+     */
+    @Override
+    public CompletableFuture<GetMvRecommendationsUtilityByProjectResponse> getMvRecommendationsUtilityByProject(GetMvRecommendationsUtilityByProjectRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetMvRecommendationsUtilityByProject").setMethod(HttpMethod.GET).setPathRegex("/api/v2/projects/{projectName}/mvRecommendationsUtility").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetMvRecommendationsUtilityByProjectResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetMvRecommendationsUtilityByProjectResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetNetworkLink  GetNetworkLinkRequest
+     * @return GetNetworkLinkResponse
+     */
+    @Override
+    public CompletableFuture<GetNetworkLinkResponse> getNetworkLink(GetNetworkLinkRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetNetworkLink").setMethod(HttpMethod.GET).setPathRegex("/api/v1/tenants/networklinks/{networkLinkName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetNetworkLinkResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetNetworkLinkResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of GetPackage  GetPackageRequest
      * @return GetPackageResponse
      */
@@ -882,6 +1885,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GetPackageResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetPeriodicTask  GetPeriodicTaskRequest
+     * @return GetPeriodicTaskResponse
+     */
+    @Override
+    public CompletableFuture<GetPeriodicTaskResponse> getPeriodicTask(GetPeriodicTaskRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetPeriodicTask").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/{project}/periodicTasks/{name}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetPeriodicTaskResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetPeriodicTaskResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -960,6 +1981,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of GetQuotaRoutingRule  GetQuotaRoutingRuleRequest
+     * @return GetQuotaRoutingRuleResponse
+     */
+    @Override
+    public CompletableFuture<GetQuotaRoutingRuleResponse> getQuotaRoutingRule(GetQuotaRoutingRuleRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetQuotaRoutingRule").setMethod(HttpMethod.GET).setPathRegex("/api/v1/quotaRoutingRules/{ruleName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetQuotaRoutingRuleResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetQuotaRoutingRuleResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of GetQuotaSchedule  GetQuotaScheduleRequest
      * @return GetQuotaScheduleResponse
      */
@@ -990,6 +2029,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GetQuotaUsageResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetResourceInfo  GetResourceInfoRequest
+     * @return GetResourceInfoResponse
+     */
+    @Override
+    public CompletableFuture<GetResourceInfoResponse> getResourceInfo(GetResourceInfoRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetResourceInfo").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/{projectName}/resources/{resourceName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetResourceInfoResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetResourceInfoResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1068,6 +2125,28 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission Service before you call this API operation.</p>
+     * 
+     * @param request the request parameters of GetSparkSession  GetSparkSessionRequest
+     * @return GetSparkSessionResponse
+     */
+    @Override
+    public CompletableFuture<GetSparkSessionResponse> getSparkSession(GetSparkSessionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetSparkSession").setMethod(HttpMethod.GET).setPathRegex("/api/v1/livyserver/sparksessions/{ticketId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetSparkSessionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetSparkSessionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of GetSpeed  GetSpeedRequest
      * @return GetSpeedResponse
      */
@@ -1122,6 +2201,132 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of GetStorageSuggestion  GetStorageSuggestionRequest
+     * @return GetStorageSuggestionResponse
+     */
+    @Override
+    public CompletableFuture<GetStorageSuggestionResponse> getStorageSuggestion(GetStorageSuggestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetStorageSuggestion").setMethod(HttpMethod.GET).setPathRegex("/api/v1/observations/analysis/storage/cost/info").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetStorageSuggestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetStorageSuggestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetStorageSuggestionByProject  GetStorageSuggestionByProjectRequest
+     * @return GetStorageSuggestionByProjectResponse
+     */
+    @Override
+    public CompletableFuture<GetStorageSuggestionByProjectResponse> getStorageSuggestionByProject(GetStorageSuggestionByProjectRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetStorageSuggestionByProject").setMethod(HttpMethod.GET).setPathRegex("/api/v1/observations/analysis/storage/cost/{project}/info").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetStorageSuggestionByProjectResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetStorageSuggestionByProjectResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetStorageSuggestionDownloadUrl  GetStorageSuggestionDownloadUrlRequest
+     * @return GetStorageSuggestionDownloadUrlResponse
+     */
+    @Override
+    public CompletableFuture<GetStorageSuggestionDownloadUrlResponse> getStorageSuggestionDownloadUrl(GetStorageSuggestionDownloadUrlRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetStorageSuggestionDownloadUrl").setMethod(HttpMethod.GET).setPathRegex("/api/v1/observations/analysis/storage/cost/{project}/downloadUrl").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetStorageSuggestionDownloadUrlResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetStorageSuggestionDownloadUrlResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetStorageSuggestionEstimateInfo  GetStorageSuggestionEstimateInfoRequest
+     * @return GetStorageSuggestionEstimateInfoResponse
+     */
+    @Override
+    public CompletableFuture<GetStorageSuggestionEstimateInfoResponse> getStorageSuggestionEstimateInfo(GetStorageSuggestionEstimateInfoRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetStorageSuggestionEstimateInfo").setMethod(HttpMethod.GET).setPathRegex("/api/v1/observations/analysis/storage/cost/{project}/estimateInfo").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetStorageSuggestionEstimateInfoResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetStorageSuggestionEstimateInfoResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetStorageSuggestionEstimateSummary  GetStorageSuggestionEstimateSummaryRequest
+     * @return GetStorageSuggestionEstimateSummaryResponse
+     */
+    @Override
+    public CompletableFuture<GetStorageSuggestionEstimateSummaryResponse> getStorageSuggestionEstimateSummary(GetStorageSuggestionEstimateSummaryRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetStorageSuggestionEstimateSummary").setMethod(HttpMethod.GET).setPathRegex("/api/v1/observations/analysis/storage/cost/{project}/estimateSummary").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetStorageSuggestionEstimateSummaryResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetStorageSuggestionEstimateSummaryResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetStorageSuggestionSummary  GetStorageSuggestionSummaryRequest
+     * @return GetStorageSuggestionSummaryResponse
+     */
+    @Override
+    public CompletableFuture<GetStorageSuggestionSummaryResponse> getStorageSuggestionSummary(GetStorageSuggestionSummaryRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetStorageSuggestionSummary").setMethod(HttpMethod.GET).setPathRegex("/api/v1/observations/analysis/storage/cost/summary").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetStorageSuggestionSummaryResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetStorageSuggestionSummaryResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetStorageSuggestionSummaryByProject  GetStorageSuggestionSummaryByProjectRequest
+     * @return GetStorageSuggestionSummaryByProjectResponse
+     */
+    @Override
+    public CompletableFuture<GetStorageSuggestionSummaryByProjectResponse> getStorageSuggestionSummaryByProject(GetStorageSuggestionSummaryByProjectRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetStorageSuggestionSummaryByProject").setMethod(HttpMethod.GET).setPathRegex("/api/v1/observations/analysis/storage/cost/{project}/summary").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetStorageSuggestionSummaryByProjectResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetStorageSuggestionSummaryByProjectResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of GetStorageSummaryCompared  GetStorageSummaryComparedRequest
      * @return GetStorageSummaryComparedResponse
      */
@@ -1158,6 +2363,78 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of GetTenant  GetTenantRequest
+     * @return GetTenantResponse
+     */
+    @Override
+    public CompletableFuture<GetTenantResponse> getTenant(GetTenantRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetTenant").setMethod(HttpMethod.GET).setPathRegex("/api/v1/tenants").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetTenantResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetTenantResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetTenantRolePolicy  GetTenantRolePolicyRequest
+     * @return GetTenantRolePolicyResponse
+     */
+    @Override
+    public CompletableFuture<GetTenantRolePolicyResponse> getTenantRolePolicy(GetTenantRolePolicyRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetTenantRolePolicy").setMethod(HttpMethod.GET).setPathRegex("/api/v1/tenants/roles/{roleName}/policy").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetTenantRolePolicyResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetTenantRolePolicyResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetTenantSetting  GetTenantSettingRequest
+     * @return GetTenantSettingResponse
+     */
+    @Override
+    public CompletableFuture<GetTenantSettingResponse> getTenantSetting(GetTenantSettingRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetTenantSetting").setMethod(HttpMethod.GET).setPathRegex("/api/v1/tenants/settings").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetTenantSettingResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetTenantSettingResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetTenantUser  GetTenantUserRequest
+     * @return GetTenantUserResponse
+     */
+    @Override
+    public CompletableFuture<GetTenantUserResponse> getTenantUser(GetTenantUserRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetTenantUser").setMethod(HttpMethod.GET).setPathRegex("/api/v1/tenants/user").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetTenantUserResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetTenantUserResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of GetTrustedProjects  GetTrustedProjectsRequest
      * @return GetTrustedProjectsResponse
      */
@@ -1170,6 +2447,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GetTrustedProjectsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetUserInfoByProject  GetUserInfoByProjectRequest
+     * @return GetUserInfoByProjectResponse
+     */
+    @Override
+    public CompletableFuture<GetUserInfoByProjectResponse> getUserInfoByProject(GetUserInfoByProjectRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetUserInfoByProject").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/{projectName}/usersInfo/{userId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetUserInfoByProjectResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetUserInfoByProjectResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1200,6 +2495,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of ListAllTenantRoles  ListAllTenantRolesRequest
+     * @return ListAllTenantRolesResponse
+     */
+    @Override
+    public CompletableFuture<ListAllTenantRolesResponse> listAllTenantRoles(ListAllTenantRolesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListAllTenantRoles").setMethod(HttpMethod.GET).setPathRegex("/api/v1/tenants/roles").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListAllTenantRolesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListAllTenantRolesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of ListArtifacts  ListArtifactsRequest
      * @return ListArtifactsResponse
      */
@@ -1212,6 +2525,186 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ListArtifactsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListAutoClusterInfo  ListAutoClusterInfoRequest
+     * @return ListAutoClusterInfoResponse
+     */
+    @Override
+    public CompletableFuture<ListAutoClusterInfoResponse> listAutoClusterInfo(ListAutoClusterInfoRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListAutoClusterInfo").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/autoCluster/info").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListAutoClusterInfoResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListAutoClusterInfoResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListAutoClusterInfoByProject  ListAutoClusterInfoByProjectRequest
+     * @return ListAutoClusterInfoByProjectResponse
+     */
+    @Override
+    public CompletableFuture<ListAutoClusterInfoByProjectResponse> listAutoClusterInfoByProject(ListAutoClusterInfoByProjectRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListAutoClusterInfoByProject").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/{project}/autoCluster/info").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListAutoClusterInfoByProjectResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListAutoClusterInfoByProjectResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListAutoClusterJobInfo  ListAutoClusterJobInfoRequest
+     * @return ListAutoClusterJobInfoResponse
+     */
+    @Override
+    public CompletableFuture<ListAutoClusterJobInfoResponse> listAutoClusterJobInfo(ListAutoClusterJobInfoRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListAutoClusterJobInfo").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/{project}/tables/{table}/autoCluster/jobInfo").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListAutoClusterJobInfoResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListAutoClusterJobInfoResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListAutoClusterSuggestion  ListAutoClusterSuggestionRequest
+     * @return ListAutoClusterSuggestionResponse
+     */
+    @Override
+    public CompletableFuture<ListAutoClusterSuggestionResponse> listAutoClusterSuggestion(ListAutoClusterSuggestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListAutoClusterSuggestion").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/autoCluster/suggestion").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListAutoClusterSuggestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListAutoClusterSuggestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListAutoClusterSuggestionByProject  ListAutoClusterSuggestionByProjectRequest
+     * @return ListAutoClusterSuggestionByProjectResponse
+     */
+    @Override
+    public CompletableFuture<ListAutoClusterSuggestionByProjectResponse> listAutoClusterSuggestionByProject(ListAutoClusterSuggestionByProjectRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListAutoClusterSuggestionByProject").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/{project}/autoCluster/suggestion").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListAutoClusterSuggestionByProjectResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListAutoClusterSuggestionByProjectResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListAutoClusterSuggestionJobInfo  ListAutoClusterSuggestionJobInfoRequest
+     * @return ListAutoClusterSuggestionJobInfoResponse
+     */
+    @Override
+    public CompletableFuture<ListAutoClusterSuggestionJobInfoResponse> listAutoClusterSuggestionJobInfo(ListAutoClusterSuggestionJobInfoRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListAutoClusterSuggestionJobInfo").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/{project}/tables/{table}/autoCluster/suggestion/jobInfo").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListAutoClusterSuggestionJobInfoResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListAutoClusterSuggestionJobInfoResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListAutoMv  ListAutoMvRequest
+     * @return ListAutoMvResponse
+     */
+    @Override
+    public CompletableFuture<ListAutoMvResponse> listAutoMv(ListAutoMvRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListAutoMv").setMethod(HttpMethod.GET).setPathRegex("/api/v2/projects/autoMv/info").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListAutoMvResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListAutoMvResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListAutoMvByProject  ListAutoMvByProjectRequest
+     * @return ListAutoMvByProjectResponse
+     */
+    @Override
+    public CompletableFuture<ListAutoMvByProjectResponse> listAutoMvByProject(ListAutoMvByProjectRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListAutoMvByProject").setMethod(HttpMethod.GET).setPathRegex("/api/v2/projects/{project}/autoMv/info").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListAutoMvByProjectResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListAutoMvByProjectResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListAutoMvProjects  ListAutoMvProjectsRequest
+     * @return ListAutoMvProjectsResponse
+     */
+    @Override
+    public CompletableFuture<ListAutoMvProjectsResponse> listAutoMvProjects(ListAutoMvProjectsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListAutoMvProjects").setMethod(HttpMethod.GET).setPathRegex("/api/v2/projects/autoMv/properties").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListAutoMvProjectsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListAutoMvProjectsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListAvailableReplicationRegions  ListAvailableReplicationRegionsRequest
+     * @return ListAvailableReplicationRegionsResponse
+     */
+    @Override
+    public CompletableFuture<ListAvailableReplicationRegionsResponse> listAvailableReplicationRegions(ListAvailableReplicationRegionsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListAvailableReplicationRegions").setMethod(HttpMethod.GET).setPathRegex("/api/v1/crossRegionReplications/{projectName}/availableReplicationRegions").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListAvailableReplicationRegionsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListAvailableReplicationRegionsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1293,6 +2786,42 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of ListCrossRegionReplications  ListCrossRegionReplicationsRequest
+     * @return ListCrossRegionReplicationsResponse
+     */
+    @Override
+    public CompletableFuture<ListCrossRegionReplicationsResponse> listCrossRegionReplications(ListCrossRegionReplicationsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListCrossRegionReplications").setMethod(HttpMethod.GET).setPathRegex("/api/v1/crossRegionReplications").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListCrossRegionReplicationsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListCrossRegionReplicationsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListEndpointByRegion  ListEndpointByRegionRequest
+     * @return ListEndpointByRegionResponse
+     */
+    @Override
+    public CompletableFuture<ListEndpointByRegionResponse> listEndpointByRegion(ListEndpointByRegionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListEndpointByRegion").setMethod(HttpMethod.GET).setPathRegex("/api/v1/endpoints").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListEndpointByRegionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListEndpointByRegionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of ListFunctions  ListFunctionsRequest
      * @return ListFunctionsResponse
      */
@@ -1305,6 +2834,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ListFunctionsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListImages  ListImagesRequest
+     * @return ListImagesResponse
+     */
+    @Override
+    public CompletableFuture<ListImagesResponse> listImages(ListImagesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListImages").setMethod(HttpMethod.GET).setPathRegex("/api/v1/images").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListImagesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListImagesResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1380,6 +2927,60 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ListJobSnapshotInfosResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListLivyServer  ListLivyServerRequest
+     * @return ListLivyServerResponse
+     */
+    @Override
+    public CompletableFuture<ListLivyServerResponse> listLivyServer(ListLivyServerRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListLivyServer").setMethod(HttpMethod.GET).setPathRegex("/api/v1/livyserver").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListLivyServerResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListLivyServerResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListMaterializedViewJobInfo  ListMaterializedViewJobInfoRequest
+     * @return ListMaterializedViewJobInfoResponse
+     */
+    @Override
+    public CompletableFuture<ListMaterializedViewJobInfoResponse> listMaterializedViewJobInfo(ListMaterializedViewJobInfoRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListMaterializedViewJobInfo").setMethod(HttpMethod.GET).setPathRegex("/api/v2/projects/{projectName}/materializedViews/{name}/jobs").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListMaterializedViewJobInfoResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListMaterializedViewJobInfoResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListMaterializedViews  ListMaterializedViewsRequest
+     * @return ListMaterializedViewsResponse
+     */
+    @Override
+    public CompletableFuture<ListMaterializedViewsResponse> listMaterializedViews(ListMaterializedViewsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListMaterializedViews").setMethod(HttpMethod.GET).setPathRegex("/api/v2/projects/{projectName}/materializedViews").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListMaterializedViewsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListMaterializedViewsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1575,6 +3176,114 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of ListMvRecommendationJobInfo  ListMvRecommendationJobInfoRequest
+     * @return ListMvRecommendationJobInfoResponse
+     */
+    @Override
+    public CompletableFuture<ListMvRecommendationJobInfoResponse> listMvRecommendationJobInfo(ListMvRecommendationJobInfoRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListMvRecommendationJobInfo").setMethod(HttpMethod.GET).setPathRegex("/api/v2/projects/{projectName}/mvRecommendations/{id}/jobs").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListMvRecommendationJobInfoResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListMvRecommendationJobInfoResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListMvRecommendations  ListMvRecommendationsRequest
+     * @return ListMvRecommendationsResponse
+     */
+    @Override
+    public CompletableFuture<ListMvRecommendationsResponse> listMvRecommendations(ListMvRecommendationsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListMvRecommendations").setMethod(HttpMethod.GET).setPathRegex("/api/v2/mvRecommendations/projects").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListMvRecommendationsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListMvRecommendationsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListMvRecommendationsByProject  ListMvRecommendationsByProjectRequest
+     * @return ListMvRecommendationsByProjectResponse
+     */
+    @Override
+    public CompletableFuture<ListMvRecommendationsByProjectResponse> listMvRecommendationsByProject(ListMvRecommendationsByProjectRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListMvRecommendationsByProject").setMethod(HttpMethod.GET).setPathRegex("/api/v2/mvRecommendations/projects/{projectName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListMvRecommendationsByProjectResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListMvRecommendationsByProjectResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListMyFocusResource  ListMyFocusResourceRequest
+     * @return ListMyFocusResourceResponse
+     */
+    @Override
+    public CompletableFuture<ListMyFocusResourceResponse> listMyFocusResource(ListMyFocusResourceRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListMyFocusResource").setMethod(HttpMethod.GET).setPathRegex("/api/v1/myFocusResource").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListMyFocusResourceResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListMyFocusResourceResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListNetworkLinks  ListNetworkLinksRequest
+     * @return ListNetworkLinksResponse
+     */
+    @Override
+    public CompletableFuture<ListNetworkLinksResponse> listNetworkLinks(ListNetworkLinksRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListNetworkLinks").setMethod(HttpMethod.GET).setPathRegex("/api/v1/tenants/networklinks").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListNetworkLinksResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListNetworkLinksResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListOutboundInternetAddress  ListOutboundInternetAddressRequest
+     * @return ListOutboundInternetAddressResponse
+     */
+    @Override
+    public CompletableFuture<ListOutboundInternetAddressResponse> listOutboundInternetAddress(ListOutboundInternetAddressRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListOutboundInternetAddress").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/{projectName}/outboundInternetAddress").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListOutboundInternetAddressResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListOutboundInternetAddressResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of ListPackages  ListPackagesRequest
      * @return ListPackagesResponse
      */
@@ -1587,6 +3296,60 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ListPackagesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListPeriodicTaskJobs  ListPeriodicTaskJobsRequest
+     * @return ListPeriodicTaskJobsResponse
+     */
+    @Override
+    public CompletableFuture<ListPeriodicTaskJobsResponse> listPeriodicTaskJobs(ListPeriodicTaskJobsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListPeriodicTaskJobs").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/{project}/periodicTasks/{name}/jobs").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListPeriodicTaskJobsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListPeriodicTaskJobsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListPeriodicTasks  ListPeriodicTasksRequest
+     * @return ListPeriodicTasksResponse
+     */
+    @Override
+    public CompletableFuture<ListPeriodicTasksResponse> listPeriodicTasks(ListPeriodicTasksRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListPeriodicTasks").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/{project}/periodicTasks").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListPeriodicTasksResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListPeriodicTasksResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListProjectMvRecommendations  ListProjectMvRecommendationsRequest
+     * @return ListProjectMvRecommendationsResponse
+     */
+    @Override
+    public CompletableFuture<ListProjectMvRecommendationsResponse> listProjectMvRecommendations(ListProjectMvRecommendationsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListProjectMvRecommendations").setMethod(HttpMethod.GET).setPathRegex("/api/v2/projects/{projectName}/mvRecommendations").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListProjectMvRecommendationsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListProjectMvRecommendationsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1629,6 +3392,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of ListQuotaRoutingRules  ListQuotaRoutingRulesRequest
+     * @return ListQuotaRoutingRulesResponse
+     */
+    @Override
+    public CompletableFuture<ListQuotaRoutingRulesResponse> listQuotaRoutingRules(ListQuotaRoutingRulesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListQuotaRoutingRules").setMethod(HttpMethod.GET).setPathRegex("/api/v1/quotaRoutingRules").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListQuotaRoutingRulesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListQuotaRoutingRulesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of ListQuotas  ListQuotasRequest
      * @return ListQuotasResponse
      */
@@ -1665,6 +3446,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of ListResourcePackage  ListResourcePackageRequest
+     * @return ListResourcePackageResponse
+     */
+    @Override
+    public CompletableFuture<ListResourcePackageResponse> listResourcePackage(ListResourcePackageRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListResourcePackage").setMethod(HttpMethod.GET).setPathRegex("/api/v1/resourcePackages/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListResourcePackageResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListResourcePackageResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of ListResources  ListResourcesRequest
      * @return ListResourcesResponse
      */
@@ -1695,6 +3494,42 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ListRolesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListSchemas  ListSchemasRequest
+     * @return ListSchemasResponse
+     */
+    @Override
+    public CompletableFuture<ListSchemasResponse> listSchemas(ListSchemasRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListSchemas").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/{projectName}/schemas").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListSchemasResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListSchemasResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListSimilarJobInfos  ListSimilarJobInfosRequest
+     * @return ListSimilarJobInfosResponse
+     */
+    @Override
+    public CompletableFuture<ListSimilarJobInfosResponse> listSimilarJobInfos(ListSimilarJobInfosRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListSimilarJobInfos").setMethod(HttpMethod.GET).setPathRegex("/api/v1/jobs/similarJobs").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListSimilarJobInfosResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListSimilarJobInfosResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1755,6 +3590,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of ListTablePartitions  ListTablePartitionsRequest
+     * @return ListTablePartitionsResponse
+     */
+    @Override
+    public CompletableFuture<ListTablePartitionsResponse> listTablePartitions(ListTablePartitionsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListTablePartitions").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/{projectName}/tables/{tableName}/partitions").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListTablePartitionsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListTablePartitionsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of ListTables  ListTablesRequest
      * @return ListTablesResponse
      */
@@ -1767,6 +3620,96 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ListTablesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListTagResources  ListTagResourcesRequest
+     * @return ListTagResourcesResponse
+     */
+    @Override
+    public CompletableFuture<ListTagResourcesResponse> listTagResources(ListTagResourcesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListTagResources").setMethod(HttpMethod.GET).setPathRegex("/tags").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListTagResourcesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListTagResourcesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListTenantObjectBindingsByAsync  ListTenantObjectBindingsByAsyncRequest
+     * @return ListTenantObjectBindingsByAsyncResponse
+     */
+    @Override
+    public CompletableFuture<ListTenantObjectBindingsByAsyncResponse> listTenantObjectBindingsByAsync(ListTenantObjectBindingsByAsyncRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListTenantObjectBindingsByAsync").setMethod(HttpMethod.GET).setPathRegex("/api/v1/tenants/objectBindingsByAsync").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListTenantObjectBindingsByAsyncResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListTenantObjectBindingsByAsyncResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListTenantUsers  ListTenantUsersRequest
+     * @return ListTenantUsersResponse
+     */
+    @Override
+    public CompletableFuture<ListTenantUsersResponse> listTenantUsers(ListTenantUsersRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListTenantUsers").setMethod(HttpMethod.GET).setPathRegex("/api/v1/tenants/users").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListTenantUsersResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListTenantUsersResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListTopJobInfo  ListTopJobInfoRequest
+     * @return ListTopJobInfoResponse
+     */
+    @Override
+    public CompletableFuture<ListTopJobInfoResponse> listTopJobInfo(ListTopJobInfoRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListTopJobInfo").setMethod(HttpMethod.GET).setPathRegex("/api/v1/observations/analysis/job/{metric}/topN").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListTopJobInfoResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListTopJobInfoResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListUserResource  ListUserResourceRequest
+     * @return ListUserResourceResponse
+     */
+    @Override
+    public CompletableFuture<ListUserResourceResponse> listUserResource(ListUserResourceRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListUserResource").setMethod(HttpMethod.GET).setPathRegex("/api/v1/userResources/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListUserResourceResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListUserResourceResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1809,6 +3752,117 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of ListUsersInfoByProject  ListUsersInfoByProjectRequest
+     * @return ListUsersInfoByProjectResponse
+     */
+    @Override
+    public CompletableFuture<ListUsersInfoByProjectResponse> listUsersInfoByProject(ListUsersInfoByProjectRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListUsersInfoByProject").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/{projectName}/usersInfo").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListUsersInfoByProjectResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListUsersInfoByProjectResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListVswZonesByRegion  ListVswZonesByRegionRequest
+     * @return ListVswZonesByRegionResponse
+     */
+    @Override
+    public CompletableFuture<ListVswZonesByRegionResponse> listVswZonesByRegion(ListVswZonesByRegionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListVswZonesByRegion").setMethod(HttpMethod.GET).setPathRegex("/api/v1/listVswZonesByRegion").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListVswZonesByRegionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListVswZonesByRegionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves instances that require cost analysis.</p>
+     * 
+     * @param request the request parameters of LivyProxy  LivyProxyRequest
+     * @return LivyProxyResponse
+     */
+    @Override
+    public CompletableFuture<LivyProxyResponse> livyProxy(LivyProxyRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("LivyProxy").setMethod(HttpMethod.POST).setPathRegex("/api/v1/livyserver/{livyServerName}/livy-proxy").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(LivyProxyResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<LivyProxyResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of OperateOdpsCatalog  OperateOdpsCatalogRequest
+     * @return OperateOdpsCatalogResponse
+     */
+    @Override
+    public CompletableFuture<OperateOdpsCatalogResponse> operateOdpsCatalog(OperateOdpsCatalogRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("OperateOdpsCatalog").setMethod(HttpMethod.POST).setPathRegex("/api/v1/odpsCatalogs").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(OperateOdpsCatalogResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<OperateOdpsCatalogResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of PageQueryProjectUserInfo  PageQueryProjectUserInfoRequest
+     * @return PageQueryProjectUserInfoResponse
+     */
+    @Override
+    public CompletableFuture<PageQueryProjectUserInfoResponse> pageQueryProjectUserInfo(PageQueryProjectUserInfoRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("PageQueryProjectUserInfo").setMethod(HttpMethod.GET).setPathRegex("/api/v1/projects/{projectName}/userInfo/pageQuery").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(PageQueryProjectUserInfoResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<PageQueryProjectUserInfoResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of PreviewTable  PreviewTableRequest
+     * @return PreviewTableResponse
+     */
+    @Override
+    public CompletableFuture<PreviewTableResponse> previewTable(PreviewTableRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("PreviewTable").setMethod(HttpMethod.POST).setPathRegex("/api/v1/projects/{projectName}/tables/{tableName}/rows").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(PreviewTableResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<PreviewTableResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of QueryDataAnalysisGraph  QueryDataAnalysisGraphRequest
      * @return QueryDataAnalysisGraphResponse
      */
@@ -1821,6 +3875,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<QueryDataAnalysisGraphResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of QueryParentTunnelMetric  QueryParentTunnelMetricRequest
+     * @return QueryParentTunnelMetricResponse
+     */
+    @Override
+    public CompletableFuture<QueryParentTunnelMetricResponse> queryParentTunnelMetric(QueryParentTunnelMetricRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("QueryParentTunnelMetric").setMethod(HttpMethod.POST).setPathRegex("/api/v1/observations/tunnel/{metric}/forParent").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(QueryParentTunnelMetricResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<QueryParentTunnelMetricResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1940,6 +4012,132 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of RefreshSubUsers  RefreshSubUsersRequest
+     * @return RefreshSubUsersResponse
+     */
+    @Override
+    public CompletableFuture<RefreshSubUsersResponse> refreshSubUsers(RefreshSubUsersRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("RefreshSubUsers").setMethod(HttpMethod.PUT).setPathRegex("/api/v1/user/refreshSubUsers").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(RefreshSubUsersResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<RefreshSubUsersResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of RemoveImage  RemoveImageRequest
+     * @return RemoveImageResponse
+     */
+    @Override
+    public CompletableFuture<RemoveImageResponse> removeImage(RemoveImageRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("RemoveImage").setMethod(HttpMethod.DELETE).setPathRegex("/api/v1/images/{name}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(RemoveImageResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<RemoveImageResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of RemoveMyFocusResource  RemoveMyFocusResourceRequest
+     * @return RemoveMyFocusResourceResponse
+     */
+    @Override
+    public CompletableFuture<RemoveMyFocusResourceResponse> removeMyFocusResource(RemoveMyFocusResourceRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("RemoveMyFocusResource").setMethod(HttpMethod.DELETE).setPathRegex("/api/v1/myFocusResource").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(RemoveMyFocusResourceResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<RemoveMyFocusResourceResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of RemoveNetworkLink  RemoveNetworkLinkRequest
+     * @return RemoveNetworkLinkResponse
+     */
+    @Override
+    public CompletableFuture<RemoveNetworkLinkResponse> removeNetworkLink(RemoveNetworkLinkRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("RemoveNetworkLink").setMethod(HttpMethod.DELETE).setPathRegex("/api/v1/tenants/networklinks/{networkLinkName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(RemoveNetworkLinkResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<RemoveNetworkLinkResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of RemoveQuotaRoutingRule  RemoveQuotaRoutingRuleRequest
+     * @return RemoveQuotaRoutingRuleResponse
+     */
+    @Override
+    public CompletableFuture<RemoveQuotaRoutingRuleResponse> removeQuotaRoutingRule(RemoveQuotaRoutingRuleRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("RemoveQuotaRoutingRule").setMethod(HttpMethod.DELETE).setPathRegex("/api/v1/quotaRoutingRules/{ruleName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(RemoveQuotaRoutingRuleResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<RemoveQuotaRoutingRuleResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of RemoveTenantRole  RemoveTenantRoleRequest
+     * @return RemoveTenantRoleResponse
+     */
+    @Override
+    public CompletableFuture<RemoveTenantRoleResponse> removeTenantRole(RemoveTenantRoleRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("RemoveTenantRole").setMethod(HttpMethod.DELETE).setPathRegex("/api/v1/tenants/roles/{roleName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(RemoveTenantRoleResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<RemoveTenantRoleResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of RemoveTenantUsers  RemoveTenantUsersRequest
+     * @return RemoveTenantUsersResponse
+     */
+    @Override
+    public CompletableFuture<RemoveTenantUsersResponse> removeTenantUsers(RemoveTenantUsersRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("RemoveTenantUsers").setMethod(HttpMethod.PUT).setPathRegex("/api/v1/tenants/users").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(RemoveTenantUsersResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<RemoveTenantUsersResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of RespondAgentAction  RespondAgentActionRequest
      * @return RespondAgentActionResponse
      */
@@ -1997,6 +4195,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<RetryMmsTaskResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of SetTableStorageTier  SetTableStorageTierRequest
+     * @return SetTableStorageTierResponse
+     */
+    @Override
+    public CompletableFuture<SetTableStorageTierResponse> setTableStorageTier(SetTableStorageTierRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("SetTableStorageTier").setMethod(HttpMethod.PUT).setPathRegex("/api/v1/projects/{projectName}/tables/storageTier").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SetTableStorageTierResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<SetTableStorageTierResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -2189,6 +4405,42 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of SwitchCrossRegionReplication  SwitchCrossRegionReplicationRequest
+     * @return SwitchCrossRegionReplicationResponse
+     */
+    @Override
+    public CompletableFuture<SwitchCrossRegionReplicationResponse> switchCrossRegionReplication(SwitchCrossRegionReplicationRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("SwitchCrossRegionReplication").setMethod(HttpMethod.POST).setPathRegex("/api/v1/crossRegionReplications/{projectName}/switch").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SwitchCrossRegionReplicationResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<SwitchCrossRegionReplicationResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of TagResources  TagResourcesRequest
+     * @return TagResourcesResponse
+     */
+    @Override
+    public CompletableFuture<TagResourcesResponse> tagResources(TagResourcesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("TagResources").setMethod(HttpMethod.POST).setPathRegex("/tags").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(TagResourcesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<TagResourcesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
      * <h2>Error codes and troubleshooting</h2>
      * <h3><code>OBJECT_NOT_EXIST</code> (HTTP 404)</h3>
@@ -2207,6 +4459,60 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<TriggerMmsTimerResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UntagResources  UntagResourcesRequest
+     * @return UntagResourcesResponse
+     */
+    @Override
+    public CompletableFuture<UntagResourcesResponse> untagResources(UntagResourcesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UntagResources").setMethod(HttpMethod.DELETE).setPathRegex("/tags").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UntagResourcesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UntagResourcesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UpdateAutoMvProject  UpdateAutoMvProjectRequest
+     * @return UpdateAutoMvProjectResponse
+     */
+    @Override
+    public CompletableFuture<UpdateAutoMvProjectResponse> updateAutoMvProject(UpdateAutoMvProjectRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateAutoMvProject").setMethod(HttpMethod.PUT).setPathRegex("/api/v2/projects/{project}/autoMv/properties").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateAutoMvProjectResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateAutoMvProjectResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UpdateComputePayAsYouGoQuota  UpdateComputePayAsYouGoQuotaRequest
+     * @return UpdateComputePayAsYouGoQuotaResponse
+     */
+    @Override
+    public CompletableFuture<UpdateComputePayAsYouGoQuotaResponse> updateComputePayAsYouGoQuota(UpdateComputePayAsYouGoQuotaRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateComputePayAsYouGoQuota").setMethod(HttpMethod.PUT).setPathRegex("/api/v1/quotas/PayAsYouGo/{nickname}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateComputePayAsYouGoQuotaResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateComputePayAsYouGoQuotaResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -2270,6 +4576,30 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<UpdateComputeSubQuotaResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p><em>Before calling this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/billing-1">pay-as-you-go billing method and pricing</a>
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/product-overview/computing-pricing-pay-as-you-go">pay-as-you-go billing method and pricing</a> for Spark jobs.</em>*
+     * If you set status to Terminated, this operation stops the Livy server. If you call this operation when the Livy server is in the Running state, the state is updated to Terminating and the system attempts to stop the Livy server asynchronously. If the Livy server is in the Failed, Terminating, or Terminated state, the stop request is ignored. If the Livy server is in any other state, a 400 Bad Request exception is thrown.
+     * If you set status to Restarting, this operation restarts the Livy server. If you call this operation when the Livy server is in the Failed or Terminated state, the Livy server is restarted. If the Livy server is in any other state, a 400 Bad Request exception is thrown.</p>
+     * 
+     * @param request the request parameters of UpdateLivyServer  UpdateLivyServerRequest
+     * @return UpdateLivyServerResponse
+     */
+    @Override
+    public CompletableFuture<UpdateLivyServerResponse> updateLivyServer(UpdateLivyServerRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateLivyServer").setMethod(HttpMethod.PUT).setPathRegex("/api/v1/livyserver/{livyServerName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateLivyServerResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateLivyServerResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -2400,6 +4730,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of UpdateOutboundInternetAddress  UpdateOutboundInternetAddressRequest
+     * @return UpdateOutboundInternetAddressResponse
+     */
+    @Override
+    public CompletableFuture<UpdateOutboundInternetAddressResponse> updateOutboundInternetAddress(UpdateOutboundInternetAddressRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateOutboundInternetAddress").setMethod(HttpMethod.POST).setPathRegex("/api/v1/projects/{projectName}/outboundInternetAddress").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateOutboundInternetAddressResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateOutboundInternetAddressResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of UpdatePackage  UpdatePackageRequest
      * @return UpdatePackageResponse
      */
@@ -2490,6 +4838,60 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of UpdateProjectSecurity  UpdateProjectSecurityRequest
+     * @return UpdateProjectSecurityResponse
+     */
+    @Override
+    public CompletableFuture<UpdateProjectSecurityResponse> updateProjectSecurity(UpdateProjectSecurityRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateProjectSecurity").setMethod(HttpMethod.PUT).setPathRegex("/api/v1/projects/{projectName}/security").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateProjectSecurityResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateProjectSecurityResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UpdateProjectStatus  UpdateProjectStatusRequest
+     * @return UpdateProjectStatusResponse
+     */
+    @Override
+    public CompletableFuture<UpdateProjectStatusResponse> updateProjectStatus(UpdateProjectStatusRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateProjectStatus").setMethod(HttpMethod.PUT).setPathRegex("/api/v1/projects/{projectName}/status").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateProjectStatusResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateProjectStatusResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UpdateProjectTrustedProjects  UpdateProjectTrustedProjectsRequest
+     * @return UpdateProjectTrustedProjectsResponse
+     */
+    @Override
+    public CompletableFuture<UpdateProjectTrustedProjectsResponse> updateProjectTrustedProjects(UpdateProjectTrustedProjectsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateProjectTrustedProjects").setMethod(HttpMethod.PUT).setPathRegex("/api/v1/projects/{projectName}/trustedProjects").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateProjectTrustedProjectsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateProjectTrustedProjectsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of UpdateQuotaPlan  UpdateQuotaPlanRequest
      * @return UpdateQuotaPlanResponse
      */
@@ -2508,6 +4910,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of UpdateQuotaRoutingRule  UpdateQuotaRoutingRuleRequest
+     * @return UpdateQuotaRoutingRuleResponse
+     */
+    @Override
+    public CompletableFuture<UpdateQuotaRoutingRuleResponse> updateQuotaRoutingRule(UpdateQuotaRoutingRuleRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateQuotaRoutingRule").setMethod(HttpMethod.PUT).setPathRegex("/api/v1/quotaRoutingRules/{ruleName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateQuotaRoutingRuleResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateQuotaRoutingRuleResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of UpdateQuotaSchedule  UpdateQuotaScheduleRequest
      * @return UpdateQuotaScheduleResponse
      */
@@ -2520,6 +4940,78 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<UpdateQuotaScheduleResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UpdateTenantRolePolicy  UpdateTenantRolePolicyRequest
+     * @return UpdateTenantRolePolicyResponse
+     */
+    @Override
+    public CompletableFuture<UpdateTenantRolePolicyResponse> updateTenantRolePolicy(UpdateTenantRolePolicyRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateTenantRolePolicy").setMethod(HttpMethod.PUT).setPathRegex("/api/v1/tenants/roles/{roleName}/policy").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateTenantRolePolicyResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateTenantRolePolicyResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UpdateTenantRolesToUser  UpdateTenantRolesToUserRequest
+     * @return UpdateTenantRolesToUserResponse
+     */
+    @Override
+    public CompletableFuture<UpdateTenantRolesToUserResponse> updateTenantRolesToUser(UpdateTenantRolesToUserRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateTenantRolesToUser").setMethod(HttpMethod.PUT).setPathRegex("/api/v1/tenants/user/roles").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateTenantRolesToUserResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateTenantRolesToUserResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UpdateTenantSetting  UpdateTenantSettingRequest
+     * @return UpdateTenantSettingResponse
+     */
+    @Override
+    public CompletableFuture<UpdateTenantSettingResponse> updateTenantSetting(UpdateTenantSettingRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateTenantSetting").setMethod(HttpMethod.POST).setPathRegex("/api/v1/tenants/settings/{key}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateTenantSettingResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateTenantSettingResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UpdateTenantUserRoles  UpdateTenantUserRolesRequest
+     * @return UpdateTenantUserRolesResponse
+     */
+    @Override
+    public CompletableFuture<UpdateTenantUserRolesResponse> updateTenantUserRoles(UpdateTenantUserRolesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateTenantUserRoles").setMethod(HttpMethod.PUT).setPathRegex("/api/v1/tenants/user/roles/new").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateTenantUserRolesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateTenantUserRolesResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

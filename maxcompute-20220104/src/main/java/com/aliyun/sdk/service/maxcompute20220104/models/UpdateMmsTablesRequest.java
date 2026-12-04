@@ -44,6 +44,7 @@ public class UpdateMmsTablesRequest extends Request {
 
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("tables")
+    @Deprecated
     private java.util.List<Long> tables;
 
     private UpdateMmsTablesRequest(Builder builder) {

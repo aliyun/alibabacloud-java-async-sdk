@@ -74,6 +74,10 @@ public class ChatSseRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("source")
     private String source;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("workflowRequest")
+    private String workflowRequest;
+
     @com.aliyun.core.annotation.Header
     @com.aliyun.core.annotation.NameInMap("x-acs-accept-language")
     private String xAcsAcceptLanguage;
@@ -94,6 +98,7 @@ public class ChatSseRequest extends Request {
         this.schemaName = builder.schemaName;
         this.semanticPackId = builder.semanticPackId;
         this.source = builder.source;
+        this.workflowRequest = builder.workflowRequest;
         this.xAcsAcceptLanguage = builder.xAcsAcceptLanguage;
     }
 
@@ -209,6 +214,13 @@ public class ChatSseRequest extends Request {
     }
 
     /**
+     * @return workflowRequest
+     */
+    public String getWorkflowRequest() {
+        return this.workflowRequest;
+    }
+
+    /**
      * @return xAcsAcceptLanguage
      */
     public String getXAcsAcceptLanguage() {
@@ -230,6 +242,7 @@ public class ChatSseRequest extends Request {
         private String schemaName; 
         private String semanticPackId; 
         private String source; 
+        private String workflowRequest; 
         private String xAcsAcceptLanguage; 
 
         private Builder() {
@@ -252,6 +265,7 @@ public class ChatSseRequest extends Request {
             this.schemaName = request.schemaName;
             this.semanticPackId = request.semanticPackId;
             this.source = request.source;
+            this.workflowRequest = request.workflowRequest;
             this.xAcsAcceptLanguage = request.xAcsAcceptLanguage;
         } 
 
@@ -418,6 +432,18 @@ public class ChatSseRequest extends Request {
         public Builder source(String source) {
             this.putQueryParameter("source", source);
             this.source = source;
+            return this;
+        }
+
+        /**
+         * <p>The workflow operation request. The value is a JSON string. This parameter is used to submit structured confirmation information for trial runs or full executions. The gateway verifies the confirmation ID, plan version, and source run record. This parameter is not required for regular conversations.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;action&quot;:&quot;sample&quot;,&quot;confirmation&quot;:{&quot;id&quot;:&quot;550e8400-e29b-41d4-a716-446655440000&quot;,&quot;planVersion&quot;:&quot;<saved plan version>&quot;}}</p>
+         */
+        public Builder workflowRequest(String workflowRequest) {
+            this.putQueryParameter("workflowRequest", workflowRequest);
+            this.workflowRequest = workflowRequest;
             return this;
         }
 

@@ -1,0 +1,80 @@
+// This file is auto-generated, don't edit it. Thanks.
+package com.aliyun.sdk.service.maxcompute20220104.models;
+
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
+import darabonba.core.RequestModel;
+import darabonba.core.TeaModel;
+import com.aliyun.sdk.gateway.pop.models.*;
+
+/**
+ * 
+ * {@link ListTenantUsersRequest} extends {@link RequestModel}
+ *
+ * <p>ListTenantUsersRequest</p>
+ */
+public class ListTenantUsersRequest extends Request {
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("tenantId")
+    private String tenantId;
+
+    private ListTenantUsersRequest(Builder builder) {
+        super(builder);
+        this.tenantId = builder.tenantId;
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static ListTenantUsersRequest create() {
+        return builder().build();
+    }
+
+@Override
+    public Builder toBuilder() {
+        return new Builder(this);
+    }
+
+    /**
+     * @return tenantId
+     */
+    public String getTenantId() {
+        return this.tenantId;
+    }
+
+    public static final class Builder extends Request.Builder<ListTenantUsersRequest, Builder> {
+        private String tenantId; 
+
+        private Builder() {
+            super();
+        } 
+
+        private Builder(ListTenantUsersRequest request) {
+            super(request);
+            this.tenantId = request.tenantId;
+        } 
+
+        /**
+         * <p>The MaxCompute tenant ID. If omitted, the tenant of the current caller is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456</p>
+         */
+        public Builder tenantId(String tenantId) {
+            this.putQueryParameter("tenantId", tenantId);
+            this.tenantId = tenantId;
+            return this;
+        }
+
+        @Override
+        public ListTenantUsersRequest build() {
+            return new ListTenantUsersRequest(this);
+        } 
+
+    } 
+
+}
