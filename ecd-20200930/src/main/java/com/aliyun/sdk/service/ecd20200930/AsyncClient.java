@@ -104,6 +104,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ApproveFotaUpdateResponse> approveFotaUpdate(ApproveFotaUpdateRequest request);
 
     /**
+     * @param request the request parameters of ApproveOsMigration  ApproveOsMigrationRequest
+     * @return ApproveOsMigrationResponse
+     */
+    CompletableFuture<ApproveOsMigrationResponse> approveOsMigration(ApproveOsMigrationRequest request);
+
+    /**
      * @param request the request parameters of AssociateIpAddress  AssociateIpAddressRequest
      * @return AssociateIpAddressResponse
      */
@@ -185,6 +191,18 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return CancelCopyImageResponse
      */
     CompletableFuture<CancelCopyImageResponse> cancelCopyImage(CancelCopyImageRequest request);
+
+    /**
+     * @param request the request parameters of CancelCreateImage  CancelCreateImageRequest
+     * @return CancelCreateImageResponse
+     */
+    CompletableFuture<CancelCreateImageResponse> cancelCreateImage(CancelCreateImageRequest request);
+
+    /**
+     * @param request the request parameters of CheckDcdSupport  CheckDcdSupportRequest
+     * @return CheckDcdSupportResponse
+     */
+    CompletableFuture<CheckDcdSupportResponse> checkDcdSupport(CheckDcdSupportRequest request);
 
     /**
      * @param request the request parameters of CheckUserTags  CheckUserTagsRequest
@@ -1255,6 +1273,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeOfficeSiteBridgeInfoResponse> describeOfficeSiteBridgeInfo(DescribeOfficeSiteBridgeInfoRequest request);
 
     /**
+     * @param request the request parameters of DescribeOfficeSiteIpv6Info  DescribeOfficeSiteIpv6InfoRequest
+     * @return DescribeOfficeSiteIpv6InfoResponse
+     */
+    CompletableFuture<DescribeOfficeSiteIpv6InfoResponse> describeOfficeSiteIpv6Info(DescribeOfficeSiteIpv6InfoRequest request);
+
+    /**
      * @param request the request parameters of DescribeOfficeSites  DescribeOfficeSitesRequest
      * @return DescribeOfficeSitesResponse
      */
@@ -1420,9 +1444,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeResourceByCenterPolicyIdResponse> describeResourceByCenterPolicyId(DescribeResourceByCenterPolicyIdRequest request);
 
     /**
+     * @param request the request parameters of DescribeResourcePackageQuota  DescribeResourcePackageQuotaRequest
+     * @return DescribeResourcePackageQuotaResponse
+     */
+    CompletableFuture<DescribeResourcePackageQuotaResponse> describeResourcePackageQuota(DescribeResourcePackageQuotaRequest request);
+
+    /**
      * <b>description</b> :
      * <ul>
-     * <li>This API operation is centralized and can only be called from the Shanghai or Singapore region.</li>
+     * <li>This is a centralized API operation and can only be called in the China (Shanghai) or Singapore region.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeResourceStatisticByRegion  DescribeResourceStatisticByRegionRequest
@@ -1489,6 +1519,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DescribeTimerGroupResponse
      */
     CompletableFuture<DescribeTimerGroupResponse> describeTimerGroup(DescribeTimerGroupRequest request);
+
+    /**
+     * @param request the request parameters of DescribeUnusualDesktopUser  DescribeUnusualDesktopUserRequest
+     * @return DescribeUnusualDesktopUserResponse
+     */
+    CompletableFuture<DescribeUnusualDesktopUserResponse> describeUnusualDesktopUser(DescribeUnusualDesktopUserRequest request);
 
     /**
      * @param request the request parameters of DescribeUserConnectTime  DescribeUserConnectTimeRequest
@@ -1697,10 +1733,22 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetOfficeSiteSsoStatusResponse> getOfficeSiteSsoStatus(GetOfficeSiteSsoStatusRequest request);
 
     /**
+     * @param request the request parameters of GetPeripheralDriverSwitchStatus  GetPeripheralDriverSwitchStatusRequest
+     * @return GetPeripheralDriverSwitchStatusResponse
+     */
+    CompletableFuture<GetPeripheralDriverSwitchStatusResponse> getPeripheralDriverSwitchStatus(GetPeripheralDriverSwitchStatusRequest request);
+
+    /**
      * @param request the request parameters of GetSpMetadata  GetSpMetadataRequest
      * @return GetSpMetadataResponse
      */
     CompletableFuture<GetSpMetadataResponse> getSpMetadata(GetSpMetadataRequest request);
+
+    /**
+     * @param request the request parameters of GetUploadBlindWatermarkLink  GetUploadBlindWatermarkLinkRequest
+     * @return GetUploadBlindWatermarkLinkResponse
+     */
+    CompletableFuture<GetUploadBlindWatermarkLinkResponse> getUploadBlindWatermarkLink(GetUploadBlindWatermarkLinkRequest request);
 
     /**
      * @param request the request parameters of HibernateDesktops  HibernateDesktopsRequest
@@ -2362,6 +2410,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ReleaseIpAddressResponse> releaseIpAddress(ReleaseIpAddressRequest request);
 
     /**
+     * @param request the request parameters of RemoveDesktopGroupConfig  RemoveDesktopGroupConfigRequest
+     * @return RemoveDesktopGroupConfigResponse
+     */
+    CompletableFuture<RemoveDesktopGroupConfigResponse> removeDesktopGroupConfig(RemoveDesktopGroupConfigRequest request);
+
+    /**
      * @param request the request parameters of RemoveFilePermission  RemoveFilePermissionRequest
      * @return RemoveFilePermissionResponse
      */
@@ -2577,6 +2631,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return StopInvocationResponse
      */
     CompletableFuture<StopInvocationResponse> stopInvocation(StopInvocationRequest request);
+
+    /**
+     * @param request the request parameters of StopPostTransferLogToSls  StopPostTransferLogToSlsRequest
+     * @return StopPostTransferLogToSlsResponse
+     */
+    CompletableFuture<StopPostTransferLogToSlsResponse> stopPostTransferLogToSls(StopPostTransferLogToSlsRequest request);
 
     /**
      * @param request the request parameters of StopPostUserAuditLog  StopPostUserAuditLogRequest

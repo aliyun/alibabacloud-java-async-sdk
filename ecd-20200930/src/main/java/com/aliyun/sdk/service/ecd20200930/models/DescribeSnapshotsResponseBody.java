@@ -80,7 +80,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The token for the next query. An empty NextToken indicates that no more results are available.</p>
+         * <p>The token for the next query. If NextToken is empty, no more results are available.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAV3MpHK1AP0pfERHZN5pu6nmB7qrRFJ8vmttjxPL****</p>
@@ -102,7 +102,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of snapshots.</p>
+         * <p>The collection of snapshot information.</p>
          */
         public Builder snapshots(java.util.List<Snapshots> snapshots) {
             this.snapshots = snapshots;
@@ -467,7 +467,8 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the snapshot was created. The time is displayed in the <code>yyyy-mm-ddthh:mm:ssz</code> format based on the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in UTC.</p>
+             * <p>The time when the snapshot was created. The time is displayed in UTC and follows the ISO 8601 standard in the <code>yyyy-mm-ddthh:mm:ssz</code> format.
+             * <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></p>
              * 
              * <strong>example:</strong>
              * <p>2020-12-20T14:52:28Z</p>
@@ -489,7 +490,8 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the snapshot was created. The time is displayed in the <code>yyyy-mm-ddthh:mm:ssz</code> format based on the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in UTC.</p>
+             * <p>The time when the snapshot was deleted. The time is displayed in UTC and follows the ISO 8601 standard in the <code>yyyy-mm-ddthh:mm:ssz</code> format.
+             * <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></p>
              * 
              * <strong>example:</strong>
              * <p>2020-12-20T14:52:28Z</p>
@@ -500,7 +502,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The snapshot description.</p>
+             * <p>The description of the snapshot.</p>
              * 
              * <strong>example:</strong>
              * <p>testDescription</p>
@@ -533,7 +535,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cloud desktop status.</p>
+             * <p>The status of the cloud desktop.</p>
              * 
              * <strong>example:</strong>
              * <p>Running</p>
@@ -544,7 +546,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the disk to which the snapshot belongs.</p>
+             * <p>The status of the cloud disk to which the snapshot belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>Available</p>
@@ -555,7 +557,10 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * EnvId.
+             * <p>The environment ID. This parameter is not publicly available.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>pmxgcnb</p>
              */
             public Builder envId(String envId) {
                 this.envId = envId;
@@ -563,7 +568,10 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * EnvType.
+             * <p>The environment type. This parameter is not publicly available.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>default</p>
              */
             public Builder envType(String envType) {
                 this.envType = envType;
@@ -590,7 +598,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The progress of snapshot creation. Unit: %.</p>
+             * <p>The progress of the snapshot creation. Unit: %.</p>
              * 
              * <strong>example:</strong>
              * <p>100%</p>
@@ -612,7 +620,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remaining time required to create the snapshot. Unit: seconds.</p>
+             * <p>The remaining time required to complete the snapshot creation. Unit: seconds.</p>
              * <blockquote>
              * <p>If <code>Status</code> is <code>PROGRESSING</code>, a <code>RemainTime</code> value of <code>-1</code> indicates that the remaining time is being calculated.</p>
              * </blockquote>
@@ -659,7 +667,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The snapshot name.</p>
+             * <p>The name of the snapshot.</p>
              * 
              * <strong>example:</strong>
              * <p>testSnapshotName</p>
@@ -670,7 +678,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The snapshot type.</p>
+             * <p>The creation type of the snapshot.</p>
              * 
              * <strong>example:</strong>
              * <p>USER</p>
@@ -681,7 +689,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the source disk. Unit: GiB.</p>
+             * <p>The size of the source cloud disk. Unit: GiB.</p>
              * 
              * <strong>example:</strong>
              * <p>150</p>
@@ -692,7 +700,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source disk type.</p>
+             * <p>The type of the source cloud disk.</p>
              * 
              * <strong>example:</strong>
              * <p>SYSTEM</p>
@@ -703,7 +711,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The snapshot status.</p>
+             * <p>The status of the snapshot.</p>
              * 
              * <strong>example:</strong>
              * <p>ACCOMPLISHED</p>
@@ -714,7 +722,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether disk encryption is enabled.</p>
+             * <p>Specifies whether cloud disk encryption is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -725,7 +733,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the KMS key used when disk encryption is enabled. You can obtain the key ID by calling the <a href="https://help.aliyun.com/document_detail/28951.html">ListKeys</a> operation.</p>
+             * <p>The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can call the <a href="https://help.aliyun.com/document_detail/28951.html">ListKeys</a> operation to obtain the key ID.</p>
              * 
              * <strong>example:</strong>
              * <p>08c33a6f-4e0a-4a1b-a3fa-7ddfa1d4****</p>

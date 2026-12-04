@@ -231,7 +231,7 @@ public class DescribeResourceStatisticByRegionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of cloud computers in the current region.</p>
+             * <p>The number of cloud desktops in the current region.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -264,7 +264,7 @@ public class DescribeResourceStatisticByRegionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of policies in the current region.</p>
+             * <p>The number of policy groups in the current region.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>

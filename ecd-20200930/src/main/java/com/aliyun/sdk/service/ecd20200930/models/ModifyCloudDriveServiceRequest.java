@@ -146,7 +146,7 @@ public class ModifyCloudDriveServiceRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to allow logon to the cloud disk through a software client.</p>
+         * <p>Specifies whether to allow users to log on to the cloud disk by using a software client.</p>
          * 
          * <strong>example:</strong>
          * <p>ON</p>

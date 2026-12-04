@@ -67,7 +67,7 @@ public class DescribeUserSlsProjectResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of Simple Log Service project names that match the conditions.</p>
+         * <p>The list of Simple Log Service (SLS) project names that match the specified conditions.</p>
          */
         public Builder projectName(java.util.List<String> projectName) {
             this.projectName = projectName;

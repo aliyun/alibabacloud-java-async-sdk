@@ -78,7 +78,7 @@ public class DescribeDesktopStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The desktop status.</p>
+         * <p>The cloud desktop status.</p>
          * 
          * <strong>example:</strong>
          * <p>Running</p>

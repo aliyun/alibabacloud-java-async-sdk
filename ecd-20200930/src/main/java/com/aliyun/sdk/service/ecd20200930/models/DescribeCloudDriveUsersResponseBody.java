@@ -88,7 +88,7 @@ public class DescribeCloudDriveUsersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token for the next query. If <code>NextToken</code> is empty, no more results are available.</p>
+         * <p>The pagination token for the next query. If NextToken is empty, no more results are available.</p>
          * 
          * <strong>example:</strong>
          * <p>aGN4YzAxQGNuLWhhbmd6aG91LjExNzU5NTMyNjgzMTQ1****</p>
@@ -128,6 +128,9 @@ public class DescribeCloudDriveUsersResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("EndUserId")
         private String endUserId;
 
+        @com.aliyun.core.annotation.NameInMap("JobNumber")
+        private String jobNumber;
+
         @com.aliyun.core.annotation.NameInMap("Status")
         private String status;
 
@@ -146,6 +149,7 @@ public class DescribeCloudDriveUsersResponseBody extends TeaModel {
         private CloudDriveUsers(Builder builder) {
             this.driveId = builder.driveId;
             this.endUserId = builder.endUserId;
+            this.jobNumber = builder.jobNumber;
             this.status = builder.status;
             this.totalSize = builder.totalSize;
             this.usedSize = builder.usedSize;
@@ -173,6 +177,13 @@ public class DescribeCloudDriveUsersResponseBody extends TeaModel {
          */
         public String getEndUserId() {
             return this.endUserId;
+        }
+
+        /**
+         * @return jobNumber
+         */
+        public String getJobNumber() {
+            return this.jobNumber;
         }
 
         /**
@@ -213,6 +224,7 @@ public class DescribeCloudDriveUsersResponseBody extends TeaModel {
         public static final class Builder {
             private String driveId; 
             private String endUserId; 
+            private String jobNumber; 
             private String status; 
             private Long totalSize; 
             private Long usedSize; 
@@ -225,6 +237,7 @@ public class DescribeCloudDriveUsersResponseBody extends TeaModel {
             private Builder(CloudDriveUsers model) {
                 this.driveId = model.driveId;
                 this.endUserId = model.endUserId;
+                this.jobNumber = model.jobNumber;
                 this.status = model.status;
                 this.totalSize = model.totalSize;
                 this.usedSize = model.usedSize;
@@ -255,6 +268,17 @@ public class DescribeCloudDriveUsersResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The employee ID of the user.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>12345</p>
+             */
+            public Builder jobNumber(String jobNumber) {
+                this.jobNumber = jobNumber;
+                return this;
+            }
+
+            /**
              * <p>The status of the user personal drive.</p>
              * 
              * <strong>example:</strong>
@@ -277,7 +301,7 @@ public class DescribeCloudDriveUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the used storage space. Unit: bytes.</p>
+             * <p>The used storage space. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>10485760</p>

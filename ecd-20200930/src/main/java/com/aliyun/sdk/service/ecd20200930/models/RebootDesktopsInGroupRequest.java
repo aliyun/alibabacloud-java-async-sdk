@@ -73,7 +73,7 @@ public class RebootDesktopsInGroupRequest extends Request {
         } 
 
         /**
-         * <p>The cloud computer pool ID.</p>
+         * <p>The cloud desktop group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>dg-2i8qxpv6t1a03****</p>

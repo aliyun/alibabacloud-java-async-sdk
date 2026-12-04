@@ -279,7 +279,10 @@ public class DescribeSnapshotsRequest extends Request {
         }
 
         /**
-         * DesktopScenario.
+         * <p>The Scenarios of the cloud desktop.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>office</p>
          */
         public Builder desktopScenario(String desktopScenario) {
             this.putQueryParameter("DesktopScenario", desktopScenario);
@@ -288,7 +291,8 @@ public class DescribeSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The end time of snapshot creation. Specify the time in the <code>yyyy-mm-ddthh:mm:ssz</code> format based on the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard. The time must be in UTC.</p>
+         * <p>The end time of snapshot creation. Specify the time in the ISO 8601 standard in the <code>yyyy-mm-ddthh:mm:ssz</code> format. The time must be in UTC.
+         * <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></p>
          * 
          * <strong>example:</strong>
          * <p>2020-11-31T06:32:31Z</p>
@@ -300,7 +304,7 @@ public class DescribeSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page for a paging query.    </p>
+         * <p>The number of entries to return per page during paging in a paged query.    </p>
          * <ul>
          * <li>Maximum value: 100.    </li>
          * <li>Default value: 10.</li>
@@ -340,7 +344,7 @@ public class DescribeSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The region ID. You can call <a href="~~DescribeRegions~~">DescribeRegions</a> to query the regions supported by Elastic Desktop Service.</p>
+         * <p>The region ID. You can call the <a href="~~DescribeRegions~~">DescribeRegions</a> operation to query the list of regions supported by Wuying Workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -365,10 +369,10 @@ public class DescribeSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The display name of the snapshot. The name must be 2 to 127 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter or a Chinese character. To prevent name conflicts with automatic snapshots, the name cannot start with <code>auto</code>.</p>
+         * <p>The display name of the snapshot. The name must be 2 to 127 characters in length. It must start with a letter or a Chinese character and can contain digits, underscores (_), or hyphens (-). To prevent name conflicts with automatic snapshots, the name cannot start with <code>auto</code>.</p>
          * 
          * <strong>example:</strong>
-         * <p>Test data disk</p>
+         * <p>test data cloud disk</p>
          */
         public Builder snapshotName(String snapshotName) {
             this.putQueryParameter("SnapshotName", snapshotName);
@@ -389,9 +393,9 @@ public class DescribeSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The disk for which the snapshot is created.</p>
+         * <p>The type of the cloud disk for which you want to create a snapshot.</p>
          * <blockquote>
-         * <p>The values are case-insensitive.</p>
+         * <p>The values are not case-sensitive.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -404,7 +408,8 @@ public class DescribeSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The start time of snapshot creation. Specify the time in the <code>yyyy-mm-ddthh:mm:ssz</code> format based on the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard. The time must be in UTC.</p>
+         * <p>The start time of snapshot creation. Specify the time in the ISO 8601 standard in the <code>yyyy-mm-ddthh:mm:ssz</code> format. The time must be in UTC.
+         * <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></p>
          * 
          * <strong>example:</strong>
          * <p>2020-11-30T06:32:31Z</p>

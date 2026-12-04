@@ -113,7 +113,7 @@ public class DescribeUserProfilePathRulesRequest extends Request {
         }
 
         /**
-         * <p>The rule type for directory settings.</p>
+         * <p>The rule type for the directory settings.</p>
          * 
          * <strong>example:</strong>
          * <p>DesktopGroup</p>

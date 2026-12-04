@@ -80,7 +80,7 @@ public class DescribeEndUserApplyCoordinateResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of remote assistance requests from desktop users.</p>
+         * <p>The list of remote assistance requests from cloud desktop users.</p>
          */
         public Builder desktopApplyCoordinateModels(java.util.List<DesktopApplyCoordinateModels> desktopApplyCoordinateModels) {
             this.desktopApplyCoordinateModels = desktopApplyCoordinateModels;
@@ -178,7 +178,7 @@ public class DescribeEndUserApplyCoordinateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the desktop user requested administrator assistance.</p>
+             * <p>The time when the cloud desktop user requested administrator assistance.</p>
              * 
              * <strong>example:</strong>
              * <p>1678794261000</p>
@@ -189,7 +189,7 @@ public class DescribeEndUserApplyCoordinateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the cloud desktop.</p>
+             * <p>The cloud desktop ID.</p>
              * 
              * <strong>example:</strong>
              * <p>ecd-0q4zkk8c4fn2ivvu9</p>
@@ -294,7 +294,7 @@ public class DescribeEndUserApplyCoordinateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the cloud desktop.</p>
+             * <p>The cloud desktop ID.</p>
              * 
              * <strong>example:</strong>
              * <p>ecd-4gb23xig4bg5smuyd</p>

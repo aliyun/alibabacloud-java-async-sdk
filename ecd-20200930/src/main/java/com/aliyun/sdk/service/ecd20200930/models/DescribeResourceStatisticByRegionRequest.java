@@ -87,7 +87,7 @@ public class DescribeResourceStatisticByRegionRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether the statistical results include the number of shared desktops.</p>
+         * <p>Specifies whether the statistics include the number of shared desktops.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -99,7 +99,7 @@ public class DescribeResourceStatisticByRegionRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the service. Valid values: Shanghai and Singapore.</p>
+         * <p>The region ID of the service. Valid values: China (Shanghai) and Singapore.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>
@@ -111,7 +111,7 @@ public class DescribeResourceStatisticByRegionRequest extends Request {
         }
 
         /**
-         * <p>The search region ID. This parameter is used to filter desktop information in the specified region.</p>
+         * <p>The search region ID. This parameter is used to filter desktop information for a specific region.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>
