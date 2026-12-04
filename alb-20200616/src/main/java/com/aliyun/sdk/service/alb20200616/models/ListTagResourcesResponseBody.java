@@ -93,7 +93,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of entries returned per page in a paginated query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -104,10 +104,10 @@ public class ListTagResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>A pagination token. It can be used in the next request to retrieve a new page of results. Valid values:</p>
+         * <p>The pagination token for the next query. Valid values:</p>
          * <ul>
-         * <li>If <strong>NextToken</strong> is empty, no next page exists.</li>
-         * <li>If a value is returned for <strong>NextToken</strong>, the value is the token that determines the start point of the next query.</li>
+         * <li>If <strong>NextToken</strong> is empty, no subsequent query is available.</li>
+         * <li>If <strong>NextToken</strong> is returned, the value indicates the token for the next query.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -122,7 +122,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
          * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>593B0448-D13E-4C56-AC0D-FDF0FDE0E9A3</p>
+         * <p>593B0448-D13E-4C56-AC0D-FDF0FD******</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -130,7 +130,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The tags that match the specified keys and values.</p>
+         * <p>The tags that match the specified tag keys and tag values.</p>
          */
         public Builder tagResources(java.util.List<TagResources> tagResources) {
             this.tagResources = tagResources;
@@ -222,10 +222,10 @@ public class ListTagResourcesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The resource ID.</p>
+             * <p>The ID of the resource.</p>
              * 
              * <strong>example:</strong>
-             * <p>d-2ze1ot4ah7xjyv0d****</p>
+             * <p>alb-gws76zijb0******</p>
              */
             public Builder resourceId(String resourceId) {
                 this.resourceId = resourceId;
@@ -233,12 +233,16 @@ public class ListTagResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the resource. Valid values:</p>
+             * <p>The resource type. Valid values:</p>
              * <ul>
-             * <li><strong>acl</strong>: an ACL</li>
-             * <li><strong>loadbalancer</strong>: an ALB instance</li>
-             * <li><strong>securitypolicy</strong>: a security policy</li>
-             * <li><strong>servergroup</strong>: a server group</li>
+             * <li><p><strong>acl</strong>: Access control.</p>
+             * </li>
+             * <li><p><strong>loadbalancer</strong>: Application load balancing instance.</p>
+             * </li>
+             * <li><p><strong>securitypolicy</strong>: Security policy.</p>
+             * </li>
+             * <li><p><strong>servergroup</strong>: Server group.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>

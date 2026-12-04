@@ -90,7 +90,7 @@ public class TagResourcesRequest extends Request {
         } 
 
         /**
-         * <p>The resource IDs.</p>
+         * <p>The resource ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -103,15 +103,15 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The type of the resource. Valid values:</p>
+         * <p>The resource type. Valid values:</p>
          * <ul>
-         * <li><p><strong>acl</strong>: an access control list (ACL)</p>
+         * <li><p><strong>acl</strong>: Access control.</p>
          * </li>
-         * <li><p><strong>loadbalancer</strong>: an Application Load Balancer (ALB) instance</p>
+         * <li><p><strong>loadbalancer</strong>: Application Load Balancing instance.</p>
          * </li>
-         * <li><p><strong>securitypolicy</strong>: a security policy</p>
+         * <li><p><strong>securitypolicy</strong>: Security policy.</p>
          * </li>
-         * <li><p><strong>servergroup</strong>: a server group</p>
+         * <li><p><strong>servergroup</strong>: Server group.</p>
          * </li>
          * </ul>
          * <p>This parameter is required.</p>
@@ -198,7 +198,7 @@ public class TagResourcesRequest extends Request {
             } 
 
             /**
-             * <p>The tag key. The tag key can be up to 128 characters in length and cannot start with <code>acs:</code> or <code>aliyun</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * <p>The tag key. It can be up to 128 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>env</p>
@@ -209,7 +209,7 @@ public class TagResourcesRequest extends Request {
             }
 
             /**
-             * <p>The tag value. The tag value can be up to 128 characters in length and cannot start with <code>acs:</code> or <code>aliyun</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * <p>The tag value. It can be up to 128 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>product</p>

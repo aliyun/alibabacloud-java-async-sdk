@@ -1687,6 +1687,32 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Only Standard Edition and WAF-enhanced instances that use the new architecture (ALB on NLB) are supported. The instance must be in the <code>Active</code> state and have a normal business status (<code>Normal</code>).</li>
+     * <li>When you change the IP address version to dual-stack, the vSwitches associated with the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.</li>
+     * <li>When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 Internet bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.</li>
+     * <li>When the IP address version is actually changed, the system executes the change asynchronously and returns a <code>JobId</code>. Call the <a href="https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs">ListAsynJobs</a> operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of UpdateAddressIpVersion  UpdateAddressIpVersionRequest
+     * @return UpdateAddressIpVersionResponse
+     */
+    @Override
+    public CompletableFuture<UpdateAddressIpVersionResponse> updateAddressIpVersion(UpdateAddressIpVersionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("UpdateAddressIpVersion").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateAddressIpVersionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateAddressIpVersionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of UpdateHealthCheckTemplateAttribute  UpdateHealthCheckTemplateAttributeRequest
      * @return UpdateHealthCheckTemplateAttributeResponse
      */
@@ -1957,7 +1983,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The <strong>UpdateServerGroupAttribute</strong> operation is asynchronous. After you send the request, the system returns a request ID, but the server group configurations are not immediately updated. The update task runs in the background. You can call the <a href="https://help.aliyun.com/document_detail/213627.html">ListServerGroups</a> operation to query the update status of the server group configurations:</p>
+     * <p>The <strong>UpdateServerGroupAttribute</strong> operation is asynchronous. After you send the request, the system returns a request ID, but the configurations of the server group are not immediately updated. The update task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/213627.html">ListServerGroups</a> operation to query the update status of the server group configurations:</p>
      * <ul>
      * <li>If the server group configurations are in the <strong>Configuring</strong> state, the configurations are being updated.</li>
      * <li>If the server group configurations are in the <strong>Available</strong> state, the configurations are updated.</li>

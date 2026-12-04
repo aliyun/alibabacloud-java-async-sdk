@@ -42,6 +42,10 @@ public class UpdateServerGroupAttributeRequest extends Request {
     private String ipVersionAffinityMode;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Ipv6Enabled")
+    private Boolean ipv6Enabled;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Scheduler")
     private String scheduler;
 
@@ -82,6 +86,7 @@ public class UpdateServerGroupAttributeRequest extends Request {
         this.dryRun = builder.dryRun;
         this.healthCheckConfig = builder.healthCheckConfig;
         this.ipVersionAffinityMode = builder.ipVersionAffinityMode;
+        this.ipv6Enabled = builder.ipv6Enabled;
         this.scheduler = builder.scheduler;
         this.serverGroupId = builder.serverGroupId;
         this.serverGroupName = builder.serverGroupName;
@@ -148,6 +153,13 @@ public class UpdateServerGroupAttributeRequest extends Request {
     }
 
     /**
+     * @return ipv6Enabled
+     */
+    public Boolean getIpv6Enabled() {
+        return this.ipv6Enabled;
+    }
+
+    /**
      * @return scheduler
      */
     public String getScheduler() {
@@ -210,6 +222,7 @@ public class UpdateServerGroupAttributeRequest extends Request {
         private Boolean dryRun; 
         private HealthCheckConfig healthCheckConfig; 
         private String ipVersionAffinityMode; 
+        private Boolean ipv6Enabled; 
         private String scheduler; 
         private String serverGroupId; 
         private String serverGroupName; 
@@ -231,6 +244,7 @@ public class UpdateServerGroupAttributeRequest extends Request {
             this.dryRun = request.dryRun;
             this.healthCheckConfig = request.healthCheckConfig;
             this.ipVersionAffinityMode = request.ipVersionAffinityMode;
+            this.ipv6Enabled = request.ipv6Enabled;
             this.scheduler = request.scheduler;
             this.serverGroupId = request.serverGroupId;
             this.serverGroupName = request.serverGroupName;
@@ -243,7 +257,7 @@ public class UpdateServerGroupAttributeRequest extends Request {
 
         /**
          * <p>The client token that is used to ensure the idempotence of the request.</p>
-         * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</p>
+         * <p>You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.</p>
          * <blockquote>
          * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.</p>
          * </blockquote>
@@ -258,12 +272,12 @@ public class UpdateServerGroupAttributeRequest extends Request {
         }
 
         /**
-         * <p>The graceful connection break configuration.</p>
-         * <p>After the graceful connection break is enabled, load balancing allows existing connections to be normally transmitted within a specified period after a backend server is removed or a health check is failed.</p>
+         * <p>The connection draining configuration.</p>
+         * <p>After you enable connection draining, load balancing enables normal transmission of existing connections within a specified period of time after a backend server is removed or a health check fails.</p>
          * <blockquote>
          * <ul>
-         * <li>Basic Edition instances do not support connection draining. Only Standard Edition and WAF-enhanced Edition instances support this feature.</li>
-         * <li>Server group types that support connection draining include server type and IP type. Function Compute type is not supported.</li>
+         * <li>Basic Edition instances do not support connection draining. Only Standard Edition and WAF-enhanced Edition instances support it.</li>
+         * <li>Server groups of the server type and IP type support connection draining. Function Compute types do not support it.</li>
          * </ul>
          * </blockquote>
          */
@@ -274,18 +288,18 @@ public class UpdateServerGroupAttributeRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable cross-zone load balancing for the server group. Valid values:</p>
+         * <p>Specifies whether to enable cross-AZ load balancing for the server group. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: enables cross-zone load balancing (default).</p>
+         * <li><p><strong>true</strong>: enables cross-AZ load balancing (default).</p>
          * </li>
-         * <li><p><strong>false</strong>: disables cross-zone load balancing.</p>
+         * <li><p><strong>false</strong>: disables cross-AZ load balancing.</p>
          * </li>
          * </ul>
          * <blockquote>
          * <ul>
-         * <li>Basic Edition instances do not support server groups with cross-zone load balancing disabled. Only Standard Edition and WAF-enhanced Edition instances support this feature.</li>
-         * <li>Server group types that support disabling cross-zone load balancing include server type and IP type. Function Compute type is not supported.</li>
-         * <li>Session persistence cannot be enabled when cross-zone load balancing is disabled.</li>
+         * <li>Basic Edition instances do not support attaching server groups with cross-AZ load balancing disabled. Only Standard Edition and WAF-enhanced Edition instances support it.</li>
+         * <li>Server groups of the server type and IP type support disabling cross-AZ load balancing. Function Compute types do not support it.</li>
+         * <li>When cross-AZ load balancing is disabled, session persistence cannot be enabled.</li>
          * </ul>
          * </blockquote>
          * 
@@ -299,10 +313,10 @@ public class UpdateServerGroupAttributeRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to perform only a dry run. Valid values:</p>
+         * <p>Specifies whether to only precheck the request. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: performs only a dry run and does not modify resources. The system checks the required parameters, request format, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</li>
-         * <li><strong>false</strong> (default): performs a dry run and sends the actual request. If the request passes the dry run, an HTTP <code>2xx</code> status code is returned and the operation is performed.</li>
+         * <li><strong>true</strong>: prechecks the request without modifying the resources. The system checks whether the required parameters are specified, the request format, and the service limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the <code>DryRunOperation</code> error code is returned.</li>
+         * <li><strong>false</strong> (default): sends the request. If the request passes the precheck, the HTTP <code>2xx</code> status code is returned and the operation is performed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -316,9 +330,6 @@ public class UpdateServerGroupAttributeRequest extends Request {
 
         /**
          * <p>The health check configuration struct.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
          */
         public Builder healthCheckConfig(HealthCheckConfig healthCheckConfig) {
             this.putQueryParameter("HealthCheckConfig", healthCheckConfig);
@@ -329,7 +340,7 @@ public class UpdateServerGroupAttributeRequest extends Request {
         /**
          * <p>The IP version affinity mode. Valid values:</p>
          * <ul>
-         * <li>NonAffinity (default): no affinity mode.</li>
+         * <li>NonAffinity (default): non-affinity mode.</li>
          * <li>Affinity: affinity mode.</li>
          * </ul>
          * <p>This parameter takes effect only when Ipv6Enabled is set to true.</p>
@@ -344,10 +355,19 @@ public class UpdateServerGroupAttributeRequest extends Request {
         }
 
         /**
+         * <p>Specifies whether to enable IPv6.</p>
+         */
+        public Builder ipv6Enabled(Boolean ipv6Enabled) {
+            this.putQueryParameter("Ipv6Enabled", ipv6Enabled);
+            this.ipv6Enabled = ipv6Enabled;
+            return this;
+        }
+
+        /**
          * <p>The scheduling algorithm. Valid values:</p>
          * <ul>
          * <li><strong>Wrr</strong>: weighted round-robin. Backend servers with higher weights receive more requests.</li>
-         * <li><strong>Wlc</strong>: weighted least connections. Requests are distributed based on the weights and actual loads (number of connections) of backend servers. If backend servers have the same weight, the server with the fewest connections receives more requests.</li>
+         * <li><strong>Wlc</strong>: weighted least connections. Requests are distributed based on the weights and actual loads (number of connections) of backend servers. If the weights are the same, backend servers with fewer connections receive more requests.</li>
          * <li><strong>Sch</strong>: consistent hashing. Requests with the same hash factor are scheduled to the same backend server. If the UchConfig parameter is not configured, the default hash factor is the source IP address, and requests from the same source IP address are distributed to the same backend server. If the UchConfig parameter is configured, the hash factor is the URL parameter, and requests with the same URL parameter are distributed to the same backend server.</li>
          * </ul>
          * 
@@ -374,8 +394,7 @@ public class UpdateServerGroupAttributeRequest extends Request {
         }
 
         /**
-         * <p>The name of the server group.</p>
-         * <p>The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (_), hyphens (-), and spaces. It must start with a letter or a digit.</p>
+         * <p>The name of the server group. The name must be 2 to 128 characters in length and can contain letters, digits, periods (.), underscores (_), hyphens (-), and spaces. It must start with a letter, a Chinese character, or a digit.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -387,7 +406,7 @@ public class UpdateServerGroupAttributeRequest extends Request {
         }
 
         /**
-         * <p>This parameter is applicable only to ALB Ingress scenarios and specifies the name of the <code>K8s Service</code> that corresponds to the server group.</p>
+         * <p>The name of the <code>K8s Service</code> that corresponds to the server group. This parameter applies only to ALB Ingress scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>test2</p>
@@ -400,12 +419,12 @@ public class UpdateServerGroupAttributeRequest extends Request {
 
         /**
          * <p>The slow start configuration.</p>
-         * <p>After slow start is enabled, newly added backend servers in the backend server group are warmed up within the specified time period, and the number of requests forwarded to the servers increases linearly.</p>
+         * <p>After you enable slow start, the number of requests forwarded to newly added backend servers in the backend server group linearly increases within the specified warm-up period.</p>
          * <blockquote>
          * <ul>
-         * <li>Basic Edition instances do not support slow start. Only Standard Edition and WAF-enhanced Edition instances support this feature.</li>
-         * <li>Server group types that support slow start include server type and IP type. Function Compute type is not supported.</li>
-         * <li>Slow start can be enabled only when the backend scheduling algorithm is weighted round-robin polling.</li>
+         * <li>Basic Edition instances do not support slow start. Only Standard Edition and WAF-enhanced Edition instances support it.</li>
+         * <li>Server groups of the server type and IP type support slow start. Function Compute types do not support it.</li>
+         * <li>Slow start can only be enabled when the backend scheduling algorithm is the weighted round-robin algorithm.</li>
          * </ul>
          * </blockquote>
          */
@@ -434,7 +453,7 @@ public class UpdateServerGroupAttributeRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable backend keep-alive. Valid values:</p>
+         * <p>Specifies whether to enable backend keep-alive.</p>
          * <ul>
          * <li><p><strong>true</strong>: enables backend keep-alive.</p>
          * </li>
@@ -511,7 +530,7 @@ public class UpdateServerGroupAttributeRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to enable connection draining. Valid values:</p>
+             * <p>Specifies whether to enable connection draining.</p>
              * <ul>
              * <li><strong>true</strong>: enables connection draining.</li>
              * <li><strong>false</strong>: disables connection draining.</li>
@@ -732,7 +751,7 @@ public class UpdateServerGroupAttributeRequest extends Request {
             } 
 
             /**
-             * <p>The list of status codes that indicate a successful health check.</p>
+             * <p>The list of normal status codes for health checks.</p>
              */
             public Builder healthCheckCodes(java.util.List<String> healthCheckCodes) {
                 this.healthCheckCodes = healthCheckCodes;
@@ -740,11 +759,11 @@ public class UpdateServerGroupAttributeRequest extends Request {
             }
 
             /**
-             * <p>The port of the backend server that is used for health checks.</p>
+             * <p>The port of the backend server for the health check.</p>
              * <p>Valid values: <strong>0</strong> to <strong>65535</strong>.</p>
-             * <p>A value of <strong>0</strong> indicates that the port of the backend server is used for health checks.</p>
+             * <p>A value of <strong>0</strong> indicates that the port of the backend server is used for the health check.</p>
              * <blockquote>
-             * <p>The parameter settings take effect only when <strong>HealthCheckEnabled</strong> is set to <strong>true</strong> for the server group.</p>
+             * <p>The parameter settings take effect only when <strong>HealthCheckEnabled</strong> is <strong>true</strong> for the current server group.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -773,19 +792,19 @@ public class UpdateServerGroupAttributeRequest extends Request {
             /**
              * <p>The domain name that is used for health checks.</p>
              * <ul>
-             * <li><p><strong>Internal IP address of the backend server</strong> (default): The internal IP address of the backend server is used as the domain name for health checks.</p>
+             * <li><p><strong>Use the internal IP address of the backend server</strong> (default): The internal IP address of the backend server is used as the domain name for health checks.</p>
              * </li>
-             * <li><p><strong>Custom domain name</strong>: Enter a domain name.</p>
+             * <li><p><strong>Specify a domain name</strong>: Enter a domain name.</p>
              * <ul>
              * <li><p>The domain name must be 1 to 80 characters in length.</p>
              * </li>
              * <li><p>It can contain lowercase letters, digits, hyphens (-), and periods (.).</p>
              * </li>
-             * <li><p>It must contain at least one period (.), and the period (.) cannot be at the beginning or end.</p>
+             * <li><p>It must contain at least one period (.), and cannot start or end with a period (.).</p>
              * </li>
              * <li><p>The rightmost domain label can contain only letters, and cannot contain digits or hyphens (-).</p>
              * </li>
-             * <li><p>The domain name cannot start or end with a hyphen (-).</p>
+             * <li><p>It cannot start or end with a hyphen (-).</p>
              * </li>
              * </ul>
              * </li>
@@ -803,7 +822,7 @@ public class UpdateServerGroupAttributeRequest extends Request {
             }
 
             /**
-             * <p>The HTTP version that is used for health checks. Valid values:</p>
+             * <p>The HTTP version for health checks. Valid values:</p>
              * <ul>
              * <li><strong>HTTP1.0</strong></li>
              * <li><strong>HTTP1.1</strong></li>
@@ -821,10 +840,10 @@ public class UpdateServerGroupAttributeRequest extends Request {
             }
 
             /**
-             * <p>The interval between two consecutive health checks. Unit: seconds. </p>
+             * <p>The time interval for the health check. Unit: seconds. </p>
              * <p>Valid values: <strong>1</strong> to <strong>50</strong>.</p>
              * <blockquote>
-             * <p>The parameter settings take effect only when <strong>HealthCheckEnabled</strong> is set to <strong>true</strong> for the server group.</p>
+             * <p>The parameter settings take effect only when <strong>HealthCheckEnabled</strong> is <strong>true</strong> for the current server group.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -838,11 +857,11 @@ public class UpdateServerGroupAttributeRequest extends Request {
             /**
              * <p>The HTTP method that is used for health checks. Valid values:</p>
              * <ul>
-             * <li><p><strong>GET</strong>: If the length of the response message exceeds 8 KB, the message is truncated. However, the health check result is not affected.</p>
+             * <li><p><strong>GET</strong>: If the length of the response packet exceeds 8 KB, the packet is truncated. However, the truncation does not affect the health check result.</p>
              * </li>
-             * <li><p><strong>POST</strong>: The POST method is used by default for gRPC listener health checks.</p>
+             * <li><p><strong>POST</strong>: By default, gRPC listeners use the POST method for health checks.</p>
              * </li>
-             * <li><p><strong>HEAD</strong>: The HEAD method is used by default for HTTP and HTTPS listener health checks.</p>
+             * <li><p><strong>HEAD</strong>: By default, HTTP and HTTPS listeners use the HEAD method for health checks.</p>
              * </li>
              * </ul>
              * <blockquote>
@@ -858,10 +877,10 @@ public class UpdateServerGroupAttributeRequest extends Request {
             }
 
             /**
-             * <p>The path that is used for health checks.</p>
-             * <p>The path must be 1 to 80 characters in length, and can contain only letters, digits, the characters <code>-/.%?#&amp;=</code>, and the extension characters <code>_;~!()*[]@$^:\&quot;,+</code>. The path must start with a forward slash.</p>
+             * <p>The path of the forwarding rule for the health check.</p>
+             * <p>The value must be 1 to 80 characters in length and can contain only letters, digits, and the following special characters: <code>-/.%?#&amp;=</code> and <code>_;~!()*[]@$^:\&quot;,+</code>. The URL must start with <code>/</code>.</p>
              * <blockquote>
-             * <p>This parameter takes effect only when <strong>HealthCheckEnabled</strong> is set to <strong>true</strong> and the <strong>HealthCheckProtocol</strong> settings are <strong>HTTP</strong> or <strong>HTTPS</strong> for the server group.</p>
+             * <p>This parameter takes effect only when <strong>HealthCheckEnabled</strong> is <strong>true</strong> and <strong>HealthCheckProtocol</strong> is set to <strong>HTTP</strong> or <strong>HTTPS</strong> for the current server group.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -873,11 +892,11 @@ public class UpdateServerGroupAttributeRequest extends Request {
             }
 
             /**
-             * <p>The protocol that is used for health checks. Valid values:</p>
+             * <p>The health check protocol. Valid values:</p>
              * <ul>
-             * <li><p><strong>HTTP</strong>: sends HEAD or GET requests for browser impersonation to check whether the server application is healthy.</p>
+             * <li><p><strong>HTTP</strong>: sends HEAD or GET requests for impersonation of browser access behavior to check whether the server application is healthy.</p>
              * </li>
-             * <li><p><strong>HTTPS</strong>: sends HEAD or GET requests for browser impersonation to check whether the server application is healthy. (Data encryption makes it more secure than HTTP.)</p>
+             * <li><p><strong>HTTPS</strong>: sends HEAD or GET requests for impersonation of browser access behavior to check whether the server application is healthy. (Data is encrypted, making it more secure than HTTP.)</p>
              * </li>
              * <li><p><strong>TCP</strong>: sends SYN handshake packets to check whether the server port is alive.</p>
              * </li>
@@ -894,10 +913,10 @@ public class UpdateServerGroupAttributeRequest extends Request {
             }
 
             /**
-             * <p>The timeout period to accept a response from a health check. If the backend ECS instance does not respond correctly within the specified time, the health check is failed. Unit: seconds.</p>
+             * <p>The timeout period to accept a response from a health check. If the backend ECS instance does not respond correctly within the specified time, the health check is determined as failed. Unit: seconds.</p>
              * <p>Valid values: <strong>1</strong> to <strong>300</strong>.</p>
              * <blockquote>
-             * <p>The parameter settings take effect only when <strong>HealthCheckEnabled</strong> is set to <strong>true</strong> for the server group.</p>
+             * <p>The parameter settings take effect only when <strong>HealthCheckEnabled</strong> is <strong>true</strong> for the current server group.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1004,7 +1023,7 @@ public class UpdateServerGroupAttributeRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable slow start. Valid values:</p>
+             * <p>Specifies whether to enable slow start.</p>
              * <ul>
              * <li><strong>true</strong>: enables slow start.</li>
              * <li><strong>false</strong>: disables slow start.</li>
@@ -1105,7 +1124,7 @@ public class UpdateServerGroupAttributeRequest extends Request {
             } 
 
             /**
-             * <p>The cookie configured on the server.</p>
+             * <p>The cookie that is configured on the server.</p>
              * <p>The cookie must be 1 to 200 characters in length, and can contain only ASCII letters and digits. It cannot contain commas (,), semicolons (;), or spaces, and cannot start with a dollar sign ($).</p>
              * <blockquote>
              * <p>This parameter takes effect only when <strong>StickySessionEnabled</strong> is set to <strong>true</strong> and <strong>StickySessionType</strong> is set to <strong>Server</strong> for the server group.</p>
@@ -1137,8 +1156,8 @@ public class UpdateServerGroupAttributeRequest extends Request {
             /**
              * <p>Specifies whether to enable session persistence. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: enables session persistence.</li>
-             * <li><strong>false</strong>: disables session persistence.</li>
+             * <li><strong>true</strong>: yes.</li>
+             * <li><strong>false</strong>: no.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1150,15 +1169,15 @@ public class UpdateServerGroupAttributeRequest extends Request {
             }
 
             /**
-             * <p>The method that is used to handle cookies. Valid values:</p>
+             * <p>The processing method for the Cookie. Valid values:</p>
              * <ul>
-             * <li><strong>Insert</strong>: inserts a cookie.
-             * When a client accesses the server for the first time, load balancing inserts a cookie (SERVERID) into the HTTP or HTTPS response. The next time the client accesses the server with this cookie, the load balancing service forwards the request to the recorded backend server.</li>
-             * <li><strong>Server</strong>: rewrites a cookie.
-             * When ALB detects a user-defined cookie, it rewrites the original cookie. The next time the client accesses the server with the new cookie, ALB forwards the request to the recorded backend server.</li>
+             * <li><strong>Insert</strong>: inserts a Cookie.
+             * When a client accesses for the first time, load balancing inserts a Cookie into the returned request (that is, inserts SERVERID into the HTTP or HTTPS response packet). The next time the client accesses with this Cookie, load balancing forwards the request to the previously recorded backend server.</li>
+             * <li><strong>Server</strong>: rewrites a Cookie.
+             * When load balancing detects a user-defined Cookie, it rewrites the original Cookie. The next time the client accesses with the new Cookie, load balancing forwards the request to the previously recorded backend server.</li>
              * </ul>
              * <blockquote>
-             * <p>This parameter takes effect only when <strong>StickySessionEnabled</strong> is set to <strong>true</strong> for the server group.</p>
+             * <p>This parameter takes effect only when <strong>StickySessionEnabled</strong> is <strong>true</strong> for the current server group.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
