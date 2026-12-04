@@ -26,6 +26,11 @@ public class ListIdentityProvidersRequest extends Request {
     private String direction;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("IdentityProviderType")
+    @com.aliyun.core.annotation.Validation(maxLength = 64)
+    private String identityProviderType;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("InstanceId")
     @com.aliyun.core.annotation.Validation(required = true, maxLength = 64)
     private String instanceId;
@@ -42,6 +47,7 @@ public class ListIdentityProvidersRequest extends Request {
         super(builder);
         this.regionId = builder.regionId;
         this.direction = builder.direction;
+        this.identityProviderType = builder.identityProviderType;
         this.instanceId = builder.instanceId;
         this.pageNumber = builder.pageNumber;
         this.pageSize = builder.pageSize;
@@ -75,6 +81,13 @@ public class ListIdentityProvidersRequest extends Request {
     }
 
     /**
+     * @return identityProviderType
+     */
+    public String getIdentityProviderType() {
+        return this.identityProviderType;
+    }
+
+    /**
      * @return instanceId
      */
     public String getInstanceId() {
@@ -98,6 +111,7 @@ public class ListIdentityProvidersRequest extends Request {
     public static final class Builder extends Request.Builder<ListIdentityProvidersRequest, Builder> {
         private String regionId; 
         private String direction; 
+        private String identityProviderType; 
         private String instanceId; 
         private Long pageNumber; 
         private Long pageSize; 
@@ -110,6 +124,7 @@ public class ListIdentityProvidersRequest extends Request {
             super(request);
             this.regionId = request.regionId;
             this.direction = request.direction;
+            this.identityProviderType = request.identityProviderType;
             this.instanceId = request.instanceId;
             this.pageNumber = request.pageNumber;
             this.pageSize = request.pageSize;
@@ -133,6 +148,18 @@ public class ListIdentityProvidersRequest extends Request {
         public Builder direction(String direction) {
             this.putQueryParameter("Direction", direction);
             this.direction = direction;
+            return this;
+        }
+
+        /**
+         * <p>Filters identity providers by an exact identity provider type URN. This parameter can be used with Direction. If this parameter is omitted, all visible types are queried.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>urn:alibaba:idaas:idp:alibaba:dingtalk:orgapp:pull</p>
+         */
+        public Builder identityProviderType(String identityProviderType) {
+            this.putQueryParameter("IdentityProviderType", identityProviderType);
+            this.identityProviderType = identityProviderType;
             return this;
         }
 

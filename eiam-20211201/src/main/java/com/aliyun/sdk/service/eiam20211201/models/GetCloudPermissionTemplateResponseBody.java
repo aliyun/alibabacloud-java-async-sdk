@@ -434,6 +434,9 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ApplicableScope")
         private ApplicableScope applicableScope;
 
+        @com.aliyun.core.annotation.NameInMap("ApprovalExemptStatus")
+        private String approvalExemptStatus;
+
         @com.aliyun.core.annotation.NameInMap("CloudAccountId")
         private String cloudAccountId;
 
@@ -488,6 +491,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
         private CloudPermissionTemplate(Builder builder) {
             this.allowRequest = builder.allowRequest;
             this.applicableScope = builder.applicableScope;
+            this.approvalExemptStatus = builder.approvalExemptStatus;
             this.cloudAccountId = builder.cloudAccountId;
             this.cloudPermissionTemplateCreator = builder.cloudPermissionTemplateCreator;
             this.cloudPermissionTemplateId = builder.cloudPermissionTemplateId;
@@ -527,6 +531,13 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
          */
         public ApplicableScope getApplicableScope() {
             return this.applicableScope;
+        }
+
+        /**
+         * @return approvalExemptStatus
+         */
+        public String getApprovalExemptStatus() {
+            return this.approvalExemptStatus;
         }
 
         /**
@@ -651,6 +662,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
         public static final class Builder {
             private Boolean allowRequest; 
             private ApplicableScope applicableScope; 
+            private String approvalExemptStatus; 
             private String cloudAccountId; 
             private CloudPermissionTemplateCreator cloudPermissionTemplateCreator; 
             private String cloudPermissionTemplateId; 
@@ -675,6 +687,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
             private Builder(CloudPermissionTemplate model) {
                 this.allowRequest = model.allowRequest;
                 this.applicableScope = model.applicableScope;
+                this.approvalExemptStatus = model.approvalExemptStatus;
                 this.cloudAccountId = model.cloudAccountId;
                 this.cloudPermissionTemplateCreator = model.cloudPermissionTemplateCreator;
                 this.cloudPermissionTemplateId = model.cloudPermissionTemplateId;
@@ -710,6 +723,17 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
              */
             public Builder applicableScope(ApplicableScope applicableScope) {
                 this.applicableScope = applicableScope;
+                return this;
+            }
+
+            /**
+             * <p>The approval exemption switch for the template. Valid values: enabled and disabled. Default value: disabled.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>disabled</p>
+             */
+            public Builder approvalExemptStatus(String approvalExemptStatus) {
+                this.approvalExemptStatus = approvalExemptStatus;
                 return this;
             }
 

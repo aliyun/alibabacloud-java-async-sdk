@@ -98,6 +98,9 @@ public class GetIdentityProviderResponseBody extends TeaModel {
      * <p>GetIdentityProviderResponseBody</p>
      */
     public static class DingtalkAppConfig extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("AgentId")
+        private String agentId;
+
         @com.aliyun.core.annotation.NameInMap("AppKey")
         private String appKey;
 
@@ -120,6 +123,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         private String verificationToken;
 
         private DingtalkAppConfig(Builder builder) {
+            this.agentId = builder.agentId;
             this.appKey = builder.appKey;
             this.appSecret = builder.appSecret;
             this.corpId = builder.corpId;
@@ -135,6 +139,13 @@ public class GetIdentityProviderResponseBody extends TeaModel {
 
         public static DingtalkAppConfig create() {
             return builder().build();
+        }
+
+        /**
+         * @return agentId
+         */
+        public String getAgentId() {
+            return this.agentId;
         }
 
         /**
@@ -187,6 +198,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private String agentId; 
             private String appKey; 
             private String appSecret; 
             private String corpId; 
@@ -199,6 +211,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
             } 
 
             private Builder(DingtalkAppConfig model) {
+                this.agentId = model.agentId;
                 this.appKey = model.appKey;
                 this.appSecret = model.appSecret;
                 this.corpId = model.corpId;
@@ -207,6 +220,17 @@ public class GetIdentityProviderResponseBody extends TeaModel {
                 this.encryptKey = model.encryptKey;
                 this.verificationToken = model.verificationToken;
             } 
+
+            /**
+             * <p>The AgentId of the DingTalk first-party inbound application.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1289xxxxx</p>
+             */
+            public Builder agentId(String agentId) {
+                this.agentId = agentId;
+                return this;
+            }
 
             /**
              * <p>The AppKey of the DingTalk first-party application.</p>

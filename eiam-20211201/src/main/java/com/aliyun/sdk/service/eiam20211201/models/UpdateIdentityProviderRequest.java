@@ -379,6 +379,9 @@ public class UpdateIdentityProviderRequest extends Request {
      * <p>UpdateIdentityProviderRequest</p>
      */
     public static class DingtalkAppConfig extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("AgentId")
+        private String agentId;
+
         @com.aliyun.core.annotation.NameInMap("AppKey")
         private String appKey;
 
@@ -395,6 +398,7 @@ public class UpdateIdentityProviderRequest extends Request {
         private String verificationToken;
 
         private DingtalkAppConfig(Builder builder) {
+            this.agentId = builder.agentId;
             this.appKey = builder.appKey;
             this.appSecret = builder.appSecret;
             this.dingtalkLoginVersion = builder.dingtalkLoginVersion;
@@ -408,6 +412,13 @@ public class UpdateIdentityProviderRequest extends Request {
 
         public static DingtalkAppConfig create() {
             return builder().build();
+        }
+
+        /**
+         * @return agentId
+         */
+        public String getAgentId() {
+            return this.agentId;
         }
 
         /**
@@ -446,6 +457,7 @@ public class UpdateIdentityProviderRequest extends Request {
         }
 
         public static final class Builder {
+            private String agentId; 
             private String appKey; 
             private String appSecret; 
             private String dingtalkLoginVersion; 
@@ -456,12 +468,24 @@ public class UpdateIdentityProviderRequest extends Request {
             } 
 
             private Builder(DingtalkAppConfig model) {
+                this.agentId = model.agentId;
                 this.appKey = model.appKey;
                 this.appSecret = model.appSecret;
                 this.dingtalkLoginVersion = model.dingtalkLoginVersion;
                 this.encryptKey = model.encryptKey;
                 this.verificationToken = model.verificationToken;
             } 
+
+            /**
+             * <p>The AgentId of the DingTalk first-party inbound application. This parameter is optional. If this parameter is not specified or is left empty, the original value is retained.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123456789</p>
+             */
+            public Builder agentId(String agentId) {
+                this.agentId = agentId;
+                return this;
+            }
 
             /**
              * <p>The AppKey of the DingTalk first-party application.</p>

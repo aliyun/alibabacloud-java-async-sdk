@@ -33,8 +33,12 @@ public class UpdateCloudAccountRequest extends Request {
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("CloudAccountName")
-    @com.aliyun.core.annotation.Validation(required = true, maxLength = 64)
+    @com.aliyun.core.annotation.Validation(maxLength = 64)
     private String cloudAccountName;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("CloudAccountOwner")
+    private CloudAccountOwner cloudAccountOwner;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("InstanceId")
@@ -47,6 +51,7 @@ public class UpdateCloudAccountRequest extends Request {
         this.clientToken = builder.clientToken;
         this.cloudAccountId = builder.cloudAccountId;
         this.cloudAccountName = builder.cloudAccountName;
+        this.cloudAccountOwner = builder.cloudAccountOwner;
         this.instanceId = builder.instanceId;
     }
 
@@ -92,6 +97,13 @@ public class UpdateCloudAccountRequest extends Request {
     }
 
     /**
+     * @return cloudAccountOwner
+     */
+    public CloudAccountOwner getCloudAccountOwner() {
+        return this.cloudAccountOwner;
+    }
+
+    /**
      * @return instanceId
      */
     public String getInstanceId() {
@@ -103,6 +115,7 @@ public class UpdateCloudAccountRequest extends Request {
         private String clientToken; 
         private String cloudAccountId; 
         private String cloudAccountName; 
+        private CloudAccountOwner cloudAccountOwner; 
         private String instanceId; 
 
         private Builder() {
@@ -115,6 +128,7 @@ public class UpdateCloudAccountRequest extends Request {
             this.clientToken = request.clientToken;
             this.cloudAccountId = request.cloudAccountId;
             this.cloudAccountName = request.cloudAccountName;
+            this.cloudAccountOwner = request.cloudAccountOwner;
             this.instanceId = request.instanceId;
         } 
 
@@ -155,7 +169,6 @@ public class UpdateCloudAccountRequest extends Request {
 
         /**
          * <p>The cloud account name.</p>
-         * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_account_xxx</p>
@@ -163,6 +176,15 @@ public class UpdateCloudAccountRequest extends Request {
         public Builder cloudAccountName(String cloudAccountName) {
             this.putQueryParameter("CloudAccountName", cloudAccountName);
             this.cloudAccountName = cloudAccountName;
+            return this;
+        }
+
+        /**
+         * <p>The cloud account approval owner.</p>
+         */
+        public Builder cloudAccountOwner(CloudAccountOwner cloudAccountOwner) {
+            this.putQueryParameter("CloudAccountOwner", cloudAccountOwner);
+            this.cloudAccountOwner = cloudAccountOwner;
             return this;
         }
 
@@ -186,4 +208,58 @@ public class UpdateCloudAccountRequest extends Request {
 
     } 
 
+    /**
+     * 
+     * {@link UpdateCloudAccountRequest} extends {@link TeaModel}
+     *
+     * <p>UpdateCloudAccountRequest</p>
+     */
+    public static class CloudAccountOwner extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("UserIds")
+        private java.util.List<String> userIds;
+
+        private CloudAccountOwner(Builder builder) {
+            this.userIds = builder.userIds;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static CloudAccountOwner create() {
+            return builder().build();
+        }
+
+        /**
+         * @return userIds
+         */
+        public java.util.List<String> getUserIds() {
+            return this.userIds;
+        }
+
+        public static final class Builder {
+            private java.util.List<String> userIds; 
+
+            private Builder() {
+            } 
+
+            private Builder(CloudAccountOwner model) {
+                this.userIds = model.userIds;
+            } 
+
+            /**
+             * <p>The list of owner user IDs.</p>
+             */
+            public Builder userIds(java.util.List<String> userIds) {
+                this.userIds = userIds;
+                return this;
+            }
+
+            public CloudAccountOwner build() {
+                return new CloudAccountOwner(this);
+            } 
+
+        } 
+
+    }
 }

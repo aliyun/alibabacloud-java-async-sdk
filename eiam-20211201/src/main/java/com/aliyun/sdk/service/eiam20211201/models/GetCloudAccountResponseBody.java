@@ -284,6 +284,60 @@ public class GetCloudAccountResponseBody extends TeaModel {
      *
      * <p>GetCloudAccountResponseBody</p>
      */
+    public static class CloudAccountOwner extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("UserIds")
+        private java.util.List<String> userIds;
+
+        private CloudAccountOwner(Builder builder) {
+            this.userIds = builder.userIds;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static CloudAccountOwner create() {
+            return builder().build();
+        }
+
+        /**
+         * @return userIds
+         */
+        public java.util.List<String> getUserIds() {
+            return this.userIds;
+        }
+
+        public static final class Builder {
+            private java.util.List<String> userIds; 
+
+            private Builder() {
+            } 
+
+            private Builder(CloudAccountOwner model) {
+                this.userIds = model.userIds;
+            } 
+
+            /**
+             * <p>The user IDs of the owners. If not configured, an empty array is returned.</p>
+             */
+            public Builder userIds(java.util.List<String> userIds) {
+                this.userIds = userIds;
+                return this;
+            }
+
+            public CloudAccountOwner build() {
+                return new CloudAccountOwner(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetCloudAccountResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetCloudAccountResponseBody</p>
+     */
     public static class CloudAccountProviderConfig extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Audience")
         private String audience;
@@ -510,6 +564,9 @@ public class GetCloudAccountResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("CloudAccountName")
         private String cloudAccountName;
 
+        @com.aliyun.core.annotation.NameInMap("CloudAccountOwner")
+        private CloudAccountOwner cloudAccountOwner;
+
         @com.aliyun.core.annotation.NameInMap("CloudAccountProviderConfig")
         private CloudAccountProviderConfig cloudAccountProviderConfig;
 
@@ -552,6 +609,7 @@ public class GetCloudAccountResponseBody extends TeaModel {
             this.cloudAccountHealthCheckResult = builder.cloudAccountHealthCheckResult;
             this.cloudAccountId = builder.cloudAccountId;
             this.cloudAccountName = builder.cloudAccountName;
+            this.cloudAccountOwner = builder.cloudAccountOwner;
             this.cloudAccountProviderConfig = builder.cloudAccountProviderConfig;
             this.cloudAccountProviderName = builder.cloudAccountProviderName;
             this.cloudAccountSite = builder.cloudAccountSite;
@@ -607,6 +665,13 @@ public class GetCloudAccountResponseBody extends TeaModel {
          */
         public String getCloudAccountName() {
             return this.cloudAccountName;
+        }
+
+        /**
+         * @return cloudAccountOwner
+         */
+        public CloudAccountOwner getCloudAccountOwner() {
+            return this.cloudAccountOwner;
         }
 
         /**
@@ -699,6 +764,7 @@ public class GetCloudAccountResponseBody extends TeaModel {
             private CloudAccountHealthCheckResult cloudAccountHealthCheckResult; 
             private String cloudAccountId; 
             private String cloudAccountName; 
+            private CloudAccountOwner cloudAccountOwner; 
             private CloudAccountProviderConfig cloudAccountProviderConfig; 
             private String cloudAccountProviderName; 
             private String cloudAccountSite; 
@@ -721,6 +787,7 @@ public class GetCloudAccountResponseBody extends TeaModel {
                 this.cloudAccountHealthCheckResult = model.cloudAccountHealthCheckResult;
                 this.cloudAccountId = model.cloudAccountId;
                 this.cloudAccountName = model.cloudAccountName;
+                this.cloudAccountOwner = model.cloudAccountOwner;
                 this.cloudAccountProviderConfig = model.cloudAccountProviderConfig;
                 this.cloudAccountProviderName = model.cloudAccountProviderName;
                 this.cloudAccountSite = model.cloudAccountSite;
@@ -789,6 +856,14 @@ public class GetCloudAccountResponseBody extends TeaModel {
              */
             public Builder cloudAccountName(String cloudAccountName) {
                 this.cloudAccountName = cloudAccountName;
+                return this;
+            }
+
+            /**
+             * <p>The approval owner of the cloud account.</p>
+             */
+            public Builder cloudAccountOwner(CloudAccountOwner cloudAccountOwner) {
+                this.cloudAccountOwner = cloudAccountOwner;
                 return this;
             }
 

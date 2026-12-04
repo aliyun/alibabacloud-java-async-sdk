@@ -30,6 +30,11 @@ public class CreateCloudPermissionTemplateRequest extends Request {
     private ApplicableScope applicableScope;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ApprovalExemptStatus")
+    @com.aliyun.core.annotation.Validation(maxLength = 64)
+    private String approvalExemptStatus;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ClientToken")
     private String clientToken;
 
@@ -67,6 +72,7 @@ public class CreateCloudPermissionTemplateRequest extends Request {
         this.regionId = builder.regionId;
         this.allowRequest = builder.allowRequest;
         this.applicableScope = builder.applicableScope;
+        this.approvalExemptStatus = builder.approvalExemptStatus;
         this.clientToken = builder.clientToken;
         this.cloudAccountId = builder.cloudAccountId;
         this.cloudAccountResources = builder.cloudAccountResources;
@@ -108,6 +114,13 @@ public class CreateCloudPermissionTemplateRequest extends Request {
      */
     public ApplicableScope getApplicableScope() {
         return this.applicableScope;
+    }
+
+    /**
+     * @return approvalExemptStatus
+     */
+    public String getApprovalExemptStatus() {
+        return this.approvalExemptStatus;
     }
 
     /**
@@ -163,6 +176,7 @@ public class CreateCloudPermissionTemplateRequest extends Request {
         private String regionId; 
         private Boolean allowRequest; 
         private ApplicableScope applicableScope; 
+        private String approvalExemptStatus; 
         private String clientToken; 
         private String cloudAccountId; 
         private java.util.List<CloudAccountResources> cloudAccountResources; 
@@ -180,6 +194,7 @@ public class CreateCloudPermissionTemplateRequest extends Request {
             this.regionId = request.regionId;
             this.allowRequest = request.allowRequest;
             this.applicableScope = request.applicableScope;
+            this.approvalExemptStatus = request.approvalExemptStatus;
             this.clientToken = request.clientToken;
             this.cloudAccountId = request.cloudAccountId;
             this.cloudAccountResources = request.cloudAccountResources;
@@ -216,6 +231,18 @@ public class CreateCloudPermissionTemplateRequest extends Request {
         public Builder applicableScope(ApplicableScope applicableScope) {
             this.putQueryParameter("ApplicableScope", applicableScope);
             this.applicableScope = applicableScope;
+            return this;
+        }
+
+        /**
+         * <p>The approval exemption configuration of the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>disabled</p>
+         */
+        public Builder approvalExemptStatus(String approvalExemptStatus) {
+            this.putQueryParameter("ApprovalExemptStatus", approvalExemptStatus);
+            this.approvalExemptStatus = approvalExemptStatus;
             return this;
         }
 
