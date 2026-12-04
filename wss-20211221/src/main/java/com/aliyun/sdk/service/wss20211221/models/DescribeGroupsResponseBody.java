@@ -189,7 +189,7 @@ public class DescribeGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last trigger time.</p>
+             * <p>The last time the alert was triggered.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-07-23 10:20:30</p>
@@ -489,7 +489,7 @@ public class DescribeGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time. The time is in ISO 8601 format and the UTC time zone.</p>
+             * <p>The expiration time in ISO 8601 format in the UTC time zone.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-05T15:59Z</p>
@@ -533,7 +533,7 @@ public class DescribeGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The purchase period.</p>
+             * <p>The purchase cycle.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -544,7 +544,7 @@ public class DescribeGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the current period. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The end time of the current cycle in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-01 00:00:00</p>
@@ -555,7 +555,7 @@ public class DescribeGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the current period. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The start time of the current cycle in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-01 00:00:00</p>
@@ -566,7 +566,7 @@ public class DescribeGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The period unit.</p>
+             * <p>The cycle unit.</p>
              * 
              * <strong>example:</strong>
              * <p>Year</p>
@@ -599,7 +599,7 @@ public class DescribeGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time. The time is in ISO 8601 format and the UTC time zone.</p>
+             * <p>The start time in ISO 8601 format in the UTC time zone.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-08-05T02:31Z</p>

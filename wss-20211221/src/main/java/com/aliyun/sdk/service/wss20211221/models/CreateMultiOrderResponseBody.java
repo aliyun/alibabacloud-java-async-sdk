@@ -67,7 +67,7 @@ public class CreateMultiOrderResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of order IDs.</p>
+         * <p>The order IDs.</p>
          */
         public Builder orderIds(java.util.List<Long> orderIds) {
             this.orderIds = orderIds;

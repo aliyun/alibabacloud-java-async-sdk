@@ -115,7 +115,7 @@ public class SetAgentCreditQuotaRequest extends Request {
         } 
 
         /**
-         * <p>The list of Agent IDs.</p>
+         * <p>The list of agent IDs.</p>
          */
         public Builder agentIds(java.util.List<String> agentIds) {
             this.putQueryParameter("AgentIds", agentIds);
@@ -124,7 +124,7 @@ public class SetAgentCreditQuotaRequest extends Request {
         }
 
         /**
-         * <p>The Agent type.</p>
+         * <p>The agent type.</p>
          * 
          * <strong>example:</strong>
          * <p>JVSClaw</p>
@@ -160,11 +160,11 @@ public class SetAgentCreditQuotaRequest extends Request {
         }
 
         /**
-         * <p>The operator scenarios type. Valid values:</p>
+         * <p>The type of operator scenarios. Valid values:</p>
          * <ul>
-         * <li>If this parameter is not specified or is set to NaturalMonthlyOwn: calendar month exclusive.</li>
-         * <li>JzYearlyShare: Jiaozi yearly shared.</li>
-         * <li>JzYearlyOwn: Jiaozi yearly exclusive.</li>
+         * <li>NaturalMonthlyOwn or not specified: natural monthly exclusive</li>
+         * <li>JzYearlyShare: Jz yearly shared</li>
+         * <li>JzYearlyOwn: Jz yearly exclusive</li>
          * </ul>
          * 
          * <strong>example:</strong>

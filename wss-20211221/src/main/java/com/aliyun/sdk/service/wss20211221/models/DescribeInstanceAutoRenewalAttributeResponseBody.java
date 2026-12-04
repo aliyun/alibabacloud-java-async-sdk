@@ -132,7 +132,7 @@ public class DescribeInstanceAutoRenewalAttributeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The total number of entries that meet the query conditions.</p>
+         * <p>The total number of records that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -143,7 +143,7 @@ public class DescribeInstanceAutoRenewalAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of instances and their auto-renewal status.</p>
+         * <p>The list of instances and their auto-renewal statuses.</p>
          */
         public Builder instanceAttribute(java.util.List<InstanceAttribute> instanceAttribute) {
             this.instanceAttribute = instanceAttribute;
@@ -151,7 +151,7 @@ public class DescribeInstanceAutoRenewalAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries to return per query.</p>
+         * <p>The maximum number of records to return for a single query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -162,7 +162,7 @@ public class DescribeInstanceAutoRenewalAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The mark for paging. Leave this parameter empty for the first query. For subsequent paging, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.</p>
+         * <p>The token for the paging query. Leave this parameter empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAV3MpHK1AP0pfERHZN5pu6k=</p>
@@ -184,7 +184,7 @@ public class DescribeInstanceAutoRenewalAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries returned per page.</p>
+         * <p>The maximum number of records returned per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -195,7 +195,7 @@ public class DescribeInstanceAutoRenewalAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
+         * <p>The unique ID of the request. You can use this ID to troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>72481C12-69AB-5CE1-8A35-A8EFA921****</p>
@@ -288,11 +288,7 @@ public class DescribeInstanceAutoRenewalAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The auto-renewal status. Valid values:</p>
-             * <ul>
-             * <li>true: Auto-renewal is enabled.</li>
-             * <li>false: Auto-renewal is disabled.</li>
-             * </ul>
+             * <p>The auto-renewal status. Valid values: true: Auto-renewal is enabled. false: Auto-renewal is disabled.</p>
              */
             public Builder autoRenewal(Boolean autoRenewal) {
                 this.autoRenewal = autoRenewal;
@@ -300,7 +296,7 @@ public class DescribeInstanceAutoRenewalAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID, which identifies the purchased instance.</p>
+             * <p>The instance ID, which is used to identify the purchased instance.</p>
              * 
              * <strong>example:</strong>
              * <p>cp-0bw2ew49****</p>

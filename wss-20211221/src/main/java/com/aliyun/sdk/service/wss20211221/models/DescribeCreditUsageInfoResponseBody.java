@@ -225,7 +225,7 @@ public class DescribeCreditUsageInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of instances being deducted.</p>
+             * <p>The number of instances currently being deducted.</p>
              * 
              * <strong>example:</strong>
              * <p>23</p>
@@ -592,7 +592,7 @@ public class DescribeCreditUsageInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of currently available instances for the reported resources.</p>
+             * <p>The number of currently available instances for the registered resources.</p>
              * 
              * <strong>example:</strong>
              * <p>9976.00</p>
@@ -619,7 +619,7 @@ public class DescribeCreditUsageInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the current instance expires, in the <code>YYYY-MM-DD HH:mm:ss</code> format.</p>
+             * <p>The time when the current instance expires, in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-12-02 00:00:00</p>
@@ -644,7 +644,7 @@ public class DescribeCreditUsageInfoResponseBody extends TeaModel {
              * <p>The remaining amount of the currently active credit package.</p>
              * 
              * <strong>example:</strong>
-             * <p>Remaining credits for the current period</p>
+             * <p>180</p>
              */
             public Builder currentRemainCredit(Long currentRemainCredit) {
                 this.currentRemainCredit = currentRemainCredit;
@@ -655,7 +655,7 @@ public class DescribeCreditUsageInfoResponseBody extends TeaModel {
              * <p>The total amount of the currently active credit package.</p>
              * 
              * <strong>example:</strong>
-             * <p>Credit quota for the current period</p>
+             * <p>300</p>
              */
             public Builder currentTotalCredit(Long currentTotalCredit) {
                 this.currentTotalCredit = currentTotalCredit;
@@ -666,7 +666,7 @@ public class DescribeCreditUsageInfoResponseBody extends TeaModel {
              * <p>The used amount of the currently active credit package.</p>
              * 
              * <strong>example:</strong>
-             * <p>Credits consumed in the current period</p>
+             * <p>120</p>
              */
             public Builder currentUsedCredit(Long currentUsedCredit) {
                 this.currentUsedCredit = currentUsedCredit;
@@ -677,7 +677,7 @@ public class DescribeCreditUsageInfoResponseBody extends TeaModel {
              * <p>The credit usage in the last day.</p>
              * 
              * <strong>example:</strong>
-             * <p>Credits consumed in the last day</p>
+             * <p>12</p>
              */
             public Builder dayUsedCredit(Long dayUsedCredit) {
                 this.dayUsedCredit = dayUsedCredit;
@@ -685,7 +685,7 @@ public class DescribeCreditUsageInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last trigger time.</p>
+             * <p>The last triggered time.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-05-02 10:10:10</p>
@@ -696,7 +696,7 @@ public class DescribeCreditUsageInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The credit quota for the current period.</p>
+             * <p>The credit quota in the current period.</p>
              * 
              * <strong>example:</strong>
              * <p>2000</p>
@@ -707,7 +707,7 @@ public class DescribeCreditUsageInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pay-as-you-go credits consumed in the current period.</p>
+             * <p>The pay-as-you-go credit consumption in the current period.</p>
              * 
              * <strong>example:</strong>
              * <p>240</p>
@@ -718,7 +718,7 @@ public class DescribeCreditUsageInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The shared credits consumed in the current period.</p>
+             * <p>The shared credit consumption in the current period.</p>
              * 
              * <strong>example:</strong>
              * <p>120</p>
@@ -740,7 +740,7 @@ public class DescribeCreditUsageInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total credits consumed in the current period.</p>
+             * <p>The total credit consumption in the current period.</p>
              * 
              * <strong>example:</strong>
              * <p>360</p>
@@ -765,7 +765,7 @@ public class DescribeCreditUsageInfoResponseBody extends TeaModel {
              * <p>The cumulative remaining billable credits.</p>
              * 
              * <strong>example:</strong>
-             * <p>Remaining credits</p>
+             * <p>640</p>
              */
             public Builder remainCredit(Long remainCredit) {
                 this.remainCredit = remainCredit;
@@ -781,7 +781,7 @@ public class DescribeCreditUsageInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The used quota for today.</p>
+             * <p>The used quota today.</p>
              * 
              * <strong>example:</strong>
              * <p>200</p>
@@ -792,10 +792,10 @@ public class DescribeCreditUsageInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cumulative total credits.</p>
+             * <p>The total cumulative credits.</p>
              * 
              * <strong>example:</strong>
-             * <p>Credit quota</p>
+             * <p>1000</p>
              */
             public Builder totalCredit(Long totalCredit) {
                 this.totalCredit = totalCredit;
@@ -817,7 +817,7 @@ public class DescribeCreditUsageInfoResponseBody extends TeaModel {
              * <p>The cumulative credit usage.</p>
              * 
              * <strong>example:</strong>
-             * <p>Total credits consumed</p>
+             * <p>360</p>
              */
             public Builder totalUsedCredit(Long totalUsedCredit) {
                 this.totalUsedCredit = totalUsedCredit;
@@ -839,7 +839,7 @@ public class DescribeCreditUsageInfoResponseBody extends TeaModel {
              * <p>The credit usage in the last week.</p>
              * 
              * <strong>example:</strong>
-             * <p>Credits consumed in the last week</p>
+             * <p>84</p>
              */
             public Builder weekUsedCredit(Long weekUsedCredit) {
                 this.weekUsedCredit = weekUsedCredit;
@@ -914,7 +914,7 @@ public class DescribeCreditUsageInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The primary key for usage. The value is <code>aliUid</code> when <code>UsageType</code> is <code>User</code>, the credit package instance ID when <code>UsageType</code> is <code>CreditPackage</code>, and the agent ID when <code>UsageType</code> is <code>Agent</code>.</p>
+             * <p>The primary key for usage. The value is <code>aliUid</code> when <code>UsageType=User</code>, the credit package instance ID when <code>UsageType=CreditPackage</code>, and <code>AgentId</code> when <code>UsageType=Agent</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>agent-abc</p>

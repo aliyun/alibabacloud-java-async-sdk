@@ -311,7 +311,7 @@ public class DescribeDeductionStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time in the YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The creation time. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-01-01 00:00:00</p>
@@ -322,7 +322,7 @@ public class DescribeDeductionStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time in the YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The end time. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-12-31 23:59:59</p>
@@ -333,7 +333,7 @@ public class DescribeDeductionStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time in the YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The expiration time. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-12-31 23:59:59</p>
@@ -366,7 +366,7 @@ public class DescribeDeductionStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether LingXiao is excluded.</p>
+             * <p>Specifies whether Lingxiao is not used.</p>
              */
             public Builder noLx(Boolean noLx) {
                 this.noLx = noLx;
@@ -374,10 +374,10 @@ public class DescribeDeductionStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source when LingXiao is excluded.</p>
+             * <p>The source when Lingxiao is not used.</p>
              * 
              * <strong>example:</strong>
-             * <p>无凌霄来源示例值</p>
+             * <p>Sample value for the source when Lingxiao is not used</p>
              */
             public Builder noLxSource(String noLxSource) {
                 this.noLxSource = noLxSource;
@@ -407,7 +407,7 @@ public class DescribeDeductionStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time in the YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The start time. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-01-01 00:00:00</p>
@@ -523,7 +523,7 @@ public class DescribeDeductionStatisticResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The consumption duration, in seconds.</p>
+             * <p>The consumption duration in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>7000</p>
@@ -534,7 +534,7 @@ public class DescribeDeductionStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The deduction date in the YYYY-MM-DD format.</p>
+             * <p>The deduction date. The format is YYYY-MM-DD.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-01-01</p>
@@ -628,7 +628,7 @@ public class DescribeDeductionStatisticResponseBody extends TeaModel {
             } 
 
             /**
-             * <p><strong>The consumption duration, in seconds.</strong></p>
+             * <p><strong>The consumption duration in seconds.</strong></p>
              * 
              * <strong>example:</strong>
              * <p>6000</p>
@@ -733,7 +733,7 @@ public class DescribeDeductionStatisticResponseBody extends TeaModel {
             } 
 
             /**
-             * <p><strong>The list of available core-hour package resources.</strong></p>
+             * <p><strong>The active core-hour package resources.</strong></p>
              */
             public Builder availableCorePackages(java.util.List<AvailableCorePackages> availableCorePackages) {
                 this.availableCorePackages = availableCorePackages;
@@ -741,7 +741,7 @@ public class DescribeDeductionStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The deduction details.</p>
+             * <p>The details of the deduction data.</p>
              */
             public Builder deductions(java.util.List<Deductions> deductions) {
                 this.deductions = deductions;
@@ -749,7 +749,7 @@ public class DescribeDeductionStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>The list of usage records.</strong></p>
+             * <p><strong>The usage list.</strong></p>
              */
             public Builder usages(java.util.List<Usages> usages) {
                 this.usages = usages;

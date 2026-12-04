@@ -132,7 +132,7 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>调用明细列表。</p>
+         * <p>The list of AI invocation details on the current page. If no records are found, an empty array is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>[]</p>
@@ -143,7 +143,7 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>当前页码。</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -154,7 +154,7 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>当前页大小。</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -165,7 +165,7 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>实际查询终点。翻页时应复用此值。</p>
+         * <p>The actual end time of the query, in the ISO 8601 standard and UTC+08:00 time zone. Reuse this value when you turn pages.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-11-06T00:00:00+08:00</p>
@@ -176,7 +176,7 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>实际查询起点。翻页时应复用此值。</p>
+         * <p>The actual start time of the query, in the ISO 8601 standard and UTC+08:00 time zone. Reuse this value when you turn pages.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-11-05T00:00:00+08:00</p>
@@ -187,7 +187,7 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>POP 请求 ID。</p>
+         * <p>The request ID of the current API operation, which is used to troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>00000000-0000-4000-8000-000000000001</p>
@@ -198,7 +198,7 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>满足条件的总记录数。</p>
+         * <p>The total number of invocation records that meet the query conditions, including records that do not match any deducted points.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -306,7 +306,7 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>显式缓存创建积分，单位为积分，使用十进制字符串表示；真实零值为 0。</p>
+             * <p>The explicit cache creation points, in points, represented as a decimal string. A true zero value is 0.</p>
              * 
              * <strong>example:</strong>
              * <p>0.15</p>
@@ -317,7 +317,7 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>显式缓存命中积分，单位为积分，使用十进制字符串表示；真实零值为 0。</p>
+             * <p>The explicit cache hit points, in points, represented as a decimal string. A true zero value is 0.</p>
              * 
              * <strong>example:</strong>
              * <p>0.01896</p>
@@ -328,7 +328,7 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>隐式缓存命中积分，单位为积分，使用十进制字符串表示；真实零值为 0。</p>
+             * <p>The implicit cache hit points, in points, represented as a decimal string. A true zero value is 0.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -339,7 +339,7 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>普通输入积分，单位为积分，使用十进制字符串表示；真实零值为 0。</p>
+             * <p>The normal input points, in points, represented as a decimal string. A true zero value is 0.</p>
              * 
              * <strong>example:</strong>
              * <p>0.02</p>
@@ -350,7 +350,7 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>输出积分，单位为积分，使用十进制字符串表示；真实零值为 0。</p>
+             * <p>The output points, in points, represented as a decimal string. A true zero value is 0.</p>
              * 
              * <strong>example:</strong>
              * <p>0.1</p>
@@ -377,11 +377,17 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("AgentType")
         private String agentType;
 
+        @com.aliyun.core.annotation.NameInMap("BatchId")
+        private String batchId;
+
         @com.aliyun.core.annotation.NameInMap("CallStatus")
         private String callStatus;
 
         @com.aliyun.core.annotation.NameInMap("CallTime")
         private String callTime;
+
+        @com.aliyun.core.annotation.NameInMap("CallType")
+        private String callType;
 
         @com.aliyun.core.annotation.NameInMap("FirstTokenLatencyMs")
         private Long firstTokenLatencyMs;
@@ -410,13 +416,18 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("RequestId")
         private String requestId;
 
+        @com.aliyun.core.annotation.NameInMap("UpstreamRequestId")
+        private String upstreamRequestId;
+
         @com.aliyun.core.annotation.NameInMap("WyId")
         private String wyId;
 
         private CallDetails(Builder builder) {
             this.agentType = builder.agentType;
+            this.batchId = builder.batchId;
             this.callStatus = builder.callStatus;
             this.callTime = builder.callTime;
+            this.callType = builder.callType;
             this.firstTokenLatencyMs = builder.firstTokenLatencyMs;
             this.gatewayRegion = builder.gatewayRegion;
             this.httpStatusCode = builder.httpStatusCode;
@@ -426,6 +437,7 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
             this.points = builder.points;
             this.pointsBreakdown = builder.pointsBreakdown;
             this.requestId = builder.requestId;
+            this.upstreamRequestId = builder.upstreamRequestId;
             this.wyId = builder.wyId;
         }
 
@@ -445,6 +457,13 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
         }
 
         /**
+         * @return batchId
+         */
+        public String getBatchId() {
+            return this.batchId;
+        }
+
+        /**
          * @return callStatus
          */
         public String getCallStatus() {
@@ -456,6 +475,13 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
          */
         public String getCallTime() {
             return this.callTime;
+        }
+
+        /**
+         * @return callType
+         */
+        public String getCallType() {
+            return this.callType;
         }
 
         /**
@@ -522,6 +548,13 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
         }
 
         /**
+         * @return upstreamRequestId
+         */
+        public String getUpstreamRequestId() {
+            return this.upstreamRequestId;
+        }
+
+        /**
          * @return wyId
          */
         public String getWyId() {
@@ -530,8 +563,10 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
 
         public static final class Builder {
             private String agentType; 
+            private String batchId; 
             private String callStatus; 
             private String callTime; 
+            private String callType; 
             private Long firstTokenLatencyMs; 
             private String gatewayRegion; 
             private Integer httpStatusCode; 
@@ -541,6 +576,7 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
             private String points; 
             private PointsBreakdown pointsBreakdown; 
             private String requestId; 
+            private String upstreamRequestId; 
             private String wyId; 
 
             private Builder() {
@@ -548,8 +584,10 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
 
             private Builder(CallDetails model) {
                 this.agentType = model.agentType;
+                this.batchId = model.batchId;
                 this.callStatus = model.callStatus;
                 this.callTime = model.callTime;
+                this.callType = model.callType;
                 this.firstTokenLatencyMs = model.firstTokenLatencyMs;
                 this.gatewayRegion = model.gatewayRegion;
                 this.httpStatusCode = model.httpStatusCode;
@@ -559,11 +597,12 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
                 this.points = model.points;
                 this.pointsBreakdown = model.pointsBreakdown;
                 this.requestId = model.requestId;
+                this.upstreamRequestId = model.upstreamRequestId;
                 this.wyId = model.wyId;
             } 
 
             /**
-             * <p>售卖 deduction 记录中的原始 agent_type；未匹配或 ADB 查询失败时不返回。</p>
+             * <p>The product or agent type associated with the invocation, which retains the original value from the deduction record. If no match is found or the query fails, this parameter is not returned.</p>
              * 
              * <strong>example:</strong>
              * <p>AIComputer</p>
@@ -574,7 +613,24 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>调用状态：SUCCESS、RATE_LIMITED、TIMEOUT 或 FAILED。</p>
+             * <p>The ID of the batch task to which the invocation belongs. Multiple sub-requests under the same task share the same BatchId.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>batch-wy-7022562562d7497d808cf9e05c607fcd</p>
+             */
+            public Builder batchId(String batchId) {
+                this.batchId = batchId;
+                return this;
+            }
+
+            /**
+             * <p>The invocation status. Valid values:</p>
+             * <ul>
+             * <li>SUCCESS: The invocation is successful (HTTP 2xx).</li>
+             * <li>RATE_LIMITED: The invocation is throttled (429).</li>
+             * <li>TIMEOUT: The invocation times out (504).</li>
+             * <li>FAILED: The invocation fails due to other reasons.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>SUCCESS</p>
@@ -585,7 +641,7 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>日志时间，ISO 8601。</p>
+             * <p>The time of the model invocation log, in the ISO 8601 standard and UTC+08:00 time zone.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-11-05T12:30:00+08:00</p>
@@ -596,7 +652,19 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>首包时延，单位毫秒；失败或无首包数据时为空。</p>
+             * <p>The source type of the invocation. This is not the success or failure status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>REALTIME: real-time invocation;
+             * BATCH: batch invocation</p>
+             */
+            public Builder callType(String callType) {
+                this.callType = callType;
+                return this;
+            }
+
+            /**
+             * <p>The latency of the first token, in milliseconds. If the invocation fails or no first token data is available, this parameter is empty.</p>
              * 
              * <strong>example:</strong>
              * <p>620</p>
@@ -607,7 +675,7 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>本条调用日志的实际数据地域，取值为 cn-shanghai、cn-hangzhou、cn-hongkong、ap-southeast-1 或 us-east-1；杭州预发返回 cn-hangzhou。</p>
+             * <p>The actual data region of the invocation log.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-shanghai</p>
@@ -618,7 +686,7 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>AI 网关返回的 HTTP 状态码。</p>
+             * <p>The HTTP status code returned by the AI gateway.</p>
              * 
              * <strong>example:</strong>
              * <p>200</p>
@@ -629,7 +697,7 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>原始输入 token 数，前端据此转换上下文规模。</p>
+             * <p>The number of original input tokens. If no valid data is available, this parameter is empty.</p>
              * 
              * <strong>example:</strong>
              * <p>1200</p>
@@ -640,7 +708,7 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>产品实例 ID。</p>
+             * <p>The instance ID of the product associated with the model invocation.</p>
              * 
              * <strong>example:</strong>
              * <p>example-instance-001</p>
@@ -651,7 +719,7 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>实际调用模型。</p>
+             * <p>The ID of the actually invoked model. If the actual model is missing, the requested model is used as a fallback.</p>
              * 
              * <strong>example:</strong>
              * <p>example-model</p>
@@ -662,7 +730,7 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>按请求 ID 和输入输出 token 匹配的实际抵扣积分，十进制字符串；积分查询失败或超时时为空。</p>
+             * <p>The actual deducted points that are matched, returned as a decimal string. A true zero value is returned as 0. If no match is found or the query fails, this parameter is not returned. Do not treat a missing value as zero.</p>
              * 
              * <strong>example:</strong>
              * <p>0.28896</p>
@@ -673,7 +741,7 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>本条调用已匹配抵扣记录的积分构成，与 Points 来自同一条记录。缺少有效明细时不返回此对象；对象存在时完整返回五项积分，五项之和等于 Points，真实零值返回字符串 0。</p>
+             * <p>The point composition of the matched deduction record for this invocation, which comes from the same record as Points. If valid details are missing, this object is not returned. If the object exists, all five point items are returned. The sum of the five items equals Points, and a true zero value is returned as the string 0.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;NormalInput&quot;:&quot;0.02&quot;,&quot;Output&quot;:&quot;0.1&quot;,&quot;ImplicitCacheHit&quot;:&quot;0&quot;,&quot;ExplicitCacheCreation&quot;:&quot;0.15&quot;,&quot;ExplicitCacheHit&quot;:&quot;0.01896&quot;}</p>
@@ -684,7 +752,7 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>AI 网关请求 ID，与外层 POP 请求 ID 不同。</p>
+             * <p>The request ID of the AI gateway invocation. This ID is different from the request ID of the outer API operation.</p>
              * 
              * <strong>example:</strong>
              * <p>model-call-example-001</p>
@@ -695,7 +763,18 @@ public class DescribeAICallDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>用户 WyId，用户名由前端组装。</p>
+             * <p>The upstream request ID of a single sub-request, which corresponds to response.request_id in the batch result file. This ID is used to associate results and troubleshoot upstream issues.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>6f159282-52b7-4abf-b37b-b4ccbc96d43a</p>
+             */
+            public Builder upstreamRequestId(String upstreamRequestId) {
+                this.upstreamRequestId = upstreamRequestId;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the user who initiated the model invocation. If no valid data is available, this parameter is empty.</p>
              * 
              * <strong>example:</strong>
              * <p>wy-example-001</p>

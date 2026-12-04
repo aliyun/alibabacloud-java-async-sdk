@@ -423,7 +423,7 @@ public class DescribeRunIdDeductionsRequest extends Request {
         } 
 
         /**
-         * <p>The agent type. Valid values: CREDIT_PACKAGE, JVS_CLAW, OPEN_CLAW, and JVS_COPILOT.</p>
+         * <p>The agent type. Valid values: <code>CREDIT_PACKAGE</code>, <code>JVS_CLAW</code>, <code>OPEN_CLAW</code>, and <code>JVS_COPILOT</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>JVSCopilot、JVSClaw、OpenClaw</p>
@@ -480,7 +480,7 @@ public class DescribeRunIdDeductionsRequest extends Request {
         }
 
         /**
-         * <p>The Wuying user IDs. You can obtain the IDs by calling the GetLoginToken logon operation. The returned parameter is WyId.</p>
+         * <p>The Wuying user IDs. You can obtain the IDs by calling the GetLoginToken logon API operation. The returned parameter is WyId.</p>
          */
         public Builder consumeWyIds(java.util.List<String> consumeWyIds) {
             this.putQueryParameter("ConsumeWyIds", consumeWyIds);
@@ -522,7 +522,7 @@ public class DescribeRunIdDeductionsRequest extends Request {
         }
 
         /**
-         * <p>The list of additional grouping fields when aggregating by runId, such as model to distinguish between different models.</p>
+         * <p>The list of additional grouping fields appended when aggregating by runId, such as model to distinguish different models.</p>
          */
         public Builder groupByFields(java.util.List<String> groupByFields) {
             this.putQueryParameter("GroupByFields", groupByFields);
@@ -576,7 +576,7 @@ public class DescribeRunIdDeductionsRequest extends Request {
         }
 
         /**
-         * <p>The list of cloud computer IDs. If this field is specified, the PackageIds field is required.</p>
+         * <p>The list of cloud computer IDs. If this field is specified, the <code>PackageIds</code> field is required.</p>
          */
         public Builder instanceIds(java.util.List<String> instanceIds) {
             this.putQueryParameter("InstanceIds", instanceIds);
@@ -609,7 +609,7 @@ public class DescribeRunIdDeductionsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the nextToken value returned in the previous response.</p>
+         * <p>The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the <code>nextToken</code> value returned in the previous response.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJvZmZzZXQiOjIwfQ==</p>
@@ -642,7 +642,7 @@ public class DescribeRunIdDeductionsRequest extends Request {
         }
 
         /**
-         * <p>The Settings for the number of entries per page during paging in a paged query.</p>
+         * <p>The paging Settings for the number of entries per page in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
