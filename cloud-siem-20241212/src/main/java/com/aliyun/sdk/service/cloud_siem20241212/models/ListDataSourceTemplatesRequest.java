@@ -129,7 +129,7 @@ public class ListDataSourceTemplatesRequest extends Request {
         } 
 
         /**
-         * <p>The list of data source template IDs.</p>
+         * <p>The list of datasource template IDs.</p>
          */
         public Builder dataSourceTemplateIds(java.util.List<String> dataSourceTemplateIds) {
             String dataSourceTemplateIdsShrink = shrink(dataSourceTemplateIds, "DataSourceTemplateIds", "simple");
@@ -139,11 +139,11 @@ public class ListDataSourceTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The language of the response. Valid values:</p>
+         * <p>The language of the returned message. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong> (default): Chinese.</li>
          * <li><strong>en</strong>: English.
-         * This parameter is required in practice. If you do not specify this parameter, the API returns a 400 error (The specified Lang can not be empty.). Valid values: zh and en.</li>
+         * This parameter is actually required. If it is not provided, the API returns a 400 error (The specified Lang can not be empty.). Valid values include zh and en.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -156,7 +156,7 @@ public class ListDataSourceTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The page number.</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -180,10 +180,10 @@ public class ListDataSourceTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The region where the data management center of the threat analysis feature resides. Specify this parameter based on the region where your assets reside. Valid values:</p>
+         * <p>The region of the data management center for threat analysis. You must select the region of the management center based on the region where your assets are located. Valid values:</p>
          * <ul>
-         * <li>cn-hangzhou: Chinese mainland. Your assets reside in the Chinese mainland.</li>
-         * <li>ap-southeast-1: Outside China. Your assets reside outside China.</li>
+         * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
+         * <li>ap-southeast-1: The assets are located in regions outside the Chinese mainland.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -196,7 +196,7 @@ public class ListDataSourceTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the member to which the administrator switches the view.</p>
+         * <p>The ID of the user whose perspective the administrator switches to.</p>
          * 
          * <strong>example:</strong>
          * <p>173326*******</p>

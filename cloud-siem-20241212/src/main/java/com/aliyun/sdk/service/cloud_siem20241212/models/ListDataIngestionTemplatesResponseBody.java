@@ -93,7 +93,7 @@ public class ListDataIngestionTemplatesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of data ingestion templates.</p>
+         * <p>The data ingestion templates.</p>
          */
         public Builder dataIngestionTemplates(java.util.List<DataIngestionTemplates> dataIngestionTemplates) {
             this.dataIngestionTemplates = dataIngestionTemplates;
@@ -101,7 +101,7 @@ public class ListDataIngestionTemplatesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The current page number.</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -123,7 +123,7 @@ public class ListDataIngestionTemplatesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>6276D891-*****-55B2-87B9-74D413F7****</p>
@@ -346,7 +346,7 @@ public class ListDataIngestionTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data accessed state. Valid values:</p>
+             * <p>The accessed state of data ingestion. Valid values:</p>
              * <ul>
              * <li>enabled: Enabled.</li>
              * <li>disabled: Disabled.</li>

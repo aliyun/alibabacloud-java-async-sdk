@@ -67,7 +67,7 @@ public class CreateDataSetResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The result of the dataset creation.</p>
+         * <p>The dataset creation result.</p>
          */
         public Builder dataSetRecordStatistic(DataSetRecordStatistic dataSetRecordStatistic) {
             this.dataSetRecordStatistic = dataSetRecordStatistic;

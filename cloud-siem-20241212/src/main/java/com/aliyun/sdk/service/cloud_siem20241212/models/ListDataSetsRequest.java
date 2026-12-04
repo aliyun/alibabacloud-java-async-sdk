@@ -242,7 +242,7 @@ public class ListDataSetsRequest extends Request {
         } 
 
         /**
-         * <p>The dataset ID.</p>
+         * <p>The data set ID.</p>
          * 
          * <strong>example:</strong>
          * <p>dataset-qt0n8246gs9nackg****</p>
@@ -254,7 +254,7 @@ public class ListDataSetsRequest extends Request {
         }
 
         /**
-         * <p>The list of dataset IDs.</p>
+         * <p>The list of data set IDs.</p>
          */
         public Builder dataSetIds(java.util.List<String> dataSetIds) {
             String dataSetIdsShrink = shrink(dataSetIds, "DataSetIds", "simple");
@@ -264,7 +264,7 @@ public class ListDataSetsRequest extends Request {
         }
 
         /**
-         * <p>The dataset name.</p>
+         * <p>The data set name.</p>
          * 
          * <strong>example:</strong>
          * <p>lmftest</p>
@@ -276,10 +276,10 @@ public class ListDataSetsRequest extends Request {
         }
 
         /**
-         * <p>The dataset status. Valid values:</p>
+         * <p>The status of the data set. Valid values:</p>
          * <ul>
-         * <li>0: deleted.</li>
-         * <li>1: enabled.</li>
+         * <li>0: Deleted.</li>
+         * <li>1: Enabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -292,10 +292,10 @@ public class ListDataSetsRequest extends Request {
         }
 
         /**
-         * <p>The dataset type. Valid values:</p>
+         * <p>The type of the data set. Valid values:</p>
          * <ul>
-         * <li>custom: custom dataset.</li>
-         * <li>preset: predefined dataset.</li>
+         * <li>custom: Custom.</li>
+         * <li>preset: Preset.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -308,11 +308,11 @@ public class ListDataSetsRequest extends Request {
         }
 
         /**
-         * <p>The language of the response. Valid values:</p>
+         * <p>The language of the response message. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong> (default): Chinese.</li>
          * <li><strong>en</strong>: English.
-         * This parameter is required in practice. If you do not specify this parameter, the API returns a 400 error (The specified Lang can not be empty.). Valid values: zh and en.</li>
+         * This parameter is actually required. If this parameter is not specified, the API returns a 400 error (The specified Lang can not be empty.). Valid values: zh and en.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -325,7 +325,7 @@ public class ListDataSetsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of results to return when you use the NextToken-based pagination method. Valid values: 1 to 100. Default value: 50.</p>
+         * <p>The maximum number of results returned for each query when the NextToken method is used. Value range: 1 to 100. Default value: 50.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -337,7 +337,7 @@ public class ListDataSetsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token for the next query.</p>
+         * <p>The token to start the next query.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAUqcj6VO4E3ECWIrFczs****</p>
@@ -349,10 +349,10 @@ public class ListDataSetsRequest extends Request {
         }
 
         /**
-         * <p>The sort order. Valid values:</p>
+         * <p>The sort direction. Valid values:</p>
          * <ul>
-         * <li><strong>asc</strong> (default): ascending order.</li>
-         * <li><strong>desc</strong>: descending order.</li>
+         * <li><strong>asc</strong> (default): Ascending order.</li>
+         * <li><strong>desc</strong>: Descending order.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -365,10 +365,10 @@ public class ListDataSetsRequest extends Request {
         }
 
         /**
-         * <p>The field used for sorting. Valid values:</p>
+         * <p>The sort field. Valid values:</p>
          * <ul>
-         * <li>GmtCreate: creation time.</li>
-         * <li>GmtModified: update time.</li>
+         * <li>GmtCreate: Creation time.</li>
+         * <li>GmtModified: Update time.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -405,10 +405,10 @@ public class ListDataSetsRequest extends Request {
         }
 
         /**
-         * <p>The region where the threat analysis data management center resides. Specify the management center based on the region of your assets. Valid values:</p>
+         * <p>The location of the data management center for Threat Analysis. Select the location based on the region of the assets. Valid values:</p>
          * <ul>
-         * <li>cn-hangzhou: The assets reside in the Chinese mainland.</li>
-         * <li>ap-southeast-1: The assets reside outside China.</li>
+         * <li>cn-hangzhou: The assets are in the Chinese mainland.</li>
+         * <li>ap-southeast-1: The assets are outside China.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -421,7 +421,7 @@ public class ListDataSetsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the member to which the administrator switches the view.</p>
+         * <p>The user ID of the member whose perspective the administrator switches to.</p>
          * 
          * <strong>example:</strong>
          * <p>113091674488****</p>

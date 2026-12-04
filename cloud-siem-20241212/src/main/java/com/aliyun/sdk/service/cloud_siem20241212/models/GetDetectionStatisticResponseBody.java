@@ -67,7 +67,7 @@ public class GetDetectionStatisticResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The detection rule counts.</p>
+         * <p>The counts of detection rules.</p>
          */
         public Builder detectionStatistic(DetectionStatistic detectionStatistic) {
             this.detectionStatistic = detectionStatistic;
@@ -110,11 +110,17 @@ public class GetDetectionStatisticResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("DetectionRuleTestCount")
         private Integer detectionRuleTestCount;
 
+        @com.aliyun.core.annotation.NameInMap("EntityAggregationRuleCount")
+        private Integer entityAggregationRuleCount;
+
         @com.aliyun.core.annotation.NameInMap("GraphComputeRuleCount")
         private Integer graphComputeRuleCount;
 
         @com.aliyun.core.annotation.NameInMap("PassthroughRuleCount")
         private Integer passthroughRuleCount;
+
+        @com.aliyun.core.annotation.NameInMap("ScheduleRuleCount")
+        private Integer scheduleRuleCount;
 
         @com.aliyun.core.annotation.NameInMap("WindowRuleCount")
         private Integer windowRuleCount;
@@ -124,8 +130,10 @@ public class GetDetectionStatisticResponseBody extends TeaModel {
             this.detectionRuleOnlineCount = builder.detectionRuleOnlineCount;
             this.detectionRuleTemplateCount = builder.detectionRuleTemplateCount;
             this.detectionRuleTestCount = builder.detectionRuleTestCount;
+            this.entityAggregationRuleCount = builder.entityAggregationRuleCount;
             this.graphComputeRuleCount = builder.graphComputeRuleCount;
             this.passthroughRuleCount = builder.passthroughRuleCount;
+            this.scheduleRuleCount = builder.scheduleRuleCount;
             this.windowRuleCount = builder.windowRuleCount;
         }
 
@@ -166,6 +174,13 @@ public class GetDetectionStatisticResponseBody extends TeaModel {
         }
 
         /**
+         * @return entityAggregationRuleCount
+         */
+        public Integer getEntityAggregationRuleCount() {
+            return this.entityAggregationRuleCount;
+        }
+
+        /**
          * @return graphComputeRuleCount
          */
         public Integer getGraphComputeRuleCount() {
@@ -180,6 +195,13 @@ public class GetDetectionStatisticResponseBody extends TeaModel {
         }
 
         /**
+         * @return scheduleRuleCount
+         */
+        public Integer getScheduleRuleCount() {
+            return this.scheduleRuleCount;
+        }
+
+        /**
          * @return windowRuleCount
          */
         public Integer getWindowRuleCount() {
@@ -191,8 +213,10 @@ public class GetDetectionStatisticResponseBody extends TeaModel {
             private Integer detectionRuleOnlineCount; 
             private Integer detectionRuleTemplateCount; 
             private Integer detectionRuleTestCount; 
+            private Integer entityAggregationRuleCount; 
             private Integer graphComputeRuleCount; 
             private Integer passthroughRuleCount; 
+            private Integer scheduleRuleCount; 
             private Integer windowRuleCount; 
 
             private Builder() {
@@ -203,8 +227,10 @@ public class GetDetectionStatisticResponseBody extends TeaModel {
                 this.detectionRuleOnlineCount = model.detectionRuleOnlineCount;
                 this.detectionRuleTemplateCount = model.detectionRuleTemplateCount;
                 this.detectionRuleTestCount = model.detectionRuleTestCount;
+                this.entityAggregationRuleCount = model.entityAggregationRuleCount;
                 this.graphComputeRuleCount = model.graphComputeRuleCount;
                 this.passthroughRuleCount = model.passthroughRuleCount;
+                this.scheduleRuleCount = model.scheduleRuleCount;
                 this.windowRuleCount = model.windowRuleCount;
             } 
 
@@ -253,6 +279,17 @@ public class GetDetectionStatisticResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The number of entity aggregation rules.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
+             */
+            public Builder entityAggregationRuleCount(Integer entityAggregationRuleCount) {
+                this.entityAggregationRuleCount = entityAggregationRuleCount;
+                return this;
+            }
+
+            /**
              * <p>The number of graph computing rules.</p>
              * 
              * <strong>example:</strong>
@@ -271,6 +308,17 @@ public class GetDetectionStatisticResponseBody extends TeaModel {
              */
             public Builder passthroughRuleCount(Integer passthroughRuleCount) {
                 this.passthroughRuleCount = passthroughRuleCount;
+                return this;
+            }
+
+            /**
+             * <p>The number of scheduled aggregation rules.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
+             */
+            public Builder scheduleRuleCount(Integer scheduleRuleCount) {
+                this.scheduleRuleCount = scheduleRuleCount;
                 return this;
             }
 

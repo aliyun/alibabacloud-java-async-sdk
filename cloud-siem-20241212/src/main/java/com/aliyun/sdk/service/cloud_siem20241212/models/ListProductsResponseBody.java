@@ -106,7 +106,7 @@ public class ListProductsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The maximum number of entries to return in this request.</p>
+         * <p>The maximum number of entries to return in the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -117,7 +117,7 @@ public class ListProductsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token. You do not need to specify this parameter for the first request or if no more results exist. If more results exist, set this parameter to the NextToken value returned by the previous API call.</p>
+         * <p>The pagination token for the next query. Valid values: If this is the first query or no subsequent query exists, you do not need to specify this parameter. If a subsequent query exists, set this parameter to the NextToken value returned in the previous API call.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAUqcj6VO4E3ECWIrFczs****</p>
@@ -136,7 +136,7 @@ public class ListProductsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The request message ID.</p>
          * 
          * <strong>example:</strong>
          * <p>6276D891-*****-55B2-87B9-74D413F7****</p>
@@ -383,7 +383,7 @@ public class ListProductsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The activation time.</p>
+             * <p>The activation time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1733269771123</p>
@@ -394,7 +394,7 @@ public class ListProductsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether data collection can be added.</p>
+             * <p>Indicates whether data ingestion can be added.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -405,7 +405,7 @@ public class ListProductsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time.</p>
+             * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1733269771123</p>
@@ -416,10 +416,10 @@ public class ListProductsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The accessed state of data ingestion. Valid values:</p>
+             * <p>The data ingestion status. Valid values:</p>
              * <ul>
-             * <li>enabled: Enabled.</li>
-             * <li>disabled: Disabled.</li>
+             * <li>enabled: enabled.</li>
+             * <li>disabled: disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -464,7 +464,7 @@ public class ListProductsResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong> This parameter is deprecated and does not need to be specified.</p>
+             * <p>This parameter is deprecated. You can ignore this parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>sas</p>
@@ -501,7 +501,7 @@ public class ListProductsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update time.</p>
+             * <p>The update time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1733269771123</p>
