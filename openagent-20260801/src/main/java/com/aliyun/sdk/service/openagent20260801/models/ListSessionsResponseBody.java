@@ -131,6 +131,9 @@ public class ListSessionsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("lastRunStatus")
         private String lastRunStatus;
 
+        @com.aliyun.core.annotation.NameInMap("modelId")
+        private String modelId;
+
         @com.aliyun.core.annotation.NameInMap("pinned")
         private Boolean pinned;
 
@@ -143,9 +146,6 @@ public class ListSessionsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("title")
         private String title;
 
-        @com.aliyun.core.annotation.NameInMap("uiEnabled")
-        private Boolean uiEnabled;
-
         @com.aliyun.core.annotation.NameInMap("updatedAt")
         private String updatedAt;
 
@@ -153,11 +153,11 @@ public class ListSessionsResponseBody extends TeaModel {
             this.createdAt = builder.createdAt;
             this.lastRunId = builder.lastRunId;
             this.lastRunStatus = builder.lastRunStatus;
+            this.modelId = builder.modelId;
             this.pinned = builder.pinned;
             this.sessionId = builder.sessionId;
             this.status = builder.status;
             this.title = builder.title;
-            this.uiEnabled = builder.uiEnabled;
             this.updatedAt = builder.updatedAt;
         }
 
@@ -191,6 +191,13 @@ public class ListSessionsResponseBody extends TeaModel {
         }
 
         /**
+         * @return modelId
+         */
+        public String getModelId() {
+            return this.modelId;
+        }
+
+        /**
          * @return pinned
          */
         public Boolean getPinned() {
@@ -219,13 +226,6 @@ public class ListSessionsResponseBody extends TeaModel {
         }
 
         /**
-         * @return uiEnabled
-         */
-        public Boolean getUiEnabled() {
-            return this.uiEnabled;
-        }
-
-        /**
          * @return updatedAt
          */
         public String getUpdatedAt() {
@@ -236,11 +236,11 @@ public class ListSessionsResponseBody extends TeaModel {
             private String createdAt; 
             private String lastRunId; 
             private String lastRunStatus; 
+            private String modelId; 
             private Boolean pinned; 
             private String sessionId; 
             private String status; 
             private String title; 
-            private Boolean uiEnabled; 
             private String updatedAt; 
 
             private Builder() {
@@ -250,11 +250,11 @@ public class ListSessionsResponseBody extends TeaModel {
                 this.createdAt = model.createdAt;
                 this.lastRunId = model.lastRunId;
                 this.lastRunStatus = model.lastRunStatus;
+                this.modelId = model.modelId;
                 this.pinned = model.pinned;
                 this.sessionId = model.sessionId;
                 this.status = model.status;
                 this.title = model.title;
-                this.uiEnabled = model.uiEnabled;
                 this.updatedAt = model.updatedAt;
             } 
 
@@ -281,13 +281,24 @@ public class ListSessionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the most recent run. Valid values: <code>PENDING</code> (pending), <code>RUNNING</code> (running), <code>WAITING_USER</code> (waiting for interrupt handling), <code>COMPLETED</code> (completed), <code>FAILED</code> (failed), <code>CANCELLED</code> (cancelled), and <code>REJECTED</code> (rejected).</p>
+             * <p>The status of the most recent run. Valid values: <code>PENDING</code> (pending), <code>RUNNING</code> (running), <code>WAITING_USER</code> (waiting for interruption handling), <code>COMPLETED</code> (completed), <code>FAILED</code> (failed), <code>CANCELLED</code> (cancelled), and <code>REJECTED</code> (rejected).</p>
              * 
              * <strong>example:</strong>
              * <p>COMPLETED</p>
              */
             public Builder lastRunStatus(String lastRunStatus) {
                 this.lastRunStatus = lastRunStatus;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the model most recently selected for the session. This field is not returned if no model has been selected.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>qwen4-max</p>
+             */
+            public Builder modelId(String modelId) {
+                this.modelId = modelId;
                 return this;
             }
 
@@ -314,7 +325,7 @@ public class ListSessionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The session status. Valid values: <code>IDLE</code> (idle), <code>ACTIVE</code> (running), <code>WAITING_USER_INPUT</code> (waiting for user input), <code>WAITING_APPROVAL</code> (waiting for user approval), <code>WAITING_OUT_OF_BAND_APPROVAL</code> (waiting for out-of-band approval), and <code>CLOSED</code> (closed).</p>
+             * <p>The session status. Valid values: <code>IDLE</code> (idle), <code>ACTIVE</code> (running), <code>WAITING_USER_INPUT</code> (waiting for user input), <code>WAITING_APPROVAL</code> (waiting for user confirmation), <code>WAITING_OUT_OF_BAND_APPROVAL</code> (waiting for out-of-band approval), and <code>CLOSED</code> (closed).</p>
              * 
              * <strong>example:</strong>
              * <p>IDLE</p>
@@ -332,17 +343,6 @@ public class ListSessionsResponseBody extends TeaModel {
              */
             public Builder title(String title) {
                 this.title = title;
-                return this;
-            }
-
-            /**
-             * <p>Indicates whether session UI enhancement is enabled. A value of true indicates that the feature is enabled, and a value of false indicates that the feature is disabled. This feature is supported only for regular sessions. If this field is not returned, the feature is considered disabled.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
-             */
-            public Builder uiEnabled(Boolean uiEnabled) {
-                this.uiEnabled = uiEnabled;
                 return this;
             }
 

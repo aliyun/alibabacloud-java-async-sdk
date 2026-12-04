@@ -30,7 +30,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Creates a session and returns the session information. Use the returned sessionId when sending messages, querying records, and updating the session.</p>
+     * <p>Creates a session and returns the session information. Use the returned sessionId to send messages, query records, and update the session in subsequent operations.</p>
      * 
      * @param request the request parameters of CreateSession  CreateSessionRequest
      * @return CreateSessionResponse
@@ -66,7 +66,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the title, status, and pinned status of a specified session, as well as the ID and status of its last run.</p>
+     * <p>Queries the title, status, and pinned status of a specified session, as well as the ID and status of its most recent run.</p>
      * 
      * @param request the request parameters of GetSession  GetSessionRequest
      * @return GetSessionResponse
@@ -75,7 +75,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query on the message timeline of a specified session. Use the returned nextToken for paging.</p>
+     * <p>Queries the message timeline of a specified session in pages. Use the returned nextToken to obtain the next page.</p>
      * 
      * @param request the request parameters of ListMessages  ListMessagesRequest
      * @return ListMessagesResponse
@@ -84,7 +84,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query for the list of sessions accessible to the current identity used to invoke. Use the returned nextToken to retrieve the next page.</p>
+     * <p>Performs a paged query for the list of sessions accessible to the identity used to invoke the API. Use the returned nextToken to retrieve the next page.</p>
      * 
      * @param request the request parameters of ListSessions  ListSessionsRequest
      * @return ListSessionsResponse
@@ -93,7 +93,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Sends a message to a specified session, submits interrupt processing results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) event stream.</p>
+     * <p>Sends a message to a specified session, submits interrupt handling results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) stream.</p>
      * 
      * @param request the request parameters of SendMessage  SendMessageRequest
      * @return SendMessageResponse
@@ -113,7 +113,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Updates the title or pinned status of a specified session. You must specify at least one of the title and pinned parameters. Fields that are not specified remain unchanged.</p>
+     * <p>Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not specified remain unchanged.</p>
      * 
      * @param request the request parameters of UpdateSession  UpdateSessionRequest
      * @return UpdateSessionResponse

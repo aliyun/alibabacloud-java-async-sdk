@@ -80,7 +80,7 @@ public class GetSessionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned data.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -88,7 +88,7 @@ public class GetSessionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>00000000-0000-4000-8000-000000000001</p>
@@ -99,7 +99,7 @@ public class GetSessionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -131,6 +131,9 @@ public class GetSessionResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("lastRunStatus")
         private String lastRunStatus;
 
+        @com.aliyun.core.annotation.NameInMap("modelId")
+        private String modelId;
+
         @com.aliyun.core.annotation.NameInMap("pinned")
         private Boolean pinned;
 
@@ -143,9 +146,6 @@ public class GetSessionResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("title")
         private String title;
 
-        @com.aliyun.core.annotation.NameInMap("uiEnabled")
-        private Boolean uiEnabled;
-
         @com.aliyun.core.annotation.NameInMap("updatedAt")
         private String updatedAt;
 
@@ -153,11 +153,11 @@ public class GetSessionResponseBody extends TeaModel {
             this.createdAt = builder.createdAt;
             this.lastRunId = builder.lastRunId;
             this.lastRunStatus = builder.lastRunStatus;
+            this.modelId = builder.modelId;
             this.pinned = builder.pinned;
             this.sessionId = builder.sessionId;
             this.status = builder.status;
             this.title = builder.title;
-            this.uiEnabled = builder.uiEnabled;
             this.updatedAt = builder.updatedAt;
         }
 
@@ -191,6 +191,13 @@ public class GetSessionResponseBody extends TeaModel {
         }
 
         /**
+         * @return modelId
+         */
+        public String getModelId() {
+            return this.modelId;
+        }
+
+        /**
          * @return pinned
          */
         public Boolean getPinned() {
@@ -219,13 +226,6 @@ public class GetSessionResponseBody extends TeaModel {
         }
 
         /**
-         * @return uiEnabled
-         */
-        public Boolean getUiEnabled() {
-            return this.uiEnabled;
-        }
-
-        /**
          * @return updatedAt
          */
         public String getUpdatedAt() {
@@ -236,11 +236,11 @@ public class GetSessionResponseBody extends TeaModel {
             private String createdAt; 
             private String lastRunId; 
             private String lastRunStatus; 
+            private String modelId; 
             private Boolean pinned; 
             private String sessionId; 
             private String status; 
             private String title; 
-            private Boolean uiEnabled; 
             private String updatedAt; 
 
             private Builder() {
@@ -250,11 +250,11 @@ public class GetSessionResponseBody extends TeaModel {
                 this.createdAt = model.createdAt;
                 this.lastRunId = model.lastRunId;
                 this.lastRunStatus = model.lastRunStatus;
+                this.modelId = model.modelId;
                 this.pinned = model.pinned;
                 this.sessionId = model.sessionId;
                 this.status = model.status;
                 this.title = model.title;
-                this.uiEnabled = model.uiEnabled;
                 this.updatedAt = model.updatedAt;
             } 
 
@@ -270,7 +270,7 @@ public class GetSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the last run.</p>
+             * <p>The ID of the most recent run.</p>
              * 
              * <strong>example:</strong>
              * <p>run_example_001</p>
@@ -281,13 +281,33 @@ public class GetSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the last run. Valid values: <code>PENDING</code> (pending), <code>RUNNING</code> (running), <code>WAITING_USER</code> (waiting for interrupt handling), <code>COMPLETED</code> (completed), <code>FAILED</code> (failed), <code>CANCELLED</code> (cancelled), and <code>REJECTED</code> (rejected).</p>
+             * <p>The status of the most recent run. Valid values:</p>
+             * <ul>
+             * <li><code>PENDING</code>: Pending.</li>
+             * <li><code>RUNNING</code>: Running.</li>
+             * <li><code>WAITING_USER</code>: Waiting for interrupt handling.</li>
+             * <li><code>COMPLETED</code>: Completed.</li>
+             * <li><code>FAILED</code>: Failed.</li>
+             * <li><code>CANCELLED</code>: Cancelled.</li>
+             * <li><code>REJECTED</code>: Rejected.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>COMPLETED</p>
              */
             public Builder lastRunStatus(String lastRunStatus) {
                 this.lastRunStatus = lastRunStatus;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the model most recently selected for the session. This parameter is not returned if no model has been selected.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>qwen4-max</p>
+             */
+            public Builder modelId(String modelId) {
+                this.modelId = modelId;
                 return this;
             }
 
@@ -303,7 +323,7 @@ public class GetSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the session.</p>
+             * <p>The session ID.</p>
              * 
              * <strong>example:</strong>
              * <p>session_example_001</p>
@@ -314,7 +334,15 @@ public class GetSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The session status. Valid values: <code>IDLE</code> (idle), <code>ACTIVE</code> (running), <code>WAITING_USER_INPUT</code> (waiting for user input), <code>WAITING_APPROVAL</code> (waiting for user confirmation), <code>WAITING_OUT_OF_BAND_APPROVAL</code> (waiting for out-of-band approval), and <code>CLOSED</code> (closed).</p>
+             * <p>The session status. Valid values:</p>
+             * <ul>
+             * <li><code>IDLE</code>: Idle.</li>
+             * <li><code>ACTIVE</code>: Running.</li>
+             * <li><code>WAITING_USER_INPUT</code>: Waiting for user input.</li>
+             * <li><code>WAITING_APPROVAL</code>: Waiting for user confirmation.</li>
+             * <li><code>WAITING_OUT_OF_BAND_APPROVAL</code>: Waiting for out-of-band approval.</li>
+             * <li><code>CLOSED</code>: Closed.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>IDLE</p>
@@ -325,24 +353,13 @@ public class GetSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The title of the session.</p>
+             * <p>The session title.</p>
              * 
              * <strong>example:</strong>
              * <p>Cloud resource inspection example</p>
              */
             public Builder title(String title) {
                 this.title = title;
-                return this;
-            }
-
-            /**
-             * <p>Indicates whether session UI enhancement is enabled. Valid values: true (enabled) and false (disabled). This feature is supported only for common sessions. If this field is not returned, the feature is considered disabled.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
-             */
-            public Builder uiEnabled(Boolean uiEnabled) {
-                this.uiEnabled = uiEnabled;
                 return this;
             }
 

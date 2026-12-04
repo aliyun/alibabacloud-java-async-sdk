@@ -88,7 +88,7 @@ public class ListMessagesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. You can use the ID to locate and troubleshoot issues.</p>
+         * <p>The request ID, which is used to locate and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>00000000-0000-4000-8000-000000000001</p>
@@ -121,15 +121,274 @@ public class ListMessagesResponseBody extends TeaModel {
      *
      * <p>ListMessagesResponseBody</p>
      */
+    public static class Version extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("observation")
+        private Long observation;
+
+        @com.aliyun.core.annotation.NameInMap("run")
+        private Long run;
+
+        private Version(Builder builder) {
+            this.observation = builder.observation;
+            this.run = builder.run;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Version create() {
+            return builder().build();
+        }
+
+        /**
+         * @return observation
+         */
+        public Long getObservation() {
+            return this.observation;
+        }
+
+        /**
+         * @return run
+         */
+        public Long getRun() {
+            return this.run;
+        }
+
+        public static final class Builder {
+            private Long observation; 
+            private Long run; 
+
+            private Builder() {
+            } 
+
+            private Builder(Version model) {
+                this.observation = model.observation;
+                this.run = model.run;
+            } 
+
+            /**
+             * <p>The capacity observation version sequence number within the same run. Observations with unknown capacity also carry a version.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
+             */
+            public Builder observation(Long observation) {
+                this.observation = observation;
+                return this;
+            }
+
+            /**
+             * <p>The run version sequence number, which is used to compare the order of capacity snapshots across different runs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>42</p>
+             */
+            public Builder run(Long run) {
+                this.run = run;
+                return this;
+            }
+
+            public Version build() {
+                return new Version(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ListMessagesResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListMessagesResponseBody</p>
+     */
+    public static class ContextUsage extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("limit")
+        private Long limit;
+
+        @com.aliyun.core.annotation.NameInMap("runId")
+        private String runId;
+
+        @com.aliyun.core.annotation.NameInMap("unit")
+        private String unit;
+
+        @com.aliyun.core.annotation.NameInMap("used")
+        private Long used;
+
+        @com.aliyun.core.annotation.NameInMap("usedPercentage")
+        private Double usedPercentage;
+
+        @com.aliyun.core.annotation.NameInMap("version")
+        private Version version;
+
+        private ContextUsage(Builder builder) {
+            this.limit = builder.limit;
+            this.runId = builder.runId;
+            this.unit = builder.unit;
+            this.used = builder.used;
+            this.usedPercentage = builder.usedPercentage;
+            this.version = builder.version;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static ContextUsage create() {
+            return builder().build();
+        }
+
+        /**
+         * @return limit
+         */
+        public Long getLimit() {
+            return this.limit;
+        }
+
+        /**
+         * @return runId
+         */
+        public String getRunId() {
+            return this.runId;
+        }
+
+        /**
+         * @return unit
+         */
+        public String getUnit() {
+            return this.unit;
+        }
+
+        /**
+         * @return used
+         */
+        public Long getUsed() {
+            return this.used;
+        }
+
+        /**
+         * @return usedPercentage
+         */
+        public Double getUsedPercentage() {
+            return this.usedPercentage;
+        }
+
+        /**
+         * @return version
+         */
+        public Version getVersion() {
+            return this.version;
+        }
+
+        public static final class Builder {
+            private Long limit; 
+            private String runId; 
+            private String unit; 
+            private Long used; 
+            private Double usedPercentage; 
+            private Version version; 
+
+            private Builder() {
+            } 
+
+            private Builder(ContextUsage model) {
+                this.limit = model.limit;
+                this.runId = model.runId;
+                this.unit = model.unit;
+                this.used = model.used;
+                this.usedPercentage = model.usedPercentage;
+                this.version = model.version;
+            } 
+
+            /**
+             * <p>The maximum context capacity available for the current run, in tokens. When the capacity is unknown, this value is null along with used and usedPercentage.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100000</p>
+             */
+            public Builder limit(Long limit) {
+                this.limit = limit;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the run to which the context capacity snapshot belongs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>run_example_001</p>
+             */
+            public Builder runId(String runId) {
+                this.runId = runId;
+                return this;
+            }
+
+            /**
+             * <p>The unit. The value is fixed as token.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>token</p>
+             */
+            public Builder unit(String unit) {
+                this.unit = unit;
+                return this;
+            }
+
+            /**
+             * <p>The number of tokens used in the current context. When the capacity is unknown, this value is null along with limit and usedPercentage.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>31000</p>
+             */
+            public Builder used(Long used) {
+                this.used = used;
+                return this;
+            }
+
+            /**
+             * <p>The context usage ratio, which is equal to used divided by limit, without being multiplied by 100. For example, 0.31 indicates 31%. Results of 0 and greater than 1 are retained. When the capacity is unknown, this value is null along with used and limit.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0.31</p>
+             */
+            public Builder usedPercentage(Double usedPercentage) {
+                this.usedPercentage = usedPercentage;
+                return this;
+            }
+
+            /**
+             * <p>The ordered version of the capacity snapshot. The run is compared first, and then the observation within the same run is compared. A larger version indicates a newer observation.</p>
+             */
+            public Builder version(Version version) {
+                this.version = version;
+                return this;
+            }
+
+            public ContextUsage build() {
+                return new ContextUsage(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ListMessagesResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListMessagesResponseBody</p>
+     */
     public static class ApiCalls extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("action")
         private String action;
+
+        @com.aliyun.core.annotation.NameInMap("command")
+        private String command;
 
         @com.aliyun.core.annotation.NameInMap("description")
         private String description;
 
         private ApiCalls(Builder builder) {
             this.action = builder.action;
+            this.command = builder.command;
             this.description = builder.description;
         }
 
@@ -149,6 +408,13 @@ public class ListMessagesResponseBody extends TeaModel {
         }
 
         /**
+         * @return command
+         */
+        public String getCommand() {
+            return this.command;
+        }
+
+        /**
          * @return description
          */
         public String getDescription() {
@@ -157,6 +423,7 @@ public class ListMessagesResponseBody extends TeaModel {
 
         public static final class Builder {
             private String action; 
+            private String command; 
             private String description; 
 
             private Builder() {
@@ -164,6 +431,7 @@ public class ListMessagesResponseBody extends TeaModel {
 
             private Builder(ApiCalls model) {
                 this.action = model.action;
+                this.command = model.command;
                 this.description = model.description;
             } 
 
@@ -175,6 +443,17 @@ public class ListMessagesResponseBody extends TeaModel {
              */
             public Builder action(String action) {
                 this.action = action;
+                return this;
+            }
+
+            /**
+             * <p>待审批的命令原文</p>
+             * 
+             * <strong>example:</strong>
+             * <p>aliyun ecs DescribeInstances</p>
+             */
+            public Builder command(String command) {
+                this.command = command;
                 return this;
             }
 
@@ -309,7 +588,7 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the associated approval ticket.</p>
+             * <p>The ID of the associated approval request.</p>
              * 
              * <strong>example:</strong>
              * <p>approval_example_001</p>
@@ -331,7 +610,7 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the approval can be canceled.</p>
+             * <p>Specifies whether the approval can be canceled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -520,7 +799,7 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the interrupt.</p>
+             * <p>The interrupt ID.</p>
              * 
              * <strong>example:</strong>
              * <p>interrupt_example_001</p>
@@ -534,7 +813,7 @@ public class ListMessagesResponseBody extends TeaModel {
              * <p>The interrupt prompt displayed to the user.</p>
              * 
              * <strong>example:</strong>
-             * <p>Provide the target region</p>
+             * <p>Specify the target region</p>
              */
             public Builder message(String message) {
                 this.message = message;
@@ -553,7 +832,7 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reason for the interrupt. Valid values: <code>tool_call</code> (the tool invocation needs to be processed), <code>input_required</code> (user input is required), <code>confirmation</code> (confirmation is required), and <code>out_of_band_approval</code> (waiting for out-of-band approval).</p>
+             * <p>The reason for the interrupt. Valid values: <code>tool_call</code> (a tool invocation needs to be processed), <code>input_required</code> (user input is required), <code>confirmation</code> (confirmation is required), and <code>out_of_band_approval</code> (waiting for out-of-band approval).</p>
              * 
              * <strong>example:</strong>
              * <p>input_required</p>
@@ -653,7 +932,7 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the interrupt result. The value is fixed to <code>interrupt</code>.</p>
+             * <p>The type of the interrupt result. The value is fixed as <code>interrupt</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>interrupt</p>
@@ -747,7 +1026,7 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The processing result for the corresponding interrupt. The result must comply with the responseSchema of the interrupt.</p>
+             * <p>The processing result for the corresponding interrupt, which must comply with the responseSchema of the interrupt.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;region&quot;:&quot;cn-hangzhou&quot;}</p>
@@ -1093,7 +1372,7 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the tool invocation.</p>
+             * <p>The tool invocation ID.</p>
              * 
              * <strong>example:</strong>
              * <p>tool_call_example_001</p>
@@ -1115,7 +1394,7 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the tool invocation. The value is fixed to <code>function</code>.</p>
+             * <p>The type of the tool invocation. The value is fixed as <code>function</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>function</p>
@@ -1359,7 +1638,7 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the message.</p>
+             * <p>The message ID.</p>
              * 
              * <strong>example:</strong>
              * <p>message_example_001</p>
@@ -1529,6 +1808,9 @@ public class ListMessagesResponseBody extends TeaModel {
      * <p>ListMessagesResponseBody</p>
      */
     public static class Data extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("contextUsage")
+        private ContextUsage contextUsage;
+
         @com.aliyun.core.annotation.NameInMap("nextToken")
         private String nextToken;
 
@@ -1542,6 +1824,7 @@ public class ListMessagesResponseBody extends TeaModel {
         private Integer total;
 
         private Data(Builder builder) {
+            this.contextUsage = builder.contextUsage;
             this.nextToken = builder.nextToken;
             this.sessionId = builder.sessionId;
             this.timeline = builder.timeline;
@@ -1554,6 +1837,13 @@ public class ListMessagesResponseBody extends TeaModel {
 
         public static Data create() {
             return builder().build();
+        }
+
+        /**
+         * @return contextUsage
+         */
+        public ContextUsage getContextUsage() {
+            return this.contextUsage;
         }
 
         /**
@@ -1585,6 +1875,7 @@ public class ListMessagesResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private ContextUsage contextUsage; 
             private String nextToken; 
             private String sessionId; 
             private java.util.List<Timeline> timeline; 
@@ -1594,11 +1885,20 @@ public class ListMessagesResponseBody extends TeaModel {
             } 
 
             private Builder(Data model) {
+                this.contextUsage = model.contextUsage;
                 this.nextToken = model.nextToken;
                 this.sessionId = model.sessionId;
                 this.timeline = model.timeline;
                 this.total = model.total;
             } 
+
+            /**
+             * <p>The latest context observation of the current session. It has the same structure as the value of SSE openagent.context.usage and does not roll back with historical pagination or runId filtering. The value is null when no run exists.</p>
+             */
+            public Builder contextUsage(ContextUsage contextUsage) {
+                this.contextUsage = contextUsage;
+                return this;
+            }
 
             /**
              * <p>The pagination token for the next page. A value of null indicates that no more data is available.</p>

@@ -88,7 +88,7 @@ public class UpdateSessionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID, which is used to locate and troubleshoot issues.</p>
+         * <p>The ID of the request. You can use the ID to locate and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>00000000-0000-4000-8000-000000000001</p>
@@ -143,9 +143,6 @@ public class UpdateSessionResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("title")
         private String title;
 
-        @com.aliyun.core.annotation.NameInMap("uiEnabled")
-        private Boolean uiEnabled;
-
         @com.aliyun.core.annotation.NameInMap("updatedAt")
         private String updatedAt;
 
@@ -157,7 +154,6 @@ public class UpdateSessionResponseBody extends TeaModel {
             this.sessionId = builder.sessionId;
             this.status = builder.status;
             this.title = builder.title;
-            this.uiEnabled = builder.uiEnabled;
             this.updatedAt = builder.updatedAt;
         }
 
@@ -219,13 +215,6 @@ public class UpdateSessionResponseBody extends TeaModel {
         }
 
         /**
-         * @return uiEnabled
-         */
-        public Boolean getUiEnabled() {
-            return this.uiEnabled;
-        }
-
-        /**
          * @return updatedAt
          */
         public String getUpdatedAt() {
@@ -240,7 +229,6 @@ public class UpdateSessionResponseBody extends TeaModel {
             private String sessionId; 
             private String status; 
             private String title; 
-            private Boolean uiEnabled; 
             private String updatedAt; 
 
             private Builder() {
@@ -254,7 +242,6 @@ public class UpdateSessionResponseBody extends TeaModel {
                 this.sessionId = model.sessionId;
                 this.status = model.status;
                 this.title = model.title;
-                this.uiEnabled = model.uiEnabled;
                 this.updatedAt = model.updatedAt;
             } 
 
@@ -303,7 +290,7 @@ public class UpdateSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The session ID.</p>
+             * <p>The ID of the session.</p>
              * 
              * <strong>example:</strong>
              * <p>session_example_001</p>
@@ -314,7 +301,7 @@ public class UpdateSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The session status. Valid values: <code>IDLE</code> (idle), <code>ACTIVE</code> (running), <code>WAITING_USER_INPUT</code> (waiting for user input), <code>WAITING_APPROVAL</code> (waiting for user confirmation), <code>WAITING_OUT_OF_BAND_APPROVAL</code> (waiting for out-of-band approval), and <code>CLOSED</code> (closed).</p>
+             * <p>The status of the session. Valid values: <code>IDLE</code> (idle), <code>ACTIVE</code> (running), <code>WAITING_USER_INPUT</code> (waiting for user input), <code>WAITING_APPROVAL</code> (waiting for user confirmation), <code>WAITING_OUT_OF_BAND_APPROVAL</code> (waiting for out-of-band approval), and <code>CLOSED</code> (closed).</p>
              * 
              * <strong>example:</strong>
              * <p>IDLE</p>
@@ -325,24 +312,13 @@ public class UpdateSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The session title.</p>
+             * <p>The title of the session.</p>
              * 
              * <strong>example:</strong>
              * <p>Cloud resource inspection example</p>
              */
             public Builder title(String title) {
                 this.title = title;
-                return this;
-            }
-
-            /**
-             * <p>Indicates whether session UI enhancement is enabled. A value of true indicates that the feature is enabled, and a value of false indicates that the feature is disabled. This feature is supported only for common sessions. If this field is not returned, the feature is considered disabled.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
-             */
-            public Builder uiEnabled(Boolean uiEnabled) {
-                this.uiEnabled = uiEnabled;
                 return this;
             }
 

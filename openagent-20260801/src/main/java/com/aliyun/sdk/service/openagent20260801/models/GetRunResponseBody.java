@@ -125,11 +125,15 @@ public class GetRunResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("action")
         private String action;
 
+        @com.aliyun.core.annotation.NameInMap("command")
+        private String command;
+
         @com.aliyun.core.annotation.NameInMap("description")
         private String description;
 
         private ApiCalls(Builder builder) {
             this.action = builder.action;
+            this.command = builder.command;
             this.description = builder.description;
         }
 
@@ -149,6 +153,13 @@ public class GetRunResponseBody extends TeaModel {
         }
 
         /**
+         * @return command
+         */
+        public String getCommand() {
+            return this.command;
+        }
+
+        /**
          * @return description
          */
         public String getDescription() {
@@ -157,6 +168,7 @@ public class GetRunResponseBody extends TeaModel {
 
         public static final class Builder {
             private String action; 
+            private String command; 
             private String description; 
 
             private Builder() {
@@ -164,6 +176,7 @@ public class GetRunResponseBody extends TeaModel {
 
             private Builder(ApiCalls model) {
                 this.action = model.action;
+                this.command = model.command;
                 this.description = model.description;
             } 
 
@@ -179,10 +192,21 @@ public class GetRunResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The original command pending approval.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>aliyun ecs DescribeInstances</p>
+             */
+            public Builder command(String command) {
+                this.command = command;
+                return this;
+            }
+
+            /**
              * <p>The operation description.</p>
              * 
              * <strong>example:</strong>
-             * <p>Apply changes to the sample resource</p>
+             * <p>Modify the sample resource</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -331,7 +355,7 @@ public class GetRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether it can be canceled.</p>
+             * <p>Indicates whether it can be cancelled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -553,13 +577,7 @@ public class GetRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The interrupt reason. Valid values:</p>
-             * <ul>
-             * <li><code>tool_call</code>: Tool invocation requires handling.</li>
-             * <li><code>input_required</code>: User input is required.</li>
-             * <li><code>confirmation</code>: Confirmation is required.</li>
-             * <li><code>out_of_band_approval</code>: Waiting for out-of-band approval.</li>
-             * </ul>
+             * <p>The interrupt reason. Valid values: <code>tool_call</code> (tool invocation requires handling), <code>input_required</code> (user input is required), <code>confirmation</code> (confirmation is required), and <code>out_of_band_approval</code> (waiting for out-of-band approval).</p>
              * 
              * <strong>example:</strong>
              * <p>input_required</p>
@@ -570,7 +588,7 @@ public class GetRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The JSON schema that the payload must conform to when resuming this interrupt.</p>
+             * <p>The JSON schema that the payload must conform to when resuming the interrupt.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;region&quot;:{&quot;type&quot;:&quot;string&quot;}},&quot;required&quot;:[&quot;region&quot;]}</p>
@@ -659,11 +677,7 @@ public class GetRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The outcome type. Valid values:</p>
-             * <ul>
-             * <li><code>success</code>: Successfully completed.</li>
-             * <li><code>interrupt</code>: Waiting for interrupt handling.</li>
-             * </ul>
+             * <p>The outcome type. Valid values: <code>success</code> (successfully completed) and <code>interrupt</code> (waiting for interrupt handling).</p>
              * 
              * <strong>example:</strong>
              * <p>interrupt</p>
@@ -785,7 +799,7 @@ public class GetRunResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The creation time of the run, in ISO 8601 format.</p>
+             * <p>The time when the run was created, in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-01-01T00:00:00Z</p>
@@ -826,16 +840,7 @@ public class GetRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The run status. Valid values:</p>
-             * <ul>
-             * <li><code>PENDING</code>: Pending execution.</li>
-             * <li><code>RUNNING</code>: Running.</li>
-             * <li><code>WAITING_USER</code>: Waiting for interrupt handling.</li>
-             * <li><code>COMPLETED</code>: Completed.</li>
-             * <li><code>FAILED</code>: Failed.</li>
-             * <li><code>CANCELLED</code>: Canceled.</li>
-             * <li><code>REJECTED</code>: Rejected.</li>
-             * </ul>
+             * <p>The run status. Valid values: <code>PENDING</code> (pending execution), <code>RUNNING</code> (running), <code>WAITING_USER</code> (waiting for interrupt handling), <code>COMPLETED</code> (completed), <code>FAILED</code> (failed), <code>CANCELLED</code> (cancelled), and <code>REJECTED</code> (rejected).</p>
              * 
              * <strong>example:</strong>
              * <p>COMPLETED</p>
@@ -846,7 +851,7 @@ public class GetRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last update time of the run, in ISO 8601 format.</p>
+             * <p>The time when the run was last updated, in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-01-01T00:01:00Z</p>

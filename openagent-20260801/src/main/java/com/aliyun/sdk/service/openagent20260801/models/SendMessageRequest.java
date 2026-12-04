@@ -39,6 +39,11 @@ public class SendMessageRequest extends Request {
     private String content;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("modelId")
+    @com.aliyun.core.annotation.Validation(maxLength = 256, minLength = 1)
+    private String modelId;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("resume")
     private java.util.List<Resume> resume;
 
@@ -57,6 +62,7 @@ public class SendMessageRequest extends Request {
         this.attachments = builder.attachments;
         this.commands = builder.commands;
         this.content = builder.content;
+        this.modelId = builder.modelId;
         this.resume = builder.resume;
         this.runId = builder.runId;
         this.type = builder.type;
@@ -111,6 +117,13 @@ public class SendMessageRequest extends Request {
     }
 
     /**
+     * @return modelId
+     */
+    public String getModelId() {
+        return this.modelId;
+    }
+
+    /**
      * @return resume
      */
     public java.util.List<Resume> getResume() {
@@ -137,6 +150,7 @@ public class SendMessageRequest extends Request {
         private java.util.List<Attachments> attachments; 
         private java.util.List<Commands> commands; 
         private String content; 
+        private String modelId; 
         private java.util.List<Resume> resume; 
         private String runId; 
         private String type; 
@@ -152,6 +166,7 @@ public class SendMessageRequest extends Request {
             this.attachments = request.attachments;
             this.commands = request.commands;
             this.content = request.content;
+            this.modelId = request.modelId;
             this.resume = request.resume;
             this.runId = request.runId;
             this.type = request.type;
@@ -171,7 +186,7 @@ public class SendMessageRequest extends Request {
         }
 
         /**
-         * <p>The idempotency key for the request. Use the same key and the same business parameters when you retry the same request.</p>
+         * <p>The idempotency key for the request. Use the same key and the same business parameters when retrying the same request.</p>
          * 
          * <strong>example:</strong>
          * <p>send-message-example-001</p>
@@ -192,7 +207,7 @@ public class SendMessageRequest extends Request {
         }
 
         /**
-         * <p>The MESSAGE commands. A skill command must include <code>payload.skillId</code>. A compact command must be sent separately without a body or attachments.</p>
+         * <p>The MESSAGE commands. A skill command must include payload.skillId. A compact command must be sent separately without a body or attachments.</p>
          */
         public Builder commands(java.util.List<Commands> commands) {
             this.putBodyParameter("commands", commands);
@@ -213,7 +228,19 @@ public class SendMessageRequest extends Request {
         }
 
         /**
-         * <p>The list of interrupt replies. This parameter is required when <code>type</code> is set to <code>RESUME</code>. You must reply to all pending interrupts at once. Each <code>interruptId</code> can appear only once.</p>
+         * <p>The fixed model ID used for the message. If omitted when sending a new message, the session model is inherited. If omitted when resuming, the model of the original run is used first. The model specified during reconnection is used for subsequent messages.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwen4-max</p>
+         */
+        public Builder modelId(String modelId) {
+            this.putBodyParameter("modelId", modelId);
+            this.modelId = modelId;
+            return this;
+        }
+
+        /**
+         * <p>The list of interrupt replies. This parameter is required when type is RESUME. You must reply to all pending interrupts at once. Each interruptId can appear only once.</p>
          */
         public Builder resume(java.util.List<Resume> resume) {
             this.putBodyParameter("resume", resume);
@@ -234,7 +261,7 @@ public class SendMessageRequest extends Request {
         }
 
         /**
-         * <p>The request type. Valid values: <code>MESSAGE</code> (sends a message), <code>RESUME</code> (resumes a run), and <code>RECONNECT</code> (reconnects to a run). Default value: <code>MESSAGE</code>.</p>
+         * <p>The request type. Valid values: MESSAGE (sends a message), RESUME (resumes a run), and RECONNECT (reconnects to a run). Default value: MESSAGE.</p>
          * 
          * <strong>example:</strong>
          * <p>MESSAGE</p>
@@ -515,7 +542,7 @@ public class SendMessageRequest extends Request {
             } 
 
             /**
-             * <p>The parameter object corresponding to the command type. For a skill command, you must specify the skill to be executed by using <code>skillId</code>. The <code>name</code> parameter is optional and is used only to save a snapshot of the display name. It is not used for execution or authorization checks. For a compact command, omit this object.</p>
+             * <p>The parameter object corresponding to the command type. A skill command must specify the skill to execute through skillId. The name parameter is optional and only saves a snapshot of the display name. It does not participate in execution or authorization checks. Omit this object for a compact command.</p>
              */
             public Builder payload(Payload payload) {
                 this.payload = payload;
@@ -606,7 +633,7 @@ public class SendMessageRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the interrupt to be replied to. Obtain this value from <code>data.outcome.interrupts[].id</code> in the SSE <code>RUN_FINISHED</code> event or <code>data.outcome.interrupts[].id</code> in the <code>GetRun</code> response.</p>
+             * <p>The ID of the interrupt to be replied to. Obtain this value from data.outcome.interrupts[].id in the SSE RUN_FINISHED event or the GetRun response.</p>
              * 
              * <strong>example:</strong>
              * <p>interrupt_example_001</p>
@@ -617,7 +644,7 @@ public class SendMessageRequest extends Request {
             }
 
             /**
-             * <p>The interrupt processing result. This parameter is required when <code>status</code> is set to <code>resolved</code> and must conform to the <code>responseSchema</code> of the corresponding interrupt. Do not provide this parameter when <code>status</code> is set to <code>cancelled</code>.</p>
+             * <p>The interrupt handling result. This parameter is required when status is resolved and must conform to the responseSchema of the corresponding interrupt. Do not pass this parameter when status is cancelled.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;region&quot;:&quot;cn-hangzhou&quot;}</p>
@@ -628,7 +655,7 @@ public class SendMessageRequest extends Request {
             }
 
             /**
-             * <p>The reply method for the current interrupt. A value of <code>resolved</code> indicates that the answer, confirmation, or tool result required by the interrupt is submitted, and <code>payload</code> must be provided. A value of <code>cancelled</code> indicates that the interrupt is canceled, and <code>payload</code> is not provided.</p>
+             * <p>The reply method for the interrupt. Valid values: resolved (submits the answer, confirmation, or tool result required by the interrupt, and must include payload) and cancelled (cancels the interrupt without passing payload).</p>
              * 
              * <strong>example:</strong>
              * <p>resolved</p>
