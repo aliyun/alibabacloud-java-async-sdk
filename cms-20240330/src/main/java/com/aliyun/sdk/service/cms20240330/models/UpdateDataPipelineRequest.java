@@ -544,7 +544,7 @@ public class UpdateDataPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The length of the prefix to retain.</p>
+             * <p>The length of the retained prefix.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -555,7 +555,7 @@ public class UpdateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The length of the suffix to retain.</p>
+             * <p>The length of the retained suffix.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -899,7 +899,7 @@ public class UpdateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The metric names.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;http_requests_total&quot;]</p>
@@ -1068,7 +1068,7 @@ public class UpdateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The scope of metric names.</p>
+             * <p>The scope of the metric name.</p>
              */
             public Builder metricName(MetricName metricName) {
                 this.metricName = metricName;
@@ -1076,7 +1076,7 @@ public class UpdateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The scope of service names.</p>
+             * <p>The service name scope.</p>
              */
             public Builder serviceName(ServiceName serviceName) {
                 this.serviceName = serviceName;
@@ -1154,10 +1154,22 @@ public class UpdateDataPipelineRequest extends Request {
      * <p>UpdateDataPipelineRequest</p>
      */
     public static class Target extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("licenseKey")
+        private String licenseKey;
+
+        @com.aliyun.core.annotation.NameInMap("regionId")
+        private String regionId;
+
+        @com.aliyun.core.annotation.NameInMap("userId")
+        private String userId;
+
         @com.aliyun.core.annotation.NameInMap("workspace")
         private String workspace;
 
         private Target(Builder builder) {
+            this.licenseKey = builder.licenseKey;
+            this.regionId = builder.regionId;
+            this.userId = builder.userId;
             this.workspace = builder.workspace;
         }
 
@@ -1170,6 +1182,27 @@ public class UpdateDataPipelineRequest extends Request {
         }
 
         /**
+         * @return licenseKey
+         */
+        public String getLicenseKey() {
+            return this.licenseKey;
+        }
+
+        /**
+         * @return regionId
+         */
+        public String getRegionId() {
+            return this.regionId;
+        }
+
+        /**
+         * @return userId
+         */
+        public String getUserId() {
+            return this.userId;
+        }
+
+        /**
          * @return workspace
          */
         public String getWorkspace() {
@@ -1177,14 +1210,53 @@ public class UpdateDataPipelineRequest extends Request {
         }
 
         public static final class Builder {
+            private String licenseKey; 
+            private String regionId; 
+            private String userId; 
             private String workspace; 
 
             private Builder() {
             } 
 
             private Builder(Target model) {
+                this.licenseKey = model.licenseKey;
+                this.regionId = model.regionId;
+                this.userId = model.userId;
                 this.workspace = model.workspace;
             } 
+
+            /**
+             * <p>The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>target-license-key</p>
+             */
+            public Builder licenseKey(String licenseKey) {
+                this.licenseKey = licenseKey;
+                return this;
+            }
+
+            /**
+             * <p>The region where the target workspace is located. If omitted or left empty, the region of the current task is used.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-beijing</p>
+             */
+            public Builder regionId(String regionId) {
+                this.regionId = regionId;
+                return this;
+            }
+
+            /**
+             * <p>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567890123456</p>
+             */
+            public Builder userId(String userId) {
+                this.userId = userId;
+                return this;
+            }
 
             /**
              * <p>The target workspace.</p>
@@ -1436,7 +1508,7 @@ public class UpdateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The effective scope of pipeline processing.</p>
+             * <p>The scope of pipeline processing.</p>
              */
             public Builder scope(Scope scope) {
                 this.scope = scope;
@@ -1926,7 +1998,7 @@ public class UpdateDataPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The length of the prefix to retain.</p>
+             * <p>The length of the retained prefix.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -1937,7 +2009,7 @@ public class UpdateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The length of the suffix to retain.</p>
+             * <p>The length of the retained suffix.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -2281,7 +2353,7 @@ public class UpdateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The metric names.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;http_requests_total&quot;]</p>
@@ -2450,7 +2522,7 @@ public class UpdateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The scope of metric names.</p>
+             * <p>The scope of the metric name.</p>
              */
             public Builder metricName(ScopeMetricName metricName) {
                 this.metricName = metricName;
@@ -2458,7 +2530,7 @@ public class UpdateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The scope of service names.</p>
+             * <p>The service name scope.</p>
              */
             public Builder serviceName(ScopeServiceName serviceName) {
                 this.serviceName = serviceName;
@@ -2536,10 +2608,22 @@ public class UpdateDataPipelineRequest extends Request {
      * <p>UpdateDataPipelineRequest</p>
      */
     public static class ConfigTarget extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("licenseKey")
+        private String licenseKey;
+
+        @com.aliyun.core.annotation.NameInMap("regionId")
+        private String regionId;
+
+        @com.aliyun.core.annotation.NameInMap("userId")
+        private String userId;
+
         @com.aliyun.core.annotation.NameInMap("workspace")
         private String workspace;
 
         private ConfigTarget(Builder builder) {
+            this.licenseKey = builder.licenseKey;
+            this.regionId = builder.regionId;
+            this.userId = builder.userId;
             this.workspace = builder.workspace;
         }
 
@@ -2552,6 +2636,27 @@ public class UpdateDataPipelineRequest extends Request {
         }
 
         /**
+         * @return licenseKey
+         */
+        public String getLicenseKey() {
+            return this.licenseKey;
+        }
+
+        /**
+         * @return regionId
+         */
+        public String getRegionId() {
+            return this.regionId;
+        }
+
+        /**
+         * @return userId
+         */
+        public String getUserId() {
+            return this.userId;
+        }
+
+        /**
          * @return workspace
          */
         public String getWorkspace() {
@@ -2559,14 +2664,53 @@ public class UpdateDataPipelineRequest extends Request {
         }
 
         public static final class Builder {
+            private String licenseKey; 
+            private String regionId; 
+            private String userId; 
             private String workspace; 
 
             private Builder() {
             } 
 
             private Builder(ConfigTarget model) {
+                this.licenseKey = model.licenseKey;
+                this.regionId = model.regionId;
+                this.userId = model.userId;
                 this.workspace = model.workspace;
             } 
+
+            /**
+             * <p>The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>target-license-key</p>
+             */
+            public Builder licenseKey(String licenseKey) {
+                this.licenseKey = licenseKey;
+                return this;
+            }
+
+            /**
+             * <p>The region where the target workspace is located. If omitted or left empty, the region of the current task is used.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-beijing</p>
+             */
+            public Builder regionId(String regionId) {
+                this.regionId = regionId;
+                return this;
+            }
+
+            /**
+             * <p>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567890123456</p>
+             */
+            public Builder userId(String userId) {
+                this.userId = userId;
+                return this;
+            }
 
             /**
              * <p>The target workspace.</p>
@@ -3271,7 +3415,7 @@ public class UpdateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The start point for reading.</p>
+             * <p>The read start point.</p>
              * 
              * <strong>example:</strong>
              * <p>latest</p>
@@ -3282,7 +3426,7 @@ public class UpdateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The time range for backfilling.</p>
+             * <p>The backfill time range.</p>
              */
             public Builder timeRange(TimeRange timeRange) {
                 this.timeRange = timeRange;

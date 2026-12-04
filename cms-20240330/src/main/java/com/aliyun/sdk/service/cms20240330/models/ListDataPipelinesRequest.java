@@ -114,7 +114,7 @@ public class ListDataPipelinesRequest extends Request {
         }
 
         /**
-         * <p>The next token.</p>
+         * <p>The next page token.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJvZmZzZXQiOjEwfQ==</p>

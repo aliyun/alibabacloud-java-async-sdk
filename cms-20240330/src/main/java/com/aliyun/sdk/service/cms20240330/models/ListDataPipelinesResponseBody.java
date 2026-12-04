@@ -117,7 +117,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The next token.</p>
+         * <p>The next page token.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJvZmZzZXQiOjIwfQ==</p>
@@ -463,9 +463,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
              * <p>The mask character.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <h1></h1>
              */
             public Builder maskChar(String maskChar) {
                 this.maskChar = maskChar;
@@ -484,7 +482,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The built-in sensitive types.</p>
+             * <p>The built-in sensitive data types.</p>
              */
             public Builder types(java.util.List<String> types) {
                 this.types = types;
@@ -591,7 +589,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
              * <p>The reference data type.</p>
              * 
              * <strong>example:</strong>
-             * <p>ifconfig</p>
+             * <p>field</p>
              */
             public Builder kind(String kind) {
                 this.kind = kind;
@@ -1042,10 +1040,22 @@ public class ListDataPipelinesResponseBody extends TeaModel {
      * <p>ListDataPipelinesResponseBody</p>
      */
     public static class Target extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("licenseKey")
+        private String licenseKey;
+
+        @com.aliyun.core.annotation.NameInMap("regionId")
+        private String regionId;
+
+        @com.aliyun.core.annotation.NameInMap("userId")
+        private String userId;
+
         @com.aliyun.core.annotation.NameInMap("workspace")
         private String workspace;
 
         private Target(Builder builder) {
+            this.licenseKey = builder.licenseKey;
+            this.regionId = builder.regionId;
+            this.userId = builder.userId;
             this.workspace = builder.workspace;
         }
 
@@ -1058,6 +1068,27 @@ public class ListDataPipelinesResponseBody extends TeaModel {
         }
 
         /**
+         * @return licenseKey
+         */
+        public String getLicenseKey() {
+            return this.licenseKey;
+        }
+
+        /**
+         * @return regionId
+         */
+        public String getRegionId() {
+            return this.regionId;
+        }
+
+        /**
+         * @return userId
+         */
+        public String getUserId() {
+            return this.userId;
+        }
+
+        /**
          * @return workspace
          */
         public String getWorkspace() {
@@ -1065,14 +1096,53 @@ public class ListDataPipelinesResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private String licenseKey; 
+            private String regionId; 
+            private String userId; 
             private String workspace; 
 
             private Builder() {
             } 
 
             private Builder(Target model) {
+                this.licenseKey = model.licenseKey;
+                this.regionId = model.regionId;
+                this.userId = model.userId;
                 this.workspace = model.workspace;
             } 
+
+            /**
+             * <p>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>target-license-key</p>
+             */
+            public Builder licenseKey(String licenseKey) {
+                this.licenseKey = licenseKey;
+                return this;
+            }
+
+            /**
+             * <p>The region where the target workspace resides. If omitted or left empty, the region of the current task is used.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-beijing</p>
+             */
+            public Builder regionId(String regionId) {
+                this.regionId = regionId;
+                return this;
+            }
+
+            /**
+             * <p>The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account exports. Omit this parameter for same-account exports.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567890123456</p>
+             */
+            public Builder userId(String userId) {
+                this.userId = userId;
+                return this;
+            }
 
             /**
              * <p>The target workspace.</p>
@@ -1297,7 +1367,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The extended parameters.</p>
+             * <p>The extension parameters.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;vendor&quot;:&quot;example&quot;}</p>
@@ -1433,7 +1503,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The processor configuration.</p>
+             * <p>The configuration of the processor.</p>
              */
             public Builder config(Config config) {
                 this.config = config;
@@ -1847,9 +1917,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
              * <p>The mask character.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <h1></h1>
              */
             public Builder maskChar(String maskChar) {
                 this.maskChar = maskChar;
@@ -1868,7 +1936,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The built-in sensitive types.</p>
+             * <p>The built-in sensitive data types.</p>
              */
             public Builder types(java.util.List<String> types) {
                 this.types = types;
@@ -1975,7 +2043,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
              * <p>The reference data type.</p>
              * 
              * <strong>example:</strong>
-             * <p>Namespace</p>
+             * <p>field</p>
              */
             public Builder kind(String kind) {
                 this.kind = kind;
@@ -2426,10 +2494,22 @@ public class ListDataPipelinesResponseBody extends TeaModel {
      * <p>ListDataPipelinesResponseBody</p>
      */
     public static class ConfigTarget extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("licenseKey")
+        private String licenseKey;
+
+        @com.aliyun.core.annotation.NameInMap("regionId")
+        private String regionId;
+
+        @com.aliyun.core.annotation.NameInMap("userId")
+        private String userId;
+
         @com.aliyun.core.annotation.NameInMap("workspace")
         private String workspace;
 
         private ConfigTarget(Builder builder) {
+            this.licenseKey = builder.licenseKey;
+            this.regionId = builder.regionId;
+            this.userId = builder.userId;
             this.workspace = builder.workspace;
         }
 
@@ -2442,6 +2522,27 @@ public class ListDataPipelinesResponseBody extends TeaModel {
         }
 
         /**
+         * @return licenseKey
+         */
+        public String getLicenseKey() {
+            return this.licenseKey;
+        }
+
+        /**
+         * @return regionId
+         */
+        public String getRegionId() {
+            return this.regionId;
+        }
+
+        /**
+         * @return userId
+         */
+        public String getUserId() {
+            return this.userId;
+        }
+
+        /**
          * @return workspace
          */
         public String getWorkspace() {
@@ -2449,14 +2550,53 @@ public class ListDataPipelinesResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private String licenseKey; 
+            private String regionId; 
+            private String userId; 
             private String workspace; 
 
             private Builder() {
             } 
 
             private Builder(ConfigTarget model) {
+                this.licenseKey = model.licenseKey;
+                this.regionId = model.regionId;
+                this.userId = model.userId;
                 this.workspace = model.workspace;
             } 
+
+            /**
+             * <p>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>target-license-key</p>
+             */
+            public Builder licenseKey(String licenseKey) {
+                this.licenseKey = licenseKey;
+                return this;
+            }
+
+            /**
+             * <p>The region where the target workspace resides. If omitted or left empty, the region of the current task is used.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-beijing</p>
+             */
+            public Builder regionId(String regionId) {
+                this.regionId = regionId;
+                return this;
+            }
+
+            /**
+             * <p>The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account exports. Omit this parameter for same-account exports.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567890123456</p>
+             */
+            public Builder userId(String userId) {
+                this.userId = userId;
+                return this;
+            }
 
             /**
              * <p>The target workspace.</p>
@@ -2681,7 +2821,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The extended parameters.</p>
+             * <p>The extension parameters.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;vendor&quot;:&quot;example&quot;}</p>
@@ -2817,7 +2957,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The processor configuration.</p>
+             * <p>The configuration of the processor.</p>
              */
             public Builder config(ProcessorsConfig config) {
                 this.config = config;
@@ -2964,7 +3104,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the sink.</p>
+             * <p>The name of the output destination.</p>
              * 
              * <strong>example:</strong>
              * <p>error-archive</p>
@@ -2986,7 +3126,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the sink.</p>
+             * <p>The type of the output destination.</p>
              * 
              * <strong>example:</strong>
              * <p>logstore</p>
@@ -3161,7 +3301,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The read start point.</p>
+             * <p>The start point for reading.</p>
              * 
              * <strong>example:</strong>
              * <p>latest</p>
@@ -3172,7 +3312,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The backfill time range.</p>
+             * <p>The time range for backfilling.</p>
              */
             public Builder timeRange(TimeRange timeRange) {
                 this.timeRange = timeRange;
@@ -3471,7 +3611,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The creation time in ISO 8601 format in UTC, such as 2026-08-10T05:00:00Z.</p>
+             * <p>The creation time in UTC, which follows the ISO 8601 standard. Example: 2026-08-10T05:00:00Z.</p>
              * <p>This parameter is required.</p>
              * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
              * 
@@ -3549,7 +3689,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sinks.</p>
+             * <p>The output destinations.</p>
              * <p>This parameter is required.</p>
              */
             public Builder sinks(java.util.List<Sinks> sinks) {
@@ -3590,7 +3730,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update time in ISO 8601 format in UTC, such as 2026-08-10T05:10:00Z.</p>
+             * <p>The update time in UTC, which follows the ISO 8601 standard. Example: 2026-08-10T05:10:00Z.</p>
              * <p>This parameter is required.</p>
              * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
              * 

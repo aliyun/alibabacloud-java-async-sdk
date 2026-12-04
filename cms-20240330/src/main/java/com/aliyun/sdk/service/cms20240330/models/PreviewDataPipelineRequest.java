@@ -244,7 +244,7 @@ public class PreviewDataPipelineRequest extends Request {
         }
 
         /**
-         * <p>The pipeline name.</p>
+         * <p>The name of the pipeline.</p>
          * 
          * <strong>example:</strong>
          * <p>trace-archive-routing</p>
@@ -283,7 +283,7 @@ public class PreviewDataPipelineRequest extends Request {
         }
 
         /**
-         * <p>The end time for the preview, specified as a UNIX timestamp in seconds.</p>
+         * <p>The end time of the preview. The value is a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1784566800</p>
@@ -735,7 +735,7 @@ public class PreviewDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The name of the field or dimension.</p>
+             * <p>The field or dimension name.</p>
              * 
              * <strong>example:</strong>
              * <p>service.name</p>
@@ -923,7 +923,7 @@ public class PreviewDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The metric names.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;http_requests_total&quot;]</p>
@@ -1092,7 +1092,7 @@ public class PreviewDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The metric name scope.</p>
+             * <p>The scope of the metric name.</p>
              */
             public Builder metricName(MetricName metricName) {
                 this.metricName = metricName;
@@ -1154,7 +1154,7 @@ public class PreviewDataPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The service name list.</p>
+             * <p>The list of service names.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;checkout-*&quot;,&quot;order-service&quot;]</p>
@@ -1178,10 +1178,22 @@ public class PreviewDataPipelineRequest extends Request {
      * <p>PreviewDataPipelineRequest</p>
      */
     public static class Target extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("licenseKey")
+        private String licenseKey;
+
+        @com.aliyun.core.annotation.NameInMap("regionId")
+        private String regionId;
+
+        @com.aliyun.core.annotation.NameInMap("userId")
+        private String userId;
+
         @com.aliyun.core.annotation.NameInMap("workspace")
         private String workspace;
 
         private Target(Builder builder) {
+            this.licenseKey = builder.licenseKey;
+            this.regionId = builder.regionId;
+            this.userId = builder.userId;
             this.workspace = builder.workspace;
         }
 
@@ -1194,6 +1206,27 @@ public class PreviewDataPipelineRequest extends Request {
         }
 
         /**
+         * @return licenseKey
+         */
+        public String getLicenseKey() {
+            return this.licenseKey;
+        }
+
+        /**
+         * @return regionId
+         */
+        public String getRegionId() {
+            return this.regionId;
+        }
+
+        /**
+         * @return userId
+         */
+        public String getUserId() {
+            return this.userId;
+        }
+
+        /**
          * @return workspace
          */
         public String getWorkspace() {
@@ -1201,14 +1234,53 @@ public class PreviewDataPipelineRequest extends Request {
         }
 
         public static final class Builder {
+            private String licenseKey; 
+            private String regionId; 
+            private String userId; 
             private String workspace; 
 
             private Builder() {
             } 
 
             private Builder(Target model) {
+                this.licenseKey = model.licenseKey;
+                this.regionId = model.regionId;
+                this.userId = model.userId;
                 this.workspace = model.workspace;
             } 
+
+            /**
+             * <p>The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>target-license-key</p>
+             */
+            public Builder licenseKey(String licenseKey) {
+                this.licenseKey = licenseKey;
+                return this;
+            }
+
+            /**
+             * <p>The region where the target workspace resides. If omitted or left empty, the region of the current task is used.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-beijing</p>
+             */
+            public Builder regionId(String regionId) {
+                this.regionId = regionId;
+                return this;
+            }
+
+            /**
+             * <p>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567890123456</p>
+             */
+            public Builder userId(String userId) {
+                this.userId = userId;
+                return this;
+            }
 
             /**
              * <p>The target workspace.</p>
@@ -1569,7 +1641,7 @@ public class PreviewDataPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The processor configuration.</p>
+             * <p>The configuration of the processor.</p>
              */
             public Builder config(Config config) {
                 this.config = config;
@@ -1577,7 +1649,7 @@ public class PreviewDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The processor name.</p>
+             * <p>The name of the processor.</p>
              * 
              * <strong>example:</strong>
              * <p>drop-health-check</p>
@@ -1588,7 +1660,7 @@ public class PreviewDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The processor type.</p>
+             * <p>The type of the processor.</p>
              * 
              * <strong>example:</strong>
              * <p>filter</p>
@@ -2117,7 +2189,7 @@ public class PreviewDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The name of the field or dimension.</p>
+             * <p>The field or dimension name.</p>
              * 
              * <strong>example:</strong>
              * <p>service.name</p>
@@ -2305,7 +2377,7 @@ public class PreviewDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The metric names.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;http_requests_total&quot;]</p>
@@ -2474,7 +2546,7 @@ public class PreviewDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The metric name scope.</p>
+             * <p>The scope of the metric name.</p>
              */
             public Builder metricName(ScopeMetricName metricName) {
                 this.metricName = metricName;
@@ -2536,7 +2608,7 @@ public class PreviewDataPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The service name list.</p>
+             * <p>The list of service names.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;checkout-*&quot;,&quot;order-service&quot;]</p>
@@ -2560,10 +2632,22 @@ public class PreviewDataPipelineRequest extends Request {
      * <p>PreviewDataPipelineRequest</p>
      */
     public static class ConfigTarget extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("licenseKey")
+        private String licenseKey;
+
+        @com.aliyun.core.annotation.NameInMap("regionId")
+        private String regionId;
+
+        @com.aliyun.core.annotation.NameInMap("userId")
+        private String userId;
+
         @com.aliyun.core.annotation.NameInMap("workspace")
         private String workspace;
 
         private ConfigTarget(Builder builder) {
+            this.licenseKey = builder.licenseKey;
+            this.regionId = builder.regionId;
+            this.userId = builder.userId;
             this.workspace = builder.workspace;
         }
 
@@ -2576,6 +2660,27 @@ public class PreviewDataPipelineRequest extends Request {
         }
 
         /**
+         * @return licenseKey
+         */
+        public String getLicenseKey() {
+            return this.licenseKey;
+        }
+
+        /**
+         * @return regionId
+         */
+        public String getRegionId() {
+            return this.regionId;
+        }
+
+        /**
+         * @return userId
+         */
+        public String getUserId() {
+            return this.userId;
+        }
+
+        /**
          * @return workspace
          */
         public String getWorkspace() {
@@ -2583,14 +2688,53 @@ public class PreviewDataPipelineRequest extends Request {
         }
 
         public static final class Builder {
+            private String licenseKey; 
+            private String regionId; 
+            private String userId; 
             private String workspace; 
 
             private Builder() {
             } 
 
             private Builder(ConfigTarget model) {
+                this.licenseKey = model.licenseKey;
+                this.regionId = model.regionId;
+                this.userId = model.userId;
                 this.workspace = model.workspace;
             } 
+
+            /**
+             * <p>The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>target-license-key</p>
+             */
+            public Builder licenseKey(String licenseKey) {
+                this.licenseKey = licenseKey;
+                return this;
+            }
+
+            /**
+             * <p>The region where the target workspace resides. If omitted or left empty, the region of the current task is used.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-beijing</p>
+             */
+            public Builder regionId(String regionId) {
+                this.regionId = regionId;
+                return this;
+            }
+
+            /**
+             * <p>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567890123456</p>
+             */
+            public Builder userId(String userId) {
+                this.userId = userId;
+                return this;
+            }
 
             /**
              * <p>The target workspace.</p>
@@ -2951,7 +3095,7 @@ public class PreviewDataPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The processor configuration.</p>
+             * <p>The configuration of the processor.</p>
              */
             public Builder config(ProcessorsConfig config) {
                 this.config = config;
@@ -2959,7 +3103,7 @@ public class PreviewDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The processor name.</p>
+             * <p>The name of the processor.</p>
              * 
              * <strong>example:</strong>
              * <p>drop-health-check</p>
@@ -2970,7 +3114,7 @@ public class PreviewDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The processor type.</p>
+             * <p>The type of the processor.</p>
              * 
              * <strong>example:</strong>
              * <p>filter</p>
@@ -3079,7 +3223,7 @@ public class PreviewDataPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The dataset list.</p>
+             * <p>The list of datasets.</p>
              */
             public Builder datasets(java.util.List<String> datasets) {
                 this.datasets = datasets;
@@ -3098,7 +3242,7 @@ public class PreviewDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The output destination name.</p>
+             * <p>The name of the output destination.</p>
              * 
              * <strong>example:</strong>
              * <p>error-archive</p>
@@ -3120,7 +3264,7 @@ public class PreviewDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The output destination type.</p>
+             * <p>The type of the output destination.</p>
              * 
              * <strong>example:</strong>
              * <p>logstore</p>
@@ -3295,7 +3439,7 @@ public class PreviewDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The read start position.</p>
+             * <p>The read start point.</p>
              * 
              * <strong>example:</strong>
              * <p>latest</p>
@@ -3381,7 +3525,7 @@ public class PreviewDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The data source type.</p>
+             * <p>The type of the data source.</p>
              * 
              * <strong>example:</strong>
              * <p>traces-default</p>

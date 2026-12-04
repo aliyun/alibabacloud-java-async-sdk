@@ -2857,7 +2857,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query of data streams in a specified workspace. Supports paging.</p>
+     * <p>Queries data pipelines in a specified workspace by using paging.</p>
      * 
      * @param request the request parameters of ListDataPipelines  ListDataPipelinesRequest
      * @return ListDataPipelinesResponse
@@ -3885,7 +3885,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the specified data pipeline by using a complete candidate configuration.</p>
+     * <p>Updates the specified data pipeline with the full candidate configuration.</p>
      * 
      * @param request the request parameters of UpdateDataPipeline  UpdateDataPipelineRequest
      * @return UpdateDataPipelineResponse

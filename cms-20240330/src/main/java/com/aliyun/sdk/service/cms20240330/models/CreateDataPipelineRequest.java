@@ -158,7 +158,7 @@ public class CreateDataPipelineRequest extends Request {
         } 
 
         /**
-         * <p>The name of the workspace.</p>
+         * <p>The workspace name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -171,7 +171,7 @@ public class CreateDataPipelineRequest extends Request {
         }
 
         /**
-         * <p>The description of the pipeline.</p>
+         * <p>The pipeline description.</p>
          * 
          * <strong>example:</strong>
          * <p>Export selected trace services to the target workspace.</p>
@@ -183,7 +183,7 @@ public class CreateDataPipelineRequest extends Request {
         }
 
         /**
-         * <p>The type of the pipeline.</p>
+         * <p>The pipeline type.</p>
          * 
          * <strong>example:</strong>
          * <p>export</p>
@@ -204,7 +204,7 @@ public class CreateDataPipelineRequest extends Request {
         }
 
         /**
-         * <p>The name of the pipeline.</p>
+         * <p>The pipeline name.</p>
          * 
          * <strong>example:</strong>
          * <p>export-traces-to-prod</p>
@@ -225,7 +225,7 @@ public class CreateDataPipelineRequest extends Request {
         }
 
         /**
-         * <p>The output destinations.</p>
+         * <p>The output destination.</p>
          */
         public Builder sinks(java.util.List<Sinks> sinks) {
             this.putBodyParameter("sinks", sinks);
@@ -516,7 +516,7 @@ public class CreateDataPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The length of the retained prefix.</p>
+             * <p>The length of the prefix to retain.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -527,7 +527,7 @@ public class CreateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The length of the retained suffix.</p>
+             * <p>The length of the suffix to retain.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -557,7 +557,7 @@ public class CreateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The masking mode.</p>
+             * <p>The data masking mode.</p>
              * 
              * <strong>example:</strong>
              * <p>keyword</p>
@@ -871,7 +871,7 @@ public class CreateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The metric names.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;http_requests_total&quot;]</p>
@@ -1040,7 +1040,7 @@ public class CreateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The metric name scope.</p>
+             * <p>The scope of metric names.</p>
              */
             public Builder metricName(MetricName metricName) {
                 this.metricName = metricName;
@@ -1126,10 +1126,22 @@ public class CreateDataPipelineRequest extends Request {
      * <p>CreateDataPipelineRequest</p>
      */
     public static class Target extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("licenseKey")
+        private String licenseKey;
+
+        @com.aliyun.core.annotation.NameInMap("regionId")
+        private String regionId;
+
+        @com.aliyun.core.annotation.NameInMap("userId")
+        private String userId;
+
         @com.aliyun.core.annotation.NameInMap("workspace")
         private String workspace;
 
         private Target(Builder builder) {
+            this.licenseKey = builder.licenseKey;
+            this.regionId = builder.regionId;
+            this.userId = builder.userId;
             this.workspace = builder.workspace;
         }
 
@@ -1142,6 +1154,27 @@ public class CreateDataPipelineRequest extends Request {
         }
 
         /**
+         * @return licenseKey
+         */
+        public String getLicenseKey() {
+            return this.licenseKey;
+        }
+
+        /**
+         * @return regionId
+         */
+        public String getRegionId() {
+            return this.regionId;
+        }
+
+        /**
+         * @return userId
+         */
+        public String getUserId() {
+            return this.userId;
+        }
+
+        /**
          * @return workspace
          */
         public String getWorkspace() {
@@ -1149,14 +1182,53 @@ public class CreateDataPipelineRequest extends Request {
         }
 
         public static final class Builder {
+            private String licenseKey; 
+            private String regionId; 
+            private String userId; 
             private String workspace; 
 
             private Builder() {
             } 
 
             private Builder(Target model) {
+                this.licenseKey = model.licenseKey;
+                this.regionId = model.regionId;
+                this.userId = model.userId;
                 this.workspace = model.workspace;
             } 
+
+            /**
+             * <p>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>target-license-key</p>
+             */
+            public Builder licenseKey(String licenseKey) {
+                this.licenseKey = licenseKey;
+                return this;
+            }
+
+            /**
+             * <p>The region where the target workspace resides. If omitted or left empty, the region of the current task is used.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-beijing</p>
+             */
+            public Builder regionId(String regionId) {
+                this.regionId = regionId;
+                return this;
+            }
+
+            /**
+             * <p>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567890123456</p>
+             */
+            public Builder userId(String userId) {
+                this.userId = userId;
+                return this;
+            }
 
             /**
              * <p>The target workspace.</p>
@@ -1381,7 +1453,7 @@ public class CreateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The extension parameters.</p>
+             * <p>The extended parameters.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;vendor&quot;:&quot;example&quot;}</p>
@@ -1606,7 +1678,7 @@ public class CreateDataPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The output name.</p>
+             * <p>The name of the output.</p>
              * 
              * <strong>example:</strong>
              * <p>checkout_route</p>
@@ -1898,7 +1970,7 @@ public class CreateDataPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The length of the retained prefix.</p>
+             * <p>The length of the prefix to retain.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -1909,7 +1981,7 @@ public class CreateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The length of the retained suffix.</p>
+             * <p>The length of the suffix to retain.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -1939,7 +2011,7 @@ public class CreateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The masking mode.</p>
+             * <p>The data masking mode.</p>
              * 
              * <strong>example:</strong>
              * <p>keyword</p>
@@ -2253,7 +2325,7 @@ public class CreateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The metric names.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;http_requests_total&quot;]</p>
@@ -2422,7 +2494,7 @@ public class CreateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The metric name scope.</p>
+             * <p>The scope of metric names.</p>
              */
             public Builder metricName(ScopeMetricName metricName) {
                 this.metricName = metricName;
@@ -2508,10 +2580,22 @@ public class CreateDataPipelineRequest extends Request {
      * <p>CreateDataPipelineRequest</p>
      */
     public static class ConfigTarget extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("licenseKey")
+        private String licenseKey;
+
+        @com.aliyun.core.annotation.NameInMap("regionId")
+        private String regionId;
+
+        @com.aliyun.core.annotation.NameInMap("userId")
+        private String userId;
+
         @com.aliyun.core.annotation.NameInMap("workspace")
         private String workspace;
 
         private ConfigTarget(Builder builder) {
+            this.licenseKey = builder.licenseKey;
+            this.regionId = builder.regionId;
+            this.userId = builder.userId;
             this.workspace = builder.workspace;
         }
 
@@ -2524,6 +2608,27 @@ public class CreateDataPipelineRequest extends Request {
         }
 
         /**
+         * @return licenseKey
+         */
+        public String getLicenseKey() {
+            return this.licenseKey;
+        }
+
+        /**
+         * @return regionId
+         */
+        public String getRegionId() {
+            return this.regionId;
+        }
+
+        /**
+         * @return userId
+         */
+        public String getUserId() {
+            return this.userId;
+        }
+
+        /**
          * @return workspace
          */
         public String getWorkspace() {
@@ -2531,14 +2636,53 @@ public class CreateDataPipelineRequest extends Request {
         }
 
         public static final class Builder {
+            private String licenseKey; 
+            private String regionId; 
+            private String userId; 
             private String workspace; 
 
             private Builder() {
             } 
 
             private Builder(ConfigTarget model) {
+                this.licenseKey = model.licenseKey;
+                this.regionId = model.regionId;
+                this.userId = model.userId;
                 this.workspace = model.workspace;
             } 
+
+            /**
+             * <p>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>target-license-key</p>
+             */
+            public Builder licenseKey(String licenseKey) {
+                this.licenseKey = licenseKey;
+                return this;
+            }
+
+            /**
+             * <p>The region where the target workspace resides. If omitted or left empty, the region of the current task is used.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-beijing</p>
+             */
+            public Builder regionId(String regionId) {
+                this.regionId = regionId;
+                return this;
+            }
+
+            /**
+             * <p>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567890123456</p>
+             */
+            public Builder userId(String userId) {
+                this.userId = userId;
+                return this;
+            }
 
             /**
              * <p>The target workspace.</p>
@@ -2763,7 +2907,7 @@ public class CreateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The extension parameters.</p>
+             * <p>The extended parameters.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;vendor&quot;:&quot;example&quot;}</p>
@@ -3329,7 +3473,7 @@ public class CreateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The type of the data source.</p>
+             * <p>The data source type.</p>
              * 
              * <strong>example:</strong>
              * <p>traces-default</p>
