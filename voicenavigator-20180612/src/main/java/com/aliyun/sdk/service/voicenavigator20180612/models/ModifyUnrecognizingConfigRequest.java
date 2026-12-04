@@ -189,7 +189,7 @@ public class ModifyUnrecognizingConfigRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>I don\&quot;t understand what you mean, please say it again</p>
+         * <p>I don&quot;t understand what you mean, please say it again</p>
          */
         public Builder prompt(String prompt) {
             this.putQueryParameter("Prompt", prompt);

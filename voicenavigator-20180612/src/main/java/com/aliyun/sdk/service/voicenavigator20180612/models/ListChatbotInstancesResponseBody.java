@@ -106,7 +106,7 @@ public class ListChatbotInstancesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of instances.</p>
+         * <p>The list of instance information.</p>
          */
         public Builder bots(java.util.List<Bots> bots) {
             this.bots = bots;
@@ -281,7 +281,7 @@ public class ListChatbotInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The icon of the instance.</p>
+             * <p>The avatar of the chatbot instance.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://dss0.ali.com/70cFuHS.jpg">https://dss0.ali.com/70cFuHS.jpg</a></p>
@@ -292,7 +292,7 @@ public class ListChatbotInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance was created.</p>
+             * <p>The creation time.</p>
              * 
              * <strong>example:</strong>
              * <p>1582266750353</p>
@@ -314,7 +314,10 @@ public class ListChatbotInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * Introduction.
+             * <p>The introduction of the chatbot.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>‘’</p>
              */
             public Builder introduction(String introduction) {
                 this.introduction = introduction;
@@ -333,10 +336,10 @@ public class ListChatbotInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the instance.</p>
+             * <p>The name.</p>
              * 
              * <strong>example:</strong>
-             * <p>测试机器人</p>
+             * <p>Test chatbot</p>
              */
             public Builder name(String name) {
                 this.name = name;

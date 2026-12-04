@@ -30,6 +30,10 @@ public class ModifyAsrConfigRequest extends Request {
     private String asrClassVocabularyId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AsrContextEnabled")
+    private Boolean asrContextEnabled;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("AsrCustomizationId")
     private String asrCustomizationId;
 
@@ -70,6 +74,7 @@ public class ModifyAsrConfigRequest extends Request {
         this.appKey = builder.appKey;
         this.asrAcousticModelId = builder.asrAcousticModelId;
         this.asrClassVocabularyId = builder.asrClassVocabularyId;
+        this.asrContextEnabled = builder.asrContextEnabled;
         this.asrCustomizationId = builder.asrCustomizationId;
         this.asrOverrides = builder.asrOverrides;
         this.asrOverridesUuid = builder.asrOverridesUuid;
@@ -113,6 +118,13 @@ public class ModifyAsrConfigRequest extends Request {
      */
     public String getAsrClassVocabularyId() {
         return this.asrClassVocabularyId;
+    }
+
+    /**
+     * @return asrContextEnabled
+     */
+    public Boolean getAsrContextEnabled() {
+        return this.asrContextEnabled;
     }
 
     /**
@@ -182,6 +194,7 @@ public class ModifyAsrConfigRequest extends Request {
         private String appKey; 
         private String asrAcousticModelId; 
         private String asrClassVocabularyId; 
+        private Boolean asrContextEnabled; 
         private String asrCustomizationId; 
         private String asrOverrides; 
         private String asrOverridesUuid; 
@@ -201,6 +214,7 @@ public class ModifyAsrConfigRequest extends Request {
             this.appKey = request.appKey;
             this.asrAcousticModelId = request.asrAcousticModelId;
             this.asrClassVocabularyId = request.asrClassVocabularyId;
+            this.asrContextEnabled = request.asrContextEnabled;
             this.asrCustomizationId = request.asrCustomizationId;
             this.asrOverrides = request.asrOverrides;
             this.asrOverridesUuid = request.asrOverridesUuid;
@@ -237,7 +251,7 @@ public class ModifyAsrConfigRequest extends Request {
         }
 
         /**
-         * <p>The ASR hotword ID.</p>
+         * <p>The ASR class vocabulary ID.</p>
          * 
          * <strong>example:</strong>
          * <p>6cc9f5ca-2cb6-4cc7-a46b-2bbfd3e61b22</p>
@@ -245,6 +259,18 @@ public class ModifyAsrConfigRequest extends Request {
         public Builder asrClassVocabularyId(String asrClassVocabularyId) {
             this.putQueryParameter("AsrClassVocabularyId", asrClassVocabularyId);
             this.asrClassVocabularyId = asrClassVocabularyId;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to enable the ASR context.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder asrContextEnabled(Boolean asrContextEnabled) {
+            this.putQueryParameter("AsrContextEnabled", asrContextEnabled);
+            this.asrContextEnabled = asrContextEnabled;
             return this;
         }
 
@@ -261,7 +287,10 @@ public class ModifyAsrConfigRequest extends Request {
         }
 
         /**
-         * AsrOverrides.
+         * <p>The ASR error correction dictionary.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;misrecognizedText&quot;:&quot;Hello&quot;,&quot;correctedText&quot;:&quot;Hi&quot;}]</p>
          */
         public Builder asrOverrides(String asrOverrides) {
             this.putQueryParameter("AsrOverrides", asrOverrides);
@@ -270,7 +299,7 @@ public class ModifyAsrConfigRequest extends Request {
         }
 
         /**
-         * <p>The ASR error correction dictionary ID.</p>
+         * <p>The ID of the ASR error correction dictionary.</p>
          * 
          * <strong>example:</strong>
          * <p>94001ae8-72fd-4f93-84dc-e58e2b20363b</p>
@@ -282,7 +311,7 @@ public class ModifyAsrConfigRequest extends Request {
         }
 
         /**
-         * <p>The hotword ID. You can view the ASR hotword ID on the <a href="https://aiccs.console.aliyun.com/sentence/vocab?spm=a2c4g.11186623.0.0.7f9bf965IKBpsi">ASR Hotword Management page</a>.</p>
+         * <p>The hot word ID. You can view the ASR hot word ID on the <a href="https://aiccs.console.aliyun.com/sentence/vocab?spm=a2c4g.11186623.0.0.7f9bf965IKBpsi">ASR Hot Word Management page</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>6cc9f5ca-2cb6-4cc7-a46b-2bbfd3e61b22</p>
@@ -294,12 +323,7 @@ public class ModifyAsrConfigRequest extends Request {
         }
 
         /**
-         * <p>The policy level. Valid values:</p>
-         * <ul>
-         * <li>0: system.</li>
-         * <li>1: tenant.</li>
-         * <li>2: instance.</li>
-         * </ul>
+         * <p>The policy level. Valid values: 0: system, 1: tenant, 2: instance.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -335,7 +359,7 @@ public class ModifyAsrConfigRequest extends Request {
         }
 
         /**
-         * <p>The entity ID corresponding to config_level.</p>
+         * <p>The entity ID corresponding to the config level.</p>
          * 
          * <strong>example:</strong>
          * <p>6cc9f5ca-2cb6-4cc7-a46b-2bbfd3e61b22</p>
@@ -350,7 +374,7 @@ public class ModifyAsrConfigRequest extends Request {
          * <p>NluServiceType</p>
          * 
          * <strong>example:</strong>
-         * <p>Speech Recognition</p>
+         * <p>Speech recognition</p>
          */
         public Builder nlsServiceType(String nlsServiceType) {
             this.putQueryParameter("NlsServiceType", nlsServiceType);

@@ -267,7 +267,7 @@ public class DescribeTTSConfigResponseBody extends TeaModel {
          * <p>The iFLYTEK engine parameters.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;Voice\&quot;:\&quot;aisjinger\&quot;}</p>
+         * <p>{&quot;Voice&quot;:&quot;aisjinger&quot;}</p>
          */
         public Builder engineXunfei(String engineXunfei) {
             this.engineXunfei = engineXunfei;
@@ -330,7 +330,7 @@ public class DescribeTTSConfigResponseBody extends TeaModel {
          * <p>The TTS correction dictionary.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;pronunciation\&quot;:\&quot;huanqian\&quot;,\&quot;word\&quot;:\&quot;huaiqian\&quot;}]</p>
+         * <p>[{&quot;pronunciation&quot;:&quot;huanqian&quot;,&quot;word&quot;:&quot;huaiqian&quot;}]</p>
          */
         public Builder ttsOverrides(String ttsOverrides) {
             this.ttsOverrides = ttsOverrides;

@@ -19,7 +19,6 @@ import com.aliyun.sdk.gateway.pop.models.*;
 public class ModifyInstanceRequest extends Request {
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Concurrency")
-    @com.aliyun.core.annotation.Validation(required = true)
     private Long concurrency;
 
     @com.aliyun.core.annotation.Query
@@ -35,12 +34,22 @@ public class ModifyInstanceRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Name")
     private String name;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SharedConcurrencyEnabled")
+    private Boolean sharedConcurrencyEnabled;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SharedHybridConcurrencyEnabled")
+    private Boolean sharedHybridConcurrencyEnabled;
+
     private ModifyInstanceRequest(Builder builder) {
         super(builder);
         this.concurrency = builder.concurrency;
         this.description = builder.description;
         this.instanceId = builder.instanceId;
         this.name = builder.name;
+        this.sharedConcurrencyEnabled = builder.sharedConcurrencyEnabled;
+        this.sharedHybridConcurrencyEnabled = builder.sharedHybridConcurrencyEnabled;
     }
 
     public static Builder builder() {
@@ -84,11 +93,27 @@ public class ModifyInstanceRequest extends Request {
         return this.name;
     }
 
+    /**
+     * @return sharedConcurrencyEnabled
+     */
+    public Boolean getSharedConcurrencyEnabled() {
+        return this.sharedConcurrencyEnabled;
+    }
+
+    /**
+     * @return sharedHybridConcurrencyEnabled
+     */
+    public Boolean getSharedHybridConcurrencyEnabled() {
+        return this.sharedHybridConcurrencyEnabled;
+    }
+
     public static final class Builder extends Request.Builder<ModifyInstanceRequest, Builder> {
         private Long concurrency; 
         private String description; 
         private String instanceId; 
         private String name; 
+        private Boolean sharedConcurrencyEnabled; 
+        private Boolean sharedHybridConcurrencyEnabled; 
 
         private Builder() {
             super();
@@ -100,11 +125,12 @@ public class ModifyInstanceRequest extends Request {
             this.description = request.description;
             this.instanceId = request.instanceId;
             this.name = request.name;
+            this.sharedConcurrencyEnabled = request.sharedConcurrencyEnabled;
+            this.sharedHybridConcurrencyEnabled = request.sharedHybridConcurrencyEnabled;
         } 
 
         /**
-         * <p>The maximum number of concurrent conversations for the instance.</p>
-         * <p>This parameter is required.</p>
+         * <p>The maximum concurrency of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -116,10 +142,10 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The description of the instance.</p>
+         * <p>The description.</p>
          * 
          * <strong>example:</strong>
-         * <p>描述</p>
+         * <p>Description</p>
          */
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
@@ -128,7 +154,7 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the instance.</p>
+         * <p>The instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -141,11 +167,32 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * Name.
+         * <p>The instance name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Sample resource</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("Name", name);
             this.name = name;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to enable subscription sharing at the current level. This setting is independent of the hybrid sharing setting, and valid script values are controlled by the corresponding setting of the parent instance. If this parameter is not specified, the value remains unchanged. An explicit value of false takes effect.</p>
+         */
+        public Builder sharedConcurrencyEnabled(Boolean sharedConcurrencyEnabled) {
+            this.putQueryParameter("SharedConcurrencyEnabled", sharedConcurrencyEnabled);
+            this.sharedConcurrencyEnabled = sharedConcurrencyEnabled;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to enable hybrid sharing at the current level. This setting takes effect only for HYBRID, and valid script values are controlled by the corresponding setting of the parent instance. If this parameter is not specified, the value remains unchanged. An explicit value of false takes effect.</p>
+         */
+        public Builder sharedHybridConcurrencyEnabled(Boolean sharedHybridConcurrencyEnabled) {
+            this.putQueryParameter("SharedHybridConcurrencyEnabled", sharedHybridConcurrencyEnabled);
+            this.sharedHybridConcurrencyEnabled = sharedHybridConcurrencyEnabled;
             return this;
         }
 

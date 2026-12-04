@@ -186,7 +186,7 @@ public class ExportConversationDetailsRequest extends Request {
         } 
 
         /**
-         * AbTestId.
+         * <p>The ABTest ID.</p>
          */
         public Builder abTestId(String abTestId) {
             this.putQueryParameter("AbTestId", abTestId);
@@ -195,7 +195,7 @@ public class ExportConversationDetailsRequest extends Request {
         }
 
         /**
-         * <p>The left boundary of the start date range.</p>
+         * <p>The lower bound of the start date range.</p>
          * 
          * <strong>example:</strong>
          * <p>1582266750353</p>
@@ -207,7 +207,7 @@ public class ExportConversationDetailsRequest extends Request {
         }
 
         /**
-         * <p>The right boundary of the start date range.</p>
+         * <p>The upper bound of the start date range.</p>
          * 
          * <strong>example:</strong>
          * <p>1640793599000</p>

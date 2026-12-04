@@ -230,7 +230,7 @@ public class AuditTTSVoiceRequest extends Request {
         }
 
         /**
-         * <p>The AppKey of the third-party voice configuration.</p>
+         * <p>The AppKey for the third-party speech configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>be******</p>
@@ -279,7 +279,10 @@ public class AuditTTSVoiceRequest extends Request {
         }
 
         /**
-         * NlsServiceType.
+         * <p>The NLS service type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Authorized</p>
          */
         public Builder nlsServiceType(String nlsServiceType) {
             this.putQueryParameter("NlsServiceType", nlsServiceType);
@@ -288,7 +291,10 @@ public class AuditTTSVoiceRequest extends Request {
         }
 
         /**
-         * PitchRate.
+         * <p>The pitch.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder pitchRate(String pitchRate) {
             this.putQueryParameter("PitchRate", pitchRate);
@@ -322,7 +328,7 @@ public class AuditTTSVoiceRequest extends Request {
         }
 
         /**
-         * <p>The audition text.</p>
+         * <p>The text to be previewed.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -275,7 +275,7 @@ public class ListConversationDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The speaker\&quot;s utterance.</p>
+             * <p>The speaker&quot;s utterance.</p>
              * 
              * <strong>example:</strong>
              * <p>你好</p>

@@ -130,6 +130,10 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Call this operation to create an intelligent navigation instance as the configuration object for a digital worker scenario.
+     * When you integrate with Cloud Call Center, specify the integration source and associated instance by using <code>UnionSource</code> and <code>UnionInstanceId</code>. After a successful call, <code>InstanceId</code> is returned for subsequent API calls.</p>
+     * 
      * @param request the request parameters of CreateInstance  CreateInstanceRequest
      * @return CreateInstanceResponse
      */

@@ -32,6 +32,9 @@ public class DescribeInstanceResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("InstanceId")
     private String instanceId;
 
+    @com.aliyun.core.annotation.NameInMap("MaxAvailableConcurrency")
+    private Long maxAvailableConcurrency;
+
     @com.aliyun.core.annotation.NameInMap("ModifyTime")
     private Long modifyTime;
 
@@ -46,6 +49,12 @@ public class DescribeInstanceResponseBody extends TeaModel {
 
     @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
+
+    @com.aliyun.core.annotation.NameInMap("SharedConcurrencyEnabled")
+    private Boolean sharedConcurrencyEnabled;
+
+    @com.aliyun.core.annotation.NameInMap("SharedHybridConcurrencyEnabled")
+    private Boolean sharedHybridConcurrencyEnabled;
 
     @com.aliyun.core.annotation.NameInMap("Status")
     private String status;
@@ -62,11 +71,14 @@ public class DescribeInstanceResponseBody extends TeaModel {
         this.concurrency = builder.concurrency;
         this.description = builder.description;
         this.instanceId = builder.instanceId;
+        this.maxAvailableConcurrency = builder.maxAvailableConcurrency;
         this.modifyTime = builder.modifyTime;
         this.modifyUserName = builder.modifyUserName;
         this.name = builder.name;
         this.nluServiceParamsJson = builder.nluServiceParamsJson;
         this.requestId = builder.requestId;
+        this.sharedConcurrencyEnabled = builder.sharedConcurrencyEnabled;
+        this.sharedHybridConcurrencyEnabled = builder.sharedHybridConcurrencyEnabled;
         this.status = builder.status;
         this.unionInstanceId = builder.unionInstanceId;
         this.unionSource = builder.unionSource;
@@ -120,6 +132,13 @@ public class DescribeInstanceResponseBody extends TeaModel {
     }
 
     /**
+     * @return maxAvailableConcurrency
+     */
+    public Long getMaxAvailableConcurrency() {
+        return this.maxAvailableConcurrency;
+    }
+
+    /**
      * @return modifyTime
      */
     public Long getModifyTime() {
@@ -155,6 +174,20 @@ public class DescribeInstanceResponseBody extends TeaModel {
     }
 
     /**
+     * @return sharedConcurrencyEnabled
+     */
+    public Boolean getSharedConcurrencyEnabled() {
+        return this.sharedConcurrencyEnabled;
+    }
+
+    /**
+     * @return sharedHybridConcurrencyEnabled
+     */
+    public Boolean getSharedHybridConcurrencyEnabled() {
+        return this.sharedHybridConcurrencyEnabled;
+    }
+
+    /**
      * @return status
      */
     public String getStatus() {
@@ -181,11 +214,14 @@ public class DescribeInstanceResponseBody extends TeaModel {
         private Long concurrency; 
         private String description; 
         private String instanceId; 
+        private Long maxAvailableConcurrency; 
         private Long modifyTime; 
         private String modifyUserName; 
         private String name; 
         private String nluServiceParamsJson; 
         private String requestId; 
+        private Boolean sharedConcurrencyEnabled; 
+        private Boolean sharedHybridConcurrencyEnabled; 
         private String status; 
         private String unionInstanceId; 
         private String unionSource; 
@@ -199,20 +235,21 @@ public class DescribeInstanceResponseBody extends TeaModel {
             this.concurrency = model.concurrency;
             this.description = model.description;
             this.instanceId = model.instanceId;
+            this.maxAvailableConcurrency = model.maxAvailableConcurrency;
             this.modifyTime = model.modifyTime;
             this.modifyUserName = model.modifyUserName;
             this.name = model.name;
             this.nluServiceParamsJson = model.nluServiceParamsJson;
             this.requestId = model.requestId;
+            this.sharedConcurrencyEnabled = model.sharedConcurrencyEnabled;
+            this.sharedHybridConcurrencyEnabled = model.sharedHybridConcurrencyEnabled;
             this.status = model.status;
             this.unionInstanceId = model.unionInstanceId;
             this.unionSource = model.unionSource;
         } 
 
         /**
-         * <p>The instance ability type.<br>
-         * DEFAULT: full abilities.<br>
-         * VOICE_ONLY: only voice abilities, without dialog intervention.</p>
+         * <p>The capability type of the instance.<br>Valid values:<br>- DEFAULT: All capabilities.<br>- VOICE_ONLY: Voice capabilities only, excluding dialog intervention.</p>
          * 
          * <strong>example:</strong>
          * <p>VOICE_ONLY</p>
@@ -245,7 +282,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
          * <p>The description.</p>
          * 
          * <strong>example:</strong>
-         * <p>导航测试实例描述信息</p>
+         * <p>Description of the navigation test instance</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -264,6 +301,17 @@ public class DescribeInstanceResponseBody extends TeaModel {
         }
 
         /**
+         * <p>The configured concurrency upper limit of the navigation instance. This value equals the sum of the guaranteed concurrency, valid subscribed shared concurrency, and valid hybrid shared concurrency, and does not represent the real-time remaining concurrency. A value of -1 is returned when the parent concurrency configuration is insufficient to cover the configured guaranteed concurrency.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
+         */
+        public Builder maxAvailableConcurrency(Long maxAvailableConcurrency) {
+            this.maxAvailableConcurrency = maxAvailableConcurrency;
+            return this;
+        }
+
+        /**
          * <p>The update time.</p>
          * 
          * <strong>example:</strong>
@@ -275,7 +323,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The user who last updated the instance.</p>
+         * <p>The updater.</p>
          * 
          * <strong>example:</strong>
          * <p>2508711*******</p>
@@ -289,7 +337,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
          * <p>The instance name.</p>
          * 
          * <strong>example:</strong>
-         * <p>导航测试实例</p>
+         * <p>Navigation test instance</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -297,7 +345,10 @@ public class DescribeInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * NluServiceParamsJson.
+         * <p>The natural language understanding (NLU) service parameters, represented as a JSON object string. The specific content corresponds to the service type used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;agentId&quot;:&quot;3041140&quot;,&quot;agentLlm&quot;:&quot;true&quot;,&quot;isCCCAgent&quot;:&quot;false&quot;,&quot;agentKey&quot;:&quot;cc57558e0186d57c3911fd9c6d67effd&quot;}</p>
          */
         public Builder nluServiceParamsJson(String nluServiceParamsJson) {
             this.nluServiceParamsJson = nluServiceParamsJson;
@@ -316,6 +367,28 @@ public class DescribeInstanceResponseBody extends TeaModel {
         }
 
         /**
+         * <p>Specifies whether the navigation instance is allowed to use the subscribed shared concurrency of the associated Cloud Call Center instance. Valid values: true: Allowed. false: Not allowed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder sharedConcurrencyEnabled(Boolean sharedConcurrencyEnabled) {
+            this.sharedConcurrencyEnabled = sharedConcurrencyEnabled;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether the navigation instance is allowed to use hybrid billing shared concurrency. A value of true is returned only when the tenant uses the hybrid billing mode and both the associated Cloud Call Center instance and the navigation instance have hybrid sharing enabled. Otherwise, false is returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        public Builder sharedHybridConcurrencyEnabled(Boolean sharedHybridConcurrencyEnabled) {
+            this.sharedHybridConcurrencyEnabled = sharedHybridConcurrencyEnabled;
+            return this;
+        }
+
+        /**
          * <p>The status.</p>
          * 
          * <strong>example:</strong>
@@ -327,7 +400,10 @@ public class DescribeInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * UnionInstanceId.
+         * <p>The ID of the associated source instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>demo-llm-test</p>
          */
         public Builder unionInstanceId(String unionInstanceId) {
             this.unionInstanceId = unionInstanceId;
@@ -335,7 +411,10 @@ public class DescribeInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * UnionSource.
+         * <p>The source of the associated instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CCC</p>
          */
         public Builder unionSource(String unionSource) {
             this.unionSource = unionSource;

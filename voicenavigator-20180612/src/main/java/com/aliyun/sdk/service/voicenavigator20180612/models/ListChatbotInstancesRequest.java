@@ -142,7 +142,10 @@ public class ListChatbotInstancesRequest extends Request {
         }
 
         /**
-         * NluServiceParamsJson.
+         * <p>The parameters of the Natural Language Understanding (NLU) service, represented as a JSON object string. The specific content varies based on the service type used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;agentId&quot;:&quot;1609032&quot;,&quot;agentLlm&quot;:&quot;true&quot;,&quot;isCCCAgent&quot;:&quot;false&quot;,&quot;agentKey&quot;:&quot;930def31e0d7dd2f7e9bc0927781c93d&quot;}</p>
          */
         public Builder nluServiceParamsJson(String nluServiceParamsJson) {
             this.putQueryParameter("NluServiceParamsJson", nluServiceParamsJson);
@@ -151,7 +154,10 @@ public class ListChatbotInstancesRequest extends Request {
         }
 
         /**
-         * NluServiceType.
+         * <p>The type of the Natural Language Understanding (NLU) service.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CCC_AUTHORIZED</p>
          */
         public Builder nluServiceType(String nluServiceType) {
             this.putQueryParameter("NluServiceType", nluServiceType);
@@ -185,7 +191,10 @@ public class ListChatbotInstancesRequest extends Request {
         }
 
         /**
-         * UnionSource.
+         * <p>The integration source of the associated instance. Set this parameter to CCC when integrating with Cloud Call Center.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CCC</p>
          */
         public Builder unionSource(String unionSource) {
             this.putQueryParameter("UnionSource", unionSource);

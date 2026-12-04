@@ -104,7 +104,7 @@ public class DebugDialogueRequest extends Request {
         } 
 
         /**
-         * <p>The conversation context.</p>
+         * <p>The session context.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -146,7 +146,7 @@ public class DebugDialogueRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>是的</p>
+         * <p>Yes</p>
          */
         public Builder utterance(String utterance) {
             this.putQueryParameter("Utterance", utterance);

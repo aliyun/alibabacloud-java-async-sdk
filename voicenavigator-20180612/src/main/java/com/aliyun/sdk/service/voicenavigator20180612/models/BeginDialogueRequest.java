@@ -173,7 +173,7 @@ public class BeginDialogueRequest extends Request {
          * <p>The session context.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;channelId\&quot;:\&quot;fe2559d3-5fc9-4fa5-8314-32b9f762791d\&quot;}</p>
+         * <p>{&quot;channelId&quot;:&quot;fe2559d3-5fc9-4fa5-8314-32b9f762791d&quot;}</p>
          */
         public Builder initialContext(String initialContext) {
             this.putQueryParameter("InitialContext", initialContext);

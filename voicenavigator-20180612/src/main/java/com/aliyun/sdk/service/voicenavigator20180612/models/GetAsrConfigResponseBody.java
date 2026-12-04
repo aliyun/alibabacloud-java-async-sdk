@@ -171,7 +171,7 @@ public class GetAsrConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -203,6 +203,9 @@ public class GetAsrConfigResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("AsrClassVocabularyId")
         private String asrClassVocabularyId;
 
+        @com.aliyun.core.annotation.NameInMap("AsrContextEnabled")
+        private String asrContextEnabled;
+
         @com.aliyun.core.annotation.NameInMap("AsrCustomizationId")
         private String asrCustomizationId;
 
@@ -228,6 +231,7 @@ public class GetAsrConfigResponseBody extends TeaModel {
             this.appKey = builder.appKey;
             this.asrAcousticModelId = builder.asrAcousticModelId;
             this.asrClassVocabularyId = builder.asrClassVocabularyId;
+            this.asrContextEnabled = builder.asrContextEnabled;
             this.asrCustomizationId = builder.asrCustomizationId;
             this.asrOverrides = builder.asrOverrides;
             this.asrOverridesUuid = builder.asrOverridesUuid;
@@ -264,6 +268,13 @@ public class GetAsrConfigResponseBody extends TeaModel {
          */
         public String getAsrClassVocabularyId() {
             return this.asrClassVocabularyId;
+        }
+
+        /**
+         * @return asrContextEnabled
+         */
+        public String getAsrContextEnabled() {
+            return this.asrContextEnabled;
         }
 
         /**
@@ -319,6 +330,7 @@ public class GetAsrConfigResponseBody extends TeaModel {
             private String appKey; 
             private String asrAcousticModelId; 
             private String asrClassVocabularyId; 
+            private String asrContextEnabled; 
             private String asrCustomizationId; 
             private String asrOverrides; 
             private String asrOverridesUuid; 
@@ -334,6 +346,7 @@ public class GetAsrConfigResponseBody extends TeaModel {
                 this.appKey = model.appKey;
                 this.asrAcousticModelId = model.asrAcousticModelId;
                 this.asrClassVocabularyId = model.asrClassVocabularyId;
+                this.asrContextEnabled = model.asrContextEnabled;
                 this.asrCustomizationId = model.asrCustomizationId;
                 this.asrOverrides = model.asrOverrides;
                 this.asrOverridesUuid = model.asrOverridesUuid;
@@ -355,7 +368,7 @@ public class GetAsrConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ASR acoustic model ID.</p>
+             * <p>The ID of the ASR acoustic model.</p>
              * 
              * <strong>example:</strong>
              * <p>3b1d3031-8b6e-460a-8640-d330f2ca50b8</p>
@@ -366,7 +379,7 @@ public class GetAsrConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ASR hotword ID.</p>
+             * <p>The ID of the ASR class hotword.</p>
              * 
              * <strong>example:</strong>
              * <p>3b1d3031-8b6e-460a-8640-d330f2ca50b8</p>
@@ -377,7 +390,18 @@ public class GetAsrConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ASR dataset ID.</p>
+             * <p>Indicates whether the ASR context is enabled.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder asrContextEnabled(String asrContextEnabled) {
+                this.asrContextEnabled = asrContextEnabled;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the ASR dataset.</p>
              * 
              * <strong>example:</strong>
              * <p>3b1d3031-8b6e-460a-8640-d330f2ca50b8</p>
@@ -388,7 +412,10 @@ public class GetAsrConfigResponseBody extends TeaModel {
             }
 
             /**
-             * AsrOverrides.
+             * <p>The ASR error correction dictionary.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[{&quot;correctedText&quot;:&quot;Hello&quot;,&quot;misrecognizedText&quot;:&quot;Hi&quot;}]</p>
              */
             public Builder asrOverrides(String asrOverrides) {
                 this.asrOverrides = asrOverrides;
@@ -396,7 +423,7 @@ public class GetAsrConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ASR correction dictionary ID.</p>
+             * <p>The ID of the ASR error correction dictionary.</p>
              * 
              * <strong>example:</strong>
              * <p>94001ae8-72fd-4f93-84dc-e58e2b20363b</p>
@@ -429,7 +456,7 @@ public class GetAsrConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The iFLYTEK engine parameters.</p>
+             * <p>The parameters of the iFLYTEK engine.</p>
              * 
              * <strong>example:</strong>
              * <p>EngineXufei</p>

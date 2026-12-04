@@ -131,7 +131,7 @@ public class CreateInstanceRequest extends Request {
         } 
 
         /**
-         * <p>The maximum concurrency of the instance.</p>
+         * <p>The maximum number of concurrent sessions. The value must be a non-negative integer and cannot exceed the current available concurrency quota.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,10 +144,10 @@ public class CreateInstanceRequest extends Request {
         }
 
         /**
-         * <p>The description of the instance.</p>
+         * <p>The description of the scenario. The description can be up to 100 characters in length.</p>
          * 
          * <strong>example:</strong>
-         * <p>这是一个测试场景</p>
+         * <p>This is a test scenario</p>
          */
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
@@ -156,11 +156,11 @@ public class CreateInstanceRequest extends Request {
         }
 
         /**
-         * <p>The name of the Voice Navigator instance, which identifies the digital employee scenario.</p>
+         * <p>The name of the scenario.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>测试场景</p>
+         * <p>Test scenario</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("Name", name);
@@ -169,10 +169,10 @@ public class CreateInstanceRequest extends Request {
         }
 
         /**
-         * <p>Configuration parameters for the large language model service, in JSON format.</p>
-         * <ul>
-         * <li>Use this parameter to specify a Function Compute service.</li>
-         * </ul>
+         * <p>The parameter settings of the natural language understanding (NLU) service, represented as a JSON character string. The parameters correspond to the type of NLU service used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;agentKey&quot;:&quot;20791f5f886b4826b3d9b676a029c33d&quot;,&quot;agentId&quot;:&quot;1340201&quot;,&quot;isCCCAgent&quot;:false,&quot;agentName&quot;:&quot;Cloud Chatbot Business Workspace 1&quot;,&quot;agentLlm&quot;:true}</p>
          */
         public Builder nluServiceParamsJson(String nluServiceParamsJson) {
             this.putQueryParameter("NluServiceParamsJson", nluServiceParamsJson);
@@ -181,10 +181,7 @@ public class CreateInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the source instance.</p>
-         * <blockquote>
-         * <p>If you set UnionSource to CCC, set this parameter to the ID of the Cloud Contact Center instance.</p>
-         * </blockquote>
+         * <p>The instance ID of the integration source. When <code>UnionSource</code> is set to <code>CCC</code>, specify the ID of the Cloud Call Center instance to be associated.</p>
          * 
          * <strong>example:</strong>
          * <p>demo-lctms</p>
@@ -196,10 +193,7 @@ public class CreateInstanceRequest extends Request {
         }
 
         /**
-         * <p>The source service.</p>
-         * <ul>
-         * <li>CCC: Cloud Contact Center</li>
-         * </ul>
+         * <p>The integration source of the intelligent navigation. When you integrate with Cloud Call Center, set the value to <code>CCC</code> and specify the associated Cloud Call Center instance by using <code>UnionInstanceId</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>CCC</p>

@@ -73,12 +73,7 @@ public class GetAsrConfigRequest extends Request {
         } 
 
         /**
-         * <p>The policy level. Valid values:</p>
-         * <ul>
-         * <li>0: system.</li>
-         * <li>1: tenant.</li>
-         * <li>2: instance.</li>
-         * </ul>
+         * <p>The policy level. Valid values: 0: system, 1: tenant, 2: instance.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

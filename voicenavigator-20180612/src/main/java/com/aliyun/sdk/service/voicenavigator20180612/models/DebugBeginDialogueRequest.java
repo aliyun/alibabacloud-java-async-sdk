@@ -157,7 +157,7 @@ public class DebugBeginDialogueRequest extends Request {
         }
 
         /**
-         * <p>The unique ID of the conversation.</p>
+         * <p>The session ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -170,7 +170,7 @@ public class DebugBeginDialogueRequest extends Request {
         }
 
         /**
-         * <p>The initial context of the conversation.</p>
+         * <p>The session information.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -182,11 +182,11 @@ public class DebugBeginDialogueRequest extends Request {
         }
 
         /**
-         * <p>The ID of the instance.</p>
+         * <p>The scenario ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>8a503680-815d-473e-a9b0-e010f47a64d2</p>
+         * <p>8a9bdaa895a748528a15b50c281e6474</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -195,7 +195,10 @@ public class DebugBeginDialogueRequest extends Request {
         }
 
         /**
-         * ShouldUseSandBox.
+         * <p>Specifies whether to use sandbox mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder shouldUseSandBox(Boolean shouldUseSandBox) {
             this.putQueryParameter("ShouldUseSandBox", shouldUseSandBox);
