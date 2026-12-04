@@ -38,6 +38,10 @@ public class GetMessagesRequest extends Request {
     private Long limit;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ScheduleId")
+    private String scheduleId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("WorkspaceId")
     private String workspaceId;
 
@@ -48,6 +52,7 @@ public class GetMessagesRequest extends Request {
         this.firstId = builder.firstId;
         this.flowId = builder.flowId;
         this.limit = builder.limit;
+        this.scheduleId = builder.scheduleId;
         this.workspaceId = builder.workspaceId;
     }
 
@@ -100,6 +105,13 @@ public class GetMessagesRequest extends Request {
     }
 
     /**
+     * @return scheduleId
+     */
+    public String getScheduleId() {
+        return this.scheduleId;
+    }
+
+    /**
      * @return workspaceId
      */
     public String getWorkspaceId() {
@@ -112,6 +124,7 @@ public class GetMessagesRequest extends Request {
         private String firstId; 
         private String flowId; 
         private Long limit; 
+        private String scheduleId; 
         private String workspaceId; 
 
         private Builder() {
@@ -125,6 +138,7 @@ public class GetMessagesRequest extends Request {
             this.firstId = request.firstId;
             this.flowId = request.flowId;
             this.limit = request.limit;
+            this.scheduleId = request.scheduleId;
             this.workspaceId = request.workspaceId;
         } 
 
@@ -141,7 +155,7 @@ public class GetMessagesRequest extends Request {
         }
 
         /**
-         * <p>The event output type. Valid values: inline and separate. Default value: inline. In inline mode, tool invocation events, child node events, and document events are unified into the answer field of the event where event = message. In separate mode, tool invocation events, child node events, and document events have their own respective events.</p>
+         * <p>The event output type. Valid values: inline and separate. Default value: inline. When this parameter is set to inline, tool invocation events, subtask events, and document events are unified into the answer field of the message event. When this parameter is set to separate, tool invocation events, subtask events, and document events have their own event fields.</p>
          * 
          * <strong>example:</strong>
          * <p>inline</p>
@@ -177,7 +191,7 @@ public class GetMessagesRequest extends Request {
         }
 
         /**
-         * <p>The number of rows per page for paging. Valid values: 1 to 100. Default value: 100.</p>
+         * <p>The number of rows per page in a paged query. Valid values: 1 to 100. Default value: 100.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -185,6 +199,18 @@ public class GetMessagesRequest extends Request {
         public Builder limit(Long limit) {
             this.putQueryParameter("Limit", limit);
             this.limit = limit;
+            return this;
+        }
+
+        /**
+         * <p>The scheduled task UUID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>68c91a09-59e0-4050-b477-5188653c82d4</p>
+         */
+        public Builder scheduleId(String scheduleId) {
+            this.putQueryParameter("ScheduleId", scheduleId);
+            this.scheduleId = scheduleId;
             return this;
         }
 

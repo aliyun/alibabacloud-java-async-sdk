@@ -239,7 +239,7 @@ public class ChatMessagesResponseBody extends TeaModel {
          * <p>The answer content.</p>
          * 
          * <strong>example:</strong>
-         * <p>The disk usage of the instance rm-bp14as9914vd3**** you asked about is 23%, and it does not need to be scaled up at the moment. If you need to further view the detailed configuration, performance monitoring, or perform other operations for a specific instance, please let me know your specific requirements!</p>
+         * <p>The disk usage of instance rm-bp14as9914vd3**** that you asked about is 23%, so capacity expansion is not required at this time. If you need to view the detailed configuration or performance monitoring of a specific instance, or perform other operations, let me know your specific requirements</p>
          */
         public Builder answer(String answer) {
             this.answer = answer;
@@ -247,7 +247,7 @@ public class ChatMessagesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The tool invoke approval status.</p>
+         * <p>The tool invocation approval status.</p>
          * 
          * <strong>example:</strong>
          * <p>pending</p>
@@ -258,7 +258,7 @@ public class ChatMessagesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The tool invoke ID.</p>
+         * <p>The tool invocation ID.</p>
          * 
          * <strong>example:</strong>
          * <p>call-example</p>
@@ -291,7 +291,7 @@ public class ChatMessagesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The tool invoke description.</p>
+         * <p>The tool invocation description.</p>
          * 
          * <strong>example:</strong>
          * <p>Search ContextDB records</p>
@@ -379,7 +379,7 @@ public class ChatMessagesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The tool invoke parameters.</p>
+         * <p>The tool invocation parameters.</p>
          */
         public Builder toolArguments(java.util.Map<String, ?> toolArguments) {
             this.toolArguments = toolArguments;

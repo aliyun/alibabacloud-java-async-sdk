@@ -34,6 +34,10 @@ public class GetConversationsRequest extends Request {
     private String pinned;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ScheduleId")
+    private String scheduleId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SortBy")
     private String sortBy;
 
@@ -47,6 +51,7 @@ public class GetConversationsRequest extends Request {
         this.lastId = builder.lastId;
         this.limit = builder.limit;
         this.pinned = builder.pinned;
+        this.scheduleId = builder.scheduleId;
         this.sortBy = builder.sortBy;
         this.workspaceId = builder.workspaceId;
     }
@@ -93,6 +98,13 @@ public class GetConversationsRequest extends Request {
     }
 
     /**
+     * @return scheduleId
+     */
+    public String getScheduleId() {
+        return this.scheduleId;
+    }
+
+    /**
      * @return sortBy
      */
     public String getSortBy() {
@@ -111,6 +123,7 @@ public class GetConversationsRequest extends Request {
         private String lastId; 
         private String limit; 
         private String pinned; 
+        private String scheduleId; 
         private String sortBy; 
         private String workspaceId; 
 
@@ -124,6 +137,7 @@ public class GetConversationsRequest extends Request {
             this.lastId = request.lastId;
             this.limit = request.limit;
             this.pinned = request.pinned;
+            this.scheduleId = request.scheduleId;
             this.sortBy = request.sortBy;
             this.workspaceId = request.workspaceId;
         } 
@@ -153,7 +167,7 @@ public class GetConversationsRequest extends Request {
         }
 
         /**
-         * <p>The paging Settings for the number of entries per page in a paged query. Valid values: 1 to 100.</p>
+         * <p>The Settings for the number of entries per page during paging in a paged query. Valid values: 1 to 100.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -165,7 +179,7 @@ public class GetConversationsRequest extends Request {
         }
 
         /**
-         * <p>The pin mark for application favorites.</p>
+         * <p>The pinning mark for favorite applications.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -173,6 +187,18 @@ public class GetConversationsRequest extends Request {
         public Builder pinned(String pinned) {
             this.putQueryParameter("Pinned", pinned);
             this.pinned = pinned;
+            return this;
+        }
+
+        /**
+         * <p>The UUID of the scheduled task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>68c91a09-59e0-4050-b477-5188653c82d4</p>
+         */
+        public Builder scheduleId(String scheduleId) {
+            this.putQueryParameter("ScheduleId", scheduleId);
+            this.scheduleId = scheduleId;
             return this;
         }
 

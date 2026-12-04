@@ -101,7 +101,7 @@ public class GetConversationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether more pages are available.</p>
+         * <p>Indicates whether more pages exist.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -112,7 +112,7 @@ public class GetConversationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The paging Settings for the number of entries per page in a paged query. Valid values: 1 to 100. Default value: 100.</p>
+         * <p>The Settings for the number of entries per page during paging in a paged query. Valid values: 1 to 100. Default value: 100.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -161,6 +161,12 @@ public class GetConversationsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Name")
         private String name;
 
+        @com.aliyun.core.annotation.NameInMap("ScheduledMessageId")
+        private String scheduledMessageId;
+
+        @com.aliyun.core.annotation.NameInMap("ScheduledTriggerType")
+        private String scheduledTriggerType;
+
         @com.aliyun.core.annotation.NameInMap("Status")
         private String status;
 
@@ -173,6 +179,8 @@ public class GetConversationsResponseBody extends TeaModel {
             this.introduction = builder.introduction;
             this.isRunning = builder.isRunning;
             this.name = builder.name;
+            this.scheduledMessageId = builder.scheduledMessageId;
+            this.scheduledTriggerType = builder.scheduledTriggerType;
             this.status = builder.status;
             this.updatedAt = builder.updatedAt;
         }
@@ -221,6 +229,20 @@ public class GetConversationsResponseBody extends TeaModel {
         }
 
         /**
+         * @return scheduledMessageId
+         */
+        public String getScheduledMessageId() {
+            return this.scheduledMessageId;
+        }
+
+        /**
+         * @return scheduledTriggerType
+         */
+        public String getScheduledTriggerType() {
+            return this.scheduledTriggerType;
+        }
+
+        /**
          * @return status
          */
         public String getStatus() {
@@ -240,6 +262,8 @@ public class GetConversationsResponseBody extends TeaModel {
             private String introduction; 
             private Boolean isRunning; 
             private String name; 
+            private String scheduledMessageId; 
+            private String scheduledTriggerType; 
             private String status; 
             private String updatedAt; 
 
@@ -252,6 +276,8 @@ public class GetConversationsResponseBody extends TeaModel {
                 this.introduction = model.introduction;
                 this.isRunning = model.isRunning;
                 this.name = model.name;
+                this.scheduledMessageId = model.scheduledMessageId;
+                this.scheduledTriggerType = model.scheduledTriggerType;
                 this.status = model.status;
                 this.updatedAt = model.updatedAt;
             } 
@@ -290,7 +316,7 @@ public class GetConversationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the session is running.</p>
+             * <p>The running status of the session.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -308,6 +334,28 @@ public class GetConversationsResponseBody extends TeaModel {
              */
             public Builder name(String name) {
                 this.name = name;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the message that first triggered the scheduled task. This parameter is returned only when a scheduled task is specified.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>7f4a9b2c-63de-4e81-9a27-5cb8d103e6f2</p>
+             */
+            public Builder scheduledMessageId(String scheduledMessageId) {
+                this.scheduledMessageId = scheduledMessageId;
+                return this;
+            }
+
+            /**
+             * <p>The trigger type of the first run of the scheduled task. This parameter is returned only when the task run record provides a trigger type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>scheduled</p>
+             */
+            public Builder scheduledTriggerType(String scheduledTriggerType) {
+                this.scheduledTriggerType = scheduledTriggerType;
                 return this;
             }
 

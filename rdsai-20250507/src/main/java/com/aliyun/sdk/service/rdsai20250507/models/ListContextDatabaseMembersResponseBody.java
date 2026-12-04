@@ -96,7 +96,7 @@ public class ListContextDatabaseMembersResponseBody extends TeaModel {
          * <p>The maximum number of entries per page. This field is empty.</p>
          * 
          * <strong>example:</strong>
-         * <p>(null)</p>
+         * <p>20</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.maxResults = maxResults;

@@ -488,13 +488,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable DPI engine</h3>
-     * <p>RDS PostgreSQL</p>
+     * <h3>Supported DPI engines</h3>
+     * <p>ApsaraDB RDS for PostgreSQL</p>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+     * <p>Warning: This API operation incurs fees. Read the related feature documentation carefully before you proceed.
      * <a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a>
-     * Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance or the Internet NAT gateway that were created along with the project. You must <a href="https://help.aliyun.com/document_detail/96749.html">manual release the instance</a> and delete the <a href="https://help.aliyun.com/document_detail/121139.html">Internet NAT gateway</a> and <a href="https://help.aliyun.com/document_detail/121527.html">EIP</a>.</p>
+     * Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance and the NAT gateway that were created when the project was created. You must perform a <a href="https://help.aliyun.com/document_detail/96749.html">manual release</a> of the instance and delete the <a href="https://help.aliyun.com/document_detail/121139.html">Internet NAT gateway</a> and the <a href="https://help.aliyun.com/document_detail/121527.html">EIP</a>.</p>
      * </blockquote>
      * 
      * @param request the request parameters of DeleteAppInstance  DeleteAppInstanceRequest
@@ -1132,6 +1132,42 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of GetAgentUsageEntitlement  GetAgentUsageEntitlementRequest
+     * @return GetAgentUsageEntitlementResponse
+     */
+    @Override
+    public CompletableFuture<GetAgentUsageEntitlementResponse> getAgentUsageEntitlement(GetAgentUsageEntitlementRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetAgentUsageEntitlement").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAgentUsageEntitlementResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAgentUsageEntitlementResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetAgentUsageOverview  GetAgentUsageOverviewRequest
+     * @return GetAgentUsageOverviewResponse
+     */
+    @Override
+    public CompletableFuture<GetAgentUsageOverviewResponse> getAgentUsageOverview(GetAgentUsageOverviewRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetAgentUsageOverview").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAgentUsageOverviewResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAgentUsageOverviewResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
      * <h3>Applicable engine</h3>
      * <p>RDS Supabase.</p>
@@ -1590,6 +1626,42 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of ListAgentUsageConversations  ListAgentUsageConversationsRequest
+     * @return ListAgentUsageConversationsResponse
+     */
+    @Override
+    public CompletableFuture<ListAgentUsageConversationsResponse> listAgentUsageConversations(ListAgentUsageConversationsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ListAgentUsageConversations").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListAgentUsageConversationsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListAgentUsageConversationsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListAgentUsageMessages  ListAgentUsageMessagesRequest
+     * @return ListAgentUsageMessagesResponse
+     */
+    @Override
+    public CompletableFuture<ListAgentUsageMessagesResponse> listAgentUsageMessages(ListAgentUsageMessagesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ListAgentUsageMessages").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListAgentUsageMessagesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListAgentUsageMessagesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
      * <h3>Applicable engines</h3>
      * <p><a href="https://www.alibabacloud.com/help/en/rds/apsaradb-rds-for-mysql/rds-copilot-ultra">RDS AI Assistant Ultimate Edition</a></p>
@@ -1613,7 +1685,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Lists the API keys under a specified member. The plaintext key values are not returned.</p>
+     * <p>Lists the API keys under a specified member without returning the plaintext.</p>
      * 
      * @param request the request parameters of ListContextDatabaseApiKeys  ListContextDatabaseApiKeysRequest
      * @return ListContextDatabaseApiKeysResponse
@@ -1655,7 +1727,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Lists all members in a specified workspace, along with a list of API keys for each member. Plaintext keys are not returned.</p>
+     * <p>Lists all members in the specified workspace. Each member includes a list of their API keys. Plaintext keys are not returned.</p>
      * 
      * @param request the request parameters of ListContextDatabaseMembers  ListContextDatabaseMembersRequest
      * @return ListContextDatabaseMembersResponse

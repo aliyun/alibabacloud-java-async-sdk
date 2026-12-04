@@ -18,6 +18,14 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class ChatMessagesTaskStopRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("FlowId")
+    private String flowId;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ScheduleId")
+    private String scheduleId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TaskId")
     private String taskId;
 
@@ -27,6 +35,8 @@ public class ChatMessagesTaskStopRequest extends Request {
 
     private ChatMessagesTaskStopRequest(Builder builder) {
         super(builder);
+        this.flowId = builder.flowId;
+        this.scheduleId = builder.scheduleId;
         this.taskId = builder.taskId;
         this.workspaceId = builder.workspaceId;
     }
@@ -45,6 +55,20 @@ public class ChatMessagesTaskStopRequest extends Request {
     }
 
     /**
+     * @return flowId
+     */
+    public String getFlowId() {
+        return this.flowId;
+    }
+
+    /**
+     * @return scheduleId
+     */
+    public String getScheduleId() {
+        return this.scheduleId;
+    }
+
+    /**
      * @return taskId
      */
     public String getTaskId() {
@@ -59,6 +83,8 @@ public class ChatMessagesTaskStopRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<ChatMessagesTaskStopRequest, Builder> {
+        private String flowId; 
+        private String scheduleId; 
         private String taskId; 
         private String workspaceId; 
 
@@ -68,12 +94,38 @@ public class ChatMessagesTaskStopRequest extends Request {
 
         private Builder(ChatMessagesTaskStopRequest request) {
             super(request);
+            this.flowId = request.flowId;
+            this.scheduleId = request.scheduleId;
             this.taskId = request.taskId;
             this.workspaceId = request.workspaceId;
         } 
 
         /**
-         * <p>The unique ID of the task.</p>
+         * <p>The ID of the connection flow bound to the scheduled task. Pass this parameter together with ScheduleId when accessing the session of a scheduled task run.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>flow-0bf1640de8714271a2d5</p>
+         */
+        public Builder flowId(String flowId) {
+            this.putQueryParameter("FlowId", flowId);
+            this.flowId = flowId;
+            return this;
+        }
+
+        /**
+         * <p>The UUID of the scheduled task. Pass this parameter together with FlowId when accessing the session of a scheduled task run.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>68c91a09-59e0-4050-b477-5188653c82d4</p>
+         */
+        public Builder scheduleId(String scheduleId) {
+            this.putQueryParameter("ScheduleId", scheduleId);
+            this.scheduleId = scheduleId;
+            return this;
+        }
+
+        /**
+         * <p>The unique identifier of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>09a81048-0528-4de5-9dbd-12c8a12b****</p>
