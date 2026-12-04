@@ -297,7 +297,7 @@ public class MedicalAgentChatRequest extends Request {
         }
 
         /**
-         * <p>必填对象，须显式包含布尔值 responseStreaming（false 返回完整 JSON，true 返回 SSE）；扩展参数按已开通服务约定填写。</p>
+         * <p>必填对象，须显式包含 directAgent（med_qa 或已授权的 medical_report）与布尔值 responseStreaming（false 返回完整 JSON，true 返回 SSE）；扩展参数按已开通服务约定填写。</p>
          */
         public Builder params(Params params) {
             this.putBodyParameter("params", params);
@@ -841,7 +841,7 @@ public class MedicalAgentChatRequest extends Request {
             }
 
             /**
-             * <p>可选字符串，省略时默认使用 med_qa，显式传入时仅接受 med_qa。</p>
+             * <p>必填字符串，区分大小写且首尾无空白。支持 med_qa（医疗问答）或已授权的 medical_report（体检报告解读）。</p>
              * 
              * <strong>example:</strong>
              * <p>med_qa</p>

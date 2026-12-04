@@ -131,7 +131,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      *   // 非空消息数组。最后一条是本轮 user。
      *   data: { messages: Array&lt;{ role: \\&quot;user\\&quot; | \\&quot;assistant\\&quot;; content: string | ContentBlock[] }&gt; };
      *   // 选择器和本次响应格式见下表。
-     *   params: { directAgent?: \\&quot;med_qa\\&quot;; deepthink?: \\&quot;true\\&quot; | \\&quot;false\\&quot;; responseStreaming: boolean; outputAudio?: boolean; [name: string]: unknown };
+     *   params: { directAgent: \\&quot;med_qa\\&quot; | \\&quot;medical_report\\&quot;; deepthink?: \\&quot;true\\&quot; | \\&quot;false\\&quot;; responseStreaming: boolean; outputAudio?: boolean; [name: string]: unknown };
      * }
      * </code></pre>
      * <table>
@@ -270,15 +270,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <td>object</td>
      * <td>是</td>
      * <td>无</td>
-     * <td>含必填字段 responseStreaming，其他 Agent 参数按需填写。</td>
+     * <td>含必填字段 <code>directAgent</code> 与 <code>responseStreaming</code>，其他 Agent 参数按需填写。</td>
      * <td>—</td>
      * </tr>
      * <tr>
      * <td><code>params.directAgent</code></td>
      * <td>string</td>
-     * <td>否</td>
-     * <td><code>med_qa</code></td>
-     * <td>显式填写时只接受 <code>med_qa</code>。</td>
+     * <td>是</td>
+     * <td>无</td>
+     * <td>必填，选择目标医疗 Agent（区分大小写且首尾无空白）。支持 <code>med_qa</code>（医疗问答）或已授权的 <code>medical_report</code>（体检报告解读）。</td>
      * <td><code>&quot;med_qa&quot;</code></td>
      * </tr>
      * <tr>
@@ -306,7 +306,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <td><code>false</code></td>
      * </tr>
      * <tr>
-     * <td>省略 directAgent 时使用 med_qa，显式传入时也只能填 med_qa。支持深思的授权场景传字符串 &quot;true&quot; 开启，传 &quot;false&quot; 或省略时不主动开启。 扩展字段以已开通服务公布的参数为准。 <code>GATEWAY</code> 每轮提供一条本轮 user。 <code>CLIENT</code> 可携带按 user/assistant 配对的历史，最后附本轮 user。历史 assistant 只传文本。续聊保持 sessionId、historyOwner 和同一业务身份，新一轮可使用新的 requestId。</td>
+     * <td><code>params.directAgent</code> 为必填字段，不可省略，须显式传入已授权的目标医疗 Agent：<code>med_qa</code> 用于医疗问答（支持文本与图片），<code>medical_report</code> 用于体检报告解读（需单轮 <code>user</code> 消息携带非空文本问题与 PDF 的 <code>file_url</code> 引用）。支持深思的授权场景传字符串 &quot;true&quot; 开启，传 &quot;false&quot; 或省略时不主动开启。 扩展字段以已开通服务公布的参数为准。 <code>GATEWAY</code> 每轮提供一条本轮 user。 <code>CLIENT</code> 可携带按 user/assistant 配对的历史，最后附本轮 user。历史 assistant 只传文本。续聊保持 sessionId、historyOwner 和同一业务身份，新一轮可使用新的 requestId。</td>
      * <td></td>
      * <td></td>
      * <td></td>
@@ -406,6 +406,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      *     ]
      *   },
      *   &quot;params&quot;: {
+     *     &quot;directAgent&quot;: &quot;med_qa&quot;,
      *     &quot;responseStreaming&quot;: false
      *   }
      * }
@@ -439,6 +440,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      *     ]
      *   },
      *   &quot;params&quot;: {
+     *     &quot;directAgent&quot;: &quot;med_qa&quot;,
      *     &quot;responseStreaming&quot;: false
      *   }
      * }
@@ -472,6 +474,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      *     ]
      *   },
      *   &quot;params&quot;: {
+     *     &quot;directAgent&quot;: &quot;med_qa&quot;,
      *     &quot;responseStreaming&quot;: false
      *   }
      * }
@@ -501,7 +504,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      * body = {
      *     &quot;communication&quot;: communication,
      *     &quot;data&quot;: {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;}]},
-     *     &quot;params&quot;: {&quot;responseStreaming&quot;: stream},
+     *     &quot;params&quot;: {&quot;directAgent&quot;: &quot;med_qa&quot;, &quot;responseStreaming&quot;: stream},
      * }
      * payload = json.dumps(body, ensure_ascii=False, separators=(&quot;,&quot;, &quot;:&quot;)).encode(&quot;utf-8&quot;)
      * payload_hash = sha(payload)

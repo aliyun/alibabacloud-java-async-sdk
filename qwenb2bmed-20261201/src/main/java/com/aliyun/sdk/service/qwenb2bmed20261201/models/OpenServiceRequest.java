@@ -43,6 +43,11 @@ public class OpenServiceRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private Boolean openBenefits;
 
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("tenantName")
+    @com.aliyun.core.annotation.Validation(maxLength = 128, minLength = 1)
+    private String tenantName;
+
     private OpenServiceRequest(Builder builder) {
         super(builder);
         this.xGWAccess = builder.xGWAccess;
@@ -51,6 +56,7 @@ public class OpenServiceRequest extends Request {
         this.xGWTimestamp = builder.xGWTimestamp;
         this.xRequestId = builder.xRequestId;
         this.openBenefits = builder.openBenefits;
+        this.tenantName = builder.tenantName;
     }
 
     public static Builder builder() {
@@ -108,6 +114,13 @@ public class OpenServiceRequest extends Request {
         return this.openBenefits;
     }
 
+    /**
+     * @return tenantName
+     */
+    public String getTenantName() {
+        return this.tenantName;
+    }
+
     public static final class Builder extends Request.Builder<OpenServiceRequest, Builder> {
         private String xGWAccess; 
         private String xGWNonce; 
@@ -115,6 +128,7 @@ public class OpenServiceRequest extends Request {
         private String xGWTimestamp; 
         private String xRequestId; 
         private Boolean openBenefits; 
+        private String tenantName; 
 
         private Builder() {
             super();
@@ -128,6 +142,7 @@ public class OpenServiceRequest extends Request {
             this.xGWTimestamp = request.xGWTimestamp;
             this.xRequestId = request.xRequestId;
             this.openBenefits = request.openBenefits;
+            this.tenantName = request.tenantName;
         } 
 
         /**
@@ -201,6 +216,18 @@ public class OpenServiceRequest extends Request {
         public Builder openBenefits(Boolean openBenefits) {
             this.putBodyParameter("openBenefits", openBenefits);
             this.openBenefits = openBenefits;
+            return this;
+        }
+
+        /**
+         * <p>仅无 X-GW 请求头的阿里云主账号自助开通和探测可传。须为非空白字符串，原始长度最多 128 个 UTF-16 代码单元，不能包含控制字符；保存时去除首尾普通空格。医疗首次建户省略时使用“医疗 Agent ”加主账号 UID。已有自助租户或重复开通沿用已有名称；探测仅校验。携带 X-GW 签名的旧版请求传此字段会返回 HTTP 400。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>示例医疗</p>
+         */
+        public Builder tenantName(String tenantName) {
+            this.putBodyParameter("tenantName", tenantName);
+            this.tenantName = tenantName;
             return this;
         }
 
