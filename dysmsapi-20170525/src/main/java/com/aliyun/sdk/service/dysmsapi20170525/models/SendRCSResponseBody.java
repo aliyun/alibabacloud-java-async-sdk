@@ -141,7 +141,7 @@ public class SendRCSResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned data. For more information, see the Data response data structure description below.</p>
+         * <p>The returned data. For more information, see the Data response structure description below.</p>
          */
         public Builder data(java.util.Map<String, ?> data) {
             this.data = data;
