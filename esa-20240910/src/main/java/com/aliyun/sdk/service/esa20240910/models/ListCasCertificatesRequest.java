@@ -18,6 +18,11 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class ListCasCertificatesRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DomainName")
+    @com.aliyun.core.annotation.Validation(maxLength = 256)
+    private String domainName;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("PageNumber")
     private Long pageNumber;
 
@@ -35,6 +40,7 @@ public class ListCasCertificatesRequest extends Request {
 
     private ListCasCertificatesRequest(Builder builder) {
         super(builder);
+        this.domainName = builder.domainName;
         this.pageNumber = builder.pageNumber;
         this.pageSize = builder.pageSize;
         this.searchKeyword = builder.searchKeyword;
@@ -52,6 +58,13 @@ public class ListCasCertificatesRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return domainName
+     */
+    public String getDomainName() {
+        return this.domainName;
     }
 
     /**
@@ -83,6 +96,7 @@ public class ListCasCertificatesRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<ListCasCertificatesRequest, Builder> {
+        private String domainName; 
         private Long pageNumber; 
         private Long pageSize; 
         private String searchKeyword; 
@@ -94,6 +108,7 @@ public class ListCasCertificatesRequest extends Request {
 
         private Builder(ListCasCertificatesRequest request) {
             super(request);
+            this.domainName = request.domainName;
             this.pageNumber = request.pageNumber;
             this.pageSize = request.pageSize;
             this.searchKeyword = request.searchKeyword;
@@ -101,7 +116,19 @@ public class ListCasCertificatesRequest extends Request {
         } 
 
         /**
-         * <p>The current page number. Default value: <strong>1</strong>.</p>
+         * <p>The domain name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="http://www.example.com">www.example.com</a></p>
+         */
+        public Builder domainName(String domainName) {
+            this.putQueryParameter("DomainName", domainName);
+            this.domainName = domainName;
+            return this;
+        }
+
+        /**
+         * <p>The page number. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -113,7 +140,7 @@ public class ListCasCertificatesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: an integer from 1 to 1000.</p>
+         * <p>The number of entries per page. Valid values: any integer from 1 to 1000.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -125,7 +152,7 @@ public class ListCasCertificatesRequest extends Request {
         }
 
         /**
-         * <p>The keyword used to perform a fuzzy match on certificate names.</p>
+         * <p>The keyword used for a fuzzy match on certificate names.</p>
          * 
          * <strong>example:</strong>
          * <p>aliyun</p>
