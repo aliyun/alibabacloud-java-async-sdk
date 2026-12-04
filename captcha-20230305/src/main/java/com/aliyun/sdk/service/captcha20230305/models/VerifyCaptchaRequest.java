@@ -59,7 +59,10 @@ public class VerifyCaptchaRequest extends Request {
         } 
 
         /**
-         * CaptchaVerifyParam.
+         * <p>The verification parameter passed from the client.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dsjidsjidsjkds*djsjdiskds</p>
          */
         public Builder captchaVerifyParam(String captchaVerifyParam) {
             this.putQueryParameter("CaptchaVerifyParam", captchaVerifyParam);

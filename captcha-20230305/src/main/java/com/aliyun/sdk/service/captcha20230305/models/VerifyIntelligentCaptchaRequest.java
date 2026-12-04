@@ -73,7 +73,10 @@ public class VerifyIntelligentCaptchaRequest extends Request {
         } 
 
         /**
-         * CaptchaVerifyParam.
+         * <p>The verification parameter passed from the client.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dsjidsjidsjkds*djsjdiskds</p>
          */
         public Builder captchaVerifyParam(String captchaVerifyParam) {
             this.putBodyParameter("CaptchaVerifyParam", captchaVerifyParam);
@@ -82,7 +85,10 @@ public class VerifyIntelligentCaptchaRequest extends Request {
         }
 
         /**
-         * SceneId.
+         * <p>The scene ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>abcdefgh</p>
          */
         public Builder sceneId(String sceneId) {
             this.putBodyParameter("SceneId", sceneId);

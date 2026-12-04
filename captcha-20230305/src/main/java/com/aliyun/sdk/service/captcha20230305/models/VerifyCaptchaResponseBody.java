@@ -106,7 +106,10 @@ public class VerifyCaptchaResponseBody extends TeaModel {
         } 
 
         /**
-         * Code.
+         * <p>The response code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Success</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -114,7 +117,10 @@ public class VerifyCaptchaResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The response message. The value is success for a successful request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -133,7 +139,7 @@ public class VerifyCaptchaResponseBody extends TeaModel {
         }
 
         /**
-         * Result.
+         * <p>The returned result.</p>
          */
         public Builder result(Result result) {
             this.result = result;
@@ -141,7 +147,10 @@ public class VerifyCaptchaResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -194,7 +203,16 @@ public class VerifyCaptchaResponseBody extends TeaModel {
             } 
 
             /**
-             * VerifyResult.
+             * <p>The verification result. Valid values:</p>
+             * <ul>
+             * <li><p>true: The verification is successful.</p>
+             * </li>
+             * <li><p>false: The verification failed.</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder verifyResult(Boolean verifyResult) {
                 this.verifyResult = verifyResult;
