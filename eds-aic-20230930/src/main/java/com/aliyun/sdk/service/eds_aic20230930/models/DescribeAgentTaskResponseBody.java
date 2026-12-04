@@ -277,7 +277,7 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file name.</p>
+             * <p>The name of the file.</p>
              * 
              * <strong>example:</strong>
              * <p>screenshot.png</p>
@@ -288,7 +288,7 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file size in bytes.</p>
+             * <p>The size of the file, in bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>1024</p>
@@ -299,7 +299,7 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The upload time in ISO 8601 format.</p>
+             * <p>The time when the artifact was uploaded, in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-08-05T10:00:00+08:00</p>
@@ -323,6 +323,9 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
      * <p>DescribeAgentTaskResponseBody</p>
      */
     public static class Tasks extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("AgentId")
+        private String agentId;
+
         @com.aliyun.core.annotation.NameInMap("ArtifactCount")
         private Integer artifactCount;
 
@@ -363,6 +366,7 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
         private String userPrompt;
 
         private Tasks(Builder builder) {
+            this.agentId = builder.agentId;
             this.artifactCount = builder.artifactCount;
             this.artifacts = builder.artifacts;
             this.currentStatus = builder.currentStatus;
@@ -384,6 +388,13 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
 
         public static Tasks create() {
             return builder().build();
+        }
+
+        /**
+         * @return agentId
+         */
+        public String getAgentId() {
+            return this.agentId;
         }
 
         /**
@@ -478,6 +489,7 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private String agentId; 
             private Integer artifactCount; 
             private java.util.List<Artifacts> artifacts; 
             private String currentStatus; 
@@ -496,6 +508,7 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
             } 
 
             private Builder(Tasks model) {
+                this.agentId = model.agentId;
                 this.artifactCount = model.artifactCount;
                 this.artifacts = model.artifacts;
                 this.currentStatus = model.currentStatus;
@@ -510,6 +523,17 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
                 this.taskResult = model.taskResult;
                 this.userPrompt = model.userPrompt;
             } 
+
+            /**
+             * <p>The ID of the custom agent bound to the task. An empty string is returned if no binding record exists for existing tasks.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>agt-0hbe4n5gm9uc*****</p>
+             */
+            public Builder agentId(String agentId) {
+                this.agentId = agentId;
+                return this;
+            }
 
             /**
              * <p>The number of task artifacts.</p>
@@ -533,11 +557,16 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
             /**
              * <p>The current status of the task. Valid values:</p>
              * <ul>
-             * <li>PENDING: The task is being created.</li>
-             * <li>RUNNING: The task is running.</li>
-             * <li>COMPLETED: The task is completed.</li>
-             * <li>FAILED: The task failed.</li>
-             * <li>TIMEOUT: The task execution timed out.</li>
+             * <li><p>PENDING: The task is being created.</p>
+             * </li>
+             * <li><p>RUNNING: The task is running.</p>
+             * </li>
+             * <li><p>COMPLETED: The task is completed.</p>
+             * </li>
+             * <li><p>FAILED: The task failed.</p>
+             * </li>
+             * <li><p>TIMEOUT: The task execution timed out.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -549,7 +578,15 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source of the digest. Valid values: PROMPT_AUTO (automatically generated), RESULT_AUTO (refined from the result), and USER (edited by the user).</p>
+             * <p>The source of the digest. Valid values:</p>
+             * <ul>
+             * <li><p>PROMPT_AUTO: Automatically generated.</p>
+             * </li>
+             * <li><p>RESULT_AUTO: Refined from the result.</p>
+             * </li>
+             * <li><p>USER: Edited by the user.</p>
+             * </li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>PROMPT_AUTO</p>
@@ -574,7 +611,7 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
              * <p>The reason for the task status.</p>
              * 
              * <strong>example:</strong>
-             * <p>任务已完成。</p>
+             * <p>The task is completed</p>
              */
             public Builder reason(String reason) {
                 this.reason = reason;
@@ -604,7 +641,7 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task digest text, up to 25 characters in length.</p>
+             * <p>The digest text of the task, with a maximum of 25 characters.</p>
              * 
              * <strong>example:</strong>
              * <p>Download DingTalk</p>
@@ -615,7 +652,7 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The duration of the task. This field is returned only when CurrentStatus is FAILED or COMPLETED.</p>
+             * <p>The time consumed by the task. This field is returned only when CurrentStatus is FAILED or COMPLETED.</p>
              * 
              * <strong>example:</strong>
              * <p>50</p>
@@ -648,7 +685,7 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user prompt in natural language that instructs the agent to perform operations.</p>
+             * <p>The user instruction in natural language based on which the agent performs operations.</p>
              * 
              * <strong>example:</strong>
              * <p>Download DingTalk from the app store</p>

@@ -209,7 +209,7 @@ public class ModifyScheduledTaskRequest extends Request {
         }
 
         /**
-         * <p>The status toggle. Valid values: ACTIVE and DISABLED.</p>
+         * <p>The status switch. Valid values: ACTIVE, DISABLED.</p>
          * 
          * <strong>example:</strong>
          * <p>ACTIVE</p>
@@ -249,7 +249,7 @@ public class ModifyScheduledTaskRequest extends Request {
          * <p>The user prompt.</p>
          * 
          * <strong>example:</strong>
-         * <p>Execute daily data synchronization task</p>
+         * <p>Execute the daily data synchronization task</p>
          */
         public Builder userPrompt(String userPrompt) {
             this.putQueryParameter("UserPrompt", userPrompt);
@@ -271,6 +271,9 @@ public class ModifyScheduledTaskRequest extends Request {
      * <p>ModifyScheduledTaskRequest</p>
      */
     public static class RunConfig extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("AgentId")
+        private String agentId;
+
         @com.aliyun.core.annotation.NameInMap("ExtraParams")
         private String extraParams;
 
@@ -284,6 +287,7 @@ public class ModifyScheduledTaskRequest extends Request {
         private Integer timeoutSeconds;
 
         private RunConfig(Builder builder) {
+            this.agentId = builder.agentId;
             this.extraParams = builder.extraParams;
             this.maxSteps = builder.maxSteps;
             this.skills = builder.skills;
@@ -296,6 +300,13 @@ public class ModifyScheduledTaskRequest extends Request {
 
         public static RunConfig create() {
             return builder().build();
+        }
+
+        /**
+         * @return agentId
+         */
+        public String getAgentId() {
+            return this.agentId;
         }
 
         /**
@@ -327,6 +338,7 @@ public class ModifyScheduledTaskRequest extends Request {
         }
 
         public static final class Builder {
+            private String agentId; 
             private String extraParams; 
             private Integer maxSteps; 
             private java.util.List<String> skills; 
@@ -336,11 +348,23 @@ public class ModifyScheduledTaskRequest extends Request {
             } 
 
             private Builder(RunConfig model) {
+                this.agentId = model.agentId;
                 this.extraParams = model.extraParams;
                 this.maxSteps = model.maxSteps;
                 this.skills = model.skills;
                 this.timeoutSeconds = model.timeoutSeconds;
             } 
+
+            /**
+             * <p>The custom agent ID. After modification, the value overwrites run_config and changes the agent that executes the scheduled task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>agt-0hbe4n5gm9uc*****</p>
+             */
+            public Builder agentId(String agentId) {
+                this.agentId = agentId;
+                return this;
+            }
 
             /**
              * <p>The JSON string of extended parameters.</p>
@@ -365,7 +389,7 @@ public class ModifyScheduledTaskRequest extends Request {
             }
 
             /**
-             * <p>The list of skill IDs. You can specify up to one skill ID. The value overwrites aim_task_config.run_config after the modification.</p>
+             * <p>The list of skill IDs. A maximum of one skill ID is supported. After modification, the value overwrites aim_task_config.run_config.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;sk-abc&quot;]</p>

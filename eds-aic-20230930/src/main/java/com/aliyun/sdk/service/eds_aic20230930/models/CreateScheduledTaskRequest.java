@@ -188,7 +188,7 @@ public class CreateScheduledTaskRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Automatically reply to DingTalk messages</p>
+         * <p>Auto-reply to DingTalk messages</p>
          */
         public Builder taskName(String taskName) {
             this.putQueryParameter("TaskName", taskName);
@@ -223,6 +223,9 @@ public class CreateScheduledTaskRequest extends Request {
      * <p>CreateScheduledTaskRequest</p>
      */
     public static class RunConfig extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("AgentId")
+        private String agentId;
+
         @com.aliyun.core.annotation.NameInMap("ExtraParams")
         private String extraParams;
 
@@ -236,6 +239,7 @@ public class CreateScheduledTaskRequest extends Request {
         private Integer timeoutSeconds;
 
         private RunConfig(Builder builder) {
+            this.agentId = builder.agentId;
             this.extraParams = builder.extraParams;
             this.maxSteps = builder.maxSteps;
             this.skills = builder.skills;
@@ -248,6 +252,13 @@ public class CreateScheduledTaskRequest extends Request {
 
         public static RunConfig create() {
             return builder().build();
+        }
+
+        /**
+         * @return agentId
+         */
+        public String getAgentId() {
+            return this.agentId;
         }
 
         /**
@@ -279,6 +290,7 @@ public class CreateScheduledTaskRequest extends Request {
         }
 
         public static final class Builder {
+            private String agentId; 
             private String extraParams; 
             private Integer maxSteps; 
             private java.util.List<String> skills; 
@@ -288,11 +300,23 @@ public class CreateScheduledTaskRequest extends Request {
             } 
 
             private Builder(RunConfig model) {
+                this.agentId = model.agentId;
                 this.extraParams = model.extraParams;
                 this.maxSteps = model.maxSteps;
                 this.skills = model.skills;
                 this.timeoutSeconds = model.timeoutSeconds;
             } 
+
+            /**
+             * <p>The custom agent ID. This parameter specifies the agent to use for each trigger. If you do not specify this parameter, the official mobile_use_agent is used by default.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>agt-0muk99r30hc7*****</p>
+             */
+            public Builder agentId(String agentId) {
+                this.agentId = agentId;
+                return this;
+            }
 
             /**
              * <p>The JSON string of extended parameters.</p>

@@ -185,7 +185,7 @@ public class RunAgentTaskRequest extends Request {
         } 
 
         /**
-         * <p>The region ID of the Mobile node.</p>
+         * <p>The region ID of the mobile node.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>
@@ -197,7 +197,7 @@ public class RunAgentTaskRequest extends Request {
         }
 
         /**
-         * <p>The list of Mobile node IDs. A single request supports up to 100 nodes.</p>
+         * <p>The list of mobile node IDs. A single request supports up to 100 nodes.</p>
          */
         public Builder instanceIds(java.util.List<String> instanceIds) {
             this.putQueryParameter("InstanceIds", instanceIds);
@@ -218,7 +218,7 @@ public class RunAgentTaskRequest extends Request {
         }
 
         /**
-         * <p>The runtime configuration that carries the runtime parameters such as skills for the current task.</p>
+         * <p>The runtime configuration that contains the runtime parameters for the current task, such as skills.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;Skills&quot;:[&quot;sk-abc&quot;,&quot;sk-def&quot;]}</p>
@@ -231,7 +231,7 @@ public class RunAgentTaskRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to write the task artifacts to the user&quot;s OSS.</p>
+         * <p>Specifies whether to write the task artifacts to your OSS.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -243,7 +243,7 @@ public class RunAgentTaskRequest extends Request {
         }
 
         /**
-         * <p>The scheduling plan ID. If specified, the execute record is associated with the corresponding scheduled node to facilitate aggregate query by scheduling dimension aggregation.</p>
+         * <p>The scheduling plan ID. If specified, the execution record is associated with the corresponding scheduled task to facilitate aggregation by scheduling dimension.</p>
          * 
          * <strong>example:</strong>
          * <p>sch-260625-pbj2****</p>
@@ -255,7 +255,7 @@ public class RunAgentTaskRequest extends Request {
         }
 
         /**
-         * <p>The Targets array. Each element is an object that contains InstanceId and SessionId.</p>
+         * <p>The target array. Each element is an object that contains InstanceId and SessionId.</p>
          */
         public Builder targets(java.util.List<Targets> targets) {
             this.putQueryParameter("Targets", targets);
@@ -264,7 +264,7 @@ public class RunAgentTaskRequest extends Request {
         }
 
         /**
-         * <p>The task configuration ID used to trigger a task with the specified configuration.</p>
+         * <p>The task configuration ID. This ID is used to trigger a task with the specified configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>tsk-260625-49be****</p>
@@ -276,7 +276,7 @@ public class RunAgentTaskRequest extends Request {
         }
 
         /**
-         * <p>The timeout period for the task in seconds. Valid values: 300 to 3600. Default value: 3600.</p>
+         * <p>The task timeout period in seconds. Valid values: 300 to 3600. Default value: 3600.</p>
          * 
          * <strong>example:</strong>
          * <p>3600</p>
@@ -288,7 +288,7 @@ public class RunAgentTaskRequest extends Request {
         }
 
         /**
-         * <p>The user prompt in natural language based on which the agent performs operations.</p>
+         * <p>The user prompt in natural language. The agent performs operations based on this prompt.</p>
          * 
          * <strong>example:</strong>
          * <p>Download DingTalk from the app store</p>
@@ -313,10 +313,18 @@ public class RunAgentTaskRequest extends Request {
      * <p>RunAgentTaskRequest</p>
      */
     public static class RunConfig extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("AgentId")
+        private String agentId;
+
+        @com.aliyun.core.annotation.NameInMap("ModelId")
+        private String modelId;
+
         @com.aliyun.core.annotation.NameInMap("Skills")
         private java.util.List<String> skills;
 
         private RunConfig(Builder builder) {
+            this.agentId = builder.agentId;
+            this.modelId = builder.modelId;
             this.skills = builder.skills;
         }
 
@@ -329,6 +337,20 @@ public class RunAgentTaskRequest extends Request {
         }
 
         /**
+         * @return agentId
+         */
+        public String getAgentId() {
+            return this.agentId;
+        }
+
+        /**
+         * @return modelId
+         */
+        public String getModelId() {
+            return this.modelId;
+        }
+
+        /**
          * @return skills
          */
         public java.util.List<String> getSkills() {
@@ -336,17 +358,43 @@ public class RunAgentTaskRequest extends Request {
         }
 
         public static final class Builder {
+            private String agentId; 
+            private String modelId; 
             private java.util.List<String> skills; 
 
             private Builder() {
             } 
 
             private Builder(RunConfig model) {
+                this.agentId = model.agentId;
+                this.modelId = model.modelId;
                 this.skills = model.skills;
             } 
 
             /**
-             * <p>The list of skill IDs. A maximum of 10 skills are supported. Only the first skill ID is passed through when the command is delivered. All skill IDs are stored in the task_skill_relation table for reverse lookup.</p>
+             * <p>The custom agent ID. This parameter specifies the agent that executes the current task. If you do not specify this parameter, the agent parsed from the session or task configuration is used.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>agt-0hbe4n5gm9uc*****</p>
+             */
+            public Builder agentId(String agentId) {
+                this.agentId = agentId;
+                return this;
+            }
+
+            /**
+             * <p>The model code. This parameter specifies the model used for the current task. If you do not specify this parameter, the model bound to the agent is used.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>qwen3.7-plus</p>
+             */
+            public Builder modelId(String modelId) {
+                this.modelId = modelId;
+                return this;
+            }
+
+            /**
+             * <p>The list of skill IDs. You can specify up to 10 skill IDs. Only the first skill ID is passed through when the command is issued. All skill IDs are stored in the task_skill_relation table for reverse lookup.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;sk-abc&quot;,&quot;sk-def&quot;]</p>
@@ -416,7 +464,7 @@ public class RunAgentTaskRequest extends Request {
             } 
 
             /**
-             * <p>The Mobile node ID, such as acp-xxx.</p>
+             * <p>The mobile node ID, such as acp-xxx.</p>
              * 
              * <strong>example:</strong>
              * <p>acp-5hh4a31emkt6u****</p>

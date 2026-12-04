@@ -139,7 +139,7 @@ public class ModifyScheduledTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of update results.</p>
+         * <p>The list of modification results.</p>
          */
         public Builder tasks(java.util.List<Tasks> tasks) {
             this.tasks = tasks;
@@ -334,7 +334,7 @@ public class ModifyScheduledTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of results for batch delivery of scheduled tasks to instances.</p>
+             * <p>The list of batch delivery results for instance scheduled tasks.</p>
              */
             public Builder instanceResults(java.util.List<InstanceResults> instanceResults) {
                 this.instanceResults = instanceResults;

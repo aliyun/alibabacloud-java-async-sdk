@@ -143,7 +143,7 @@ public class DescribeScheduledTasksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries to return in this request.</p>
+         * <p>The maximum number of results to return.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -165,7 +165,7 @@ public class DescribeScheduledTasksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token that specifies the starting position for the current read operation. An empty value indicates that the read operation starts from the beginning.</p>
+         * <p>The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAV3MpHK1AP0pfERHZN5pu6kU+SQXzm0H9mu/FiSc****</p>
@@ -347,6 +347,9 @@ public class DescribeScheduledTasksResponseBody extends TeaModel {
      * <p>DescribeScheduledTasksResponseBody</p>
      */
     public static class Tasks extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("AgentId")
+        private String agentId;
+
         @com.aliyun.core.annotation.NameInMap("CronExpression")
         private String cronExpression;
 
@@ -393,6 +396,7 @@ public class DescribeScheduledTasksResponseBody extends TeaModel {
         private Integer version;
 
         private Tasks(Builder builder) {
+            this.agentId = builder.agentId;
             this.cronExpression = builder.cronExpression;
             this.gmtCreate = builder.gmtCreate;
             this.gmtModified = builder.gmtModified;
@@ -416,6 +420,13 @@ public class DescribeScheduledTasksResponseBody extends TeaModel {
 
         public static Tasks create() {
             return builder().build();
+        }
+
+        /**
+         * @return agentId
+         */
+        public String getAgentId() {
+            return this.agentId;
         }
 
         /**
@@ -524,6 +535,7 @@ public class DescribeScheduledTasksResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private String agentId; 
             private String cronExpression; 
             private String gmtCreate; 
             private String gmtModified; 
@@ -544,6 +556,7 @@ public class DescribeScheduledTasksResponseBody extends TeaModel {
             } 
 
             private Builder(Tasks model) {
+                this.agentId = model.agentId;
                 this.cronExpression = model.cronExpression;
                 this.gmtCreate = model.gmtCreate;
                 this.gmtModified = model.gmtModified;
@@ -560,6 +573,17 @@ public class DescribeScheduledTasksResponseBody extends TeaModel {
                 this.userPrompt = model.userPrompt;
                 this.version = model.version;
             } 
+
+            /**
+             * <p>The agent ID configured for the scheduled task. An empty string is returned if no agent ID is configured for existing tasks.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>agt-custom-001</p>
+             */
+            public Builder agentId(String agentId) {
+                this.agentId = agentId;
+                return this;
+            }
 
             /**
              * <p>The cron expression.</p>
@@ -595,7 +619,7 @@ public class DescribeScheduledTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of bound instance IDs.</p>
+             * <p>The list of associated instance IDs.</p>
              */
             public Builder instanceIds(java.util.List<String> instanceIds) {
                 this.instanceIds = instanceIds;

@@ -106,7 +106,7 @@ public class CreateScheduledTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code of the API operation.</p>
+         * <p>The API status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class CreateScheduledTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message returned by the API operation.</p>
+         * <p>The message returned by the API.</p>
          * 
          * <strong>example:</strong>
          * <p>Success.</p>
@@ -334,7 +334,7 @@ public class CreateScheduledTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of batch delivery results for the scheduled tasks of instances.</p>
+             * <p>The list of batch delivery results for the scheduled task across instances.</p>
              */
             public Builder instanceResults(java.util.List<InstanceResults> instanceResults) {
                 this.instanceResults = instanceResults;
