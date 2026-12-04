@@ -119,7 +119,7 @@ public class ListChatappMessageResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The access denied details.</p>
+         * <p>The access denial details.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -177,10 +177,10 @@ public class ListChatappMessageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call is successful. Valid values:</p>
+         * <p>Indicates whether the call was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The call is successful.</li>
-         * <li><strong>false</strong>: The call fails.</li>
+         * <li><strong>true</strong>: The call was successful.</li>
+         * <li><strong>false</strong>: The call failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -562,7 +562,7 @@ public class ListChatappMessageResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The business number.</p>
+             * <p>The business phone number.</p>
              * 
              * <strong>example:</strong>
              * <p>86183********</p>
@@ -641,9 +641,9 @@ public class ListChatappMessageResponseBody extends TeaModel {
             /**
              * <p>The name of the upstream or downstream message. Valid values:</p>
              * <ul>
-             * <li><p>DOWN: downstream message.</p>
+             * <li><p>DOWN: Downstream message.</p>
              * </li>
-             * <li><p>UP: upstream message.</p>
+             * <li><p>UP: Upstream message.</p>
              * </li>
              * </ul>
              * 
@@ -667,7 +667,7 @@ public class ListChatappMessageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the message falls back to SMS. Valid values:</p>
+             * <p>Specifies whether to fall back to SMS. Valid values:</p>
              * <ul>
              * <li><p>Y: Yes.</p>
              * </li>
@@ -794,7 +794,7 @@ public class ListChatappMessageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sending time in ISO 8601 format, including the time zone offset.</p>
+             * <p>The sending time, in ISO 8601 format with a time zone offset.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-07-11T01:16:49.761+00:00</p>

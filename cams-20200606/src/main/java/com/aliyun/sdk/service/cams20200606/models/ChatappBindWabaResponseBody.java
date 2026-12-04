@@ -119,7 +119,7 @@ public class ChatappBindWabaResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the access denial.</p>
+         * <p>The details about the access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -130,7 +130,7 @@ public class ChatappBindWabaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request status code.</p>
+         * <p>The status code of the request.</p>
          * <ul>
          * <li><p>A value of OK indicates that the request is successful.</p>
          * </li>

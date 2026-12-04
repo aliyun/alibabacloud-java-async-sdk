@@ -46,6 +46,10 @@ public class CreateChatFlowByImportRequest extends Request {
     private Long resourceOwnerId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("TemplateId")
+    private Long templateId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Title")
     private String title;
 
@@ -58,6 +62,7 @@ public class CreateChatFlowByImportRequest extends Request {
         this.remark = builder.remark;
         this.resourceOwnerAccount = builder.resourceOwnerAccount;
         this.resourceOwnerId = builder.resourceOwnerId;
+        this.templateId = builder.templateId;
         this.title = builder.title;
     }
 
@@ -124,6 +129,13 @@ public class CreateChatFlowByImportRequest extends Request {
     }
 
     /**
+     * @return templateId
+     */
+    public Long getTemplateId() {
+        return this.templateId;
+    }
+
+    /**
      * @return title
      */
     public String getTitle() {
@@ -138,6 +150,7 @@ public class CreateChatFlowByImportRequest extends Request {
         private String remark; 
         private String resourceOwnerAccount; 
         private Long resourceOwnerId; 
+        private Long templateId; 
         private String title; 
 
         private Builder() {
@@ -153,6 +166,7 @@ public class CreateChatFlowByImportRequest extends Request {
             this.remark = request.remark;
             this.resourceOwnerAccount = request.resourceOwnerAccount;
             this.resourceOwnerId = request.resourceOwnerId;
+            this.templateId = request.templateId;
             this.title = request.title;
         } 
 
@@ -182,7 +196,7 @@ public class CreateChatFlowByImportRequest extends Request {
         }
 
         /**
-         * <p>The imported flow DSL data, which is a JSON-formatted string. You can orchestrate the flow components on the canvas in the Flow Editor in advance, save the flow, and then click <strong>Settings</strong> &gt; <strong>Export</strong> in the upper-right corner of the canvas to export and view it as a JSON data file.</p>
+         * <p>The imported flow DSL data, which is a JSON-formatted string. You can orchestrate flow components on the canvas in the flow editor in advance, save the flow, and then click <strong>Settings</strong> &gt; <strong>Export</strong> in the upper-right corner of the canvas orchestration page to export and view it as a JSON data file.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -213,7 +227,7 @@ public class CreateChatFlowByImportRequest extends Request {
         }
 
         /**
-         * <p>The remark of the flow.</p>
+         * <p>The flow remark.</p>
          * 
          * <strong>example:</strong>
          * <p>Trigger subscription</p>
@@ -243,7 +257,19 @@ public class CreateChatFlowByImportRequest extends Request {
         }
 
         /**
-         * <p>The title of the flow.</p>
+         * <p>The template ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>12</p>
+         */
+        public Builder templateId(Long templateId) {
+            this.putQueryParameter("TemplateId", templateId);
+            this.templateId = templateId;
+            return this;
+        }
+
+        /**
+         * <p>The flow title.</p>
          * 
          * <strong>example:</strong>
          * <p>WhatsApp trigger subscription</p>

@@ -1,3 +1,6 @@
+2026-12-04 Version: 5.0.10
+- Generated java-async 2020-06-06 for cams.
+
 2026-12-02 Version: 5.0.9
 - Generated java-async 2020-06-06 for cams.
 

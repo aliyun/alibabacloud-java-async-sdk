@@ -47,6 +47,10 @@ public class CreateChatFlowRequest extends Request {
     private java.util.Map<String, ?> lifeCycleExtendDataV2;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Mode")
+    private String mode;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("OwnerId")
     private Long ownerId;
 
@@ -75,6 +79,7 @@ public class CreateChatFlowRequest extends Request {
         this.flowTriggerType = builder.flowTriggerType;
         this.lifeCycleExtendData = builder.lifeCycleExtendData;
         this.lifeCycleExtendDataV2 = builder.lifeCycleExtendDataV2;
+        this.mode = builder.mode;
         this.ownerId = builder.ownerId;
         this.remark = builder.remark;
         this.resourceOwnerAccount = builder.resourceOwnerAccount;
@@ -145,6 +150,13 @@ public class CreateChatFlowRequest extends Request {
     }
 
     /**
+     * @return mode
+     */
+    public String getMode() {
+        return this.mode;
+    }
+
+    /**
      * @return ownerId
      */
     public Long getOwnerId() {
@@ -187,6 +199,7 @@ public class CreateChatFlowRequest extends Request {
         private String flowTriggerType; 
         private java.util.Map<String, String> lifeCycleExtendData; 
         private java.util.Map<String, ?> lifeCycleExtendDataV2; 
+        private String mode; 
         private Long ownerId; 
         private String remark; 
         private String resourceOwnerAccount; 
@@ -206,6 +219,7 @@ public class CreateChatFlowRequest extends Request {
             this.flowTriggerType = request.flowTriggerType;
             this.lifeCycleExtendData = request.lifeCycleExtendData;
             this.lifeCycleExtendDataV2 = request.lifeCycleExtendDataV2;
+            this.mode = request.mode;
             this.ownerId = request.ownerId;
             this.remark = request.remark;
             this.resourceOwnerAccount = request.resourceOwnerAccount;
@@ -242,7 +256,7 @@ public class CreateChatFlowRequest extends Request {
          * <p>The source flow code.</p>
          * 
          * <strong>example:</strong>
-         * <p>Example value</p>
+         * <p>Sample value</p>
          */
         public Builder createFromFlowCode(String createFromFlowCode) {
             this.putQueryParameter("CreateFromFlowCode", createFromFlowCode);
@@ -254,7 +268,7 @@ public class CreateChatFlowRequest extends Request {
          * <p>The source flow version.</p>
          * 
          * <strong>example:</strong>
-         * <p>Example value example value example value</p>
+         * <p>Sample value</p>
          */
         public Builder createFromFlowVersion(String createFromFlowVersion) {
             this.putQueryParameter("CreateFromFlowVersion", createFromFlowVersion);
@@ -302,6 +316,18 @@ public class CreateChatFlowRequest extends Request {
         }
 
         /**
+         * <p>The creation mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AI</p>
+         */
+        public Builder mode(String mode) {
+            this.putQueryParameter("Mode", mode);
+            this.mode = mode;
+            return this;
+        }
+
+        /**
          * OwnerId.
          */
         public Builder ownerId(Long ownerId) {
@@ -311,10 +337,10 @@ public class CreateChatFlowRequest extends Request {
         }
 
         /**
-         * <p>The flow remark.</p>
+         * <p>The remark of the flow.</p>
          * 
          * <strong>example:</strong>
-         * <p>Trigger and deliver a verification template through the API</p>
+         * <p>Trigger verification template delivery via API</p>
          */
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
@@ -341,7 +367,7 @@ public class CreateChatFlowRequest extends Request {
         }
 
         /**
-         * <p>The flow title.</p>
+         * <p>The title of the flow.</p>
          * 
          * <strong>example:</strong>
          * <p>WhatsApp auto-reply</p>
