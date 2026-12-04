@@ -125,7 +125,7 @@ public class GetRumSymbolFilesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token for querying the next page. The example value is for illustration only and cannot be used for actual queries. To query the next page, use the actual value returned in the response.</p>
+         * <p>The pagination token for the next page. The example value is for illustration only and cannot be used for actual queries. To query the next page, use the actual value returned in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>next</p>
@@ -386,7 +386,7 @@ public class GetRumSymbolFilesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source of the symbol file. The current query API only returns symbol files uploaded by users, which is fixed to user. The value system is reserved for platform internal system symbol sources.</p>
+             * <p>The source of the symbol file. The current query API returns only symbol files uploaded by users, which is fixed to user. The value system is reserved for platform internal system symbol sources.</p>
              * 
              * <strong>example:</strong>
              * <p>user</p>

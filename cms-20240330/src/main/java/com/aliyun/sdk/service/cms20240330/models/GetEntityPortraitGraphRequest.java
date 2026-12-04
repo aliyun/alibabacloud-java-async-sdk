@@ -186,7 +186,7 @@ public class GetEntityPortraitGraphRequest extends Request {
         }
 
         /**
-         * <p>Returns only facts within a single cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.</p>
+         * <p>Filters facts by a specific cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.</p>
          * 
          * <strong>example:</strong>
          * <p>infrastructure</p>
@@ -210,7 +210,7 @@ public class GetEntityPortraitGraphRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of fact nodes to return. Default value: 1000. Maximum value: 1000. Edges exist only between the returned nodes. Pagination by using offset is not supported.</p>
+         * <p>The maximum number of fact nodes to return. Default value: 1000. Maximum value: 1000. Edges exist only between the returned nodes. You cannot use offset for pagination.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -222,7 +222,7 @@ public class GetEntityPortraitGraphRequest extends Request {
         }
 
         /**
-         * <p>Filters the results by fact text.</p>
+         * <p>The text used to filter facts.</p>
          * 
          * <strong>example:</strong>
          * <p>Node pool</p>

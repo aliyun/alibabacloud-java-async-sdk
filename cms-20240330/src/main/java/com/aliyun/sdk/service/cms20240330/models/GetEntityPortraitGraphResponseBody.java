@@ -106,7 +106,7 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The edges between facts. The edges connect only the nodes returned in the current request.</p>
+         * <p>The edges between facts. These edges connect only the nodes returned in the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;id&quot;:&quot;edge_01&quot;,&quot;source&quot;:&quot;mem_01&quot;,&quot;target&quot;:&quot;mem_02&quot;,&quot;linkType&quot;:&quot;semantic&quot;,&quot;weight&quot;:0.8,&quot;entityName&quot;:&quot;nodepool&quot;}]</p>
@@ -117,7 +117,7 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The actual maximum number of nodes returned in the current request.</p>
+         * <p>The maximum number of nodes actually returned in the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -139,7 +139,7 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of facts that meet the filter conditions.</p>
+         * <p>The total number of facts that match the filter conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>12</p>
@@ -271,7 +271,7 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The entity name on the relationship.</p>
+             * <p>The name of the entity on the relationship.</p>
              * 
              * <strong>example:</strong>
              * <p>nodepool</p>
@@ -353,8 +353,14 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("context")
         private String context;
 
+        @com.aliyun.core.annotation.NameInMap("createdAt")
+        private String createdAt;
+
         @com.aliyun.core.annotation.NameInMap("entities")
         private String entities;
+
+        @com.aliyun.core.annotation.NameInMap("eventDate")
+        private String eventDate;
 
         @com.aliyun.core.annotation.NameInMap("factType")
         private String factType;
@@ -368,6 +374,9 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("mentionedAt")
         private String mentionedAt;
 
+        @com.aliyun.core.annotation.NameInMap("occurredEnd")
+        private String occurredEnd;
+
         @com.aliyun.core.annotation.NameInMap("occurredStart")
         private String occurredStart;
 
@@ -379,11 +388,14 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
 
         private Nodes(Builder builder) {
             this.context = builder.context;
+            this.createdAt = builder.createdAt;
             this.entities = builder.entities;
+            this.eventDate = builder.eventDate;
             this.factType = builder.factType;
             this.id = builder.id;
             this.label = builder.label;
             this.mentionedAt = builder.mentionedAt;
+            this.occurredEnd = builder.occurredEnd;
             this.occurredStart = builder.occurredStart;
             this.tags = builder.tags;
             this.text = builder.text;
@@ -405,10 +417,24 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
         }
 
         /**
+         * @return createdAt
+         */
+        public String getCreatedAt() {
+            return this.createdAt;
+        }
+
+        /**
          * @return entities
          */
         public String getEntities() {
             return this.entities;
+        }
+
+        /**
+         * @return eventDate
+         */
+        public String getEventDate() {
+            return this.eventDate;
         }
 
         /**
@@ -440,6 +466,13 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
         }
 
         /**
+         * @return occurredEnd
+         */
+        public String getOccurredEnd() {
+            return this.occurredEnd;
+        }
+
+        /**
          * @return occurredStart
          */
         public String getOccurredStart() {
@@ -462,11 +495,14 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
 
         public static final class Builder {
             private String context; 
+            private String createdAt; 
             private String entities; 
+            private String eventDate; 
             private String factType; 
             private String id; 
             private String label; 
             private String mentionedAt; 
+            private String occurredEnd; 
             private String occurredStart; 
             private java.util.List<String> tags; 
             private String text; 
@@ -476,11 +512,14 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
 
             private Builder(Nodes model) {
                 this.context = model.context;
+                this.createdAt = model.createdAt;
                 this.entities = model.entities;
+                this.eventDate = model.eventDate;
                 this.factType = model.factType;
                 this.id = model.id;
                 this.label = model.label;
                 this.mentionedAt = model.mentionedAt;
+                this.occurredEnd = model.occurredEnd;
                 this.occurredStart = model.occurredStart;
                 this.tags = model.tags;
                 this.text = model.text;
@@ -498,6 +537,17 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The time when the fact was written. This value is null if the write time is not available.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-12-01T06:00:00Z</p>
+             */
+            public Builder createdAt(String createdAt) {
+                this.createdAt = createdAt;
+                return this;
+            }
+
+            /**
              * <p>The entities.</p>
              * 
              * <strong>example:</strong>
@@ -509,7 +559,18 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The fact type. The value is null if the node does not have a type.</p>
+             * <p>The event date of the fact. This value is null if the event date is not available.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-12-01 06:00</p>
+             */
+            public Builder eventDate(String eventDate) {
+                this.eventDate = eventDate;
+                return this;
+            }
+
+            /**
+             * <p>The fact type. This value is null if the node does not have a type.</p>
              * 
              * <strong>example:</strong>
              * <p>world</p>
@@ -542,7 +603,7 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the fact was mentioned. The value is null if the mention time is not available.</p>
+             * <p>The time when the fact was mentioned. This value is null if the mentioned time is not available.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-12-01T06:00:00Z</p>
@@ -553,7 +614,18 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the fact occurred. The value is null if the occurrence time is not available.</p>
+             * <p>The time when the fact occurrence ended. This value is null if the end time is not available.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-12-01T08:00:00Z</p>
+             */
+            public Builder occurredEnd(String occurredEnd) {
+                this.occurredEnd = occurredEnd;
+                return this;
+            }
+
+            /**
+             * <p>The time when the fact occurred. This value is null if the occurrence time is not available.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-12-01T06:00:00Z</p>

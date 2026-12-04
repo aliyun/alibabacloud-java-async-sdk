@@ -126,11 +126,10 @@ public class UntagResourcesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to unbind all tags from the specified resource. Valid values:</p>
+         * <p>Specifies whether to remove all tags from the specified resource. Valid values:</p>
          * <ul>
-         * <li>true: Unbinds all tags.</li>
-         * <li>false: Does not unbind all tags.
-         * Default value: false.</li>
+         * <li>false: No. This is the default value.</li>
+         * <li>true: Yes.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -167,7 +166,8 @@ public class UntagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The tag keys. You can unbind up to 20 tag keys.</p>
+         * <p>The tag keys.</p>
+         * <p>You can remove up to 20 tag keys.</p>
          */
         public Builder tagKey(java.util.List<String> tagKey) {
             String tagKeyShrink = shrink(tagKey, "tagKey", "json");

@@ -109,7 +109,7 @@ public class ReflectEntityPortraitResponseBody extends TeaModel {
          * <p>The inference answer.</p>
          * 
          * <strong>example:</strong>
-         * <p>The node pool uses pay-as-you-go elastic nodes</p>
+         * <p>The node pool uses pay-as-you-go auto scaling nodes</p>
          */
         public Builder answer(String answer) {
             this.answer = answer;
@@ -117,7 +117,7 @@ public class ReflectEntityPortraitResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The evidence cited in the response.</p>
+         * <p>The evidence cited in the answer.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;memoryIds&quot;:[&quot;mem_01&quot;],&quot;mentalModelIds&quot;:[&quot;infrastructure&quot;],&quot;directiveNames&quot;:[]}</p>
@@ -128,7 +128,7 @@ public class ReflectEntityPortraitResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The structured output parsed according to the JSON Schema. This value is null if no structured output is available.</p>
+         * <p>The structured answer parsed according to the JSON Schema. This value is null if no structured answer is available.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;summary&quot;:&quot;节点池使用按量付费弹性节点。&quot;}</p>
@@ -139,7 +139,7 @@ public class ReflectEntityPortraitResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the response lacks supporting evidence.</p>
+         * <p>Indicates whether the answer lacks supporting evidence.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -232,7 +232,7 @@ public class ReflectEntityPortraitResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The instructions cited in the response.</p>
+             * <p>The names of the cited directives.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;prefer-spot&quot;]</p>
@@ -254,7 +254,7 @@ public class ReflectEntityPortraitResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IDs of the cited portraits.</p>
+             * <p>The IDs of the cited mental models.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;infrastructure&quot;]</p>

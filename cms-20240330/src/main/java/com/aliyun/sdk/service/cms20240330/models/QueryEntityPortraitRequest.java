@@ -216,7 +216,7 @@ public class QueryEntityPortraitRequest extends Request {
         }
 
         /**
-         * <p>Restricts the search to a single cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.</p>
+         * <p>Specifies the cognitive dimension to restrict the search. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.</p>
          * 
          * <strong>example:</strong>
          * <p>infrastructure</p>
@@ -252,7 +252,7 @@ public class QueryEntityPortraitRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to truncate data by time. If set to true, data is truncated by time. By default, time is only used for sorting and weighting.</p>
+         * <p>Specifies whether to truncate results by time. If set to true, results are truncated by time. By default, only time-based sorting and weighting are applied.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -268,7 +268,7 @@ public class QueryEntityPortraitRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Pods remain in the Pending state after the node pool elastically scales out</p>
+         * <p>Pods remain in the Pending state after the node pool scales out</p>
          */
         public Builder symptom(String symptom) {
             this.putBodyParameter("symptom", symptom);

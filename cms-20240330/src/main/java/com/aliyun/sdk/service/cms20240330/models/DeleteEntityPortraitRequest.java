@@ -159,7 +159,7 @@ public class DeleteEntityPortraitRequest extends Request {
         }
 
         /**
-         * <p>The cognitive dimension ID. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.</p>
+         * <p>The cognitive dimension identifier. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

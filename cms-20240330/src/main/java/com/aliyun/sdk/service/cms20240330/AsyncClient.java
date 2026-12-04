@@ -390,7 +390,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Deletes an architecture document based on the cognitive dimension and document name, and refreshes the portrait summary for the dimension.</p>
+     * <p>Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.</p>
      * 
      * @param request the request parameters of DeleteEntityPortrait  DeleteEntityPortraitRequest
      * @return DeleteEntityPortraitResponse
@@ -754,7 +754,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary by dimension. Inspection texts are not included in the profile sections.</p>
+     * <p>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.</p>
      * 
      * @param request the request parameters of GetEntityPortrait  GetEntityPortraitRequest
      * @return GetEntityPortraitResponse
@@ -763,7 +763,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</p>
+     * <p>Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</p>
      * 
      * @param request the request parameters of GetEntityPortraitGraph  GetEntityPortraitGraphRequest
      * @return GetEntityPortraitGraphResponse
@@ -772,7 +772,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Checks whether an entity portrait has been initialized and tracks the refresh progress of facts, documents, and dimensions.</p>
+     * <p>Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.</p>
      * 
      * @param request the request parameters of GetEntityPortraitStatus  GetEntityPortraitStatusRequest
      * @return GetEntityPortraitStatusResponse
@@ -1351,7 +1351,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Answers a question based on an entity portrait and returns the facts, portraits, and instructions cited in the response.</p>
+     * <p>Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.</p>
      * 
      * @param request the request parameters of ReflectEntityPortrait  ReflectEntityPortraitRequest
      * @return ReflectEntityPortraitResponse
@@ -1626,7 +1626,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Writes inspection raw text or architecture documents to an entity profile. Fact extraction for architecture documents is completed before this call returns, and summary refresh starts immediately.</p>
+     * <p>Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.</p>
      * 
      * @param request the request parameters of WriteEntityPortrait  WriteEntityPortraitRequest
      * @return WriteEntityPortraitResponse

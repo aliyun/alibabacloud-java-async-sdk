@@ -151,7 +151,7 @@ public class ListTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The token that is used to start the next query.</p>
+         * <p>The token used to start the next query.</p>
          * 
          * <strong>example:</strong>
          * <p>2-ba4d-4b9f-aa24-dcb067a30f1c</p>
@@ -186,7 +186,7 @@ public class ListTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The tags. The filter conditions for the query.</p>
+         * <p>The tags used as filter conditions for the query.</p>
          * <p>You can specify up to 20 tags.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {

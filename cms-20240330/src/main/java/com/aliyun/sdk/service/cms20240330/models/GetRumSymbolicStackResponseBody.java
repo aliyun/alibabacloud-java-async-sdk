@@ -158,7 +158,7 @@ public class GetRumSymbolicStackResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The column number restored by the JS SourceMap.</p>
+         * <p>The column number restored by the JavaScript SourceMap.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -169,7 +169,7 @@ public class GetRumSymbolicStackResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The line number restored by the JS SourceMap.</p>
+         * <p>The line number restored by the JavaScript SourceMap.</p>
          * 
          * <strong>example:</strong>
          * <p>42</p>
@@ -180,7 +180,7 @@ public class GetRumSymbolicStackResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of symbolicated stack lines.</p>
+         * <p>The list of stack trace lines after symbolication.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;\tat com.example.UserService.getUser(UserService.java:25)&quot;]</p>
@@ -191,7 +191,7 @@ public class GetRumSymbolicStackResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The symbol name restored by the JS SourceMap.</p>
+         * <p>The symbol name restored by the JavaScript SourceMap.</p>
          * 
          * <strong>example:</strong>
          * <p>handleClick</p>
@@ -202,7 +202,7 @@ public class GetRumSymbolicStackResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>request-1</p>
@@ -213,7 +213,7 @@ public class GetRumSymbolicStackResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The source file path restored by the JS SourceMap.</p>
+         * <p>The source file path restored by the JavaScript SourceMap.</p>
          * 
          * <strong>example:</strong>
          * <p>src/app.js</p>

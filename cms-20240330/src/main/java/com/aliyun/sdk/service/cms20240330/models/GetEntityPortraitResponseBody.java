@@ -115,7 +115,7 @@ public class GetEntityPortraitResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The profile sections returned by cognitive dimension. Each section contains the original architecture text, extraction progress, and summary context. Inspection texts are not included here and can be obtained by querying evidence or reasoning.</p>
+         * <p>The profile sections returned by cognitive dimension. Each section includes the original architecture text, extraction progress, and summary context. The original inspection text is not included here and can be obtained by querying evidence or reasoning.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;dimension&quot;:&quot;infrastructure&quot;,&quot;name&quot;:&quot;基础设施与运行底座&quot;,&quot;content&quot;:&quot;节点池使用按量付费弹性节点。&quot;,&quot;context&quot;:&quot;节点池使用按量付费弹性节点。&quot;,&quot;sourceDocuments&quot;:[{&quot;docSlug&quot;:&quot;vpc-plan&quot;,&quot;title&quot;:&quot;生产集群 VPC 规划&quot;,&quot;source&quot;:&quot;gitops&quot;,&quot;content&quot;:&quot;节点池使用按量付费弹性节点。&quot;}],&quot;extractionStatus&quot;:&quot;ready&quot;,&quot;structuredOutput&quot;:{&quot;nodePool&quot;:&quot;spot&quot;},&quot;isStale&quot;:false,&quot;refreshPaused&quot;:false,&quot;lastRefreshedAt&quot;:&quot;2026-12-01T06:00:00Z&quot;,&quot;unconsolidatedUpdates&quot;:[]}]</p>
@@ -290,8 +290,14 @@ public class GetEntityPortraitResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("extractionStatus")
         private String extractionStatus;
 
+        @com.aliyun.core.annotation.NameInMap("factTypes")
+        private java.util.List<String> factTypes;
+
         @com.aliyun.core.annotation.NameInMap("isStale")
         private Boolean isStale;
+
+        @com.aliyun.core.annotation.NameInMap("lastMemorySeenAt")
+        private String lastMemorySeenAt;
 
         @com.aliyun.core.annotation.NameInMap("lastRefreshedAt")
         private String lastRefreshedAt;
@@ -308,6 +314,9 @@ public class GetEntityPortraitResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("structuredOutput")
         private java.util.Map<String, ?> structuredOutput;
 
+        @com.aliyun.core.annotation.NameInMap("tags")
+        private java.util.List<String> tags;
+
         @com.aliyun.core.annotation.NameInMap("unconsolidatedUpdates")
         private java.util.List<String> unconsolidatedUpdates;
 
@@ -316,12 +325,15 @@ public class GetEntityPortraitResponseBody extends TeaModel {
             this.context = builder.context;
             this.dimension = builder.dimension;
             this.extractionStatus = builder.extractionStatus;
+            this.factTypes = builder.factTypes;
             this.isStale = builder.isStale;
+            this.lastMemorySeenAt = builder.lastMemorySeenAt;
             this.lastRefreshedAt = builder.lastRefreshedAt;
             this.name = builder.name;
             this.refreshPaused = builder.refreshPaused;
             this.sourceDocuments = builder.sourceDocuments;
             this.structuredOutput = builder.structuredOutput;
+            this.tags = builder.tags;
             this.unconsolidatedUpdates = builder.unconsolidatedUpdates;
         }
 
@@ -362,10 +374,24 @@ public class GetEntityPortraitResponseBody extends TeaModel {
         }
 
         /**
+         * @return factTypes
+         */
+        public java.util.List<String> getFactTypes() {
+            return this.factTypes;
+        }
+
+        /**
          * @return isStale
          */
         public Boolean getIsStale() {
             return this.isStale;
+        }
+
+        /**
+         * @return lastMemorySeenAt
+         */
+        public String getLastMemorySeenAt() {
+            return this.lastMemorySeenAt;
         }
 
         /**
@@ -404,6 +430,13 @@ public class GetEntityPortraitResponseBody extends TeaModel {
         }
 
         /**
+         * @return tags
+         */
+        public java.util.List<String> getTags() {
+            return this.tags;
+        }
+
+        /**
          * @return unconsolidatedUpdates
          */
         public java.util.List<String> getUnconsolidatedUpdates() {
@@ -415,12 +448,15 @@ public class GetEntityPortraitResponseBody extends TeaModel {
             private String context; 
             private String dimension; 
             private String extractionStatus; 
+            private java.util.List<String> factTypes; 
             private Boolean isStale; 
+            private String lastMemorySeenAt; 
             private String lastRefreshedAt; 
             private String name; 
             private Boolean refreshPaused; 
             private java.util.List<SourceDocuments> sourceDocuments; 
             private java.util.Map<String, ?> structuredOutput; 
+            private java.util.List<String> tags; 
             private java.util.List<String> unconsolidatedUpdates; 
 
             private Builder() {
@@ -431,17 +467,20 @@ public class GetEntityPortraitResponseBody extends TeaModel {
                 this.context = model.context;
                 this.dimension = model.dimension;
                 this.extractionStatus = model.extractionStatus;
+                this.factTypes = model.factTypes;
                 this.isStale = model.isStale;
+                this.lastMemorySeenAt = model.lastMemorySeenAt;
                 this.lastRefreshedAt = model.lastRefreshedAt;
                 this.name = model.name;
                 this.refreshPaused = model.refreshPaused;
                 this.sourceDocuments = model.sourceDocuments;
                 this.structuredOutput = model.structuredOutput;
+                this.tags = model.tags;
                 this.unconsolidatedUpdates = model.unconsolidatedUpdates;
             } 
 
             /**
-             * <p>The main text of the profile, which is the same text as the context.</p>
+             * <p>The profile content, which is the same text as the context.</p>
              * 
              * <strong>example:</strong>
              * <p>The node pool uses pay-as-you-go elastic nodes</p>
@@ -492,7 +531,18 @@ public class GetEntityPortraitResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the profile is stale.</p>
+             * <p>The fact types read for this dimension.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;observation&quot;]</p>
+             */
+            public Builder factTypes(java.util.List<String> factTypes) {
+                this.factTypes = factTypes;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether the profile is stale.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -503,7 +553,18 @@ public class GetEntityPortraitResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time of the most recent refresh. This is null if the profile has not been refreshed.</p>
+             * <p>The memory watermark read by the profile. This is null if the profile has not been refreshed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-12-01T11:51:00Z</p>
+             */
+            public Builder lastMemorySeenAt(String lastMemorySeenAt) {
+                this.lastMemorySeenAt = lastMemorySeenAt;
+                return this;
+            }
+
+            /**
+             * <p>The time of the last refresh. This is null if the profile has not been refreshed.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-12-01T06:00:00Z</p>
@@ -525,7 +586,7 @@ public class GetEntityPortraitResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the profile refresh is paused.</p>
+             * <p>Specifies whether the profile refresh is paused.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -536,7 +597,7 @@ public class GetEntityPortraitResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original architecture texts written for this dimension. Multiple documents can exist for the same dimension. Inspection notes are not included here.</p>
+             * <p>The original architecture documents written for this dimension. Multiple documents can exist for the same dimension. Inspection notes are not included here.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;docSlug&quot;:&quot;vpc-plan&quot;,&quot;title&quot;:&quot;生产集群 VPC 规划&quot;,&quot;source&quot;:&quot;gitops&quot;,&quot;content&quot;:&quot;节点池使用按量付费弹性节点。&quot;}]</p>
@@ -554,6 +615,17 @@ public class GetEntityPortraitResponseBody extends TeaModel {
              */
             public Builder structuredOutput(java.util.Map<String, ?> structuredOutput) {
                 this.structuredOutput = structuredOutput;
+                return this;
+            }
+
+            /**
+             * <p>The mental model tags, such as layer:arch and dim:security.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;layer:arch&quot;,&quot;dim:security&quot;]</p>
+             */
+            public Builder tags(java.util.List<String> tags) {
+                this.tags = tags;
                 return this;
             }
 
