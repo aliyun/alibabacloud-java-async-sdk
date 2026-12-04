@@ -36,12 +36,17 @@ public class DeleteScalingRuleRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String triggerType;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("schemaVersion")
+    private Integer schemaVersion;
+
     private DeleteScalingRuleRequest(Builder builder) {
         super(builder);
         this.instanceId = builder.instanceId;
         this.nodeGroupId = builder.nodeGroupId;
         this.scalingRuleId = builder.scalingRuleId;
         this.triggerType = builder.triggerType;
+        this.schemaVersion = builder.schemaVersion;
     }
 
     public static Builder builder() {
@@ -85,11 +90,19 @@ public class DeleteScalingRuleRequest extends Request {
         return this.triggerType;
     }
 
+    /**
+     * @return schemaVersion
+     */
+    public Integer getSchemaVersion() {
+        return this.schemaVersion;
+    }
+
     public static final class Builder extends Request.Builder<DeleteScalingRuleRequest, Builder> {
         private String instanceId; 
         private String nodeGroupId; 
         private String scalingRuleId; 
         private String triggerType; 
+        private Integer schemaVersion; 
 
         private Builder() {
             super();
@@ -101,10 +114,11 @@ public class DeleteScalingRuleRequest extends Request {
             this.nodeGroupId = request.nodeGroupId;
             this.scalingRuleId = request.scalingRuleId;
             this.triggerType = request.triggerType;
+            this.schemaVersion = request.schemaVersion;
         } 
 
         /**
-         * <p>The ID of the instance.</p>
+         * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>c-b25e21e24388****</p>
@@ -129,7 +143,7 @@ public class DeleteScalingRuleRequest extends Request {
         }
 
         /**
-         * <p>The ID of the scaling rule that you want to delete.</p>
+         * <p>The ID of the scaling rule to be deleted.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -151,6 +165,18 @@ public class DeleteScalingRuleRequest extends Request {
         public Builder triggerType(String triggerType) {
             this.putQueryParameter("TriggerType", triggerType);
             this.triggerType = triggerType;
+            return this;
+        }
+
+        /**
+         * <p>The protocol version of the scheduled scaling rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4</p>
+         */
+        public Builder schemaVersion(Integer schemaVersion) {
+            this.putQueryParameter("schemaVersion", schemaVersion);
+            this.schemaVersion = schemaVersion;
             return this;
         }
 
