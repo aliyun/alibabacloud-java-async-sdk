@@ -422,9 +422,6 @@ public class ListAppAssistantAgentsResponseBody extends TeaModel {
 
             /**
              * <p>The extension fields.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{}</p>
              */
             public Builder extra(java.util.Map<String, String> extra) {
                 this.extra = extra;
@@ -514,9 +511,6 @@ public class ListAppAssistantAgentsResponseBody extends TeaModel {
 
             /**
              * <p>The extension fields.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{}</p>
              */
             public Builder extra(java.util.Map<String, String> extra) {
                 this.extra = extra;
@@ -771,9 +765,6 @@ public class ListAppAssistantAgentsResponseBody extends TeaModel {
 
             /**
              * <p>The extra parameters.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{}</p>
              */
             public Builder extraParams(java.util.Map<String, String> extraParams) {
                 this.extraParams = extraParams;

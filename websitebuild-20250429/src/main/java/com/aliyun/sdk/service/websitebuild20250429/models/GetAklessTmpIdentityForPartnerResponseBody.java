@@ -106,7 +106,7 @@ public class GetAklessTmpIdentityForPartnerResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business response data. If the call is successful, this field contains the temporary credentials for the selected zero-trust role.</p>
+         * <p>The business response data. If the call is successful, it contains the temporary credentials for the selected zero-trust role.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -114,7 +114,7 @@ public class GetAklessTmpIdentityForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The business error code. If the call fails, you can identify the cause of the failure by using this code in combination with the Code in the gateway response.</p>
+         * <p>The business error code. If the call fails, you can use this code along with the Code in the gateway response to identify the cause of the failure.</p>
          * 
          * <strong>example:</strong>
          * <p>Param.Validation.Error</p>
@@ -125,7 +125,7 @@ public class GetAklessTmpIdentityForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The business error message. If the call fails, you can troubleshoot the issue by using this message in combination with the Message and request ID in the gateway response.</p>
+         * <p>The business error message. If the call fails, you can troubleshoot the issue by using this message along with the Message and request ID in the gateway response.</p>
          * 
          * <strong>example:</strong>
          * <p>Parameter %s%s</p>
@@ -136,7 +136,7 @@ public class GetAklessTmpIdentityForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID of the current call. Provide this value for troubleshooting.</p>
+         * <p>The ID of the request. Provide this value for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>01234567-89AB-CDEF-0123-456789ABCDEF</p>
@@ -147,7 +147,7 @@ public class GetAklessTmpIdentityForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the business call is successful. A value of true indicates that you can read Data.Credentials. A value of false indicates that the credential retrieval failed.</p>
+         * <p>Indicates whether the business call is successful. A value of true indicates that you can read Data.Credentials. A value of false indicates that credential retrieval failed.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -226,7 +226,7 @@ public class GetAklessTmpIdentityForPartnerResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ciphertext of the temporary AccessKey ID. Decode the string by using standard Base64, take the first 16 bytes as the initialization vector, and decrypt the remaining bytes by using AES/CBC/PKCS5Padding.</p>
+             * <p>The ciphertext of the temporary AccessKey ID. Decode it by using standard Base64, take the first 16 bytes as the initialization vector, and decrypt the remaining bytes by using AES/CBC/PKCS5Padding.</p>
              * 
              * <strong>example:</strong>
              * <p>AQEBAQEBAQEBAQEBAQEBATGaJNzEdbS0zT+Sgseto+jKej8wWgHwzjOczWVj8AGR</p>
@@ -237,7 +237,7 @@ public class GetAklessTmpIdentityForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ciphertext of the temporary AccessKey secret. Decode the string by using standard Base64, take the first 16 bytes as the initialization vector, and decrypt the remaining bytes by using AES/CBC/PKCS5Padding.</p>
+             * <p>The ciphertext of the temporary AccessKey secret. Decode it by using standard Base64, take the first 16 bytes as the initialization vector, and decrypt the remaining bytes by using AES/CBC/PKCS5Padding.</p>
              * 
              * <strong>example:</strong>
              * <p>AgICAgICAgICAgICAgICAs+sp9yHakZDA+poFujaJexJbkzXm6PqZwKvcU02cIpA</p>
@@ -248,7 +248,7 @@ public class GetAklessTmpIdentityForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ciphertext of the temporary security token. Decode the string by using standard Base64, take the first 16 bytes as the initialization vector, and decrypt the remaining bytes by using AES/CBC/PKCS5Padding.</p>
+             * <p>The ciphertext of the temporary security token. Decode it by using standard Base64, take the first 16 bytes as the initialization vector, and decrypt the remaining bytes by using AES/CBC/PKCS5Padding.</p>
              * 
              * <strong>example:</strong>
              * <p>AwMDAwMDAwMDAwMDAwMDAzRAieKgJULKm3/u+5GoCPQvvekE5/6+8sjz+1FNHYzA</p>

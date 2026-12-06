@@ -361,9 +361,6 @@ public class CreateAppAssistantAgentResponseBody extends TeaModel {
 
             /**
              * <p>The extended field.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{}</p>
              */
             public Builder extra(java.util.Map<String, String> extra) {
                 this.extra = extra;
@@ -442,9 +439,6 @@ public class CreateAppAssistantAgentResponseBody extends TeaModel {
 
             /**
              * <p>The extended field.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{}</p>
              */
             public Builder extra(java.util.Map<String, String> extra) {
                 this.extra = extra;
@@ -699,9 +693,6 @@ public class CreateAppAssistantAgentResponseBody extends TeaModel {
 
             /**
              * <p>The extended parameters.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{}</p>
              */
             public Builder extraParams(java.util.Map<String, String> extraParams) {
                 this.extraParams = extraParams;

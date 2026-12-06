@@ -184,7 +184,7 @@ public class RefreshAppInstanceTicketResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details about the access denial.</p>
+         * <p>The detailed cause of the access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -195,7 +195,7 @@ public class RefreshAppInstanceTicketResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether retries are allowed.</p>
+         * <p>Indicates whether retries are allowed.</p>
          * 
          * <strong>example:</strong>
          * <p>False</p>
@@ -228,7 +228,7 @@ public class RefreshAppInstanceTicketResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The dynamic error message, which is used to replace the <code>%s</code> placeholder in the <strong>ErrMessage</strong> response parameter.</p>
+         * <p>The dynamic error message, which is used to replace the <code>%s</code> placeholder in the error message of the <strong>ErrMessage</strong> response parameter.</p>
          * <blockquote>
          * <p>If <strong>ErrMessage</strong> returns <strong>The Value of Input Parameter %s is not valid</strong> and <strong>DynamicMessage</strong> returns <strong>DtsJobId</strong>, the specified <strong>DtsJobId</strong> request parameter is invalid.</p>
          * </blockquote>
@@ -512,7 +512,7 @@ public class RefreshAppInstanceTicketResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the access token.</p>
+             * <p>The access token value.</p>
              * 
              * <strong>example:</strong>
              * <p>2108341e17661121129745384e79f9</p>
@@ -600,7 +600,7 @@ public class RefreshAppInstanceTicketResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the refresh token.</p>
+             * <p>The refresh token value.</p>
              * 
              * <strong>example:</strong>
              * <p>2108341e17661121129745384e79f9</p>
@@ -611,7 +611,7 @@ public class RefreshAppInstanceTicketResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The externally unique identifier.</p>
+             * <p>The external unique ID.</p>
              * 
              * <strong>example:</strong>
              * <p>357504C7F21FCAE502756332ECE8B533</p>

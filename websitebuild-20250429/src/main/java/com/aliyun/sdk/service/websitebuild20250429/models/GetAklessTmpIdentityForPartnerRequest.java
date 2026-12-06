@@ -74,7 +74,7 @@ public class GetAklessTmpIdentityForPartnerRequest extends Request {
         } 
 
         /**
-         * <p>The source system code for the call. This parameter is optional. This field is reserved for future extensions. Currently, the credential retrieval role is selected based on RoleCode.</p>
+         * <p>The source system code, which can be omitted. This field is reserved for future extensions. Currently, the credential retrieval role is selected based on RoleCode.</p>
          * 
          * <strong>example:</strong>
          * <p>clouddream</p>

@@ -148,7 +148,10 @@ public class GetAppPublishStatusRequest extends Request {
         }
 
         /**
-         * PublishOrderId.
+         * <p>The publishing order ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10000001</p>
          */
         public Builder publishOrderId(Long publishOrderId) {
             this.putQueryParameter("PublishOrderId", publishOrderId);

@@ -184,7 +184,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The detailed reasons for access denial.</p>
+         * <p>The details of the access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -195,7 +195,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether retries are allowed.</p>
+         * <p>Specifies whether retries are allowed.</p>
          * 
          * <strong>example:</strong>
          * <p>False</p>
@@ -228,9 +228,9 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The dynamic error message used to replace the <code>%s</code> placeholder in the error message of the <strong>ErrMessage</strong> response parameter.</p>
+         * <p>The dynamic error message, which is used to replace <code>%s</code> in the <strong>ErrMessage</strong> response parameter.</p>
          * <blockquote>
-         * <p>If <strong>ErrMessage</strong> returns <strong>The Value of Input Parameter %s is not valid</strong> and <strong>DynamicMessage</strong> returns <strong>DtsJobId</strong>, it indicates that the <strong>DtsJobId</strong> request parameter is invalid.</p>
+         * <p>If <strong>ErrMessage</strong> returns <strong>The Value of Input Parameter %s is not valid</strong> and <strong>DynamicMessage</strong> returns <strong>DtsJobId</strong>, the <strong>DtsJobId</strong> request parameter is invalid.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -242,7 +242,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned error arguments.</p>
+         * <p>The returned error parameters.</p>
          */
         public Builder errorArgs(java.util.List<?> errorArgs) {
             this.errorArgs = errorArgs;
@@ -258,7 +258,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Id of the request</p>
+         * <p>The unique identifier of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>6C6B99AC-39EC-5350-874C-204128C905E6</p>
@@ -419,7 +419,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the staff.</p>
+             * <p>The staff status.</p>
              * 
              * <strong>example:</strong>
              * <p>200</p>
@@ -710,7 +710,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>bill</p>
+             * <p>Specifies whether bilingual support is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -732,7 +732,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>busincessScope</p>
+             * <p>The business scope of the enterprise to which the website belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>scopre</p>
@@ -743,13 +743,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The specified color. Valid values:</p>
-             * <ul>
-             * <li><strong>black</strong>: Black.</li>
-             * <li><strong>white</strong>: White.</li>
-             * <li><strong>red</strong>: Red.</li>
-             * <li><strong>blue</strong>: Blue.</li>
-             * </ul>
+             * <p>The specified color. Valid values: - <strong>black</strong>: black - <strong>white</strong>: white - <strong>red</strong>: red - <strong>blue</strong>: blue.</p>
              * 
              * <strong>example:</strong>
              * <p>style</p>
@@ -760,7 +754,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The company name.</p>
+             * <p>The enterprise name.</p>
              * 
              * <strong>example:</strong>
              * <p>bvt_test</p>
@@ -815,7 +809,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>business</p>
+             * <p>The main business corresponding to the website.</p>
              * 
              * <strong>example:</strong>
              * <p>business</p>
@@ -826,7 +820,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>website</p>
+             * <p>The reference website for the design.</p>
              * 
              * <strong>example:</strong>
              * <p>website</p>
@@ -837,7 +831,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>sitegolas</p>
+             * <p>The website building goals.</p>
              * 
              * <strong>example:</strong>
              * <p>goals</p>
@@ -848,7 +842,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>language</p>
+             * <p>The website language.</p>
              * 
              * <strong>example:</strong>
              * <p>sitelanguage</p>
@@ -859,7 +853,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>sitelogo</p>
+             * <p>The website logo.</p>
              * 
              * <strong>example:</strong>
              * <p>logo</p>
@@ -870,7 +864,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>siteslogan</p>
+             * <p>The website slogan.</p>
              * 
              * <strong>example:</strong>
              * <p>slogan</p>
@@ -881,7 +875,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>sitestyle</p>
+             * <p>The website design style.</p>
              * 
              * <strong>example:</strong>
              * <p>style</p>
@@ -892,7 +886,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>sitetitle</p>
+             * <p>The website title.</p>
              * 
              * <strong>example:</strong>
              * <p>title</p>
@@ -903,7 +897,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The application type. Valid values: web (Web and H5), miniapp (mini program), ios (iOS), and android (Android).</p>
+             * <p>The application type. Valid values: <strong>web</strong> (Web and H5), <strong>miniapp</strong> (mini program), <strong>ios</strong> (iOS), and <strong>android</strong> (Android).</p>
              * 
              * <strong>example:</strong>
              * <p>web</p>
@@ -914,7 +908,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>userid</p>
+             * <p>The ID of the user to whom the design specification belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>userid</p>
@@ -1021,7 +1015,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display text for the action, which is used to show the action name in the interface.</p>
+             * <p>The action display text used to show the action name in the user interface.</p>
              * 
              * <strong>example:</strong>
              * <p>placeHolder</p>
@@ -1043,7 +1037,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The link URL to which you are redirected when you click the action.</p>
+             * <p>The URL to which the user is redirected when the action is clicked.</p>
              * 
              * <strong>example:</strong>
              * <p>placeHolder</p>
@@ -1150,7 +1144,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display text for the action, which is used to show the action name in the interface.</p>
+             * <p>The action display text used to show the action name in the user interface.</p>
              * 
              * <strong>example:</strong>
              * <p>placeHolder</p>
@@ -1172,7 +1166,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The link URL to which you are redirected when you click the action.</p>
+             * <p>The URL to which the user is redirected when the action is clicked.</p>
              * 
              * <strong>example:</strong>
              * <p>placeHolder</p>
@@ -1387,7 +1381,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of action buttons on the overview page.</p>
+             * <p>The list of action buttons on the dashboard.</p>
              */
             public Builder dashboardActions(java.util.List<DashboardActions> dashboardActions) {
                 this.dashboardActions = dashboardActions;
@@ -1406,7 +1400,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The logon URL for the application instance.</p>
+             * <p>The application instance logon URL.</p>
              * 
              * <strong>example:</strong>
              * <p>placeHolder</p>
@@ -1417,7 +1411,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The renewal URL.</p>
+             * <p>The renewal purchase URL.</p>
              * 
              * <strong>example:</strong>
              * <p>placeHolder</p>
@@ -1439,7 +1433,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The upgrade URL.</p>
+             * <p>The upgrade purchase URL.</p>
              * 
              * <strong>example:</strong>
              * <p>placeHolder</p>
@@ -1570,7 +1564,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>QrCode</p>
+             * <p>The QR code of the delivery service group.</p>
              * 
              * <strong>example:</strong>
              * <p>qrcode</p>
@@ -1581,7 +1575,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>dingtalk wx...</p>
+             * <p>The delivery service group type, such as DingTalk <code>dingtalk</code> or WeChat <code>wx</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>hive</p>
@@ -1785,10 +1779,10 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The completion timestamp of the baseline instance. This value is returned when FinishStatus (the completion status of the baseline instance) is FINISH (completed).</p>
+             * <p>The completion time of the delivery node. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
-             * <p>2023-01-13T07:58:12Z</p>
+             * <p>1767323045000</p>
              */
             public Builder finishTime(Long finishTime) {
                 this.finishTime = finishTime;
@@ -1796,7 +1790,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>IsContainerNode</p>
+             * <p>Indicates whether the node is a container node.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1807,7 +1801,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the OBServer node where the resource node resides.</p>
+             * <p>The ID of the OBServer node where the resource node is located.</p>
              * 
              * <strong>example:</strong>
              * <p>2927b500-c4e2-4241-bacf-0a2991c4be12</p>
@@ -1819,7 +1813,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
 
             /**
              * <p>&lt;props=&quot;china&quot;&gt;The name of the matrix.
-             * &lt;props=&quot;intl&quot;&gt;This parameter is not available for public use.</p>
+             * &lt;props=&quot;intl&quot;&gt;This parameter is not publicly available.</p>
              * 
              * <strong>example:</strong>
              * <p>Single-channel output</p>
@@ -1845,7 +1839,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The role of the operator.</p>
+             * <p>The operator role.</p>
              * 
              * <strong>example:</strong>
              * <p>OperatorRole</p>
@@ -1974,7 +1968,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display text for the action, which is used to show the action name in the interface.</p>
+             * <p>The action display text used to show the action name in the user interface.</p>
              * 
              * <strong>example:</strong>
              * <p>ActionText</p>
@@ -1996,7 +1990,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The link URL to which you are redirected when you click the action.</p>
+             * <p>The URL to which the user is redirected when the action is clicked.</p>
              * 
              * <strong>example:</strong>
              * <p>Href</p>
@@ -2103,7 +2097,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display text for the action, which is used to show the action name in the interface.</p>
+             * <p>The action display text used to show the action name in the user interface.</p>
              * 
              * <strong>example:</strong>
              * <p>ActionText</p>
@@ -2125,7 +2119,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The link URL to which you are redirected when you click the action.</p>
+             * <p>The URL to which the user is redirected when the action is clicked.</p>
              * 
              * <strong>example:</strong>
              * <p>Href</p>
@@ -2340,7 +2334,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of action buttons on the overview page.</p>
+             * <p>The list of action buttons on the dashboard.</p>
              */
             public Builder dashboardActions(java.util.List<OperationAddressDashboardActions> dashboardActions) {
                 this.dashboardActions = dashboardActions;
@@ -2359,7 +2353,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The logon URL for the application instance.</p>
+             * <p>The application instance logon URL.</p>
              * 
              * <strong>example:</strong>
              * <p>InstanceLoginUrl</p>
@@ -2370,7 +2364,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The renewal URL.</p>
+             * <p>The renewal purchase URL.</p>
              * 
              * <strong>example:</strong>
              * <p>renewBuyUrl</p>
@@ -2392,7 +2386,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The upgrade URL.</p>
+             * <p>The upgrade purchase URL.</p>
              * 
              * <strong>example:</strong>
              * <p>UpgradeBuyUrl</p>
@@ -3002,7 +2996,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time. The value is in ISO 8601 format and the time zone is UTC (Z).</p>
+             * <p>The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).</p>
              * 
              * <strong>example:</strong>
              * <p>2025-07-18T02:23:00Z</p>
@@ -3013,7 +3007,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>esp bizId</p>
+             * <p>The business ID of the associated delivery order.</p>
              * 
              * <strong>example:</strong>
              * <p>EspBizId</p>
@@ -3084,7 +3078,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique identifier for an operation.</p>
+             * <p>Uniquely identifies an operation.</p>
              */
             public Builder operationAddress(OperationAddress operationAddress) {
                 this.operationAddress = operationAddress;
@@ -3327,7 +3321,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>aliyun_pk</p>
+             * <p>The Alibaba Cloud account ID of the bound customer.</p>
              * 
              * <strong>example:</strong>
              * <p>8642****975310</p>
@@ -3338,7 +3332,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The external business ID.</p>
+             * <p>The external bizId.</p>
              * 
              * <strong>example:</strong>
              * <p>WS20250801153127000002</p>
@@ -3371,7 +3365,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The owner of the ICP filing service code.</p>
+             * <p>The user to whom the ICP filing service code belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>grantAliyunPk</p>
@@ -3393,7 +3387,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>parent_pk</p>
+             * <p>The parent account ID in the binding record.</p>
              * 
              * <strong>example:</strong>
              * <p>1123213</p>
@@ -3498,7 +3492,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>data</p>
+             * <p>The binding information between the channel partner and the customer.</p>
              */
             public Builder bindData(BindData bindData) {
                 this.bindData = bindData;
@@ -3506,7 +3500,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The partner ID. This is an extended parameter.</p>
+             * <p>The partner ID, which is an extended parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>10001</p>
@@ -3517,7 +3511,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status. Valid values: unknown, init, testing, and online.</p>
+             * <p>Valid values: unknown, init, testing, and online.</p>
              * 
              * <strong>example:</strong>
              * <p>200</p>
@@ -3604,6 +3598,12 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("PreviewUrl")
         private String previewUrl;
 
+        @com.aliyun.core.annotation.NameInMap("ProductEdition")
+        private String productEdition;
+
+        @com.aliyun.core.annotation.NameInMap("ProductEditionRevision")
+        private Long productEditionRevision;
+
         @com.aliyun.core.annotation.NameInMap("SeoSite")
         private String seoSite;
 
@@ -3656,6 +3656,8 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             this.partnerId = builder.partnerId;
             this.payTime = builder.payTime;
             this.previewUrl = builder.previewUrl;
+            this.productEdition = builder.productEdition;
+            this.productEditionRevision = builder.productEditionRevision;
             this.seoSite = builder.seoSite;
             this.siteLogo = builder.siteLogo;
             this.siteVersion = builder.siteVersion;
@@ -3824,6 +3826,20 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         }
 
         /**
+         * @return productEdition
+         */
+        public String getProductEdition() {
+            return this.productEdition;
+        }
+
+        /**
+         * @return productEditionRevision
+         */
+        public Long getProductEditionRevision() {
+            return this.productEditionRevision;
+        }
+
+        /**
          * @return seoSite
          */
         public String getSeoSite() {
@@ -3915,6 +3931,8 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             private String partnerId; 
             private String payTime; 
             private String previewUrl; 
+            private String productEdition; 
+            private Long productEditionRevision; 
             private String seoSite; 
             private String siteLogo; 
             private String siteVersion; 
@@ -3951,6 +3969,8 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
                 this.partnerId = model.partnerId;
                 this.payTime = model.payTime;
                 this.previewUrl = model.previewUrl;
+                this.productEdition = model.productEdition;
+                this.productEditionRevision = model.productEditionRevision;
                 this.seoSite = model.seoSite;
                 this.siteLogo = model.siteLogo;
                 this.siteVersion = model.siteVersion;
@@ -4118,7 +4138,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The linked instance ID.</p>
+             * <p>The Lx instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>placeHolder</p>
@@ -4129,7 +4149,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The order placement time. The format is yyyy-MM-dd HH:mm:ss.</p>
+             * <p>The order placement time in the yyyy-MM-dd HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-17 10:30:00</p>
@@ -4191,6 +4211,28 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
              */
             public Builder previewUrl(String previewUrl) {
                 this.previewUrl = previewUrl;
+                return this;
+            }
+
+            /**
+             * <p>The current product edition. Valid values: YUNQI_NATIVE, WXZ_1_0.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>YUNQI_NATIVE</p>
+             */
+            public Builder productEdition(String productEdition) {
+                this.productEdition = productEdition;
+                return this;
+            }
+
+            /**
+             * <p>The concurrent revision number of the current product edition. The default value for existing instances is 0, which is used for edition switching.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
+             */
+            public Builder productEditionRevision(Long productEditionRevision) {
+                this.productEditionRevision = productEditionRevision;
                 return this;
             }
 
@@ -4895,7 +4937,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The linked instance ID.</p>
+             * <p>The Lx instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>placeHolder</p>
@@ -4906,7 +4948,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The order placement time. The format is yyyy-MM-dd HH:mm:ss.</p>
+             * <p>The order placement time in the yyyy-MM-dd HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-17 10:30:00</p>
@@ -5536,7 +5578,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the application is deleted.</p>
+             * <p>Indicates whether the instance is deleted.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -5558,7 +5600,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>placeHolder</p>
+             * <p>The business ID of the design specification for the associated instance.</p>
              * 
              * <strong>example:</strong>
              * <p>placeHolder</p>
@@ -5591,7 +5633,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time. The value is in ISO 8601 format and the time zone is UTC (Z).</p>
+             * <p>The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).</p>
              * 
              * <strong>example:</strong>
              * <p>2025-05-23T15:01:25.891Z</p>
@@ -5613,7 +5655,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The associated delivery order ID.</p>
+             * <p>The ID of the associated delivery order.</p>
              * 
              * <strong>example:</strong>
              * <p>placeHolder</p>
@@ -5731,7 +5773,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source. Valid value: MARKET_CLOUD_DREAM.</p>
+             * <p>The source type. Valid value: MARKET_CLOUD_DREAM.</p>
              * 
              * <strong>example:</strong>
              * <p>MARKET_CLOUD_DREAM</p>
@@ -5742,7 +5784,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time in ISO 8601 format in the UTC (Z) time zone.</p>
+             * <p>The start time in ISO 8601 format in the UTC time zone (Z).</p>
              * 
              * <strong>example:</strong>
              * <p>2025-07-22T02:23:00Z</p>
@@ -5764,7 +5806,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task status text.</p>
+             * <p>The text of the task status.</p>
              * 
              * <strong>example:</strong>
              * <p>SUCCESS</p>
@@ -6304,7 +6346,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The design order associated with the application.</p>
+             * <p>The design specification associated with the application.</p>
              */
             public Builder appDesignSpec(AppDesignSpec appDesignSpec) {
                 this.appDesignSpec = appDesignSpec;
@@ -6372,7 +6414,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the application is deleted.</p>
+             * <p>Indicates whether the instance is deleted.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -6394,7 +6436,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>placeHolder</p>
+             * <p>The design specification business ID of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>placeHolder</p>
@@ -6427,7 +6469,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time. The value is in ISO 8601 format and the time zone is UTC (Z).</p>
+             * <p>The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).</p>
              * 
              * <strong>example:</strong>
              * <p>2026-01-05T15:59:00Z</p>
@@ -6449,7 +6491,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The associated delivery order ID.</p>
+             * <p>The ID of the associated delivery order.</p>
              * 
              * <strong>example:</strong>
              * <p>placeHolder</p>
@@ -6507,7 +6549,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
              * <p>The application icon.</p>
              * 
              * <strong>example:</strong>
-             * <p><a href="https://yzm.zshud.com:34901/cloud-phone/%E5%85%BB%E7%94%9F_1763631730804.png">https://yzm.zshud.com:34901/cloud-phone/%E5%85%BB%E7%94%9F_1763631730804.png</a></p>
+             * <p><a href="https://yzm.zshud.com:34901/cloud-phone/wellness_1763631730804.png">https://yzm.zshud.com:34901/cloud-phone/wellness_1763631730804.png</a></p>
              */
             public Builder iconUrl(String iconUrl) {
                 this.iconUrl = iconUrl;
@@ -6583,7 +6625,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source. Valid value: MARKET_CLOUD_DREAM.</p>
+             * <p>The source type. Valid value: MARKET_CLOUD_DREAM.</p>
              * 
              * <strong>example:</strong>
              * <p>MARKET_CLOUD_DREAM</p>
@@ -6594,7 +6636,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time in ISO 8601 format in the UTC (Z) time zone.</p>
+             * <p>The start time in ISO 8601 format in the UTC time zone (Z).</p>
              * 
              * <strong>example:</strong>
              * <p>2023-03-24T10:10Z</p>
@@ -6616,7 +6658,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task status text.</p>
+             * <p>The text of the task status.</p>
              * 
              * <strong>example:</strong>
              * <p>FILE_DOWNLOAD_FAILED</p>

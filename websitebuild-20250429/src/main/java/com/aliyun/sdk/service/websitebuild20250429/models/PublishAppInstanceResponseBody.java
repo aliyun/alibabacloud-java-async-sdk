@@ -184,7 +184,7 @@ public class PublishAppInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The access denial information.</p>
+         * <p>The access denied details.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -206,7 +206,7 @@ public class PublishAppInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The app name.</p>
+         * <p>The application name.</p>
          * 
          * <strong>example:</strong>
          * <p>dewuApp</p>
@@ -228,7 +228,7 @@ public class PublishAppInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The dynamic message. This parameter is currently unused and can be ignored.</p>
+         * <p>The dynamic message. This parameter is not used and can be ignored.</p>
          * 
          * <strong>example:</strong>
          * <p>SYSTEM_ERROR</p>
@@ -552,7 +552,10 @@ public class PublishAppInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * ArtifactDigest.
+             * <p>The SHA-256 digest of the build artifact for this release. The value starts with sha256:.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
              */
             public Builder artifactDigest(String artifactDigest) {
                 this.artifactDigest = artifactDigest;
@@ -560,7 +563,10 @@ public class PublishAppInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * AuditId.
+             * <p>The audit order ID returned after WeChat accepts the submission for this candidate. This field is returned as a string.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123456789</p>
              */
             public Builder auditId(String auditId) {
                 this.auditId = auditId;
@@ -568,7 +574,10 @@ public class PublishAppInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * CandidateId.
+             * <p>The ID of the WeChat mini program candidate version bound to the publish order.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cand-123e4567-e89b-42d3-a456-426614174000</p>
              */
             public Builder candidateId(String candidateId) {
                 this.candidateId = candidateId;
@@ -576,7 +585,10 @@ public class PublishAppInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * CandidateStatus.
+             * <p>The current status of the candidate version. PENDING_CONFIRMATION indicates that the version is prepared and pending user confirmation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PENDING_CONFIRMATION</p>
              */
             public Builder candidateStatus(String candidateStatus) {
                 this.candidateStatus = candidateStatus;
@@ -584,7 +596,10 @@ public class PublishAppInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * CommitHash.
+             * <p>The Git commit hash used for this build.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0123456789abcdef0123456789abcdef01234567</p>
              */
             public Builder commitHash(String commitHash) {
                 this.commitHash = commitHash;
@@ -592,7 +607,10 @@ public class PublishAppInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * PlatformAppid.
+             * <p>The WeChat mini program AppID bound to this release.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>wx0000000000000000</p>
              */
             public Builder platformAppid(String platformAppid) {
                 this.platformAppid = platformAppid;
@@ -600,7 +618,10 @@ public class PublishAppInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * PluginDeclarationHash.
+             * <p>The plugin declaration fingerprint of this candidate, used to verify whether the declarations remain consistent upon confirmation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc</p>
              */
             public Builder pluginDeclarationHash(String pluginDeclarationHash) {
                 this.pluginDeclarationHash = pluginDeclarationHash;
@@ -608,7 +629,10 @@ public class PublishAppInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * PluginState.
+             * <p>The plugin declaration detection status of this artifact. NO_PLUGINS_CONFIRMED indicates that the detection is complete and no plugin declarations are found.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>NO_PLUGINS_CONFIRMED</p>
              */
             public Builder pluginState(String pluginState) {
                 this.pluginState = pluginState;
@@ -616,7 +640,10 @@ public class PublishAppInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * PrivacyDraftId.
+             * <p>The ID of the privacy statement draft associated with the current candidate.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>draft-123e4567-e89b-42d3-a456-426614174000</p>
              */
             public Builder privacyDraftId(String privacyDraftId) {
                 this.privacyDraftId = privacyDraftId;
@@ -624,7 +651,10 @@ public class PublishAppInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * PrivacyRevision.
+             * <p>The version check value of the current privacy statement, used to verify whether the corresponding privacy statement has changed upon confirmation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</p>
              */
             public Builder privacyRevision(String privacyRevision) {
                 this.privacyRevision = privacyRevision;
@@ -632,7 +662,10 @@ public class PublishAppInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * PublishEnv.
+             * <p>The publish environment. PREVIEW indicates the WeChat trial version, and PROD indicates the official release.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PROD</p>
              */
             public Builder publishEnv(String publishEnv) {
                 this.publishEnv = publishEnv;
@@ -640,7 +673,10 @@ public class PublishAppInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * PublishNumber.
+             * <p>The version number used for this publish task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>v1.0.0</p>
              */
             public Builder publishNumber(String publishNumber) {
                 this.publishNumber = publishNumber;
@@ -659,7 +695,10 @@ public class PublishAppInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * ReadbackStatus.
+             * <p>The readback status of the WeChat privacy statement. READY indicates that the readback is ready.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>READY</p>
              */
             public Builder readbackStatus(String readbackStatus) {
                 this.readbackStatus = readbackStatus;
@@ -667,7 +706,10 @@ public class PublishAppInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * SubmitIntentStatus.
+             * <p>The processing status of the submission intent. SUBMITTED indicates that WeChat has accepted the submission for review.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SUBMITTED</p>
              */
             public Builder submitIntentStatus(String submitIntentStatus) {
                 this.submitIntentStatus = submitIntentStatus;
@@ -675,7 +717,10 @@ public class PublishAppInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * UpdatedAt.
+             * <p>The last update time of the publish status, in UNIX timestamp format and measured in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1795363200000</p>
              */
             public Builder updatedAt(Long updatedAt) {
                 this.updatedAt = updatedAt;
@@ -683,7 +728,10 @@ public class PublishAppInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * UploadSequence.
+             * <p>The sequence number of uploads for the same WeChat mini program, used to verify the upload corresponding to this candidate.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder uploadSequence(Long uploadSequence) {
                 this.uploadSequence = uploadSequence;

@@ -171,7 +171,7 @@ public class AppOperationAddress extends TeaModel {
         } 
 
         /**
-         * <p>The action button list.</p>
+         * <p>The list of action buttons.</p>
          */
         public Builder actions(java.util.List<AppOperateAction> actions) {
             this.actions = actions;
@@ -212,7 +212,7 @@ public class AppOperationAddress extends TeaModel {
         }
 
         /**
-         * <p>The overview page action button list.</p>
+         * <p>The list of action buttons on the overview page.</p>
          */
         public Builder dashboardActions(java.util.List<AppOperateAction> dashboardActions) {
             this.dashboardActions = dashboardActions;

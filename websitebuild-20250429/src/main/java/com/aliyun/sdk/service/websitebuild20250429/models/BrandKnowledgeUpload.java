@@ -130,7 +130,7 @@ public class BrandKnowledgeUpload extends TeaModel {
         }
 
         /**
-         * <p>The expiration time of the temporary URL, specified as a UNIX timestamp in milliseconds.</p>
+         * <p>The expiration time of the temporary URL, in UNIX milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1795659000000</p>
@@ -141,7 +141,7 @@ public class BrandKnowledgeUpload extends TeaModel {
         }
 
         /**
-         * <p>The fields that must be submitted as-is during form upload.</p>
+         * <p>The fields to be submitted as-is during form upload.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;key&quot;:&quot;example/document.pdf&quot;}</p>
@@ -163,7 +163,7 @@ public class BrandKnowledgeUpload extends TeaModel {
         }
 
         /**
-         * <p>The HTTP method used for uploading the original document.</p>
+         * <p>The HTTP method used for uploading original documents.</p>
          * 
          * <strong>example:</strong>
          * <p>POST</p>
@@ -174,7 +174,7 @@ public class BrandKnowledgeUpload extends TeaModel {
         }
 
         /**
-         * <p>The temporary destination URL for uploading the original document.</p>
+         * <p>The temporary destination URL for uploading original documents.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/upload">https://example.com/upload</a></p>

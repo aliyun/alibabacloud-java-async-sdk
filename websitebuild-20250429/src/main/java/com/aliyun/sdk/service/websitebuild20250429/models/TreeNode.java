@@ -179,7 +179,7 @@ public class TreeNode extends TeaModel {
         }
 
         /**
-         * <p>The final step number.</p>
+         * <p>The final step ordinal number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -264,7 +264,7 @@ public class TreeNode extends TeaModel {
         }
 
         /**
-         * <p>The step number.</p>
+         * <p>The step ordinal number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

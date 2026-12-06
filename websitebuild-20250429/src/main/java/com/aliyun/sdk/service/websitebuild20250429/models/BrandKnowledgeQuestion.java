@@ -23,12 +23,16 @@ public class BrandKnowledgeQuestion extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("Purpose")
     private String purpose;
 
+    @com.aliyun.core.annotation.NameInMap("QuestionType")
+    private String questionType;
+
     @com.aliyun.core.annotation.NameInMap("Topic")
     private String topic;
 
     private BrandKnowledgeQuestion(Builder builder) {
         this.prompt = builder.prompt;
         this.purpose = builder.purpose;
+        this.questionType = builder.questionType;
         this.topic = builder.topic;
     }
 
@@ -59,6 +63,13 @@ public class BrandKnowledgeQuestion extends TeaModel {
     }
 
     /**
+     * @return questionType
+     */
+    public String getQuestionType() {
+        return this.questionType;
+    }
+
+    /**
      * @return topic
      */
     public String getTopic() {
@@ -68,6 +79,7 @@ public class BrandKnowledgeQuestion extends TeaModel {
     public static final class Builder {
         private String prompt; 
         private String purpose; 
+        private String questionType; 
         private String topic; 
 
         private Builder() {
@@ -76,11 +88,12 @@ public class BrandKnowledgeQuestion extends TeaModel {
         private Builder(BrandKnowledgeQuestion model) {
             this.prompt = model.prompt;
             this.purpose = model.purpose;
+            this.questionType = model.questionType;
             this.topic = model.topic;
         } 
 
         /**
-         * <p>The full prompt used for monitoring.</p>
+         * <p>The full question used for monitoring.</p>
          * 
          * <strong>example:</strong>
          * <p>How to select enterprise software?</p>
@@ -98,6 +111,17 @@ public class BrandKnowledgeQuestion extends TeaModel {
          */
         public Builder purpose(String purpose) {
             this.purpose = purpose;
+            return this;
+        }
+
+        /**
+         * <p>The optional GEO question type. This field is empty if it is not recorded in history.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>product_comparison</p>
+         */
+        public Builder questionType(String questionType) {
+            this.questionType = questionType;
             return this;
         }
 

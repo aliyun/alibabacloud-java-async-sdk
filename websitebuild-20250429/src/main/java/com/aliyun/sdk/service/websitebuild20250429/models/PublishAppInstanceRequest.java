@@ -292,7 +292,10 @@ public class PublishAppInstanceRequest extends Request {
         }
 
         /**
-         * ArtifactDigest.
+         * <p>The artifact digest confirmed by the customer.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
          */
         public Builder artifactDigest(String artifactDigest) {
             this.putQueryParameter("ArtifactDigest", artifactDigest);
@@ -313,7 +316,10 @@ public class PublishAppInstanceRequest extends Request {
         }
 
         /**
-         * CandidateId.
+         * <p>The candidate ID confirmed by the customer.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cand-123e4567-e89b-42d3-a456-426614174000</p>
          */
         public Builder candidateId(String candidateId) {
             this.putQueryParameter("CandidateId", candidateId);
@@ -346,7 +352,10 @@ public class PublishAppInstanceRequest extends Request {
         }
 
         /**
-         * Ext.
+         * <p>The extension parameters for audit material revision.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         public Builder ext(String ext) {
             this.putQueryParameter("Ext", ext);
@@ -355,7 +364,10 @@ public class PublishAppInstanceRequest extends Request {
         }
 
         /**
-         * IdempotencyKey.
+         * <p>The idempotency key for confirmation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123e4567-e89b-42d3-a456-426614174000</p>
          */
         public Builder idempotencyKey(String idempotencyKey) {
             this.putQueryParameter("IdempotencyKey", idempotencyKey);
@@ -376,7 +388,10 @@ public class PublishAppInstanceRequest extends Request {
         }
 
         /**
-         * PlatformAppid.
+         * <p>The AppID of the target mini program.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>wx0000000000000000</p>
          */
         public Builder platformAppid(String platformAppid) {
             this.putQueryParameter("PlatformAppid", platformAppid);
@@ -385,7 +400,10 @@ public class PublishAppInstanceRequest extends Request {
         }
 
         /**
-         * PluginDeclarationHash.
+         * <p>The plugin declaration hash confirmed by the customer.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc</p>
          */
         public Builder pluginDeclarationHash(String pluginDeclarationHash) {
             this.putQueryParameter("PluginDeclarationHash", pluginDeclarationHash);
@@ -394,7 +412,10 @@ public class PublishAppInstanceRequest extends Request {
         }
 
         /**
-         * PrivacyDraftId.
+         * <p>The privacy draft ID confirmed by the customer.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>draft-123e4567-e89b-42d3-a456-426614174000</p>
          */
         public Builder privacyDraftId(String privacyDraftId) {
             this.putQueryParameter("PrivacyDraftId", privacyDraftId);
@@ -403,7 +424,10 @@ public class PublishAppInstanceRequest extends Request {
         }
 
         /**
-         * PrivacyRevision.
+         * <p>The privacy statement revision confirmed by the customer.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</p>
          */
         public Builder privacyRevision(String privacyRevision) {
             this.putQueryParameter("PrivacyRevision", privacyRevision);
@@ -424,7 +448,10 @@ public class PublishAppInstanceRequest extends Request {
         }
 
         /**
-         * PublishOrderId.
+         * <p>The ID of the target publish order to confirm or cancel. It must be consistent when provided together with an action suffix.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10000001</p>
          */
         public Builder publishOrderId(Long publishOrderId) {
             this.putQueryParameter("PublishOrderId", publishOrderId);
@@ -433,7 +460,10 @@ public class PublishAppInstanceRequest extends Request {
         }
 
         /**
-         * UploadSequence.
+         * <p>The upload sequence confirmed by the customer.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder uploadSequence(Long uploadSequence) {
             this.putQueryParameter("UploadSequence", uploadSequence);

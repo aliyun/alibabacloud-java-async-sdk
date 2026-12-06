@@ -203,7 +203,9 @@ public class SetAppDomainCertificateRequest extends Request {
          * <p>The private key.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>-----BEGIN PRIVATE KEY-----
+         * MIIE...
+         * -----END PRIVATE KEY-----</p>
          */
         public Builder privateKey(String privateKey) {
             this.putQueryParameter("PrivateKey", privateKey);

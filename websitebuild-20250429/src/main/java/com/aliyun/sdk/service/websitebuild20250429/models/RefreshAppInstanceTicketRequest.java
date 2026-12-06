@@ -102,7 +102,7 @@ public class RefreshAppInstanceTicketRequest extends Request {
          * <p>The updated token information.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS****EyMzQ1Njc4OTo7PD0-P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5f</p>
          */
         public Builder token(String token) {
             this.putQueryParameter("Token", token);

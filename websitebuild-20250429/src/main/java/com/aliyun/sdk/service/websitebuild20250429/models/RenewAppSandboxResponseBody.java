@@ -345,9 +345,6 @@ public class RenewAppSandboxResponseBody extends TeaModel {
 
             /**
              * <p>The preview URLs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{}</p>
              */
             public Builder previewUrls(java.util.Map<String, String> previewUrls) {
                 this.previewUrls = previewUrls;

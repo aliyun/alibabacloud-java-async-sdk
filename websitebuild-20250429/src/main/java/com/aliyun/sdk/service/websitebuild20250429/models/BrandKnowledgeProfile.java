@@ -20,8 +20,14 @@ public class BrandKnowledgeProfile extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("Advantages")
     private String advantages;
 
+    @com.aliyun.core.annotation.NameInMap("Competitors")
+    private java.util.List<BrandKnowledgeCompetitor> competitors;
+
     @com.aliyun.core.annotation.NameInMap("Faqs")
     private java.util.List<BrandKnowledgeFaq> faqs;
+
+    @com.aliyun.core.annotation.NameInMap("IdentifierList")
+    private java.util.List<String> identifierList;
 
     @com.aliyun.core.annotation.NameInMap("Keywords")
     private java.util.List<String> keywords;
@@ -40,7 +46,9 @@ public class BrandKnowledgeProfile extends TeaModel {
 
     private BrandKnowledgeProfile(Builder builder) {
         this.advantages = builder.advantages;
+        this.competitors = builder.competitors;
         this.faqs = builder.faqs;
+        this.identifierList = builder.identifierList;
         this.keywords = builder.keywords;
         this.positioning = builder.positioning;
         this.products = builder.products;
@@ -68,10 +76,24 @@ public class BrandKnowledgeProfile extends TeaModel {
     }
 
     /**
+     * @return competitors
+     */
+    public java.util.List<BrandKnowledgeCompetitor> getCompetitors() {
+        return this.competitors;
+    }
+
+    /**
      * @return faqs
      */
     public java.util.List<BrandKnowledgeFaq> getFaqs() {
         return this.faqs;
+    }
+
+    /**
+     * @return identifierList
+     */
+    public java.util.List<String> getIdentifierList() {
+        return this.identifierList;
     }
 
     /**
@@ -111,7 +133,9 @@ public class BrandKnowledgeProfile extends TeaModel {
 
     public static final class Builder {
         private String advantages; 
+        private java.util.List<BrandKnowledgeCompetitor> competitors; 
         private java.util.List<BrandKnowledgeFaq> faqs; 
+        private java.util.List<String> identifierList; 
         private java.util.List<String> keywords; 
         private String positioning; 
         private String products; 
@@ -123,7 +147,9 @@ public class BrandKnowledgeProfile extends TeaModel {
 
         private Builder(BrandKnowledgeProfile model) {
             this.advantages = model.advantages;
+            this.competitors = model.competitors;
             this.faqs = model.faqs;
+            this.identifierList = model.identifierList;
             this.keywords = model.keywords;
             this.positioning = model.positioning;
             this.products = model.products;
@@ -132,7 +158,7 @@ public class BrandKnowledgeProfile extends TeaModel {
         } 
 
         /**
-         * <p>The differentiated brand advantages.</p>
+         * <p>The differentiating advantages of the brand.</p>
          * 
          * <strong>example:</strong>
          * <p>Implementation support based on business processes</p>
@@ -143,10 +169,26 @@ public class BrandKnowledgeProfile extends TeaModel {
         }
 
         /**
+         * <p>The confirmed competitors.</p>
+         */
+        public Builder competitors(java.util.List<BrandKnowledgeCompetitor> competitors) {
+            this.competitors = competitors;
+            return this;
+        }
+
+        /**
          * <p>The list of brand FAQs with answers.</p>
          */
         public Builder faqs(java.util.List<BrandKnowledgeFaq> faqs) {
             this.faqs = faqs;
+            return this;
+        }
+
+        /**
+         * <p>The confirmed brand aliases.</p>
+         */
+        public Builder identifierList(java.util.List<String> identifierList) {
+            this.identifierList = identifierList;
             return this;
         }
 
@@ -170,7 +212,7 @@ public class BrandKnowledgeProfile extends TeaModel {
         }
 
         /**
-         * <p>The core brand products and services.</p>
+         * <p>The core products and services of the brand.</p>
          * 
          * <strong>example:</strong>
          * <p>Enterprise collaboration software and implementation services</p>
@@ -181,7 +223,7 @@ public class BrandKnowledgeProfile extends TeaModel {
         }
 
         /**
-         * <p>The target customer base.</p>
+         * <p>The target audience of the brand.</p>
          * 
          * <strong>example:</strong>
          * <p>Operations teams of small and medium-sized enterprises</p>
