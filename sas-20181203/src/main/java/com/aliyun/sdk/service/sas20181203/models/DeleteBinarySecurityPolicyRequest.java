@@ -87,7 +87,8 @@ public class DeleteBinarySecurityPolicyRequest extends Request {
         } 
 
         /**
-         * <p>The name of the binary security policy.</p>
+         * <p>The name of the binary policy.</p>
+         * <p>This parameter is required. If this parameter is not specified, the service returns InvalidParam (HTTP 400) with the error message The parameter Name should not be empty.</p>
          * 
          * <strong>example:</strong>
          * <p>policy-auto-bfu7pm</p>
@@ -108,7 +109,7 @@ public class DeleteBinarySecurityPolicyRequest extends Request {
         }
 
         /**
-         * <p>The source IP address of the request.</p>
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>42.120.XXX.XXX</p>

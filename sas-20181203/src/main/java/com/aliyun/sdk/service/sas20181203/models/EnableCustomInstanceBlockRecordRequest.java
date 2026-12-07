@@ -103,7 +103,7 @@ public class EnableCustomInstanceBlockRecordRequest extends Request {
         } 
 
         /**
-         * <p>The IP address on the server for which to enable protection against brute-force attacks.</p>
+         * <p>The IP address for which to enable protection against brute-force attacks on the server.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,10 +116,10 @@ public class EnableCustomInstanceBlockRecordRequest extends Request {
         }
 
         /**
-         * <p>The direction of the IP address blocked by the interception policy for brute-force attacks on the server. Valid values:</p>
+         * <p>The direction of the IP address blocked by the blocking policy for brute-force attacks on the server. Valid values:</p>
          * <ul>
-         * <li><strong>in</strong>: inbound</li>
-         * <li><strong>out</strong>: outbound</li>
+         * <li><strong>in</strong>: Inbound.</li>
+         * <li><strong>out</strong>: Outbound.</li>
          * </ul>
          * 
          * <strong>example:</strong>

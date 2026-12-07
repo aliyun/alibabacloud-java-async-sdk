@@ -23,10 +23,12 @@ public class CreateOpaStrategyNewRequest extends Request {
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ClusterId")
+    @Deprecated
     private String clusterId;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ClusterName")
+    @Deprecated
     private String clusterName;
 
     @com.aliyun.core.annotation.Query
@@ -357,7 +359,7 @@ public class CreateOpaStrategyNewRequest extends Request {
          * <blockquote>
          * <p>You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to obtain this parameter.</p>
          * </blockquote>
-         * <p><notice>This parameter does not take effect when you create a policy.</p>
+         * <p><notice>This parameter does not take effect when you create a policy.</notice></p>
          * 
          * <strong>example:</strong>
          * <p>16</p>
@@ -1566,7 +1568,7 @@ public class CreateOpaStrategyNewRequest extends Request {
             /**
              * <p>The instance ID of the policy in the cluster.</p>
              * <blockquote>
-             * <p>Notice: This parameter is not required when you create a policy.</p>
+             * <p>Notice: This parameter is not required during creation.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1609,7 +1611,7 @@ public class CreateOpaStrategyNewRequest extends Request {
             /**
              * <p>The list of namespaces.</p>
              * <blockquote>
-             * <p>Notice: This parameter takes effect only when AllNamespace is set to 0.</p>
+             * <p>Notice: This parameter takes effect only when AllNamespace is set to 0.</notice></p>
              * </blockquote>
              */
             public Builder namespaceList(java.util.List<String> namespaceList) {

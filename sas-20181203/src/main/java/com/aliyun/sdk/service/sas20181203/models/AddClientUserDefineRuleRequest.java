@@ -69,6 +69,7 @@ public class AddClientUserDefineRuleRequest extends Request {
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Port")
+    @Deprecated
     private Integer port;
 
     @com.aliyun.core.annotation.Query
@@ -316,8 +317,8 @@ public class AddClientUserDefineRuleRequest extends Request {
         /**
          * <p>The action type. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Add to allowlist</li>
-         * <li><strong>1</strong>: Add to blocklist</li>
+         * <li><strong>0</strong>: allowlist</li>
+         * <li><strong>1</strong>: blocklist</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -343,7 +344,7 @@ public class AddClientUserDefineRuleRequest extends Request {
         }
 
         /**
-         * <p>The traffic direction for standard IP rules (when Type is set to 9). A value of in indicates inbound traffic, and a value of out indicates outbound traffic.</p>
+         * <p>The traffic direction for common IP rules (Type is 9). in indicates inbound traffic, and out indicates outbound traffic.</p>
          * 
          * <strong>example:</strong>
          * <p>out</p>
@@ -416,7 +417,7 @@ public class AddClientUserDefineRuleRequest extends Request {
         }
 
         /**
-         * <p>The new file path for the renamed file.</p>
+         * <p>The new file path for file renaming.</p>
          * 
          * <strong>example:</strong>
          * <p>/etc/pam****</p>
@@ -456,7 +457,7 @@ public class AddClientUserDefineRuleRequest extends Request {
          * <ul>
          * <li><strong>windows</strong>: Windows</li>
          * <li><strong>linux</strong>: Linux</li>
-         * <li><strong>all</strong>: All</li>
+         * <li><strong>all</strong>: all</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -469,7 +470,7 @@ public class AddClientUserDefineRuleRequest extends Request {
         }
 
         /**
-         * <p>The port number. <strong>[Deprecated]</strong></p>
+         * <p>The port number. This parameter is deprecated.</p>
          * 
          * <strong>example:</strong>
          * <p>22</p>
@@ -529,10 +530,10 @@ public class AddClientUserDefineRuleRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether machines are automatically added to the rule. Default value: add. Valid values:</p>
+         * <p>Specifies whether to automatically add the machine to the rule. Default value: add. Valid values:</p>
          * <ul>
-         * <li><strong>add</strong>: Added by default.</li>
-         * <li><strong>del</strong>: Not added by default.</li>
+         * <li><strong>add</strong>: add by default</li>
+         * <li><strong>del</strong>: do not add by default</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -547,16 +548,16 @@ public class AddClientUserDefineRuleRequest extends Request {
         /**
          * <p>The rule type. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Process hash</li>
-         * <li><strong>2</strong>: Command line</li>
-         * <li><strong>3</strong>: Process network</li>
-         * <li><strong>4</strong>: File read and write</li>
-         * <li><strong>5</strong>: Registry operation</li>
-         * <li><strong>6</strong>: Dynamic-link library loading</li>
-         * <li><strong>7</strong>: File renaming</li>
-         * <li><strong>8</strong>: Network domain name</li>
-         * <li><strong>9</strong>: Network IP address</li>
-         * <li><strong>10</strong>: File path</li>
+         * <li><strong>1</strong>: process hash</li>
+         * <li><strong>2</strong>: command line</li>
+         * <li><strong>3</strong>: process network</li>
+         * <li><strong>4</strong>: file read and write</li>
+         * <li><strong>5</strong>: registry operation</li>
+         * <li><strong>6</strong>: dynamic-link library loading</li>
+         * <li><strong>7</strong>: file renaming</li>
+         * <li><strong>8</strong>: network domain name</li>
+         * <li><strong>9</strong>: network IP address</li>
+         * <li><strong>10</strong>: file path</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

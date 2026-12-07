@@ -389,10 +389,8 @@ public class GenerateK8sAccessInfoResponseBody extends TeaModel {
             /**
              * <p>The CPU architecture, which can be the ARM architecture or the x86 architecture. Examples:</p>
              * <ul>
-             * <li><p>arm64</p>
-             * </li>
-             * <li><p>x86</p>
-             * </li>
+             * <li>arm64</li>
+             * <li>x86</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -452,7 +450,7 @@ public class GenerateK8sAccessInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The installation key for the server.</p>
+             * <p>The key used for server installation.</p>
              * 
              * <strong>example:</strong>
              * <p>BC66185***</p>

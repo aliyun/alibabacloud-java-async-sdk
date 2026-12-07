@@ -106,7 +106,7 @@ public class DeleteHoneypotNodeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The result code. A value of <strong>200</strong> indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.</p>
+         * <p>The result code. A value of <strong>200</strong> indicates success, and any other value indicates failure. You can use this field to identify the cause of the failure.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -128,7 +128,7 @@ public class DeleteHoneypotNodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message.</p>
+         * <p>The message returned for the request.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -150,10 +150,10 @@ public class DeleteHoneypotNodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call is successful. Valid values:</p>
+         * <p>Indicates whether the call was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The call is successful.</li>
-         * <li><strong>false</strong>: The call failed.</li>
+         * <li><strong>true</strong>: successful</li>
+         * <li><strong>false</strong>: failed</li>
          * </ul>
          * 
          * <strong>example:</strong>

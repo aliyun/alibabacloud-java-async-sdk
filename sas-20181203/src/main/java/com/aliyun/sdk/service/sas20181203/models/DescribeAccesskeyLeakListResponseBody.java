@@ -27,6 +27,7 @@ public class DescribeAccesskeyLeakListResponseBody extends TeaModel {
     private Integer currentPage;
 
     @com.aliyun.core.annotation.NameInMap("GmtLast")
+    @Deprecated
     private Long gmtLast;
 
     @com.aliyun.core.annotation.NameInMap("PageSize")
@@ -132,7 +133,7 @@ public class DescribeAccesskeyLeakListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of AccessKey leak details.</p>
+         * <p>The list of detailed AccessKey leak information.</p>
          */
         public Builder accessKeyLeakList(java.util.List<AccessKeyLeakList> accessKeyLeakList) {
             this.accessKeyLeakList = accessKeyLeakList;
@@ -151,7 +152,7 @@ public class DescribeAccesskeyLeakListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the current page during paging in a paged query.</p>
+         * <p>The page number of the current page in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -173,7 +174,7 @@ public class DescribeAccesskeyLeakListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries returned on each page during paging in a paged query.</p>
+         * <p>The maximum number of entries returned on each page in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -195,7 +196,7 @@ public class DescribeAccesskeyLeakListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of AccessKey leak records returned.</p>
+         * <p>The total number of queried AccessKey leak records.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -406,7 +407,7 @@ public class DescribeAccesskeyLeakListResponseBody extends TeaModel {
              * <p>The platform where the asset resides. The value is fixed as <strong>cloud platform</strong>.</p>
              * 
              * <strong>example:</strong>
-             * <p>cloud platform</p>
+             * <p>Cloud platform</p>
              */
             public Builder asset(String asset) {
                 this.asset = asset;
@@ -414,7 +415,7 @@ public class DescribeAccesskeyLeakListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the AccessKey leak record was processed.</p>
+             * <p>The time when the AccessKey leak information was processed.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-12-03 21:23:38</p>
@@ -425,7 +426,7 @@ public class DescribeAccesskeyLeakListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The processing method for the AccessKey leak record. Valid values:</p>
+             * <p>The processing method for the AccessKey leak information. Valid values:</p>
              * <ul>
              * <li><strong>pending</strong>: Unprocessed.</li>
              * <li><strong>manual</strong>: Manually processed.</li>
@@ -442,7 +443,7 @@ public class DescribeAccesskeyLeakListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the AccessKey leak was first discovered. The value is a timestamp in milliseconds.</p>
+             * <p>The time when the AccessKey leak was first discovered. This parameter is a timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1612357897000</p>
@@ -479,7 +480,7 @@ public class DescribeAccesskeyLeakListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the leak information. The value is fixed as <strong>AccessKey</strong>.</p>
+             * <p>The type of the leaked information. The value is fixed as <strong>AccessKey</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>AccessKey</p>

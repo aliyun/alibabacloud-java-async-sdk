@@ -75,8 +75,8 @@ public class DescribeVulNumStatisticsRequest extends Request {
         /**
          * <p>The source of the request.</p>
          * <ul>
-         * <li>When querying data related to Security Center, set this parameter to <strong>sas</strong>.</li>
-         * <li>When querying data related to Server Guard, you do not need to specify this parameter.</li>
+         * <li>To query data related to Security Center, set this parameter to <strong>sas</strong>.</li>
+         * <li>To query data related to Server Guard, you do not need to specify this parameter.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -89,7 +89,7 @@ public class DescribeVulNumStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.</p>
+         * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
          * <blockquote>
          * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
          * </blockquote>

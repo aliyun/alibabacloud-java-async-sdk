@@ -19,14 +19,17 @@ import com.aliyun.sdk.gateway.pop.models.*;
 public class GenerateK8sAccessInfoRequest extends Request {
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("AliyunYundunGatewayApiName")
+    @Deprecated
     private String aliyunYundunGatewayApiName;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("AliyunYundunGatewayPopName")
+    @Deprecated
     private String aliyunYundunGatewayPopName;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("AliyunYundunGatewayProjectName")
+    @Deprecated
     private String aliyunYundunGatewayProjectName;
 
     @com.aliyun.core.annotation.Query
@@ -314,7 +317,7 @@ public class GenerateK8sAccessInfoRequest extends Request {
         }
 
         /**
-         * <p>The multi-cloud cluster ID generated synchronously by the server. This parameter is optional. If provided, the cluster must belong to the current trusted tenant and remain valid.</p>
+         * <p>The multi-cloud cluster ID generated and synchronized by the server. This parameter is optional. If provided, the cluster must belong to the current trusted tenant and remain valid.</p>
          * 
          * <strong>example:</strong>
          * <p>cf3824769c85441b4bf3****</p>
@@ -384,7 +387,7 @@ public class GenerateK8sAccessInfoRequest extends Request {
         }
 
         /**
-         * <p>The new multi-cloud policy cloud-k8s-install-v2. If omitted, the historical behavior is retained.</p>
+         * <p>The new multi-cloud policy cloud-k8s-install-v2. If this parameter is omitted, the historical behavior is retained.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud-k8s-install-v2</p>

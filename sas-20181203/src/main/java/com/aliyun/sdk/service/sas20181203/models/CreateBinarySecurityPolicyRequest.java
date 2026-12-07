@@ -145,7 +145,7 @@ public class CreateBinarySecurityPolicyRequest extends Request {
         } 
 
         /**
-         * <p>The information about the cluster.</p>
+         * <p>The cluster information.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -158,7 +158,7 @@ public class CreateBinarySecurityPolicyRequest extends Request {
         }
 
         /**
-         * <p>The name of the policy.</p>
+         * <p>The policy name.</p>
          * 
          * <strong>example:</strong>
          * <p>mv-test</p>
@@ -170,10 +170,10 @@ public class CreateBinarySecurityPolicyRequest extends Request {
         }
 
         /**
-         * <p>The content of the policy. Specify a value in the JSON format. You can specify the following keys:</p>
+         * <p>The policy content in JSON format. Valid keys:</p>
          * <ul>
-         * <li><strong>policyMode</strong>: the type of the policy. Default value: requireAttestor.</li>
-         * <li><strong>requiredAttestors</strong>: the required witnesses.</li>
+         * <li><strong>policyMode</strong>: the policy type. Default value: requireAttestor.</li>
+         * <li><strong>requiredAttestors</strong>: the required attestors.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -187,7 +187,10 @@ public class CreateBinarySecurityPolicyRequest extends Request {
         }
 
         /**
-         * <p>The description.</p>
+         * <p>The remark.</p>
+         * <blockquote>
+         * <p>Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message The parameter Remark should not be empty.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>remark test</p>
@@ -220,14 +223,14 @@ public class CreateBinarySecurityPolicyRequest extends Request {
         }
 
         /**
-         * <p>The status of the policy. Valid values:</p>
+         * <p>The policy status. Valid values:</p>
          * <ul>
-         * <li><strong>enable</strong></li>
-         * <li><strong>disable</strong></li>
+         * <li><strong>enabled</strong>: Enables the policy.</li>
+         * <li><strong>disabled</strong>: Disables the policy.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>enable</p>
+         * <p>enabled</p>
          */
         public Builder status(String status) {
             this.putQueryParameter("Status", status);

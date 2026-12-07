@@ -23,10 +23,12 @@ public class UpdateOpaStrategyNewRequest extends Request {
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ClusterId")
+    @Deprecated
     private String clusterId;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ClusterName")
+    @Deprecated
     private String clusterName;
 
     @com.aliyun.core.annotation.Query
@@ -241,7 +243,7 @@ public class UpdateOpaStrategyNewRequest extends Request {
         } 
 
         /**
-         * <p>The alert content details included in the policy.</p>
+         * <p>The details of the alert content included in the policy.</p>
          */
         public Builder alarmDetail(AlarmDetail alarmDetail) {
             String alarmDetailShrink = shrink(alarmDetail, "AlarmDetail", "json");
@@ -253,7 +255,7 @@ public class UpdateOpaStrategyNewRequest extends Request {
         /**
          * <p>The cluster ID.</p>
          * <blockquote>
-         * <p>Notice: This parameter is deprecated. Use the Scopes parameter to specify the scope of clusters to which the policy applies..</p>
+         * <p>Notice: This parameter is deprecated. Use the Scopes parameter to specify the clusters to which the policy applies.</notice></p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -268,7 +270,7 @@ public class UpdateOpaStrategyNewRequest extends Request {
         /**
          * <p>The cluster name.</p>
          * <blockquote>
-         * <p>Notice: This parameter is deprecated..</p>
+         * <p>Notice: This parameter is deprecated.</notice></p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -311,7 +313,7 @@ public class UpdateOpaStrategyNewRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the policy supports Internet malicious images. Valid values:</p>
+         * <p>Specifies whether the policy supports malicious images from the Internet. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: Supported.</li>
          * <li><strong>false</strong>: Not supported.</li>
@@ -327,7 +329,7 @@ public class UpdateOpaStrategyNewRequest extends Request {
         }
 
         /**
-         * <p>The action to take when the policy is hit. Valid values:</p>
+         * <p>The action to perform when the policy is triggered. Valid values:</p>
          * <ul>
          * <li><strong>1</strong>: Alert.</li>
          * <li><strong>2</strong>: Block.</li>
@@ -344,7 +346,7 @@ public class UpdateOpaStrategyNewRequest extends Request {
         }
 
         /**
-         * <p>The scope of the policy.</p>
+         * <p>The scope.</p>
          */
         public Builder scopes(java.util.List<Scopes> scopes) {
             this.putQueryParameter("Scopes", scopes);
@@ -355,7 +357,7 @@ public class UpdateOpaStrategyNewRequest extends Request {
         /**
          * <p>The policy ID.</p>
          * <blockquote>
-         * <p>Call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to query this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -382,7 +384,7 @@ public class UpdateOpaStrategyNewRequest extends Request {
         /**
          * <p>The policy template ID.</p>
          * <blockquote>
-         * <p>Call the <a href="https://help.aliyun.com/document_detail/2539952.html">GetOpaStrategyTemplateSummary</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/2539952.html">GetOpaStrategyTemplateSummary</a> operation to query this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -479,9 +481,9 @@ public class UpdateOpaStrategyNewRequest extends Request {
             } 
 
             /**
-             * <p>The baseline check item ID.</p>
+             * <p>The ID of the baseline check item.</p>
              * <blockquote>
-             * <p>Call the <a href="https://help.aliyun.com/document_detail/2539883.html">GetOpaClusterBaseLineList</a> operation to query this value.</p>
+             * <p>You can call the <a href="https://help.aliyun.com/document_detail/2539883.html">GetOpaClusterBaseLineList</a> operation to query this value.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -493,9 +495,9 @@ public class UpdateOpaStrategyNewRequest extends Request {
             }
 
             /**
-             * <p>The baseline check item name.</p>
+             * <p>The name of the baseline check item.</p>
              * <blockquote>
-             * <p>Call the <a href="https://help.aliyun.com/document_detail/2539883.html">GetOpaClusterBaseLineList</a> operation to query this value.</p>
+             * <p>You can call the <a href="https://help.aliyun.com/document_detail/2539883.html">GetOpaClusterBaseLineList</a> operation to query this value.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -641,9 +643,9 @@ public class UpdateOpaStrategyNewRequest extends Request {
             } 
 
             /**
-             * <p>The risky image build command type ID.</p>
+             * <p>The ID of the risky image build command type.</p>
              * <blockquote>
-             * <p>Call the <a href="~~ListImageBuildRiskItem~~">ListImageBuildRiskItem</a> operation to query this value.</p>
+             * <p>You can call the <a href="~~ListImageBuildRiskItem~~">ListImageBuildRiskItem</a> operation to query this value.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -655,9 +657,9 @@ public class UpdateOpaStrategyNewRequest extends Request {
             }
 
             /**
-             * <p>The risky image build command type name.</p>
+             * <p>The name of the risky image build command type.</p>
              * <blockquote>
-             * <p>Call the <a href="~~ListImageBuildRiskItem~~">ListImageBuildRiskItem</a> operation to query this value.</p>
+             * <p>You can call the <a href="~~ListImageBuildRiskItem~~">ListImageBuildRiskItem</a> operation to query this value.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -803,9 +805,9 @@ public class UpdateOpaStrategyNewRequest extends Request {
             } 
 
             /**
-             * <p>The malicious sample ID.</p>
+             * <p>The ID of the malicious sample.</p>
              * <blockquote>
-             * <p>Call the <a href="~~DescribeMatchedMaliciousNames~~">DescribeMatchedMaliciousNames</a> operation to query this value.</p>
+             * <p>You can call the <a href="~~DescribeMatchedMaliciousNames~~">DescribeMatchedMaliciousNames</a> operation to query this value.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -817,9 +819,9 @@ public class UpdateOpaStrategyNewRequest extends Request {
             }
 
             /**
-             * <p>The malicious sample name.</p>
+             * <p>The name of the malicious sample.</p>
              * <blockquote>
-             * <p>Call the <a href="~~DescribeMatchedMaliciousNames~~">DescribeMatchedMaliciousNames</a> operation to query this value.</p>
+             * <p>You can call the <a href="~~DescribeMatchedMaliciousNames~~">DescribeMatchedMaliciousNames</a> operation to query this value.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -890,7 +892,7 @@ public class UpdateOpaStrategyNewRequest extends Request {
             } 
 
             /**
-             * <p>The malicious sample list.</p>
+             * <p>The list of malicious samples.</p>
              */
             public Builder item(java.util.List<MaliciousFileItem> item) {
                 this.item = item;
@@ -965,9 +967,9 @@ public class UpdateOpaStrategyNewRequest extends Request {
             } 
 
             /**
-             * <p>The sensitive file type ID.</p>
+             * <p>The ID of the sensitive file type.</p>
              * <blockquote>
-             * <p>Call the <a href="~~GetSensitiveDefineRuleConfig~~">GetSensitiveDefineRuleConfig</a> operation to query this value.</p>
+             * <p>You can call the <a href="~~GetSensitiveDefineRuleConfig~~">GetSensitiveDefineRuleConfig</a> operation to query this value.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -979,9 +981,9 @@ public class UpdateOpaStrategyNewRequest extends Request {
             }
 
             /**
-             * <p>The sensitive file type name.</p>
+             * <p>The name of the sensitive file type.</p>
              * <blockquote>
-             * <p>Call the <a href="~~GetSensitiveDefineRuleConfig~~">GetSensitiveDefineRuleConfig</a> operation to query this value.</p>
+             * <p>You can call the <a href="~~GetSensitiveDefineRuleConfig~~">GetSensitiveDefineRuleConfig</a> operation to query this value.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1129,7 +1131,7 @@ public class UpdateOpaStrategyNewRequest extends Request {
             /**
              * <p>The vulnerability ID.</p>
              * <blockquote>
-             * <p>Call the <a href="https://help.aliyun.com/document_detail/471928.html">DescribeVulListPage</a> operation to query this value.</p>
+             * <p>You can call the <a href="https://help.aliyun.com/document_detail/471928.html">DescribeVulListPage</a> operation to query this value.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1143,7 +1145,7 @@ public class UpdateOpaStrategyNewRequest extends Request {
             /**
              * <p>The vulnerability name.</p>
              * <blockquote>
-             * <p>Call the <a href="https://help.aliyun.com/document_detail/471928.html">DescribeVulListPage</a> operation to query this value.</p>
+             * <p>You can call the <a href="https://help.aliyun.com/document_detail/471928.html">DescribeVulListPage</a> operation to query this value.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1214,10 +1216,10 @@ public class UpdateOpaStrategyNewRequest extends Request {
             } 
 
             /**
-             * <p>The vulnerability type ID. Valid values:</p>
+             * <p>The ID of the vulnerability type. Valid values:</p>
              * <ul>
              * <li><strong>cve</strong>: system vulnerability</li>
-             * <li><strong>app</strong>: application vulnerability.</li>
+             * <li><strong>app</strong>: application vulnerability</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1229,14 +1231,14 @@ public class UpdateOpaStrategyNewRequest extends Request {
             }
 
             /**
-             * <p>The vulnerability type name. Valid values:</p>
+             * <p>The name of the vulnerability type. Valid values:</p>
              * <ul>
-             * <li><strong>system vulnerability</strong></li>
-             * <li><strong>application vulnerability</strong></li>
+             * <li><strong>System vulnerability</strong></li>
+             * <li><strong>Application vulnerability</strong></li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>系统漏洞</p>
+             * <p>System vulnerability</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -1316,7 +1318,7 @@ public class UpdateOpaStrategyNewRequest extends Request {
             } 
 
             /**
-             * <p>The vulnerability list.</p>
+             * <p>The list of vulnerabilities.</p>
              */
             public Builder item(java.util.List<VulItem> item) {
                 this.item = item;
@@ -1446,7 +1448,7 @@ public class UpdateOpaStrategyNewRequest extends Request {
             }
 
             /**
-             * <p>The risky image build command information.</p>
+             * <p>The information about risky image build commands.</p>
              */
             public Builder buildRisk(BuildRisk buildRisk) {
                 this.buildRisk = buildRisk;
@@ -1470,7 +1472,7 @@ public class UpdateOpaStrategyNewRequest extends Request {
             }
 
             /**
-             * <p>The vulnerability item information.</p>
+             * <p>The vulnerability information.</p>
              */
             public Builder vul(Vul vul) {
                 this.vul = vul;
@@ -1563,9 +1565,9 @@ public class UpdateOpaStrategyNewRequest extends Request {
             } 
 
             /**
-             * <p>The policy instance ID in the cluster.</p>
+             * <p>The instance ID of the policy in the cluster.</p>
              * <blockquote>
-             * <p>Call the <a href="~~GetOpaStrategyDetailNew~~">GetOpaStrategyDetailNew</a> operation to obtain this parameter.</p>
+             * <p>You can invoke the <a href="~~GetOpaStrategyDetailNew~~">GetOpaStrategyDetailNew</a> operation to obtain this parameter.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1579,8 +1581,8 @@ public class UpdateOpaStrategyNewRequest extends Request {
             /**
              * <p>Specifies whether all namespaces are included. Valid values:</p>
              * <ul>
-             * <li><strong>0</strong>: No.</li>
-             * <li><strong>1</strong>: Yes.</li>
+             * <li><strong>0</strong>: no</li>
+             * <li><strong>1</strong>: yes</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1594,7 +1596,7 @@ public class UpdateOpaStrategyNewRequest extends Request {
             /**
              * <p>The ID of the container cluster.</p>
              * <blockquote>
-             * <p>Call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
+             * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1608,7 +1610,7 @@ public class UpdateOpaStrategyNewRequest extends Request {
             /**
              * <p>The list of namespaces.</p>
              * <blockquote>
-             * <p>Notice: This parameter takes effect only when AllNamespace is set to 0..</p>
+             * <p>Notice: This parameter is valid only when AllNamespace is set to 0.</notice></p>
              * </blockquote>
              */
             public Builder namespaceList(java.util.List<String> namespaceList) {

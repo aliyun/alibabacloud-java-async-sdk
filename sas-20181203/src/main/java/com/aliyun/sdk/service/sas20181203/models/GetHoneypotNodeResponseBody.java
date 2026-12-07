@@ -119,7 +119,7 @@ public class GetHoneypotNodeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The result code. A value of <strong>200</strong> indicates success. Other values indicate failure. You can use this field to identify the cause of the failure.</p>
+         * <p>The result code. A value of <strong>200</strong> indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -171,10 +171,10 @@ public class GetHoneypotNodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request was successful.</li>
-         * <li><strong>false</strong>: The request failed.</li>
+         * <li><strong>true</strong>: The request is successful.</li>
+         * <li><strong>false</strong>: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -387,7 +387,7 @@ public class GetHoneypotNodeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the honeypot is allowed to access the Internet. Valid values:</p>
+             * <p>Specifies whether the honeypot is allowed to access the Internet. Valid values:</p>
              * <ul>
              * <li><strong>true</strong>: Allowed.</li>
              * <li><strong>false</strong>: Not allowed.</li>
@@ -402,7 +402,7 @@ public class GetHoneypotNodeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the node was created. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The creation time. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-12-02 17:13:43</p>
@@ -511,11 +511,11 @@ public class GetHoneypotNodeResponseBody extends TeaModel {
             /**
              * <p>The status of the management node. Valid values:</p>
              * <ul>
-             * <li><strong>0</strong>: Preparing.</li>
-             * <li><strong>1</strong>: Running.</li>
-             * <li><strong>2</strong>: Abnormal.</li>
-             * <li><strong>4</strong>: Starting.</li>
-             * <li><strong>5</strong>: Upgrading.</li>
+             * <li><strong>0</strong>: Preparing</li>
+             * <li><strong>1</strong>: Running normally</li>
+             * <li><strong>2</strong>: Abnormal</li>
+             * <li><strong>4</strong>: Starting</li>
+             * <li><strong>5</strong>: Upgrading</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -527,7 +527,7 @@ public class GetHoneypotNodeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the node can be upgraded to a major version. Valid values:</p>
+             * <p>Specifies whether the node can be upgraded to a major version. Valid values:</p>
              * <ul>
              * <li><strong>true</strong>: The node can be upgraded.</li>
              * <li><strong>false</strong>: The node cannot be upgraded.</li>

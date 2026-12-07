@@ -129,7 +129,7 @@ public class DescribeAntiBruteForceRulesRequest extends Request {
         } 
 
         /**
-         * <p>The page number of the page to return. Default value: <strong>1</strong>, which indicates the first page.</p>
+         * <p>Specifies the number of the page to return. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -141,7 +141,7 @@ public class DescribeAntiBruteForceRulesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the brute-force attacks prevention rule.</p>
+         * <p>The ID of the rule against brute-force attacks.</p>
          * <blockquote>
          * <p>You can invoke the <a href="~~DescribeAntiBruteForceRules~~">DescribeAntiBruteForceRules</a> operation to obtain this parameter.</p>
          * </blockquote>
@@ -156,7 +156,7 @@ public class DescribeAntiBruteForceRulesRequest extends Request {
         }
 
         /**
-         * <p>The name of the brute-force attacks prevention rule.</p>
+         * <p>The name of the rule against brute-force attacks.</p>
          * 
          * <strong>example:</strong>
          * <p>testName</p>
@@ -168,7 +168,7 @@ public class DescribeAntiBruteForceRulesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page in a paged query. This parameter is used for paging.</p>
+         * <p>The maximum number of entries to display per page during paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

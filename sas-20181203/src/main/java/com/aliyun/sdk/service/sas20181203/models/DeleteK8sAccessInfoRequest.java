@@ -19,14 +19,17 @@ import com.aliyun.sdk.gateway.pop.models.*;
 public class DeleteK8sAccessInfoRequest extends Request {
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("AliyunYundunGatewayApiName")
+    @Deprecated
     private String aliyunYundunGatewayApiName;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("AliyunYundunGatewayPopName")
+    @Deprecated
     private String aliyunYundunGatewayPopName;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("AliyunYundunGatewayProjectName")
+    @Deprecated
     private String aliyunYundunGatewayProjectName;
 
     @com.aliyun.core.annotation.Query
@@ -152,7 +155,7 @@ public class DeleteK8sAccessInfoRequest extends Request {
         }
 
         /**
-         * <p>The cluster ID. To delete multi-cloud installation information, you must specify both the ClusterId and Id parameters. If you omit this parameter, the legacy self-managed path is retained.</p>
+         * <p>The cluster ID. To delete a multi-cloud installation, you must provide both the folder ClusterId and the record Id. If this parameter is omitted, the legacy self-managed path is retained.</p>
          * 
          * <strong>example:</strong>
          * <p>cf3824769c85441b4bf3****</p>

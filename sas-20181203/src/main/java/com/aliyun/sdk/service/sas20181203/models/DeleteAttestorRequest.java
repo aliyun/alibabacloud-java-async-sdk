@@ -87,7 +87,7 @@ public class DeleteAttestorRequest extends Request {
         } 
 
         /**
-         * <p>The name of the attestor.</p>
+         * <p>The name of the attester. This parameter is required. If you do not specify this parameter, the service returns InvalidParam (HTTP 400), and the fault message is &quot;The parameter Name should not be empty.&quot;</p>
          * 
          * <strong>example:</strong>
          * <p>attestor</p>
@@ -108,7 +108,7 @@ public class DeleteAttestorRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the access source.</p>
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>221.214.XXX.XX</p>

@@ -19,14 +19,17 @@ import com.aliyun.sdk.gateway.pop.models.*;
 public class ListK8sAccessInfoRequest extends Request {
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("AliyunYundunGatewayApiName")
+    @Deprecated
     private String aliyunYundunGatewayApiName;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("AliyunYundunGatewayPopName")
+    @Deprecated
     private String aliyunYundunGatewayPopName;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("AliyunYundunGatewayProjectName")
+    @Deprecated
     private String aliyunYundunGatewayProjectName;
 
     @com.aliyun.core.annotation.Query
@@ -151,7 +154,7 @@ public class ListK8sAccessInfoRequest extends Request {
         }
 
         /**
-         * <p>Optional. If you specify this parameter, the system queries only the independent installation records for the current multi-cloud lifecycle under the trusted tenant.</p>
+         * <p>Optional. If you specify this parameter, only the standalone installation records for the current multi-cloud lifecycle under the trusted tenant are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>cf3824769c85441b4bf3****</p>
@@ -163,7 +166,7 @@ public class ListK8sAccessInfoRequest extends Request {
         }
 
         /**
-         * <p>The language type of the request and response messages. Valid values:</p>
+         * <p>The language of the request and response messages. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese.</li>
          * <li><strong>en</strong>: English.</li>

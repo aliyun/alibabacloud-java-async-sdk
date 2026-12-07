@@ -38,6 +38,10 @@ public class DescribeCheckWarningDetailRequest extends Request {
     private Long resourceDirectoryAccountId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Source")
+    private String source;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -52,6 +56,7 @@ public class DescribeCheckWarningDetailRequest extends Request {
         this.containerName = builder.containerName;
         this.lang = builder.lang;
         this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
+        this.source = builder.source;
         this.sourceIp = builder.sourceIp;
         this.uuid = builder.uuid;
     }
@@ -105,6 +110,13 @@ public class DescribeCheckWarningDetailRequest extends Request {
     }
 
     /**
+     * @return source
+     */
+    public String getSource() {
+        return this.source;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -124,6 +136,7 @@ public class DescribeCheckWarningDetailRequest extends Request {
         private String containerName; 
         private String lang; 
         private Long resourceDirectoryAccountId; 
+        private String source; 
         private String sourceIp; 
         private String uuid; 
 
@@ -138,6 +151,7 @@ public class DescribeCheckWarningDetailRequest extends Request {
             this.containerName = request.containerName;
             this.lang = request.lang;
             this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
+            this.source = request.source;
             this.sourceIp = request.sourceIp;
             this.uuid = request.uuid;
         } 
@@ -145,7 +159,7 @@ public class DescribeCheckWarningDetailRequest extends Request {
         /**
          * <p>The ID of the check item.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~ListCheckItemWarningSummary~~">ListCheckItemWarningSummary</a> operation to obtain the check item ID.&gt;Notice: If this parameter is specified, the Uuid parameter is required.</p>
+         * <p>You can call the <a href="~~ListCheckItemWarningSummary~~">ListCheckItemWarningSummary</a> operation to obtain the check item ID.&gt;Notice: If this parameter is not empty, the Uuid parameter is required.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -161,7 +175,7 @@ public class DescribeCheckWarningDetailRequest extends Request {
          * <p>The ID of the check item alert.</p>
          * <blockquote>
          * <p>To query the details of a specified check item, you must provide the check item alert ID. You can call the <a href="~~DescribeCheckWarnings~~">DescribeCheckWarnings</a> operation to obtain the ID.
-         * Notice: This parameter is required if both the Uuid and CheckId parameters are left empty.</p>
+         * Notice: If both the Uuid and CheckId parameters are left empty, this parameter is required.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -202,7 +216,7 @@ public class DescribeCheckWarningDetailRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Alibaba Cloud account for the member accounts in the resource folder.</p>
+         * <p>The primary account ID of the member accounts in the resource folder.</p>
          * <blockquote>
          * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
          * </blockquote>
@@ -213,6 +227,24 @@ public class DescribeCheckWarningDetailRequest extends Request {
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
             this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The business source. Valid values:</p>
+         * <ul>
+         * <li>default: Server baseline</li>
+         * <li>agentless: AI full-disk investigation - server security check</li>
+         * <li>ecs_image: AI full-disk investigation - custom image security check</li>
+         * <li>ecs_snapshot: AI full-disk investigation - snapshot security check</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>agentless</p>
+         */
+        public Builder source(String source) {
+            this.putQueryParameter("Source", source);
+            this.source = source;
             return this;
         }
 
@@ -231,7 +263,7 @@ public class DescribeCheckWarningDetailRequest extends Request {
         /**
          * <p>The UUID of the server to query.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.&gt;Notice: If this parameter is specified, the CheckId parameter is required.</p>
+         * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.&gt;Notice: If this parameter is not empty, the CheckId parameter is required.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

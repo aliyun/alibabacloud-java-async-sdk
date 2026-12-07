@@ -59,7 +59,7 @@ public class DeleteUnknownThreatDetectProcessRequest extends Request {
         } 
 
         /**
-         * <p>The list of process IDs.</p>
+         * <p>The list of process IDs. This parameter is required. If it is not provided, the service returns InvalidId (HTTP 400) with the error message: Id must not be null idList must not be null!</p>
          */
         public Builder processIdList(java.util.List<String> processIdList) {
             this.putQueryParameter("ProcessIdList", processIdList);

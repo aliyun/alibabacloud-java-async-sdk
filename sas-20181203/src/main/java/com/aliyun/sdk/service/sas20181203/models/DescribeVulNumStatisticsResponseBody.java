@@ -48,6 +48,7 @@ public class DescribeVulNumStatisticsResponseBody extends TeaModel {
     private Integer vulAsapSum;
 
     @com.aliyun.core.annotation.NameInMap("VulDealedTotalNum")
+    @Deprecated
     private Integer vulDealedTotalNum;
 
     @com.aliyun.core.annotation.NameInMap("VulLaterSum")
@@ -210,7 +211,7 @@ public class DescribeVulNumStatisticsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of scanner application vulnerability records in the assets.</p>
+         * <p>The number of records for scanner application vulnerabilities in the assets.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -232,7 +233,7 @@ public class DescribeVulNumStatisticsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of handled Web-CMS vulnerabilities.</p>
+         * <p>The number of handled CMS vulnerabilities.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -243,7 +244,7 @@ public class DescribeVulNumStatisticsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of the Web-CMS vulnerability in the assets.</p>
+         * <p>The number of Web-CMS vulnerability records in the assets.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -254,7 +255,7 @@ public class DescribeVulNumStatisticsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of the Linux system vulnerability in the assets.</p>
+         * <p>The number of Linux system vulnerability records in the assets.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -298,7 +299,7 @@ public class DescribeVulNumStatisticsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of the Windows system vulnerability in the assets.</p>
+         * <p>The number of Windows system vulnerability records in the assets.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -320,7 +321,7 @@ public class DescribeVulNumStatisticsResponseBody extends TeaModel {
         }
 
         /**
-         * <p><strong>[Deprecated]</strong> This field is deprecated.</p>
+         * <p><strong>[Deprecated]</strong></p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

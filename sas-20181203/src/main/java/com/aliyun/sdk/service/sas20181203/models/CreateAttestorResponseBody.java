@@ -54,7 +54,7 @@ public class CreateAttestorResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>B44EA7F0-497A-5F10-B5A8-87291356****</p>

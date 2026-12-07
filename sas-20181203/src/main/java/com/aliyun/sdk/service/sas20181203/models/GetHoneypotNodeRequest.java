@@ -76,8 +76,8 @@ public class GetHoneypotNodeRequest extends Request {
         /**
          * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -90,10 +90,7 @@ public class GetHoneypotNodeRequest extends Request {
         }
 
         /**
-         * <p>The ID of the management node.</p>
-         * <blockquote>
-         * <p>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain the value of this parameter.</p>
-         * </blockquote>
+         * <p>The ID of the management node. &gt; You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to query this parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -289,6 +289,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
         private String displayIcon;
 
         @com.aliyun.core.annotation.NameInMap("DisplayTemplate")
+        @Deprecated
         private String displayTemplate;
 
         @com.aliyun.core.annotation.NameInMap("GmtCreate")
@@ -589,6 +590,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
         private String relationTypeId;
 
         @com.aliyun.core.annotation.NameInMap("ShowType")
+        @Deprecated
         private String showType;
 
         private RelationTypeList(Builder builder) {
@@ -663,8 +665,8 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
             /**
              * <p>Indicates whether the edge is directed. Valid values:</p>
              * <ul>
-             * <li><strong>1</strong>: Yes</li>
-             * <li><strong>0</strong>: No</li>
+             * <li><strong>1</strong>: Yes.</li>
+             * <li><strong>0</strong>: No.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -803,7 +805,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether a next page exists.</p>
+             * <p>Indicates whether more pages exist.</p>
              * 
              * <strong>example:</strong>
              * <p>False</p>
@@ -947,7 +949,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vertex ID.</p>
+             * <p>The ID of the vertex.</p>
              * 
              * <strong>example:</strong>
              * <p>a1d1fa39e5345dcef3f9712172xxxxxx</p>
