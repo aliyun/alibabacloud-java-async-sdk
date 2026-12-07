@@ -32,6 +32,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<AuthorizeSaseResponse> authorizeSase(AuthorizeSaseRequest request);
 
     /**
+     * @param request the request parameters of BatchDeleteUserProperties  BatchDeleteUserPropertiesRequest
+     * @return BatchDeleteUserPropertiesResponse
+     */
+    CompletableFuture<BatchDeleteUserPropertiesResponse> batchDeleteUserProperties(BatchDeleteUserPropertiesRequest request);
+
+    /**
      * <b>description</b> :
      * <p>A convenience account with local administrator permissions can install software or modify specific system settings on the cloud desktop.</p>
      * 
@@ -39,6 +45,18 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return BatchSetDesktopManagerResponse
      */
     CompletableFuture<BatchSetDesktopManagerResponse> batchSetDesktopManager(BatchSetDesktopManagerRequest request);
+
+    /**
+     * @param request the request parameters of BatchSetUserProperties  BatchSetUserPropertiesRequest
+     * @return BatchSetUserPropertiesResponse
+     */
+    CompletableFuture<BatchSetUserPropertiesResponse> batchSetUserProperties(BatchSetUserPropertiesRequest request);
+
+    /**
+     * @param request the request parameters of CancelSaseTasks  CancelSaseTasksRequest
+     * @return CancelSaseTasksResponse
+     */
+    CompletableFuture<CancelSaseTasksResponse> cancelSaseTasks(CancelSaseTasksRequest request);
 
     /**
      * @param request the request parameters of ChangeUserPassword  ChangeUserPasswordRequest
@@ -144,6 +162,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeGroupsResponse> describeGroups(DescribeGroupsRequest request);
 
     /**
+     * @param request the request parameters of DescribeKeyContent  DescribeKeyContentRequest
+     * @return DescribeKeyContentResponse
+     */
+    CompletableFuture<DescribeKeyContentResponse> describeKeyContent(DescribeKeyContentRequest request);
+
+    /**
      * @param request the request parameters of DescribeMfaDevices  DescribeMfaDevicesRequest
      * @return DescribeMfaDevicesResponse
      */
@@ -195,10 +219,28 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeUsersResponse> describeUsers(DescribeUsersRequest request);
 
     /**
+     * @param request the request parameters of DescribeUsersBasicInfo  DescribeUsersBasicInfoRequest
+     * @return DescribeUsersBasicInfoResponse
+     */
+    CompletableFuture<DescribeUsersBasicInfoResponse> describeUsersBasicInfo(DescribeUsersBasicInfoRequest request);
+
+    /**
+     * @param request the request parameters of DescribeUsersBasicInfoByWyId  DescribeUsersBasicInfoByWyIdRequest
+     * @return DescribeUsersBasicInfoByWyIdResponse
+     */
+    CompletableFuture<DescribeUsersBasicInfoByWyIdResponse> describeUsersBasicInfoByWyId(DescribeUsersBasicInfoByWyIdRequest request);
+
+    /**
      * @param request the request parameters of DetachUserLoginPolicyUserGroups  DetachUserLoginPolicyUserGroupsRequest
      * @return DetachUserLoginPolicyUserGroupsResponse
      */
     CompletableFuture<DetachUserLoginPolicyUserGroupsResponse> detachUserLoginPolicyUserGroups(DetachUserLoginPolicyUserGroupsRequest request);
+
+    /**
+     * @param request the request parameters of FileImportUsers  FileImportUsersRequest
+     * @return FileImportUsersResponse
+     */
+    CompletableFuture<FileImportUsersResponse> fileImportUsers(FileImportUsersRequest request);
 
     /**
      * @param request the request parameters of FilterUsers  FilterUsersRequest
@@ -247,6 +289,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return InitTenantAliasResponse
      */
     CompletableFuture<InitTenantAliasResponse> initTenantAlias(InitTenantAliasRequest request);
+
+    /**
+     * @param request the request parameters of ListAdOfficeSites  ListAdOfficeSitesRequest
+     * @return ListAdOfficeSitesResponse
+     */
+    CompletableFuture<ListAdOfficeSitesResponse> listAdOfficeSites(ListAdOfficeSitesRequest request);
 
     /**
      * @param request the request parameters of ListProperty  ListPropertyRequest
@@ -324,6 +372,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ModifyUserLoginPolicyOrderResponse> modifyUserLoginPolicyOrder(ModifyUserLoginPolicyOrderRequest request);
 
     /**
+     * @param request the request parameters of ModifyUserPasswordExpireDays  ModifyUserPasswordExpireDaysRequest
+     * @return ModifyUserPasswordExpireDaysResponse
+     */
+    CompletableFuture<ModifyUserPasswordExpireDaysResponse> modifyUserPasswordExpireDays(ModifyUserPasswordExpireDaysRequest request);
+
+    /**
      * @param request the request parameters of ModifyUserPolicyBasicInfo  ModifyUserPolicyBasicInfoRequest
      * @return ModifyUserPolicyBasicInfoResponse
      */
@@ -340,6 +394,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return MoveUserOrgResponse
      */
     CompletableFuture<MoveUserOrgResponse> moveUserOrg(MoveUserOrgRequest request);
+
+    /**
+     * @param request the request parameters of OperateThirdAppSecrets  OperateThirdAppSecretsRequest
+     * @return OperateThirdAppSecretsResponse
+     */
+    CompletableFuture<OperateThirdAppSecretsResponse> operateThirdAppSecrets(OperateThirdAppSecretsRequest request);
 
     /**
      * @param request the request parameters of QuerySyncStatusByAliUid  QuerySyncStatusByAliUidRequest
@@ -417,10 +477,22 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<SetManagerUserResponse> setManagerUser(SetManagerUserRequest request);
 
     /**
+     * @param request the request parameters of SetUserProperties  SetUserPropertiesRequest
+     * @return SetUserPropertiesResponse
+     */
+    CompletableFuture<SetUserPropertiesResponse> setUserProperties(SetUserPropertiesRequest request);
+
+    /**
      * @param request the request parameters of SetUserPropertyValue  SetUserPropertyValueRequest
      * @return SetUserPropertyValueResponse
      */
     CompletableFuture<SetUserPropertyValueResponse> setUserPropertyValue(SetUserPropertyValueRequest request);
+
+    /**
+     * @param request the request parameters of StopSync  StopSyncRequest
+     * @return StopSyncResponse
+     */
+    CompletableFuture<StopSyncResponse> stopSync(StopSyncRequest request);
 
     /**
      * @param request the request parameters of SwitchOfficeSiteLogin  SwitchOfficeSiteLoginRequest
@@ -445,6 +517,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return TransferResourcesOutofGroupResponse
      */
     CompletableFuture<TransferResourcesOutofGroupResponse> transferResourcesOutofGroup(TransferResourcesOutofGroupRequest request);
+
+    /**
+     * @param request the request parameters of TransferUserResources  TransferUserResourcesRequest
+     * @return TransferUserResourcesResponse
+     */
+    CompletableFuture<TransferUserResourcesResponse> transferUserResources(TransferUserResourcesRequest request);
 
     /**
      * @param request the request parameters of UnlockMfaDevice  UnlockMfaDeviceRequest

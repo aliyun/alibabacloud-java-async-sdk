@@ -85,7 +85,7 @@ public class ModifyUserLoginPolicyOrderRequest extends Request {
         }
 
         /**
-         * <p>The list of logon policy IDs in the desired order.</p>
+         * <p>The list of logon policy IDs arranged in the target order.</p>
          */
         public Builder policyIds(java.util.List<String> policyIds) {
             this.putQueryParameter("PolicyIds", policyIds);

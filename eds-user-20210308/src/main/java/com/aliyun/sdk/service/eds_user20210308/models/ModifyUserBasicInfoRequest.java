@@ -179,10 +179,10 @@ public class ModifyUserBasicInfoRequest extends Request {
         }
 
         /**
-         * <p>The real nickname of the convenience account.</p>
+         * <p>The actual nickname of the convenience account.</p>
          * 
          * <strong>example:</strong>
-         * <p>Zhang San</p>
+         * <p>John Doe</p>
          */
         public Builder realNickName(String realNickName) {
             this.putQueryParameter("RealNickName", realNickName);
@@ -191,7 +191,7 @@ public class ModifyUserBasicInfoRequest extends Request {
         }
 
         /**
-         * <p>The remarks of the convenience account.</p>
+         * <p>The remarks for the convenience account.</p>
          * 
          * <strong>example:</strong>
          * <p>R&amp;D department account</p>

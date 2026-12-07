@@ -85,7 +85,7 @@ public class DetachUserLoginPolicyUserGroupsRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the user groups to dissociate.</p>
+         * <p>The list of user group IDs to dissociate.</p>
          */
         public Builder userGroupIds(java.util.List<String> userGroupIds) {
             this.putQueryParameter("UserGroupIds", userGroupIds);

@@ -108,7 +108,7 @@ public class ModifyLoginMethodStatusRequest extends Request {
         }
 
         /**
-         * <p>The ID of the identity source associated with the logon method.</p>
+         * <p>The ID of the identity source corresponding to the logon method.</p>
          * 
          * <strong>example:</strong>
          * <p>idp-hlyexfvwert9m8****</p>

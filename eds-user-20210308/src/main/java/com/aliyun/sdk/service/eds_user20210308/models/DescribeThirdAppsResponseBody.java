@@ -99,7 +99,7 @@ public class DescribeThirdAppsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries that meet the query conditions.</p>
+         * <p>The total number of records that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>12</p>

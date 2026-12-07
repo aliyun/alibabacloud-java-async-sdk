@@ -73,7 +73,10 @@ public class DeleteSamlIdpMetadataRequest extends Request {
         } 
 
         /**
-         * BusinessChannel.
+         * <p>The business channel.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ENTERPRISE</p>
          */
         public Builder businessChannel(String businessChannel) {
             this.putBodyParameter("BusinessChannel", businessChannel);
@@ -82,7 +85,10 @@ public class DeleteSamlIdpMetadataRequest extends Request {
         }
 
         /**
-         * IdpId.
+         * <p>The ID of the SAML identity source whose metadata you want to delete.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>idp-hlyexfvwert9m8****</p>
          */
         public Builder idpId(String idpId) {
             this.putBodyParameter("IdpId", idpId);

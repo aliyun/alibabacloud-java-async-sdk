@@ -78,7 +78,7 @@ public class VerifyResourceOwnershipUniqueResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of resources in the resource ownership check results.</p>
+         * <p>The list of resources in the resource ownership check result.</p>
          */
         public Builder resources(java.util.List<Resources> resources) {
             this.resources = resources;
@@ -182,7 +182,7 @@ public class VerifyResourceOwnershipUniqueResponseBody extends TeaModel {
              * <p>The name of the resource.</p>
              * 
              * <strong>example:</strong>
-             * <p>R&amp;D Department Office Network</p>
+             * <p>R&amp;D department office network</p>
              */
             public Builder resourceName(String resourceName) {
                 this.resourceName = resourceName;
