@@ -73,7 +73,7 @@ public class UnbindCustomDomainRequest extends Request {
         } 
 
         /**
-         * <p>The custom domain name to be dissociated.</p>
+         * <p>The custom domain name to dissociate.</p>
          * 
          * <strong>example:</strong>
          * <p>desktop.example.com</p>
@@ -85,7 +85,7 @@ public class UnbindCustomDomainRequest extends Request {
         }
 
         /**
-         * <p>The business type that corresponds to the custom domain name configuration.</p>
+         * <p>The business type associated with the custom domain name configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>enterprise</p>

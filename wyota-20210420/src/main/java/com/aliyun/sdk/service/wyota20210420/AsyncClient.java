@@ -32,6 +32,24 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<AddTerminalsResponse> addTerminals(AddTerminalsRequest request);
 
     /**
+     * @param request the request parameters of AutoUpgradeInOneGroup  AutoUpgradeInOneGroupRequest
+     * @return AutoUpgradeInOneGroupResponse
+     */
+    CompletableFuture<AutoUpgradeInOneGroupResponse> autoUpgradeInOneGroup(AutoUpgradeInOneGroupRequest request);
+
+    /**
+     * @param request the request parameters of BatchAddRgToSdn  BatchAddRgToSdnRequest
+     * @return BatchAddRgToSdnResponse
+     */
+    CompletableFuture<BatchAddRgToSdnResponse> batchAddRgToSdn(BatchAddRgToSdnRequest request);
+
+    /**
+     * @param request the request parameters of BatchUnbindDevices  BatchUnbindDevicesRequest
+     * @return BatchUnbindDevicesResponse
+     */
+    CompletableFuture<BatchUnbindDevicesResponse> batchUnbindDevices(BatchUnbindDevicesRequest request);
+
+    /**
      * @param request the request parameters of BindAccountLessLoginUser  BindAccountLessLoginUserRequest
      * @return BindAccountLessLoginUserResponse
      */
@@ -42,6 +60,24 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return BindPasswordFreeLoginUserResponse
      */
     CompletableFuture<BindPasswordFreeLoginUserResponse> bindPasswordFreeLoginUser(BindPasswordFreeLoginUserRequest request);
+
+    /**
+     * @param request the request parameters of CheckCustomDomainCnameBind  CheckCustomDomainCnameBindRequest
+     * @return CheckCustomDomainCnameBindResponse
+     */
+    CompletableFuture<CheckCustomDomainCnameBindResponse> checkCustomDomainCnameBind(CheckCustomDomainCnameBindRequest request);
+
+    /**
+     * @param request the request parameters of CheckSdnInEffect  CheckSdnInEffectRequest
+     * @return CheckSdnInEffectResponse
+     */
+    CompletableFuture<CheckSdnInEffectResponse> checkSdnInEffect(CheckSdnInEffectRequest request);
+
+    /**
+     * @param request the request parameters of CheckTenantCustomDomain  CheckTenantCustomDomainRequest
+     * @return CheckTenantCustomDomainResponse
+     */
+    CompletableFuture<CheckTenantCustomDomainResponse> checkTenantCustomDomain(CheckTenantCustomDomainRequest request);
 
     /**
      * @param request the request parameters of CloseFeedbackIssue  CloseFeedbackIssueRequest
@@ -75,10 +111,28 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteClientsResponse> deleteClients(DeleteClientsRequest request);
 
     /**
+     * @param request the request parameters of DeleteCustomProxyServer  DeleteCustomProxyServerRequest
+     * @return DeleteCustomProxyServerResponse
+     */
+    CompletableFuture<DeleteCustomProxyServerResponse> deleteCustomProxyServer(DeleteCustomProxyServerRequest request);
+
+    /**
      * @param request the request parameters of DeleteCustomResource  DeleteCustomResourceRequest
      * @return DeleteCustomResourceResponse
      */
     CompletableFuture<DeleteCustomResourceResponse> deleteCustomResource(DeleteCustomResourceRequest request);
+
+    /**
+     * @param request the request parameters of DeleteEnvTestReport  DeleteEnvTestReportRequest
+     * @return DeleteEnvTestReportResponse
+     */
+    CompletableFuture<DeleteEnvTestReportResponse> deleteEnvTestReport(DeleteEnvTestReportRequest request);
+
+    /**
+     * @param request the request parameters of DeleteInvitationCode  DeleteInvitationCodeRequest
+     * @return DeleteInvitationCodeResponse
+     */
+    CompletableFuture<DeleteInvitationCodeResponse> deleteInvitationCode(DeleteInvitationCodeRequest request);
 
     /**
      * @param request the request parameters of DeleteTerminalGroup  DeleteTerminalGroupRequest
@@ -99,10 +153,28 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeClientsResponse> describeClients(DescribeClientsRequest request);
 
     /**
+     * @param request the request parameters of DownloadBindDevicesTemplate  DownloadBindDevicesTemplateRequest
+     * @return DownloadBindDevicesTemplateResponse
+     */
+    CompletableFuture<DownloadBindDevicesTemplateResponse> downloadBindDevicesTemplate(DownloadBindDevicesTemplateRequest request);
+
+    /**
      * @param request the request parameters of GetCustomResourceStats  GetCustomResourceStatsRequest
      * @return GetCustomResourceStatsResponse
      */
     CompletableFuture<GetCustomResourceStatsResponse> getCustomResourceStats(GetCustomResourceStatsRequest request);
+
+    /**
+     * @param request the request parameters of GetOfficeSiteBindAdmin  GetOfficeSiteBindAdminRequest
+     * @return GetOfficeSiteBindAdminResponse
+     */
+    CompletableFuture<GetOfficeSiteBindAdminResponse> getOfficeSiteBindAdmin(GetOfficeSiteBindAdminRequest request);
+
+    /**
+     * @param request the request parameters of GetOrCreateAgwBindToken  GetOrCreateAgwBindTokenRequest
+     * @return GetOrCreateAgwBindTokenResponse
+     */
+    CompletableFuture<GetOrCreateAgwBindTokenResponse> getOrCreateAgwBindToken(GetOrCreateAgwBindTokenRequest request);
 
     /**
      * @param request the request parameters of GetOrCreateInvitationCode  GetOrCreateInvitationCodeRequest
@@ -111,10 +183,28 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetOrCreateInvitationCodeResponse> getOrCreateInvitationCode(GetOrCreateInvitationCodeRequest request);
 
     /**
+     * @param request the request parameters of GetRightsDashboard  GetRightsDashboardRequest
+     * @return GetRightsDashboardResponse
+     */
+    CompletableFuture<GetRightsDashboardResponse> getRightsDashboard(GetRightsDashboardRequest request);
+
+    /**
      * @param request the request parameters of GetTerminalCount  GetTerminalCountRequest
      * @return GetTerminalCountResponse
      */
     CompletableFuture<GetTerminalCountResponse> getTerminalCount(GetTerminalCountRequest request);
+
+    /**
+     * @param request the request parameters of ListBindAccountLessLoginUser  ListBindAccountLessLoginUserRequest
+     * @return ListBindAccountLessLoginUserResponse
+     */
+    CompletableFuture<ListBindAccountLessLoginUserResponse> listBindAccountLessLoginUser(ListBindAccountLessLoginUserRequest request);
+
+    /**
+     * @param request the request parameters of ListIpGeolocation  ListIpGeolocationRequest
+     * @return ListIpGeolocationResponse
+     */
+    CompletableFuture<ListIpGeolocationResponse> listIpGeolocation(ListIpGeolocationRequest request);
 
     /**
      * @param request the request parameters of ListTerminal  ListTerminalRequest
@@ -123,10 +213,22 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListTerminalResponse> listTerminal(ListTerminalRequest request);
 
     /**
+     * @param request the request parameters of ListUserBindInfos  ListUserBindInfosRequest
+     * @return ListUserBindInfosResponse
+     */
+    CompletableFuture<ListUserBindInfosResponse> listUserBindInfos(ListUserBindInfosRequest request);
+
+    /**
      * @param request the request parameters of ListVersionDistribution  ListVersionDistributionRequest
      * @return ListVersionDistributionResponse
      */
     CompletableFuture<ListVersionDistributionResponse> listVersionDistribution(ListVersionDistributionRequest request);
+
+    /**
+     * @param request the request parameters of ModifySdnName  ModifySdnNameRequest
+     * @return ModifySdnNameResponse
+     */
+    CompletableFuture<ModifySdnNameResponse> modifySdnName(ModifySdnNameRequest request);
 
     /**
      * @param request the request parameters of SendOpsMessageToTerminals  SendOpsMessageToTerminalsRequest
@@ -139,6 +241,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return SetLocationInfoResponse
      */
     CompletableFuture<SetLocationInfoResponse> setLocationInfo(SetLocationInfoRequest request);
+
+    /**
+     * @param request the request parameters of SetLoginConfig  SetLoginConfigRequest
+     * @return SetLoginConfigResponse
+     */
+    CompletableFuture<SetLoginConfigResponse> setLoginConfig(SetLoginConfigRequest request);
 
     /**
      * @param request the request parameters of UnbindAccountLessLoginUser  UnbindAccountLessLoginUserRequest
@@ -157,5 +265,11 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UnbindPasswordFreeLoginUserResponse
      */
     CompletableFuture<UnbindPasswordFreeLoginUserResponse> unbindPasswordFreeLoginUser(UnbindPasswordFreeLoginUserRequest request);
+
+    /**
+     * @param request the request parameters of UnbindSdnDevice  UnbindSdnDeviceRequest
+     * @return UnbindSdnDeviceResponse
+     */
+    CompletableFuture<UnbindSdnDeviceResponse> unbindSdnDevice(UnbindSdnDeviceRequest request);
 
 }

@@ -106,7 +106,10 @@ public class BindAccountLessLoginUserResponseBody extends TeaModel {
         } 
 
         /**
-         * Code.
+         * <p>The status code that indicates the business processing result. If the call fails, you can use this code and the error message for troubleshooting.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PARAM_ERROR</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -114,7 +117,10 @@ public class BindAccountLessLoginUserResponseBody extends TeaModel {
         }
 
         /**
-         * HttpStatusCode.
+         * <p>The HTTP status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>400</p>
          */
         public Builder httpStatusCode(Integer httpStatusCode) {
             this.httpStatusCode = httpStatusCode;
@@ -122,7 +128,10 @@ public class BindAccountLessLoginUserResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The error message returned when the call fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>parameter error</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -130,7 +139,10 @@ public class BindAccountLessLoginUserResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID used to locate the call.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>00000000-0000-4000-8000-000000000001</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +150,7 @@ public class BindAccountLessLoginUserResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the call was successful. A value of true indicates success. A value of false indicates failure.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

@@ -73,7 +73,10 @@ public class UnbindAccountLessLoginUserRequest extends Request {
         } 
 
         /**
-         * SerialNumber.
+         * <p>The serial number of the hardware terminal to dissociate.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ODN49YQCPQYC****</p>
          */
         public Builder serialNumber(String serialNumber) {
             this.putBodyParameter("SerialNumber", serialNumber);
@@ -82,7 +85,10 @@ public class UnbindAccountLessLoginUserRequest extends Request {
         }
 
         /**
-         * Uuid.
+         * <p>The unique identifier of the terminal to dissociate.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>04873D3898B51A7DF2455C1E1DC9****</p>
          */
         public Builder uuid(String uuid) {
             this.putBodyParameter("Uuid", uuid);

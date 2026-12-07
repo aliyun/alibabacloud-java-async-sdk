@@ -509,7 +509,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether standalone policies are supported.</p>
+             * <p>Indicates whether standalone policies are supported.</p>
              * 
              * <strong>example:</strong>
              * <p>True</p>
@@ -531,7 +531,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether assisted logon is supported.</p>
+             * <p>Indicates whether assisted logon is supported.</p>
              * 
              * <strong>example:</strong>
              * <p>True</p>
@@ -542,7 +542,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether remote diagnostics is supported.</p>
+             * <p>Indicates whether remote diagnostics can be enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>True</p>
@@ -553,7 +553,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether restricting logon users is supported.</p>
+             * <p>Indicates whether logon user restriction is supported.</p>
              * 
              * <strong>example:</strong>
              * <p>True</p>
@@ -564,7 +564,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether localDeviceSn is supported.</p>
+             * <p>Indicates whether localDeviceSn is supported.</p>
              * 
              * <strong>example:</strong>
              * <p>True</p>
@@ -575,7 +575,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether management is supported.</p>
+             * <p>Indicates whether device management is supported.</p>
              * 
              * <strong>example:</strong>
              * <p>True</p>
@@ -586,7 +586,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether modifying policies is supported.</p>
+             * <p>Indicates whether policy modification is supported.</p>
              * 
              * <strong>example:</strong>
              * <p>True</p>
@@ -630,7 +630,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the option to clear the PIN is grayed out.</p>
+             * <p>Indicates whether the option to clear the PIN code is dimmed.</p>
              * 
              * <strong>example:</strong>
              * <p>True</p>
@@ -674,7 +674,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reason why management is disabled.</p>
+             * <p>The reason why device management is disabled.</p>
              * 
              * <strong>example:</strong>
              * <p>Reason</p>
@@ -696,7 +696,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the version is supported (V7.12.0 and later).</p>
+             * <p>Indicates whether the version is supported (V7.12.0 and later).</p>
              * 
              * <strong>example:</strong>
              * <p>True</p>
@@ -707,7 +707,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the version is outdated and an upgrade is recommended.</p>
+             * <p>Indicates whether the version is too low and an upgrade is recommended.</p>
              * 
              * <strong>example:</strong>
              * <p>True</p>
@@ -853,7 +853,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>chipId</p>
+             * <p>The chip ID.</p>
              * 
              * <strong>example:</strong>
              * <p>7fa062813c5ac970</p>
@@ -908,7 +908,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>wifi mac</p>
+             * <p>The wireless NIC MAC address.</p>
              * 
              * <strong>example:</strong>
              * <p>54:f2:9f:bc:fe:cc</p>
@@ -1524,7 +1524,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>aliUid</p>
+             * <p>The Alibaba Cloud account ID.</p>
              * 
              * <strong>example:</strong>
              * <p>1627390268362106</p>
@@ -1571,7 +1571,7 @@ public class DescribeClientsResponseBody extends TeaModel {
              * <p>The account-free logon user.</p>
              * 
              * <strong>example:</strong>
-             * <hr>
+             * <p>demouser-alpha-A</p>
              */
             public Builder bindUserId(String bindUserId) {
                 this.bindUserId = bindUserId;
@@ -1579,7 +1579,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The system version number.</p>
+             * <p>The system version.</p>
              * 
              * <strong>example:</strong>
              * <p>7.0.2-RS-***</p>
@@ -1612,7 +1612,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the current desktop.</p>
+             * <p>The current desktop.</p>
              * 
              * <strong>example:</strong>
              * <p>ecd-drqmaogzbmbdf****</p>
@@ -1626,7 +1626,7 @@ public class DescribeClientsResponseBody extends TeaModel {
              * <p>The current logon user.</p>
              * 
              * <strong>example:</strong>
-             * <hr>
+             * <p>demouser-alpha-B</p>
              */
             public Builder currentLoginUser(String currentLoginUser) {
                 this.currentLoginUser = currentLoginUser;
@@ -1648,7 +1648,7 @@ public class DescribeClientsResponseBody extends TeaModel {
              * <p>The ID of the custom resource.</p>
              * 
              * <strong>example:</strong>
-             * <hr>
+             * <p>cr-abc1234567890</p>
              */
             public Builder customResourceId(String customResourceId) {
                 this.customResourceId = customResourceId;
@@ -1670,7 +1670,7 @@ public class DescribeClientsResponseBody extends TeaModel {
              * <p>The status of the custom resource.</p>
              * 
              * <strong>example:</strong>
-             * <hr>
+             * <p>true</p>
              */
             public Builder customResourceStatus(Boolean customResourceStatus) {
                 this.customResourceStatus = customResourceStatus;
@@ -1678,7 +1678,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the current desktop.</p>
+             * <p>The current desktop.</p>
              * 
              * <strong>example:</strong>
              * <p>ecd-9ior729dcvn91uo9i</p>
@@ -1689,7 +1689,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region of the desktop.</p>
+             * <p>The region ID of the desktop.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -1711,7 +1711,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The supported features.</p>
+             * <p>The features and support.</p>
              */
             public Builder functionSupport(FunctionSupport functionSupport) {
                 this.functionSupport = functionSupport;
@@ -1749,7 +1749,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The geographic location of the public IP address.</p>
+             * <p>The geolocation of the public IP address.</p>
              * 
              * <strong>example:</strong>
              * <p>CN-Zhejiang</p>
@@ -1760,7 +1760,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>ipv4</p>
+             * <p>The IPv4 address.</p>
              * 
              * <strong>example:</strong>
              * <p>192.168.XX.XX</p>
@@ -1785,7 +1785,7 @@ public class DescribeClientsResponseBody extends TeaModel {
              * <p>The serial number (SN) of the on-premises device.</p>
              * 
              * <strong>example:</strong>
-             * <hr>
+             * <p>SN-7F3A9C21B4</p>
              */
             public Builder localDeviceSn(String localDeviceSn) {
                 this.localDeviceSn = localDeviceSn;
@@ -1807,7 +1807,7 @@ public class DescribeClientsResponseBody extends TeaModel {
              * <p>The current logon user.</p>
              * 
              * <strong>example:</strong>
-             * <hr>
+             * <p>demouser-alpha-A</p>
              */
             public Builder loginUser(String loginUser) {
                 this.loginUser = loginUser;
@@ -1826,10 +1826,10 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the terminal was managed.</p>
+             * <p>The management time, in ISO 8601 format in the UTC time zone, accurate to seconds.</p>
              * 
              * <strong>example:</strong>
-             * <p>2020-01-01 00:00:00</p>
+             * <p>2026-11-06T09:43:00Z</p>
              */
             public Builder manageTime(String manageTime) {
                 this.manageTime = manageTime;
@@ -1837,7 +1837,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp when the terminal was managed.</p>
+             * <p>The management timestamp.</p>
              * 
              * <strong>example:</strong>
              * <p>1000000</p>
@@ -1859,10 +1859,10 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The preview image of the device type.</p>
+             * <p>The URL of the preview image for the device type.</p>
              * 
              * <strong>example:</strong>
-             * <hr>
+             * <p><a href="https://ecdn.aliyun.com/wyota/device-preview.png">https://ecdn.aliyun.com/wyota/device-preview.png</a></p>
              */
             public Builder modelPreviewUrl(String modelPreviewUrl) {
                 this.modelPreviewUrl = modelPreviewUrl;
@@ -1895,7 +1895,7 @@ public class DescribeClientsResponseBody extends TeaModel {
              * <p>The password-free logon user.</p>
              * 
              * <strong>example:</strong>
-             * <hr>
+             * <p>demouser-alpha-B</p>
              */
             public Builder passwordFreeLoginUser(String passwordFreeLoginUser) {
                 this.passwordFreeLoginUser = passwordFreeLoginUser;
@@ -1914,7 +1914,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>productName</p>
+             * <p>The product name.</p>
              * 
              * <strong>example:</strong>
              * <p>dm</p>
@@ -1936,10 +1936,10 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the password-free logon user was set.</p>
+             * <p>The time when the password-free logon user was set, in ISO 8601 format in the UTC time zone, accurate to seconds.</p>
              * 
              * <strong>example:</strong>
-             * <p>2020-01-01 00:00:00</p>
+             * <p>2026-10-30T11:54:51Z</p>
              */
             public Builder setPasswordFreeLoginUserTime(String setPasswordFreeLoginUserTime) {
                 this.setPasswordFreeLoginUserTime = setPasswordFreeLoginUserTime;
@@ -1958,7 +1958,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The upgrade type, such as Internet or LAN.</p>
+             * <p>The upgrade download type, such as internet or lan.</p>
              * 
              * <strong>example:</strong>
              * <p>internet</p>
@@ -1980,7 +1980,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>uuid</p>
+             * <p>The unique identifier of the terminal instance.</p>
              * 
              * <strong>example:</strong>
              * <p>04873D3898B51A7DF2455C1E1DC9****</p>
@@ -1991,7 +1991,7 @@ public class DescribeClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>appVersion</p>
+             * <p>The operating system application version.</p>
              * 
              * <strong>example:</strong>
              * <p>7.0.2-RS-***</p>

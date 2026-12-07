@@ -76,7 +76,7 @@ public class CloseFeedbackIssueRequest extends Request {
          * <p>The reason for closing the feedback issue.</p>
          * 
          * <strong>example:</strong>
-         * <p>The issue has been resolved</p>
+         * <p>Issue resolved</p>
          */
         public Builder closeReason(String closeReason) {
             this.putBodyParameter("CloseReason", closeReason);
@@ -85,7 +85,7 @@ public class CloseFeedbackIssueRequest extends Request {
         }
 
         /**
-         * <p>The ID of the feedback issue to be closed.</p>
+         * <p>The ID of the feedback issue to close.</p>
          * 
          * <strong>example:</strong>
          * <p>12345</p>

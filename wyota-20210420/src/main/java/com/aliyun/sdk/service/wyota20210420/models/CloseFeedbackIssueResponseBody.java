@@ -106,7 +106,7 @@ public class CloseFeedbackIssueResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code that indicates the business processing result. If the call fails, you can use this code along with the error message for troubleshooting.</p>
+         * <p>The status code that indicates the business processing result. If the call fails, you can use this code and the error message for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>PARAM_ERROR</p>
@@ -150,7 +150,7 @@ public class CloseFeedbackIssueResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call is successful. A value of true indicates success, and a value of false indicates failure.</p>
+         * <p>Indicates whether the call was successful. A value of true indicates success, and a value of false indicates failure.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
