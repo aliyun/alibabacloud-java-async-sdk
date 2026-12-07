@@ -17,6 +17,9 @@ import com.aliyun.sdk.gateway.pop.models.*;
  * <p>GetExperimentPlanResponseBody</p>
  */
 public class GetExperimentPlanResponseBody extends TeaModel {
+    @com.aliyun.core.annotation.NameInMap("config")
+    private java.util.Map<String, ?> config;
+
     @com.aliyun.core.annotation.NameInMap("createdAt")
     private Long createdAt;
 
@@ -63,6 +66,7 @@ public class GetExperimentPlanResponseBody extends TeaModel {
     private Long updatedAt;
 
     private GetExperimentPlanResponseBody(Builder builder) {
+        this.config = builder.config;
         this.createdAt = builder.createdAt;
         this.datasetId = builder.datasetId;
         this.description = builder.description;
@@ -90,6 +94,13 @@ public class GetExperimentPlanResponseBody extends TeaModel {
 
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return config
+     */
+    public java.util.Map<String, ?> getConfig() {
+        return this.config;
     }
 
     /**
@@ -198,6 +209,7 @@ public class GetExperimentPlanResponseBody extends TeaModel {
     }
 
     public static final class Builder {
+        private java.util.Map<String, ?> config; 
         private Long createdAt; 
         private String datasetId; 
         private String description; 
@@ -218,6 +230,7 @@ public class GetExperimentPlanResponseBody extends TeaModel {
         } 
 
         private Builder(GetExperimentPlanResponseBody model) {
+            this.config = model.config;
             this.createdAt = model.createdAt;
             this.datasetId = model.datasetId;
             this.description = model.description;
@@ -234,6 +247,17 @@ public class GetExperimentPlanResponseBody extends TeaModel {
             this.status = model.status;
             this.updatedAt = model.updatedAt;
         } 
+
+        /**
+         * <p>The experiment-level common configuration. The evaluation.scoringCount field specifies the number of evaluation times for each data item.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;evaluation&quot;:{&quot;scoringCount&quot;:3}}</p>
+         */
+        public Builder config(java.util.Map<String, ?> config) {
+            this.config = config;
+            return this;
+        }
 
         /**
          * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
@@ -261,7 +285,7 @@ public class GetExperimentPlanResponseBody extends TeaModel {
          * <p>The description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Compare the checkout agent baseline with the optimized version</p>
+         * <p>Compare the checkout Agent baseline with the optimized version</p>
          */
         public Builder description(String description) {
             this.description = description;

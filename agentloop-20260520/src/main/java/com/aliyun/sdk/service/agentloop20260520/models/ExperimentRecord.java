@@ -23,6 +23,9 @@ public class ExperimentRecord extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("completedTasks")
     private Integer completedTasks;
 
+    @com.aliyun.core.annotation.NameInMap("config")
+    private java.util.Map<String, ?> config;
+
     @com.aliyun.core.annotation.NameInMap("dataSourceType")
     private String dataSourceType;
 
@@ -86,6 +89,7 @@ public class ExperimentRecord extends TeaModel {
     private ExperimentRecord(Builder builder) {
         this.completedAt = builder.completedAt;
         this.completedTasks = builder.completedTasks;
+        this.config = builder.config;
         this.dataSourceType = builder.dataSourceType;
         this.datasetId = builder.datasetId;
         this.datasetProject = builder.datasetProject;
@@ -132,6 +136,13 @@ public class ExperimentRecord extends TeaModel {
      */
     public Integer getCompletedTasks() {
         return this.completedTasks;
+    }
+
+    /**
+     * @return config
+     */
+    public java.util.Map<String, ?> getConfig() {
+        return this.config;
     }
 
     /**
@@ -277,6 +288,7 @@ public class ExperimentRecord extends TeaModel {
     public static final class Builder {
         private Long completedAt; 
         private Integer completedTasks; 
+        private java.util.Map<String, ?> config; 
         private String dataSourceType; 
         private String datasetId; 
         private String datasetProject; 
@@ -304,6 +316,7 @@ public class ExperimentRecord extends TeaModel {
         private Builder(ExperimentRecord model) {
             this.completedAt = model.completedAt;
             this.completedTasks = model.completedTasks;
+            this.config = model.config;
             this.dataSourceType = model.dataSourceType;
             this.datasetId = model.datasetId;
             this.datasetProject = model.datasetProject;
@@ -327,7 +340,7 @@ public class ExperimentRecord extends TeaModel {
         } 
 
         /**
-         * <p>The completion timestamp in milliseconds.</p>
+         * <p>The completion time in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1767229200000</p>
@@ -345,6 +358,17 @@ public class ExperimentRecord extends TeaModel {
          */
         public Builder completedTasks(Integer completedTasks) {
             this.completedTasks = completedTasks;
+            return this;
+        }
+
+        /**
+         * <p>The experiment-level general configuration. The experiment record returns the configuration snapshot at the time of execution creation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;evaluation&quot;:{&quot;scoringCount&quot;:3}}</p>
+         */
+        public Builder config(java.util.Map<String, ?> config) {
+            this.config = config;
             return this;
         }
 
@@ -415,7 +439,7 @@ public class ExperimentRecord extends TeaModel {
         }
 
         /**
-         * <p>The execution timestamp in milliseconds.</p>
+         * <p>The execution time in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1767225600000</p>

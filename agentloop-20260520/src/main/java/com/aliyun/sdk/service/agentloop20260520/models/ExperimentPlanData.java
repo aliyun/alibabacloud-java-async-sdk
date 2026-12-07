@@ -17,6 +17,9 @@ import com.aliyun.sdk.gateway.pop.models.*;
  * <p>ExperimentPlanData</p>
  */
 public class ExperimentPlanData extends TeaModel {
+    @com.aliyun.core.annotation.NameInMap("config")
+    private java.util.Map<String, ?> config;
+
     @com.aliyun.core.annotation.NameInMap("createdAt")
     private Long createdAt;
 
@@ -51,6 +54,7 @@ public class ExperimentPlanData extends TeaModel {
     private Long updatedAt;
 
     private ExperimentPlanData(Builder builder) {
+        this.config = builder.config;
         this.createdAt = builder.createdAt;
         this.datasetId = builder.datasetId;
         this.description = builder.description;
@@ -74,6 +78,13 @@ public class ExperimentPlanData extends TeaModel {
 
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return config
+     */
+    public java.util.Map<String, ?> getConfig() {
+        return this.config;
     }
 
     /**
@@ -154,6 +165,7 @@ public class ExperimentPlanData extends TeaModel {
     }
 
     public static final class Builder {
+        private java.util.Map<String, ?> config; 
         private Long createdAt; 
         private String datasetId; 
         private String description; 
@@ -170,6 +182,7 @@ public class ExperimentPlanData extends TeaModel {
         } 
 
         private Builder(ExperimentPlanData model) {
+            this.config = model.config;
             this.createdAt = model.createdAt;
             this.datasetId = model.datasetId;
             this.description = model.description;
@@ -184,7 +197,18 @@ public class ExperimentPlanData extends TeaModel {
         } 
 
         /**
-         * <p>The creation time, in milliseconds.</p>
+         * <p>The experiment-level common configuration. The experiment record returns the configuration snapshot captured when the execution was created.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;evaluation&quot;:{&quot;scoringCount&quot;:3}}</p>
+         */
+        public Builder config(java.util.Map<String, ?> config) {
+            this.config = config;
+            return this;
+        }
+
+        /**
+         * <p>The creation time. The value is a millisecond timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1767225600000</p>
@@ -217,7 +241,7 @@ public class ExperimentPlanData extends TeaModel {
         }
 
         /**
-         * <p>The number of experiment executions under this plan.</p>
+         * <p>The number of experiment executions under the plan.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -228,7 +252,7 @@ public class ExperimentPlanData extends TeaModel {
         }
 
         /**
-         * <p>The experiment type: offline (offline experiment) or online (online experiment).</p>
+         * <p>The experiment type. Valid values: offline (offline experiment) and online (online experiment).</p>
          * 
          * <strong>example:</strong>
          * <p>offline</p>
@@ -239,7 +263,7 @@ public class ExperimentPlanData extends TeaModel {
         }
 
         /**
-         * <p>The name of the associated data processing pipeline. This field is empty if no pipeline is associated. After a pipeline is associated, when an experiment under this plan completes and writes experiment results to the Logstore, the system filters by the traceId of the current experiment trace and calls PreviewPipeline to write the results processed by the pipeline.</p>
+         * <p>The name of the associated data processing pipeline. This field is empty if no pipeline is associated. After a pipeline is associated, when an experiment execution under this plan completes and writes experiment results to the Logstore, the system filters by the traceId of the current experiment trace and calls PreviewPipeline to write the pipeline-processed trace results together.</p>
          * 
          * <strong>example:</strong>
          * <p>trace-process-pipeline</p>
@@ -250,7 +274,7 @@ public class ExperimentPlanData extends TeaModel {
         }
 
         /**
-         * <p>The experiment plan ID.</p>
+         * <p>The ID of the experiment plan.</p>
          * 
          * <strong>example:</strong>
          * <p>exp-plan-e95bff54685a4ae29ff3a834c1008a71</p>
@@ -261,7 +285,7 @@ public class ExperimentPlanData extends TeaModel {
         }
 
         /**
-         * <p>The experiment plan name.</p>
+         * <p>The name of the experiment plan.</p>
          * 
          * <strong>example:</strong>
          * <p>customer-service-eval</p>
@@ -283,7 +307,7 @@ public class ExperimentPlanData extends TeaModel {
         }
 
         /**
-         * <p>The status: pending, running, or stopped.</p>
+         * <p>The status. Valid values: pending, running, and stopped.</p>
          * 
          * <strong>example:</strong>
          * <p>pending</p>
@@ -294,7 +318,7 @@ public class ExperimentPlanData extends TeaModel {
         }
 
         /**
-         * <p>The update time, in milliseconds.</p>
+         * <p>The update time. The value is a millisecond timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1767229200000</p>

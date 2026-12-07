@@ -353,12 +353,12 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>OSS import</h2>
      * <ul>
-     * <li>When <code>source.type</code> is <code>oss</code>, <code>format</code>, <code>region</code>, <code>roleArn</code>, and <code>uri</code> in <code>source.oss</code> are required. You can omit <code>formatOptions</code> or pass an empty object <code>{}</code>. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit <code>source.inputFields</code>. When LeRobot has no processing nodes, you can pass <code>pipeline.nodes: []</code>. For MCAP, you must pass an empty array.</li>
-     * <li><code>sink.type</code> must be <code>dataset</code>, and <code>sink.dataset</code> must point to an existing dataset.</li>
-     * <li><code>executePolicy.mode</code> must be <code>RunOnce</code>. You can omit <code>runOnce</code>. OSS ignores the time window. If a time field is passed, the value must be an integer.</li>
-     * <li>A successful creation indicates that the submission is accepted. Call <code>ListPipelineRuns</code> with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.</li>
+     * <li>When source.type is oss, format, region, roleArn, and uri in source.oss are required. You can omit formatOptions or pass an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit source.inputFields. When LeRobot has no processing nodes, you can pass pipeline.nodes: []. For MCAP, you must pass an empty array.</li>
+     * <li>sink.type must be dataset, and sink.dataset must point to an existing dataset.</li>
+     * <li>executePolicy.mode must be RunOnce. You can omit runOnce. OSS ignores time windows. If a time field is passed, the value must be an integer.</li>
+     * <li>A successful creation indicates that the submission is accepted. Call ListPipelineRuns with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.</li>
      * </ul>
-     * <h3>OSS creation request example</h3>
+     * <h3>Sample OSS creation request</h3>
      * <pre><code class="language-json">{
      *   &quot;pipelineName&quot;: &quot;robot_import_example&quot;,
      *   &quot;pipeline&quot;: {&quot;nodes&quot;: []},
@@ -842,7 +842,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Calls GetExperimentPlan to query the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.</p>
+     * <p>Calls GetExperimentPlan to retrieve the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.</p>
      * 
      * @param request the request parameters of GetExperimentPlan  GetExperimentPlanRequest
      * @return GetExperimentPlanResponse
@@ -863,7 +863,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Calls the GetExperimentRun operation to query the details of an experiment run, including the status, progress, configuration snapshot, and associated evaluation task ID.</p>
+     * <p>Calls GetExperimentRun to query the details of an experiment run, including the status, progress, configuration snapshot, and associated evaluation task ID.</p>
      * 
      * @param request the request parameters of GetExperimentRun  GetExperimentRunRequest
      * @return GetExperimentRunResponse
@@ -1170,7 +1170,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Calls the ListExperimentRuns operation to query the experiment execution records of the current account in a specified AgentSpace. You can filter records by status, dataset, plan name, and experiment name, and paginate results by using page and pageSize.</p>
+     * <p>Calls ListExperimentRuns to query the experiment execution records of the current account in a specified AgentSpace. Supports filtering by status, dataset, plan name, and experiment name, and pagination by using <code>page</code> and <code>pageSize</code>.</p>
      * 
      * @param request the request parameters of ListExperimentRuns  ListExperimentRunsRequest
      * @return ListExperimentRunsResponse
@@ -1248,7 +1248,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Calls ListPipelines to query a list of pipelines. You can filter the results by name, schedule type, and schedule status, and use cursor-based pagination.</p>
+     * <p>Calls ListPipelines to query a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.</p>
      * 
      * @param request the request parameters of ListPipelines  ListPipelinesRequest
      * @return ListPipelinesResponse
@@ -1617,7 +1617,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Updates a specified experiment plan. Unspecified fields remain unchanged. Only plans created by the current account can be updated.</p>
+     * <p>Updates a specified experiment plan by calling UpdateExperimentPlan. Unpassed fields remain unchanged. Only plans created by the current account can be updated.</p>
      * 
      * @param request the request parameters of UpdateExperimentPlan  UpdateExperimentPlanRequest
      * @return UpdateExperimentPlanResponse

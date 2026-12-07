@@ -26,6 +26,10 @@ public class UpdateExperimentPlanRequest extends Request {
     private String planId;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("config")
+    private java.util.Map<String, ?> config;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("datasetId")
     private String datasetId;
 
@@ -73,6 +77,7 @@ public class UpdateExperimentPlanRequest extends Request {
         super(builder);
         this.agentSpace = builder.agentSpace;
         this.planId = builder.planId;
+        this.config = builder.config;
         this.datasetId = builder.datasetId;
         this.datasetProject = builder.datasetProject;
         this.description = builder.description;
@@ -111,6 +116,13 @@ public class UpdateExperimentPlanRequest extends Request {
      */
     public String getPlanId() {
         return this.planId;
+    }
+
+    /**
+     * @return config
+     */
+    public java.util.Map<String, ?> getConfig() {
+        return this.config;
     }
 
     /**
@@ -193,6 +205,7 @@ public class UpdateExperimentPlanRequest extends Request {
     public static final class Builder extends Request.Builder<UpdateExperimentPlanRequest, Builder> {
         private String agentSpace; 
         private String planId; 
+        private java.util.Map<String, ?> config; 
         private String datasetId; 
         private String datasetProject; 
         private String description; 
@@ -213,6 +226,7 @@ public class UpdateExperimentPlanRequest extends Request {
             super(request);
             this.agentSpace = request.agentSpace;
             this.planId = request.planId;
+            this.config = request.config;
             this.datasetId = request.datasetId;
             this.datasetProject = request.datasetProject;
             this.description = request.description;
@@ -247,6 +261,18 @@ public class UpdateExperimentPlanRequest extends Request {
         public Builder planId(String planId) {
             this.putPathParameter("planId", planId);
             this.planId = planId;
+            return this;
+        }
+
+        /**
+         * <p>The experiment-level common configuration. evaluation.scoringCount specifies the number of evaluations per data entry. Valid values: 1, 3, and 5. Default value: 1. If config is omitted during an update, the original value is retained. If an empty object is passed, the default settings are restored.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;evaluation&quot;:{&quot;scoringCount&quot;:3}}</p>
+         */
+        public Builder config(java.util.Map<String, ?> config) {
+            this.putBodyParameter("config", config);
+            this.config = config;
             return this;
         }
 
@@ -311,7 +337,7 @@ public class UpdateExperimentPlanRequest extends Request {
         }
 
         /**
-         * <p>The list of experiment configurations. When passed, the entire list is replaced. The number of items must be between 1 and 5.</p>
+         * <p>The list of experiment configurations. When passed, the entire list is replaced. The number of items must be 1 to 5.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;label&quot;: &quot;A&quot;, &quot;name&quot;: &quot;baseline&quot;, &quot;modelName&quot;: &quot;qwen-max&quot;}]</p>
@@ -326,7 +352,7 @@ public class UpdateExperimentPlanRequest extends Request {
          * <p>Optional.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;question&quot;: &quot;How do I request a refund?&quot;}</p>
+         * <p>{&quot;question&quot;: &quot;How do I get a refund?&quot;}</p>
          */
         public Builder input(java.util.Map<String, ?> input) {
             this.putBodyParameter("input", input);
@@ -335,7 +361,7 @@ public class UpdateExperimentPlanRequest extends Request {
         }
 
         /**
-         * <p>The name of the associated data processing pipeline. This parameter is optional. If this parameter is not specified, the pipeline is not updated. If an empty character string is specified, the association is dissociated. After the association, when an experiment under this plan executes and completes writing experiment results to the Logstore, the system filters by the traceId of the current experiment trace and invokes PreviewPipeline to write the results processed by the pipeline.</p>
+         * <p>The name of the associated data processing pipeline. This parameter is optional. If it is not passed, the pipeline is not updated. If an empty character string is passed, the pipeline is dissociated. After association, when an experiment under this plan executes and completes writing experiment results to the Logstore, it filters by the traceId of the current experiment trace and invokes PreviewPipeline to write the results processed by the pipeline together.</p>
          * 
          * <strong>example:</strong>
          * <p>my-pipeline</p>

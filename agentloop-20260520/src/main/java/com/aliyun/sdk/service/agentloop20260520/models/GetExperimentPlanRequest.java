@@ -73,7 +73,7 @@ public class GetExperimentPlanRequest extends Request {
         } 
 
         /**
-         * <p>The AgentSpace name.</p>
+         * <p>The name of the AgentSpace.</p>
          * 
          * <strong>example:</strong>
          * <p>al-playground-cn-hongkong</p>
