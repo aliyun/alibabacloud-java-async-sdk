@@ -73,7 +73,7 @@ public class RemoveDesktopGroupConfigRequest extends Request {
         } 
 
         /**
-         * <p>The name of the desktop pool configuration to be removed.</p>
+         * <p>The name of the cloud desktop group configuration to remove.</p>
          * 
          * <strong>example:</strong>
          * <p>demo-config</p>
@@ -85,7 +85,7 @@ public class RemoveDesktopGroupConfigRequest extends Request {
         }
 
         /**
-         * <p>The ID of the desktop pool.</p>
+         * <p>The ID of the cloud desktop group.</p>
          * 
          * <strong>example:</strong>
          * <p>dg-2i8qxpv6t1a03****</p>

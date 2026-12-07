@@ -1527,6 +1527,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of CreateUserOssPath  CreateUserOssPathRequest
+     * @return CreateUserOssPathResponse
+     */
+    @Override
+    public CompletableFuture<CreateUserOssPathResponse> createUserOssPath(CreateUserOssPathRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("CreateUserOssPath").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateUserOssPathResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateUserOssPathResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of CreateUserTags  CreateUserTagsRequest
      * @return CreateUserTagsResponse
      */
@@ -3043,8 +3061,8 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>After you run a command, the command is not guaranteed to succeed or produce the expected results. Check the actual execution results based on the response of this operation.</li>
-     * <li>You can query execution information from the last two weeks. A maximum of 100,000 execution records are retained.</li>
+     * <li>After you run a command, the command may not be successfully executed or produce the expected results. You must check the actual execution results based on the return values of the API operation. The actual output prevails.</li>
+     * <li>You can query the execution information of the last two weeks. A maximum of 100,000 execution records are retained.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeInvocations  DescribeInvocationsRequest
@@ -3839,6 +3857,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of DescribeUserOssPath  DescribeUserOssPathRequest
+     * @return DescribeUserOssPathResponse
+     */
+    @Override
+    public CompletableFuture<DescribeUserOssPathResponse> describeUserOssPath(DescribeUserOssPathRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeUserOssPath").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeUserOssPathResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DescribeUserOssPathResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of DescribeUserProfilePathRules  DescribeUserProfilePathRulesRequest
      * @return DescribeUserProfilePathRulesResponse
      */
@@ -4339,6 +4375,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of GetExportTransferFileRecordsResult  GetExportTransferFileRecordsResultRequest
+     * @return GetExportTransferFileRecordsResultResponse
+     */
+    @Override
+    public CompletableFuture<GetExportTransferFileRecordsResultResponse> getExportTransferFileRecordsResult(GetExportTransferFileRecordsResultRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetExportTransferFileRecordsResult").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetExportTransferFileRecordsResultResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetExportTransferFileRecordsResultResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of GetOfficeSiteSsoStatus  GetOfficeSiteSsoStatusRequest
      * @return GetOfficeSiteSsoStatusResponse
      */
@@ -4369,6 +4423,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GetPeripheralDriverSwitchStatusResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetSamlIdpMetadata  GetSamlIdpMetadataRequest
+     * @return GetSamlIdpMetadataResponse
+     */
+    @Override
+    public CompletableFuture<GetSamlIdpMetadataResponse> getSamlIdpMetadata(GetSamlIdpMetadataRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetSamlIdpMetadata").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetSamlIdpMetadataResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetSamlIdpMetadataResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

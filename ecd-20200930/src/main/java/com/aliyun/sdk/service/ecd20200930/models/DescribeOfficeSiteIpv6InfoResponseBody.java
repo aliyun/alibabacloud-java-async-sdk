@@ -75,7 +75,7 @@ public class DescribeOfficeSiteIpv6InfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the request.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>A87DBB05-653A-5E4B-B72B-5F4A1E07****</p>

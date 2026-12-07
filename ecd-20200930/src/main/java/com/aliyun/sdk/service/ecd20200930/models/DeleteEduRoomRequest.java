@@ -75,7 +75,11 @@ public class DeleteEduRoomRequest extends Request {
         } 
 
         /**
+         * <p>The ID of the classroom to delete.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>er-0bzwt****</p>
          */
         public Builder eduRoomId(String eduRoomId) {
             this.putQueryParameter("EduRoomId", eduRoomId);
@@ -84,7 +88,11 @@ public class DeleteEduRoomRequest extends Request {
         }
 
         /**
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.putQueryParameter("RegionId", regionId);

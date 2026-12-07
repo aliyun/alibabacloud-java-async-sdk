@@ -54,6 +54,10 @@ public class DescribeInvocationsRequest extends Request {
     private String invokeStatus;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("JobId")
+    private String jobId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("MaxResults")
     @com.aliyun.core.annotation.Validation(maximum = 50)
     private Integer maxResults;
@@ -78,6 +82,7 @@ public class DescribeInvocationsRequest extends Request {
         this.includeOutput = builder.includeOutput;
         this.invokeId = builder.invokeId;
         this.invokeStatus = builder.invokeStatus;
+        this.jobId = builder.jobId;
         this.maxResults = builder.maxResults;
         this.nextToken = builder.nextToken;
         this.regionId = builder.regionId;
@@ -160,6 +165,13 @@ public class DescribeInvocationsRequest extends Request {
     }
 
     /**
+     * @return jobId
+     */
+    public String getJobId() {
+        return this.jobId;
+    }
+
+    /**
      * @return maxResults
      */
     public Integer getMaxResults() {
@@ -190,6 +202,7 @@ public class DescribeInvocationsRequest extends Request {
         private Boolean includeOutput; 
         private String invokeId; 
         private String invokeStatus; 
+        private String jobId; 
         private Integer maxResults; 
         private String nextToken; 
         private String regionId; 
@@ -209,6 +222,7 @@ public class DescribeInvocationsRequest extends Request {
             this.includeOutput = request.includeOutput;
             this.invokeId = request.invokeId;
             this.invokeStatus = request.invokeStatus;
+            this.jobId = request.jobId;
             this.maxResults = request.maxResults;
             this.nextToken = request.nextToken;
             this.regionId = request.regionId;
@@ -227,7 +241,7 @@ public class DescribeInvocationsRequest extends Request {
         }
 
         /**
-         * <p>The encoding method of the returned data.</p>
+         * <p>The encoding format of the returned data.</p>
          * 
          * <strong>example:</strong>
          * <p>PlainText</p>
@@ -239,7 +253,7 @@ public class DescribeInvocationsRequest extends Request {
         }
 
         /**
-         * <p>The cloud desktop ID. If you specify a cloud desktop, all script execution records for that cloud desktop are queried.</p>
+         * <p>The ID of the cloud desktop. If a cloud desktop is specified, all script execution records of the cloud desktop are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>ecd-7w78ozhjcwa3u****</p>
@@ -253,7 +267,7 @@ public class DescribeInvocationsRequest extends Request {
         /**
          * <p>The list of cloud desktop IDs.</p>
          * <blockquote>
-         * <p>The DesktopId parameter will be deprecated. Use this parameter to pass the list of cloud desktop IDs.</p>
+         * <p>The <code>DesktopId</code> parameter will be deprecated. Use this parameter to pass the list of cloud desktop IDs.</p>
          * </blockquote>
          */
         public Builder desktopIds(java.util.List<String> desktopIds) {
@@ -284,7 +298,7 @@ public class DescribeInvocationsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to return the output of the script execution in the results.</p>
+         * <p>Specifies whether to return the output information of the script execution in the result.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -296,7 +310,7 @@ public class DescribeInvocationsRequest extends Request {
         }
 
         /**
-         * <p>The execution ID of the script process. Obtained from the response of <a href="~~RunCommand~~">RunCommand</a>.</p>
+         * <p>The execution ID of the script process. This value is obtained from the response parameter of the <a href="~~RunCommand~~">RunCommand</a> operation.</p>
          * 
          * <strong>example:</strong>
          * <p>t-hz0jdfwd9f****</p>
@@ -308,7 +322,7 @@ public class DescribeInvocationsRequest extends Request {
         }
 
         /**
-         * <p>The overall execution status of the script. The overall execution status is determined by the combined execution status of one or more cloud desktops in the invocation.</p>
+         * <p>The overall execution status of the script. The overall execution status depends on the combined execution status of one or more cloud desktops in the execution task.</p>
          * 
          * <strong>example:</strong>
          * <p>Finished</p>
@@ -320,7 +334,19 @@ public class DescribeInvocationsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page for a paged query.    </p>
+         * <p>The ID of the command task, which starts with ct-.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ct-0bf5d87fmqqmgxxxx</p>
+         */
+        public Builder jobId(String jobId) {
+            this.putQueryParameter("JobId", jobId);
+            this.jobId = jobId;
+            return this;
+        }
+
+        /**
+         * <p>The number of entries per page for a paging query.    </p>
          * <ul>
          * <li>Maximum value: 50.</li>
          * <li>Default value: 10.</li>
@@ -336,7 +362,7 @@ public class DescribeInvocationsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token. Set this parameter to the NextToken value returned in the previous API call.</p>
+         * <p>The pagination token. The value is the NextToken parameter value returned by the previous API call.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAV3MpHK1AP0pfERHZN5pu6nmB7qrRFJ8vmttjxPL****</p>
@@ -348,7 +374,7 @@ public class DescribeInvocationsRequest extends Request {
         }
 
         /**
-         * <p>The region ID. Call <a href="~~DescribeRegions~~">DescribeRegions</a> to query the regions supported by Elastic Desktop Service.</p>
+         * <p>The region ID. You can call the <a href="~~DescribeRegions~~">DescribeRegions</a> operation to query the list of regions supported by cloud desktops.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

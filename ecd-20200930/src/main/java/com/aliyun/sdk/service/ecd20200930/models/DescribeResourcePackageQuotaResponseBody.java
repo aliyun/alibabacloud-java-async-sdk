@@ -91,7 +91,7 @@ public class DescribeResourcePackageQuotaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total resource plan quota.</p>
+         * <p>The total quota of resource plans.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -102,7 +102,7 @@ public class DescribeResourcePackageQuotaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The used resource plan quota.</p>
+         * <p>The used quota of resource plans.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>

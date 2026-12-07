@@ -93,7 +93,7 @@ public class DescribeUnusualDesktopUserResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The token used to start the next query. If NextToken is empty, no more results are available.</p>
+         * <p>The token used to start the next query. If this parameter is empty, no more results are available.</p>
          * 
          * <strong>example:</strong>
          * <p>caeba0bbb2be03f84eb48b699f0a****</p>
@@ -126,7 +126,7 @@ public class DescribeUnusualDesktopUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of resources associated with unavailable AD domain accounts, including the resource ID, name, workspace information, and unavailable AD domain account name.</p>
+         * <p>The list of resources associated with unavailable AD domain accounts, including the resource ID, name, workspace information, and the names of the unavailable AD domain accounts.</p>
          */
         public Builder unusualDesktopUsers(java.util.List<UnusualDesktopUsers> unusualDesktopUsers) {
             this.unusualDesktopUsers = unusualDesktopUsers;
@@ -266,7 +266,7 @@ public class DescribeUnusualDesktopUserResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource ID, which is the Cloud Desktop ID or Cloud Desktop pool ID.</p>
+             * <p>The resource ID, which is the cloud desktop ID or cloud desktop pool ID.</p>
              * 
              * <strong>example:</strong>
              * <p>ecd-65zx70kkumz38p3v*</p>
@@ -277,7 +277,7 @@ public class DescribeUnusualDesktopUserResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource name, which is the Cloud Desktop name or Cloud Desktop pool name.</p>
+             * <p>The resource name, which is the cloud desktop name or cloud desktop pool name.</p>
              * 
              * <strong>example:</strong>
              * <p>user01&quot;s desktop</p>
@@ -288,7 +288,7 @@ public class DescribeUnusualDesktopUserResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource type. A value of desktop indicates a Cloud Desktop, and a value of desktopGroup indicates a Cloud Desktop pool.</p>
+             * <p>The resource type. A value of desktop indicates a cloud desktop, and a value of desktopGroup indicates a cloud desktop pool.</p>
              * 
              * <strong>example:</strong>
              * <p>desktop</p>

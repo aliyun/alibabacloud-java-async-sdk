@@ -643,6 +643,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateTemplateResponse> createTemplate(CreateTemplateRequest request);
 
     /**
+     * @param request the request parameters of CreateUserOssPath  CreateUserOssPathRequest
+     * @return CreateUserOssPathResponse
+     */
+    CompletableFuture<CreateUserOssPathResponse> createUserOssPath(CreateUserOssPathRequest request);
+
+    /**
      * @param request the request parameters of CreateUserTags  CreateUserTagsRequest
      * @return CreateUserTagsResponse
      */
@@ -1211,8 +1217,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>After you run a command, the command is not guaranteed to succeed or produce the expected results. Check the actual execution results based on the response of this operation.</li>
-     * <li>You can query execution information from the last two weeks. A maximum of 100,000 execution records are retained.</li>
+     * <li>After you run a command, the command may not be successfully executed or produce the expected results. You must check the actual execution results based on the return values of the API operation. The actual output prevails.</li>
+     * <li>You can query the execution information of the last two weeks. A maximum of 100,000 execution records are retained.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeInvocations  DescribeInvocationsRequest
@@ -1539,6 +1545,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeUserConnectionRecordsResponse> describeUserConnectionRecords(DescribeUserConnectionRecordsRequest request);
 
     /**
+     * @param request the request parameters of DescribeUserOssPath  DescribeUserOssPathRequest
+     * @return DescribeUserOssPathResponse
+     */
+    CompletableFuture<DescribeUserOssPathResponse> describeUserOssPath(DescribeUserOssPathRequest request);
+
+    /**
      * @param request the request parameters of DescribeUserProfilePathRules  DescribeUserProfilePathRulesRequest
      * @return DescribeUserProfilePathRulesResponse
      */
@@ -1727,6 +1739,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetDesktopGroupDetailResponse> getDesktopGroupDetail(GetDesktopGroupDetailRequest request);
 
     /**
+     * @param request the request parameters of GetExportTransferFileRecordsResult  GetExportTransferFileRecordsResultRequest
+     * @return GetExportTransferFileRecordsResultResponse
+     */
+    CompletableFuture<GetExportTransferFileRecordsResultResponse> getExportTransferFileRecordsResult(GetExportTransferFileRecordsResultRequest request);
+
+    /**
      * @param request the request parameters of GetOfficeSiteSsoStatus  GetOfficeSiteSsoStatusRequest
      * @return GetOfficeSiteSsoStatusResponse
      */
@@ -1737,6 +1755,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetPeripheralDriverSwitchStatusResponse
      */
     CompletableFuture<GetPeripheralDriverSwitchStatusResponse> getPeripheralDriverSwitchStatus(GetPeripheralDriverSwitchStatusRequest request);
+
+    /**
+     * @param request the request parameters of GetSamlIdpMetadata  GetSamlIdpMetadataRequest
+     * @return GetSamlIdpMetadataResponse
+     */
+    CompletableFuture<GetSamlIdpMetadataResponse> getSamlIdpMetadata(GetSamlIdpMetadataRequest request);
 
     /**
      * @param request the request parameters of GetSpMetadata  GetSpMetadataRequest

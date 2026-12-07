@@ -60,7 +60,7 @@ public class GetPeripheralDriverSwitchStatusRequest extends Request {
         } 
 
         /**
-         * <p>The owner type of the peripheral driver to query.</p>
+         * <p>The ownership type of the peripheral driver to query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
