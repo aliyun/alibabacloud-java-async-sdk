@@ -74,7 +74,7 @@ public class SwitchCrossRegionReplicationRequest extends Request {
         } 
 
         /**
-         * <p>The name of the MaxCompute project to switch to the backup cluster. This parameter is required.</p>
+         * <p>The name of the MaxCompute project to be switched to the backup cluster. This parameter is required.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,7 +87,7 @@ public class SwitchCrossRegionReplicationRequest extends Request {
         }
 
         /**
-         * <p>This parameter is optional. The server uses the tenant ID associated with the current request identity to verify project ownership. Specifying this parameter does not change the tenant that performs the operation.</p>
+         * <p>Optional. The server uses the tenant ID associated with the current request identity to verify project ownership. Specifying this parameter does not change the tenant to which the operation belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>1000000000000000</p>

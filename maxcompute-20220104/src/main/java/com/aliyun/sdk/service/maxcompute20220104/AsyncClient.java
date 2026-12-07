@@ -61,7 +61,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\&quot;s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.</p>
+     * <p>Invokes the MaxAgent intelligent service, which provides features such as product consultation, business data queries, and job diagnostics for MaxCompute. The API streams the infer procedure, reply messages, and artifact events of the agent by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context. You can trigger Solutions workflows by using preset commands and commit structured confirmation information for trial runs or full execute by using workflowRequest.</p>
      * 
      * @param request the request parameters of ChatSse  ChatSseRequest
      * @return ChatSseResponse
@@ -433,6 +433,18 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetCrossRegionReplicationTrendsResponse> getCrossRegionReplicationTrends(GetCrossRegionReplicationTrendsRequest request);
 
     /**
+     * @param request the request parameters of GetDiagnosisCount  GetDiagnosisCountRequest
+     * @return GetDiagnosisCountResponse
+     */
+    CompletableFuture<GetDiagnosisCountResponse> getDiagnosisCount(GetDiagnosisCountRequest request);
+
+    /**
+     * @param request the request parameters of GetDisasterRecovery  GetDisasterRecoveryRequest
+     * @return GetDisasterRecoveryResponse
+     */
+    CompletableFuture<GetDisasterRecoveryResponse> getDisasterRecovery(GetDisasterRecoveryRequest request);
+
+    /**
      * @param request the request parameters of GetEcsQuotaUsage  GetEcsQuotaUsageRequest
      * @return GetEcsQuotaUsageResponse
      */
@@ -445,6 +457,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetEffectivePlanResponse> getEffectivePlan(GetEffectivePlanRequest request);
 
     /**
+     * @param request the request parameters of GetErrorMsg  GetErrorMsgRequest
+     * @return GetErrorMsgResponse
+     */
+    CompletableFuture<GetErrorMsgResponse> getErrorMsg(GetErrorMsgRequest request);
+
+    /**
      * @param request the request parameters of GetExistUserResourceRegion  GetExistUserResourceRegionRequest
      * @return GetExistUserResourceRegionResponse
      */
@@ -455,6 +473,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetFunctionInfoResponse
      */
     CompletableFuture<GetFunctionInfoResponse> getFunctionInfo(GetFunctionInfoRequest request);
+
+    /**
+     * @param request the request parameters of GetFuxiSensor  GetFuxiSensorRequest
+     * @return GetFuxiSensorResponse
+     */
+    CompletableFuture<GetFuxiSensorResponse> getFuxiSensor(GetFuxiSensorRequest request);
 
     /**
      * @param request the request parameters of GetIfSupportMultiAz  GetIfSupportMultiAzRequest
@@ -544,6 +568,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetLogviewDownloadUrlResponse> getLogviewDownloadUrl(GetLogviewDownloadUrlRequest request);
 
     /**
+     * @param request the request parameters of GetLogviewTableDownloadUrl  GetLogviewTableDownloadUrlRequest
+     * @return GetLogviewTableDownloadUrlResponse
+     */
+    CompletableFuture<GetLogviewTableDownloadUrlResponse> getLogviewTableDownloadUrl(GetLogviewTableDownloadUrlRequest request);
+
+    /**
      * @param request the request parameters of GetMaterializedView  GetMaterializedViewRequest
      * @return GetMaterializedViewResponse
      */
@@ -560,6 +590,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetMaterializedViewsUtilityByProjectResponse
      */
     CompletableFuture<GetMaterializedViewsUtilityByProjectResponse> getMaterializedViewsUtilityByProject(GetMaterializedViewsUtilityByProjectRequest request);
+
+    /**
+     * @param request the request parameters of GetMatrixByParserTypeAndId  GetMatrixByParserTypeAndIdRequest
+     * @return GetMatrixByParserTypeAndIdResponse
+     */
+    CompletableFuture<GetMatrixByParserTypeAndIdResponse> getMatrixByParserTypeAndId(GetMatrixByParserTypeAndIdRequest request);
 
     /**
      * @param request the request parameters of GetMetric  GetMetricRequest
@@ -672,6 +708,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetNetworkLinkResponse> getNetworkLink(GetNetworkLinkRequest request);
 
     /**
+     * @param request the request parameters of GetOperationHistory  GetOperationHistoryRequest
+     * @return GetOperationHistoryResponse
+     */
+    CompletableFuture<GetOperationHistoryResponse> getOperationHistory(GetOperationHistoryRequest request);
+
+    /**
      * @param request the request parameters of GetPackage  GetPackageRequest
      * @return GetPackageResponse
      */
@@ -756,6 +798,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetRunningJobsResponse> getRunningJobs(GetRunningJobsRequest request);
 
     /**
+     * @param request the request parameters of GetSQLJobDiagnosis  GetSQLJobDiagnosisRequest
+     * @return GetSQLJobDiagnosisResponse
+     */
+    CompletableFuture<GetSQLJobDiagnosisResponse> getSQLJobDiagnosis(GetSQLJobDiagnosisRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
      * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission Service before you call this API operation.</p>
@@ -832,10 +880,22 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetStorageSummaryComparedResponse> getStorageSummaryCompared(GetStorageSummaryComparedRequest request);
 
     /**
+     * @param request the request parameters of GetSubStatusHistory  GetSubStatusHistoryRequest
+     * @return GetSubStatusHistoryResponse
+     */
+    CompletableFuture<GetSubStatusHistoryResponse> getSubStatusHistory(GetSubStatusHistoryRequest request);
+
+    /**
      * @param request the request parameters of GetTableInfo  GetTableInfoRequest
      * @return GetTableInfoResponse
      */
     CompletableFuture<GetTableInfoResponse> getTableInfo(GetTableInfoRequest request);
+
+    /**
+     * @param request the request parameters of GetTaskType  GetTaskTypeRequest
+     * @return GetTaskTypeResponse
+     */
+    CompletableFuture<GetTaskTypeResponse> getTaskType(GetTaskTypeRequest request);
 
     /**
      * @param request the request parameters of GetTenant  GetTenantRequest
@@ -985,10 +1045,40 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListConversationsResponse> listConversations(ListConversationsRequest request);
 
     /**
+     * @param request the request parameters of ListCrossRegionRepTables  ListCrossRegionRepTablesRequest
+     * @return ListCrossRegionRepTablesResponse
+     */
+    CompletableFuture<ListCrossRegionRepTablesResponse> listCrossRegionRepTables(ListCrossRegionRepTablesRequest request);
+
+    /**
      * @param request the request parameters of ListCrossRegionReplications  ListCrossRegionReplicationsRequest
      * @return ListCrossRegionReplicationsResponse
      */
     CompletableFuture<ListCrossRegionReplicationsResponse> listCrossRegionReplications(ListCrossRegionReplicationsRequest request);
+
+    /**
+     * @param request the request parameters of ListDisasterRecoveries  ListDisasterRecoveriesRequest
+     * @return ListDisasterRecoveriesResponse
+     */
+    CompletableFuture<ListDisasterRecoveriesResponse> listDisasterRecoveries(ListDisasterRecoveriesRequest request);
+
+    /**
+     * @param request the request parameters of ListDisasterRecoveryAz  ListDisasterRecoveryAzRequest
+     * @return ListDisasterRecoveryAzResponse
+     */
+    CompletableFuture<ListDisasterRecoveryAzResponse> listDisasterRecoveryAz(ListDisasterRecoveryAzRequest request);
+
+    /**
+     * @param request the request parameters of ListDisasterRecoveryPartitions  ListDisasterRecoveryPartitionsRequest
+     * @return ListDisasterRecoveryPartitionsResponse
+     */
+    CompletableFuture<ListDisasterRecoveryPartitionsResponse> listDisasterRecoveryPartitions(ListDisasterRecoveryPartitionsRequest request);
+
+    /**
+     * @param request the request parameters of ListDisasterRecoveryTables  ListDisasterRecoveryTablesRequest
+     * @return ListDisasterRecoveryTablesResponse
+     */
+    CompletableFuture<ListDisasterRecoveryTablesResponse> listDisasterRecoveryTables(ListDisasterRecoveryTablesRequest request);
 
     /**
      * @param request the request parameters of ListEndpointByRegion  ListEndpointByRegionRequest
@@ -1177,6 +1267,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListPeriodicTasksResponse> listPeriodicTasks(ListPeriodicTasksRequest request);
 
     /**
+     * @param request the request parameters of ListProjectDrProgress  ListProjectDrProgressRequest
+     * @return ListProjectDrProgressResponse
+     */
+    CompletableFuture<ListProjectDrProgressResponse> listProjectDrProgress(ListProjectDrProgressRequest request);
+
+    /**
      * @param request the request parameters of ListProjectMvRecommendations  ListProjectMvRecommendationsRequest
      * @return ListProjectMvRecommendationsResponse
      */
@@ -1336,6 +1432,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<LivyProxyResponse> livyProxy(LivyProxyRequest request);
 
     /**
+     * @param request the request parameters of MessageInfo  MessageInfoRequest
+     * @return MessageInfoResponse
+     */
+    CompletableFuture<MessageInfoResponse> messageInfo(MessageInfoRequest request);
+
+    /**
      * @param request the request parameters of OperateOdpsCatalog  OperateOdpsCatalogRequest
      * @return OperateOdpsCatalogResponse
      */
@@ -1488,6 +1590,14 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<RetryMmsTaskResponse> retryMmsTask(RetryMmsTaskRequest request);
 
     /**
+     * @param request the request parameters of SaveLogview  SaveLogviewRequest
+     * @return SaveLogviewResponse
+     */
+    CompletableFuture<SaveLogviewResponse> saveLogview(SaveLogviewRequest request);
+
+<ReturnT> CompletableFuture<ReturnT> saveLogviewWithAsyncResponseHandler(SaveLogviewRequest request, AsyncResponseHandler<SaveLogviewResponse, ReturnT> responseHandler);
+
+    /**
      * @param request the request parameters of SetTableStorageTier  SetTableStorageTierRequest
      * @return SetTableStorageTierResponse
      */
@@ -1594,6 +1704,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return TriggerMmsTimerResponse
      */
     CompletableFuture<TriggerMmsTimerResponse> triggerMmsTimer(TriggerMmsTimerRequest request);
+
+    /**
+     * @param request the request parameters of TriggerSQLJobDiagnosis  TriggerSQLJobDiagnosisRequest
+     * @return TriggerSQLJobDiagnosisResponse
+     */
+    CompletableFuture<TriggerSQLJobDiagnosisResponse> triggerSQLJobDiagnosis(TriggerSQLJobDiagnosisRequest request);
 
     /**
      * @param request the request parameters of UntagResources  UntagResourcesRequest

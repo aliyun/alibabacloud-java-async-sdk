@@ -141,7 +141,7 @@ public class GetConversationMessagesRequest extends Request {
          * <ul>
          * <li>true: Refreshes the status.</li>
          * <li>false: Does not refresh the status.
-         * Default value: false. The refresh result is returned in the runRefresh field.</li>
+         * Default value: false. The refresh results are returned in the runRefresh field.</li>
          * </ul>
          */
         public Builder refreshRuns(Boolean refreshRuns) {

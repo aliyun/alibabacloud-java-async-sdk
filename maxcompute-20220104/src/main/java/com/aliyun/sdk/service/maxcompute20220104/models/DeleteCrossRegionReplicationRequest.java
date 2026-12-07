@@ -74,7 +74,7 @@ public class DeleteCrossRegionReplicationRequest extends Request {
         } 
 
         /**
-         * <p>The name of the source project for which to delete the cross-region replication task.</p>
+         * <p>The name of the source project from which the cross-region replication task is to be deleted.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -270,7 +270,7 @@ public class ChatSseRequest extends Request {
         } 
 
         /**
-         * <p>The credential used to verify the ownership of the AccessKey (AK) identity. This parameter is automatically injected by the POP gateway during request forwarding. Callers do not need to pass this parameter.</p>
+         * <p>The credential used to verify the AccessKey identity ownership. This parameter is automatically injected by the POP gateway when forwarding requests. Callers do not need to specify this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>auto-injected-by-pop</p>
@@ -282,7 +282,7 @@ public class ChatSseRequest extends Request {
         }
 
         /**
-         * <p>The agent type. Valid values: MaxAgent (default, MaxCompute intelligent assistant) and DataAgent (data analytics agent).</p>
+         * <p>The type of the agent. Valid values: MaxAgent (default, MaxCompute intelligent assistant) and DataAgent (data analytics agent).</p>
          * 
          * <strong>example:</strong>
          * <p>DataAgent</p>
@@ -306,7 +306,7 @@ public class ChatSseRequest extends Request {
         }
 
         /**
-         * <p>The ID of an existing analysis run. The value is a 32-character lowercase hexadecimal string. This parameter is only used to re-initiate an interpretation for a completed analysis run. It cannot be used together with prompt, commandId, reportOnCompletion, or the deep mode. Otherwise, a 400 error is returned.</p>
+         * <p>The ID of an existing analysis run. The value is a 32-character lowercase hexadecimal string. This parameter is used only to re-initiate an interpretation for a completed analysis run. This parameter cannot be used together with prompt, commandId, reportOnCompletion, or the deep mode. Otherwise, a 400 error is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>9f8e7d6c5b4a39281706f5e4d3c2b1a0</p>
@@ -318,7 +318,7 @@ public class ChatSseRequest extends Request {
         }
 
         /**
-         * <p>The unique identifier for a multi-turn conversation. Conversations with the same chatId share the same context. The value must start with a lowercase letter or a digit, and can contain lowercase letters, digits, underscores (_), and hyphens (-). The value must be 1 to 64 characters in length.</p>
+         * <p>The unique identifier for a multi-turn conversation. Conversations with the same chatId share the same context. The value must start with a lowercase letter or a digit, and can contain lowercase letters, digits, underscores (_), and hyphens (-). The length is 1 to 64 characters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -343,7 +343,7 @@ public class ChatSseRequest extends Request {
         }
 
         /**
-         * <p>The JSON string passed when starting a new standard DataAgent conversation in a dashboard. The value can be up to 32,768 characters in length. It includes the dashboard ID <code>dashboardId</code>, current version <code>version</code>, operation intent <code>intent</code> (<code>read</code> for interpretation, <code>modify</code> for modification), and optional <code>clientFilters</code> (up to 40 items). You must also provide <code>prompt</code>, set <code>agentType</code> to <code>DataAgent</code>, and omit the command, run ID, and auto-report options.</p>
+         * <p>The JSON string passed when starting a new standard DataAgent conversation in a dashboard. The value can be up to 32,768 characters in length. It includes the dashboard ID <code>dashboardId</code>, current version <code>version</code>, operation intent <code>intent</code> (<code>read</code> for interpretation, <code>modify</code> for modification), and optional <code>clientFilters</code> (up to 40 items). You must also provide <code>prompt</code>, set <code>agentType</code> to <code>DataAgent</code>, and omit the command, run ID, and automatic report options.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;dashboardId&quot;:&quot;01J8ZYK0Q4M5N6P7R8S9T0V1W2&quot;,&quot;version&quot;:1,&quot;intent&quot;:&quot;read&quot;}</p>
@@ -367,7 +367,7 @@ public class ChatSseRequest extends Request {
         }
 
         /**
-         * <p>The identifier of the project schema model. The server does not use this parameter in the current version. Passing this parameter does not affect the call result.</p>
+         * <p>The identifier of the project schema model. The server does not use this parameter in the current version. Specifying this parameter does not affect the call result.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -379,7 +379,7 @@ public class ChatSseRequest extends Request {
         }
 
         /**
-         * <p>The user question. You can leave this parameter empty when used with commandId, where the preset command provides the task input.</p>
+         * <p>The user&quot;s question. This parameter can be left empty when used with commandId, as the task input is provided by the preset command.</p>
          * 
          * <strong>example:</strong>
          * <p>What projects do I have</p>
@@ -391,7 +391,7 @@ public class ChatSseRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to automatically generate an interpretation report after the command execute is completed. If this parameter is set to true, commandId must point to a Solutions workflow. Otherwise, a 400 error is returned. Default value: false.</p>
+         * <p>Specifies whether to automatically generate an interpretation report after the command execute is completed. If you set this parameter to true, commandId must point to a Solutions workflow. Otherwise, a 400 error is returned. Default value: false.</p>
          */
         public Builder reportOnCompletion(Boolean reportOnCompletion) {
             this.putQueryParameter("reportOnCompletion", reportOnCompletion);

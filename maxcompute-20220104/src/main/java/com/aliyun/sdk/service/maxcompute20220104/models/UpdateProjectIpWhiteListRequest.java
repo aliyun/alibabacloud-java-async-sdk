@@ -90,8 +90,10 @@ public class UpdateProjectIpWhiteListRequest extends Request {
          * <p>The request body parameters.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;ipWhiteList&quot;:{&quot;ipList&quot;: &quot;&quot;, //string, separate multiple values with commas
-         *                 &quot;vpcIpList&quot;: &quot;&quot;}}</p>
+         * <p>json</p>
+         * <p>{&quot;ipWhiteList&quot;:{&quot;ipList&quot;: &quot;&quot;, //string Separate multiple values with commas
+         *                 &quot;vpcIpList&quot;: &quot;&quot;, //}
+         *                }</p>
          */
         public Builder body(String body) {
             this.putBodyParameter("body", body);

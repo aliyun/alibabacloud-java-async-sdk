@@ -106,7 +106,7 @@ public class CreateCrossRegionReplicationResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the cross-region replication task returned after the task is created.</p>
+         * <p>The ID of the cross-region replication task returned after the task is successfully created.</p>
          * 
          * <strong>example:</strong>
          * <p>12345</p>

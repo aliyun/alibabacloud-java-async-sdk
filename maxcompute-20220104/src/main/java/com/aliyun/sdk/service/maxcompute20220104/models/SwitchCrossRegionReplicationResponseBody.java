@@ -106,7 +106,7 @@ public class SwitchCrossRegionReplicationResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The value ok returned when the request is processed successfully. This value is returned when the switchover is completed, the project has no replication tasks, or the tasks have already been switched.</p>
+         * <p>Returns ok if the request is processed successfully. This value is returned when the switchover is completed, the project has no replication tasks, or the tasks have already been switched.</p>
          * 
          * <strong>example:</strong>
          * <p>ok</p>
@@ -139,7 +139,7 @@ public class SwitchCrossRegionReplicationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code of the request. The value is 200 if the request succeeds.</p>
+         * <p>The HTTP status code of the request. A value of 200 indicates that the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -150,7 +150,7 @@ public class SwitchCrossRegionReplicationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the request. You can provide this value for troubleshooting.</p>
+         * <p>The unique identifier of the request. Provide this value for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>00000000-0000-4000-8000-000000000001</p>
