@@ -355,7 +355,7 @@ public class GetRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether it can be cancelled.</p>
+             * <p>Indicates whether the interrupt can be canceled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -577,7 +577,13 @@ public class GetRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The interrupt reason. Valid values: <code>tool_call</code> (tool invocation requires handling), <code>input_required</code> (user input is required), <code>confirmation</code> (confirmation is required), and <code>out_of_band_approval</code> (waiting for out-of-band approval).</p>
+             * <p>The interrupt reason. Valid values:</p>
+             * <ul>
+             * <li><code>tool_call</code>: tool invoke processing required</li>
+             * <li><code>input_required</code>: user input required</li>
+             * <li><code>confirmation</code>: confirmation required</li>
+             * <li><code>out_of_band_approval</code>: out-of-band approval pending</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>input_required</p>
@@ -588,7 +594,7 @@ public class GetRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The JSON schema that the payload must conform to when resuming the interrupt.</p>
+             * <p>The JSON Schema that the payload must conform to when resuming the interrupt.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;region&quot;:{&quot;type&quot;:&quot;string&quot;}},&quot;required&quot;:[&quot;region&quot;]}</p>
@@ -599,7 +605,7 @@ public class GetRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tool invocation ID.</p>
+             * <p>The tool invoke ID.</p>
              * 
              * <strong>example:</strong>
              * <p>tool_call_example_001</p>
@@ -677,7 +683,11 @@ public class GetRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The outcome type. Valid values: <code>success</code> (successfully completed) and <code>interrupt</code> (waiting for interrupt handling).</p>
+             * <p>The outcome type. Valid values:</p>
+             * <ul>
+             * <li><code>success</code>: successfully completed</li>
+             * <li><code>interrupt</code>: waiting for interrupt processing</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>interrupt</p>
@@ -799,7 +809,7 @@ public class GetRunResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the run was created, in ISO 8601 format.</p>
+             * <p>The creation time of the run, in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-01-01T00:00:00Z</p>
@@ -840,7 +850,16 @@ public class GetRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The run status. Valid values: <code>PENDING</code> (pending execution), <code>RUNNING</code> (running), <code>WAITING_USER</code> (waiting for interrupt handling), <code>COMPLETED</code> (completed), <code>FAILED</code> (failed), <code>CANCELLED</code> (cancelled), and <code>REJECTED</code> (rejected).</p>
+             * <p>The run status. Valid values:</p>
+             * <ul>
+             * <li><code>PENDING</code>: pending execution</li>
+             * <li><code>RUNNING</code>: running</li>
+             * <li><code>WAITING_USER</code>: waiting for interrupt processing</li>
+             * <li><code>COMPLETED</code>: completed</li>
+             * <li><code>FAILED</code>: failed</li>
+             * <li><code>CANCELLED</code>: canceled</li>
+             * <li><code>REJECTED</code>: rejected</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>COMPLETED</p>
@@ -851,7 +870,7 @@ public class GetRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the run was last updated, in ISO 8601 format.</p>
+             * <p>The last update time of the run, in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-01-01T00:01:00Z</p>

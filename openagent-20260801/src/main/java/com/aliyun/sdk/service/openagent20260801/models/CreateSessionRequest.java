@@ -73,7 +73,7 @@ public class CreateSessionRequest extends Request {
         } 
 
         /**
-         * <p>The request idempotency key. Use the same value and business parameters when you retry the same request.</p>
+         * <p>The idempotency key for the request. Use the same value and business parameters when retrying the same request.</p>
          * 
          * <strong>example:</strong>
          * <p>create-session-example-001</p>
