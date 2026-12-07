@@ -226,7 +226,7 @@ public class CreateGroupTextResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The mirror name.</p>
+         * <p>The image name.</p>
          * 
          * <strong>example:</strong>
          * <p>Project materials</p>

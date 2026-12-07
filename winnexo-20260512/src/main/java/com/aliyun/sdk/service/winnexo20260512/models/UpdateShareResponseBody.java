@@ -234,7 +234,7 @@ public class UpdateShareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message.</p>
+         * <p>The response message.</p>
          * 
          * <strong>example:</strong>
          * <p>Invalid request parameters</p>
@@ -278,7 +278,7 @@ public class UpdateShareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The current sharing scope. Valid values: PUBLIC and SPECIFIED.</p>
+         * <p>The current sharing scope: PUBLIC or SPECIFIED.</p>
          * 
          * <strong>example:</strong>
          * <p>SPECIFIED</p>
@@ -289,7 +289,7 @@ public class UpdateShareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether sharing is enabled.</p>
+         * <p>Specifies whether to enable sharing.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -311,7 +311,7 @@ public class UpdateShareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The relative path for in-site sharing. This parameter is empty when sharing is disabled.</p>
+         * <p>The relative path for internal sharing. This parameter is empty when sharing is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>/10001/share/output/token</p>
@@ -322,7 +322,7 @@ public class UpdateShareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The sharing token. This token is returned when sharing is enabled and can be used to access the public sharing preview API operation.</p>
+         * <p>The sharing token. This parameter is returned when sharing is enabled. You can use this token to access the public sharing preview API operation.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleShareToken</p>
@@ -333,7 +333,7 @@ public class UpdateShareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The current absolute sharing URL. This parameter is empty when sharing is disabled.</p>
+         * <p>The absolute URL of the current share. This parameter is empty when sharing is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/10001/share/output/token">https://example.com/10001/share/output/token</a></p>
@@ -344,7 +344,7 @@ public class UpdateShareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The current list of specified user group IDs.</p>
+         * <p>The list of currently specified user group IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>[]</p>
@@ -355,7 +355,7 @@ public class UpdateShareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The current list of specified user IDs.</p>
+         * <p>The list of currently specified user IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>[10001]</p>
@@ -368,9 +368,9 @@ public class UpdateShareResponseBody extends TeaModel {
         /**
          * <p>The type of the current permission. Valid values:</p>
          * <ul>
-         * <li>period: period type</li>
-         * <li>objective: objective type</li>
-         * <li>kr: key result type</li>
+         * <li>period: Period type.</li>
+         * <li>objective: Objective type.</li>
+         * <li>kr: Key result type.</li>
          * </ul>
          * 
          * <strong>example:</strong>

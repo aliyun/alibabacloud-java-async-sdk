@@ -141,7 +141,7 @@ public class CreateCustomOrgResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the organization.</p>
+         * <p>The organization name.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>

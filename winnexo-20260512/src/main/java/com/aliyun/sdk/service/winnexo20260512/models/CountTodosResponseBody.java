@@ -128,7 +128,7 @@ public class CountTodosResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of pending items with the PENDING primary status.</p>
+         * <p>The number of pending items with the primary status of PENDING.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -150,7 +150,7 @@ public class CountTodosResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of unread items where the readAt field of the handler is empty.</p>
+         * <p>The number of unread items where the readAt field of the assignee is empty.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

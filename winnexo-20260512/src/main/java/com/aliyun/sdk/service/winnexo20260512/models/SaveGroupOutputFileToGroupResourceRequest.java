@@ -160,7 +160,7 @@ public class SaveGroupOutputFileToGroupResourceRequest extends Request {
         } 
 
         /**
-         * <p>The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.</p>
+         * <p>The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
          * 
          * <strong>example:</strong>
          * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -172,7 +172,7 @@ public class SaveGroupOutputFileToGroupResourceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the target personal directory. If not specified, the default directory of the user is automatically resolved.</p>
+         * <p>The ID of the target personal directory. If not provided, the default directory of the user is automatically resolved.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleDirectoryId</p>
@@ -211,7 +211,11 @@ public class SaveGroupOutputFileToGroupResourceRequest extends Request {
         }
 
         /**
-         * <p>The save mode. Valid values: link (creates a link with 1:1 idempotence, and editing the deliverable synchronizes the resource) and copy (creates a copy with no limit on the number of times, and creates a snapshot).</p>
+         * <p>The save mode. Valid values:</p>
+         * <ul>
+         * <li>link: Link. The operation is 1:1 idempotent, and editing the deliverable synchronizes the resource.</li>
+         * <li>copy: Copy. The operation has no frequency limit and creates a snapshot.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -224,7 +228,7 @@ public class SaveGroupOutputFileToGroupResourceRequest extends Request {
         }
 
         /**
-         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+         * <p>The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -236,7 +240,7 @@ public class SaveGroupOutputFileToGroupResourceRequest extends Request {
         }
 
         /**
-         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+         * <p>The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -248,7 +252,7 @@ public class SaveGroupOutputFileToGroupResourceRequest extends Request {
         }
 
         /**
-         * <p>The tenant ID. This is a common parameter. For winnexo-cli, this parameter is explicitly passed by using the --tenant-id option.</p>
+         * <p>The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using --tenant-id.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>

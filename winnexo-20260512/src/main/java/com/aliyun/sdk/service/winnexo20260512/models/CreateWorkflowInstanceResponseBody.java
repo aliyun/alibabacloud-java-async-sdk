@@ -353,7 +353,7 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The unique external requirement ID within the workspace.</p>
+         * <p>The unique external requirement ID in the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>REQ-1001</p>
@@ -531,7 +531,7 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The raw runtime status. Valid values: BUILDING, RUNNING, SUCCEEDED, FAILED, and CANCELLED.</p>
+         * <p>The raw runtime status, such as BUILDING, RUNNING, SUCCEEDED, FAILED, or CANCELLED.</p>
          * 
          * <strong>example:</strong>
          * <p>RUNNING</p>
@@ -542,7 +542,7 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the current plan node was first started. This value is null if the node has not been executed.</p>
+         * <p>The time when the current plan node started for the first time. This value is null if the node has not been executed.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-16T10:30:00+08:00</p>
@@ -729,7 +729,7 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identifier of the handler or digital employee.</p>
+             * <p>The identifier of the handler or digital worker.</p>
              * 
              * <strong>example:</strong>
              * <p>user_10086</p>
@@ -762,7 +762,7 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The actual node type. Valid values: AGENT, HUMAN, and CONDITION.</p>
+             * <p>The actual node type, such as AGENT, HUMAN, or CONDITION.</p>
              * 
              * <strong>example:</strong>
              * <p>AGENT</p>
@@ -906,7 +906,7 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identifier of the handler or digital employee.</p>
+             * <p>The identifier of the handler or digital worker.</p>
              * 
              * <strong>example:</strong>
              * <p>user_10086</p>
@@ -939,7 +939,7 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The actual node type. Valid values: AGENT, HUMAN, and CONDITION.</p>
+             * <p>The actual node type, such as AGENT, HUMAN, or CONDITION.</p>
              * 
              * <strong>example:</strong>
              * <p>AGENT</p>
@@ -1031,7 +1031,7 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of visible nodes in the current graph. This value is not fixed to six nodes.</p>
+             * <p>The total number of visible nodes in the current graph, which is not fixed to six.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>

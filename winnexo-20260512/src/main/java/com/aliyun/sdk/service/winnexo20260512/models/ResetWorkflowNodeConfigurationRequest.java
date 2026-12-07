@@ -173,7 +173,7 @@ public class ResetWorkflowNodeConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The collaboration workspace ID.</p>
+         * <p>The collaboration space ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -186,7 +186,7 @@ public class ResetWorkflowNodeConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The configuration version returned by the read operation. The value must be a non-negative integer. If a version conflict occurs, you must refresh the version.</p>
+         * <p>The configVersion returned by the read operation. The value must be a non-negative integer. If a version conflict occurs, you must refresh the version.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -199,7 +199,7 @@ public class ResetWorkflowNodeConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The ID of the current physical plan.</p>
+         * <p>The current physical plan ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -212,7 +212,7 @@ public class ResetWorkflowNodeConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The key of the business node.</p>
+         * <p>The business node key.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -225,7 +225,7 @@ public class ResetWorkflowNodeConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+         * <p>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -237,7 +237,7 @@ public class ResetWorkflowNodeConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+         * <p>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>

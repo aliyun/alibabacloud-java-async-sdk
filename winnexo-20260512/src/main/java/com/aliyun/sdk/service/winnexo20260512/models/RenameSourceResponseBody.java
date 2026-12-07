@@ -143,7 +143,7 @@ public class RenameSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The last modified time in ISO8601 format.</p>
+         * <p>The last modified time in ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -187,7 +187,7 @@ public class RenameSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data source ID.</p>
+         * <p>The ID of the data source.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleSourceId</p>

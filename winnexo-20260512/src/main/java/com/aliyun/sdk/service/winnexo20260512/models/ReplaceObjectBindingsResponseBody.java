@@ -147,7 +147,7 @@ public class ReplaceObjectBindingsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the personal FILE data source to be replaced, which is unique within the tenant.</p>
+         * <p>The ID of the personal FILE data source whose object bindings are to be replaced. The ID is unique within the tenant.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleSourceId</p>
@@ -251,7 +251,7 @@ public class ReplaceObjectBindingsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The object type to attach, such as customer or project.</p>
+             * <p>The object type of the attached object, such as customer or project.</p>
              * 
              * <strong>example:</strong>
              * <p>string_value</p>

@@ -270,7 +270,7 @@ public class CreateGroupAliDingDocResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The running status of the task.</p>
+         * <p>The task execution status.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;observedGeneration&quot;: 7, &quot;servicesInstances&quot;: {}, &quot;observedTime&quot;: &quot;2025-12-17T11:57:07Z&quot;, &quot;servicesWithPendingChanges&quot;: [], &quot;latestEnvironmentDeploymentName&quot;: &quot;manual-1765972627273-k7GZvr&quot;}</p>

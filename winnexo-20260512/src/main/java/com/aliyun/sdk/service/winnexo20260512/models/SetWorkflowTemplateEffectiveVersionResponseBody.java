@@ -306,7 +306,7 @@ public class SetWorkflowTemplateEffectiveVersionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The current effective version number of the template. An empty value indicates that only a draft exists and the template cannot be used for work items.</p>
+         * <p>The current effective version number of the template. An empty value indicates that only a draft exists and it cannot be used for work items.</p>
          * 
          * <strong>example:</strong>
          * <p>v1</p>
@@ -339,7 +339,7 @@ public class SetWorkflowTemplateEffectiveVersionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The optional canvas layout, indexed by step ID. This field only affects the display and does not determine dependencies.</p>
+         * <p>The optional canvas layout, indexed by step ID. This only affects the display and does not determine dependencies.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;collect&quot;:{&quot;x&quot;:0,&quot;y&quot;:0},&quot;review&quot;:{&quot;x&quot;:240,&quot;y&quot;:0}}</p>
@@ -361,7 +361,7 @@ public class SetWorkflowTemplateEffectiveVersionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The step name. This field can be empty for drafts but is required upon submission.</p>
+         * <p>The step name. This can be empty for drafts but is required upon submission.</p>
          * 
          * <strong>example:</strong>
          * <p>Customer complaint handling process</p>
@@ -416,7 +416,7 @@ public class SetWorkflowTemplateEffectiveVersionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The version number to which the returned content belongs.</p>
+         * <p>The version number of the requested content.</p>
          * 
          * <strong>example:</strong>
          * <p>v1</p>
@@ -635,7 +635,7 @@ public class SetWorkflowTemplateEffectiveVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The step name. This field can be empty for drafts but is required upon submission.</p>
+             * <p>The step name. This can be empty for drafts but is required upon submission.</p>
              * 
              * <strong>example:</strong>
              * <p>Collect customer information</p>
@@ -646,7 +646,7 @@ public class SetWorkflowTemplateEffectiveVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the agent owner.</p>
+             * <p>The name of the AI agent owner.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -657,7 +657,7 @@ public class SetWorkflowTemplateEffectiveVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The owner type. Valid values: MEMBER (human) and AGENT (agent).</p>
+             * <p>The owner type. Valid values: MEMBER (human) and AGENT (AI agent).</p>
              * 
              * <strong>example:</strong>
              * <p>MEMBER</p>
@@ -679,7 +679,7 @@ public class SetWorkflowTemplateEffectiveVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital employees, and review tasks are automatically sent to the owner.</p>
+             * <p>Specifies whether to manually review deliverables. Default value: false. This can only be enabled for digital workers. Review tasks are automatically sent to the owner.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -723,7 +723,7 @@ public class SetWorkflowTemplateEffectiveVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The array of ordered segments. Supported types include text, mention, skill, app, files, and web_search. The referenced identities and order are preserved.</p>
+             * <p>The array of ordered segments. Supports text, mention, skill, app, files, and web_search. Preserves reference identities and order.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;Collect customer information&quot;}]</p>

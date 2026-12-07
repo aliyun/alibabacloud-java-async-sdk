@@ -240,7 +240,7 @@ public class UpdateShareRequest extends Request {
         }
 
         /**
-         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+         * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -252,7 +252,7 @@ public class UpdateShareRequest extends Request {
         }
 
         /**
-         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+         * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -279,7 +279,7 @@ public class UpdateShareRequest extends Request {
          * <p>The output name. This parameter must be used together with sessionId.</p>
          * 
          * <strong>example:</strong>
-         * <p>Quarterly_Review.pptx</p>
+         * <p>Quarterly Review.pptx</p>
          */
         public Builder outputItemName(String outputItemName) {
             this.putBodyParameter("outputItemName", outputItemName);
@@ -314,8 +314,8 @@ public class UpdateShareRequest extends Request {
         /**
          * <p>The sharing scope. Valid values:</p>
          * <ul>
-         * <li>PUBLIC: accessible to all users</li>
-         * <li>SPECIFIED: accessible to specified users or user groups</li>
+         * <li>PUBLIC: Accessible to all.</li>
+         * <li>SPECIFIED: Accessible to specified users or user groups.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -328,7 +328,7 @@ public class UpdateShareRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether sharing is enabled.</p>
+         * <p>Specifies whether to enable sharing.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -368,9 +368,9 @@ public class UpdateShareRequest extends Request {
         /**
          * <p>The type of the current permission. Valid values:</p>
          * <ul>
-         * <li>period: period type</li>
-         * <li>objective: objective type</li>
-         * <li>kr: key result type</li>
+         * <li>period: Period type.</li>
+         * <li>objective: Objective type.</li>
+         * <li>kr: Key result type.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
