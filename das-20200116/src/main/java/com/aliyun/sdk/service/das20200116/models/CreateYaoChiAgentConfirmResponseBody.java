@@ -106,7 +106,7 @@ public class CreateYaoChiAgentConfirmResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The confirmation decision submitted in this request, which is the same as the Approved request parameter. A value of true indicates that the execution is approved, and false indicates that the execution is rejected. This does not indicate whether the tool operation is executed successfully.</p>
+         * <p>The confirmation decision submitted in this request, which is the same as the Approved request parameter. A value of true indicates that the execution is approved, and false indicates that the execution is rejected. It does not indicate whether the tool operation is executed successfully.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -117,7 +117,7 @@ public class CreateYaoChiAgentConfirmResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The identifier of the operation for which the confirmation is submitted, which is the same as the ConfirmationId request parameter.</p>
+         * <p>The operation identifier for the submitted confirmation, which is the same as the ConfirmationId request parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>123e4567-e89b-42d3-a456-426614174000</p>
@@ -128,7 +128,7 @@ public class CreateYaoChiAgentConfirmResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the request, which is used for troubleshooting and log tracing.</p>
+         * <p>The unique identifier of the request, used for troubleshooting and log tracing.</p>
          * 
          * <strong>example:</strong>
          * <p>B6D17591-B48B-4D31-9CD6-9B9796B23456</p>
@@ -150,7 +150,7 @@ public class CreateYaoChiAgentConfirmResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether custom tool parameters are received. A value of true indicates that non-null parameters are provided, and false indicates that no parameters are provided. This does not indicate that the parameters are applied or that the tool is executed successfully. In the current version, omit the ToolArgs request parameter, and this field normally returns false.</p>
+         * <p>Specifies whether custom tool parameters are received. A value of true indicates that non-null parameters are provided, and false indicates that no parameters are provided. It does not indicate whether the parameters are applied or whether the tool is executed successfully. In the current version, omit the ToolArgs request parameter, and this field normally returns false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

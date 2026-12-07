@@ -254,7 +254,7 @@ public class GetEventSubscriptionResponseBody extends TeaModel {
              * <p>The members of the alert contact group.</p>
              * 
              * <strong>example:</strong>
-             * <p>&quot;[\&quot;Mr. Zhang\&quot;,\&quot;Mr. Wang\&quot;,\&quot;Mr. Li\&quot;]&quot;</p>
+             * <p>&quot;[&quot;Mr. Zhang&quot;,&quot;Mr. Wang&quot;,&quot;Mr. Li&quot;]&quot;</p>
              */
             public Builder contacts(String contacts) {
                 this.contacts = contacts;

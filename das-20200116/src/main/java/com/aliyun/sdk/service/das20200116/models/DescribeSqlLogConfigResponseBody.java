@@ -127,7 +127,7 @@ public class DescribeSqlLogConfigResponseBody extends TeaModel {
         /**
          * <p>The returned message.</p>
          * <blockquote>
-         * <p>If the request is successful, <strong>Successful</strong> is returned. If the request fails, an error message is returned, such as an error code.</p>
+         * <p>If the request is successful, <strong>Successful</strong> is returned. If the request fails, an error message such as an error code is returned.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -139,7 +139,7 @@ public class DescribeSqlLogConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>0A74B755-98B7-59DB-8724-1321B394****</p>
@@ -473,7 +473,7 @@ public class DescribeSqlLogConfigResponseBody extends TeaModel {
              * <p>Indicates whether cold data storage is enabled. Valid values:</p>
              * <ul>
              * <li><strong>true</strong>: Enabled.</li>
-             * <li><strong>false</strong>: Not enabled.</li>
+             * <li><strong>false</strong>: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -496,7 +496,7 @@ public class DescribeSqlLogConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of cold data storage. The value is a UNIX timestamp. Unit: milliseconds.</p>
+             * <p>The start time of cold data storage. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1683712800000</p>
@@ -538,7 +538,7 @@ public class DescribeSqlLogConfigResponseBody extends TeaModel {
              * <p>Indicates whether hot data storage is enabled. Valid values:</p>
              * <ul>
              * <li><strong>true</strong>: Enabled.</li>
-             * <li><strong>false</strong>: Not enabled.</li>
+             * <li><strong>false</strong>: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -561,7 +561,7 @@ public class DescribeSqlLogConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of hot data storage. The value is a UNIX timestamp. Unit: milliseconds.</p>
+             * <p>The start time of hot data storage. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1683712800000</p>
@@ -572,7 +572,7 @@ public class DescribeSqlLogConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A reserved parameter.</p>
+             * <p>The reserved parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>None</p>
@@ -586,7 +586,7 @@ public class DescribeSqlLogConfigResponseBody extends TeaModel {
              * <p>Indicates whether SQL Explorer is enabled. Valid values:</p>
              * <ul>
              * <li><strong>true</strong>: Enabled.</li>
-             * <li><strong>false</strong>: Not enabled.</li>
+             * <li><strong>false</strong>: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -598,7 +598,7 @@ public class DescribeSqlLogConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when SQL Explorer was enabled. The value is a UNIX timestamp. Unit: milliseconds.</p>
+             * <p>The time when SQL Explorer was enabled. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1683712800000</p>
@@ -609,7 +609,7 @@ public class DescribeSqlLogConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time of DAS Enterprise Edition V1. The value is a UNIX timestamp. Unit: milliseconds.</p>
+             * <p>The expiration time of DAS Enterprise Edition V1. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1715335200000</p>
@@ -634,7 +634,7 @@ public class DescribeSqlLogConfigResponseBody extends TeaModel {
              * <p>Indicates whether DAS Enterprise Edition is enabled. Valid values:</p>
              * <ul>
              * <li><strong>true</strong>: Enabled.</li>
-             * <li><strong>false</strong>: Not enabled.</li>
+             * <li><strong>false</strong>: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -646,7 +646,7 @@ public class DescribeSqlLogConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A reserved parameter.</p>
+             * <p>The reserved parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>None</p>
@@ -659,7 +659,7 @@ public class DescribeSqlLogConfigResponseBody extends TeaModel {
             /**
              * <p>The data migration status. Valid values:</p>
              * <ul>
-             * <li><strong>FINISH</strong>: Historical data migration is complete.</li>
+             * <li><strong>FINISH</strong>: Historical data migration is completed.</li>
              * <li><strong>RUNNING</strong>: Historical data migration is in progress.</li>
              * <li><strong>FAILURE</strong>: Historical data migration failed.</li>
              * </ul>
@@ -673,7 +673,7 @@ public class DescribeSqlLogConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when DAS Enterprise Edition was enabled. The value is a UNIX timestamp. Unit: milliseconds.</p>
+             * <p>The time when DAS Enterprise Edition was enabled. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1683712800000</p>
@@ -684,10 +684,10 @@ public class DescribeSqlLogConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A reserved parameter.</p>
+             * <p>The reserved parameter.</p>
              * 
              * <strong>example:</strong>
-             * <p>None</p>
+             * <p>true</p>
              */
             public Builder supportMigration(Boolean supportMigration) {
                 this.supportMigration = supportMigration;
@@ -695,7 +695,7 @@ public class DescribeSqlLogConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the engine and region of the current instance support security audit activation. This field only indicates product capability and does not indicate that security audit is already enabled.</p>
+             * <p>Indicates whether the engine and region of the current instance support security audit. This field only indicates the product support capability and does not indicate that security audit is enabled.</p>
              */
             public Builder supportSecurityAudit(Boolean supportSecurityAudit) {
                 this.supportSecurityAudit = supportSecurityAudit;
@@ -703,7 +703,7 @@ public class DescribeSqlLogConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The latest DAS Enterprise Edition version supported by the current instance. Valid values:</p>
+             * <p>The latest supported DAS Enterprise Edition version. Valid values:</p>
              * <ul>
              * <li><strong>SQL_LOG_V0</strong>: Enterprise Edition V0.</li>
              * <li><strong>SQL_LOG_V1</strong>: Enterprise Edition V1.</li>
@@ -722,7 +722,7 @@ public class DescribeSqlLogConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current DAS Enterprise Edition version that is enabled. Valid values:</p>
+             * <p>The enabled DAS Enterprise Edition version. Valid values:</p>
              * <ul>
              * <li><strong>SQL_LOG_V0</strong>: Enterprise Edition V0.</li>
              * <li><strong>SQL_LOG_V1</strong>: Enterprise Edition V1.</li>

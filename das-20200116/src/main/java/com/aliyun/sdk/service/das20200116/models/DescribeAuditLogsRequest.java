@@ -704,7 +704,7 @@ public class DescribeAuditLogsRequest extends Request {
          * <p>The content of the SQL statement.</p>
          * 
          * <strong>example:</strong>
-         * <p>SELECT * FROM test where name = \&quot;das\&quot;</p>
+         * <p>SELECT * FROM test where name = &quot;das&quot;</p>
          */
         public Builder sqlText(String sqlText) {
             this.putQueryParameter("SqlText", sqlText);

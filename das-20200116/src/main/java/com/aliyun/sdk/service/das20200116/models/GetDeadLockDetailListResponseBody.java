@@ -489,7 +489,7 @@ public class GetDeadLockDetailListResponseBody extends TeaModel {
              * <p>The logon name of the user.</p>
              * 
              * <strong>example:</strong>
-             * <p>sd7402****\\Administrator</p>
+             * <p>sd7402****\Administrator</p>
              */
             public Builder loginName(String loginName) {
                 this.loginName = loginName;
@@ -981,7 +981,7 @@ public class GetDeadLockDetailListResponseBody extends TeaModel {
              * <p>The logon name of the user.</p>
              * 
              * <strong>example:</strong>
-             * <p>sd7402****\\Administrator</p>
+             * <p>sd7402****\Administrator</p>
              */
             public Builder loginName(String loginName) {
                 this.loginName = loginName;

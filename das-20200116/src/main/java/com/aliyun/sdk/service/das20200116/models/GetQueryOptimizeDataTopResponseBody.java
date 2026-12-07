@@ -106,7 +106,7 @@ public class GetQueryOptimizeDataTopResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code returned.</p>
+         * <p>The returned status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class GetQueryOptimizeDataTopResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The detailed information.</p>
+         * <p>The list of detailed information.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -149,10 +149,8 @@ public class GetQueryOptimizeDataTopResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: The request was successful.</p>
-         * </li>
-         * <li><p><strong>false</strong>: The request failed.</p>
-         * </li>
+         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -248,10 +246,8 @@ public class GetQueryOptimizeDataTopResponseBody extends TeaModel {
             /**
              * <p>The metric name. Valid values:</p>
              * <ul>
-             * <li><p><strong>sqlExecuteCount</strong>: the number of slow SQL executions.</p>
-             * </li>
-             * <li><p><strong>optimizedSqlExecuteCount</strong>: the number of slow SQL executions that need to be optimized.</p>
-             * </li>
+             * <li><strong>sqlExecuteCount</strong>: the number of slow SQL query executions.</li>
+             * <li><strong>optimizedSqlExecuteCount</strong>: the number of executions of slow SQL queries that are recommended for optimization.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -263,7 +259,7 @@ public class GetQueryOptimizeDataTopResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The metric value.</p>
+             * <p>The value of the metric.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -383,7 +379,7 @@ public class GetQueryOptimizeDataTopResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the instances.</p>
+             * <p>The list of ranking information.</p>
              */
             public Builder list(java.util.List<List> list) {
                 this.list = list;
@@ -394,7 +390,7 @@ public class GetQueryOptimizeDataTopResponseBody extends TeaModel {
              * <p>The reserved parameter.</p>
              * 
              * <strong>example:</strong>
-             * <p>None</p>
+             * <p>1</p>
              */
             public Builder pageNo(Integer pageNo) {
                 this.pageNo = pageNo;
@@ -405,7 +401,7 @@ public class GetQueryOptimizeDataTopResponseBody extends TeaModel {
              * <p>The reserved parameter.</p>
              * 
              * <strong>example:</strong>
-             * <p>None</p>
+             * <p>10</p>
              */
             public Builder pageSize(Integer pageSize) {
                 this.pageSize = pageSize;
@@ -413,7 +409,7 @@ public class GetQueryOptimizeDataTopResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries returned.</p>
+             * <p>The total number of data entries.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

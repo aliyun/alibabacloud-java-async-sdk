@@ -329,12 +329,12 @@ public class UpdateAutoThrottleRulesAsyncRequest extends Request {
         /**
          * <p>The database instance IDs.</p>
          * <blockquote>
-         * <p>The data format is JSONArray, such as <code>[\\&quot;Instance ID 1\\&quot;,\\&quot;Instance ID 2\\&quot;]</code>. Separate instance IDs with commas (,).</p>
+         * <p>The data format is JSONArray, such as <code>[\&quot;Instance ID 1\&quot;,\&quot;Instance ID 2\&quot;]</code>. Separate instance IDs with commas (,).</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>[\&quot;rm-2ze8g2am97624****\&quot;,\&quot;rm-2ze9xrhze0709****\&quot;]</p>
+         * <p>[&quot;rm-2ze8g2am97624****&quot;,&quot;rm-2ze9xrhze0709****&quot;]</p>
          */
         public Builder instanceIds(String instanceIds) {
             this.putQueryParameter("InstanceIds", instanceIds);

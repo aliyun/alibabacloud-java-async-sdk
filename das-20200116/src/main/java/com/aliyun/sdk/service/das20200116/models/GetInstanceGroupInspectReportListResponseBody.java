@@ -125,7 +125,7 @@ public class GetInstanceGroupInspectReportListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The message returned for the request.</p>
          * <blockquote>
          * <p>If the request is successful, <strong>Successful</strong> is returned. If the request fails, an exception message such as an error code is returned.</p>
          * </blockquote>
@@ -180,19 +180,31 @@ public class GetInstanceGroupInspectReportListResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("CreateTime")
         private String createTime;
 
+        @com.aliyun.core.annotation.NameInMap("EndDate")
+        private String endDate;
+
         @com.aliyun.core.annotation.NameInMap("ReportDate")
         private String reportDate;
 
         @com.aliyun.core.annotation.NameInMap("ReportId")
         private String reportId;
 
+        @com.aliyun.core.annotation.NameInMap("ReportType")
+        private String reportType;
+
+        @com.aliyun.core.annotation.NameInMap("StartDate")
+        private String startDate;
+
         @com.aliyun.core.annotation.NameInMap("Status")
         private String status;
 
         private Data(Builder builder) {
             this.createTime = builder.createTime;
+            this.endDate = builder.endDate;
             this.reportDate = builder.reportDate;
             this.reportId = builder.reportId;
+            this.reportType = builder.reportType;
+            this.startDate = builder.startDate;
             this.status = builder.status;
         }
 
@@ -212,6 +224,13 @@ public class GetInstanceGroupInspectReportListResponseBody extends TeaModel {
         }
 
         /**
+         * @return endDate
+         */
+        public String getEndDate() {
+            return this.endDate;
+        }
+
+        /**
          * @return reportDate
          */
         public String getReportDate() {
@@ -226,6 +245,20 @@ public class GetInstanceGroupInspectReportListResponseBody extends TeaModel {
         }
 
         /**
+         * @return reportType
+         */
+        public String getReportType() {
+            return this.reportType;
+        }
+
+        /**
+         * @return startDate
+         */
+        public String getStartDate() {
+            return this.startDate;
+        }
+
+        /**
          * @return status
          */
         public String getStatus() {
@@ -234,8 +267,11 @@ public class GetInstanceGroupInspectReportListResponseBody extends TeaModel {
 
         public static final class Builder {
             private String createTime; 
+            private String endDate; 
             private String reportDate; 
             private String reportId; 
+            private String reportType; 
+            private String startDate; 
             private String status; 
 
             private Builder() {
@@ -243,13 +279,16 @@ public class GetInstanceGroupInspectReportListResponseBody extends TeaModel {
 
             private Builder(Data model) {
                 this.createTime = model.createTime;
+                this.endDate = model.endDate;
                 this.reportDate = model.reportDate;
                 this.reportId = model.reportId;
+                this.reportType = model.reportType;
+                this.startDate = model.startDate;
                 this.status = model.status;
             } 
 
             /**
-             * <p>The time when the task was created, in the YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The time when the task was created. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-12-11 00:39:00</p>
@@ -260,7 +299,18 @@ public class GetInstanceGroupInspectReportListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The date of diagnosis, in the YYYY-MM-DD format.</p>
+             * <p>The end date of the report period. The format is yyyy-MM-dd. This parameter may return null for daily reports.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-10-30</p>
+             */
+            public Builder endDate(String endDate) {
+                this.endDate = endDate;
+                return this;
+            }
+
+            /**
+             * <p>The diagnosis date. The format is YYYY-MM-DD.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-12-10</p>
@@ -282,7 +332,29 @@ public class GetInstanceGroupInspectReportListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the task. Valid values: WAITING_UNREADY = 0, WAITING_READY = 1, PROCESSING = 2, FINISHED = 3, ERROR = 4, and STOPPED = -1.</p>
+             * <p>The report type. Valid values: daily, weekly, and monthly. Historical data may return null, which is treated as a daily report.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>monthly</p>
+             */
+            public Builder reportType(String reportType) {
+                this.reportType = reportType;
+                return this;
+            }
+
+            /**
+             * <p>The start date of the report period. The format is yyyy-MM-dd. This parameter may return null for daily reports.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-10-01</p>
+             */
+            public Builder startDate(String startDate) {
+                this.startDate = startDate;
+                return this;
+            }
+
+            /**
+             * <p>The task status. Valid values: WAITING_UNREADY = 0, WAITING_READY = 1, PROCESSING = 2, FINISHED = 3, ERROR = 4, and STOPPED = -1.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>

@@ -106,7 +106,7 @@ public class GetFullRequestStatResultByInstanceIdResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned status code.</p>
+         * <p>The returned HTTP status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -125,7 +125,7 @@ public class GetFullRequestStatResultByInstanceIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message returned for the request.</p>
+         * <p>The returned message.</p>
          * <blockquote>
          * <p>If the request is successful, <strong>Successful</strong> is returned. If the request fails, an error message such as an error code is returned.</p>
          * </blockquote>
@@ -139,7 +139,7 @@ public class GetFullRequestStatResultByInstanceIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>7172BECE-588A-5961-8126-C216E16B****</p>
@@ -615,7 +615,7 @@ public class GetFullRequestStatResultByInstanceIdResponseBody extends TeaModel {
             /**
              * <p>The average number of scanned rows.</p>
              * <blockquote>
-             * <p>This field is supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.</p>
+             * <p>This field is supported by ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -627,7 +627,7 @@ public class GetFullRequestStatResultByInstanceIdResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The average number of rows pulled by the compute node from the data node in the PolarDB-X 2.0 database instance.</p>
+             * <p>The average number of rows pulled by the compute node from the data node of the PolarDB-X 2.0 database instance.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -693,7 +693,7 @@ public class GetFullRequestStatResultByInstanceIdResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The average time to execute.</p>
+             * <p>The average execution duration.</p>
              * 
              * <strong>example:</strong>
              * <p>2.499</p>
@@ -717,7 +717,7 @@ public class GetFullRequestStatResultByInstanceIdResponseBody extends TeaModel {
             /**
              * <p>The average number of updated rows.</p>
              * <blockquote>
-             * <p>This field is supported by the following databases: ApsaraDB RDS for MySQL and PolarDB-X 2.0.</p>
+             * <p>This field is supported by ApsaraDB RDS for MySQL and PolarDB-X 2.0.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -740,7 +740,7 @@ public class GetFullRequestStatResultByInstanceIdResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The proportion of times the statements execute.</p>
+             * <p>The proportion of executions.</p>
              * 
              * <strong>example:</strong>
              * <p>0.0586</p>
@@ -775,7 +775,7 @@ public class GetFullRequestStatResultByInstanceIdResponseBody extends TeaModel {
             /**
              * <p>The total number of scanned rows.</p>
              * <blockquote>
-             * <p>This field is supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.</p>
+             * <p>This field is supported by ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -787,7 +787,7 @@ public class GetFullRequestStatResultByInstanceIdResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of rows pulled by the compute node from the data node in the PolarDB-X 2.0 database instance.</p>
+             * <p>The number of rows pulled by the compute node from the data node of the PolarDB-X 2.0 database instance.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -875,7 +875,7 @@ public class GetFullRequestStatResultByInstanceIdResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of rows updated or returned by the compute node in the PolarDB-X 2.0 database instance.</p>
+             * <p>The total number of rows updated or returned by the compute node of the PolarDB-X 2.0 database instance.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -897,7 +897,7 @@ public class GetFullRequestStatResultByInstanceIdResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution time proportion.</p>
+             * <p>The proportion of execution time.</p>
              * 
              * <strong>example:</strong>
              * <p>2.499</p>
@@ -930,7 +930,7 @@ public class GetFullRequestStatResultByInstanceIdResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of changed rows.</p>
+             * <p>The total number of updated rows.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1215,11 +1215,11 @@ public class GetFullRequestStatResultByInstanceIdResponseBody extends TeaModel {
             /**
              * <p>The execution status of the asynchronous request. Valid values:</p>
              * <ul>
-             * <li><p><strong>RUNNING</strong>: running.</p>
+             * <li><p><strong>RUNNING</strong>: The request is running.</p>
              * </li>
-             * <li><p><strong>SUCCESS</strong>: successful.</p>
+             * <li><p><strong>SUCCESS</strong>: The request succeeded.</p>
              * </li>
-             * <li><p><strong>FAIL</strong>: failed.</p>
+             * <li><p><strong>FAIL</strong>: The request failed.</p>
              * </li>
              * </ul>
              * 

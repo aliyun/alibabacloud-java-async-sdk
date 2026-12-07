@@ -106,7 +106,7 @@ public class GetQueryOptimizeRuleListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code returned.</p>
+         * <p>The returned status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class GetQueryOptimizeRuleListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The detailed information.</p>
+         * <p>The list of details.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -149,10 +149,8 @@ public class GetQueryOptimizeRuleListResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong></p>
-         * </li>
-         * <li><p><strong>false</strong></p>
-         * </li>
+         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -235,7 +233,7 @@ public class GetQueryOptimizeRuleListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the tag.</p>
+             * <p>The rule name. For more information, see <a href="https://help.aliyun.com/document_detail/290038.html">Query Governance</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>LARGE_ROWS_EXAMINED</p>
@@ -246,7 +244,7 @@ public class GetQueryOptimizeRuleListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A reserved parameter.</p>
+             * <p>The reserved parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>None</p>
@@ -257,7 +255,7 @@ public class GetQueryOptimizeRuleListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the tag. <strong>Predefined</strong> is returned, which indicates that the tag is added by the system.</p>
+             * <p>The rule type. Currently, only <strong>Predefined</strong> (system-defined) is supported.</p>
              * 
              * <strong>example:</strong>
              * <p>Predefined</p>
@@ -366,7 +364,7 @@ public class GetQueryOptimizeRuleListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>A reserved parameter.</p>
+             * <p>The reserved parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>None</p>
@@ -377,7 +375,7 @@ public class GetQueryOptimizeRuleListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about tags.</p>
+             * <p>The list of rules.</p>
              */
             public Builder list(java.util.List<List> list) {
                 this.list = list;
@@ -385,10 +383,10 @@ public class GetQueryOptimizeRuleListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A reserved parameter.</p>
+             * <p>The reserved parameter.</p>
              * 
              * <strong>example:</strong>
-             * <p>None</p>
+             * <p>1</p>
              */
             public Builder pageNo(Integer pageNo) {
                 this.pageNo = pageNo;
@@ -396,10 +394,10 @@ public class GetQueryOptimizeRuleListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A reserved parameter.</p>
+             * <p>The reserved parameter.</p>
              * 
              * <strong>example:</strong>
-             * <p>None</p>
+             * <p>10</p>
              */
             public Builder pageSize(Integer pageSize) {
                 this.pageSize = pageSize;
@@ -407,7 +405,7 @@ public class GetQueryOptimizeRuleListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries returned.</p>
+             * <p>The total number of entries.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

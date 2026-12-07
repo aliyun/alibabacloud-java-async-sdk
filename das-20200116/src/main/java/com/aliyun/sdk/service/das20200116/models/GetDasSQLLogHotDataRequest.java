@@ -442,7 +442,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         /**
          * <p>The database account.</p>
          * <blockquote>
-         * <p>You can use multiple database accounts for a combined query. Separate multiple database accounts with spaces. Example: <code>user1 user2 user3</code>.</p>
+         * <p>You can specify multiple database accounts for a combined query. Separate multiple accounts with spaces. Example: <code>user1 user2 user3</code>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -457,7 +457,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         /**
          * <p>The node ID.</p>
          * <blockquote>
-         * <p>For a PolarDB for MySQL instance, you must specify the node ID.</p>
+         * <p>For PolarDB for MySQL instances, you must specify the node ID.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -472,7 +472,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         /**
          * <p>The database name.</p>
          * <blockquote>
-         * <p>You can use multiple database names for a combined query. Separate multiple database names with spaces. Example: <code>DB1 DB2 DB3</code>.</p>
+         * <p>You can specify multiple database names for a combined query. Separate multiple names with spaces. Example: <code>DB1 DB2 DB3</code>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -485,7 +485,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         }
 
         /**
-         * <p>The end time of the query. The time is in the UNIX timestamp format. Unit: milliseconds.</p>
+         * <p>The end time of the query. The time is a UNIX timestamp in milliseconds.</p>
          * <blockquote>
          * <p>The end time must be later than the start time, and the interval between the start time and the end time cannot exceed 1 day.</p>
          * </blockquote>
@@ -501,7 +501,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         }
 
         /**
-         * <p>The error code returned when the SQL statement is executed. You can call the <a href="https://help.aliyun.com/document_detail/409804.html">GetAsyncErrorRequestStatByCode</a> operation to obtain the error code.</p>
+         * <p>The error code returned for the SQL execution. You can call the <a href="https://help.aliyun.com/document_detail/409804.html">GetAsyncErrorRequestStatByCode</a> operation to obtain the error code.</p>
          * 
          * <strong>example:</strong>
          * <p>1064</p>
@@ -515,7 +515,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         /**
          * <p>The IP address of the client.</p>
          * <blockquote>
-         * <p>You can use multiple client IP addresses for a combined query. Separate multiple client IP addresses with spaces. Example: <code>IP1 IP2 IP3</code>.</p>
+         * <p>You can specify multiple client IP addresses for a combined query. Separate multiple IP addresses with spaces. Example: <code>IP1 IP2 IP3</code>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -557,7 +557,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         }
 
         /**
-         * <p>The maximum execution duration. Unit: microseconds. This parameter is used to query SQL statements whose execution duration is less than the specified value.</p>
+         * <p>The maximum execution duration, in microseconds. This parameter is used to query SQL statements whose execution duration is less than the specified value.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -584,7 +584,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
          * <p>The reserved parameter. This parameter is not supported.</p>
          * 
          * <strong>example:</strong>
-         * <p>None</p>
+         * <p>10</p>
          */
         public Builder maxRows(Long maxRows) {
             this.putBodyParameter("MaxRows", maxRows);
@@ -608,7 +608,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
          * <p>The reserved parameter. This parameter is not supported.</p>
          * 
          * <strong>example:</strong>
-         * <p>None</p>
+         * <p>0</p>
          */
         public Builder maxSpillCnt(Long maxSpillCnt) {
             this.putBodyParameter("MaxSpillCnt", maxSpillCnt);
@@ -617,7 +617,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         }
 
         /**
-         * <p>The minimum execution duration. Unit: microseconds. This parameter is used to query SQL statements whose execution duration is greater than or equal to the specified value.</p>
+         * <p>The minimum execution duration, in microseconds. This parameter is used to query SQL statements whose execution duration is greater than or equal to the specified value.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -632,7 +632,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
          * <p>The reserved parameter. This parameter is not supported.</p>
          * 
          * <strong>example:</strong>
-         * <p>None</p>
+         * <p>0</p>
          */
         public Builder minRows(Long minRows) {
             this.putBodyParameter("MinRows", minRows);
@@ -656,7 +656,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
          * <p>The reserved parameter. This parameter is not supported.</p>
          * 
          * <strong>example:</strong>
-         * <p>None</p>
+         * <p>0</p>
          */
         public Builder minSpillCnt(Long minSpillCnt) {
             this.putBodyParameter("MinSpillCnt", minSpillCnt);
@@ -679,7 +679,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         /**
          * <p>The keyword.</p>
          * <blockquote>
-         * <p>Fuzzy match is supported. You can use a maximum of 10 keywords for a combined query. Separate multiple keywords with spaces. Example: a1 b2 c3.</p>
+         * <p>Fuzzy queries are supported. You can specify a maximum of 10 keywords for a combined query. Separate multiple keywords with spaces. Example: a1 b2 c3.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -704,7 +704,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         }
 
         /**
-         * <p>The sort key. Valid values:</p>
+         * <p>The sorting criterion. Valid values:</p>
          * <ul>
          * <li><strong>ScanRows</strong>: the number of scanned rows.</li>
          * <li><strong>UpdateRows</strong>: the number of updated rows.</li>
@@ -723,7 +723,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         }
 
         /**
-         * <p>The sort order. Valid values:</p>
+         * <p>The sorting method. Valid values:</p>
          * <ul>
          * <li><strong>ASC</strong>: ascending order.</li>
          * <li><strong>DESC</strong>: descending order.</li>
@@ -756,9 +756,9 @@ public class GetDasSQLLogHotDataRequest extends Request {
         }
 
         /**
-         * <p>The start time of the query. The time is in the UNIX timestamp format. Unit: milliseconds.</p>
+         * <p>The start time of the query. The time is a UNIX timestamp in milliseconds.</p>
          * <blockquote>
-         * <p>You can only query data generated after DAS Enterprise Edition is enabled. The start time cannot be more than 7 days earlier than the current time.</p>
+         * <p>You can only query data generated after DAS Enterprise Edition is enabled. The start time cannot be earlier than 7 days before the current time.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -772,7 +772,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         }
 
         /**
-         * <p>The execution result. If you enter <strong>0</strong>, the system queries SQL statements that are successfully executed. You can also enter a specific error code to query the corresponding SQL statements.</p>
+         * <p>The execution result. Enter <strong>0</strong> to query SQL statements that were successfully executed. You can also enter a specific error code to query the corresponding SQL statements.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -786,7 +786,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         /**
          * <p>The thread ID.</p>
          * <blockquote>
-         * <p>You can use multiple thread IDs for a combined query. Separate multiple thread IDs with spaces. Example: <code>ThreadID1 ThreadID2 ThreadID3</code>.</p>
+         * <p>You can specify multiple thread IDs for a combined query. Separate multiple thread IDs with spaces. Example: <code>ThreadID1 ThreadID2 ThreadID3</code>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

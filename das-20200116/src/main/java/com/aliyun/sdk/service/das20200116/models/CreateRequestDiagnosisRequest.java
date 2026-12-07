@@ -149,7 +149,7 @@ public class CreateRequestDiagnosisRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>select * from test where name = \&quot;mockUser\&quot;</p>
+         * <p>select * from test where name = &quot;mockUser&quot;</p>
          */
         public Builder sql(String sql) {
             this.putQueryParameter("Sql", sql);

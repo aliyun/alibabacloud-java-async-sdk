@@ -236,7 +236,7 @@ public class ModifyForwardSqlLogConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the Simple Log Service Logstore for real-time log delivery.</p>
+             * <p>The name of the Simple Log Service Logstore used for real-time log delivery.</p>
              * 
              * <strong>example:</strong>
              * <p>cdn222</p>

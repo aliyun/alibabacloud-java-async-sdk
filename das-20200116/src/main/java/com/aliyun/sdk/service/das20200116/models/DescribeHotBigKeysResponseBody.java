@@ -1174,7 +1174,7 @@ public class DescribeHotBigKeysResponseBody extends TeaModel {
              * <p>The reason why the big keys sorted by the number of child elements failed to be retrieved.</p>
              * 
              * <strong>example:</strong>
-             * <p>current version doesn\&quot;t support</p>
+             * <p>current version doesn&quot;t support</p>
              */
             public Builder bigKeyMsg(String bigKeyMsg) {
                 this.bigKeyMsg = bigKeyMsg;
@@ -1193,7 +1193,7 @@ public class DescribeHotBigKeysResponseBody extends TeaModel {
              * <p>The reason why the hot keys sorted by traffic failed to be retrieved.</p>
              * 
              * <strong>example:</strong>
-             * <p>current version doesn\&quot;t support</p>
+             * <p>current version doesn&quot;t support</p>
              */
             public Builder highTrafficKeyMsg(String highTrafficKeyMsg) {
                 this.highTrafficKeyMsg = highTrafficKeyMsg;
@@ -1212,7 +1212,7 @@ public class DescribeHotBigKeysResponseBody extends TeaModel {
              * <p>The reason why the hot keys sorted by QPS failed to be retrieved.</p>
              * 
              * <strong>example:</strong>
-             * <p>current version doesn\&quot;t support</p>
+             * <p>current version doesn&quot;t support</p>
              */
             public Builder hotKeyMsg(String hotKeyMsg) {
                 this.hotKeyMsg = hotKeyMsg;
@@ -1231,7 +1231,7 @@ public class DescribeHotBigKeysResponseBody extends TeaModel {
              * <p>The reason why the big keys sorted by memory usage failed to be retrieved.</p>
              * 
              * <strong>example:</strong>
-             * <p>current version doesn\&quot;t support</p>
+             * <p>current version doesn&quot;t support</p>
              */
             public Builder largeKeyMsg(String largeKeyMsg) {
                 this.largeKeyMsg = largeKeyMsg;

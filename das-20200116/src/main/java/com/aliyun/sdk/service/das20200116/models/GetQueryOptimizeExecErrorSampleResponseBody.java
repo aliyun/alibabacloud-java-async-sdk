@@ -106,7 +106,7 @@ public class GetQueryOptimizeExecErrorSampleResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code returned.</p>
+         * <p>The returned status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class GetQueryOptimizeExecErrorSampleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The detailed information.</p>
+         * <p>The list of detailed information.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -149,10 +149,8 @@ public class GetQueryOptimizeExecErrorSampleResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong></p>
-         * </li>
-         * <li><p><strong>false</strong></p>
-         * </li>
+         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -298,7 +296,7 @@ public class GetQueryOptimizeExecErrorSampleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error code returned.</p>
+             * <p>The error code.</p>
              * 
              * <strong>example:</strong>
              * <p>1146</p>
@@ -331,7 +329,7 @@ public class GetQueryOptimizeExecErrorSampleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The content of the SQL statement that failed to be executed.</p>
+             * <p>The text of the failed SQL statement.</p>
              * 
              * <strong>example:</strong>
              * <p>select * from test1</p>
@@ -342,7 +340,7 @@ public class GetQueryOptimizeExecErrorSampleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The point in time when the failed SQL statement was executed. The value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+             * <p>The time when the failed SQL statement was executed. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1643020306739</p>
@@ -473,7 +471,7 @@ public class GetQueryOptimizeExecErrorSampleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The queried data.</p>
+             * <p>The list of returned information.</p>
              */
             public Builder list(java.util.List<List> list) {
                 this.list = list;
@@ -484,7 +482,7 @@ public class GetQueryOptimizeExecErrorSampleResponseBody extends TeaModel {
              * <p>A reserved parameter.</p>
              * 
              * <strong>example:</strong>
-             * <p>None</p>
+             * <p>1</p>
              */
             public Builder pageNo(Integer pageNo) {
                 this.pageNo = pageNo;
@@ -495,7 +493,7 @@ public class GetQueryOptimizeExecErrorSampleResponseBody extends TeaModel {
              * <p>A reserved parameter.</p>
              * 
              * <strong>example:</strong>
-             * <p>None</p>
+             * <p>10</p>
              */
             public Builder pageSize(Integer pageSize) {
                 this.pageSize = pageSize;
@@ -503,7 +501,7 @@ public class GetQueryOptimizeExecErrorSampleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries returned.</p>
+             * <p>The total number of entries.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>

@@ -106,7 +106,7 @@ public class GetQueryOptimizeSolutionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code returned.</p>
+         * <p>The returned status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class GetQueryOptimizeSolutionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data returned.</p>
+         * <p>The list of details.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -136,7 +136,7 @@ public class GetQueryOptimizeSolutionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>30FF4E40-17F3-5A51-AB23-43F30D9B****</p>
@@ -149,10 +149,8 @@ public class GetQueryOptimizeSolutionResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong></p>
-         * </li>
-         * <li><p><strong>false</strong></p>
-         * </li>
+         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -248,12 +246,10 @@ public class GetQueryOptimizeSolutionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The severity level. Valid values:</p>
+             * <p>The suggestion level. Valid values:</p>
              * <ul>
-             * <li><p><strong>INFO</strong></p>
-             * </li>
-             * <li><p><strong>WARN</strong></p>
-             * </li>
+             * <li><strong>INFO</strong>: Information.</li>
+             * <li><strong>WARN</strong>: Warning.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -265,7 +261,7 @@ public class GetQueryOptimizeSolutionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag ID.</p>
+             * <p>The IDs of the rules. For more information, see <a href="https://help.aliyun.com/document_detail/290038.html">Query Governance</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>LARGE_ROWS_EXAMINED</p>
@@ -276,7 +272,7 @@ public class GetQueryOptimizeSolutionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The suggestion.</p>
+             * <p>The Solutions. For more information, see <a href="https://help.aliyun.com/document_detail/290038.html">Query Governance</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>LARGE_ROWS_EXAMINED_SOLUTION</p>
@@ -287,7 +283,7 @@ public class GetQueryOptimizeSolutionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reserved parameter.</p>
+             * <p>A reserved parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>None</p>
@@ -396,7 +392,7 @@ public class GetQueryOptimizeSolutionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The reserved parameter.</p>
+             * <p>A reserved parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>None</p>
@@ -407,7 +403,7 @@ public class GetQueryOptimizeSolutionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The optimization suggestions.</p>
+             * <p>The list of governance suggestions.</p>
              */
             public Builder list(java.util.List<List> list) {
                 this.list = list;
@@ -415,10 +411,10 @@ public class GetQueryOptimizeSolutionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reserved parameter.</p>
+             * <p>A reserved parameter.</p>
              * 
              * <strong>example:</strong>
-             * <p>None</p>
+             * <p>1</p>
              */
             public Builder pageNo(Integer pageNo) {
                 this.pageNo = pageNo;
@@ -426,10 +422,10 @@ public class GetQueryOptimizeSolutionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reserved parameter.</p>
+             * <p>A reserved parameter.</p>
              * 
              * <strong>example:</strong>
-             * <p>None</p>
+             * <p>10</p>
              */
             public Builder pageSize(Integer pageSize) {
                 this.pageSize = pageSize;
@@ -437,7 +433,7 @@ public class GetQueryOptimizeSolutionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries returned.</p>
+             * <p>The total number of entries.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

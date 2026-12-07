@@ -78,10 +78,6 @@ public class GetFullRequestStatResultByInstanceIdRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private Long start;
 
-    @com.aliyun.core.annotation.Query
-    @com.aliyun.core.annotation.NameInMap("UserId")
-    private String userId;
-
     private GetFullRequestStatResultByInstanceIdRequest(Builder builder) {
         super(builder);
         this.asc = builder.asc;
@@ -98,7 +94,6 @@ public class GetFullRequestStatResultByInstanceIdRequest extends Request {
         this.sqlId = builder.sqlId;
         this.sqlType = builder.sqlType;
         this.start = builder.start;
-        this.userId = builder.userId;
     }
 
     public static Builder builder() {
@@ -212,13 +207,6 @@ public class GetFullRequestStatResultByInstanceIdRequest extends Request {
         return this.start;
     }
 
-    /**
-     * @return userId
-     */
-    public String getUserId() {
-        return this.userId;
-    }
-
     public static final class Builder extends Request.Builder<GetFullRequestStatResultByInstanceIdRequest, Builder> {
         private Boolean asc; 
         private String dbName; 
@@ -234,7 +222,6 @@ public class GetFullRequestStatResultByInstanceIdRequest extends Request {
         private String sqlId; 
         private String sqlType; 
         private Long start; 
-        private String userId; 
 
         private Builder() {
             super();
@@ -256,7 +243,6 @@ public class GetFullRequestStatResultByInstanceIdRequest extends Request {
             this.sqlId = request.sqlId;
             this.sqlType = request.sqlType;
             this.start = request.start;
-            this.userId = request.userId;
         } 
 
         /**
@@ -286,7 +272,7 @@ public class GetFullRequestStatResultByInstanceIdRequest extends Request {
         /**
          * <p>The end time of the query. The time is a UNIX timestamp in milliseconds.</p>
          * <blockquote>
-         * <p>The end time must be later than the start time, and the interval between the start time and the end time cannot exceed one day.</p>
+         * <p>The end time must be later than the start time, and the interval between the start time and the end time cannot exceed 1 day.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -327,7 +313,7 @@ public class GetFullRequestStatResultByInstanceIdRequest extends Request {
         /**
          * <p>The node ID.</p>
          * <blockquote>
-         * <p>For PolarDB for MySQL instances, the node ID is required.</p>
+         * <p>For a PolarDB for MySQL instance, you must specify the node ID.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -340,13 +326,13 @@ public class GetFullRequestStatResultByInstanceIdRequest extends Request {
         }
 
         /**
-         * <p>The field by which to sort the results. Default value: <strong>count</strong>.</p>
+         * <p>The field by which to sort the results. Valid values:</p>
          * <ul>
          * <li><p><strong>count</strong>: the number of executions.</p>
          * </li>
          * <li><p><strong>avgRt</strong>: the average execution time.</p>
          * </li>
-         * <li><p><strong>rtRate</strong>: the execution time proportion.</p>
+         * <li><p><strong>rtRate</strong>: the proportion of execution time.</p>
          * </li>
          * <li><p><strong>rowsExamined</strong>: the total number of scanned rows.</p>
          * </li>
@@ -355,6 +341,7 @@ public class GetFullRequestStatResultByInstanceIdRequest extends Request {
          * <li><p><strong>avgRowsReturned</strong>: the average number of returned rows.</p>
          * </li>
          * </ul>
+         * <p>Default value: <strong>count</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>count</p>
@@ -366,7 +353,7 @@ public class GetFullRequestStatResultByInstanceIdRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the client that executed the SQL statement.</p>
+         * <p>The IP address of the client that executes the SQL statement.</p>
          * <blockquote>
          * <p>This parameter is optional. If you specify a client IP address, the full request data of the specified client IP address is aggregated. If you leave this parameter empty, the full request data of the entire database instance is aggregated.</p>
          * </blockquote>
@@ -381,7 +368,7 @@ public class GetFullRequestStatResultByInstanceIdRequest extends Request {
         }
 
         /**
-         * <p>The page number for the paged query. The paging starts from 1. Default value: 1.</p>
+         * <p>The page number for paging in a paged query. Pages start from 1. Default value: 1.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -394,7 +381,7 @@ public class GetFullRequestStatResultByInstanceIdRequest extends Request {
         }
 
         /**
-         * <p>The data volume per page for paging in a paged query. Default value: 20.</p>
+         * <p>The number of entries per page for paging in a paged query. Default value: 20.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -407,7 +394,7 @@ public class GetFullRequestStatResultByInstanceIdRequest extends Request {
         }
 
         /**
-         * <p>The node information of the PolarDB-X 2.0 database instance. Valid values:</p>
+         * <p>The node type of the PolarDB-X 2.0 database instance. Valid values:</p>
          * <ul>
          * <li><p><strong>polarx_cn</strong>: compute node.</p>
          * </li>
@@ -455,9 +442,9 @@ public class GetFullRequestStatResultByInstanceIdRequest extends Request {
         }
 
         /**
-         * <p>The start time of the query. The format is a UNIX timestamp, in milliseconds.</p>
+         * <p>The start time of the query. The format is a UNIX timestamp in milliseconds.</p>
          * <blockquote>
-         * <p>The start time must be within the SQL Explorer storage duration for the database instance and cannot be more than 90 days earlier than the current time.</p>
+         * <p>The start time must be within the storage duration of SQL Explorer data for the database instance and cannot be more than 90 days earlier than the current time.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -467,21 +454,6 @@ public class GetFullRequestStatResultByInstanceIdRequest extends Request {
         public Builder start(Long start) {
             this.putQueryParameter("Start", start);
             this.start = start;
-            return this;
-        }
-
-        /**
-         * <p>The instance ID, which is the ID of the Alibaba Cloud account that created the database instance.</p>
-         * <blockquote>
-         * <p>This parameter is optional. After you enter the ID of the target database instance, the system automatically obtains the instance ID when you call the API operation.</p>
-         * </blockquote>
-         * 
-         * <strong>example:</strong>
-         * <p>196278346919****</p>
-         */
-        public Builder userId(String userId) {
-            this.putQueryParameter("UserId", userId);
-            this.userId = userId;
             return this;
         }
 

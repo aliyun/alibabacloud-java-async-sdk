@@ -106,7 +106,7 @@ public class GetQueryOptimizeDataTrendResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code returned.</p>
+         * <p>The returned status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class GetQueryOptimizeDataTrendResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The detailed information.</p>
+         * <p>The list of detailed information.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -149,10 +149,8 @@ public class GetQueryOptimizeDataTrendResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong></p>
-         * </li>
-         * <li><p><strong>false</strong></p>
-         * </li>
+         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -235,24 +233,16 @@ public class GetQueryOptimizeDataTrendResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the metric. Valid values:</p>
+             * <p>The name of the metric. The metrics and their meanings are as follows:</p>
              * <ul>
-             * <li><p><strong>sqlExecuteCount</strong>: the number of executions of slow SQL queries.</p>
-             * </li>
-             * <li><p><strong>sqlExecuteCountDiff</strong>: the difference in the number of executions of slow SQL queries compared to the previous day.</p>
-             * </li>
-             * <li><p><strong>sqlCount</strong>: the number of slow SQL templates.</p>
-             * </li>
-             * <li><p><strong>sqlCountDiff</strong>: the difference in the number of slow SQL templates compared to the previous day.</p>
-             * </li>
-             * <li><p><strong>optimizedSqlExecuteCount</strong>: the number of optimizable executions of slow SQL queries.</p>
-             * </li>
-             * <li><p><strong>optimizedSqlExecuteCountDiff</strong>: the difference in the number of optimizable executions of slow SQL queries compared to the previous day.</p>
-             * </li>
-             * <li><p><strong>optimizedSqlCount</strong>: the number of optimizable slow SQL templates.</p>
-             * </li>
-             * <li><p><strong>optimizedSqlCountDiff</strong>: the difference in the number of optimizable slow SQL templates compared to the previous day.</p>
-             * </li>
+             * <li><strong>sqlExecuteCount</strong>: the number of executions of slow SQL statements.</li>
+             * <li><strong>sqlExecuteCountDiff</strong>: the difference in the number of executions of slow SQL statements compared to the previous day.</li>
+             * <li><strong>sqlCount</strong>: the number of slow SQL templates.</li>
+             * <li><strong>sqlCountDiff</strong>: the difference in the number of slow SQL templates compared to the previous day.</li>
+             * <li><strong>optimizedSqlExecuteCount</strong>: the number of executions of slow SQL statements recommended for optimization.</li>
+             * <li><strong>optimizedSqlExecuteCountDiff</strong>: the difference in the number of executions of slow SQL statements recommended for optimization compared to the previous day.</li>
+             * <li><strong>optimizedSqlCount</strong>: the number of slow SQL statements recommended for optimization.</li>
+             * <li><strong>optimizedSqlCountDiff</strong>: the difference in the number of slow SQL statements recommended for optimization compared to the previous day.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -264,7 +254,7 @@ public class GetQueryOptimizeDataTrendResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data timestamp. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+             * <p>The data timestamp. Specify the time in the UNIX timestamp format. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1643040000000</p>
@@ -395,7 +385,7 @@ public class GetQueryOptimizeDataTrendResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of the trend data.</p>
+             * <p>The list of trend data.</p>
              */
             public Builder list(java.util.List<List> list) {
                 this.list = list;
@@ -406,7 +396,7 @@ public class GetQueryOptimizeDataTrendResponseBody extends TeaModel {
              * <p>The reserved parameter.</p>
              * 
              * <strong>example:</strong>
-             * <p>None</p>
+             * <p>1</p>
              */
             public Builder pageNo(Integer pageNo) {
                 this.pageNo = pageNo;
@@ -417,7 +407,7 @@ public class GetQueryOptimizeDataTrendResponseBody extends TeaModel {
              * <p>The reserved parameter.</p>
              * 
              * <strong>example:</strong>
-             * <p>None</p>
+             * <p>10</p>
              */
             public Builder pageSize(Integer pageSize) {
                 this.pageSize = pageSize;
@@ -425,7 +415,7 @@ public class GetQueryOptimizeDataTrendResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries returned.</p>
+             * <p>The total number of data entries.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

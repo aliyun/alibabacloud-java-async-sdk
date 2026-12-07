@@ -862,7 +862,7 @@ public class GetQueryOptimizeDataStatsResponseBody extends TeaModel {
              * <p>The reserved parameter.</p>
              * 
              * <strong>example:</strong>
-             * <p>None</p>
+             * <p>1</p>
              */
             public Builder pageNo(Integer pageNo) {
                 this.pageNo = pageNo;
@@ -873,7 +873,7 @@ public class GetQueryOptimizeDataStatsResponseBody extends TeaModel {
              * <p>The reserved parameter.</p>
              * 
              * <strong>example:</strong>
-             * <p>None</p>
+             * <p>10</p>
              */
             public Builder pageSize(Integer pageSize) {
                 this.pageSize = pageSize;

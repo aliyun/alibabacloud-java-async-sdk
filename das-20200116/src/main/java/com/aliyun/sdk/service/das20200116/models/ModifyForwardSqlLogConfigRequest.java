@@ -151,7 +151,7 @@ public class ModifyForwardSqlLogConfigRequest extends Request {
         }
 
         /**
-         * <p>The source of the task. Valid values:</p>
+         * <p>The task source. Valid values:</p>
          * <ul>
          * <li>TOP_KEY: enables top key delivery.</li>
          * </ul>
