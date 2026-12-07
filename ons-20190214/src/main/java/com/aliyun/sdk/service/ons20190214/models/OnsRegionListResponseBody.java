@@ -67,7 +67,7 @@ public class OnsRegionListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned data.</p>
+         * Data.
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,7 @@ public class OnsRegionListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+         * <p>The unique ID of the request. This is a common parameter. Use this ID to troubleshoot and locate issues.</p>
          * 
          * <strong>example:</strong>
          * <p>72D14A84-45E5-4E01-A6DB-F63C4721****</p>
@@ -196,10 +196,7 @@ public class OnsRegionListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The channel name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>ALIYUN</p>
+             * ChannelName.
              */
             public Builder channelName(String channelName) {
                 this.channelName = channelName;
@@ -207,10 +204,7 @@ public class OnsRegionListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance was created.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1411623866000</p>
+             * CreateTime.
              */
             public Builder createTime(Long createTime) {
                 this.createTime = createTime;
@@ -218,10 +212,7 @@ public class OnsRegionListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * Id.
              */
             public Builder id(Long id) {
                 this.id = id;
@@ -229,10 +220,7 @@ public class OnsRegionListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>cn-hangzhou</p>
+             * OnsRegionId.
              */
             public Builder onsRegionId(String onsRegionId) {
                 this.onsRegionId = onsRegionId;
@@ -240,10 +228,7 @@ public class OnsRegionListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>China (Hangzhou)</p>
+             * RegionName.
              */
             public Builder regionName(String regionName) {
                 this.regionName = regionName;
@@ -251,10 +236,7 @@ public class OnsRegionListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance was updated.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1411623866000</p>
+             * UpdateTime.
              */
             public Builder updateTime(Long updateTime) {
                 this.updateTime = updateTime;

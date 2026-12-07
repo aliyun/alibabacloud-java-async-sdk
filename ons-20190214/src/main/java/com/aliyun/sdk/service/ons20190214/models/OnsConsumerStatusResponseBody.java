@@ -67,7 +67,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The data returned.</p>
+         * <p>The query results.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+         * <p>The common parameter. Each request ID is unique and active for troubleshooting and locating issues.</p>
          * 
          * <strong>example:</strong>
          * <p>10EDC518-10E7-4B34-92FB-171235FA****</p>
@@ -196,10 +196,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The IP address and port number of the consumer instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>30.5.121.**</p>
+             * ClientAddr.
              */
             public Builder clientAddr(String clientAddr) {
                 this.clientAddr = clientAddr;
@@ -207,10 +204,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the consumer instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>30.5.121.**@25560#-1999745829#-1737591554#458773089270275</p>
+             * ClientId.
              */
             public Builder clientId(String clientId) {
                 this.clientId = clientId;
@@ -226,10 +220,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The programming language in which the consumer is developed.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>JAVA</p>
+             * Language.
              */
             public Builder language(String language) {
                 this.language = language;
@@ -237,10 +228,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The private or public IP address of the host.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>42.120.74.**</p>
+             * RemoteIP.
              */
             public Builder remoteIP(String remoteIP) {
                 this.remoteIP = remoteIP;
@@ -248,10 +236,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version of the consumer client.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>V4_3_6_SNAPSHOT</p>
+             * Version.
              */
             public Builder version(String version) {
                 this.version = version;
@@ -426,10 +411,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the thread.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>ConsumeMessageThread_0</p>
+             * Thread.
              */
             public Builder thread(String thread) {
                 this.thread = thread;
@@ -437,7 +419,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of thread stack traces.</p>
+             * TrackList.
              */
             public Builder trackList(TrackList trackList) {
                 this.trackList = trackList;
@@ -597,10 +579,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of messages that failed to be consumed each hour.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * FailedCountPerHour.
              */
             public Builder failedCountPerHour(Long failedCountPerHour) {
                 this.failedCountPerHour = failedCountPerHour;
@@ -608,10 +587,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The TPS for failed message consumption.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * FailedTps.
              */
             public Builder failedTps(Float failedTps) {
                 this.failedTps = failedTps;
@@ -619,10 +595,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The TPS for successful message consumption.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * OkTps.
              */
             public Builder okTps(Float okTps) {
                 this.okTps = okTps;
@@ -630,10 +603,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The consumption RT. Unit: milliseconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * Rt.
              */
             public Builder rt(Float rt) {
                 this.rt = rt;
@@ -641,10 +611,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the topic to which the consumer subscribes.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test-mq_topic</p>
+             * Topic.
              */
             public Builder topic(String topic) {
                 this.topic = topic;
@@ -845,12 +812,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The expression that is used to specify the tags of messages in the subscribed topic.</p>
-             * 
-             * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * SubString.
              */
             public Builder subString(String subString) {
                 this.subString = subString;
@@ -858,10 +820,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The subscription version. The value is of the LONG type and is automatically incremented.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1570701364301</p>
+             * SubVersion.
              */
             public Builder subVersion(Long subVersion) {
                 this.subVersion = subVersion;
@@ -869,7 +828,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the tags of the topic to which the consumer subscribes.</p>
+             * TagsSet.
              */
             public Builder tagsSet(TagsSet tagsSet) {
                 this.tagsSet = tagsSet;
@@ -877,10 +836,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the topic to which the consumer subscribes.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test-mq_topic</p>
+             * Topic.
              */
             public Builder topic(String topic) {
                 this.topic = topic;
@@ -1131,10 +1087,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the consumer instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><code>30.5.**.**</code>@25560#-1999745829#-1737591554#458773089270275</p>
+             * ClientId.
              */
             public Builder clientId(String clientId) {
                 this.clientId = clientId;
@@ -1142,10 +1095,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The connection information.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>**</p>
+             * Connection.
              */
             public Builder connection(String connection) {
                 this.connection = connection;
@@ -1153,15 +1103,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The consumption mode. Valid values:</p>
-             * <ul>
-             * <li><strong>CLUSTERING</strong>: the clustering consumption mode</li>
-             * <li><strong>BROADCASTING</strong>: the broadcasting consumption mode</li>
-             * </ul>
-             * <p>For more information about consumption modes, see <a href="https://help.aliyun.com/document_detail/43163.html">Clustering consumption and broadcasting consumption</a>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>CLUSTERING</p>
+             * ConsumeModel.
              */
             public Builder consumeModel(String consumeModel) {
                 this.consumeModel = consumeModel;
@@ -1169,14 +1111,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mode in which the consumer consumes messages. Valid values:</p>
-             * <ul>
-             * <li><strong>PUSH</strong>: The ApsaraMQ for RocketMQ broker pushes messages to the consumer.</li>
-             * <li><strong>PULL</strong>: The consumer pulls messages from the ApsaraMQ for RocketMQ broker.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>PUSH</p>
+             * ConsumeType.
              */
             public Builder consumeType(String consumeType) {
                 this.consumeType = consumeType;
@@ -1184,7 +1119,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about thread stack traces. If you want to obtain the information about thread stack traces, make sure that the <strong>NeedJstack</strong> parameter in the request is set to <strong>true</strong>. If the NeedJstack parameter is not set to true, the value of this parameter is empty.</p>
+             * Jstack.
              */
             public Builder jstack(Jstack jstack) {
                 this.jstack = jstack;
@@ -1192,10 +1127,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The programming language that the consumer supports.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>JAVA</p>
+             * Language.
              */
             public Builder language(String language) {
                 this.language = language;
@@ -1203,11 +1135,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The most recent point in time when a message was consumed.</p>
-             * <p>The value of this parameter is a UNIX timestamp in milliseconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1570701368114</p>
+             * LastTimeStamp.
              */
             public Builder lastTimeStamp(Long lastTimeStamp) {
                 this.lastTimeStamp = lastTimeStamp;
@@ -1215,7 +1143,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The real-time statistics.</p>
+             * RunningDataList.
              */
             public Builder runningDataList(RunningDataList runningDataList) {
                 this.runningDataList = runningDataList;
@@ -1223,11 +1151,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The earliest point in time when a message was consumed.</p>
-             * <p>The value of this parameter is a UNIX timestamp in milliseconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1570701361528</p>
+             * StartTimeStamp.
              */
             public Builder startTimeStamp(Long startTimeStamp) {
                 this.startTimeStamp = startTimeStamp;
@@ -1235,7 +1159,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about subscriptions.</p>
+             * SubscriptionSet.
              */
             public Builder subscriptionSet(SubscriptionSet subscriptionSet) {
                 this.subscriptionSet = subscriptionSet;
@@ -1243,10 +1167,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of consumer threads.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>20</p>
+             * ThreadCount.
              */
             public Builder threadCount(Integer threadCount) {
                 this.threadCount = threadCount;
@@ -1254,10 +1175,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version of the consumer client.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>V4_3_6</p>
+             * Version.
              */
             public Builder version(String version) {
                 this.version = version;
@@ -1404,10 +1322,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The latency of message consumption in the topic. Unit: milliseconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * DelayTime.
              */
             public Builder delayTime(Long delayTime) {
                 this.delayTime = delayTime;
@@ -1415,11 +1330,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The most recent point in time when a message was consumed.</p>
-             * <p>The value of this parameter is a UNIX timestamp in milliseconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1570701259403</p>
+             * LastTimestamp.
              */
             public Builder lastTimestamp(Long lastTimestamp) {
                 this.lastTimestamp = lastTimestamp;
@@ -1427,10 +1338,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The topic name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test-mq_topic</p>
+             * Topic.
              */
             public Builder topic(String topic) {
                 this.topic = topic;
@@ -1438,10 +1346,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of accumulated messages in the topic.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * TotalDiff.
              */
             public Builder totalDiff(Long totalDiff) {
                 this.totalDiff = totalDiff;
@@ -1692,7 +1597,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The information about online consumers in the consumer group.</p>
+             * ConnectionSet.
              */
             public Builder connectionSet(ConnectionSet connectionSet) {
                 this.connectionSet = connectionSet;
@@ -1700,12 +1605,14 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The consumption mode. Valid values:</p>
+             * <p>The consumption model. Valid values:</p>
              * <ul>
-             * <li><strong>CLUSTERING</strong>: the clustering consumption mode</li>
-             * <li><strong>BROADCASTING</strong>: the broadcasting consumption mode</li>
+             * <li><p><strong>CLUSTERING</strong>: Clustering consumption mode.</p>
+             * </li>
+             * <li><p><strong>BROADCASTING</strong>: Broadcasting consumption mode.</p>
+             * </li>
              * </ul>
-             * <p>For more information about consumption modes, see <a href="https://help.aliyun.com/document_detail/43163.html">Clustering consumption and broadcasting consumption</a>.</p>
+             * <p>For more information about the two subscription modes, see <a href="https://help.aliyun.com/document_detail/43163.html">Clustering consumption and broadcasting consumption</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>CLUSTERING</p>
@@ -1716,7 +1623,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The TPS for message consumption.</p>
+             * <p>The total consumption TPS.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -1727,7 +1634,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of online consumers in the consumer group, including the information about the thread stack traces and the consumption response time (RT). If you want to obtain the details of online consumers in the consumer group, make sure that the <strong>Detail</strong> parameter in the request is set to <strong>true</strong>. If the Detail parameter is not set to true, the value of this parameter is empty.</p>
+             * ConsumerConnectionInfoList.
              */
             public Builder consumerConnectionInfoList(ConsumerConnectionInfoList consumerConnectionInfoList) {
                 this.consumerConnectionInfoList = consumerConnectionInfoList;
@@ -1735,7 +1642,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum latency of message consumption in all topics to which the consumer group subscribes. Unit: milliseconds.</p>
+             * <p>The maximum consumption delay time among all topics subscribed by the specified group ID. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>100857</p>
@@ -1746,7 +1653,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about message consumption by topic. If you want to obtain the information about the consumption status of each topic, make sure that the <strong>Detail</strong> parameter in the request is set to <strong>true</strong>. If the Detail parameter is not set to true, the value of this parameter is empty.</p>
+             * DetailInTopicList.
              */
             public Builder detailInTopicList(DetailInTopicList detailInTopicList) {
                 this.detailInTopicList = detailInTopicList;
@@ -1754,7 +1661,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the instance</p>
+             * <p>The instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>MQ_INST_111111111111_DOxxxxxx</p>
@@ -1765,8 +1672,8 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The most recent point in time when a message was consumed.</p>
-             * <p>The value of this parameter is a UNIX timestamp in milliseconds.</p>
+             * <p>The last consumption time.</p>
+             * <p>The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1566883844954</p>
@@ -1777,7 +1684,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the consumer group is online.</p>
+             * <p>Indicates whether the client is online.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1788,10 +1695,12 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether load balancing is performed as expected. Valid values:</p>
+             * <p>Indicates whether client rebalancing is normal. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: Load balancing is performed as expected.</li>
-             * <li><strong>false</strong>: Load balancing is not performed as expected.</li>
+             * <li><p><strong>true</strong>: Normal.</p>
+             * </li>
+             * <li><p><strong>false</strong>: Abnormal.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1803,7 +1712,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether all consumers in the consumer group subscribe to the same topics and tags.</p>
+             * <p>Indicates whether the subscription relationships are consistent.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1814,7 +1723,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of accumulated messages.</p>
+             * <p>The total number of accumulated messages in the cluster.</p>
              * 
              * <strong>example:</strong>
              * <p>197</p>

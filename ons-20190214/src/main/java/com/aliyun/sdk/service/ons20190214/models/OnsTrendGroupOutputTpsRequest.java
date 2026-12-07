@@ -148,7 +148,7 @@ public class OnsTrendGroupOutputTpsRequest extends Request {
         } 
 
         /**
-         * <p>The timestamp that indicates the beginning of the time range to query. Unit: milliseconds.</p>
+         * <p>The beginning of the time range to query. This value is a UNIX timestamp in milliseconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -161,7 +161,7 @@ public class OnsTrendGroupOutputTpsRequest extends Request {
         }
 
         /**
-         * <p>The timestamp that indicates the end of the time range to query. Unit: milliseconds.</p>
+         * <p>The end of the time range to query. This value is a UNIX timestamp in milliseconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -174,7 +174,7 @@ public class OnsTrendGroupOutputTpsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the consumer group that you want to query.</p>
+         * <p>The ID of the group to query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -187,7 +187,7 @@ public class OnsTrendGroupOutputTpsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the instance to which the consumer group you want to query belongs.</p>
+         * <p>The ID of the instance to which the group belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>MQ_INST_111111111111_DOxxxxxx</p>
@@ -211,7 +211,7 @@ public class OnsTrendGroupOutputTpsRequest extends Request {
         }
 
         /**
-         * <p>The name of the topic that you want to query.</p>
+         * <p>The name of the topic to query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -224,10 +224,12 @@ public class OnsTrendGroupOutputTpsRequest extends Request {
         }
 
         /**
-         * <p>The type of information that you want to query. Valid values:</p>
+         * <p>The type of information to query. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: the number of messages that are consumed during each sampling period.</li>
-         * <li><strong>1</strong>: the TPS for message consumption during each sampling period.</li>
+         * <li><p><strong>0</strong>: The statistical curve of the total number of consumed messages.</p>
+         * </li>
+         * <li><p><strong>1</strong>: The statistical curve of the TPS for message consumption.</p>
+         * </li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

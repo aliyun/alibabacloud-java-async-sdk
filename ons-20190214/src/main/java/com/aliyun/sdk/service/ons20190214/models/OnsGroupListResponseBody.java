@@ -20,11 +20,15 @@ public class OnsGroupListResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("Data")
     private Data data;
 
+    @com.aliyun.core.annotation.NameInMap("NextToken")
+    private String nextToken;
+
     @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
     private OnsGroupListResponseBody(Builder builder) {
         this.data = builder.data;
+        this.nextToken = builder.nextToken;
         this.requestId = builder.requestId;
     }
 
@@ -48,6 +52,13 @@ public class OnsGroupListResponseBody extends TeaModel {
     }
 
     /**
+     * @return nextToken
+     */
+    public String getNextToken() {
+        return this.nextToken;
+    }
+
+    /**
      * @return requestId
      */
     public String getRequestId() {
@@ -56,6 +67,7 @@ public class OnsGroupListResponseBody extends TeaModel {
 
     public static final class Builder {
         private Data data; 
+        private String nextToken; 
         private String requestId; 
 
         private Builder() {
@@ -63,11 +75,12 @@ public class OnsGroupListResponseBody extends TeaModel {
 
         private Builder(OnsGroupListResponseBody model) {
             this.data = model.data;
+            this.nextToken = model.nextToken;
             this.requestId = model.requestId;
         } 
 
         /**
-         * <p>The returned list of subscriptions.</p>
+         * Data.
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +88,18 @@ public class OnsGroupListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+         * <p>The cursor for the next page. If this parameter is empty, no next page exists. The client uses this value as the NextToken for the next request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>FFmyTO70tTpLG6I3FmYAXGKPd****</p>
+         */
+        public Builder nextToken(String nextToken) {
+            this.nextToken = nextToken;
+            return this;
+        }
+
+        /**
+         * <p>The common parameter. The ID of each request is unique and active for troubleshooting and locating issues.</p>
          * 
          * <strong>example:</strong>
          * <p>16996623-AC4A-43AF-9248-FD9D2D75****</p>
@@ -144,10 +168,7 @@ public class OnsGroupListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The key of the tag that is attached to the consumer group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>CartService</p>
+             * Key.
              */
             public Builder key(String key) {
                 this.key = key;
@@ -155,10 +176,7 @@ public class OnsGroupListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the tag that is attached to the consumer group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>ServiceA</p>
+             * Value.
              */
             public Builder value(String value) {
                 this.value = value;
@@ -370,10 +388,7 @@ public class OnsGroupListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The point in time when the consumer group was created.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1568896605000</p>
+             * CreateTime.
              */
             public Builder createTime(Long createTime) {
                 this.createTime = createTime;
@@ -381,10 +396,7 @@ public class OnsGroupListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the consumer group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>GID_test_group_id</p>
+             * GroupId.
              */
             public Builder groupId(String groupId) {
                 this.groupId = groupId;
@@ -392,14 +404,7 @@ public class OnsGroupListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The protocol over which the queried consumer group publishes and subscribes to messages. All clients in a consumer group communicate with the ApsaraMQ for RocketMQ broker over the same protocol. You must create different consumer groups for TCP clients and HTTP clients. Valid values:</p>
-             * <ul>
-             * <li><strong>tcp</strong>: indicates that the consumer group publishes and subscribes to messages over TCP.</li>
-             * <li><strong>http</strong>: indicates that the consumer group publishes and subscribes to messages over HTTP.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>tcp</p>
+             * GroupType.
              */
             public Builder groupType(String groupType) {
                 this.groupType = groupType;
@@ -407,14 +412,7 @@ public class OnsGroupListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the instance uses a namespace. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong>: The instance uses a separate namespace. The name of each resource must be unique in the instance. The names of resources in different instances can be the same.</li>
-             * <li><strong>false</strong>: The instance does not use a separate namespace. The name of each resource must be globally unique within the instance and across all instances.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * IndependentNaming.
              */
             public Builder independentNaming(Boolean independentNaming) {
                 this.independentNaming = independentNaming;
@@ -422,10 +420,7 @@ public class OnsGroupListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the instance</p>
-             * 
-             * <strong>example:</strong>
-             * <p>MQ_INST_111111111111_DOxxxxxx</p>
+             * InstanceId.
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -433,10 +428,7 @@ public class OnsGroupListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud account ID of the user who created the consumer group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>138015630679****</p>
+             * Owner.
              */
             public Builder owner(String owner) {
                 this.owner = owner;
@@ -444,10 +436,7 @@ public class OnsGroupListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the consumer group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * Remark.
              */
             public Builder remark(String remark) {
                 this.remark = remark;
@@ -455,7 +444,7 @@ public class OnsGroupListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tags that are attached to the consumer group.</p>
+             * Tags.
              */
             public Builder tags(Tags tags) {
                 this.tags = tags;
@@ -463,10 +452,7 @@ public class OnsGroupListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The most recent point in time when the consumer group was updated.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1570700979000</p>
+             * UpdateTime.
              */
             public Builder updateTime(Long updateTime) {
                 this.updateTime = updateTime;

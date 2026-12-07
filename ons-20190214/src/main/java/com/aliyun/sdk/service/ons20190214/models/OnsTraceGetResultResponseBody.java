@@ -67,7 +67,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+         * <p>The ID of the request. This is a common parameter. Each request has a unique ID that you can use to troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>84EE24D2-851F-40D6-B99E-4D6AB909****</p>
@@ -78,7 +78,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the message trace.</p>
+         * <p>The details of the query task results.</p>
          */
         public Builder traceData(TraceData traceData) {
             this.traceData = traceData;
@@ -196,10 +196,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The address of the consumer.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><code>30.5.**.**</code></p>
+             * ClientHost.
              */
             public Builder clientHost(String clientHost) {
                 this.clientHost = clientHost;
@@ -207,10 +204,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The period of time that the system took to consume the message. Unit: milliseconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>43</p>
+             * CostTime.
              */
             public Builder costTime(Integer costTime) {
                 this.costTime = costTime;
@@ -218,10 +212,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of attempts that the ApsaraMQ for RocketMQ broker tried to send the message to the consumer.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * ReconsumeTimes.
              */
             public Builder reconsumeTimes(Integer reconsumeTimes) {
                 this.reconsumeTimes = reconsumeTimes;
@@ -229,17 +220,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the message is consumed. Valid values:</p>
-             * <ul>
-             * <li><strong>CONSUME_FAILED</strong>: The message failed to be consumed.</li>
-             * <li><strong>CONSUME_SUCCESS</strong>: The message is consumed.</li>
-             * <li><strong>CONSUME_NOT_RETURN:</strong> No responses are returned.</li>
-             * <li><strong>SEND_UNKNOWN:</strong> The message is a transactional message and is not committed.</li>
-             * <li><strong>SEND_DELAY:</strong> The message is a scheduled or delayed message and is waiting to be consumed at the specified point in time.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>CONSUME_SUCCESS</p>
+             * Status.
              */
             public Builder status(String status) {
                 this.status = status;
@@ -247,10 +228,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the group that contains the consumer.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>GID_test</p>
+             * SubGroupName.
              */
             public Builder subGroupName(String subGroupName) {
                 this.subGroupName = subGroupName;
@@ -258,10 +236,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The earliest point in time when the message was consumed.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1570851590511</p>
+             * SubTime.
              */
             public Builder subTime(Long subTime) {
                 this.subTime = subTime;
@@ -408,7 +383,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The information about message consumption by consumers in the group.</p>
+             * ClientList.
              */
             public Builder clientList(ClientList clientList) {
                 this.clientList = clientList;
@@ -416,10 +391,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of consumption failures.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * FailCount.
              */
             public Builder failCount(Integer failCount) {
                 this.failCount = failCount;
@@ -427,10 +399,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the consumer group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>GID_test</p>
+             * SubGroupName.
              */
             public Builder subGroupName(String subGroupName) {
                 this.subGroupName = subGroupName;
@@ -438,10 +407,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of successful consumptions.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * SuccessCount.
              */
             public Builder successCount(Integer successCount) {
                 this.successCount = successCount;
@@ -666,10 +632,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The address of the producer that generated the message.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><code>30.5.**.**</code></p>
+             * BornHost.
              */
             public Builder bornHost(String bornHost) {
                 this.bornHost = bornHost;
@@ -677,10 +640,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The period of time that the system took to send the message. Unit: milliseconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>24</p>
+             * CostTime.
              */
             public Builder costTime(Integer costTime) {
                 this.costTime = costTime;
@@ -688,10 +648,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the message.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0BC1F01800002A9F000000531246****</p>
+             * MsgId.
              */
             public Builder msgId(String msgId) {
                 this.msgId = msgId;
@@ -699,10 +656,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The key of the message.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>ORDERID_100</p>
+             * MsgKey.
              */
             public Builder msgKey(String msgKey) {
                 this.msgKey = msgKey;
@@ -710,10 +664,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the group that contains the producer.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>GID_test</p>
+             * PubGroupName.
              */
             public Builder pubGroupName(String pubGroupName) {
                 this.pubGroupName = pubGroupName;
@@ -721,10 +672,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The point in time when the message was sent.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1570850870478</p>
+             * PubTime.
              */
             public Builder pubTime(Long pubTime) {
                 this.pubTime = pubTime;
@@ -732,17 +680,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the message is sent. Valid values:</p>
-             * <ul>
-             * <li><strong>SEND_SUCCESS</strong>: The message is sent.</li>
-             * <li><strong>SEND_FAILED</strong>: The message failed to be sent.</li>
-             * <li><strong>SEND_ROLLBACK:</strong> The message is a transactional message and is rolled back.</li>
-             * <li><strong>SEND_UNKNOWN:</strong> The message is a transactional message and is not committed.</li>
-             * <li><strong>SEND_DELAY:</strong> The message is a scheduled or delayed message and is waiting to be consumed at the specified point in time.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>SEND_SUCCESS</p>
+             * Status.
              */
             public Builder status(String status) {
                 this.status = status;
@@ -750,7 +688,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The consumption traces of the message.</p>
+             * SubList.
              */
             public Builder subList(SubList subList) {
                 this.subList = subList;
@@ -758,10 +696,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag of the message.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>TagA</p>
+             * Tag.
              */
             public Builder tag(String tag) {
                 this.tag = tag;
@@ -769,10 +704,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The topic to which the message belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * Topic.
              */
             public Builder topic(String topic) {
                 this.topic = topic;
@@ -997,7 +929,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The point in time when the task was created.</p>
+             * <p>The creation time of the query task.</p>
              * 
              * <strong>example:</strong>
              * <p>1570966857000</p>
@@ -1008,7 +940,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the instance</p>
+             * <p>The instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>MQ_INST_111111111111_DOxxxxxx</p>
@@ -1019,7 +951,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the message that is queried.</p>
+             * <p>The message ID that corresponds to the query task.</p>
              * 
              * <strong>example:</strong>
              * <p>1E05791C117818B4AAC23B1BB0CE****</p>
@@ -1030,7 +962,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The key of the message that is queried.</p>
+             * <p>The message key that corresponds to the query task.</p>
              * 
              * <strong>example:</strong>
              * <p>ORDERID_100</p>
@@ -1041,7 +973,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the task.</p>
+             * <p>The ID of the query task.</p>
              * 
              * <strong>example:</strong>
              * <p>272967562652883649157096685****</p>
@@ -1052,11 +984,14 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the task. Valid values:</p>
+             * <p>The result of the query task. Valid values:</p>
              * <ul>
-             * <li><strong>finish</strong>: The task is complete.</li>
-             * <li><strong>working</strong>: The task is in progress.</li>
-             * <li><strong>removed</strong>: The task is deleted.</li>
+             * <li><p><strong>finish</strong>: The query is complete.</p>
+             * </li>
+             * <li><p><strong>working</strong>: The query is in progress.</p>
+             * </li>
+             * <li><p><strong>removed</strong>: The task is deleted.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1068,7 +1003,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The topic in which the message is stored.</p>
+             * <p>The topic of the query task.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -1079,7 +1014,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of the message trace.</p>
+             * TraceList.
              */
             public Builder traceList(TraceList traceList) {
                 this.traceList = traceList;
@@ -1087,7 +1022,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The most recent point in time when the task was updated.</p>
+             * <p>The last update time of the query task.</p>
              * 
              * <strong>example:</strong>
              * <p>1570966877000</p>
@@ -1098,7 +1033,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user who created the task.</p>
+             * <p>The ID of the user who initiated the query.</p>
              * 
              * <strong>example:</strong>
              * <p>27296756265288****</p>

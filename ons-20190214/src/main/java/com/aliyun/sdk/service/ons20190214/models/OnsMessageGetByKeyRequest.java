@@ -89,7 +89,7 @@ public class OnsMessageGetByKeyRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the instance to which the messages that you want to query belong.</p>
+         * <p>The ID of the instance to which the message belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>MQ_INST_111111111111_DOxxxxxx</p>
@@ -101,7 +101,7 @@ public class OnsMessageGetByKeyRequest extends Request {
         }
 
         /**
-         * <p>The key of the messages that you want to query.</p>
+         * <p>The message key of the message to query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -114,7 +114,7 @@ public class OnsMessageGetByKeyRequest extends Request {
         }
 
         /**
-         * <p>The topic that contains the messages that you want to query.</p>
+         * <p>The topic of the message to query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

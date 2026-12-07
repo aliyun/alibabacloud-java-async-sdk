@@ -67,7 +67,7 @@ public class OnsTopicSubDetailResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The data returned.</p>
+         * <p>The data object.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,7 @@ public class OnsTopicSubDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+         * <p>The request ID. Each request has a unique ID that can be used for troubleshooting and locating issues.</p>
          * 
          * <strong>example:</strong>
          * <p>87B6207F-2908-42B5-A134-84956DCA****</p>
@@ -170,10 +170,7 @@ public class OnsTopicSubDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the consumer group that subscribes to the topic.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>GID_test</p>
+             * GroupId.
              */
             public Builder groupId(String groupId) {
                 this.groupId = groupId;
@@ -181,15 +178,7 @@ public class OnsTopicSubDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The consumption mode. Valid values:</p>
-             * <ul>
-             * <li><strong>CLUSTERING</strong>: the clustering consumption mode</li>
-             * <li><strong>BROADCASTING</strong>: the broadcasting consumption mode</li>
-             * </ul>
-             * <p>For more information about consumption modes, see <a href="https://help.aliyun.com/document_detail/43163.html">Clustering consumption and broadcasting consumption</a>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>CLUSTERING</p>
+             * MessageModel.
              */
             public Builder messageModel(String messageModel) {
                 this.messageModel = messageModel;
@@ -197,10 +186,7 @@ public class OnsTopicSubDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the consumer group is online.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * Online.
              */
             public Builder online(String online) {
                 this.online = online;
@@ -208,12 +194,7 @@ public class OnsTopicSubDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expression based on which consumers in the consumer group subscribe to the topic.</p>
-             * 
-             * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * SubString.
              */
             public Builder subString(String subString) {
                 this.subString = subString;
@@ -334,7 +315,7 @@ public class OnsTopicSubDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The information about the online consumer groups that subscribe to the topic.</p>
+             * SubscriptionDataList.
              */
             public Builder subscriptionDataList(DataSubscriptionDataList subscriptionDataList) {
                 this.subscriptionDataList = subscriptionDataList;
@@ -342,7 +323,7 @@ public class OnsTopicSubDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The topic name.</p>
+             * <p>The name of the topic.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>

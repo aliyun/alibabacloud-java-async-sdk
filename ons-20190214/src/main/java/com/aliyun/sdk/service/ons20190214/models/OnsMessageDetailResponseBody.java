@@ -67,7 +67,7 @@ public class OnsMessageDetailResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The data returned.</p>
+         * <p>The query result.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,7 @@ public class OnsMessageDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+         * <p>A common parameter. The ID of the request. Each request has a unique ID. Use this ID to troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>EAE5BE23-37A1-4354-94D6-E44AE17E****</p>
@@ -144,15 +144,20 @@ public class OnsMessageDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the attribute. Valid values:</p>
+             * <p>The message attribute. Valid values:</p>
              * <ul>
-             * <li><strong>TRACE_ON</strong>: indicates whether the trace of the message exists.</li>
-             * <li><strong>MSG_REGION</strong>: The region ID of the instance to which the topic belongs.</li>
-             * <li><strong>__MESSAGE_DECODED_TIME</strong>: The time when the message was decoded.</li>
-             * <li><strong>__BORNHOST</strong>: The IP address of the producer client.</li>
-             * <li><strong>UNIQ_KEY</strong>: The ID of the message.</li>
+             * <li><p><strong>TRACE_ON</strong>: Indicates whether a message trace exists.</p>
+             * </li>
+             * <li><p><strong>MSG_REGION</strong>: The region ID of the instance that contains the message topic.</p>
+             * </li>
+             * <li><p><strong>__MESSAGE_DECODED_TIME</strong>: The time when the message was decoded.</p>
+             * </li>
+             * <li><p><strong>__BORNHOST</strong>: The IP address of the producer client.</p>
+             * </li>
+             * <li><p><strong>UNIQ_KEY</strong>: The unique identifier of the message. This is the message ID.</p>
+             * </li>
              * </ul>
-             * <p>For information about the terms that are used in ApsaraMQ for RocketMQ, see <a href="https://help.aliyun.com/document_detail/29533.html">Terms</a>.</p>
+             * <p>For more information, see <a href="https://help.aliyun.com/document_detail/29533.html">Terms</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -163,7 +168,7 @@ public class OnsMessageDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the attribute.</p>
+             * <p>The value of the message attribute.</p>
              * 
              * <strong>example:</strong>
              * <p>MSG_REGION</p>
@@ -376,7 +381,7 @@ public class OnsMessageDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The string that is obtained after the message body is encrypted by using the Base 64 algorithm.</p>
+             * <p>The message body, which is a Base64-encoded string.</p>
              * 
              * <strong>example:</strong>
              * <p>aGVsbG8=</p>
@@ -398,7 +403,7 @@ public class OnsMessageDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the message body.</p>
+             * <p>The content of the message body.</p>
              * 
              * <strong>example:</strong>
              * <p>hello</p>
@@ -409,7 +414,7 @@ public class OnsMessageDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The producer instance that generated the message.</p>
+             * <p>The client instance that generated the message.</p>
              * 
              * <strong>example:</strong>
              * <p><code>42.120.**.**</code>:64646</p>
@@ -420,7 +425,7 @@ public class OnsMessageDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp that indicates the point in time when the message was generated. Unit: milliseconds.</p>
+             * <p>The UNIX timestamp when the message was generated. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1570761026630</p>
@@ -431,7 +436,7 @@ public class OnsMessageDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the ApsaraMQ for RocketMQ Instance.</p>
+             * <p>The ID of the ApsaraMQ for RocketMQ instance.</p>
              * 
              * <strong>example:</strong>
              * <p>MQ_INST_184681981******_BXig0x6A</p>
@@ -442,7 +447,7 @@ public class OnsMessageDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the message.</p>
+             * <p>The message ID.</p>
              * 
              * <strong>example:</strong>
              * <p>1E0578FE110F18B4AAC235C05F2*****</p>
@@ -453,7 +458,7 @@ public class OnsMessageDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The attributes of the message.</p>
+             * <p>The list of message attributes.</p>
              */
             public Builder propertyList(java.util.List<PropertyList> propertyList) {
                 this.propertyList = propertyList;
@@ -461,7 +466,7 @@ public class OnsMessageDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of retries that ApsaraMQ for RocketMQ performed to send the message to consumers.</p>
+             * <p>The number of times the message consumption is retried.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -472,7 +477,7 @@ public class OnsMessageDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ApsaraMQ for RocketMQ broker that stores the message.</p>
+             * <p>The server instance where the message is stored.</p>
              * 
              * <strong>example:</strong>
              * <p>11.220.<em><strong>.</strong></em>:10911</p>
@@ -494,7 +499,7 @@ public class OnsMessageDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp that indicates the point in time when the ApsaraMQ for RocketMQ broker stored the message. Unit: milliseconds.</p>
+             * <p>The UNIX timestamp when the message was stored on the server-side. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1570761026708</p>

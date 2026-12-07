@@ -67,7 +67,7 @@ public class OnsGroupSubDetailResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The data returned.</p>
+         * <p>The returned Data object.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,7 @@ public class OnsGroupSubDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+         * <p>The common parameter. The ID of each request is unique and can be used to troubleshoot and locate issues.</p>
          * 
          * <strong>example:</strong>
          * <p>3364E875-013B-442A-BC3C-C1A84DC6****</p>
@@ -144,12 +144,7 @@ public class OnsGroupSubDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The expression based on which consumers in the consumer group subscribe to the topic.</p>
-             * 
-             * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * SubString.
              */
             public Builder subString(String subString) {
                 this.subString = subString;
@@ -157,10 +152,7 @@ public class OnsGroupSubDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the topic to which consumers in the consumer group subscribe.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test-mq_topic</p>
+             * Topic.
              */
             public Builder topic(String topic) {
                 this.topic = topic;
@@ -307,7 +299,7 @@ public class OnsGroupSubDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the consumer group that you want to query.</p>
+             * <p>The ID of the group to query.</p>
              * 
              * <strong>example:</strong>
              * <p>GID_test_group_id</p>
@@ -320,10 +312,12 @@ public class OnsGroupSubDetailResponseBody extends TeaModel {
             /**
              * <p>The consumption mode. Valid values:</p>
              * <ul>
-             * <li><strong>CLUSTERING</strong>: the clustering consumption mode</li>
-             * <li><strong>BROADCASTING</strong>: the broadcasting consumption mode</li>
+             * <li><p><strong>CLUSTERING</strong>: Cluster subscription.</p>
+             * </li>
+             * <li><p><strong>BROADCASTING</strong>: Broadcast subscription.</p>
+             * </li>
              * </ul>
-             * <p>For more information about consumption modes, see <a href="https://help.aliyun.com/document_detail/43163.html">Clustering consumption and broadcasting consumption</a>.</p>
+             * <p>For more information about consumption modes, see <a href="https://help.aliyun.com/document_detail/43163.html">Cluster consumption and broadcast consumption</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>CLUSTERING</p>
@@ -334,7 +328,7 @@ public class OnsGroupSubDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether consumers in the group are online.</p>
+             * <p>Indicates whether the consumer is online.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -345,7 +339,7 @@ public class OnsGroupSubDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The topics to which consumers in the consumer group subscribe. If all consumers in the specified group are offline, no topics are returned.</p>
+             * SubscriptionDataList.
              */
             public Builder subscriptionDataList(DataSubscriptionDataList subscriptionDataList) {
                 this.subscriptionDataList = subscriptionDataList;

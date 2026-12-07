@@ -144,10 +144,7 @@ public class OnsTrendTopicInputTpsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The X axis. The value of this parameter is a UNIX timestamp in milliseconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1570852800000</p>
+             * X.
              */
             public Builder x(Long x) {
                 this.x = x;
@@ -155,10 +152,7 @@ public class OnsTrendTopicInputTpsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Y axis. This parameter indicates the TPS for message publishing or the number of messages that are published.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * Y.
              */
             public Builder y(Float y) {
                 this.y = y;
@@ -305,7 +299,7 @@ public class OnsTrendTopicInputTpsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The data set returned based on sampling period.</p>
+             * Records.
              */
             public Builder records(Records records) {
                 this.records = records;

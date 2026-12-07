@@ -67,7 +67,7 @@ public class OnsInstanceInServiceListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned information about the queried instances.</p>
+         * Data.
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,7 @@ public class OnsInstanceInServiceListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+         * <p>The common parameter. The ID of each request is unique and can be used for troubleshooting and locating issues.</p>
          * 
          * <strong>example:</strong>
          * <p>0598E46F-DB06-40E2-AD7B-C45923EE****</p>
@@ -144,10 +144,7 @@ public class OnsInstanceInServiceListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The tag key.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>CartService</p>
+             * Key.
              */
             public Builder key(String key) {
                 this.key = key;
@@ -155,10 +152,7 @@ public class OnsInstanceInServiceListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag value.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>ServiceA</p>
+             * Value.
              */
             public Builder value(String value) {
                 this.value = value;
@@ -383,10 +377,7 @@ public class OnsInstanceInServiceListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the instance was created. The value of this parameter is a UNIX timestamp in milliseconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1640847284000</p>
+             * CreateTime.
              */
             public Builder createTime(Long createTime) {
                 this.createTime = createTime;
@@ -394,10 +385,7 @@ public class OnsInstanceInServiceListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of consumer groups.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3</p>
+             * GroupCount.
              */
             public Builder groupCount(Integer groupCount) {
                 this.groupCount = groupCount;
@@ -405,14 +393,7 @@ public class OnsInstanceInServiceListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether a namespace is used for the instance. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong>: A separate namespace is used for the instance. The identifier of each resource in the instance must be unique within the instance. However, the identifier of a resource in the instance can be the same as the identifier of a resource in another instance that uses a different namespace.</li>
-             * <li><strong>false</strong>: A separate namespace is not used for the instance. The name of each resource must be globally unique within the instance and across all instances.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * IndependentNaming.
              */
             public Builder independentNaming(Boolean independentNaming) {
                 this.independentNaming = independentNaming;
@@ -420,10 +401,7 @@ public class OnsInstanceInServiceListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>MQ_INST_188077086902****_BXSuW61e</p>
+             * InstanceId.
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -431,11 +409,7 @@ public class OnsInstanceInServiceListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance name.</p>
-             * <p>The name must be 3 to 64 characters in length and can contain letters, digits, hyphens (-), and underscores (_).</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test1</p>
+             * InstanceName.
              */
             public Builder instanceName(String instanceName) {
                 this.instanceName = instanceName;
@@ -443,16 +417,7 @@ public class OnsInstanceInServiceListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance status. Valid values:</p>
-             * <ul>
-             * <li><strong>0</strong>: The instance is being deployed. This value is valid only for Enterprise Platinum Edition instances.</li>
-             * <li><strong>2</strong>: The instance has overdue payments. This value is valid only for Standard Edition instances.</li>
-             * <li><strong>5</strong>: The instance is running. This value is valid only for Standard Edition instances and Enterprise Platinum Edition instances.</li>
-             * <li><strong>7</strong>: The instance is being upgraded and is running. This value is valid only for Enterprise Platinum Edition instances.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>5</p>
+             * InstanceStatus.
              */
             public Builder instanceStatus(Integer instanceStatus) {
                 this.instanceStatus = instanceStatus;
@@ -460,15 +425,7 @@ public class OnsInstanceInServiceListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance type. Valid values:</p>
-             * <ul>
-             * <li><strong>1</strong>: Standard Edition</li>
-             * <li><strong>2</strong>: Enterprise Platinum Edition</li>
-             * </ul>
-             * <p>For information about the instance editions and the differences between the editions, see <a href="https://help.aliyun.com/document_detail/185261.html">Instance editions</a>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2</p>
+             * InstanceType.
              */
             public Builder instanceType(Integer instanceType) {
                 this.instanceType = instanceType;
@@ -476,10 +433,7 @@ public class OnsInstanceInServiceListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance expires. If the instance is of Enterprise Platinum Edition, this parameter is returned.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1551024000000</p>
+             * ReleaseTime.
              */
             public Builder releaseTime(Long releaseTime) {
                 this.releaseTime = releaseTime;
@@ -487,7 +441,7 @@ public class OnsInstanceInServiceListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tags that are attached to the instance.</p>
+             * Tags.
              */
             public Builder tags(Tags tags) {
                 this.tags = tags;
@@ -495,10 +449,7 @@ public class OnsInstanceInServiceListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of topics.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * TopicCount.
              */
             public Builder topicCount(Integer topicCount) {
                 this.topicCount = topicCount;

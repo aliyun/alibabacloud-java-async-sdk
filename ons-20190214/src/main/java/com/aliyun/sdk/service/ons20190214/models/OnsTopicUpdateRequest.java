@@ -89,7 +89,7 @@ public class OnsTopicUpdateRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the instance to which the topic belongs.</p>
+         * <p>The ID of the instance to which the topic that you want to configure belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>MQ_INST_111111111111_DOxxxxxx</p>
@@ -101,11 +101,11 @@ public class OnsTopicUpdateRequest extends Request {
         }
 
         /**
-         * <p>The read/write mode that you want to configure for the topic. Valid values:</p>
+         * <p>The read and write mode of the topic. Valid values:</p>
          * <ul>
-         * <li><strong>6</strong>: Both read and write operations are allowed.</li>
-         * <li><strong>4</strong>: Write operations are forbidden.</li>
-         * <li><strong>2</strong>: Read operations are forbidden.</li>
+         * <li><strong>6</strong>: Both read and write operations are supported.</li>
+         * <li><strong>4</strong>: Write operations are prohibited.</li>
+         * <li><strong>2</strong>: Read operations are prohibited.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -119,7 +119,7 @@ public class OnsTopicUpdateRequest extends Request {
         }
 
         /**
-         * <p>The name of the topic that you want to manage.</p>
+         * <p>The name of the topic that you want to configure.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -67,7 +67,7 @@ public class OnsMessageTraceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The information about the message that is queried.</p>
+         * Data.
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,7 @@ public class OnsMessageTraceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+         * <p>The ID of the request. This is a common parameter. Each request has a unique ID. Use this ID to troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>EAE5BE23-37A1-4354-94D6-E44AE17E****</p>
@@ -157,10 +157,7 @@ public class OnsMessageTraceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the consumer group that subscribes to the topic.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>GID_test_group_id</p>
+             * ConsumerGroup.
              */
             public Builder consumerGroup(String consumerGroup) {
                 this.consumerGroup = consumerGroup;
@@ -168,10 +165,7 @@ public class OnsMessageTraceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the instance to which the message you want to query belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>MQ_INST_111111111111_DOxxxxxx</p>
+             * InstanceId.
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -179,17 +173,7 @@ public class OnsMessageTraceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the message. Valid values:</p>
-             * <ul>
-             * <li><strong>CONSUMED</strong>: The message is consumed.</li>
-             * <li><strong>CONSUMED_BUT_FILTERED</strong>: No consumer group subscribes to the message. The message is filtered out and not consumed.</li>
-             * <li><strong>NOT_CONSUME_YET</strong>: The message is not consumed.</li>
-             * <li><strong>NOT_ONLINE</strong>: The consumer group is offline.</li>
-             * <li><strong>UNKNOWN</strong>: The message is not consumed due to unknown reasons.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>CONSUMED</p>
+             * TrackType.
              */
             public Builder trackType(String trackType) {
                 this.trackType = trackType;

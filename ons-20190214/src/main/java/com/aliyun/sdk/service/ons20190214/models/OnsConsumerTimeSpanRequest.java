@@ -89,7 +89,7 @@ public class OnsConsumerTimeSpanRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the consumer group whose reset time range you want to query.</p>
+         * <p>The ID of the consumer group to query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class OnsConsumerTimeSpanRequest extends Request {
         }
 
         /**
-         * <p>The ID of the instance to which the consumer group belongs.</p>
+         * <p>The instance ID corresponding to the consumer group ID to query.</p>
          * 
          * <strong>example:</strong>
          * <p>MQ_INST_111111111111_DOxxxxxx</p>
@@ -114,7 +114,7 @@ public class OnsConsumerTimeSpanRequest extends Request {
         }
 
         /**
-         * <p>The topic to which the consumer group subscribes.</p>
+         * <p>The topic subscribed to by the consumer group to query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

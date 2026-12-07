@@ -116,9 +116,9 @@ public class ListTagResourcesRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the ApsaraMQ for RocketMQ instance to which the resource whose tags you want to query belongs.</p>
+         * <p>The instance ID of the resource to which the tags to be queried are bound.</p>
          * <blockquote>
-         * <p>This parameter is required when you query the tags of a topic or a group.</p>
+         * <p>If you want to query the tags of a topic or a group, you must specify this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class ListTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The token that determines the start point of the next query.</p>
+         * <p>The token used to start the next query.</p>
          * 
          * <strong>example:</strong>
          * <p>caeba0****be03f84eb48b699f0a4883</p>
@@ -155,7 +155,7 @@ public class ListTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The type of the resource whose tags you want to query. Valid values:</p>
+         * <p>The resource type. Valid values:</p>
          * <ul>
          * <li><strong>INSTANCE</strong></li>
          * <li><strong>TOPIC</strong></li>
@@ -173,7 +173,7 @@ public class ListTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The tags that you want to query. A maximum of 20 tags can be included in the list.</p>
+         * <p>The list of tags. The list can contain up to 20 elements.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
@@ -241,10 +241,10 @@ public class ListTagResourcesRequest extends Request {
             } 
 
             /**
-             * <p>The key of the tag that you want to detach from the resource.</p>
+             * <p>The tag key of the resource.</p>
              * <ul>
-             * <li>If you include this parameter in a request, the value of this parameter cannot be an empty string.</li>
-             * <li>The tag value can be up to 128 characters in length and cannot start with <code>acs:</code> or <code>aliyun</code>. It cannot contain <code>http://</code> or <code>https://</code>.</li>
+             * <li>If you specify this parameter, the value cannot be an empty string.</li>
+             * <li>The value can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. The value cannot contain <code>http://</code> or <code>https://</code>.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -256,10 +256,10 @@ public class ListTagResourcesRequest extends Request {
             }
 
             /**
-             * <p>The value of the tag that you want to query.</p>
+             * <p>The tag value of the resource.</p>
              * <ul>
-             * <li>The value of this parameter can be an empty string.</li>
-             * <li>The tag key must be 1 to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>. It cannot start with <code>acs:</code> or <code>aliyun</code>.</li>
+             * <li>If you specify this parameter, the value can be an empty string.</li>
+             * <li>The value can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. The value cannot contain <code>http://</code> or <code>https://</code>.</li>
              * </ul>
              * 
              * <strong>example:</strong>

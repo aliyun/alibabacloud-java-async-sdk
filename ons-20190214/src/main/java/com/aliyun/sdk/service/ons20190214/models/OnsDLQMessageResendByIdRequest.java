@@ -89,7 +89,7 @@ public class OnsDLQMessageResendByIdRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the consumer group in which you want to query dead-letter messages.</p>
+         * <p>The ID of the consumer group.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class OnsDLQMessageResendByIdRequest extends Request {
         }
 
         /**
-         * <p>The ID of the instance in which the dead-letter message you want to query resides.</p>
+         * <p>The ID of the instance corresponding to the message to be queried.</p>
          * 
          * <strong>example:</strong>
          * <p>MQ_INST_188077086902****_BXSuW61e</p>
@@ -114,7 +114,7 @@ public class OnsDLQMessageResendByIdRequest extends Request {
         }
 
         /**
-         * <p>The ID of the dead-letter message that you want to send to a consumer group for consumption.</p>
+         * <p>The ID of the message.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

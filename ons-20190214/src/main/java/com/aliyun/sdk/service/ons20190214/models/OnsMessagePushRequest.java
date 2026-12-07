@@ -119,7 +119,7 @@ public class OnsMessagePushRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the consumer client. You can call the <a href="https://help.aliyun.com/document_detail/29598.html">OnsConsumerGetConnection</a> operation to query client IDs.</p>
+         * <p>The ID of the consumer instance. Call the <a href="https://help.aliyun.com/document_detail/29598.html">OnsConsumerGetConnection</a> operation to obtain this ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -132,7 +132,7 @@ public class OnsMessagePushRequest extends Request {
         }
 
         /**
-         * <p>The ID of the consumer group. For information about what a consumer group is, see <a href="https://help.aliyun.com/document_detail/29533.html">Terms</a>.</p>
+         * <p>The group ID. For more information, see <a href="https://help.aliyun.com/document_detail/29533.html">Terms</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -145,7 +145,7 @@ public class OnsMessagePushRequest extends Request {
         }
 
         /**
-         * <p>The ID of the ApsaraMQ for RocketMQ instance to which the specified consumer group belongs.</p>
+         * <p>The ID of the instance that contains the message that you want to push.</p>
          * 
          * <strong>example:</strong>
          * <p>MQ_INST_111111111111_DOxxxxxx</p>
@@ -157,7 +157,7 @@ public class OnsMessagePushRequest extends Request {
         }
 
         /**
-         * <p>The ID of the message.</p>
+         * <p>The message ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

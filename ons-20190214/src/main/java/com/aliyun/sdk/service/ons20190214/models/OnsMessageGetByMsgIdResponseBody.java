@@ -144,17 +144,7 @@ public class OnsMessageGetByMsgIdResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the attribute. Valid values:</p>
-             * <ul>
-             * <li><strong>TRACE_ON</strong>: indicates whether a trace of the message exists.</li>
-             * <li><strong>KEYS</strong>: indicates the key of the message.</li>
-             * <li><strong>TAGS</strong>: indicates the tag that is attached to the message.</li>
-             * <li><strong>INSTANCE_ID</strong>: indicates the ID of the instance which contains the message.</li>
-             * </ul>
-             * <p>For information about the terms that are used in Message Queue for Apache RocketMQ, see <a href="https://help.aliyun.com/document_detail/29533.html">Terms</a>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>TAGS</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -162,10 +152,7 @@ public class OnsMessageGetByMsgIdResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the attribute.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>TagA</p>
+             * Value.
              */
             public Builder value(String value) {
                 this.value = value;
@@ -458,7 +445,7 @@ public class OnsMessageGetByMsgIdResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The attributes of the message.</p>
+             * PropertyList.
              */
             public Builder propertyList(PropertyList propertyList) {
                 this.propertyList = propertyList;

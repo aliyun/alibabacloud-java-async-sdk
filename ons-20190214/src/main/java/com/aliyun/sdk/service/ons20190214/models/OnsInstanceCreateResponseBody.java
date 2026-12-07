@@ -67,7 +67,7 @@ public class OnsInstanceCreateResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The result returned.</p>
+         * <p>The data returned.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,7 @@ public class OnsInstanceCreateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+         * <p>The ID of the request. This ID is unique to each request. You can use this ID to troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>A07E3902-B92E-44A6-B6C5-6AA111111****</p>
@@ -144,7 +144,7 @@ public class OnsInstanceCreateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the instance that you created.</p>
+             * <p>The ID of the created instance.</p>
              * 
              * <strong>example:</strong>
              * <p>MQ_INST_188077086902****_BXSuW61e</p>
@@ -155,9 +155,9 @@ public class OnsInstanceCreateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The edition of the instance that you created. Valid value:</p>
+             * <p>The type of the created instance. Valid value:</p>
              * <ul>
-             * <li><strong>1</strong>: Standard Edition instances</li>
+             * <li><strong>1</strong>: standard instance</li>
              * </ul>
              * 
              * <strong>example:</strong>

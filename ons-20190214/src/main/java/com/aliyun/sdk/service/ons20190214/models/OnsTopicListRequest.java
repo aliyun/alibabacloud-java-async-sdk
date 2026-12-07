@@ -22,6 +22,14 @@ public class OnsTopicListRequest extends Request {
     private String instanceId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("MaxResults")
+    private Integer maxResults;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("NextToken")
+    private String nextToken;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Tag")
     private java.util.List<Tag> tag;
 
@@ -32,6 +40,8 @@ public class OnsTopicListRequest extends Request {
     private OnsTopicListRequest(Builder builder) {
         super(builder);
         this.instanceId = builder.instanceId;
+        this.maxResults = builder.maxResults;
+        this.nextToken = builder.nextToken;
         this.tag = builder.tag;
         this.topic = builder.topic;
     }
@@ -57,6 +67,20 @@ public class OnsTopicListRequest extends Request {
     }
 
     /**
+     * @return maxResults
+     */
+    public Integer getMaxResults() {
+        return this.maxResults;
+    }
+
+    /**
+     * @return nextToken
+     */
+    public String getNextToken() {
+        return this.nextToken;
+    }
+
+    /**
      * @return tag
      */
     public java.util.List<Tag> getTag() {
@@ -72,6 +96,8 @@ public class OnsTopicListRequest extends Request {
 
     public static final class Builder extends Request.Builder<OnsTopicListRequest, Builder> {
         private String instanceId; 
+        private Integer maxResults; 
+        private String nextToken; 
         private java.util.List<Tag> tag; 
         private String topic; 
 
@@ -82,12 +108,14 @@ public class OnsTopicListRequest extends Request {
         private Builder(OnsTopicListRequest request) {
             super(request);
             this.instanceId = request.instanceId;
+            this.maxResults = request.maxResults;
+            this.nextToken = request.nextToken;
             this.tag = request.tag;
             this.topic = request.topic;
         } 
 
         /**
-         * <p>The ID of the instance that contains the topics you want to query.</p>
+         * <p>The instance ID corresponding to the topic list to retrieve.</p>
          * 
          * <strong>example:</strong>
          * <p>MQ_INST_188077086902****_BXSuW61e</p>
@@ -99,7 +127,31 @@ public class OnsTopicListRequest extends Request {
         }
 
         /**
-         * <p>The list of tags that are attached to the topic. A maximum of 20 tags can be included in the list.</p>
+         * <p>The maximum number of entries to return on each page. Valid values: 1 to 1000. If you do not specify this parameter, all data is returned without pagination, which is compatible with legacy calls. If you specify this parameter, pagination is enabled.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
+         */
+        public Builder maxResults(Integer maxResults) {
+            this.putQueryParameter("MaxResults", maxResults);
+            this.maxResults = maxResults;
+            return this;
+        }
+
+        /**
+         * <p>The next token returned from the previous call. Do not specify this parameter for the first query. This parameter must be specified together with MaxResults. If you specify only this parameter, a parameter error is reported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>FFmyTO70tTpLG6I3FmYAXG****</p>
+         */
+        public Builder nextToken(String nextToken) {
+            this.putQueryParameter("NextToken", nextToken);
+            this.nextToken = nextToken;
+            return this;
+        }
+
+        /**
+         * <p>The list of tags bound to the topics. The list can contain a maximum of 20 elements.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
@@ -108,7 +160,7 @@ public class OnsTopicListRequest extends Request {
         }
 
         /**
-         * <p>The name of the topic that you want to query. This parameter is required if you want to query a specific topic. If you do not include this parameter in a request, all topics that you can access are queried.</p>
+         * <p>Specifies the topic to query. If this parameter is not specified, all topics are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -181,10 +233,10 @@ public class OnsTopicListRequest extends Request {
             } 
 
             /**
-             * <p>The key of the tag that is attached to the topics you want to query. This parameter is not required. If you configure this parameter, you must also configure the <strong>Value</strong> parameter.**** If you include the Key and Value parameters in a request, this operation queries only the topics that use the specified tag. If you do not include these parameters in a request, this operation queries all topics that you can access.</p>
+             * <p>The tag key of the topic. <strong>Key</strong> and <strong>Value</strong> must be both specified or both left empty. If both are specified, topics are filtered based on the tag. If neither is specified, all topics are queried.</p>
              * <ul>
-             * <li>The value of this parameter cannot be an empty string.</li>
-             * <li>A tag value can be up to 128 characters in length and cannot start with <code>acs:</code> or <code>aliyun</code>. It cannot contain <code>http://</code> or <code>https://</code>.</li>
+             * <li>If this parameter is specified, the value cannot be an empty string.</li>
+             * <li>The value can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>, or contain <code>http://</code> or <code>https://</code>.</li>
              * </ul>
              * <p>This parameter is required.</p>
              * 
@@ -197,10 +249,10 @@ public class OnsTopicListRequest extends Request {
             }
 
             /**
-             * <p>The value of the tag that is attached to the topics you want to query. This parameter is not required. If you configure this parameter, you must also configure the <strong>Key</strong> parameter.**** If you include the Key and Value parameters in a request, this operation queries only the topics that use the specified tag. If you do not include these parameters in a request, this operation queries all topics that you can access.</p>
+             * <p>The tag value of the topic. <strong>Key</strong> and <strong>Value</strong> must be both specified or both left empty. If both are specified, topics are filtered based on the tag. If neither is specified, all topics are queried.</p>
              * <ul>
-             * <li>The value of this parameter can be an empty string.</li>
-             * <li>A tag key can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>. It cannot start with <code>acs:</code> or <code>aliyun</code>.</li>
+             * <li>If this parameter is specified, the value can be an empty string.</li>
+             * <li>The value can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>, or contain <code>http://</code> or <code>https://</code>.</li>
              * </ul>
              * <p>This parameter is required.</p>
              * 

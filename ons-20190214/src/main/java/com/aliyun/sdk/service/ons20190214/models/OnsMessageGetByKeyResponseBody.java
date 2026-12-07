@@ -67,7 +67,7 @@ public class OnsMessageGetByKeyResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of returned results.</p>
+         * Data.
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,7 @@ public class OnsMessageGetByKeyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+         * <p>A common parameter. The ID of the request is unique and can be used to troubleshoot and locate issues.</p>
          * 
          * <strong>example:</strong>
          * <p>A07E3902-B92E-44A6-B6C5-6AA111111****</p>
@@ -144,21 +144,7 @@ public class OnsMessageGetByKeyResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the attribute. Valid values:</p>
-             * <ul>
-             * <li><p><strong>TRACE_ON</strong>: indicates whether the message trace exists.</p>
-             * </li>
-             * <li><p><strong>KEYS</strong>: indicates the key of the message.</p>
-             * </li>
-             * <li><p><strong>TAGS</strong>: indicates the tag that is attached to the message.</p>
-             * </li>
-             * <li><p><strong>INSTANCE_ID</strong>: indicates the ID of the instance that contains the message.</p>
-             * </li>
-             * </ul>
-             * <p>For information about the terms that are used in ApsaraMQ for RocketMQ, see <a href="https://help.aliyun.com/document_detail/29533.html">Terms</a>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>TAGS</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -166,10 +152,7 @@ public class OnsMessageGetByKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the attribute.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>TagA</p>
+             * Value.
              */
             public Builder value(String value) {
                 this.value = value;
@@ -407,10 +390,7 @@ public class OnsMessageGetByKeyResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The cyclic redundancy check (CRC) value of the message body.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>914112295</p>
+             * BodyCRC.
              */
             public Builder bodyCRC(Integer bodyCRC) {
                 this.bodyCRC = bodyCRC;
@@ -418,10 +398,7 @@ public class OnsMessageGetByKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The producer client that generated the message.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>42.120.<em><strong>.</strong></em>:59270</p>
+             * BornHost.
              */
             public Builder bornHost(String bornHost) {
                 this.bornHost = bornHost;
@@ -429,10 +406,7 @@ public class OnsMessageGetByKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp that indicates when the message was produced.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1570760999721</p>
+             * BornTimestamp.
              */
             public Builder bornTimestamp(Long bornTimestamp) {
                 this.bornTimestamp = bornTimestamp;
@@ -440,10 +414,7 @@ public class OnsMessageGetByKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the instance</p>
-             * 
-             * <strong>example:</strong>
-             * <p>MQ_INST_111111111111_DOxxxxxx</p>
+             * InstanceId.
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -451,10 +422,7 @@ public class OnsMessageGetByKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the message.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1E0578FE110F18B4AAC235C05F2*****</p>
+             * MsgId.
              */
             public Builder msgId(String msgId) {
                 this.msgId = msgId;
@@ -462,7 +430,7 @@ public class OnsMessageGetByKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The attributes of the message.</p>
+             * PropertyList.
              */
             public Builder propertyList(PropertyList propertyList) {
                 this.propertyList = propertyList;
@@ -470,10 +438,7 @@ public class OnsMessageGetByKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of retries that were performed to send the message to consumers.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * ReconsumeTimes.
              */
             public Builder reconsumeTimes(Integer reconsumeTimes) {
                 this.reconsumeTimes = reconsumeTimes;
@@ -481,10 +446,7 @@ public class OnsMessageGetByKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ApsaraMQ for RocketMQ broker that stores the message.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>11.193.<em><strong>.</strong></em>:10911</p>
+             * StoreHost.
              */
             public Builder storeHost(String storeHost) {
                 this.storeHost = storeHost;
@@ -492,10 +454,7 @@ public class OnsMessageGetByKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the message.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>406</p>
+             * StoreSize.
              */
             public Builder storeSize(Integer storeSize) {
                 this.storeSize = storeSize;
@@ -503,10 +462,7 @@ public class OnsMessageGetByKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp that indicates when the ApsaraMQ for RocketMQ broker stored the message.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1570760999811</p>
+             * StoreTimestamp.
              */
             public Builder storeTimestamp(Long storeTimestamp) {
                 this.storeTimestamp = storeTimestamp;
@@ -514,10 +470,7 @@ public class OnsMessageGetByKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The topic to which the message belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test-mq_topic</p>
+             * Topic.
              */
             public Builder topic(String topic) {
                 this.topic = topic;

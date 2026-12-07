@@ -54,7 +54,7 @@ public class OnsConsumerResetOffsetResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+         * <p>The request ID. This is a common parameter. Each request has a unique ID that can be used for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>D52C68F8-EC5D-4294-BFFF-1A6A25AF****</p>

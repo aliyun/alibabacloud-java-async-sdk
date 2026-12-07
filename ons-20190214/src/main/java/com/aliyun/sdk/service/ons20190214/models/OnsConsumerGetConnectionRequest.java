@@ -74,7 +74,7 @@ public class OnsConsumerGetConnectionRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the consumer group whose client connection status you want to query.</p>
+         * <p>The ID of the group.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,7 +87,7 @@ public class OnsConsumerGetConnectionRequest extends Request {
         }
 
         /**
-         * <p>The ID of the instance to which the consumer group belongs.</p>
+         * <p>The instance ID corresponding to the group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>MQ_INST_111111111111_DOxxxxxx</p>

@@ -119,7 +119,7 @@ public class OnsTraceQueryByMsgIdRequest extends Request {
         } 
 
         /**
-         * <p>The beginning of the time range to query. The value of this parameter is a UNIX timestamp in milliseconds.</p>
+         * <p>The start timestamp of the query time range. Unit: milliseconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -132,7 +132,7 @@ public class OnsTraceQueryByMsgIdRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query. The value of this parameter is a UNIX timestamp in milliseconds.</p>
+         * <p>The end timestamp of the query time range. Unit: milliseconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -145,7 +145,7 @@ public class OnsTraceQueryByMsgIdRequest extends Request {
         }
 
         /**
-         * <p>The ID of the ApsaraMQ for RocketMQ instance that contains the specified topic.</p>
+         * <p>The ID of the instance to which the topic of the message belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>MQ_INST_111111111111_DOxxxxxx</p>
@@ -157,7 +157,7 @@ public class OnsTraceQueryByMsgIdRequest extends Request {
         }
 
         /**
-         * <p>The ID of the message that you want to query.</p>
+         * <p>The ID of the message to query. This is the message ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -170,7 +170,7 @@ public class OnsTraceQueryByMsgIdRequest extends Request {
         }
 
         /**
-         * <p>The topic that contains the message you want to query.</p>
+         * <p>The topic of the message to query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

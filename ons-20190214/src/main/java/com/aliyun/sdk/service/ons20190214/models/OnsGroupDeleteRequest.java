@@ -74,7 +74,7 @@ public class OnsGroupDeleteRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the consumer group that you want to delete.</p>
+         * <p>The ID of the consumer group to be deleted.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,7 +87,7 @@ public class OnsGroupDeleteRequest extends Request {
         }
 
         /**
-         * <p>The ID of the ApsaraMQ for RocketMQ instance to which the specified consumer group belongs.</p>
+         * <p>The ID of the instance to which the group to be deleted belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>MQ_INST_111111111111_DOxxxxxx</p>

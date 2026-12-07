@@ -67,7 +67,7 @@ public class OnsConsumerGetConnectionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The data returned.</p>
+         * <p>The response data structure.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,7 @@ public class OnsConsumerGetConnectionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+         * <p>The request ID. This is a common parameter. Each request has a unique ID that can be used to troubleshoot and locate issues.</p>
          * 
          * <strong>example:</strong>
          * <p>DE4140C7-F42D-473D-A5FF-B1E31692****</p>
@@ -170,10 +170,7 @@ public class OnsConsumerGetConnectionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The IP address and port number of the consumer client.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>30.5.121.**</p>
+             * ClientAddr.
              */
             public Builder clientAddr(String clientAddr) {
                 this.clientAddr = clientAddr;
@@ -181,10 +178,7 @@ public class OnsConsumerGetConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the consumer client.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>30.5.121.**@24813#-1999745829#-1737591554#453111174894656</p>
+             * ClientId.
              */
             public Builder clientId(String clientId) {
                 this.clientId = clientId;
@@ -192,10 +186,7 @@ public class OnsConsumerGetConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The programming language in which the consumer application was developed.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>JAVA</p>
+             * Language.
              */
             public Builder language(String language) {
                 this.language = language;
@@ -203,10 +194,7 @@ public class OnsConsumerGetConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version of the consumer client.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>V4_3_6</p>
+             * Version.
              */
             public Builder version(String version) {
                 this.version = version;
@@ -327,7 +315,7 @@ public class OnsConsumerGetConnectionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The client connection information of the consumer group.</p>
+             * ConnectionList.
              */
             public Builder connectionList(ConnectionList connectionList) {
                 this.connectionList = connectionList;
@@ -335,7 +323,14 @@ public class OnsConsumerGetConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * MessageModel.
+             * <p>The consumption mode. Valid values:</p>
+             * <ul>
+             * <li>CLUSTERING: clustered consumption.</li>
+             * <li>BROADCASTING: broadcast consumption.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>CLUSTERING</p>
              */
             public Builder messageModel(String messageModel) {
                 this.messageModel = messageModel;
