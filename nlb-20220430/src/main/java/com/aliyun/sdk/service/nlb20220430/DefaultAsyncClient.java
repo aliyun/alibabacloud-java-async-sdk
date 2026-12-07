@@ -657,13 +657,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  Make sure that you have created a security group. For more information about how to create a security group, see <a href="https://help.aliyun.com/document_detail/25553.html">CreateSecurityGroup</a>.</p>
      * <ul>
-     * <li>An NLB instance can be associated with up to four security groups.</li>
-     * <li>You can query the security groups that are associated with an NLB instance by calling the <a href="https://help.aliyun.com/document_detail/214362.html">GetLoadBalancerAttribute</a> operation.</li>
-     * <li>LoadBalancerJoinSecurityGroup is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/445904.html">GetJobStatus</a> operation to query the status of a task.<ul>
-     * <li>If the task is in the <strong>Succeeded</strong> state, the security group is associated.</li>
-     * <li>If the task is in the <strong>Processing</strong> state, the security group is being associated. In this case, you can perform only query operations.</li>
+     * <li>Make sure that you have created a security group. For more information, see <a href="https://help.aliyun.com/document_detail/25553.html">CreateSecurityGroup</a>.</li>
+     * <li>You can call the <a href="https://help.aliyun.com/document_detail/214362.html">GetLoadBalancerAttribute</a> operation to query the security groups attached to the instance.</li>
+     * <li>LoadBalancerJoinSecurityGroup is an asynchronous operation. The system returns a request ID, but the security group is not yet attached to the Network Load Balancing (NLB) instance. The attachment task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/445904.html">GetJobStatus</a> operation to query the attachment status of the security group:<ul>
+     * <li>If the task status is <strong>Succeeded</strong>, the security group is attached.</li>
+     * <li>If the task status is <strong>Processing</strong>, the security group is being attached. In this state, you can only perform query operations and cannot perform other operations.</li>
      * </ul>
      * </li>
      * </ul>
@@ -863,6 +862,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of UpdateAddressIpVersion  UpdateAddressIpVersionRequest
+     * @return UpdateAddressIpVersionResponse
+     */
+    @Override
+    public CompletableFuture<UpdateAddressIpVersionResponse> updateAddressIpVersion(UpdateAddressIpVersionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("UpdateAddressIpVersion").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateAddressIpVersionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateAddressIpVersionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of UpdateListenerAttribute  UpdateListenerAttributeRequest
      * @return UpdateListenerAttributeResponse
      */
@@ -928,6 +945,11 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <blockquote>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/445873.html">GetLoadBalancerAttribute</a> operation to query the details about deletion protection and the configuration read-only mode.</p>
+     * </blockquote>
+     * 
      * @param request the request parameters of UpdateLoadBalancerProtection  UpdateLoadBalancerProtectionRequest
      * @return UpdateLoadBalancerProtectionResponse
      */
