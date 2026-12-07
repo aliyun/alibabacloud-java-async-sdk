@@ -239,8 +239,17 @@ public class GetJobRunResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("inputModality")
         private String inputModality;
 
+        @com.aliyun.core.annotation.NameInMap("itemCode")
+        private String itemCode;
+
+        @com.aliyun.core.annotation.NameInMap("meterKind")
+        private String meterKind;
+
         @com.aliyun.core.annotation.NameInMap("modelName")
         private String modelName;
+
+        @com.aliyun.core.annotation.NameInMap("quantity")
+        private Long quantity;
 
         @com.aliyun.core.annotation.NameInMap("tokenRange")
         private String tokenRange;
@@ -254,7 +263,10 @@ public class GetJobRunResponseBody extends TeaModel {
         private TokenDetails(Builder builder) {
             this.enableThinking = builder.enableThinking;
             this.inputModality = builder.inputModality;
+            this.itemCode = builder.itemCode;
+            this.meterKind = builder.meterKind;
             this.modelName = builder.modelName;
+            this.quantity = builder.quantity;
             this.tokenRange = builder.tokenRange;
             this.tokenSource = builder.tokenSource;
             this.tokenUsed = builder.tokenUsed;
@@ -283,10 +295,31 @@ public class GetJobRunResponseBody extends TeaModel {
         }
 
         /**
+         * @return itemCode
+         */
+        public String getItemCode() {
+            return this.itemCode;
+        }
+
+        /**
+         * @return meterKind
+         */
+        public String getMeterKind() {
+            return this.meterKind;
+        }
+
+        /**
          * @return modelName
          */
         public String getModelName() {
             return this.modelName;
+        }
+
+        /**
+         * @return quantity
+         */
+        public Long getQuantity() {
+            return this.quantity;
         }
 
         /**
@@ -313,7 +346,10 @@ public class GetJobRunResponseBody extends TeaModel {
         public static final class Builder {
             private String enableThinking; 
             private String inputModality; 
+            private String itemCode; 
+            private String meterKind; 
             private String modelName; 
+            private Long quantity; 
             private String tokenRange; 
             private String tokenSource; 
             private Long tokenUsed; 
@@ -324,7 +360,10 @@ public class GetJobRunResponseBody extends TeaModel {
             private Builder(TokenDetails model) {
                 this.enableThinking = model.enableThinking;
                 this.inputModality = model.inputModality;
+                this.itemCode = model.itemCode;
+                this.meterKind = model.meterKind;
                 this.modelName = model.modelName;
+                this.quantity = model.quantity;
                 this.tokenRange = model.tokenRange;
                 this.tokenSource = model.tokenSource;
                 this.tokenUsed = model.tokenUsed;
@@ -353,6 +392,28 @@ public class GetJobRunResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The metering item.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>context_0-256k_input_token</p>
+             */
+            public Builder itemCode(String itemCode) {
+                this.itemCode = itemCode;
+                return this;
+            }
+
+            /**
+             * <p>The metering type. Valid values: LANGUAGE, EMBEDDING, COUNT, MULTI, BATCH, ASR, TTS, and REQUEST.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>LANGUAGE</p>
+             */
+            public Builder meterKind(String meterKind) {
+                this.meterKind = meterKind;
+                return this;
+            }
+
+            /**
              * <p>The name of the model.</p>
              * 
              * <strong>example:</strong>
@@ -360,6 +421,17 @@ public class GetJobRunResponseBody extends TeaModel {
              */
             public Builder modelName(String modelName) {
                 this.modelName = modelName;
+                return this;
+            }
+
+            /**
+             * <p>The quantity.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
+             */
+            public Builder quantity(Long quantity) {
+                this.quantity = quantity;
                 return this;
             }
 
@@ -800,7 +872,7 @@ public class GetJobRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Spark job configurations.</p>
+             * <p>The configuration overrides for the Spark job.</p>
              */
             public Builder configurationOverrides(ConfigurationOverrides configurationOverrides) {
                 this.configurationOverrides = configurationOverrides;
@@ -808,7 +880,7 @@ public class GetJobRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version displayed in the console.</p>
+             * <p>The version actually displayed in the console.</p>
              * 
              * <strong>example:</strong>
              * <p>esr-4.0.0 (Spark 3.5.2, Scala 2.12)</p>
@@ -819,7 +891,7 @@ public class GetJobRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job run ended. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The end time of the job run. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1684122914000</p>
@@ -852,7 +924,7 @@ public class GetJobRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp in milliseconds when the resources become ready, which is the first report time. If the first report time is empty, the job report time is used. If both values are missing, null is returned.</p>
+             * <p>The timestamp in milliseconds when the resources are ready, which is the first report time. If the first report time is empty, the job report time is used. If both are empty, null is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>1684119314000</p>
@@ -934,7 +1006,7 @@ public class GetJobRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database engine version of the Spark DPI engine used to run the node.</p>
+             * <p>The Spark DPI engine version used to run the job.</p>
              * 
              * <strong>example:</strong>
              * <p>esr-3.3.1</p>
@@ -967,7 +1039,7 @@ public class GetJobRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource startup duration in milliseconds, calculated by subtracting the first submit time from the resource ready time. If the first submit time or the resource ready time is missing, or if the result is negative, null is returned instead of 0.</p>
+             * <p>The resource startup duration in milliseconds, which is calculated by subtracting the first submission time from the resource ready time. If the first submission time or the resource ready time is missing, or if the calculation result is negative, null is returned instead of 0.</p>
              * 
              * <strong>example:</strong>
              * <p>60000</p>
@@ -978,7 +1050,7 @@ public class GetJobRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The job run duration in milliseconds, calculated by subtracting the resource ready time from the job end time. If the job has not ended, the current time is used. If the resource ready time is missing, or if the result is negative, null is returned instead of 0.</p>
+             * <p>The job run duration in milliseconds, which is calculated by subtracting the resource ready time from the job end time. If the job is not ended, the current time is used. If the resource ready time is missing or the calculation result is negative, null is returned instead of 0.</p>
              * 
              * <strong>example:</strong>
              * <p>120000</p>
@@ -1008,7 +1080,7 @@ public class GetJobRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job run was submitted. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The submission time of the job run. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1684119314000</p>
@@ -1027,7 +1099,7 @@ public class GetJobRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of the number of tokens consumed.</p>
+             * <p>The details of the tokens consumed.</p>
              */
             public Builder tokenDetails(java.util.List<TokenDetails> tokenDetails) {
                 this.tokenDetails = tokenDetails;
@@ -1046,7 +1118,7 @@ public class GetJobRunResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The web UI of the job run.</p>
+             * <p>The Web UI of the job run.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://spark-ui">http://spark-ui</a></p>

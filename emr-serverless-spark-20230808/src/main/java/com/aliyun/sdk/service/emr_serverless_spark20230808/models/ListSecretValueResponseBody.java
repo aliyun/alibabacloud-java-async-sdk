@@ -78,7 +78,7 @@ public class ListSecretValueResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of secrets.</p>
+         * <p>The list of ciphertexts.</p>
          */
         public Builder secrets(java.util.List<Secrets> secrets) {
             this.secrets = secrets;
@@ -233,7 +233,7 @@ public class ListSecretValueResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The content of the secret.</p>
+             * <p>The ciphertext content.</p>
              * 
              * <strong>example:</strong>
              * <p>password</p>
@@ -277,7 +277,7 @@ public class ListSecretValueResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the secret.</p>
+             * <p>The ciphertext name.</p>
              * 
              * <strong>example:</strong>
              * <p>mysecret</p>
@@ -288,7 +288,7 @@ public class ListSecretValueResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The secret ID.</p>
+             * <p>The ciphertext ID.</p>
              * 
              * <strong>example:</strong>
              * <p>st-xxxxxxxxxxxx</p>
@@ -299,7 +299,7 @@ public class ListSecretValueResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the secret. The value is fixed to secret.</p>
+             * <p>The ciphertext type. The value is fixed to secret.</p>
              * 
              * <strong>example:</strong>
              * <p>secret</p>
