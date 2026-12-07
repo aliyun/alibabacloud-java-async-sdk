@@ -132,8 +132,14 @@ public class GetCustomizedVoiceResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Gender")
         private String gender;
 
+        @com.aliyun.core.annotation.NameInMap("ModelId")
+        private String modelId;
+
         @com.aliyun.core.annotation.NameInMap("Scenario")
         private String scenario;
+
+        @com.aliyun.core.annotation.NameInMap("Type")
+        private String type;
 
         @com.aliyun.core.annotation.NameInMap("VoiceDesc")
         private String voiceDesc;
@@ -147,7 +153,9 @@ public class GetCustomizedVoiceResponseBody extends TeaModel {
         private CustomizedVoice(Builder builder) {
             this.demoAudioMediaId = builder.demoAudioMediaId;
             this.gender = builder.gender;
+            this.modelId = builder.modelId;
             this.scenario = builder.scenario;
+            this.type = builder.type;
             this.voiceDesc = builder.voiceDesc;
             this.voiceId = builder.voiceId;
             this.voiceName = builder.voiceName;
@@ -176,10 +184,24 @@ public class GetCustomizedVoiceResponseBody extends TeaModel {
         }
 
         /**
+         * @return modelId
+         */
+        public String getModelId() {
+            return this.modelId;
+        }
+
+        /**
          * @return scenario
          */
         public String getScenario() {
             return this.scenario;
+        }
+
+        /**
+         * @return type
+         */
+        public String getType() {
+            return this.type;
         }
 
         /**
@@ -206,7 +228,9 @@ public class GetCustomizedVoiceResponseBody extends TeaModel {
         public static final class Builder {
             private String demoAudioMediaId; 
             private String gender; 
+            private String modelId; 
             private String scenario; 
+            private String type; 
             private String voiceDesc; 
             private String voiceId; 
             private String voiceName; 
@@ -217,14 +241,16 @@ public class GetCustomizedVoiceResponseBody extends TeaModel {
             private Builder(CustomizedVoice model) {
                 this.demoAudioMediaId = model.demoAudioMediaId;
                 this.gender = model.gender;
+                this.modelId = model.modelId;
                 this.scenario = model.scenario;
+                this.type = model.type;
                 this.voiceDesc = model.voiceDesc;
                 this.voiceId = model.voiceId;
                 this.voiceName = model.voiceName;
             } 
 
             /**
-             * <p>The ID of the sample audio media asset.</p>
+             * <p>The ID of the demo audio media asset.</p>
              * 
              * <strong>example:</strong>
              * <p><strong><strong>42d3c312402982be65975f5b</strong></strong></p>
@@ -252,7 +278,18 @@ public class GetCustomizedVoiceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The demonstration scenario. Valid values:</p>
+             * <p>The ID of the voice cloning model.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cosyvoice-v3.5-flash</p>
+             */
+            public Builder modelId(String modelId) {
+                this.modelId = modelId;
+                return this;
+            }
+
+            /**
+             * <p>The demo scenario. Valid values:</p>
              * <ul>
              * <li><strong>story</strong>: Story.</li>
              * <li><strong>interaction</strong>: Interaction.</li>
@@ -264,6 +301,17 @@ public class GetCustomizedVoiceResponseBody extends TeaModel {
              */
             public Builder scenario(String scenario) {
                 this.scenario = scenario;
+                return this;
+            }
+
+            /**
+             * <p>The voice cloning timbre type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CosyVoice</p>
+             */
+            public Builder type(String type) {
+                this.type = type;
                 return this;
             }
 

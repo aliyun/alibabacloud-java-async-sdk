@@ -106,7 +106,7 @@ public class ListAlertsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The alert list.</p>
+         * <p>The list of alerts.</p>
          */
         public Builder alerts(java.util.List<Alerts> alerts) {
             this.alerts = alerts;
@@ -125,7 +125,7 @@ public class ListAlertsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page. Default value: 10. Maximum value: 100.</p>
+         * <p>The page size, which is the number of entries per page. Default value: 10. Maximum value: 100.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -281,15 +281,15 @@ public class ListAlertsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The category. Valid values:</p>
+             * <p>The alert category identifier, returned as a number by the server. Valid values:</p>
              * <ul>
-             * <li>Scheduling Error: An error occurred while building the schedule.</li>
-             * <li>PlayBack Warning: An exception occurred while pulling the address when adding a source.</li>
-             * <li>info: Information.</li>
+             * <li>0: Scheduling error (SchedulingError).</li>
+             * <li>1: Playback alert (PlayBackWarning).</li>
+             * <li>2: Information (Info).</li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>Scheduling Error</p>
+             * <p>1</p>
              */
             public Builder category(String category) {
                 this.category = category;
@@ -300,7 +300,7 @@ public class ListAlertsResponseBody extends TeaModel {
              * <p>The error code.</p>
              * 
              * <strong>example:</strong>
-             * <p>ScheduleError</p>
+             * <p>SourceCodecNotMatch</p>
              */
             public Builder code(String code) {
                 this.code = code;
@@ -333,7 +333,7 @@ public class ListAlertsResponseBody extends TeaModel {
              * <p>The error message.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxxxx</p>
+             * <p>At least two source&quot;s codec does not match which may affect the playback effect. Info: SourceGroup: group1, Source:MySource,Codec:[mp4a.40.2, avc1.64001f] and Source:MySource2,Codec:[mp4a.40.2, hev1.1.6.L120.90]</p>
              */
             public Builder message(String message) {
                 this.message = message;
@@ -344,7 +344,7 @@ public class ListAlertsResponseBody extends TeaModel {
              * <p>The ARNs of related resources.</p>
              * 
              * <strong>example:</strong>
-             * <p>acs:ims:mediaweaver:<regionId>:<userId>:vodSource/mySourceLocation/MySource</p>
+             * <p>acs:ims:mediaWeaver:<regionId>:<userId>:vodSource/mySourceLocation/MySource</p>
              */
             public Builder relatedResourceArns(String relatedResourceArns) {
                 this.relatedResourceArns = relatedResourceArns;
@@ -352,10 +352,10 @@ public class ListAlertsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource ARN.</p>
+             * <p>The ARN of the resource.</p>
              * 
              * <strong>example:</strong>
-             * <p>acs:ims:mediaweaver:<regionId>:<userId>:vodSource/mySourceLocation/MySource</p>
+             * <p>acs:ims:mediaWeaver:<regionId>:<userId>:program/<channelName>/<programName></p>
              */
             public Builder resourceArn(String resourceArn) {
                 this.resourceArn = resourceArn;

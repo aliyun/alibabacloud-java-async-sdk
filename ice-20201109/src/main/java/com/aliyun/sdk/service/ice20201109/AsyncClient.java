@@ -226,7 +226,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation only initializes the training task information and does not submit the training. To formally submit the training, call the <a href="https://help.aliyun.com/document_detail/2526196.html">SubmitAvatarTrainingJob</a> operation.</p>
+     * <p>This operation initializes the training task information but does not submit the training job.</p>
      * 
      * @param request the request parameters of CreateAvatarTrainingJob  CreateAvatarTrainingJobRequest
      * @return CreateAvatarTrainingJobResponse
@@ -234,6 +234,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateAvatarTrainingJobResponse> createAvatarTrainingJob(CreateAvatarTrainingJobRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Calls the CreateChannel operation to create a channel.</p>
+     * 
      * @param request the request parameters of CreateChannel  CreateChannelRequest
      * @return CreateChannelResponse
      */
@@ -3170,6 +3173,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateCategoryResponse> updateCategory(UpdateCategoryRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Calls the UpdateChannel operation to update a channel.</p>
+     * 
      * @param request the request parameters of UpdateChannel  UpdateChannelRequest
      * @return UpdateChannelResponse
      */

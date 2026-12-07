@@ -80,7 +80,7 @@ public class ListCustomizedVoicesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned data.</p>
+         * <p>The returned result.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -132,6 +132,9 @@ public class ListCustomizedVoicesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Gender")
         private String gender;
 
+        @com.aliyun.core.annotation.NameInMap("ModelId")
+        private String modelId;
+
         @com.aliyun.core.annotation.NameInMap("Scenario")
         private String scenario;
 
@@ -150,6 +153,7 @@ public class ListCustomizedVoicesResponseBody extends TeaModel {
         private CustomizedVoiceList(Builder builder) {
             this.demoAudioMediaId = builder.demoAudioMediaId;
             this.gender = builder.gender;
+            this.modelId = builder.modelId;
             this.scenario = builder.scenario;
             this.type = builder.type;
             this.voiceDesc = builder.voiceDesc;
@@ -177,6 +181,13 @@ public class ListCustomizedVoicesResponseBody extends TeaModel {
          */
         public String getGender() {
             return this.gender;
+        }
+
+        /**
+         * @return modelId
+         */
+        public String getModelId() {
+            return this.modelId;
         }
 
         /**
@@ -217,6 +228,7 @@ public class ListCustomizedVoicesResponseBody extends TeaModel {
         public static final class Builder {
             private String demoAudioMediaId; 
             private String gender; 
+            private String modelId; 
             private String scenario; 
             private String type; 
             private String voiceDesc; 
@@ -229,6 +241,7 @@ public class ListCustomizedVoicesResponseBody extends TeaModel {
             private Builder(CustomizedVoiceList model) {
                 this.demoAudioMediaId = model.demoAudioMediaId;
                 this.gender = model.gender;
+                this.modelId = model.modelId;
                 this.scenario = model.scenario;
                 this.type = model.type;
                 this.voiceDesc = model.voiceDesc;
@@ -237,7 +250,7 @@ public class ListCustomizedVoicesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The media asset ID of the demo audio.</p>
+             * <p>The ID of the demo audio media asset.</p>
              * 
              * <strong>example:</strong>
              * <p><strong><strong>4d5e829d498aaf966b119348</strong></strong></p>
@@ -259,6 +272,17 @@ public class ListCustomizedVoicesResponseBody extends TeaModel {
              */
             public Builder gender(String gender) {
                 this.gender = gender;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the voice cloning model.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cosyvoice-v3.5-flash</p>
+             */
+            public Builder modelId(String modelId) {
+                this.modelId = modelId;
                 return this;
             }
 

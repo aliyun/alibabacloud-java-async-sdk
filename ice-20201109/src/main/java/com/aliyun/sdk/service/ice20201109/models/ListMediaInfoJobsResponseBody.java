@@ -170,8 +170,8 @@ public class ListMediaInfoJobsResponseBody extends TeaModel {
             /**
              * <p>The media value.</p>
              * <ul>
-             * <li>If the type is OSS, the value is a URL that supports the OSS and HTTP protocols.</li>
-             * <li>If the type is Media, the value is a media asset ID.</li>
+             * <li>If Type is set to OSS, the value is a URL that supports the OSS and HTTP protocols.</li>
+             * <li>If Type is set to Media, the value is a media asset ID.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -186,7 +186,7 @@ public class ListMediaInfoJobsResponseBody extends TeaModel {
              * <p>The media object type. Valid values:</p>
              * <ul>
              * <li>OSS: OSS file.</li>
-             * <li>Media: media asset ID.</li>
+             * <li>Media: Media asset ID.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -459,7 +459,7 @@ public class ListMediaInfoJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The full codec name.</p>
+             * <p>The codec long name.</p>
              * 
              * <strong>example:</strong>
              * <p>AAC (Advanced Audio Coding)</p>
@@ -470,7 +470,7 @@ public class ListMediaInfoJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The codec format.</p>
+             * <p>The codec name.</p>
              * 
              * <strong>example:</strong>
              * <p>aac</p>
@@ -514,7 +514,7 @@ public class ListMediaInfoJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The duration, in seconds.</p>
+             * <p>The duration. Unit: seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>403.039989</p>
@@ -569,7 +569,7 @@ public class ListMediaInfoJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time, in seconds.</p>
+             * <p>The start time. Unit: seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1.473556</p>
@@ -580,7 +580,7 @@ public class ListMediaInfoJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time base.</p>
+             * <p>The time base. It is a fractional string in the format of numerator/denominator, which represents the time scale unit of the audio stream. Time values such as StartTime and Duration are expressed in this time base and must be converted to actual time accordingly. This is not a date and time field.</p>
              * 
              * <strong>example:</strong>
              * <p>1/90000</p>
@@ -837,8 +837,8 @@ public class ListMediaInfoJobsResponseBody extends TeaModel {
             /**
              * <p>The file type. Valid values:</p>
              * <ul>
-             * <li>source_file: source file.</li>
-             * <li>transcode_file: transcoded file.</li>
+             * <li>source_file: Source file.</li>
+             * <li>transcode_file: Transcoded file.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1270,7 +1270,7 @@ public class ListMediaInfoJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The full codec name.</p>
+             * <p>The codec long name.</p>
              * 
              * <strong>example:</strong>
              * <p>H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</p>
@@ -1281,7 +1281,7 @@ public class ListMediaInfoJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The codec format.</p>
+             * <p>The codec name.</p>
              * 
              * <strong>example:</strong>
              * <p>h264</p>
@@ -1336,7 +1336,7 @@ public class ListMediaInfoJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The duration, in seconds.</p>
+             * <p>The duration. Unit: seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>403.039989</p>
@@ -1358,10 +1358,10 @@ public class ListMediaInfoJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether B-frames are present. Valid values:</p>
+             * <p>Specifies whether B-frames are included. Valid values:</p>
              * <ul>
-             * <li>0: No B-frames.</li>
-             * <li>1: One B-frame.</li>
+             * <li>0: No B-frames. </li>
+             * <li>1: One B-frame. </li>
              * <li>2: Multiple consecutive B-frames.</li>
              * </ul>
              * 
@@ -1477,7 +1477,7 @@ public class ListMediaInfoJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time, in seconds.</p>
+             * <p>The start time. Unit: seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1.473556</p>
@@ -1971,7 +1971,7 @@ public class ListMediaInfoJobsResponseBody extends TeaModel {
              * <p>The job status. Valid values:</p>
              * <ul>
              * <li>Init: Submitted.</li>
-             * <li>Success: Succeeded.</li>
+             * <li>Success: Successful.</li>
              * <li>Fail: Failed.</li>
              * </ul>
              * 
@@ -1985,6 +1985,9 @@ public class ListMediaInfoJobsResponseBody extends TeaModel {
 
             /**
              * <p>The job submission information.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{}</p>
              */
             public Builder submitResultJson(java.util.Map<String, ?> submitResultJson) {
                 this.submitResultJson = submitResultJson;
@@ -2003,11 +2006,11 @@ public class ListMediaInfoJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The job source. Valid values:</p>
+             * <p>The source of the job. Valid values:</p>
              * <ul>
              * <li>API: API.</li>
-             * <li>WorkFlow: workflow.</li>
-             * <li>Console: console.</li>
+             * <li>WorkFlow: Workflow.</li>
+             * <li>Console: Console.</li>
              * </ul>
              * 
              * <strong>example:</strong>

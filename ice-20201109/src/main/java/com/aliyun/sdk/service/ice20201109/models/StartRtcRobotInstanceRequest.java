@@ -133,11 +133,11 @@ public class StartRtcRobotInstanceRequest extends Request {
         } 
 
         /**
-         * <p>The RTC join token. You must generate this token by using the RTC AppKey.</p>
+         * <p>The RTC access token, which you must generate by using the RTC AppKey.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>abc***123</p>
          */
         public Builder authToken(String authToken) {
             this.putQueryParameter("AuthToken", authToken);
@@ -159,7 +159,7 @@ public class StartRtcRobotInstanceRequest extends Request {
         }
 
         /**
-         * <p>The advanced call configuration. If specified, this configuration overwrites the default configurations that were set when the AI agent was created. If not specified, the default configurations are used.</p>
+         * <p>The advanced call configurations. If specified, these configurations override the default configurations set when the AI agent was created. Otherwise, the default configurations are used.</p>
          */
         public Builder config(Config config) {
             String configShrink = shrink(config, "Config", "json");
@@ -357,7 +357,10 @@ public class StartRtcRobotInstanceRequest extends Request {
             } 
 
             /**
-             * AsrMaxSilence.
+             * <p>The maximum silence threshold at the end of an Automatic Speech Recognition (ASR) sentence, in milliseconds. When the user stops speaking and the silence duration reaches this threshold, the speech recognition service determines that the current sentence has ended. A smaller value enables faster responses, while a larger value helps preserve pauses within a sentence. This is not the timeout for hanging up due to user unresponsiveness. The default value for standard engines is <code>400</code>. The actual behavior may vary based on the specific ASR model and sentence segmentation strategy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>400</p>
              */
             public Builder asrMaxSilence(Integer asrMaxSilence) {
                 this.asrMaxSilence = asrMaxSilence;
@@ -376,7 +379,7 @@ public class StartRtcRobotInstanceRequest extends Request {
             }
 
             /**
-             * <p>The greeting message that the AI agent proactively speaks after the user joins the call.</p>
+             * <p>The greeting message, which is the first sentence the AI agent proactively speaks after the user joins the call.</p>
              * 
              * <strong>example:</strong>
              * <p>Hello, how can I help you?</p>
@@ -387,7 +390,15 @@ public class StartRtcRobotInstanceRequest extends Request {
             }
 
             /**
-             * UseVoiceprint.
+             * <p>Specifies whether to enable voiceprint recognition and primary speaker identification to help distinguish the primary speaker from other speakers and reduce interference from non-primary speakers. Valid values:</p>
+             * <ul>
+             * <li>true: Enabled.</li>
+             * <li>false: Disabled.
+             * Default value: false. The effectiveness depends on the voiceprint registration status and the recognition results of the engine. This parameter does not act as an authentication switch.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder useVoiceprint(Boolean useVoiceprint) {
                 this.useVoiceprint = useVoiceprint;
@@ -395,7 +406,10 @@ public class StartRtcRobotInstanceRequest extends Request {
             }
 
             /**
-             * UserOfflineTimeout.
+             * <p>The tolerance duration after a remote user leaves the call, in seconds. If the user does not reconnect within this duration, the agent instance automatically stops. This parameter can be used to tolerate brief disconnections. The default value for standard engines is <code>5</code>.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
              */
             public Builder userOfflineTimeout(Integer userOfflineTimeout) {
                 this.userOfflineTimeout = userOfflineTimeout;
@@ -403,7 +417,10 @@ public class StartRtcRobotInstanceRequest extends Request {
             }
 
             /**
-             * UserOnlineTimeout.
+             * <p>The timeout duration for waiting for the remote user to be ready after the agent successfully joins the call, in seconds. If the user does not become ready within this duration, the instance automatically stops. The default value for standard engines is <code>60</code>. This applies only to the initial wait for the user to be ready and does not represent the maximum duration of the entire call.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>60</p>
              */
             public Builder userOnlineTimeout(Integer userOnlineTimeout) {
                 this.userOnlineTimeout = userOnlineTimeout;
@@ -422,7 +439,10 @@ public class StartRtcRobotInstanceRequest extends Request {
             }
 
             /**
-             * VoiceprintId.
+             * <p>The voiceprint profile identifier, used to locate voiceprint storage within the same account and support subsequent read or update operations. This parameter is typically used with <code>UseVoiceprint=true</code>. It is not a text-to-speech (TTS) voice ID or voiceprint vector content. There is no fixed default ID. Use a stable business identifier that does not contain sensitive plaintext information.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vp-user-001</p>
              */
             public Builder voiceprintId(String voiceprintId) {
                 this.voiceprintId = voiceprintId;
@@ -430,7 +450,10 @@ public class StartRtcRobotInstanceRequest extends Request {
             }
 
             /**
-             * Volume.
+             * <p>The audio volume parameter for the audio published by the agent to the RTC channel. This parameter adjusts the volume of the agent&quot;s voice heard by remote users. It does not control the microphone capture volume or the device system volume. The default value for the RTC transmission node is <code>100</code>, but the actual value depends on the workflow configuration. Use <code>100</code> as the recommended example value. Do not interpret <code>0</code> as the default value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder volume(Long volume) {
                 this.volume = volume;

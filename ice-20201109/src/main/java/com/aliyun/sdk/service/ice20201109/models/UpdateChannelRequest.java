@@ -131,7 +131,7 @@ public class UpdateChannelRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to enable access control.</p>
+         * <p>Specifies whether access control is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -143,10 +143,10 @@ public class UpdateChannelRequest extends Request {
         }
 
         /**
-         * <p>The token for accessing the channel.</p>
+         * <p>The access token for channel playback.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxxx</p>
+         * <p>exampleAccessToken001</p>
          */
         public Builder accessToken(String accessToken) {
             this.putQueryParameter("AccessToken", accessToken);
@@ -155,7 +155,7 @@ public class UpdateChannelRequest extends Request {
         }
 
         /**
-         * <p>The name of the channel.</p>
+         * <p>The channel name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -168,7 +168,7 @@ public class UpdateChannelRequest extends Request {
         }
 
         /**
-         * <p>The source location of the filler slate.</p>
+         * <p>The filler source location.</p>
          * 
          * <strong>example:</strong>
          * <p>MySourceLocation</p>
@@ -180,7 +180,7 @@ public class UpdateChannelRequest extends Request {
         }
 
         /**
-         * <p>The name of the filler slate.</p>
+         * <p>The filler source name.</p>
          * 
          * <strong>example:</strong>
          * <p>MySource</p>

@@ -197,7 +197,7 @@ public class ChannelAssemblyChannel extends TeaModel {
         } 
 
         /**
-         * <p>Specifies whether to enable access control.</p>
+         * <p>Specifies whether access control is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -208,10 +208,10 @@ public class ChannelAssemblyChannel extends TeaModel {
         }
 
         /**
-         * <p>The token for accessing the channel.</p>
+         * <p>The playback token of the channel.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxxx</p>
+         * <p>exampleAccessToken001</p>
          */
         public Builder accessToken(String accessToken) {
             this.accessToken = accessToken;
@@ -219,7 +219,7 @@ public class ChannelAssemblyChannel extends TeaModel {
         }
 
         /**
-         * <p>The ARN of the channel.</p>
+         * <p>The ARN of the resource.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ims:mediaweaver:<regionId>:<userId>:channel/myChannel</p>
@@ -241,7 +241,7 @@ public class ChannelAssemblyChannel extends TeaModel {
         }
 
         /**
-         * <p>The tier of the channel. Valid values: basic and standard.</p>
+         * <p>The tier of the channel.</p>
          * 
          * <strong>example:</strong>
          * <p>basic</p>
@@ -252,7 +252,7 @@ public class ChannelAssemblyChannel extends TeaModel {
         }
 
         /**
-         * <p>The source location of the filler slate.</p>
+         * <p>The name of the filler source location.</p>
          * 
          * <strong>example:</strong>
          * <p>MySourceLocation</p>
@@ -263,7 +263,7 @@ public class ChannelAssemblyChannel extends TeaModel {
         }
 
         /**
-         * <p>The source name of the filler slate.</p>
+         * <p>The name of the filler source.</p>
          * 
          * <strong>example:</strong>
          * <p>MySource</p>
@@ -274,7 +274,7 @@ public class ChannelAssemblyChannel extends TeaModel {
         }
 
         /**
-         * <p>The time when the channel was created.</p>
+         * <p>The creation time.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-01-15T03:44:16Z</p>
@@ -285,7 +285,7 @@ public class ChannelAssemblyChannel extends TeaModel {
         }
 
         /**
-         * <p>The time when the channel was last modified.</p>
+         * <p>The modification time.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-09-01T10:09Z</p>
@@ -296,7 +296,7 @@ public class ChannelAssemblyChannel extends TeaModel {
         }
 
         /**
-         * <p>The channel output configurations.</p>
+         * <p>The output configurations of the channel.</p>
          */
         public Builder outPutConfigList(java.util.List<OutPutConfigList> outPutConfigList) {
             this.outPutConfigList = outPutConfigList;
@@ -304,7 +304,7 @@ public class ChannelAssemblyChannel extends TeaModel {
         }
 
         /**
-         * <p>The playback mode. Valid values: loop and linear.</p>
+         * <p>The playback mode.</p>
          * 
          * <strong>example:</strong>
          * <p>loop</p>
@@ -315,7 +315,7 @@ public class ChannelAssemblyChannel extends TeaModel {
         }
 
         /**
-         * <p>The channel status. A value of 0 specifies stopped. A value of 1 specifies running.</p>
+         * <p>The status of the channel.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -447,7 +447,7 @@ public class ChannelAssemblyChannel extends TeaModel {
             }
 
             /**
-             * <p>The streaming protocol. Only HTTP Live Streaming (HLS) is supported.</p>
+             * <p>The output format.</p>
              * 
              * <strong>example:</strong>
              * <p>hls</p>
@@ -458,7 +458,7 @@ public class ChannelAssemblyChannel extends TeaModel {
             }
 
             /**
-             * <p>The name of the manifest file.</p>
+             * <p>The name of the manifest.</p>
              * 
              * <strong>example:</strong>
              * <p>index1</p>

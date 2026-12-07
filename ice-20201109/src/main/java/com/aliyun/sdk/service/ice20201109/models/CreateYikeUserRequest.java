@@ -143,7 +143,7 @@ public class CreateYikeUserRequest extends Request {
         }
 
         /**
-         * <p>The user&quot;s nickname.</p>
+         * <p>The nickname of the sub-user.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -156,11 +156,11 @@ public class CreateYikeUserRequest extends Request {
         }
 
         /**
-         * <p>The user&quot;s password.</p>
+         * <p>The password of the sub-user.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p><strong><strong>12e8864746a0a398</strong></strong></p>
          */
         public Builder password(String password) {
             this.putQueryParameter("Password", password);
@@ -169,10 +169,10 @@ public class CreateYikeUserRequest extends Request {
         }
 
         /**
-         * <p>The IDs of productions to add the user to. You can specify multiple IDs separated by commas.</p>
+         * <p>The associated projects. Separate multiple project IDs with commas.</p>
          * <blockquote>
          * <ul>
-         * <li>A user can be added to multiple productions.</li>
+         * <li>A single user can be added to multiple projects.</li>
          * </ul>
          * </blockquote>
          * <p>This parameter is required.</p>
@@ -187,12 +187,10 @@ public class CreateYikeUserRequest extends Request {
         }
 
         /**
-         * <p>The user name prefix for the sub-account. The prefix must meet the following requirements:</p>
+         * <p>The username prefix of the sub-user. Rules:</p>
          * <ul>
-         * <li><p>The prefix can be up to 50 characters long and must be unique within the workspace.</p>
-         * </li>
-         * <li><p>The system automatically generates a user login name in the format: {UserNamePrefix}.{WorkspaceCode}@{AlibabaCloudUID}.yikeai.</p>
-         * </li>
+         * <li>The prefix can be up to 50 characters in length and must be unique within the workspace.</li>
+         * <li>The system automatically generates a logon name for the user in the following format: {UserNamePrefix}.{WorkspaceCode}@{AlibabaCloudUID}.yikeai.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

@@ -170,7 +170,7 @@ public class CreateYikeUserResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The user&quot;s nickname.</p>
+             * <p>The nickname of the user.</p>
              * 
              * <strong>example:</strong>
              * <p>nick</p>
@@ -192,7 +192,7 @@ public class CreateYikeUserResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user name.</p>
+             * <p>The username.</p>
              * 
              * <strong>example:</strong>
              * <p>name</p>
