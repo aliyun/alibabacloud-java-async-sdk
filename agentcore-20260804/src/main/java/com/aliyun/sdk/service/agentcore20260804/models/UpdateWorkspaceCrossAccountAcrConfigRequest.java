@@ -116,7 +116,7 @@ public class UpdateWorkspaceCrossAccountAcrConfigRequest extends Request {
         }
 
         /**
-         * <p>Specify the new RAM pull role ARN and pass the impactToken obtained when the user confirms the list of associated agents. This credential must be provided even if the list is empty.</p>
+         * <p>Specifies the new RAM pull role ARN and the impactToken obtained when the user confirms the list of associated agents. This credential is required even if the list is empty.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(UpdateWorkspaceCrossAccountAcrConfigRequestBody body) {
@@ -188,7 +188,7 @@ public class UpdateWorkspaceCrossAccountAcrConfigRequest extends Request {
             } 
 
             /**
-             * <p>The original credential obtained from the associated agent list during user confirmation. This parameter is required even if the number of associated agents is zero.</p>
+             * <p>The original credential obtained from the associated agent list upon user confirmation. This parameter is required even if the number of associated agents is zero.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

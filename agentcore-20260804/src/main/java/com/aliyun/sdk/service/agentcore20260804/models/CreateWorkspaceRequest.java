@@ -210,6 +210,9 @@ public class CreateWorkspaceRequest extends Request {
      * <p>CreateWorkspaceRequest</p>
      */
     public static class NetworkConfiguration extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("privateIngressEnabled")
+        private Boolean privateIngressEnabled;
+
         @com.aliyun.core.annotation.NameInMap("publicEgressEnabled")
         private Boolean publicEgressEnabled;
 
@@ -220,6 +223,7 @@ public class CreateWorkspaceRequest extends Request {
         private Vpc vpc;
 
         private NetworkConfiguration(Builder builder) {
+            this.privateIngressEnabled = builder.privateIngressEnabled;
             this.publicEgressEnabled = builder.publicEgressEnabled;
             this.publicIngressEnabled = builder.publicIngressEnabled;
             this.vpc = builder.vpc;
@@ -231,6 +235,13 @@ public class CreateWorkspaceRequest extends Request {
 
         public static NetworkConfiguration create() {
             return builder().build();
+        }
+
+        /**
+         * @return privateIngressEnabled
+         */
+        public Boolean getPrivateIngressEnabled() {
+            return this.privateIngressEnabled;
         }
 
         /**
@@ -255,6 +266,7 @@ public class CreateWorkspaceRequest extends Request {
         }
 
         public static final class Builder {
+            private Boolean privateIngressEnabled; 
             private Boolean publicEgressEnabled; 
             private Boolean publicIngressEnabled; 
             private Vpc vpc; 
@@ -263,13 +275,25 @@ public class CreateWorkspaceRequest extends Request {
             } 
 
             private Builder(NetworkConfiguration model) {
+                this.privateIngressEnabled = model.privateIngressEnabled;
                 this.publicEgressEnabled = model.publicEgressEnabled;
                 this.publicIngressEnabled = model.publicIngressEnabled;
                 this.vpc = model.vpc;
             } 
 
             /**
-             * <p>Specifies whether to allow public egress access from the platform. Default value: true. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.</p>
+             * <p>Specifies whether to enable private ingress access. If enabled, a VPC must be bound. If not specified, the default value is false.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder privateIngressEnabled(Boolean privateIngressEnabled) {
+                this.privateIngressEnabled = privateIngressEnabled;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to allow public egress access from the platform. If not specified, the default value is true. This parameter only controls whether the latest versions of managed and custom agents use the platform public egress. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -280,7 +304,7 @@ public class CreateWorkspaceRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to allow public ingress access. Default value: true. If set to false, the public ingress for all agent endpoints in the workspace is disabled. If set back to true, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter. If this parameter is set to false, the workspace VPC must be enabled.</p>
+             * <p>Specifies whether to allow public ingress access. If not specified, the default value is true. If set to false, the public ingress for all agent endpoints in the workspace is disabled. If set to true again, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter. If set to false, the workspace VPC must be enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -291,7 +315,7 @@ public class CreateWorkspaceRequest extends Request {
             }
 
             /**
-             * <p>The VPC network configuration of the user.</p>
+             * <p>The user VPC network configuration.</p>
              */
             public Builder vpc(Vpc vpc) {
                 this.vpc = vpc;
@@ -411,7 +435,7 @@ public class CreateWorkspaceRequest extends Request {
             } 
 
             /**
-             * <p>If specified, the workspace is directly bound to this AgentSpace, and a new one is not created. The CMS workspace to which it belongs is determined by the server reverse lookup result, and CmsWorkspace does not need to be verified. When the workspace is deleted, it is only unbound, and the AgentSpace is not deleted. It must match the current account and region, and the associated CMS workspace must be found through reverse lookup. Otherwise, InvalidParameter is returned.</p>
+             * <p>If specified, the workspace is directly bound to this AgentSpace, and a new one is not created. The CMS workspace it belongs to is determined by the server reverse lookup result, and CmsWorkspace validation is not required. When the workspace is deleted, it is only unbound, and the AgentSpace is not deleted. The value must match the current account and region, and the reverse lookup must find the associated CMS workspace. Otherwise, InvalidParameter is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>my-agent-space</p>
@@ -422,7 +446,7 @@ public class CreateWorkspaceRequest extends Request {
             }
 
             /**
-             * <p>If specified, the workspace is bound to this CMS workspace, and the platform does not create a new one. When the workspace is deleted, it is only unbound, and the CMS workspace is not deleted. The CMS workspace must match the current account and region. Otherwise, InvalidParameter is returned.</p>
+             * <p>If specified, the workspace is bound to this CMS workspace, and the platform does not create a new one. When the workspace is deleted, it is only unbound, and the CMS workspace is not deleted. The value must match the current account and region. Otherwise, InvalidParameter is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>my-cms-workspace</p>
@@ -453,7 +477,7 @@ public class CreateWorkspaceRequest extends Request {
             }
 
             /**
-             * <p>The optional JSON string for the workspace skill security scan policy. If omitted, the existing compatibility behavior is maintained.</p>
+             * <p>The optional JSON string of the workspace skill security scan policy. If omitted, the existing compatibility behavior is maintained.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;enabled&quot;:false,&quot;minBlockRiskLevel&quot;:&quot;medium&quot;,&quot;maxSkipRatio&quot;:0.8}</p>
@@ -464,7 +488,7 @@ public class CreateWorkspaceRequest extends Request {
             }
 
             /**
-             * <p>The storage type of the workspace. PLATFORM indicates platform-managed storage. PRIVATE indicates user private OSS storage.</p>
+             * <p>The workspace storage type. PLATFORM indicates platform-managed storage, and PRIVATE indicates user-owned private OSS storage.</p>
              * 
              * <strong>example:</strong>
              * <p>PRIVATE</p>

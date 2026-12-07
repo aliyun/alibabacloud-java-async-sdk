@@ -264,7 +264,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch IDs.</p>
+             * <p>The list of vSwitch IDs.</p>
              */
             public Builder vSwitchIds(java.util.List<String> vSwitchIds) {
                 this.vSwitchIds = vSwitchIds;
@@ -296,6 +296,9 @@ public class CreateWorkspaceResponseBody extends TeaModel {
      * <p>CreateWorkspaceResponseBody</p>
      */
     public static class NetworkConfiguration extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("privateIngressEnabled")
+        private Boolean privateIngressEnabled;
+
         @com.aliyun.core.annotation.NameInMap("publicEgressEnabled")
         private Boolean publicEgressEnabled;
 
@@ -306,6 +309,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
         private Vpc vpc;
 
         private NetworkConfiguration(Builder builder) {
+            this.privateIngressEnabled = builder.privateIngressEnabled;
             this.publicEgressEnabled = builder.publicEgressEnabled;
             this.publicIngressEnabled = builder.publicIngressEnabled;
             this.vpc = builder.vpc;
@@ -317,6 +321,13 @@ public class CreateWorkspaceResponseBody extends TeaModel {
 
         public static NetworkConfiguration create() {
             return builder().build();
+        }
+
+        /**
+         * @return privateIngressEnabled
+         */
+        public Boolean getPrivateIngressEnabled() {
+            return this.privateIngressEnabled;
         }
 
         /**
@@ -341,6 +352,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private Boolean privateIngressEnabled; 
             private Boolean publicEgressEnabled; 
             private Boolean publicIngressEnabled; 
             private Vpc vpc; 
@@ -349,13 +361,25 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             } 
 
             private Builder(NetworkConfiguration model) {
+                this.privateIngressEnabled = model.privateIngressEnabled;
                 this.publicEgressEnabled = model.publicEgressEnabled;
                 this.publicIngressEnabled = model.publicIngressEnabled;
                 this.vpc = model.vpc;
             } 
 
             /**
-             * <p>Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the current change failed. This parameter only controls the use of the platform public egress for the latest versions of managed and custom agents. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.</p>
+             * <p>The configuration value for the private network ingress switch.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder privateIngressEnabled(Boolean privateIngressEnabled) {
+                this.privateIngressEnabled = privateIngressEnabled;
+                return this;
+            }
+
+            /**
+             * <p>Returns the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public network egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public network egress of the user VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -366,7 +390,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed, and the original public ingress is restored when re-enabled. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.</p>
+             * <p>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public network ingress for all agent endpoints in the workspace is closed, and the original public network ingress is restored when re-enabled. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -377,7 +401,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC network configuration of the user.</p>
+             * <p>The user VPC network configuration.</p>
              */
             public Builder vpc(Vpc vpc) {
                 this.vpc = vpc;
@@ -700,7 +724,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The AI Registry namespace ID. This value is returned after the related resources are bound and may be empty during initialization.</p>
+             * <p>The AI Registry namespace ID. This parameter is returned after the associated resources are bound and may be empty during initialization.</p>
              * 
              * <strong>example:</strong>
              * <p>namespace-0123456789abcdef</p>
@@ -733,7 +757,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The CloudMonitor workspace ID. This value is returned after the related resources are bound and may be empty during initialization.</p>
+             * <p>The CloudMonitor workspace ID. This parameter is returned after the associated resources are bound and may be empty during initialization.</p>
              * 
              * <strong>example:</strong>
              * <p>cms-ws-0123456789abcdef</p>
@@ -786,7 +810,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the resource group to which the workspace belongs. This value may be empty if no resource group is specified.</p>
+             * <p>The ID of the resource group to which the workspace belongs. This parameter may be empty if no resource group is specified.</p>
              * 
              * <strong>example:</strong>
              * <p>rg-acfm1234567890</p>
@@ -808,7 +832,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The supplementary reason for the current status of the workspace. This value is used to display the specific reason when initialization fails or authorization is pending, and may be empty under normal circumstances.</p>
+             * <p>The supplementary reason for the current status of the workspace. This parameter is used to display the specific reason when initialization fails or when waiting for authorization. It may be empty under normal circumstances.</p>
              * 
              * <strong>example:</strong>
              * <p>Waiting for OSS RAM authorization</p>
@@ -839,7 +863,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tenant ID.</p>
+             * <p>The ID of the tenant.</p>
              * 
              * <strong>example:</strong>
              * <p>tenant-123456</p>

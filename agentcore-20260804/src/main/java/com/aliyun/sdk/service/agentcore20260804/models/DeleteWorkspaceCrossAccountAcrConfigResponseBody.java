@@ -136,7 +136,7 @@ public class DeleteWorkspaceCrossAccountAcrConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Null when the deletion is successful.</p>
+         * <p>The value is null upon successful deletion.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>

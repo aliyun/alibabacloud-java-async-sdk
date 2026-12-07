@@ -296,6 +296,9 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
      * <p>UpdateWorkspaceResponseBody</p>
      */
     public static class NetworkConfiguration extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("privateIngressEnabled")
+        private Boolean privateIngressEnabled;
+
         @com.aliyun.core.annotation.NameInMap("publicEgressEnabled")
         private Boolean publicEgressEnabled;
 
@@ -306,6 +309,7 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
         private Vpc vpc;
 
         private NetworkConfiguration(Builder builder) {
+            this.privateIngressEnabled = builder.privateIngressEnabled;
             this.publicEgressEnabled = builder.publicEgressEnabled;
             this.publicIngressEnabled = builder.publicIngressEnabled;
             this.vpc = builder.vpc;
@@ -317,6 +321,13 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
 
         public static NetworkConfiguration create() {
             return builder().build();
+        }
+
+        /**
+         * @return privateIngressEnabled
+         */
+        public Boolean getPrivateIngressEnabled() {
+            return this.privateIngressEnabled;
         }
 
         /**
@@ -341,6 +352,7 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private Boolean privateIngressEnabled; 
             private Boolean publicEgressEnabled; 
             private Boolean publicIngressEnabled; 
             private Vpc vpc; 
@@ -349,10 +361,22 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
             } 
 
             private Builder(NetworkConfiguration model) {
+                this.privateIngressEnabled = model.privateIngressEnabled;
                 this.publicEgressEnabled = model.publicEgressEnabled;
                 this.publicIngressEnabled = model.publicIngressEnabled;
                 this.vpc = model.vpc;
             } 
+
+            /**
+             * <p>The configuration value of the private ingress switch.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder privateIngressEnabled(Boolean privateIngressEnabled) {
+                this.privateIngressEnabled = privateIngressEnabled;
+                return this;
+            }
 
             /**
              * <p>Returns the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.</p>
@@ -366,7 +390,7 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed, and the original public ingress is restored when re-enabled. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.</p>
+             * <p>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. After this parameter is disabled, the public ingress of all agent endpoints in the workspace is disabled. After it is re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -377,7 +401,7 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC network configuration of the user.</p>
+             * <p>The user VPC network configuration.</p>
              */
             public Builder vpc(Vpc vpc) {
                 this.vpc = vpc;
@@ -535,7 +559,7 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The authorization status of OSS storage.</p>
+             * <p>The OSS storage authorization status.</p>
              * 
              * <strong>example:</strong>
              * <p>AUTHORIZED</p>
@@ -576,7 +600,7 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the region where the workspace resides.</p>
+             * <p>The region ID of the workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>

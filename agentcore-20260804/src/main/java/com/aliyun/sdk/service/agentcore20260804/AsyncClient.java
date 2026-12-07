@@ -34,6 +34,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Returns itemized results synchronously for up to eight files. If directories are included or the number of items exceeds eight, the operation returns a 202 status code and a task ID. A directory includes all its descendants.</p>
+     * 
+     * @param request the request parameters of BatchDeleteAgentFiles  BatchDeleteAgentFilesRequest
+     * @return BatchDeleteAgentFilesResponse
+     */
+    CompletableFuture<BatchDeleteAgentFilesResponse> batchDeleteAgentFiles(BatchDeleteAgentFilesRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Deletes models from a specified workspace in batches. If any model is in use, the entire batch request fails.</p>
      * 
      * @param request the request parameters of BatchDeleteModels  BatchDeleteModelsRequest
@@ -71,6 +80,24 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Stops a specified upload session. Returns 200 if the session is already stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.</p>
+     * 
+     * @param request the request parameters of CancelAgentFileUpload  CancelAgentFileUploadRequest
+     * @return CancelAgentFileUploadResponse
+     */
+    CompletableFuture<CancelAgentFileUploadResponse> cancelAgentFileUpload(CancelAgentFileUploadRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Verifies the staged files in the current session and processes the publish request, returning 202 and the original task ID.</p>
+     * 
+     * @param request the request parameters of CommitAgentFileUpload  CommitAgentFileUploadRequest
+     * @return CommitAgentFileUploadResponse
+     */
+    CompletableFuture<CommitAgentFileUploadResponse> commitAgentFileUpload(CommitAgentFileUploadRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</p>
      * 
      * @param request the request parameters of CompleteAssetUpload  CompleteAssetUploadRequest
@@ -86,6 +113,33 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ConvertMcpToFreeEditResponse
      */
     CompletableFuture<ConvertMcpToFreeEditResponse> convertMcpToFreeEdit(ConvertMcpToFreeEditRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Creates a subdirectory in the selected parent directory.</p>
+     * 
+     * @param request the request parameters of CreateAgentDirectory  CreateAgentDirectoryRequest
+     * @return CreateAgentDirectoryResponse
+     */
+    CompletableFuture<CreateAgentDirectoryResponse> createAgentDirectory(CreateAgentDirectoryRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Returns the download URL directly for a single file. Returns a 202 status code and an archive task ID for a directory or multiple selections.</p>
+     * 
+     * @param request the request parameters of CreateAgentFileDownload  CreateAgentFileDownloadRequest
+     * @return CreateAgentFileDownloadResponse
+     */
+    CompletableFuture<CreateAgentFileDownloadResponse> createAgentFileDownload(CreateAgentFileDownloadRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>After the entire batch is successfully validated and pre-allocated, returns an independent upload session, task, and temporary upload credentials for each file.</p>
+     * 
+     * @param request the request parameters of CreateAgentFileUpload  CreateAgentFileUploadRequest
+     * @return CreateAgentFileUploadResponse
+     */
+    CompletableFuture<CreateAgentFileUploadResponse> createAgentFileUpload(CreateAgentFileUploadRequest request);
 
     /**
      * <b>description</b> :
@@ -700,7 +754,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+     * <p>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
      * After the workspace is created, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.</p>
      * 
      * @param request the request parameters of CreateWorkspace  CreateWorkspaceRequest
@@ -734,6 +788,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DeleteAccessApplicationResponse
      */
     CompletableFuture<DeleteAccessApplicationResponse> deleteAccessApplication(DeleteAccessApplicationRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Deleting a directory includes all its descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.</p>
+     * 
+     * @param request the request parameters of DeleteAgentFiles  DeleteAgentFilesRequest
+     * @return DeleteAgentFilesResponse
+     */
+    CompletableFuture<DeleteAgentFilesResponse> deleteAgentFiles(DeleteAgentFilesRequest request);
 
     /**
      * <b>description</b> :
@@ -1023,7 +1086,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, ongoing deployments, release operations, or cache replication tasks. If dependencies exist, the corresponding conflicts are returned. A successful operation removes only the configuration of the current workspace.</p>
+     * <p>Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, in-flight deployments, release operations, or cache replication tasks. If dependencies exist, corresponding conflicts are returned. Upon success, only the configuration of the current workspace is removed.</p>
      * 
      * @param request the request parameters of DeleteWorkspaceCrossAccountAcrConfig  DeleteWorkspaceCrossAccountAcrConfigRequest
      * @return DeleteWorkspaceCrossAccountAcrConfigResponse
@@ -1203,6 +1266,33 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetAgentCodePackageUploadUrlResponse
      */
     CompletableFuture<GetAgentCodePackageUploadUrlResponse> getAgentCodePackageUploadUrl(GetAgentCodePackageUploadUrlRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Returns the text of the specified file and indicates whether the content is truncated.</p>
+     * 
+     * @param request the request parameters of GetAgentFilePreview  GetAgentFilePreviewRequest
+     * @return GetAgentFilePreviewResponse
+     */
+    CompletableFuture<GetAgentFilePreviewResponse> getAgentFilePreview(GetAgentFilePreviewRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Returns the upload progress, archive download URL, or item-by-item deletion results based on the task type.</p>
+     * 
+     * @param request the request parameters of GetAgentFileTask  GetAgentFileTaskRequest
+     * @return GetAgentFileTaskResponse
+     */
+    CompletableFuture<GetAgentFileTaskResponse> getAgentFileTask(GetAgentFileTaskRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves the latest capacity snapshot, reserved bytes, and currently allowed operations.</p>
+     * 
+     * @param request the request parameters of GetAgentFileUsage  GetAgentFileUsageRequest
+     * @return GetAgentFileUsageResponse
+     */
+    CompletableFuture<GetAgentFileUsageResponse> getAgentFileUsage(GetAgentFileUsageRequest request);
 
     /**
      * <b>description</b> :
@@ -2042,6 +2132,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Lists only the direct children of the specified directory and returns the total number of filtered items.</p>
+     * 
+     * @param request the request parameters of ListAgentFileEntries  ListAgentFileEntriesRequest
+     * @return ListAgentFileEntriesResponse
+     */
+    CompletableFuture<ListAgentFileEntriesResponse> listAgentFileEntries(ListAgentFileEntriesRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Queries the IM channels of a specified agent.</p>
      * 
      * @param request the request parameters of ListAgentIMChannels  ListAgentIMChannelsRequest
@@ -2497,7 +2596,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Calculates statistics based on running versions, deduplicates the results by agentId, stably sorts them, and paginates the output. The current role, complete set, and pagination cursor correspond to the same snapshot.</p>
+     * <p>Collects statistics based on running versions, deduplicates by agentId, stably sorts, and then paginates the results. The current role, complete set, and pagination cursor correspond to the same snapshot.</p>
      * 
      * @param request the request parameters of ListWorkspaceCrossAccountAcrConfigAgents  ListWorkspaceCrossAccountAcrConfigAgentsRequest
      * @return ListWorkspaceCrossAccountAcrConfigAgentsResponse
@@ -2506,7 +2605,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Searches the current workspace by instance name, instance ID, or role ARN, filters all matching items, and then paginates the results.</p>
+     * <p>Searches the current workspace by instance name, ID, or role ARN, filters all matching items, and then paginates the results.</p>
      * 
      * @param request the request parameters of ListWorkspaceCrossAccountAcrConfigs  ListWorkspaceCrossAccountAcrConfigsRequest
      * @return ListWorkspaceCrossAccountAcrConfigsResponse
@@ -2515,12 +2614,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query of workspaces accessible to the current account for selecting a workspace or viewing a workspace overview.</p>
+     * <p>Queries the workspaces accessible to the current account by using paging for workspace selection or workspace overview.</p>
      * <ul>
-     * <li>Use <code>nameLike</code> for fuzzy filtering by name.</li>
-     * <li>Use <code>maxResults</code> to configure the Settings for the number of entries per page. If this parameter is omitted or set to <code>0</code>, the default value is 20.</li>
-     * <li>Use <code>nextToken</code> to query the next page during paging, or use <code>skip</code> to skip a specified number of workspaces.
-     * The list is arranged by creation order. By default, deleted workspaces with the <code>Deleted</code> status are not returned.</li>
+     * <li>Use <code>nameLike</code> to filter workspaces by name using fuzzy match.</li>
+     * <li>Use <code>maxResults</code> to set the number of entries per page. If this parameter is omitted or set to <code>0</code>, the default value is 20.</li>
+     * <li>Use <code>nextToken</code> to query the next page, or use <code>skip</code> to skip a specified number of workspaces.
+     * The list is sorted by creation time. By default, deleted workspaces with the <code>Deleted</code> status are not returned.</li>
      * </ul>
      * 
      * @param request the request parameters of ListWorkspaces  ListWorkspacesRequest
@@ -2629,6 +2728,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return RedraftSkillVersionResponse
      */
     CompletableFuture<RedraftSkillVersionResponse> redraftSkillVersion(RedraftSkillVersionRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Returns HTTP 202 and a refresh ID. Use the capacity query API to retrieve the refresh results.</p>
+     * 
+     * @param request the request parameters of RefreshAgentFileUsage  RefreshAgentFileUsageRequest
+     * @return RefreshAgentFileUsageResponse
+     */
+    CompletableFuture<RefreshAgentFileUsageResponse> refreshAgentFileUsage(RefreshAgentFileUsageRequest request);
 
     /**
      * <b>description</b> :
@@ -3415,7 +3523,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents. The workspace must be in the <code>Initialized</code> state. To enable VPC networking, set <code>Enabled</code> in the network configuration to <code>true</code> and provide both <code>VpcId</code> and at least one <code>VSwitchIds</code>.</p>
+     * <p>Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+     * The workspace must be in the <code>Initialized</code> state. To enable VPC networking, set <code>Enabled</code> in the network configuration to <code>true</code> and provide both <code>VpcId</code> and at least one <code>VSwitchIds</code>.</p>
      * 
      * @param request the request parameters of UpdateWorkspace  UpdateWorkspaceRequest
      * @return UpdateWorkspaceResponse
@@ -3424,7 +3533,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Validates that the target role can access the instance. During write operations, it atomically verifies the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.</p>
+     * <p>Verifies that the target role can access the instance. During write operations, it atomically checks the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with higher priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.</p>
      * 
      * @param request the request parameters of UpdateWorkspaceCrossAccountAcrConfig  UpdateWorkspaceCrossAccountAcrConfigRequest
      * @return UpdateWorkspaceCrossAccountAcrConfigResponse

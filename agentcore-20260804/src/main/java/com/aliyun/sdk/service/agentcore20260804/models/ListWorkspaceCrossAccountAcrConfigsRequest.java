@@ -115,7 +115,7 @@ public class ListWorkspaceCrossAccountAcrConfigsRequest extends Request {
         }
 
         /**
-         * <p>Performs a case-insensitive substring match by instance name, instance ID, or role ARN. Leading and trailing spaces are trimmed. An empty string queries all records.</p>
+         * <p>Performs a case-insensitive substring match by instance name, instance ID, or role ARN. Leading and trailing whitespaces are removed. An empty string queries all items.</p>
          * 
          * <strong>example:</strong>
          * <p>acr-pull</p>
@@ -127,7 +127,7 @@ public class ListWorkspaceCrossAccountAcrConfigsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of results returned per page. Default value: 20.</p>
+         * <p>The maximum number of records returned per page. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -139,7 +139,7 @@ public class ListWorkspaceCrossAccountAcrConfigsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token returned from the previous page. Omit this parameter for the first page. The same query conditions are used for the next page.</p>
+         * <p>The cursor returned from the previous page. Omit this parameter for the first page. Use the same query conditions for the next page.</p>
          * 
          * <strong>example:</strong>
          * <p>opaque-cursor</p>

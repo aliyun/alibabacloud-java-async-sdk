@@ -101,7 +101,7 @@ public class UpdateWorkspaceRequest extends Request {
         }
 
         /**
-         * <p>The request body for updating a workspace.</p>
+         * <p>The update workspace request body.</p>
          */
         public Builder body(UpdateWorkspaceRequestBody body) {
             String bodyShrink = shrink(body, "body", "json");
@@ -206,7 +206,7 @@ public class UpdateWorkspaceRequest extends Request {
             }
 
             /**
-             * <p>The list of vSwitch IDs. When VPC networking is enabled, the list must contain at least one vSwitch, and all vSwitches must belong to the VPC specified by VpcId.</p>
+             * <p>The list of vSwitch IDs. When VPC networking is enabled, at least one vSwitch must be included, and all vSwitches must belong to the VPC specified by VpcId.</p>
              */
             public Builder vSwitchIds(java.util.List<String> vSwitchIds) {
                 this.vSwitchIds = vSwitchIds;
@@ -238,6 +238,9 @@ public class UpdateWorkspaceRequest extends Request {
      * <p>UpdateWorkspaceRequest</p>
      */
     public static class NetworkConfiguration extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("privateIngressEnabled")
+        private Boolean privateIngressEnabled;
+
         @com.aliyun.core.annotation.NameInMap("publicEgressEnabled")
         private Boolean publicEgressEnabled;
 
@@ -248,6 +251,7 @@ public class UpdateWorkspaceRequest extends Request {
         private Vpc vpc;
 
         private NetworkConfiguration(Builder builder) {
+            this.privateIngressEnabled = builder.privateIngressEnabled;
             this.publicEgressEnabled = builder.publicEgressEnabled;
             this.publicIngressEnabled = builder.publicIngressEnabled;
             this.vpc = builder.vpc;
@@ -259,6 +263,13 @@ public class UpdateWorkspaceRequest extends Request {
 
         public static NetworkConfiguration create() {
             return builder().build();
+        }
+
+        /**
+         * @return privateIngressEnabled
+         */
+        public Boolean getPrivateIngressEnabled() {
+            return this.privateIngressEnabled;
         }
 
         /**
@@ -283,6 +294,7 @@ public class UpdateWorkspaceRequest extends Request {
         }
 
         public static final class Builder {
+            private Boolean privateIngressEnabled; 
             private Boolean publicEgressEnabled; 
             private Boolean publicIngressEnabled; 
             private Vpc vpc; 
@@ -291,13 +303,25 @@ public class UpdateWorkspaceRequest extends Request {
             } 
 
             private Builder(NetworkConfiguration model) {
+                this.privateIngressEnabled = model.privateIngressEnabled;
                 this.publicEgressEnabled = model.publicEgressEnabled;
                 this.publicIngressEnabled = model.publicIngressEnabled;
                 this.vpc = model.vpc;
             } 
 
             /**
-             * <p>Specifies whether to allow public outbound access from the platform. If this parameter is not specified, the original value is retained. Disabling this feature asynchronously cascades to disable the public network access for agents. Re-enabling this feature does not automatically restore the agent switch. This parameter only controls whether the latest versions of managed and custom agents use the public outbound endpoint of the platform. It does not control fixed historical versions, model or MCP proxy endpoints, or the public outbound endpoint of the user VPC.</p>
+             * <p>Specifies whether to enable private ingress. A VPC must be bound when this feature is enabled. If this parameter is not specified, the original value is retained.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder privateIngressEnabled(Boolean privateIngressEnabled) {
+                this.privateIngressEnabled = privateIngressEnabled;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to allow public egress access from the platform. If this parameter is not specified, the original value is retained. Disabling this feature asynchronously cascades to disable the public network switch for agents. Re-enabling this feature does not automatically restore the agent switch. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -308,7 +332,7 @@ public class UpdateWorkspaceRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to allow public inbound access. If this parameter is not specified, the original value is retained. This parameter can be modified together with PublicEgressEnabled and takes effect asynchronously through a unified task. After this feature is disabled, the public inbound endpoints of all agent endpoints in the workspace are closed. After this feature is re-enabled, the original public inbound endpoints are restored. INNER_DIRECT and user VPC inbound endpoints are not affected. Collaboration and Element Web endpoints are not controlled by this parameter. If this parameter is set to false, the workspace VPC must be enabled. The validation is based on the merged network configuration of the existing configuration and the current request. If the existing VPC configuration remains enabled, you can set publicIngressEnabled to false without repeatedly submitting the VPC configuration.</p>
+             * <p>Specifies whether to allow public ingress access. If this parameter is not specified, the original value is retained. This parameter can be modified together with PublicEgressEnabled in the same request and takes effect asynchronously through a unified task. After this feature is disabled, the public ingress for all agent endpoints in the workspace is closed. After it is re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter. When this parameter is set to false, the workspace VPC must be enabled. Validation is performed based on the merged network configuration of the existing configuration and the current request. If the existing VPC configuration remains enabled, you can submit only publicIngressEnabled=false without repeatedly submitting the VPC configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -319,7 +343,7 @@ public class UpdateWorkspaceRequest extends Request {
             }
 
             /**
-             * <p>The VPC network configuration of the user.</p>
+             * <p>The user VPC network configuration.</p>
              */
             public Builder vpc(Vpc vpc) {
                 this.vpc = vpc;
@@ -386,7 +410,7 @@ public class UpdateWorkspaceRequest extends Request {
             } 
 
             /**
-             * <p>The updated name of the workspace.</p>
+             * <p>The updated workspace name.</p>
              * 
              * <strong>example:</strong>
              * <p>production-agents-v2</p>
@@ -397,7 +421,7 @@ public class UpdateWorkspaceRequest extends Request {
             }
 
             /**
-             * <p>The updated network configuration of the workspace.</p>
+             * <p>The updated workspace network configuration.</p>
              */
             public Builder networkConfiguration(NetworkConfiguration networkConfiguration) {
                 this.networkConfiguration = networkConfiguration;

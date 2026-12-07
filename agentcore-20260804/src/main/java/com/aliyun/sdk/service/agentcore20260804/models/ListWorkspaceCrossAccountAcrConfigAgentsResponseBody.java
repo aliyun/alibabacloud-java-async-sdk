@@ -230,7 +230,7 @@ public class ListWorkspaceCrossAccountAcrConfigAgentsResponseBody extends TeaMod
         }
 
         /**
-         * <p>The impact confirmation credential issued by the server. The credential is bound to the tenant, workspace, instance, current role revision, and the complete set of associated agent IDs. A credential is also issued for an empty list.</p>
+         * <p>The impact confirmation credential issued by the server. It is bound to the tenant, workspace, instance, current role revision, and the complete set of associated agent IDs. It is also issued for an empty list.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -251,7 +251,7 @@ public class ListWorkspaceCrossAccountAcrConfigAgentsResponseBody extends TeaMod
         }
 
         /**
-         * <p>If maxResults is omitted or set to 0 in the request, the default page size of 20 is returned.</p>
+         * <p>Returns the default page size of 20 when maxResults is omitted or set to 0 in the request.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -275,7 +275,7 @@ public class ListWorkspaceCrossAccountAcrConfigAgentsResponseBody extends TeaMod
         }
 
         /**
-         * <p>The cursor for the next page. This parameter is empty for the last page.</p>
+         * <p>The cursor for the next page. Empty for the last page.</p>
          * 
          * <strong>example:</strong>
          * <p>opaque-cursor</p>

@@ -116,7 +116,7 @@ public class ListWorkspaceCrossAccountAcrConfigAgentsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the ACR Enterprise Edition instance that belongs to the account owning the image. Enterprise instance is in the same region as the current workspace. Enterprise instance ID starts with cri- followed by one or more letters, digits, or hyphens.</p>
+         * <p>The ACR Enterprise Edition instance ID of the account to which the image belongs. Enterprise instance is in the same region as the current workspace. Enterprise instance ID starts with cri- followed by one or more letters, digits, or hyphens.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -141,7 +141,7 @@ public class ListWorkspaceCrossAccountAcrConfigAgentsRequest extends Request {
         }
 
         /**
-         * <p>The cursor returned from the previous page. Omit this parameter for the first page and use the same query conditions for subsequent pages.</p>
+         * <p>The cursor returned from the previous page. Omit this parameter for the first page, and use the same query conditions for the next page.</p>
          * 
          * <strong>example:</strong>
          * <p>opaque-cursor</p>

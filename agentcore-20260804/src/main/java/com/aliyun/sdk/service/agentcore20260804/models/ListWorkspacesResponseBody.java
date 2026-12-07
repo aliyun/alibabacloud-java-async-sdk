@@ -243,7 +243,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of workspaces that meet the query conditions.</p>
+         * <p>The total number of workspaces that match the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>42</p>
@@ -368,6 +368,9 @@ public class ListWorkspacesResponseBody extends TeaModel {
      * <p>ListWorkspacesResponseBody</p>
      */
     public static class NetworkConfiguration extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("privateIngressEnabled")
+        private Boolean privateIngressEnabled;
+
         @com.aliyun.core.annotation.NameInMap("publicEgressEnabled")
         private Boolean publicEgressEnabled;
 
@@ -378,6 +381,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
         private Vpc vpc;
 
         private NetworkConfiguration(Builder builder) {
+            this.privateIngressEnabled = builder.privateIngressEnabled;
             this.publicEgressEnabled = builder.publicEgressEnabled;
             this.publicIngressEnabled = builder.publicIngressEnabled;
             this.vpc = builder.vpc;
@@ -389,6 +393,13 @@ public class ListWorkspacesResponseBody extends TeaModel {
 
         public static NetworkConfiguration create() {
             return builder().build();
+        }
+
+        /**
+         * @return privateIngressEnabled
+         */
+        public Boolean getPrivateIngressEnabled() {
+            return this.privateIngressEnabled;
         }
 
         /**
@@ -413,6 +424,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private Boolean privateIngressEnabled; 
             private Boolean publicEgressEnabled; 
             private Boolean publicIngressEnabled; 
             private Vpc vpc; 
@@ -421,13 +433,25 @@ public class ListWorkspacesResponseBody extends TeaModel {
             } 
 
             private Builder(NetworkConfiguration model) {
+                this.privateIngressEnabled = model.privateIngressEnabled;
                 this.publicEgressEnabled = model.publicEgressEnabled;
                 this.publicIngressEnabled = model.publicIngressEnabled;
                 this.vpc = model.vpc;
             } 
 
             /**
-             * <p>Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public network egress of the platform. It does not control fixed historical versions, model or MCP proxy egresses, or the public network egress of the user VPC.</p>
+             * <p>The configuration value of the private ingress switch.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder privateIngressEnabled(Boolean privateIngressEnabled) {
+                this.privateIngressEnabled = privateIngressEnabled;
+                return this;
+            }
+
+            /**
+             * <p>Returns the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -438,7 +462,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. After this feature is disabled, the public network ingress of all agent endpoints in the workspace is closed. After it is re-enabled, the original public network ingress is restored. INNER_DIRECT and user VPC ingresses are not affected. Collaboration and Element Web ingresses are not controlled by this parameter.</p>
+             * <p>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. After this feature is disabled, the public ingress for all agent endpoints in the workspace is closed. After it is re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -449,7 +473,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC network configuration of the user.</p>
+             * <p>The network configuration of the user VPC.</p>
              */
             public Builder vpc(Vpc vpc) {
                 this.vpc = vpc;
@@ -581,7 +605,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The creation time. The time follows the RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
+             * <p>The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-08-06T03:56:56Z</p>
@@ -611,7 +635,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the region where the workspace resides.</p>
+             * <p>The ID of the region where the workspace is located.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>

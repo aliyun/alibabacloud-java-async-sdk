@@ -137,7 +137,7 @@ public class UpdateWorkspaceCrossAccountAcrConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The saved cross-account ACR configuration of the workspace.</p>
+         * <p>The saved cross-account ACR configuration for the workspace.</p>
          * <p>This parameter is required.</p>
          */
         public Builder data(Data data) {
