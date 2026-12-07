@@ -18,12 +18,17 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class CancelLifecycleRetrieveJobRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("FileSystemId")
+    private String fileSystemId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("JobId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String jobId;
 
     private CancelLifecycleRetrieveJobRequest(Builder builder) {
         super(builder);
+        this.fileSystemId = builder.fileSystemId;
         this.jobId = builder.jobId;
     }
 
@@ -41,6 +46,13 @@ public class CancelLifecycleRetrieveJobRequest extends Request {
     }
 
     /**
+     * @return fileSystemId
+     */
+    public String getFileSystemId() {
+        return this.fileSystemId;
+    }
+
+    /**
      * @return jobId
      */
     public String getJobId() {
@@ -48,6 +60,7 @@ public class CancelLifecycleRetrieveJobRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<CancelLifecycleRetrieveJobRequest, Builder> {
+        private String fileSystemId; 
         private String jobId; 
 
         private Builder() {
@@ -56,8 +69,21 @@ public class CancelLifecycleRetrieveJobRequest extends Request {
 
         private Builder(CancelLifecycleRetrieveJobRequest request) {
             super(request);
+            this.fileSystemId = request.fileSystemId;
             this.jobId = request.jobId;
         } 
+
+        /**
+         * <p>The ID of the file system.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>bmcpfs-xxxx</p>
+         */
+        public Builder fileSystemId(String fileSystemId) {
+            this.putQueryParameter("FileSystemId", fileSystemId);
+            this.fileSystemId = fileSystemId;
+            return this;
+        }
 
         /**
          * <p>The ID of the data retrieval task.</p>

@@ -67,7 +67,7 @@ public class DescribePriceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The price information, including the order price, commodity details, and discount rules.</p>
+         * <p>The pricing information, including the order price, commodity details, and discount rules.</p>
          */
         public Builder price(Price price) {
             this.price = price;
@@ -865,7 +865,7 @@ public class DescribePriceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The order price information.</p>
+             * <p>The order pricing information.</p>
              */
             public Builder order(Order order) {
                 this.order = order;

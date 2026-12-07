@@ -102,7 +102,7 @@ public class CreateLifecyclePolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request status.</p>
+         * <p>The status of the request.</p>
          * <p>Valid values:</p>
          * <ul>
          * <li>true: The request is successful.</li>

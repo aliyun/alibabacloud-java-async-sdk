@@ -114,7 +114,7 @@ public class ListLifecycleRetrieveJobsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the list.</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -125,7 +125,7 @@ public class ListLifecycleRetrieveJobsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of data retrieval tasks on each page.</p>
+         * <p>The number of data retrieval tasks per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -319,7 +319,7 @@ public class ListLifecycleRetrieveJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of files read by the data retrieval task.</p>
+             * <p>The total number of files read during the execution of the data retrieval task.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -330,7 +330,7 @@ public class ListLifecycleRetrieveJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file system ID.</p>
+             * <p>The ID of the file system.</p>
              * 
              * <strong>example:</strong>
              * <p>31a8e4****</p>
@@ -341,7 +341,7 @@ public class ListLifecycleRetrieveJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data retrieval task ID.</p>
+             * <p>The ID of the data retrieval task.</p>
              * 
              * <strong>example:</strong>
              * <p>lrj-nfstest-ia-160****853-hshvw</p>
@@ -352,7 +352,7 @@ public class ListLifecycleRetrieveJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution paths of the data retrieval task.</p>
+             * <p>The execution paths specified for the retrieval task.</p>
              */
             public Builder paths(java.util.List<String> paths) {
                 this.paths = paths;
@@ -360,7 +360,7 @@ public class ListLifecycleRetrieveJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of files successfully retrieved by the data retrieval task.</p>
+             * <p>The number of files successfully retrieved during the execution of the data retrieval task.</p>
              * 
              * <strong>example:</strong>
              * <p>80</p>
@@ -388,7 +388,7 @@ public class ListLifecycleRetrieveJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The storage class. Valid values:</p>
+             * <p>The tiered storage type. Valid values:</p>
              * <ul>
              * <li>InfrequentAccess: IA storage class.</li>
              * <li>Archive: Archive storage class.</li>
@@ -403,7 +403,7 @@ public class ListLifecycleRetrieveJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the task was last updated.</p>
+             * <p>The time when the task was updated.</p>
              * <p>The time follows the ISO 8601 standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format.</p>
              * 
              * <strong>example:</strong>

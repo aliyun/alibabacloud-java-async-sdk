@@ -201,7 +201,7 @@ public class CreateLifecyclePolicyRequest extends Request {
         } 
 
         /**
-         * <p>The file data expiration and deletion rules. You can configure up to 1 rule.</p>
+         * <p>The file data expiration and deletion rules. You can configure up to one rule.</p>
          */
         public Builder deleteRules(java.util.List<DeleteRules> deleteRules) {
             this.putQueryParameter("DeleteRules", deleteRules);
@@ -257,8 +257,8 @@ public class CreateLifecyclePolicyRequest extends Request {
         /**
          * <p>The policy type.</p>
          * <ul>
-         * <li>Auto (default): automatic execution.</li>
-         * <li>OnDemand: on-demand execution.</li>
+         * <li>Auto: Automatically executed. This is the default value.</li>
+         * <li>OnDemand: Executed on demand.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -274,13 +274,13 @@ public class CreateLifecyclePolicyRequest extends Request {
          * <p>The management rule associated with the lifecycle management policy. This parameter is supported only by General-purpose NAS.</p>
          * <p>Valid values:</p>
          * <ul>
-         * <li>DEFAULT_ATIME_14: files that have not been accessed for 14 days.</li>
-         * <li>DEFAULT_ATIME_30: files that have not been accessed for 30 days.</li>
-         * <li>DEFAULT_ATIME_60: files that have not been accessed for 60 days.</li>
-         * <li>DEFAULT_ATIME_90: files that have not been accessed for 90 days.</li>
-         * <li>DEFAULT_ATIME_180: files that have not been accessed for 180 days. DEFAULT_ATIME_180 is supported only when StorageType is set to Archive.<blockquote>
+         * <li>DEFAULT_ATIME_14: Files that have not been accessed for 14 days.</li>
+         * <li>DEFAULT_ATIME_30: Files that have not been accessed for 30 days.</li>
+         * <li>DEFAULT_ATIME_60: Files that have not been accessed for 60 days.</li>
+         * <li>DEFAULT_ATIME_90: Files that have not been accessed for 90 days.</li>
+         * <li>DEFAULT_ATIME_180: Files that have not been accessed for 180 days. DEFAULT_ATIME_180 is supported only when StorageType is set to Archive.<blockquote>
          * <ul>
-         * <li>If an IA storage class policy is already configured for the directory, the time threshold for the archive storage class policy must be longer than that of the IA storage class policy when you configure the archive storage class policy.</li>
+         * <li>If an IA storage class policy is already configured for the directory, the time specified in the archive policy must be longer than that in the IA storage class policy when you configure an archive policy.</li>
          * <li>This parameter is supported only by General-purpose NAS.</li>
          * </ul>
          * </blockquote>
@@ -302,7 +302,7 @@ public class CreateLifecyclePolicyRequest extends Request {
          * <li>General-purpose NAS supports associating only a single directory. The path must start with a forward slash (/) and must be an existing path in the mount target.</li>
          * </ul>
          * <blockquote>
-         * <p>This parameter is supported only by General-purpose NAS. For General-purpose NAS, configure Paths.N to associate multiple directories at the same time.</p>
+         * <p>This parameter is supported only by General-purpose NAS. For General-purpose NAS, we recommend that you configure Paths.N to associate multiple directories at the same time.</p>
          * <ul>
          * <li>You must specify either Path or Paths, but not both.</li>
          * </ul>
@@ -330,12 +330,12 @@ public class CreateLifecyclePolicyRequest extends Request {
         }
 
         /**
-         * <p>The file data retrieval rules. You can configure up to 1 rule.</p>
+         * <p>The file data retrieval rules. You can configure up to one rule.</p>
          * <blockquote>
          * <p>This parameter is supported only by CPFS for Lingjun file systems.</p>
          * </blockquote>
          * <blockquote>
-         * <p>When LifecyclePolicyType is set to OnDemand, you must specify at least one of the active transition rules (TransitRules) and retrieval rules (RetrieveRules).</p>
+         * <p>If LifecyclePolicyType is set to OnDemand, you must specify at least one of the active transit rules (TransitRules) and retrieval rules (RetrieveRules).</p>
          * </blockquote>
          */
         public Builder retrieveRules(java.util.List<RetrieveRules> retrieveRules) {
@@ -345,10 +345,10 @@ public class CreateLifecyclePolicyRequest extends Request {
         }
 
         /**
-         * <p>The tiered storage type.</p>
+         * <p>The tiered storage class.</p>
          * <ul>
          * <li>InfrequentAccess: IA storage class.</li>
-         * <li>Archive: archive storage class.</li>
+         * <li>Archive: Archive storage class.</li>
          * </ul>
          * <blockquote>
          * <p>General-purpose NAS supports both InfrequentAccess and Archive. CPFS for Lingjun supports only InfrequentAccess.</p>
@@ -365,7 +365,7 @@ public class CreateLifecyclePolicyRequest extends Request {
         }
 
         /**
-         * <p>The file data transit rules. You can configure up to 1 rule.</p>
+         * <p>The file data transit rules. You can configure up to one rule.</p>
          * <blockquote>
          * <p>This parameter is supported only when LifecyclePolicyType is set to Auto for CPFS for Lingjun file systems.</p>
          * </blockquote>
@@ -439,7 +439,7 @@ public class CreateLifecyclePolicyRequest extends Request {
              * <p>The attribute of the rule.</p>
              * <p>Valid values:</p>
              * <ul>
-             * <li>Atime: the access time of the file.</li>
+             * <li>Atime: The access time of the file.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -527,7 +527,7 @@ public class CreateLifecyclePolicyRequest extends Request {
             /**
              * <p>The attribute of the rule. Valid values:</p>
              * <ul>
-             * <li>RetrieveType: the retrieval method.</li>
+             * <li>RetrieveType: The retrieval method.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -542,8 +542,8 @@ public class CreateLifecyclePolicyRequest extends Request {
              * <p>The threshold of the rule. Valid values:</p>
              * <ul>
              * <li>RetrieveType<ul>
-             * <li>AfterVisit: supported when LifecyclePolicyType is set to Auto, which indicates best-effort recall on visit.</li>
-             * <li>All: supported when LifecyclePolicyType is set to OnDemand, which indicates retrieving all files.</li>
+             * <li>AfterVisit: Supported when LifecyclePolicyType is set to Auto. It indicates best-effort recall on visit.</li>
+             * <li>All: Supported when LifecyclePolicyType is set to OnDemand. It indicates retrieving all files.</li>
              * </ul>
              * </li>
              * </ul>
@@ -619,7 +619,7 @@ public class CreateLifecyclePolicyRequest extends Request {
              * <p>The attribute of the rule.</p>
              * <p>Valid values:</p>
              * <ul>
-             * <li>Atime: the access time of the file.</li>
+             * <li>Atime: The access time of the file.</li>
              * </ul>
              * 
              * <strong>example:</strong>

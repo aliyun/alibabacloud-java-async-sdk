@@ -125,7 +125,7 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of file systems on each page.</p>
+         * <p>The number of file systems per page.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1246,6 +1246,102 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
      *
      * <p>DescribeFileSystemsResponseBody</p>
      */
+    public static class ReadCache extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("ReadCacheCapacity")
+        private Long readCacheCapacity;
+
+        @com.aliyun.core.annotation.NameInMap("Status")
+        private String status;
+
+        @com.aliyun.core.annotation.NameInMap("UpdateTime")
+        private String updateTime;
+
+        private ReadCache(Builder builder) {
+            this.readCacheCapacity = builder.readCacheCapacity;
+            this.status = builder.status;
+            this.updateTime = builder.updateTime;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static ReadCache create() {
+            return builder().build();
+        }
+
+        /**
+         * @return readCacheCapacity
+         */
+        public Long getReadCacheCapacity() {
+            return this.readCacheCapacity;
+        }
+
+        /**
+         * @return status
+         */
+        public String getStatus() {
+            return this.status;
+        }
+
+        /**
+         * @return updateTime
+         */
+        public String getUpdateTime() {
+            return this.updateTime;
+        }
+
+        public static final class Builder {
+            private Long readCacheCapacity; 
+            private String status; 
+            private String updateTime; 
+
+            private Builder() {
+            } 
+
+            private Builder(ReadCache model) {
+                this.readCacheCapacity = model.readCacheCapacity;
+                this.status = model.status;
+                this.updateTime = model.updateTime;
+            } 
+
+            /**
+             * ReadCacheCapacity.
+             */
+            public Builder readCacheCapacity(Long readCacheCapacity) {
+                this.readCacheCapacity = readCacheCapacity;
+                return this;
+            }
+
+            /**
+             * Status.
+             */
+            public Builder status(String status) {
+                this.status = status;
+                return this;
+            }
+
+            /**
+             * UpdateTime.
+             */
+            public Builder updateTime(String updateTime) {
+                this.updateTime = updateTime;
+                return this;
+            }
+
+            public ReadCache build() {
+                return new ReadCache(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link DescribeFileSystemsResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeFileSystemsResponseBody</p>
+     */
     public static class RedundancyVSwitchIds extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("RedundancyVSwitchId")
         private java.util.List<String> redundancyVSwitchId;
@@ -1604,6 +1700,9 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("QuorumVswId")
         private String quorumVswId;
 
+        @com.aliyun.core.annotation.NameInMap("ReadCache")
+        private ReadCache readCache;
+
         @com.aliyun.core.annotation.NameInMap("RedundancyType")
         private String redundancyType;
 
@@ -1666,6 +1765,7 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
             this.packages = builder.packages;
             this.protocolType = builder.protocolType;
             this.quorumVswId = builder.quorumVswId;
+            this.readCache = builder.readCache;
             this.redundancyType = builder.redundancyType;
             this.redundancyVSwitchIds = builder.redundancyVSwitchIds;
             this.regionId = builder.regionId;
@@ -1844,6 +1944,13 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
         }
 
         /**
+         * @return readCache
+         */
+        public ReadCache getReadCache() {
+            return this.readCache;
+        }
+
+        /**
          * @return redundancyType
          */
         public String getRedundancyType() {
@@ -1957,6 +2064,7 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
             private Packages packages; 
             private String protocolType; 
             private String quorumVswId; 
+            private ReadCache readCache; 
             private String redundancyType; 
             private RedundancyVSwitchIds redundancyVSwitchIds; 
             private String regionId; 
@@ -1997,6 +2105,7 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
                 this.packages = model.packages;
                 this.protocolType = model.protocolType;
                 this.quorumVswId = model.quorumVswId;
+                this.readCache = model.readCache;
                 this.redundancyType = model.redundancyType;
                 this.redundancyVSwitchIds = model.redundancyVSwitchIds;
                 this.regionId = model.regionId;
@@ -2185,6 +2294,14 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
              */
             public Builder quorumVswId(String quorumVswId) {
                 this.quorumVswId = quorumVswId;
+                return this;
+            }
+
+            /**
+             * ReadCache.
+             */
+            public Builder readCache(ReadCache readCache) {
+                this.readCache = readCache;
                 return this;
             }
 

@@ -103,12 +103,13 @@ public class UntagResourcesRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to unbind all tags from the target file system.</p>
-         * <p>This parameter takes effect when TagKey.N is empty.</p>
+         * <p>Specifies whether to remove all tags from the target file system.</p>
+         * <p>This parameter takes effect only when TagKey.N is empty.</p>
          * <p>Valid values:</p>
          * <ul>
-         * <li>true: Unbinds all tags from the target file system. If a file system has no tags, no processing is performed and success is returned directly.</li>
-         * <li>false (default): Does not perform the operation and returns success directly.</li>
+         * <li>true: Removes all tags from the target file system. If the file system has no tags, no operation is performed and a success response is returned.</li>
+         * <li>false: Does not execute the operation and directly returns a success response.
+         * Default value: false.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -126,7 +127,7 @@ public class UntagResourcesRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>03e08484f0</p>
+         * <p>[&quot;03e08484f0&quot;]</p>
          */
         public Builder resourceId(java.util.List<String> resourceId) {
             this.putQueryParameter("ResourceId", resourceId);
@@ -153,7 +154,7 @@ public class UntagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The list of tag keys of the resource. You can enter up to 20 tag keys.</p>
+         * <p>The list of tag keys of the resource. You can specify up to 20 tag keys.</p>
          * 
          * <strong>example:</strong>
          * <p>nastest</p>

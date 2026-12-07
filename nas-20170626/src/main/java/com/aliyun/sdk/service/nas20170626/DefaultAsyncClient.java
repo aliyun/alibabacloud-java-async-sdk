@@ -73,7 +73,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * @deprecated OpenAPI AddClientToBlackList is deprecated  * @description This operation supports only CPFS parallel file systems.
+     * @deprecated OpenAPI AddClientToBlackList is deprecated  * @description This operation supports only Cloud Parallel File Storage (CPFS) parallel file systems.
      * 
      * @param request the request parameters of AddClientToBlackList  AddClientToBlackListRequest
      * @return AddClientToBlackListResponse
@@ -385,7 +385,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>This feature is supported only by General-purpose NAS file systems.</p>
+     * <p>Only general-purpose NAS file systems support this feature.</p>
      * 
      * @param request the request parameters of CancelLifecycleRetrieveJob  CancelLifecycleRetrieveJobRequest
      * @return CancelLifecycleRetrieveJobResponse
@@ -909,12 +909,12 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
      * <li>Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see <a href="https://help.aliyun.com/document_detail/178365.html">Billing overview</a> and <a href="https://www.aliyun.com/price/product?#/nas/">Pricing</a>.</li>
-     * <li>To create a file system, you must pass real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification for an Alibaba Cloud account</a>.</li>
-     * <li>When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see <a href="https://help.aliyun.com/document_detail/208530.html">Manage the service-linked role for NAS</a>.
+     * <li>To create a file system, you must pass real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification</a>.</li>
+     * <li>When you invoke this operation, the system performs automatic creation of the service-linked role associated with NAS. For more information, see <a href="https://help.aliyun.com/document_detail/208530.html">Manage the service-linked role for NAS</a>.
      * &lt;props=&quot;intl&quot;&gt;</li>
      * <li>Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see <a href="https://help.aliyun.com/document_detail/178365.html">Billing overview</a> and <a href="https://www.alibabacloud.com/zh/product/nas/pricing?_p_lc=1&spm=a2796.7960336.8215766810.64.414bb91aiZQiRG&spm=a2c4g.11186623.help-menu-27516.d_5_1_4_2_0.572a1880hEiKCk">Pricing</a>.</li>
-     * <li>To create a file system, you must pass real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification for an Alibaba Cloud account</a>.</li>
-     * <li>When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see <a href="https://help.aliyun.com/document_detail/208530.html">Manage the service-linked role for NAS</a>.</li>
+     * <li>To create a file system, you must pass real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification</a>.</li>
+     * <li>When you invoke this operation, the system performs automatic creation of the service-linked role associated with NAS. For more information, see <a href="https://help.aliyun.com/document_detail/208530.html">Manage the service-linked role for NAS</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateFileSystem  CreateFileSystemRequest
@@ -2208,7 +2208,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <p>Queries the commodity price of a file system instance based on all selected configuration parameters, such as region, zone, file system type, storage type, protocol type, capacity, and features.
      * This operation is used for price estimation before creating a file system instance. It only calculates the price and does not create or modify any resources, nor does it verify inventory. To verify inventory availability, call CreateFileSystem or UpgradeFileSystem with DryRun=true.
-     * The returned price is calculated based on the currently selected configurations. The actual price at the time of order placement may vary due to promotions, coupons, and other factors.</p>
+     * The returned price is calculated based on the currently selected configurations. The actual price at checkout may vary due to promotions, coupons, and other factors.</p>
      * 
      * @param request the request parameters of DescribePrice  DescribePriceRequest
      * @return DescribePriceResponse
@@ -3670,8 +3670,8 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Only Extreme NAS file systems and CPFS file systems can be scaled up.</li>
-     * <li>General-purpose NAS file systems scale up automatically on demand. You do not need to call this operation.</li>
+     * <li>Only Extreme NAS file systems and CPFS file systems support capacity expansion.</li>
+     * <li>General-purpose NAS file systems are automatically expanded on demand. You do not need to call this API operation.</li>
      * </ul>
      * 
      * @param request the request parameters of UpgradeFileSystem  UpgradeFileSystemRequest

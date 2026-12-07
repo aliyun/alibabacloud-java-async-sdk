@@ -53,6 +53,10 @@ public class DescribePriceRequest extends Request {
     private String protocolType;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ReadCacheCapacity")
+    private Long readCacheCapacity;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RegionId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String regionId;
@@ -76,6 +80,7 @@ public class DescribePriceRequest extends Request {
         this.fileSystemType = builder.fileSystemType;
         this.hpnZone = builder.hpnZone;
         this.protocolType = builder.protocolType;
+        this.readCacheCapacity = builder.readCacheCapacity;
         this.regionId = builder.regionId;
         this.storageType = builder.storageType;
         this.zoneId = builder.zoneId;
@@ -151,6 +156,13 @@ public class DescribePriceRequest extends Request {
     }
 
     /**
+     * @return readCacheCapacity
+     */
+    public Long getReadCacheCapacity() {
+        return this.readCacheCapacity;
+    }
+
+    /**
      * @return regionId
      */
     public String getRegionId() {
@@ -180,6 +192,7 @@ public class DescribePriceRequest extends Request {
         private String fileSystemType; 
         private String hpnZone; 
         private String protocolType; 
+        private Long readCacheCapacity; 
         private String regionId; 
         private String storageType; 
         private String zoneId; 
@@ -198,6 +211,7 @@ public class DescribePriceRequest extends Request {
             this.fileSystemType = request.fileSystemType;
             this.hpnZone = request.hpnZone;
             this.protocolType = request.protocolType;
+            this.readCacheCapacity = request.readCacheCapacity;
             this.regionId = request.regionId;
             this.storageType = request.storageType;
             this.zoneId = request.zoneId;
@@ -205,7 +219,7 @@ public class DescribePriceRequest extends Request {
 
         /**
          * <p>The capacity of the file system. Unit: GiB. The value must be a positive integer and meet the capacity constraints (minimum, maximum, and step size) of the corresponding StorageType.</p>
-         * <p>The minimum capacity is 500 GiB for General-purpose NAS, 100 GiB for Extreme NAS, and 10,240 GiB for General-purpose CPFS. For CPFS for Lingjun, the capacity tiers vary based on StorageType. You can call DescribeSpecifications to query the capacity tiers.</p>
+         * <p>The minimum capacity is 500 GiB for General-purpose NAS, 100 GiB for Extreme NAS, and 10240 GiB for General-purpose CPFS. For CPFS for Lingjun, the capacity tiers vary based on StorageType. You can call DescribeSpecifications to query the capacity tiers.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -220,8 +234,8 @@ public class DescribePriceRequest extends Request {
         /**
          * <p>Specifies whether to perform a trial calculation (lightweight price inquiry). Valid values:</p>
          * <ul>
-         * <li>true: Trial calculation mode. Only returns the display price for estimation. Price.Order.OrderLines.ModuleInstance and Price.Rules are empty arrays. This mode is applicable to pure display scenarios such as calculators.</li>
-         * <li>false (default): Order inquiry mode. The pricing result is completely consistent with the order placement process, and returns the billing module details and discount rules.</li>
+         * <li>true: Trial calculation mode. Only the display price is returned as an estimated bill. Price.Order.OrderLines.ModuleInstance and Price.Rules are empty arrays. This mode is applicable to pure display scenarios such as calculators.</li>
+         * <li>false (default): Order price inquiry mode. The pricing result is completely consistent with the order placement process, and the billing module details and discount rules are returned.</li>
          * </ul>
          * <p>Neither mode verifies inventory.</p>
          * 
@@ -235,7 +249,7 @@ public class DescribePriceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable lifecycle management rules. Default value: false. This parameter is supported only for Capacity General-purpose NAS.</p>
+         * <p>Specifies whether to enable lifecycle management rules. Default value: false. This parameter is supported only for Capacity NAS.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -325,6 +339,18 @@ public class DescribePriceRequest extends Request {
         }
 
         /**
+         * <p>The read cache capacity.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10240</p>
+         */
+        public Builder readCacheCapacity(Long readCacheCapacity) {
+            this.putQueryParameter("ReadCacheCapacity", readCacheCapacity);
+            this.readCacheCapacity = readCacheCapacity;
+            return this;
+        }
+
+        /**
          * <p>The region ID.</p>
          * <p>You can call DescribeRegions to query the most recent region list.</p>
          * <p>This parameter is required.</p>
@@ -344,7 +370,7 @@ public class DescribePriceRequest extends Request {
          * <li>If FileSystemType is set to standard, valid values are Performance, Capacity, Premium, and AgenticFS.</li>
          * <li>If FileSystemType is set to extreme, valid values are Standard and Advanced.</li>
          * <li>If FileSystemType is set to cpfs, valid values are Standard, Advanced, Economic, and different baseline specifications.</li>
-         * <li>If FileSystemType is set to bmcpfs, valid values are the storage specifications for CPFS for Lingjun.</li>
+         * <li>If FileSystemType is set to bmcpfs, valid values are storage specifications for CPFS for Lingjun.</li>
          * </ul>
          * <p>You can call DescribeSpecifications to query the available storage types for the current configurations.</p>
          * <p>This parameter is required.</p>
