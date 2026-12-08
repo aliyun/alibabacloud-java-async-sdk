@@ -120,6 +120,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateExperimentRunResponse> createExperimentRun(CreateExperimentRunRequest request);
 
     /**
+     * @param request the request parameters of CreateGym  CreateGymRequest
+     * @return CreateGymResponse
+     */
+    CompletableFuture<CreateGymResponse> createGym(CreateGymRequest request);
+
+    /**
      * @param request the request parameters of CreateMultiModalTask  CreateMultiModalTaskRequest
      * @return CreateMultiModalTaskResponse
      */
@@ -232,6 +238,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DeleteExperimentRunResponse
      */
     CompletableFuture<DeleteExperimentRunResponse> deleteExperimentRun(DeleteExperimentRunRequest request);
+
+    /**
+     * @param request the request parameters of DeleteGym  DeleteGymRequest
+     * @return DeleteGymResponse
+     */
+    CompletableFuture<DeleteGymResponse> deleteGym(DeleteGymRequest request);
 
     /**
      * @param request the request parameters of DeleteOptimizeTask  DeleteOptimizeTaskRequest
@@ -347,6 +359,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetExperimentRunResponse> getExperimentRun(GetExperimentRunRequest request);
 
     /**
+     * @param request the request parameters of GetGym  GetGymRequest
+     * @return GetGymResponse
+     */
+    CompletableFuture<GetGymResponse> getGym(GetGymRequest request);
+
+    /**
      * @param request the request parameters of GetOptimizeRun  GetOptimizeRunRequest
      * @return GetOptimizeRunResponse
      */
@@ -382,6 +400,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetPipelineStatsResponse
      */
     CompletableFuture<GetPipelineStatsResponse> getPipelineStats(GetPipelineStatsRequest request);
+
+    /**
+     * @param request the request parameters of InvokeGymAction  InvokeGymActionRequest
+     * @return InvokeGymActionResponse
+     */
+    CompletableFuture<InvokeGymActionResponse> invokeGymAction(InvokeGymActionRequest request);
 
     /**
      * <b>description</b> :
@@ -460,6 +484,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListExperimentRunsResponse
      */
     CompletableFuture<ListExperimentRunsResponse> listExperimentRuns(ListExperimentRunsRequest request);
+
+    /**
+     * @param request the request parameters of ListGyms  ListGymsRequest
+     * @return ListGymsResponse
+     */
+    CompletableFuture<ListGymsResponse> listGyms(ListGymsRequest request);
 
     /**
      * @param request the request parameters of ListOptimizeRuns  ListOptimizeRunsRequest
@@ -640,6 +670,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpdateExperimentRunResponse
      */
     CompletableFuture<UpdateExperimentRunResponse> updateExperimentRun(UpdateExperimentRunRequest request);
+
+    /**
+     * @param request the request parameters of UpdateGym  UpdateGymRequest
+     * @return UpdateGymResponse
+     */
+    CompletableFuture<UpdateGymResponse> updateGym(UpdateGymRequest request);
 
     /**
      * @param request the request parameters of UpdateOptimizeRun  UpdateOptimizeRunRequest
