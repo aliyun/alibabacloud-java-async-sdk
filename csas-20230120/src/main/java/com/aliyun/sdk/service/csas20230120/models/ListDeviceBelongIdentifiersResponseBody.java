@@ -125,7 +125,7 @@ public class ListDeviceBelongIdentifiersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>A reserved pagination cursor. No valid value is returned in the current version.</p>
+         * <p>A reserved pagination token. No valid value is returned in the current version.</p>
          * 
          * <strong>example:</strong>
          * <p>d9fbd0d1ac24be90</p>
@@ -136,7 +136,7 @@ public class ListDeviceBelongIdentifiersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The request ID. You can use this ID to locate the call.</p>
          * 
          * <strong>example:</strong>
          * <p>7A92B549-EC82-5F79-8301-63711AFC9DCE</p>
@@ -253,7 +253,7 @@ public class ListDeviceBelongIdentifiersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the identifier record, returned as a decimal string. You can use the ID to query or remove the record.</p>
+             * <p>The ID of the identifier record, returned as a decimal string. You can use this ID to query or remove the record.</p>
              * 
              * <strong>example:</strong>
              * <p>482731</p>
@@ -275,7 +275,7 @@ public class ListDeviceBelongIdentifiersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identifier value in the record. MAC addresses are in the lowercase colon-separated format. System serial numbers and BIOS serial numbers are returned as recorded.</p>
+             * <p>The identifier value in the record. MAC addresses use the lowercase colon-separated format. System serial numbers and BIOS serial numbers return the recorded values.</p>
              * 
              * <strong>example:</strong>
              * <p>02:00:00:00:00:01</p>

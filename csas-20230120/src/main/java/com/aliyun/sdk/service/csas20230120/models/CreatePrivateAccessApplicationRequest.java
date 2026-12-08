@@ -67,6 +67,10 @@ public class CreatePrivateAccessApplicationRequest extends Request {
     private java.util.List<PortRanges> portRanges;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("PortalDisplay")
+    private PortalDisplay portalDisplay;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("Protocol")
     @com.aliyun.core.annotation.Validation(required = true)
     private String protocol;
@@ -98,6 +102,7 @@ public class CreatePrivateAccessApplicationRequest extends Request {
         this.l7ProxyDomainCustom = builder.l7ProxyDomainCustom;
         this.name = builder.name;
         this.portRanges = builder.portRanges;
+        this.portalDisplay = builder.portalDisplay;
         this.protocol = builder.protocol;
         this.status = builder.status;
         this.tagIds = builder.tagIds;
@@ -202,6 +207,13 @@ public class CreatePrivateAccessApplicationRequest extends Request {
     }
 
     /**
+     * @return portalDisplay
+     */
+    public PortalDisplay getPortalDisplay() {
+        return this.portalDisplay;
+    }
+
+    /**
      * @return protocol
      */
     public String getProtocol() {
@@ -242,6 +254,7 @@ public class CreatePrivateAccessApplicationRequest extends Request {
         private String l7ProxyDomainCustom; 
         private String name; 
         private java.util.List<PortRanges> portRanges; 
+        private PortalDisplay portalDisplay; 
         private String protocol; 
         private String status; 
         private java.util.List<String> tagIds; 
@@ -265,6 +278,7 @@ public class CreatePrivateAccessApplicationRequest extends Request {
             this.l7ProxyDomainCustom = request.l7ProxyDomainCustom;
             this.name = request.name;
             this.portRanges = request.portRanges;
+            this.portalDisplay = request.portalDisplay;
             this.protocol = request.protocol;
             this.status = request.status;
             this.tagIds = request.tagIds;
@@ -272,7 +286,7 @@ public class CreatePrivateAccessApplicationRequest extends Request {
         } 
 
         /**
-         * <p>The application address groups. This parameter is required when ConfigMode is set to Precise, and cannot be specified when ConfigMode is an empty string.</p>
+         * <p>The application address groups. This parameter is required when ConfigMode is set to Precise. This parameter cannot be specified when ConfigMode is set to an empty string.</p>
          */
         public Builder addressGroups(java.util.List<AddressGroup> addressGroups) {
             this.putBodyParameter("AddressGroups", addressGroups);
@@ -290,7 +304,7 @@ public class CreatePrivateAccessApplicationRequest extends Request {
         }
 
         /**
-         * <p>The browser access status of the private access application. After you enable this feature, you can access private access applications in clientless mode. Default value: <strong>Disabled</strong>. Valid values:</p>
+         * <p>The browser access status of the private access application. After you enable this feature, you can access the private access application without a client. Default value: <strong>Disabled</strong>. Valid values:</p>
          * <ul>
          * <li><strong>Enabled</strong>: enabled.</li>
          * <li><strong>Disabled</strong>: disabled.</li>
@@ -308,8 +322,8 @@ public class CreatePrivateAccessApplicationRequest extends Request {
         /**
          * <p>The configuration mode. Valid values:</p>
          * <ul>
-         * <li>Empty string: default mode.</li>
-         * <li>Precise: precise mode.</li>
+         * <li>Empty string: the default mode.</li>
+         * <li>Precise: the precise mode.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -334,7 +348,7 @@ public class CreatePrivateAccessApplicationRequest extends Request {
         }
 
         /**
-         * <p>The health check configuration. This parameter is required when HealthCheckMode is set to Continuous, and cannot be specified when HealthCheckMode is set to OnAccess.</p>
+         * <p>The health check configuration. This parameter is required when HealthCheckMode is set to Continuous. This parameter cannot be specified when HealthCheckMode is set to OnAccess.</p>
          */
         public Builder healthCheckConfig(HealthCheckConfig healthCheckConfig) {
             String healthCheckConfigShrink = shrink(healthCheckConfig, "HealthCheckConfig", "json");
@@ -346,9 +360,9 @@ public class CreatePrivateAccessApplicationRequest extends Request {
         /**
          * <p>The health check mode. Valid values:</p>
          * <ul>
-         * <li>OnAccess: checks upon access without proactive probing.</li>
-         * <li>Continuous: performs continuous checks and proactive probing based on the configurations in HealthCheckConfig.
-         * If this parameter is not specified, the default value is OnAccess. When the application addresses include wildcard domain names or CIDR blocks, or when the number of application addresses exceeds 10, only OnAccess is supported.</li>
+         * <li>OnAccess: Checks upon access without proactive probing.</li>
+         * <li>Continuous: Performs continuous checks and periodically probes based on the configurations in HealthCheckConfig.
+         * If this parameter is left empty, the default value is OnAccess. If the application addresses include wildcard domain names or CIDR blocks, or if the number of application addresses exceeds 10, only OnAccess is supported.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -413,6 +427,16 @@ public class CreatePrivateAccessApplicationRequest extends Request {
         public Builder portRanges(java.util.List<PortRanges> portRanges) {
             this.putBodyParameter("PortRanges", portRanges);
             this.portRanges = portRanges;
+            return this;
+        }
+
+        /**
+         * <p>The display tags for the application portal by client type. If Web is selected, the application must be configured with only one address and one port.</p>
+         */
+        public Builder portalDisplay(PortalDisplay portalDisplay) {
+            String portalDisplayShrink = shrink(portalDisplay, "PortalDisplay", "json");
+            this.putBodyParameter("PortalDisplay", portalDisplayShrink);
+            this.portalDisplay = portalDisplay;
             return this;
         }
 
@@ -557,6 +581,102 @@ public class CreatePrivateAccessApplicationRequest extends Request {
 
             public PortRanges build() {
                 return new PortRanges(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreatePrivateAccessApplicationRequest} extends {@link TeaModel}
+     *
+     * <p>CreatePrivateAccessApplicationRequest</p>
+     */
+    public static class PortalDisplay extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Client")
+        private Boolean client;
+
+        @com.aliyun.core.annotation.NameInMap("Mobile")
+        private Boolean mobile;
+
+        @com.aliyun.core.annotation.NameInMap("Web")
+        private Boolean web;
+
+        private PortalDisplay(Builder builder) {
+            this.client = builder.client;
+            this.mobile = builder.mobile;
+            this.web = builder.web;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static PortalDisplay create() {
+            return builder().build();
+        }
+
+        /**
+         * @return client
+         */
+        public Boolean getClient() {
+            return this.client;
+        }
+
+        /**
+         * @return mobile
+         */
+        public Boolean getMobile() {
+            return this.mobile;
+        }
+
+        /**
+         * @return web
+         */
+        public Boolean getWeb() {
+            return this.web;
+        }
+
+        public static final class Builder {
+            private Boolean client; 
+            private Boolean mobile; 
+            private Boolean web; 
+
+            private Builder() {
+            } 
+
+            private Builder(PortalDisplay model) {
+                this.client = model.client;
+                this.mobile = model.mobile;
+                this.web = model.web;
+            } 
+
+            /**
+             * <p>Specifies whether to display the application on the desktop client portal.</p>
+             */
+            public Builder client(Boolean client) {
+                this.client = client;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to display the application on the mobile client portal.</p>
+             */
+            public Builder mobile(Boolean mobile) {
+                this.mobile = mobile;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to display the application on the web portal.</p>
+             */
+            public Builder web(Boolean web) {
+                this.web = web;
+                return this;
+            }
+
+            public PortalDisplay build() {
+                return new PortalDisplay(this);
             } 
 
         } 
