@@ -60,10 +60,11 @@ public class GetMessageRequest extends Request {
         } 
 
         /**
+         * <p>The message ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>m-123***7890</p>
+         * <p>m-123****890</p>
          */
         public Builder messageId(String messageId) {
             this.putPathParameter("MessageId", messageId);

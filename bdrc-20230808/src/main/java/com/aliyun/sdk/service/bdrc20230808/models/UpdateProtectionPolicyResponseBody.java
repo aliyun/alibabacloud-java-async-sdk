@@ -54,7 +54,10 @@ public class UpdateProtectionPolicyResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The unique ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>86DEBAC9-AB6A-59AB-9E5C-A540E579ECC9</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

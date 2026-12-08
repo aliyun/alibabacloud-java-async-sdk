@@ -88,6 +88,7 @@ public class DescribeProductDataRedundancyTypeStatRequest extends Request {
         } 
 
         /**
+         * <p>The cloud service type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -100,7 +101,10 @@ public class DescribeProductDataRedundancyTypeStatRequest extends Request {
         }
 
         /**
-         * ResourceCategoryId.
+         * <p>The resource category ID. Filters the computation results by the specified resource category. If this parameter is not specified, no filtering is applied. Separate multiple resource category IDs with commas (,).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rc-000***123</p>
          */
         public Builder resourceCategoryId(String resourceCategoryId) {
             this.putQueryParameter("ResourceCategoryId", resourceCategoryId);
@@ -109,7 +113,7 @@ public class DescribeProductDataRedundancyTypeStatRequest extends Request {
         }
 
         /**
-         * ResourceOwnerIds.
+         * <p>The list of resource owner IDs, used in cross-account unified management. Filters the computation results by the specified accounts. If this parameter is not specified, data for the current logon account is returned.</p>
          */
         public Builder resourceOwnerIds(java.util.List<Long> resourceOwnerIds) {
             String resourceOwnerIdsShrink = shrink(resourceOwnerIds, "ResourceOwnerIds", "json");

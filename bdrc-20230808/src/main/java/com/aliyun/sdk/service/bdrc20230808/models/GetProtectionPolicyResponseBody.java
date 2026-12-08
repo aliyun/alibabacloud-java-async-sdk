@@ -67,7 +67,7 @@ public class GetProtectionPolicyResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class GetProtectionPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AE43C4CB-8074-5EBD-9806-8CA6D12800B1</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -141,7 +144,10 @@ public class GetProtectionPolicyResponseBody extends TeaModel {
             } 
 
             /**
-             * Config.
+             * <p>The configuration of the sub-protection policy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;autoSnapshotPolicyId&quot;:&quot;sp-123***7890&quot;}</p>
              */
             public Builder config(String config) {
                 this.config = config;
@@ -149,7 +155,10 @@ public class GetProtectionPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * SubProtectionPolicyType.
+             * <p>The type of the sub-protection policy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ECS_AUTO_SNAPSHOT_POLICY</p>
              */
             public Builder subProtectionPolicyType(String subProtectionPolicyType) {
                 this.subProtectionPolicyType = subProtectionPolicyType;
@@ -281,7 +290,7 @@ public class GetProtectionPolicyResponseBody extends TeaModel {
             } 
 
             /**
-             * BoundResourceCategoryIds.
+             * <p>The list of associated resource category IDs.</p>
              */
             public Builder boundResourceCategoryIds(java.util.List<String> boundResourceCategoryIds) {
                 this.boundResourceCategoryIds = boundResourceCategoryIds;
@@ -289,7 +298,10 @@ public class GetProtectionPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * LatestApplyTime.
+             * <p>The most recent application time. This value is a UNIX timestamp. Unit: seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1742167218</p>
              */
             public Builder latestApplyTime(Long latestApplyTime) {
                 this.latestApplyTime = latestApplyTime;
@@ -297,7 +309,10 @@ public class GetProtectionPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * LatestTaskId.
+             * <p>The ID of the most recent application task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>t-123***7890</p>
              */
             public Builder latestTaskId(String latestTaskId) {
                 this.latestTaskId = latestTaskId;
@@ -305,7 +320,10 @@ public class GetProtectionPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * ProtectionPolicyId.
+             * <p>The protection policy ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>p-123***7890</p>
              */
             public Builder protectionPolicyId(String protectionPolicyId) {
                 this.protectionPolicyId = protectionPolicyId;
@@ -313,7 +331,10 @@ public class GetProtectionPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * ProtectionPolicyName.
+             * <p>The name of the protection policy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MyProtectionPolicy</p>
              */
             public Builder protectionPolicyName(String protectionPolicyName) {
                 this.protectionPolicyName = protectionPolicyName;
@@ -321,7 +342,10 @@ public class GetProtectionPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * ProtectionPolicyRegionId.
+             * <p>The region ID of the protection policy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou</p>
              */
             public Builder protectionPolicyRegionId(String protectionPolicyRegionId) {
                 this.protectionPolicyRegionId = protectionPolicyRegionId;
@@ -329,7 +353,7 @@ public class GetProtectionPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * SubProtectionPolicies.
+             * <p>The list of configured sub-protection policies.</p>
              */
             public Builder subProtectionPolicies(java.util.List<SubProtectionPolicies> subProtectionPolicies) {
                 this.subProtectionPolicies = subProtectionPolicies;

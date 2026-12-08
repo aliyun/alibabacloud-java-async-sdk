@@ -67,7 +67,7 @@ public class DescribeProductDataRedundancyTypeStatResponseBody extends TeaModel 
         } 
 
         /**
-         * Data.
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class DescribeProductDataRedundancyTypeStatResponseBody extends TeaModel 
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5748C531-80B1-5C31-8421-63A1830B9E48</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -154,7 +157,10 @@ public class DescribeProductDataRedundancyTypeStatResponseBody extends TeaModel 
             } 
 
             /**
-             * DataRedundancyType.
+             * <p>The data redundancy type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>LRS</p>
              */
             public Builder dataRedundancyType(String dataRedundancyType) {
                 this.dataRedundancyType = dataRedundancyType;
@@ -162,7 +168,10 @@ public class DescribeProductDataRedundancyTypeStatResponseBody extends TeaModel 
             }
 
             /**
-             * ResourceCount.
+             * <p>The resource count.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder resourceCount(Long resourceCount) {
                 this.resourceCount = resourceCount;
@@ -170,7 +179,10 @@ public class DescribeProductDataRedundancyTypeStatResponseBody extends TeaModel 
             }
 
             /**
-             * StorageClass.
+             * <p>The data storage type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>STANDARD</p>
              */
             public Builder storageClass(String storageClass) {
                 this.storageClass = storageClass;
@@ -224,7 +236,7 @@ public class DescribeProductDataRedundancyTypeStatResponseBody extends TeaModel 
             } 
 
             /**
-             * Content.
+             * <p>The collection of records returned in this request.</p>
              */
             public Builder content(java.util.List<Content> content) {
                 this.content = content;

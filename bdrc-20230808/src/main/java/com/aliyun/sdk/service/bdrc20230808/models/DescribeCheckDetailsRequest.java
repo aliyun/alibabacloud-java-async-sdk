@@ -103,7 +103,10 @@ public class DescribeCheckDetailsRequest extends Request {
         } 
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries to return on each page in a paged query. Default value: 10.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -112,7 +115,10 @@ public class DescribeCheckDetailsRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The query token. The value is the NextToken parameter value returned by the previous API call. For more information about how to configure the returned data for this operation, see the operation description above.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cae**********699</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -121,6 +127,7 @@ public class DescribeCheckDetailsRequest extends Request {
         }
 
         /**
+         * <p>The unique identifier of the resource.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -133,7 +140,10 @@ public class DescribeCheckDetailsRequest extends Request {
         }
 
         /**
-         * RuleId.
+         * <p>The unique identifier of the data protection rule. This parameter is optional. If you do not specify this parameter, the results are not filtered by rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rule-000***dav</p>
          */
         public Builder ruleId(String ruleId) {
             this.putQueryParameter("RuleId", ruleId);

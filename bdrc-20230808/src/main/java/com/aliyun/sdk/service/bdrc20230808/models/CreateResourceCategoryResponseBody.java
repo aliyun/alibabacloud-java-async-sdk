@@ -67,7 +67,7 @@ public class CreateResourceCategoryResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class CreateResourceCategoryResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AF95C627-D725-5656-B128-B9BCCAF89025</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -128,7 +131,10 @@ public class CreateResourceCategoryResponseBody extends TeaModel {
             } 
 
             /**
-             * ResourceCategoryId.
+             * <p>The resource category ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>rc-123****7890</p>
              */
             public Builder resourceCategoryId(String resourceCategoryId) {
                 this.resourceCategoryId = resourceCategoryId;

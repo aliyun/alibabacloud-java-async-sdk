@@ -67,7 +67,7 @@ public class CreateProtectionPolicyResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class CreateProtectionPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>34081B20-C4C0-514F-93F6-8EEC3D1A587E</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -128,7 +131,10 @@ public class CreateProtectionPolicyResponseBody extends TeaModel {
             } 
 
             /**
-             * ProtectionPolicyId.
+             * <p>The ID of the protection policy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>p-123***7890</p>
              */
             public Builder protectionPolicyId(String protectionPolicyId) {
                 this.protectionPolicyId = protectionPolicyId;

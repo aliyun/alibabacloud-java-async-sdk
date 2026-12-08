@@ -67,7 +67,7 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>92793A50-0B97-59F1-BAEA-EAED83BA1998</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -258,7 +261,17 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
             } 
 
             /**
-             * CheckStatus.
+             * <p>The check status. Valid values:</p>
+             * <ul>
+             * <li>NOT_CHECKED: not checked</li>
+             * <li>PASSED: passed</li>
+             * <li>FAILED: failed</li>
+             * <li>CHECKING: checking</li>
+             * <li>CHECK_FAILED: check failed</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>PASSED</p>
              */
             public Builder checkStatus(String checkStatus) {
                 this.checkStatus = checkStatus;
@@ -266,7 +279,10 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * CheckTime.
+             * <p>The check time, in the format of a UNIX timestamp in seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1701725715</p>
              */
             public Builder checkTime(Long checkTime) {
                 this.checkTime = checkTime;
@@ -274,7 +290,10 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * Detail.
+             * <p>The check details.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;ecsAutoSnapshotPolicyIds&quot;:[],&quot;hbrBackupPlans&quot;:[{&quot;planId&quot;:&quot;po-xxxxxxxx&quot;,&quot;sourceType&quot;:&quot;UDM_ECS&quot;}]}</p>
              */
             public Builder detail(String detail) {
                 this.detail = detail;
@@ -282,7 +301,10 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * ProductType.
+             * <p>The type of the cloud service.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ecs</p>
              */
             public Builder productType(String productType) {
                 this.productType = productType;
@@ -290,7 +312,10 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceArn.
+             * <p>The ARN of the resource, which is globally unique.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>acs:ecs:123<em><strong>890:cn-shanghai:instance/i-001</strong></em>90</p>
              */
             public Builder resourceArn(String resourceArn) {
                 this.resourceArn = resourceArn;
@@ -298,7 +323,10 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceId.
+             * <p>The unique identifier of the resource.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>i-xxxxxxxx</p>
              */
             public Builder resourceId(String resourceId) {
                 this.resourceId = resourceId;
@@ -306,7 +334,10 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceName.
+             * <p>The name of the resource.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test server</p>
              */
             public Builder resourceName(String resourceName) {
                 this.resourceName = resourceName;
@@ -314,7 +345,10 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceOwnerId.
+             * <p>The ID of the resource owner.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123***7890</p>
              */
             public Builder resourceOwnerId(Long resourceOwnerId) {
                 this.resourceOwnerId = resourceOwnerId;
@@ -322,7 +356,10 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceType.
+             * <p>The type of the resource.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ACS::ECS::Instance</p>
              */
             public Builder resourceType(String resourceType) {
                 this.resourceType = resourceType;
@@ -330,7 +367,10 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * RuleId.
+             * <p>The unique identifier of the rule.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>rule-xxxxxxxx</p>
              */
             public Builder ruleId(String ruleId) {
                 this.ruleId = ruleId;
@@ -338,7 +378,10 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * RuleTemplate.
+             * <p>The rule template.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ecs-backup</p>
              */
             public Builder ruleTemplate(String ruleTemplate) {
                 this.ruleTemplate = ruleTemplate;
@@ -431,7 +474,7 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
             } 
 
             /**
-             * Content.
+             * <p>The collection of records returned by the current request.</p>
              */
             public Builder content(java.util.List<Content> content) {
                 this.content = content;
@@ -439,7 +482,10 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * MaxResults.
+             * <p>The maximum number of records returned by the current request.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
              */
             public Builder maxResults(Integer maxResults) {
                 this.maxResults = maxResults;
@@ -447,7 +493,10 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * NextToken.
+             * <p>The token that indicates the position from which the current call returns data. An empty value indicates that all data has been read.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CAESGgoSChAKDGNvbXBsZXRlVGltZRABCgQiAggAGAAiQAoJAOTzWWYAAAAACjMDLgAAADFTNzMyZDMwMzAzMDM4NzA3NTcwMzY2MjMwNzY2ODcyMzAzMTY2Nzg3ODY5MzY=</p>
              */
             public Builder nextToken(String nextToken) {
                 this.nextToken = nextToken;
@@ -455,7 +504,10 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * TotalCount.
+             * <p>The total number of records that meet the request conditions. This parameter is optional and is not returned by default.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder totalCount(Long totalCount) {
                 this.totalCount = totalCount;

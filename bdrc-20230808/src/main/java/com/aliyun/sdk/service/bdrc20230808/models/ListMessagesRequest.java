@@ -129,7 +129,10 @@ public class ListMessagesRequest extends Request {
         } 
 
         /**
-         * MaxResults.
+         * <p>The maximum number of records returned in this request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -138,7 +141,10 @@ public class ListMessagesRequest extends Request {
         }
 
         /**
-         * MessageLevel.
+         * <p>The message level.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>WARNING</p>
          */
         public Builder messageLevel(String messageLevel) {
             this.putQueryParameter("MessageLevel", messageLevel);
@@ -147,7 +153,10 @@ public class ListMessagesRequest extends Request {
         }
 
         /**
-         * MessageTimeEarlierThan.
+         * <p>Filters messages with a time earlier than the specified value. UNIX timestamp. Unit: seconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1740019610</p>
          */
         public Builder messageTimeEarlierThan(Long messageTimeEarlierThan) {
             this.putQueryParameter("MessageTimeEarlierThan", messageTimeEarlierThan);
@@ -156,7 +165,10 @@ public class ListMessagesRequest extends Request {
         }
 
         /**
-         * MessageTimeLaterThan.
+         * <p>Filters messages with a time later than the specified value. UNIX timestamp. Unit: seconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1740019609</p>
          */
         public Builder messageTimeLaterThan(Long messageTimeLaterThan) {
             this.putQueryParameter("MessageTimeLaterThan", messageTimeLaterThan);
@@ -165,7 +177,10 @@ public class ListMessagesRequest extends Request {
         }
 
         /**
-         * MessageType.
+         * <p>The message type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SUB_PROTECTION_POLICY_MODIFIED</p>
          */
         public Builder messageType(String messageType) {
             this.putQueryParameter("MessageType", messageType);
@@ -174,7 +189,10 @@ public class ListMessagesRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The pagination token. If there is a next page, this field has a return value. As long as this parameter returns data, there is a next page. You can use the returned NextToken as a request parameter to obtain the next page of data until the return value is Null, which indicates that all data has been retrieved.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cae***********99</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);

@@ -102,7 +102,10 @@ public class ListProtectionPoliciesRequest extends Request {
         } 
 
         /**
-         * MaxResults.
+         * <p>The maximum number of results to return.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -111,7 +114,10 @@ public class ListProtectionPoliciesRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The pagination token.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cae**********699</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -120,7 +126,10 @@ public class ListProtectionPoliciesRequest extends Request {
         }
 
         /**
-         * ProtectionPolicyId.
+         * <p>The ID of the protection policy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>p-123***7890</p>
          */
         public Builder protectionPolicyId(String protectionPolicyId) {
             this.putQueryParameter("ProtectionPolicyId", protectionPolicyId);
@@ -129,7 +138,10 @@ public class ListProtectionPoliciesRequest extends Request {
         }
 
         /**
-         * ProtectionPolicyRegionId.
+         * <p>The region ID of the protection policy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder protectionPolicyRegionId(String protectionPolicyRegionId) {
             this.putQueryParameter("ProtectionPolicyRegionId", protectionPolicyRegionId);

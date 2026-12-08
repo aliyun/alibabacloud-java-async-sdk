@@ -67,7 +67,7 @@ public class CheckRulesResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class CheckRulesResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>700683DE-0154-56D4-8D76-3B7A2C2C7DF9</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -128,7 +131,10 @@ public class CheckRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * TaskId.
+             * <p>The unique identifier of the asynchronous task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>t-0000e4w0u1v592zdf6s7</p>
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;

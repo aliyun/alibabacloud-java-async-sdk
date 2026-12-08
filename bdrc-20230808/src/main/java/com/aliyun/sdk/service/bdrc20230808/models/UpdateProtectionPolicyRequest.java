@@ -116,6 +116,7 @@ public class UpdateProtectionPolicyRequest extends Request {
         } 
 
         /**
+         * <p>The ID of the protection policy.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -128,7 +129,7 @@ public class UpdateProtectionPolicyRequest extends Request {
         }
 
         /**
-         * BoundResourceCategoryIds.
+         * <p>The IDs of the associated resource categories.</p>
          */
         public Builder boundResourceCategoryIds(java.util.List<String> boundResourceCategoryIds) {
             String boundResourceCategoryIdsShrink = shrink(boundResourceCategoryIds, "BoundResourceCategoryIds", "json");
@@ -138,7 +139,10 @@ public class UpdateProtectionPolicyRequest extends Request {
         }
 
         /**
-         * ClientToken.
+         * <p>The client token that is used to ensure the idempotence of the request. You can generate the value from your client and ensure that the value is unique across different requests. The client token can contain only ASCII characters. Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>a1b2c3d4-<strong><strong>-</strong></strong>-****-a1b2c3d4f5e6</p>
          */
         public Builder clientToken(String clientToken) {
             this.putBodyParameter("ClientToken", clientToken);
@@ -147,7 +151,10 @@ public class UpdateProtectionPolicyRequest extends Request {
         }
 
         /**
-         * ProtectionPolicyName.
+         * <p>The name of the protection policy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>My***Policy</p>
          */
         public Builder protectionPolicyName(String protectionPolicyName) {
             this.putBodyParameter("ProtectionPolicyName", protectionPolicyName);
@@ -156,7 +163,7 @@ public class UpdateProtectionPolicyRequest extends Request {
         }
 
         /**
-         * SubProtectionPolicies.
+         * <p>The enabled sub-protection policies.</p>
          */
         public Builder subProtectionPolicies(java.util.List<SubProtectionPolicies> subProtectionPolicies) {
             String subProtectionPoliciesShrink = shrink(subProtectionPolicies, "SubProtectionPolicies", "json");
@@ -225,7 +232,10 @@ public class UpdateProtectionPolicyRequest extends Request {
             } 
 
             /**
-             * Config.
+             * <p>The configuration of the sub-protection policy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;autoSnapshotPolicyId&quot;:&quot;sp-123***7890&quot;}</p>
              */
             public Builder config(String config) {
                 this.config = config;
@@ -233,7 +243,10 @@ public class UpdateProtectionPolicyRequest extends Request {
             }
 
             /**
-             * SubProtectionPolicyType.
+             * <p>The type of the sub-protection policy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ECS_AUTO_SNAPSHOT_POLICY</p>
              */
             public Builder subProtectionPolicyType(String subProtectionPolicyType) {
                 this.subProtectionPolicyType = subProtectionPolicyType;

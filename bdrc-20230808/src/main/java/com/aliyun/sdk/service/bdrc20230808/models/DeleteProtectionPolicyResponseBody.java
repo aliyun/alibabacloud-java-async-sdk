@@ -54,7 +54,10 @@ public class DeleteProtectionPolicyResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The unique ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5B2F09BF-CEBD-5A7E-AC01-E7F86169A5E5</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

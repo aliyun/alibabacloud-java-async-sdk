@@ -20,6 +20,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     }
 
     /**
+     * @param request the request parameters of ArchiveAgentSession  ArchiveAgentSessionRequest
+     * @return ArchiveAgentSessionResponse
+     */
+    CompletableFuture<ArchiveAgentSessionResponse> archiveAgentSession(ArchiveAgentSessionRequest request);
+
+    /**
      * @param request the request parameters of CheckRules  CheckRulesRequest
      * @return CheckRulesResponse
      */
@@ -32,6 +38,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CloseBdrcServiceResponse> closeBdrcService(CloseBdrcServiceRequest request);
 
     /**
+     * @param request the request parameters of CreateAgentSession  CreateAgentSessionRequest
+     * @return CreateAgentSessionResponse
+     */
+    CompletableFuture<CreateAgentSessionResponse> createAgentSession(CreateAgentSessionRequest request);
+
+    /**
      * @param request the request parameters of CreateProtectionPolicy  CreateProtectionPolicyRequest
      * @return CreateProtectionPolicyResponse
      */
@@ -42,6 +54,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return CreateResourceCategoryResponse
      */
     CompletableFuture<CreateResourceCategoryResponse> createResourceCategory(CreateResourceCategoryRequest request);
+
+    /**
+     * @param request the request parameters of DeleteAgentSession  DeleteAgentSessionRequest
+     * @return DeleteAgentSessionResponse
+     */
+    CompletableFuture<DeleteAgentSessionResponse> deleteAgentSession(DeleteAgentSessionRequest request);
 
     /**
      * @param request the request parameters of DeleteProtectionPolicy  DeleteProtectionPolicyRequest
@@ -74,6 +92,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeProductsResponse> describeProducts(DescribeProductsRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>BDRC is a centralized service. This operation is used for features that are related to specific regions.</p>
+     * 
      * @param request the request parameters of DescribeRegions  DescribeRegionsRequest
      * @return DescribeRegionsResponse
      */
@@ -140,6 +161,24 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<EnableCrossAccountManagementResponse> enableCrossAccountManagement(EnableCrossAccountManagementRequest request);
 
     /**
+     * @param request the request parameters of GenerateAgentFileDownloadLink  GenerateAgentFileDownloadLinkRequest
+     * @return GenerateAgentFileDownloadLinkResponse
+     */
+    CompletableFuture<GenerateAgentFileDownloadLinkResponse> generateAgentFileDownloadLink(GenerateAgentFileDownloadLinkRequest request);
+
+    /**
+     * @param request the request parameters of GetAgentSession  GetAgentSessionRequest
+     * @return GetAgentSessionResponse
+     */
+    CompletableFuture<GetAgentSessionResponse> getAgentSession(GetAgentSessionRequest request);
+
+    /**
+     * @param request the request parameters of GetBdrcAgentService  GetBdrcAgentServiceRequest
+     * @return GetBdrcAgentServiceResponse
+     */
+    CompletableFuture<GetBdrcAgentServiceResponse> getBdrcAgentService(GetBdrcAgentServiceRequest request);
+
+    /**
      * @param request the request parameters of GetBdrcService  GetBdrcServiceRequest
      * @return GetBdrcServiceResponse
      */
@@ -162,6 +201,30 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetResourceCategoryResponse
      */
     CompletableFuture<GetResourceCategoryResponse> getResourceCategory(GetResourceCategoryRequest request);
+
+    /**
+     * @param request the request parameters of InterruptAgentSession  InterruptAgentSessionRequest
+     * @return InterruptAgentSessionResponse
+     */
+    CompletableFuture<InterruptAgentSessionResponse> interruptAgentSession(InterruptAgentSessionRequest request);
+
+    /**
+     * @param request the request parameters of ListAgentEvents  ListAgentEventsRequest
+     * @return ListAgentEventsResponse
+     */
+    CompletableFuture<ListAgentEventsResponse> listAgentEvents(ListAgentEventsRequest request);
+
+    /**
+     * @param request the request parameters of ListAgentSessions  ListAgentSessionsRequest
+     * @return ListAgentSessionsResponse
+     */
+    CompletableFuture<ListAgentSessionsResponse> listAgentSessions(ListAgentSessionsRequest request);
+
+    /**
+     * @param request the request parameters of ListAgentSkills  ListAgentSkillsRequest
+     * @return ListAgentSkillsResponse
+     */
+    CompletableFuture<ListAgentSkillsResponse> listAgentSkills(ListAgentSkillsRequest request);
 
     /**
      * @param request the request parameters of ListCrossAccounts  ListCrossAccountsRequest
@@ -194,6 +257,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListResourceCategoriesResponse> listResourceCategories(ListResourceCategoriesRequest request);
 
     /**
+     * @param request the request parameters of OpenBdrcAgentService  OpenBdrcAgentServiceRequest
+     * @return OpenBdrcAgentServiceResponse
+     */
+    CompletableFuture<OpenBdrcAgentServiceResponse> openBdrcAgentService(OpenBdrcAgentServiceRequest request);
+
+    /**
      * @param request the request parameters of OpenBdrcService  OpenBdrcServiceRequest
      * @return OpenBdrcServiceResponse
      */
@@ -204,6 +273,34 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return PrecheckResourceCountResponse
      */
     CompletableFuture<PrecheckResourceCountResponse> precheckResourceCount(PrecheckResourceCountRequest request);
+
+    /**
+     * @param request the request parameters of SendAgentMessage  SendAgentMessageRequest
+     * @return SendAgentMessageResponse
+     */
+    CompletableFuture<SendAgentMessageResponse> sendAgentMessage(SendAgentMessageRequest request);
+
+    /**
+     * @param request the request parameters of StreamAgentEvents  StreamAgentEventsRequest
+     * @return StreamAgentEventsResponse
+     */
+    CompletableFuture<StreamAgentEventsResponse> streamAgentEvents(StreamAgentEventsRequest request);
+
+<ReturnT> CompletableFuture<ReturnT> streamAgentEventsWithAsyncResponseHandler(StreamAgentEventsRequest request, AsyncResponseHandler<StreamAgentEventsResponse, ReturnT> responseHandler);
+
+    ResponseIterable<StreamAgentEventsResponseBody> streamAgentEventsWithResponseIterable(StreamAgentEventsRequest request);
+
+    /**
+     * @param request the request parameters of SubmitAgentToolResult  SubmitAgentToolResultRequest
+     * @return SubmitAgentToolResultResponse
+     */
+    CompletableFuture<SubmitAgentToolResultResponse> submitAgentToolResult(SubmitAgentToolResultRequest request);
+
+    /**
+     * @param request the request parameters of UpdateAgentSession  UpdateAgentSessionRequest
+     * @return UpdateAgentSessionResponse
+     */
+    CompletableFuture<UpdateAgentSessionResponse> updateAgentSession(UpdateAgentSessionRequest request);
 
     /**
      * @param request the request parameters of UpdateCrossAccounts  UpdateCrossAccountsRequest

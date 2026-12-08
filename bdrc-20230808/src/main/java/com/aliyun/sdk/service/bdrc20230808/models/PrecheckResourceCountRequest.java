@@ -74,7 +74,10 @@ public class PrecheckResourceCountRequest extends Request {
         } 
 
         /**
-         * ResourceType.
+         * <p>The resource type. Optional. If not specified, no restriction is applied to the resource type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ACS::ECS::Instance</p>
          */
         public Builder resourceType(String resourceType) {
             this.putBodyParameter("ResourceType", resourceType);
@@ -83,6 +86,7 @@ public class PrecheckResourceCountRequest extends Request {
         }
 
         /**
+         * <p>The tag resource matchers. Required. The list of rules used to match resources by tag. Each rule includes a key (the tag key), an operator (supports EQUAL for exact match of the tag key and value, KEY_EXIST for the existence of the tag key, and KEY_EXIST_NOT_EQUAL for the existence of the tag key with a mismatched value), and values (the list of tag values).</p>
          * <p>This parameter is required.</p>
          */
         public Builder tagResourceMatchers(java.util.List<TagResourceMatchers> tagResourceMatchers) {
@@ -167,6 +171,7 @@ public class PrecheckResourceCountRequest extends Request {
             } 
 
             /**
+             * <p>The tag key.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -178,6 +183,7 @@ public class PrecheckResourceCountRequest extends Request {
             }
 
             /**
+             * <p>The operator.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -189,7 +195,7 @@ public class PrecheckResourceCountRequest extends Request {
             }
 
             /**
-             * Values.
+             * <p>The list of tag values.</p>
              */
             public Builder values(java.util.List<String> values) {
                 this.values = values;

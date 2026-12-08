@@ -118,7 +118,7 @@ public class CreateProtectionPolicyRequest extends Request {
         } 
 
         /**
-         * BoundResourceCategoryIds.
+         * <p>The IDs of the associated resource categories.</p>
          */
         public Builder boundResourceCategoryIds(java.util.List<String> boundResourceCategoryIds) {
             String boundResourceCategoryIdsShrink = shrink(boundResourceCategoryIds, "BoundResourceCategoryIds", "json");
@@ -128,7 +128,14 @@ public class CreateProtectionPolicyRequest extends Request {
         }
 
         /**
-         * ClientToken.
+         * <p>The client token that is used to ensure the idempotence of the request.</p>
+         * <p>You can generate the value from your client to ensure that the value is unique among different requests. The ClientToken parameter supports only ASCII characters.</p>
+         * <blockquote>
+         * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request may be different.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>a1b2c3d4-<strong><strong>-</strong></strong>-****-a1b2c3d4f5e6</p>
          */
         public Builder clientToken(String clientToken) {
             this.putBodyParameter("ClientToken", clientToken);
@@ -137,6 +144,7 @@ public class CreateProtectionPolicyRequest extends Request {
         }
 
         /**
+         * <p>The name of the protection policy.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -149,6 +157,7 @@ public class CreateProtectionPolicyRequest extends Request {
         }
 
         /**
+         * <p>The region ID of the protection policy.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -161,6 +170,7 @@ public class CreateProtectionPolicyRequest extends Request {
         }
 
         /**
+         * <p>The sub-protection policies.</p>
          * <p>This parameter is required.</p>
          */
         public Builder subProtectionPolicies(java.util.List<SubProtectionPolicies> subProtectionPolicies) {
@@ -231,7 +241,10 @@ public class CreateProtectionPolicyRequest extends Request {
             } 
 
             /**
-             * Config.
+             * <p>The configuration of the sub-protection policy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;PlaybookUuid&quot;: &quot;2093d1ea-0651-48a6-bea2-fa7157285dc1&quot;, &quot;ParamType&quot;: &quot;custom&quot;, &quot;InputParams&quot;: &quot;&quot;}</p>
              */
             public Builder config(String config) {
                 this.config = config;
@@ -239,6 +252,7 @@ public class CreateProtectionPolicyRequest extends Request {
             }
 
             /**
+             * <p>The type of the sub-protection policy.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

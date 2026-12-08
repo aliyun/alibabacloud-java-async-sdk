@@ -54,7 +54,10 @@ public class DisableCheckProductResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>89E3CBB7-16F3-52AE-BD32-31A43A2A807F</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

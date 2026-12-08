@@ -67,7 +67,7 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>34081B20-C4C0-514F-93F6-8EEC3D1A587E</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -258,7 +261,10 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
             } 
 
             /**
-             * ApplyDetail.
+             * <p>The error message.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;errorCode&quot;:&quot;HbrPolicyNotFound&quot;,&quot;errorMessage&quot;:&quot;po-123***7890&quot;}</p>
              */
             public Builder applyDetail(String applyDetail) {
                 this.applyDetail = applyDetail;
@@ -266,7 +272,10 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * ApplyStatus.
+             * <p>The status of the policy application.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>FAILED</p>
              */
             public Builder applyStatus(String applyStatus) {
                 this.applyStatus = applyStatus;
@@ -274,7 +283,10 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * ApplyTime.
+             * <p>The time when the policy was applied. This value is a UNIX timestamp. Unit: seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1731982746</p>
              */
             public Builder applyTime(Long applyTime) {
                 this.applyTime = applyTime;
@@ -282,7 +294,10 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * ProductType.
+             * <p>The type of the product.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ecs</p>
              */
             public Builder productType(String productType) {
                 this.productType = productType;
@@ -290,7 +305,10 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * ProtectionPolicyId.
+             * <p>The ID of the protection policy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>p-123***7890</p>
              */
             public Builder protectionPolicyId(String protectionPolicyId) {
                 this.protectionPolicyId = protectionPolicyId;
@@ -298,7 +316,10 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceArn.
+             * <p>The Alibaba Cloud Resource Name (ARN) of the resource.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>acs:ecs:123<em><strong>890:cn-shanghai:instance/i-001</strong></em>90</p>
              */
             public Builder resourceArn(String resourceArn) {
                 this.resourceArn = resourceArn;
@@ -306,7 +327,10 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceId.
+             * <p>The ID of the resource.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>i-xxxxxxxx</p>
              */
             public Builder resourceId(String resourceId) {
                 this.resourceId = resourceId;
@@ -314,7 +338,10 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceOwnerId.
+             * <p>The owner of the resource.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123***7890</p>
              */
             public Builder resourceOwnerId(Long resourceOwnerId) {
                 this.resourceOwnerId = resourceOwnerId;
@@ -322,7 +349,10 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceType.
+             * <p>The type of the resource.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ACS::ECS::Instance</p>
              */
             public Builder resourceType(String resourceType) {
                 this.resourceType = resourceType;
@@ -330,7 +360,10 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * SubProtectionPolicyType.
+             * <p>The type of the sub-protection policy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ECS_AUTO_SNAPSHOT_POLICY</p>
              */
             public Builder subProtectionPolicyType(String subProtectionPolicyType) {
                 this.subProtectionPolicyType = subProtectionPolicyType;
@@ -338,7 +371,10 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * TaskId.
+             * <p>The ID of the task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>t-0000e4w0u1v592zdf6s7</p>
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;
@@ -431,7 +467,7 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
             } 
 
             /**
-             * Content.
+             * <p>The response content.</p>
              */
             public Builder content(java.util.List<Content> content) {
                 this.content = content;
@@ -439,7 +475,10 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * MaxResults.
+             * <p>The maximum number of results requested.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
              */
             public Builder maxResults(Integer maxResults) {
                 this.maxResults = maxResults;
@@ -447,7 +486,10 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * NextToken.
+             * <p>The pagination token.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>fb836242f4225fa0f0e0257362dfc6dd</p>
              */
             public Builder nextToken(String nextToken) {
                 this.nextToken = nextToken;
@@ -455,7 +497,10 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * TotalCount.
+             * <p>The total number of results.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
              */
             public Builder totalCount(Long totalCount) {
                 this.totalCount = totalCount;

@@ -67,7 +67,7 @@ public class UpdateCrossAccountsResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class UpdateCrossAccountsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>8724BC18-904D-5A0D-BFF4-F0554F0037E7</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -128,7 +131,10 @@ public class UpdateCrossAccountsResponseBody extends TeaModel {
             } 
 
             /**
-             * TaskId.
+             * <p>The ID of the asynchronous task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>t-0000e4w0u1v592zdf6s7</p>
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;

@@ -130,7 +130,10 @@ public class DescribeRulesRequest extends Request {
         } 
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries per page for a paged query. Maximum value: 50. Default value: 10.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -139,7 +142,10 @@ public class DescribeRulesRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The pagination token. Valid values: If NextToken is empty, no next query exists. If NextToken is returned, the value indicates the token for the next query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cae**********699</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -148,7 +154,10 @@ public class DescribeRulesRequest extends Request {
         }
 
         /**
-         * ResourceCategoryId.
+         * <p>The resource category ID. Filters the resource calculation results by the specified resource category. If this parameter is not specified, no filtering is applied. You can specify multiple resource category IDs separated by commas (,).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rc-000***123</p>
          */
         public Builder resourceCategoryId(String resourceCategoryId) {
             this.putQueryParameter("ResourceCategoryId", resourceCategoryId);
@@ -157,7 +166,7 @@ public class DescribeRulesRequest extends Request {
         }
 
         /**
-         * ResourceOwnerIds.
+         * <p>The list of resource owner IDs, used in cross-account unified management. Filters the resource calculation results by the specified accounts. If this parameter is not specified, data of the current logon account is returned.</p>
          */
         public Builder resourceOwnerIds(java.util.List<Long> resourceOwnerIds) {
             String resourceOwnerIdsShrink = shrink(resourceOwnerIds, "ResourceOwnerIds", "json");
@@ -167,7 +176,10 @@ public class DescribeRulesRequest extends Request {
         }
 
         /**
-         * ResourceRegionId.
+         * <p>The region ID of the resource. Filters the resource calculation results by the specified region. If this parameter is not specified, no filtering is applied. You can specify multiple region IDs separated by commas (,).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder resourceRegionId(String resourceRegionId) {
             this.putQueryParameter("ResourceRegionId", resourceRegionId);
@@ -176,7 +188,10 @@ public class DescribeRulesRequest extends Request {
         }
 
         /**
-         * ResourceType.
+         * <p>The resource type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ACS::ECS::Instance</p>
          */
         public Builder resourceType(String resourceType) {
             this.putQueryParameter("ResourceType", resourceType);

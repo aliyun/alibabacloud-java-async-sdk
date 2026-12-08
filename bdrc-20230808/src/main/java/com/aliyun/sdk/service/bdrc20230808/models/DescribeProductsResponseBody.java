@@ -67,7 +67,7 @@ public class DescribeProductsResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class DescribeProductsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>30FB202A-1D22-5394-AB02-4477CDFCF51F</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -141,7 +144,10 @@ public class DescribeProductsResponseBody extends TeaModel {
             } 
 
             /**
-             * From.
+             * <p>The lower bound of the range (inclusive).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder from(Integer from) {
                 this.from = from;
@@ -149,7 +155,10 @@ public class DescribeProductsResponseBody extends TeaModel {
             }
 
             /**
-             * To.
+             * <p>The upper bound of the range (inclusive).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>60</p>
              */
             public Builder to(Integer to) {
                 this.to = to;
@@ -216,7 +225,10 @@ public class DescribeProductsResponseBody extends TeaModel {
             } 
 
             /**
-             * Count.
+             * <p>The number of resources within the range.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
              */
             public Builder count(Long count) {
                 this.count = count;
@@ -224,7 +236,7 @@ public class DescribeProductsResponseBody extends TeaModel {
             }
 
             /**
-             * Range.
+             * <p>The score range.</p>
              */
             public Builder range(Range range) {
                 this.range = range;
@@ -421,7 +433,10 @@ public class DescribeProductsResponseBody extends TeaModel {
             } 
 
             /**
-             * CheckFailedCount.
+             * <p>The number of failed check items.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder checkFailedCount(Long checkFailedCount) {
                 this.checkFailedCount = checkFailedCount;
@@ -429,7 +444,10 @@ public class DescribeProductsResponseBody extends TeaModel {
             }
 
             /**
-             * CheckFailedResourceCount.
+             * <p>The number of resources that failed the check.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder checkFailedResourceCount(Long checkFailedResourceCount) {
                 this.checkFailedResourceCount = checkFailedResourceCount;
@@ -437,7 +455,10 @@ public class DescribeProductsResponseBody extends TeaModel {
             }
 
             /**
-             * DisableCheckResourceCount.
+             * <p>The number of resources for which the check is disabled.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder disableCheckResourceCount(Long disableCheckResourceCount) {
                 this.disableCheckResourceCount = disableCheckResourceCount;
@@ -445,7 +466,10 @@ public class DescribeProductsResponseBody extends TeaModel {
             }
 
             /**
-             * EnableCheck.
+             * <p>Indicates whether data protection score assessment is enabled.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder enableCheck(Boolean enableCheck) {
                 this.enableCheck = enableCheck;
@@ -453,7 +477,10 @@ public class DescribeProductsResponseBody extends TeaModel {
             }
 
             /**
-             * ProductType.
+             * <p>The cloud service type, such as ecs or oss.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>oss</p>
              */
             public Builder productType(String productType) {
                 this.productType = productType;
@@ -461,7 +488,10 @@ public class DescribeProductsResponseBody extends TeaModel {
             }
 
             /**
-             * ProtectionScore.
+             * <p>The data protection score (0 to 100).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>90</p>
              */
             public Builder protectionScore(Integer protectionScore) {
                 this.protectionScore = protectionScore;
@@ -469,7 +499,7 @@ public class DescribeProductsResponseBody extends TeaModel {
             }
 
             /**
-             * ProtectionScoreDistribution.
+             * <p>The distribution of resource counts by score range.</p>
              */
             public Builder protectionScoreDistribution(java.util.List<ProtectionScoreDistribution> protectionScoreDistribution) {
                 this.protectionScoreDistribution = protectionScoreDistribution;
@@ -477,7 +507,10 @@ public class DescribeProductsResponseBody extends TeaModel {
             }
 
             /**
-             * ProtectionScoreUpdatedTime.
+             * <p>The time when the data protection score was last updated (UNIX timestamp).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1726036498</p>
              */
             public Builder protectionScoreUpdatedTime(Long protectionScoreUpdatedTime) {
                 this.protectionScoreUpdatedTime = protectionScoreUpdatedTime;
@@ -485,7 +518,10 @@ public class DescribeProductsResponseBody extends TeaModel {
             }
 
             /**
-             * RiskCount.
+             * <p>The number of check items with risks.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder riskCount(Long riskCount) {
                 this.riskCount = riskCount;
@@ -493,7 +529,10 @@ public class DescribeProductsResponseBody extends TeaModel {
             }
 
             /**
-             * RiskyResourceCount.
+             * <p>The number of resources with risks.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder riskyResourceCount(Long riskyResourceCount) {
                 this.riskyResourceCount = riskyResourceCount;
@@ -501,7 +540,10 @@ public class DescribeProductsResponseBody extends TeaModel {
             }
 
             /**
-             * TotalResourceCount.
+             * <p>The total number of resources.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder totalResourceCount(Long totalResourceCount) {
                 this.totalResourceCount = totalResourceCount;
@@ -509,7 +551,10 @@ public class DescribeProductsResponseBody extends TeaModel {
             }
 
             /**
-             * WaitForCheckResourceCount.
+             * <p>The number of resources pending check.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder waitForCheckResourceCount(Long waitForCheckResourceCount) {
                 this.waitForCheckResourceCount = waitForCheckResourceCount;
@@ -602,7 +647,7 @@ public class DescribeProductsResponseBody extends TeaModel {
             } 
 
             /**
-             * Content.
+             * <p>The collection of records returned in this request.</p>
              */
             public Builder content(java.util.List<Content> content) {
                 this.content = content;
@@ -610,7 +655,10 @@ public class DescribeProductsResponseBody extends TeaModel {
             }
 
             /**
-             * MaxResults.
+             * <p>The maximum number of records returned in this request.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
              */
             public Builder maxResults(Integer maxResults) {
                 this.maxResults = maxResults;
@@ -618,7 +666,10 @@ public class DescribeProductsResponseBody extends TeaModel {
             }
 
             /**
-             * NextToken.
+             * <p>The token that marks the position from which the current call starts reading. An empty value indicates that all data has been read.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>b4fd3cffcacafd65e3818a0b9b2ff9a2</p>
              */
             public Builder nextToken(String nextToken) {
                 this.nextToken = nextToken;
@@ -626,7 +677,10 @@ public class DescribeProductsResponseBody extends TeaModel {
             }
 
             /**
-             * TotalCount.
+             * <p>The total number of records that match the request conditions. This parameter is optional and may not be returned by default.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>50</p>
              */
             public Builder totalCount(Long totalCount) {
                 this.totalCount = totalCount;

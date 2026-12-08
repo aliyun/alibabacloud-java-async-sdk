@@ -67,7 +67,7 @@ public class ListResourceCategoriesResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class ListResourceCategoriesResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AE43C4CB-8074-5EBD-9806-8CA6D12800B1</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -141,7 +144,10 @@ public class ListResourceCategoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Count.
+             * <p>The resource count for each resource type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder count(Long count) {
                 this.count = count;
@@ -149,7 +155,10 @@ public class ListResourceCategoriesResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceType.
+             * <p>The resource type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ACS::ECS::Instance</p>
              */
             public Builder resourceType(String resourceType) {
                 this.resourceType = resourceType;
@@ -281,7 +290,10 @@ public class ListResourceCategoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * ProductType.
+             * <p>The applicable product type. If empty, all products are matched.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ecs</p>
              */
             public Builder productType(String productType) {
                 this.productType = productType;
@@ -289,7 +301,10 @@ public class ListResourceCategoriesResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceCategoryId.
+             * <p>The resource category ID, which is globally unique.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>rc-123***7890</p>
              */
             public Builder resourceCategoryId(String resourceCategoryId) {
                 this.resourceCategoryId = resourceCategoryId;
@@ -297,7 +312,10 @@ public class ListResourceCategoriesResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceCategoryName.
+             * <p>The resource name, which is unique within the namespace.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>My***ResourceCategory</p>
              */
             public Builder resourceCategoryName(String resourceCategoryName) {
                 this.resourceCategoryName = resourceCategoryName;
@@ -305,7 +323,14 @@ public class ListResourceCategoriesResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceCategoryType.
+             * <p>The resource category type. Valid values:</p>
+             * <ul>
+             * <li>DEFAULT: a default group that is created by the system and cannot be deleted.</li>
+             * <li>CUSTOM: a custom group that can be deleted.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>CUSTOM</p>
              */
             public Builder resourceCategoryType(String resourceCategoryType) {
                 this.resourceCategoryType = resourceCategoryType;
@@ -313,7 +338,7 @@ public class ListResourceCategoriesResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceCount.
+             * <p>The resource count for each resource type.</p>
              */
             public Builder resourceCount(java.util.List<ResourceCount> resourceCount) {
                 this.resourceCount = resourceCount;
@@ -321,7 +346,10 @@ public class ListResourceCategoriesResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceMatcher.
+             * <p>The resource matcher. If empty, no resources are matched.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;type&quot;:&quot;BOOL&quot;,&quot;operator&quot;:&quot;AND&quot;,&quot;values&quot;:[{&quot;type&quot;:&quot;TAG&quot;,&quot;key&quot;:&quot;createdBy&quot;,&quot;operator&quot;:&quot;EQUAL&quot;,&quot;values&quot;:[&quot;me&quot;]}]}</p>
              */
             public Builder resourceMatcher(String resourceMatcher) {
                 this.resourceMatcher = resourceMatcher;
@@ -329,7 +357,10 @@ public class ListResourceCategoriesResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceType.
+             * <p>The applicable resource type. If empty, all resources are matched.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ACS::ECS::Instance</p>
              */
             public Builder resourceType(String resourceType) {
                 this.resourceType = resourceType;
@@ -422,7 +453,7 @@ public class ListResourceCategoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Content.
+             * <p>The collection of records returned in this request.</p>
              */
             public Builder content(java.util.List<Content> content) {
                 this.content = content;
@@ -430,7 +461,10 @@ public class ListResourceCategoriesResponseBody extends TeaModel {
             }
 
             /**
-             * MaxResults.
+             * <p>The maximum number of records to return in this request.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
              */
             public Builder maxResults(Integer maxResults) {
                 this.maxResults = maxResults;
@@ -438,7 +472,10 @@ public class ListResourceCategoriesResponseBody extends TeaModel {
             }
 
             /**
-             * NextToken.
+             * <p>The position to which the current call has read. An empty value indicates that all data has been read.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>eKDyCM0zFQ5op7jVMWmNNA==</p>
              */
             public Builder nextToken(String nextToken) {
                 this.nextToken = nextToken;
@@ -446,7 +483,10 @@ public class ListResourceCategoriesResponseBody extends TeaModel {
             }
 
             /**
-             * TotalCount.
+             * <p>The total number of records that match the request criteria. This parameter is optional and may not be returned by default.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
              */
             public Builder totalCount(Long totalCount) {
                 this.totalCount = totalCount;

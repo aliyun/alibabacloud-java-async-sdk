@@ -73,7 +73,7 @@ public class UpdateCrossAccountsRequest extends Request {
         } 
 
         /**
-         * CreateTargets.
+         * <p>The cross-account management relationships to add.</p>
          */
         public Builder createTargets(java.util.List<CreateTargets> createTargets) {
             String createTargetsShrink = shrink(createTargets, "CreateTargets", "json");
@@ -83,7 +83,7 @@ public class UpdateCrossAccountsRequest extends Request {
         }
 
         /**
-         * DeleteTargets.
+         * <p>The cross-account management relationships to remove.</p>
          */
         public Builder deleteTargets(java.util.List<DeleteTargets> deleteTargets) {
             String deleteTargetsShrink = shrink(deleteTargets, "DeleteTargets", "json");
@@ -154,6 +154,7 @@ public class UpdateCrossAccountsRequest extends Request {
             } 
 
             /**
+             * <p>The ID of the cross-account management target.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -165,6 +166,7 @@ public class UpdateCrossAccountsRequest extends Request {
             }
 
             /**
+             * <p>The type of the cross-account management target.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -237,6 +239,7 @@ public class UpdateCrossAccountsRequest extends Request {
             } 
 
             /**
+             * <p>The ID of the cross-account management target.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -248,6 +251,7 @@ public class UpdateCrossAccountsRequest extends Request {
             }
 
             /**
+             * <p>The type of the cross-account management target.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

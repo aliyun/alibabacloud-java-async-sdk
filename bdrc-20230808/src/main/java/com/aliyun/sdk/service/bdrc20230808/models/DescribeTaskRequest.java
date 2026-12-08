@@ -60,6 +60,7 @@ public class DescribeTaskRequest extends Request {
         } 
 
         /**
+         * <p>The task ID. You can call DescribeTasks to obtain the task ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

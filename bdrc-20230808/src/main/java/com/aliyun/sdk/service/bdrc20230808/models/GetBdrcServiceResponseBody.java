@@ -67,7 +67,7 @@ public class GetBdrcServiceResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The data returned when the call is successful.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class GetBdrcServiceResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5748C531-80B1-5C31-8421-63A1830B9E48</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -167,7 +170,10 @@ public class GetBdrcServiceResponseBody extends TeaModel {
             } 
 
             /**
-             * OpenTime.
+             * <p>The time when the service was activated. This value is a UNIX timestamp in seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1726169608</p>
              */
             public Builder openTime(Long openTime) {
                 this.openTime = openTime;
@@ -175,7 +181,10 @@ public class GetBdrcServiceResponseBody extends TeaModel {
             }
 
             /**
-             * ProtectionScoreUpdatedTime.
+             * <p>The time when the data protection score was last updated. This value is a UNIX timestamp in seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1726169608</p>
              */
             public Builder protectionScoreUpdatedTime(Long protectionScoreUpdatedTime) {
                 this.protectionScoreUpdatedTime = protectionScoreUpdatedTime;
@@ -183,7 +192,10 @@ public class GetBdrcServiceResponseBody extends TeaModel {
             }
 
             /**
-             * ServiceInitializeStatus.
+             * <p>The service initialization status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SUCCESS</p>
              */
             public Builder serviceInitializeStatus(String serviceInitializeStatus) {
                 this.serviceInitializeStatus = serviceInitializeStatus;
@@ -191,7 +203,10 @@ public class GetBdrcServiceResponseBody extends TeaModel {
             }
 
             /**
-             * ServiceStatus.
+             * <p>The service enabling status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>OPENED</p>
              */
             public Builder serviceStatus(String serviceStatus) {
                 this.serviceStatus = serviceStatus;

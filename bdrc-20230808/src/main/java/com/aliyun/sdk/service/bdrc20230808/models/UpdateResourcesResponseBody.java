@@ -67,7 +67,7 @@ public class UpdateResourcesResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class UpdateResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5B2F09BF-CEBD-5A7E-AC01-E7F86169A5E5</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -128,7 +131,10 @@ public class UpdateResourcesResponseBody extends TeaModel {
             } 
 
             /**
-             * TaskId.
+             * <p>The unique identifier of the asynchronous task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>t-bp1ewftyzmeg3bl4dtd2</p>
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;

@@ -60,6 +60,7 @@ public class GetProtectionPolicyRequest extends Request {
         } 
 
         /**
+         * <p>The protection policy ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

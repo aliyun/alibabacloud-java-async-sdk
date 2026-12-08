@@ -60,6 +60,7 @@ public class DisableCheckResourceRequest extends Request {
         } 
 
         /**
+         * <p>The unique identifier of the resource.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

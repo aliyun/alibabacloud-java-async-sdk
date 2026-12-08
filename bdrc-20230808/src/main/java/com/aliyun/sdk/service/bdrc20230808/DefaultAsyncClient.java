@@ -3,6 +3,7 @@ package com.aliyun.sdk.service.bdrc20230808;
 
 import com.aliyun.core.http.*;
 import com.aliyun.sdk.service.bdrc20230808.models.*;
+import darabonba.core.sse.SSEHttpResponseHandler;
 import darabonba.core.utils.*;
 import com.aliyun.sdk.gateway.pop.*;
 import darabonba.core.*;
@@ -30,17 +31,31 @@ public final class DefaultAsyncClient implements AsyncClient {
         this.product = "BDRC";
         this.version = "2023-08-08";
         this.endpointRule = "regional";
-        this.endpointMap = CommonUtil.buildMap(
-            new TeaPair("cn-shanghai-finance-1", "bdrc.cn-shanghai-finance-1.aliyuncs.com"),
-            new TeaPair("cn-shanghai", "bdrc.cn-shanghai.aliyuncs.com"),
-            new TeaPair("ap-southeast-1", "bdrc.ap-southeast-1.aliyuncs.com")
-        );
+        this.endpointMap = new java.util.HashMap<>();
         this.REQUEST = TeaRequest.create().setProduct(product).setEndpointRule(endpointRule).setEndpointMap(endpointMap).setVersion(version);
     }
 
     @Override
     public void close() {
         this.handler.close();
+    }
+
+    /**
+     * @param request the request parameters of ArchiveAgentSession  ArchiveAgentSessionRequest
+     * @return ArchiveAgentSessionResponse
+     */
+    @Override
+    public CompletableFuture<ArchiveAgentSessionResponse> archiveAgentSession(ArchiveAgentSessionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ArchiveAgentSession").setMethod(HttpMethod.POST).setPathRegex("/api/v1/agent/sessions/{SessionId}/archive").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ArchiveAgentSessionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ArchiveAgentSessionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
     }
 
     /**
@@ -80,6 +95,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of CreateAgentSession  CreateAgentSessionRequest
+     * @return CreateAgentSessionResponse
+     */
+    @Override
+    public CompletableFuture<CreateAgentSessionResponse> createAgentSession(CreateAgentSessionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateAgentSession").setMethod(HttpMethod.POST).setPathRegex("/api/v1/agent/sessions").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateAgentSessionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateAgentSessionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of CreateProtectionPolicy  CreateProtectionPolicyRequest
      * @return CreateProtectionPolicyResponse
      */
@@ -110,6 +143,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<CreateResourceCategoryResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of DeleteAgentSession  DeleteAgentSessionRequest
+     * @return DeleteAgentSessionResponse
+     */
+    @Override
+    public CompletableFuture<DeleteAgentSessionResponse> deleteAgentSession(DeleteAgentSessionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteAgentSession").setMethod(HttpMethod.DELETE).setPathRegex("/api/v1/agent/sessions/{SessionId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteAgentSessionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteAgentSessionResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -206,6 +257,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>BDRC is a centralized service. This operation is used for features that are related to specific regions.</p>
+     * 
      * @param request the request parameters of DescribeRegions  DescribeRegionsRequest
      * @return DescribeRegionsResponse
      */
@@ -404,6 +458,60 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of GenerateAgentFileDownloadLink  GenerateAgentFileDownloadLinkRequest
+     * @return GenerateAgentFileDownloadLinkResponse
+     */
+    @Override
+    public CompletableFuture<GenerateAgentFileDownloadLinkResponse> generateAgentFileDownloadLink(GenerateAgentFileDownloadLinkRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GenerateAgentFileDownloadLink").setMethod(HttpMethod.POST).setPathRegex("/api/v1/agent/files/{FileId}/generate-download-link").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GenerateAgentFileDownloadLinkResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GenerateAgentFileDownloadLinkResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetAgentSession  GetAgentSessionRequest
+     * @return GetAgentSessionResponse
+     */
+    @Override
+    public CompletableFuture<GetAgentSessionResponse> getAgentSession(GetAgentSessionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetAgentSession").setMethod(HttpMethod.GET).setPathRegex("/api/v1/agent/sessions/{SessionId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAgentSessionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAgentSessionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetBdrcAgentService  GetBdrcAgentServiceRequest
+     * @return GetBdrcAgentServiceResponse
+     */
+    @Override
+    public CompletableFuture<GetBdrcAgentServiceResponse> getBdrcAgentService(GetBdrcAgentServiceRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetBdrcAgentService").setMethod(HttpMethod.GET).setPathRegex("/api/v1/agent/service").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetBdrcAgentServiceResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetBdrcAgentServiceResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of GetBdrcService  GetBdrcServiceRequest
      * @return GetBdrcServiceResponse
      */
@@ -470,6 +578,78 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GetResourceCategoryResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of InterruptAgentSession  InterruptAgentSessionRequest
+     * @return InterruptAgentSessionResponse
+     */
+    @Override
+    public CompletableFuture<InterruptAgentSessionResponse> interruptAgentSession(InterruptAgentSessionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("InterruptAgentSession").setMethod(HttpMethod.POST).setPathRegex("/api/v1/agent/sessions/{SessionId}/interrupt").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(InterruptAgentSessionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<InterruptAgentSessionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListAgentEvents  ListAgentEventsRequest
+     * @return ListAgentEventsResponse
+     */
+    @Override
+    public CompletableFuture<ListAgentEventsResponse> listAgentEvents(ListAgentEventsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListAgentEvents").setMethod(HttpMethod.GET).setPathRegex("/api/v1/agent/sessions/{SessionId}/events").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListAgentEventsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListAgentEventsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListAgentSessions  ListAgentSessionsRequest
+     * @return ListAgentSessionsResponse
+     */
+    @Override
+    public CompletableFuture<ListAgentSessionsResponse> listAgentSessions(ListAgentSessionsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListAgentSessions").setMethod(HttpMethod.GET).setPathRegex("/api/v1/agent/sessions").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListAgentSessionsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListAgentSessionsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListAgentSkills  ListAgentSkillsRequest
+     * @return ListAgentSkillsResponse
+     */
+    @Override
+    public CompletableFuture<ListAgentSkillsResponse> listAgentSkills(ListAgentSkillsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListAgentSkills").setMethod(HttpMethod.GET).setPathRegex("/api/v1/agent/skills").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListAgentSkillsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListAgentSkillsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -566,6 +746,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of OpenBdrcAgentService  OpenBdrcAgentServiceRequest
+     * @return OpenBdrcAgentServiceResponse
+     */
+    @Override
+    public CompletableFuture<OpenBdrcAgentServiceResponse> openBdrcAgentService(OpenBdrcAgentServiceRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("OpenBdrcAgentService").setMethod(HttpMethod.POST).setPathRegex("/api/v1/agent/service/open").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(OpenBdrcAgentServiceResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<OpenBdrcAgentServiceResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of OpenBdrcService  OpenBdrcServiceRequest
      * @return OpenBdrcServiceResponse
      */
@@ -596,6 +794,103 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<PrecheckResourceCountResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of SendAgentMessage  SendAgentMessageRequest
+     * @return SendAgentMessageResponse
+     */
+    @Override
+    public CompletableFuture<SendAgentMessageResponse> sendAgentMessage(SendAgentMessageRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("SendAgentMessage").setMethod(HttpMethod.POST).setPathRegex("/api/v1/agent/sessions/{SessionId}/send-message").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SendAgentMessageResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<SendAgentMessageResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of StreamAgentEvents  StreamAgentEventsRequest
+     * @return StreamAgentEventsResponse
+     */
+    @Override
+    public CompletableFuture<StreamAgentEventsResponse> streamAgentEvents(StreamAgentEventsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("StreamAgentEvents").setMethod(HttpMethod.GET).setPathRegex("/api/v1/agent/sessions/{SessionId}/events/stream").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(StreamAgentEventsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<StreamAgentEventsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    @Override
+    public <ReturnT> CompletableFuture<ReturnT> streamAgentEventsWithAsyncResponseHandler(StreamAgentEventsRequest request, AsyncResponseHandler<StreamAgentEventsResponse, ReturnT> responseHandler) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("StreamAgentEvents").setMethod(HttpMethod.GET).setPathRegex("/api/v1/agent/sessions/{SessionId}/events/stream").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withResponseHandler(responseHandler).withOutput(StreamAgentEventsResponse.create());
+            return this.handler.execute(params)
+                    .thenCompose((output) -> CompletableFuture.completedFuture(responseHandler.transform((StreamAgentEventsResponse)output)));
+        } catch (Exception e) {
+            CompletableFuture<ReturnT> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    @Override
+    public ResponseIterable<StreamAgentEventsResponseBody> streamAgentEventsWithResponseIterable(StreamAgentEventsRequest request) {
+        this.handler.validateRequestModel(request);
+        TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.SSE).setAction("StreamAgentEvents").setMethod(HttpMethod.GET).setPathRegex("/api/v1/agent/sessions/{SessionId}/events/stream").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+        StreamAgentEventsResponseBodyIterator iterator = StreamAgentEventsResponseBodyIterator.create();
+        ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withHttpResponseHandler(new SSEHttpResponseHandler(iterator));
+        this.handler.execute(params);
+        return new ResponseIterable<>(iterator);
+    }
+
+    /**
+     * @param request the request parameters of SubmitAgentToolResult  SubmitAgentToolResultRequest
+     * @return SubmitAgentToolResultResponse
+     */
+    @Override
+    public CompletableFuture<SubmitAgentToolResultResponse> submitAgentToolResult(SubmitAgentToolResultRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("SubmitAgentToolResult").setMethod(HttpMethod.POST).setPathRegex("/api/v1/agent/sessions/{SessionId}/submit-tool-result").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SubmitAgentToolResultResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<SubmitAgentToolResultResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UpdateAgentSession  UpdateAgentSessionRequest
+     * @return UpdateAgentSessionResponse
+     */
+    @Override
+    public CompletableFuture<UpdateAgentSessionResponse> updateAgentSession(UpdateAgentSessionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateAgentSession").setMethod(HttpMethod.PATCH).setPathRegex("/api/v1/agent/sessions/{SessionId}").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateAgentSessionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateAgentSessionResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

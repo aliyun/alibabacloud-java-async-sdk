@@ -87,7 +87,10 @@ public class DescribeTopRiskyResourcesRequest extends Request {
         } 
 
         /**
-         * ResourceCategoryId.
+         * <p>The resource category ID. Filters the computation results by the specified resource category. If this parameter is not specified, no filtering is applied. You can specify multiple resource category IDs separated by commas (,).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rc-000***123</p>
          */
         public Builder resourceCategoryId(String resourceCategoryId) {
             this.putQueryParameter("ResourceCategoryId", resourceCategoryId);
@@ -96,7 +99,7 @@ public class DescribeTopRiskyResourcesRequest extends Request {
         }
 
         /**
-         * ResourceOwnerIds.
+         * <p>The list of resource owner IDs, used in cross-account unified management. Filters the computation results by the specified accounts. If this parameter is not specified, data of the current logon account is returned.</p>
          */
         public Builder resourceOwnerIds(java.util.List<Long> resourceOwnerIds) {
             String resourceOwnerIdsShrink = shrink(resourceOwnerIds, "ResourceOwnerIds", "json");
@@ -106,7 +109,10 @@ public class DescribeTopRiskyResourcesRequest extends Request {
         }
 
         /**
-         * ResourceType.
+         * <p>The resource type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ACS::ECS::Instance</p>
          */
         public Builder resourceType(String resourceType) {
             this.putQueryParameter("ResourceType", resourceType);

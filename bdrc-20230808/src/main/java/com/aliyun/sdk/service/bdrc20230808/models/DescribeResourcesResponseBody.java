@@ -67,7 +67,7 @@ public class DescribeResourcesResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>700683DE-0154-56D4-8D76-3B7A2C2C7DF9</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -427,7 +430,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             } 
 
             /**
-             * ArchiveDataSize.
+             * <p>The data volume of the Archive storage type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder archiveDataSize(Long archiveDataSize) {
                 this.archiveDataSize = archiveDataSize;
@@ -435,7 +441,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * CheckFailedCount.
+             * <p>The number of failed check items.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder checkFailedCount(Long checkFailedCount) {
                 this.checkFailedCount = checkFailedCount;
@@ -443,7 +452,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * ColdArchiveDataSize.
+             * <p>The data volume of the Cold Archive storage type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder coldArchiveDataSize(Long coldArchiveDataSize) {
                 this.coldArchiveDataSize = coldArchiveDataSize;
@@ -451,7 +463,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * CreateTime.
+             * <p>The creation time of the resource. This value is a UNIX timestamp in seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1697798340</p>
              */
             public Builder createTime(Long createTime) {
                 this.createTime = createTime;
@@ -459,7 +474,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * DataRedundancyType.
+             * <p>The data redundancy type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>LRS</p>
              */
             public Builder dataRedundancyType(String dataRedundancyType) {
                 this.dataRedundancyType = dataRedundancyType;
@@ -467,7 +485,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * EnableCheck.
+             * <p>Indicates whether data protection score assessment is enabled.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder enableCheck(Boolean enableCheck) {
                 this.enableCheck = enableCheck;
@@ -475,7 +496,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * IaDataSize.
+             * <p>The data volume of the Infrequent Access storage type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder iaDataSize(Long iaDataSize) {
                 this.iaDataSize = iaDataSize;
@@ -483,7 +507,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * ProductType.
+             * <p>The cloud product type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ecs</p>
              */
             public Builder productType(String productType) {
                 this.productType = productType;
@@ -491,7 +518,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * ProtectionScore.
+             * <p>The resource protection score.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder protectionScore(Integer protectionScore) {
                 this.protectionScore = protectionScore;
@@ -499,7 +529,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * ProtectionScoreUpdatedTime.
+             * <p>The time when the protection score was last updated. This value is a UNIX timestamp in seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder protectionScoreUpdatedTime(Long protectionScoreUpdatedTime) {
                 this.protectionScoreUpdatedTime = protectionScoreUpdatedTime;
@@ -507,7 +540,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * RegionId.
+             * <p>The region.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou</p>
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
@@ -515,7 +551,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceArn.
+             * <p>The resource ARN (globally unique).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>acs:ecs:cn-hangzhou:xxxxxxxx:instance/xxxxx</p>
              */
             public Builder resourceArn(String resourceArn) {
                 this.resourceArn = resourceArn;
@@ -523,7 +562,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceId.
+             * <p>The unique identifier of the resource.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>i-xxxxxxxx</p>
              */
             public Builder resourceId(String resourceId) {
                 this.resourceId = resourceId;
@@ -531,7 +573,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceName.
+             * <p>The resource name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test server</p>
              */
             public Builder resourceName(String resourceName) {
                 this.resourceName = resourceName;
@@ -539,7 +584,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceOwnerId.
+             * <p>The resource owner ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123***7890</p>
              */
             public Builder resourceOwnerId(Long resourceOwnerId) {
                 this.resourceOwnerId = resourceOwnerId;
@@ -547,7 +595,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceType.
+             * <p>The resource type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ACS::ECS::Instance</p>
              */
             public Builder resourceType(String resourceType) {
                 this.resourceType = resourceType;
@@ -555,7 +606,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * RiskCount.
+             * <p>The number of check items with risks.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder riskCount(Long riskCount) {
                 this.riskCount = riskCount;
@@ -563,7 +617,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * StandardDataSize.
+             * <p>The data volume of the Standard storage type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder standardDataSize(Long standardDataSize) {
                 this.standardDataSize = standardDataSize;
@@ -571,7 +628,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The resource status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Running</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -579,7 +639,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * StorageClass.
+             * <p>The data storage class.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>STANDARD</p>
              */
             public Builder storageClass(String storageClass) {
                 this.storageClass = storageClass;
@@ -587,7 +650,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * TotalDataSize.
+             * <p>The total data volume.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder totalDataSize(Long totalDataSize) {
                 this.totalDataSize = totalDataSize;
@@ -595,7 +661,7 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>vSwitch ID</p>
+             * <p>The ID of the vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-xxxxxxxx</p>
@@ -606,7 +672,7 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>vpc ID</p>
+             * <p>The ID of the VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-xxxxxxxx</p>
@@ -617,7 +683,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * ZoneId.
+             * <p>The zone.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou-i</p>
              */
             public Builder zoneId(String zoneId) {
                 this.zoneId = zoneId;
@@ -710,7 +779,7 @@ public class DescribeResourcesResponseBody extends TeaModel {
             } 
 
             /**
-             * Content.
+             * <p>The collection of records returned in this request.</p>
              */
             public Builder content(java.util.List<Content> content) {
                 this.content = content;
@@ -718,7 +787,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * MaxResults.
+             * <p>The maximum number of records returned in this request.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder maxResults(Integer maxResults) {
                 this.maxResults = maxResults;
@@ -726,7 +798,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * NextToken.
+             * <p>The position from which the current call starts reading. An empty value indicates that all data has been read.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>fb836242f4225fa0f0e0257362dfc6dd</p>
              */
             public Builder nextToken(String nextToken) {
                 this.nextToken = nextToken;
@@ -734,7 +809,10 @@ public class DescribeResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * TotalCount.
+             * <p>The total number of records that match the request conditions. This parameter is optional and may not be returned by default.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>149</p>
              */
             public Builder totalCount(Long totalCount) {
                 this.totalCount = totalCount;

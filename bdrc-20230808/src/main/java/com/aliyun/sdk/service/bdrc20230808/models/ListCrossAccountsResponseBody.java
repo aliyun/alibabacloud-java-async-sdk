@@ -67,7 +67,7 @@ public class ListCrossAccountsResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class ListCrossAccountsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5B2F09BF-CEBD-5A7E-AC01-E7F86169A5E5</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -180,7 +183,10 @@ public class ListCrossAccountsResponseBody extends TeaModel {
             } 
 
             /**
-             * CreatedTime.
+             * <p>The creation time. The value is a UNIX timestamp in seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1773738311</p>
              */
             public Builder createdTime(Long createdTime) {
                 this.createdTime = createdTime;
@@ -188,7 +194,10 @@ public class ListCrossAccountsResponseBody extends TeaModel {
             }
 
             /**
-             * ManagementMode.
+             * <p>The management mode.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MANUAL</p>
              */
             public Builder managementMode(String managementMode) {
                 this.managementMode = managementMode;
@@ -196,7 +205,10 @@ public class ListCrossAccountsResponseBody extends TeaModel {
             }
 
             /**
-             * ParentTargetId.
+             * <p>The ID of the parent target that triggers the automatic management of the current target. This parameter takes effect only when ManagementMode is set to AUTO.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>r-***</p>
              */
             public Builder parentTargetId(String parentTargetId) {
                 this.parentTargetId = parentTargetId;
@@ -204,7 +216,10 @@ public class ListCrossAccountsResponseBody extends TeaModel {
             }
 
             /**
-             * TargetId.
+             * <p>The ID of the cross-account management target.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123***7890</p>
              */
             public Builder targetId(String targetId) {
                 this.targetId = targetId;
@@ -212,7 +227,10 @@ public class ListCrossAccountsResponseBody extends TeaModel {
             }
 
             /**
-             * TargetType.
+             * <p>The type of the cross-account management target.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ACCOUNT</p>
              */
             public Builder targetType(String targetType) {
                 this.targetType = targetType;
@@ -305,7 +323,7 @@ public class ListCrossAccountsResponseBody extends TeaModel {
             } 
 
             /**
-             * Content.
+             * <p>The response content.</p>
              */
             public Builder content(java.util.List<Content> content) {
                 this.content = content;
@@ -313,7 +331,10 @@ public class ListCrossAccountsResponseBody extends TeaModel {
             }
 
             /**
-             * MaxResults.
+             * <p>The maximum number of results requested.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
              */
             public Builder maxResults(Integer maxResults) {
                 this.maxResults = maxResults;
@@ -321,7 +342,10 @@ public class ListCrossAccountsResponseBody extends TeaModel {
             }
 
             /**
-             * NextToken.
+             * <p>The pagination token.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>eKDyCM0zFQ5op7jVMWmNNA==</p>
              */
             public Builder nextToken(String nextToken) {
                 this.nextToken = nextToken;
@@ -329,7 +353,10 @@ public class ListCrossAccountsResponseBody extends TeaModel {
             }
 
             /**
-             * TotalCount.
+             * <p>The total number of results.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder totalCount(Long totalCount) {
                 this.totalCount = totalCount;

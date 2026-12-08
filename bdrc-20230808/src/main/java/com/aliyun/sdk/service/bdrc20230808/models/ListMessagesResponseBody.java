@@ -67,7 +67,7 @@ public class ListMessagesResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class ListMessagesResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5748C531-80B1-5C31-8421-63A1830B9E48</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -219,7 +222,10 @@ public class ListMessagesResponseBody extends TeaModel {
             } 
 
             /**
-             * MessageId.
+             * <p>The message ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>zgrjap8j-us04-owef-fpmo-kdpr80pbss0k</p>
              */
             public Builder messageId(String messageId) {
                 this.messageId = messageId;
@@ -227,7 +233,10 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * MessageLevel.
+             * <p>The message level.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>WARNING</p>
              */
             public Builder messageLevel(String messageLevel) {
                 this.messageLevel = messageLevel;
@@ -235,7 +244,10 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * MessageName.
+             * <p>The message name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MyMessage</p>
              */
             public Builder messageName(String messageName) {
                 this.messageName = messageName;
@@ -243,7 +255,10 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * MessageSourceId.
+             * <p>The message source ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>p-123***7890</p>
              */
             public Builder messageSourceId(String messageSourceId) {
                 this.messageSourceId = messageSourceId;
@@ -251,7 +266,10 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * MessageSourceRegionId.
+             * <p>The region ID of the message source.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou</p>
              */
             public Builder messageSourceRegionId(String messageSourceRegionId) {
                 this.messageSourceRegionId = messageSourceRegionId;
@@ -259,7 +277,10 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * MessageSourceType.
+             * <p>The message source type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PROTECTION_POLICY</p>
              */
             public Builder messageSourceType(String messageSourceType) {
                 this.messageSourceType = messageSourceType;
@@ -267,7 +288,10 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * MessageTime.
+             * <p>The message time. UNIX timestamp. Unit: seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1740019609</p>
              */
             public Builder messageTime(Long messageTime) {
                 this.messageTime = messageTime;
@@ -275,7 +299,10 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * MessageType.
+             * <p>The message type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SUB_PROTECTION_POLICY_MODIFIED</p>
              */
             public Builder messageType(String messageType) {
                 this.messageType = messageType;
@@ -368,7 +395,7 @@ public class ListMessagesResponseBody extends TeaModel {
             } 
 
             /**
-             * Content.
+             * <p>The response content.</p>
              */
             public Builder content(java.util.List<Content> content) {
                 this.content = content;
@@ -376,7 +403,10 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * MaxResults.
+             * <p>The maximum number of results requested.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
              */
             public Builder maxResults(Integer maxResults) {
                 this.maxResults = maxResults;
@@ -384,7 +414,10 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * NextToken.
+             * <p>The pagination token.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>eKDyCM0zFQ5op7jVMWmNNA==</p>
              */
             public Builder nextToken(String nextToken) {
                 this.nextToken = nextToken;
@@ -392,7 +425,10 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * TotalCount.
+             * <p>The total number of results.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>42</p>
              */
             public Builder totalCount(Long totalCount) {
                 this.totalCount = totalCount;

@@ -130,7 +130,10 @@ public class ListCrossAccountsRequest extends Request {
         } 
 
         /**
-         * CrossAccountOwnerId.
+         * <p>The owner of the cross-account management relationship.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123***7890</p>
          */
         public Builder crossAccountOwnerId(Long crossAccountOwnerId) {
             this.putQueryParameter("CrossAccountOwnerId", crossAccountOwnerId);
@@ -139,7 +142,10 @@ public class ListCrossAccountsRequest extends Request {
         }
 
         /**
-         * ManagementMode.
+         * <p>The cross-account management mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>MANUAL</p>
          */
         public Builder managementMode(String managementMode) {
             this.putQueryParameter("ManagementMode", managementMode);
@@ -148,7 +154,10 @@ public class ListCrossAccountsRequest extends Request {
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of results to return.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -157,7 +166,10 @@ public class ListCrossAccountsRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The pagination token.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cae**********699</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -166,7 +178,10 @@ public class ListCrossAccountsRequest extends Request {
         }
 
         /**
-         * TargetId.
+         * <p>The ID of the cross-account management target.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123***7890</p>
          */
         public Builder targetId(String targetId) {
             this.putQueryParameter("TargetId", targetId);
@@ -175,7 +190,10 @@ public class ListCrossAccountsRequest extends Request {
         }
 
         /**
-         * TargetType.
+         * <p>The type of the cross-account management target.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ACCOUNT</p>
          */
         public Builder targetType(String targetType) {
             this.putQueryParameter("TargetType", targetType);

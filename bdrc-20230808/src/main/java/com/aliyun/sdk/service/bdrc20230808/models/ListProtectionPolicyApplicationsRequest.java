@@ -145,10 +145,11 @@ public class ListProtectionPolicyApplicationsRequest extends Request {
         } 
 
         /**
+         * <p>The ID of the protection policy.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>p-123***7890</p>
+         * <p>p-123****890</p>
          */
         public Builder protectionPolicyId(String protectionPolicyId) {
             this.putPathParameter("ProtectionPolicyId", protectionPolicyId);
@@ -157,7 +158,10 @@ public class ListProtectionPolicyApplicationsRequest extends Request {
         }
 
         /**
-         * ApplyStatus.
+         * <p>The application status. Valid values:</p>
+         * 
+         * <strong>example:</strong>
+         * <p>FAILED</p>
          */
         public Builder applyStatus(String applyStatus) {
             this.putQueryParameter("ApplyStatus", applyStatus);
@@ -166,7 +170,10 @@ public class ListProtectionPolicyApplicationsRequest extends Request {
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of records to return in this request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -175,7 +182,10 @@ public class ListProtectionPolicyApplicationsRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The pagination token. If there is a next page, this field has a return value. If this parameter returns data, there is a next page. You can use the returned NextToken as a request parameter to retrieve the next page of data until the return value is Null, which indicates that all data has been retrieved.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cae**********699</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -184,7 +194,10 @@ public class ListProtectionPolicyApplicationsRequest extends Request {
         }
 
         /**
-         * ResourceType.
+         * <p>The resource type. Valid values:</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ACS::ECS::Instance</p>
          */
         public Builder resourceType(String resourceType) {
             this.putQueryParameter("ResourceType", resourceType);
@@ -193,7 +206,10 @@ public class ListProtectionPolicyApplicationsRequest extends Request {
         }
 
         /**
-         * SubProtectionPolicyType.
+         * <p>The type of the sub-protection policy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ECS_AUTO_SNAPSHOT_POLICY</p>
          */
         public Builder subProtectionPolicyType(String subProtectionPolicyType) {
             this.putQueryParameter("SubProtectionPolicyType", subProtectionPolicyType);
@@ -202,6 +218,7 @@ public class ListProtectionPolicyApplicationsRequest extends Request {
         }
 
         /**
+         * <p>The task ID. You can call DescribeTasks to query the task ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

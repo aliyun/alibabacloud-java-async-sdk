@@ -102,7 +102,10 @@ public class DescribeTasksRequest extends Request {
         } 
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries to return. Valid values: 10 to 500. Default value: If this parameter is not specified or is set to a value less than 10, the default value is 10. If the value is greater than 500, the default value is 500.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -111,7 +114,10 @@ public class DescribeTasksRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The pagination token. Set this parameter to the value of NextToken that is returned from the previous API call. For more information about how to view the returned data, see the operation description above.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cae**********699</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -120,7 +126,10 @@ public class DescribeTasksRequest extends Request {
         }
 
         /**
-         * TaskStatus.
+         * <p>The task status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>RUNNING</p>
          */
         public Builder taskStatus(String taskStatus) {
             this.putQueryParameter("TaskStatus", taskStatus);
@@ -129,7 +138,10 @@ public class DescribeTasksRequest extends Request {
         }
 
         /**
-         * TaskType.
+         * <p>The task type. You can specify multiple task types separated by commas (,).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>UPDATE_RESOURCES</p>
          */
         public Builder taskType(String taskType) {
             this.putQueryParameter("TaskType", taskType);

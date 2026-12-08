@@ -67,7 +67,7 @@ public class GetMessageResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class GetMessageResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>8724BC18-904D-5A0D-BFF4-F0554F0037E7</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -232,7 +235,10 @@ public class GetMessageResponseBody extends TeaModel {
             } 
 
             /**
-             * MessageContent.
+             * <p>The message content.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{********}</p>
              */
             public Builder messageContent(String messageContent) {
                 this.messageContent = messageContent;
@@ -240,7 +246,10 @@ public class GetMessageResponseBody extends TeaModel {
             }
 
             /**
-             * MessageId.
+             * <p>The message ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>m-123***7890</p>
              */
             public Builder messageId(String messageId) {
                 this.messageId = messageId;
@@ -248,7 +257,10 @@ public class GetMessageResponseBody extends TeaModel {
             }
 
             /**
-             * MessageLevel.
+             * <p>The message level.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>WARNING</p>
              */
             public Builder messageLevel(String messageLevel) {
                 this.messageLevel = messageLevel;
@@ -256,7 +268,10 @@ public class GetMessageResponseBody extends TeaModel {
             }
 
             /**
-             * MessageName.
+             * <p>The message name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MyMessage</p>
              */
             public Builder messageName(String messageName) {
                 this.messageName = messageName;
@@ -264,7 +279,10 @@ public class GetMessageResponseBody extends TeaModel {
             }
 
             /**
-             * MessageSourceId.
+             * <p>The message source ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>p-123***7890</p>
              */
             public Builder messageSourceId(String messageSourceId) {
                 this.messageSourceId = messageSourceId;
@@ -272,7 +290,10 @@ public class GetMessageResponseBody extends TeaModel {
             }
 
             /**
-             * MessageSourceRegionId.
+             * <p>The message source region ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou</p>
              */
             public Builder messageSourceRegionId(String messageSourceRegionId) {
                 this.messageSourceRegionId = messageSourceRegionId;
@@ -280,7 +301,10 @@ public class GetMessageResponseBody extends TeaModel {
             }
 
             /**
-             * MessageSourceType.
+             * <p>The message source type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PROTECTION_POLICY</p>
              */
             public Builder messageSourceType(String messageSourceType) {
                 this.messageSourceType = messageSourceType;
@@ -288,7 +312,10 @@ public class GetMessageResponseBody extends TeaModel {
             }
 
             /**
-             * MessageTime.
+             * <p>The message time. This value is a UNIX timestamp. Unit: seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1740019609</p>
              */
             public Builder messageTime(Long messageTime) {
                 this.messageTime = messageTime;
@@ -296,7 +323,10 @@ public class GetMessageResponseBody extends TeaModel {
             }
 
             /**
-             * MessageType.
+             * <p>The message type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SUB_PROTECTION_POLICY_MODIFIED</p>
              */
             public Builder messageType(String messageType) {
                 this.messageType = messageType;

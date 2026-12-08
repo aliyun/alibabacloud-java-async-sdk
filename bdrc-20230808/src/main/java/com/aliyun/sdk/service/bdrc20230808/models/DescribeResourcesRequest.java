@@ -228,7 +228,10 @@ public class DescribeResourcesRequest extends Request {
         } 
 
         /**
-         * DataRedundancyType.
+         * <p>The data redundancy type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>LRS</p>
          */
         public Builder dataRedundancyType(String dataRedundancyType) {
             this.putQueryParameter("DataRedundancyType", dataRedundancyType);
@@ -237,7 +240,10 @@ public class DescribeResourcesRequest extends Request {
         }
 
         /**
-         * FailedRuleTemplate.
+         * <p>The filter for rules with failed scores.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rule-000c***yc9</p>
          */
         public Builder failedRuleTemplate(String failedRuleTemplate) {
             this.putQueryParameter("FailedRuleTemplate", failedRuleTemplate);
@@ -246,7 +252,10 @@ public class DescribeResourcesRequest extends Request {
         }
 
         /**
-         * MaxResults.
+         * <p>The number of entries per page for a paged query. Maximum value: 100. Default value: If the value is not set or is less than 10, the default value is 10. If the value is greater than 100, the default value is 100.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -255,7 +264,10 @@ public class DescribeResourcesRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The pagination token. If there is a next page, this field has a return value. If this parameter returns data, a next page exists. Use the returned NextToken as a request parameter to obtain the next page of data. Repeat until the return value is Null, which indicates that all data has been retrieved.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cae**********699</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -264,7 +276,10 @@ public class DescribeResourcesRequest extends Request {
         }
 
         /**
-         * ResourceArn.
+         * <p>The resource ARN. You can specify multiple resource ARNs separated by commas (,).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>acs:ecs:cn-hangzhou:123<em><strong>7890:instance/i-123</strong></em>7890</p>
          */
         public Builder resourceArn(String resourceArn) {
             this.putQueryParameter("ResourceArn", resourceArn);
@@ -273,7 +288,10 @@ public class DescribeResourcesRequest extends Request {
         }
 
         /**
-         * ResourceCategoryId.
+         * <p>The resource category ID. You can specify multiple resource category IDs separated by commas (,).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rc-000***123</p>
          */
         public Builder resourceCategoryId(String resourceCategoryId) {
             this.putQueryParameter("ResourceCategoryId", resourceCategoryId);
@@ -282,7 +300,10 @@ public class DescribeResourcesRequest extends Request {
         }
 
         /**
-         * ResourceId.
+         * <p>The resource ID. For example, if the resource to query is an instance, this parameter can be understood as the InstanceId.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>i-0003***110</p>
          */
         public Builder resourceId(String resourceId) {
             this.putQueryParameter("ResourceId", resourceId);
@@ -291,7 +312,10 @@ public class DescribeResourcesRequest extends Request {
         }
 
         /**
-         * ResourceOwnerIds.
+         * <p>The list of resource owner IDs. This parameter is used in cross-account scenarios. If left empty, data of the current account is retrieved by default.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[123***7890]</p>
          */
         public Builder resourceOwnerIds(java.util.List<Long> resourceOwnerIds) {
             String resourceOwnerIdsShrink = shrink(resourceOwnerIds, "ResourceOwnerIds", "json");
@@ -301,7 +325,10 @@ public class DescribeResourcesRequest extends Request {
         }
 
         /**
-         * ResourceRegionId.
+         * <p>The resource region ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder resourceRegionId(String resourceRegionId) {
             this.putQueryParameter("ResourceRegionId", resourceRegionId);
@@ -310,7 +337,10 @@ public class DescribeResourcesRequest extends Request {
         }
 
         /**
-         * ResourceType.
+         * <p>The resource type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ACS::ECS::Instance</p>
          */
         public Builder resourceType(String resourceType) {
             this.putQueryParameter("ResourceType", resourceType);
@@ -319,7 +349,10 @@ public class DescribeResourcesRequest extends Request {
         }
 
         /**
-         * SortBy.
+         * <p>The sort field.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>protectionScore</p>
          */
         public Builder sortBy(String sortBy) {
             this.putQueryParameter("SortBy", sortBy);
@@ -328,7 +361,10 @@ public class DescribeResourcesRequest extends Request {
         }
 
         /**
-         * SortOrder.
+         * <p>The sort order. Valid values: ASC (ascending) and DESC (descending).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ASC</p>
          */
         public Builder sortOrder(String sortOrder) {
             this.putQueryParameter("SortOrder", sortOrder);
@@ -337,7 +373,10 @@ public class DescribeResourcesRequest extends Request {
         }
 
         /**
-         * StorageClass.
+         * <p>The storage class.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ARCHIVE</p>
          */
         public Builder storageClass(String storageClass) {
             this.putQueryParameter("StorageClass", storageClass);

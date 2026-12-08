@@ -67,7 +67,7 @@ public class DescribeRulesResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class DescribeRulesResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>86DEBAC9-AB6A-59AB-9E5C-A540E579ECC9</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -232,7 +235,10 @@ public class DescribeRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * CheckFailedResourceCount.
+             * <p>The number of resources that failed the check.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder checkFailedResourceCount(Long checkFailedResourceCount) {
                 this.checkFailedResourceCount = checkFailedResourceCount;
@@ -240,7 +246,10 @@ public class DescribeRulesResponseBody extends TeaModel {
             }
 
             /**
-             * CheckStatus.
+             * <p>The check status. Valid values: NOT_CHECKED: not checked. PASSED: passed. FAILED: failed. CHECKING: checking. CHECK_FAILED: check failed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PASSED</p>
              */
             public Builder checkStatus(String checkStatus) {
                 this.checkStatus = checkStatus;
@@ -248,7 +257,10 @@ public class DescribeRulesResponseBody extends TeaModel {
             }
 
             /**
-             * CheckTime.
+             * <p>The check time. This value is a UNIX timestamp in seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1704157635</p>
              */
             public Builder checkTime(Long checkTime) {
                 this.checkTime = checkTime;
@@ -256,7 +268,10 @@ public class DescribeRulesResponseBody extends TeaModel {
             }
 
             /**
-             * ProductType.
+             * <p>The applicable product type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ecs</p>
              */
             public Builder productType(String productType) {
                 this.productType = productType;
@@ -264,7 +279,10 @@ public class DescribeRulesResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceType.
+             * <p>The applicable resource type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ACS::ECS::Instance</p>
              */
             public Builder resourceType(String resourceType) {
                 this.resourceType = resourceType;
@@ -272,7 +290,10 @@ public class DescribeRulesResponseBody extends TeaModel {
             }
 
             /**
-             * RiskyResourceCount.
+             * <p>The number of risky resources.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder riskyResourceCount(Long riskyResourceCount) {
                 this.riskyResourceCount = riskyResourceCount;
@@ -280,7 +301,10 @@ public class DescribeRulesResponseBody extends TeaModel {
             }
 
             /**
-             * RuleId.
+             * <p>The unique identifier of the rule.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>rule-bp11ggd8wr762</p>
              */
             public Builder ruleId(String ruleId) {
                 this.ruleId = ruleId;
@@ -288,7 +312,10 @@ public class DescribeRulesResponseBody extends TeaModel {
             }
 
             /**
-             * RuleTemplate.
+             * <p>The rule template.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ecs-backup</p>
              */
             public Builder ruleTemplate(String ruleTemplate) {
                 this.ruleTemplate = ruleTemplate;
@@ -296,7 +323,10 @@ public class DescribeRulesResponseBody extends TeaModel {
             }
 
             /**
-             * TotalResourceCount.
+             * <p>The total number of checked resources.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder totalResourceCount(Long totalResourceCount) {
                 this.totalResourceCount = totalResourceCount;
@@ -389,7 +419,7 @@ public class DescribeRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * Content.
+             * <p>The collection of records returned in this request.</p>
              */
             public Builder content(java.util.List<Content> content) {
                 this.content = content;
@@ -397,7 +427,10 @@ public class DescribeRulesResponseBody extends TeaModel {
             }
 
             /**
-             * MaxResults.
+             * <p>The maximum number of records returned in this request.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
              */
             public Builder maxResults(Integer maxResults) {
                 this.maxResults = maxResults;
@@ -405,7 +438,10 @@ public class DescribeRulesResponseBody extends TeaModel {
             }
 
             /**
-             * NextToken.
+             * <p>The position from which the current call starts to read. An empty value indicates that all data has been read.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0975951c75d7b41464c8d08ae17043ca</p>
              */
             public Builder nextToken(String nextToken) {
                 this.nextToken = nextToken;
@@ -413,7 +449,10 @@ public class DescribeRulesResponseBody extends TeaModel {
             }
 
             /**
-             * TotalCount.
+             * <p>The total number of records that match the request conditions. This parameter is optional and may not be returned by default.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>42</p>
              */
             public Builder totalCount(Long totalCount) {
                 this.totalCount = totalCount;

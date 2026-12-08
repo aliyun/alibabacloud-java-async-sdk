@@ -67,7 +67,7 @@ public class PrecheckResourceCountResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class PrecheckResourceCountResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>86DEBAC9-AB6A-59AB-9E5C-A540E579ECC9</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -128,7 +131,10 @@ public class PrecheckResourceCountResponseBody extends TeaModel {
             } 
 
             /**
-             * TaskId.
+             * <p>The ID of the asynchronous task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>t-bp1ewftyzmeg3bl4dtd2</p>
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;

@@ -67,7 +67,7 @@ public class DescribeTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class DescribeTaskResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>14DFF801-A4E3-5136-AAB8-7D246012CD7A</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -310,7 +313,10 @@ public class DescribeTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * CompleteTime.
+             * <p>The task completion time. This value is a UNIX timestamp in seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1724983927</p>
              */
             public Builder completeTime(Long completeTime) {
                 this.completeTime = completeTime;
@@ -318,7 +324,10 @@ public class DescribeTaskResponseBody extends TeaModel {
             }
 
             /**
-             * ErrorMessage.
+             * <p>The error message if the task fails.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>too many requests.</p>
              */
             public Builder errorMessage(String errorMessage) {
                 this.errorMessage = errorMessage;
@@ -326,7 +335,10 @@ public class DescribeTaskResponseBody extends TeaModel {
             }
 
             /**
-             * ExecutionId.
+             * <p>The execution ID. This parameter is not currently used and returns an empty value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>empty</p>
              */
             public Builder executionId(String executionId) {
                 this.executionId = executionId;
@@ -334,7 +346,10 @@ public class DescribeTaskResponseBody extends TeaModel {
             }
 
             /**
-             * ExpireTime.
+             * <p>The expiration time. This value is a UNIX timestamp in seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1719026680</p>
              */
             public Builder expireTime(Long expireTime) {
                 this.expireTime = expireTime;
@@ -342,7 +357,10 @@ public class DescribeTaskResponseBody extends TeaModel {
             }
 
             /**
-             * Progress.
+             * <p>The progress (0 - 10000).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder progress(Integer progress) {
                 this.progress = progress;
@@ -350,7 +368,10 @@ public class DescribeTaskResponseBody extends TeaModel {
             }
 
             /**
-             * RequestId.
+             * <p>The request ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>784076D6-BD6D-5564-9CEA-834EB11F0C62</p>
              */
             public Builder requestId(String requestId) {
                 this.requestId = requestId;
@@ -358,7 +379,10 @@ public class DescribeTaskResponseBody extends TeaModel {
             }
 
             /**
-             * StartTime.
+             * <p>The start time. This value is a UNIX timestamp in seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1724983927</p>
              */
             public Builder startTime(Long startTime) {
                 this.startTime = startTime;
@@ -366,7 +390,10 @@ public class DescribeTaskResponseBody extends TeaModel {
             }
 
             /**
-             * TaskDescription.
+             * <p>The task description.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>empty</p>
              */
             public Builder taskDescription(String taskDescription) {
                 this.taskDescription = taskDescription;
@@ -374,7 +401,10 @@ public class DescribeTaskResponseBody extends TeaModel {
             }
 
             /**
-             * TaskDetail.
+             * <p>The detailed information about the task execution.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;resourceTypes&quot;:[&quot;ACS::ECS::Instance&quot;,&quot;ACS::OSS::Bucket&quot;,&quot;ACS::OTS::Instance&quot;,&quot;ACS::NAS::FileSystem&quot;]}</p>
              */
             public Builder taskDetail(String taskDetail) {
                 this.taskDetail = taskDetail;
@@ -382,7 +412,10 @@ public class DescribeTaskResponseBody extends TeaModel {
             }
 
             /**
-             * TaskId.
+             * <p>The task ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>t-xxxxxxxx</p>
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;
@@ -390,7 +423,10 @@ public class DescribeTaskResponseBody extends TeaModel {
             }
 
             /**
-             * TaskName.
+             * <p>The task name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>mock-task-name</p>
              */
             public Builder taskName(String taskName) {
                 this.taskName = taskName;
@@ -398,7 +434,10 @@ public class DescribeTaskResponseBody extends TeaModel {
             }
 
             /**
-             * TaskPriority.
+             * <p>The task priority.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>HIGH</p>
              */
             public Builder taskPriority(String taskPriority) {
                 this.taskPriority = taskPriority;
@@ -406,7 +445,10 @@ public class DescribeTaskResponseBody extends TeaModel {
             }
 
             /**
-             * TaskResult.
+             * <p>The task execution result.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;resourceCounts&quot;:[{&quot;resourceType&quot;:&quot;ACS::OSS::Bucket&quot;,&quot;count&quot;:2},{&quot;resourceType&quot;:&quot;ACS::NAS::FileSystem&quot;,&quot;count&quot;:3}]}</p>
              */
             public Builder taskResult(String taskResult) {
                 this.taskResult = taskResult;
@@ -414,7 +456,10 @@ public class DescribeTaskResponseBody extends TeaModel {
             }
 
             /**
-             * TaskStatus.
+             * <p>The task status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>COMPLETE</p>
              */
             public Builder taskStatus(String taskStatus) {
                 this.taskStatus = taskStatus;
@@ -422,7 +467,10 @@ public class DescribeTaskResponseBody extends TeaModel {
             }
 
             /**
-             * TaskType.
+             * <p>The task type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>UPDATE_RESOURCES</p>
              */
             public Builder taskType(String taskType) {
                 this.taskType = taskType;

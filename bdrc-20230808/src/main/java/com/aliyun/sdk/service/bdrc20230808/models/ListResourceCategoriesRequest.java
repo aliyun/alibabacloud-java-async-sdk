@@ -88,7 +88,10 @@ public class ListResourceCategoriesRequest extends Request {
         } 
 
         /**
-         * MaxResults.
+         * <p>The maximum number of records to return in this request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -97,7 +100,10 @@ public class ListResourceCategoriesRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The pagination token. If there is a next page, this field has a return value. As long as this parameter returns data, there is a next page. You can use the returned NextToken as a request parameter to retrieve the next page of data until the return value is Null, which indicates that all data has been retrieved.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cae**********699</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -106,7 +112,10 @@ public class ListResourceCategoriesRequest extends Request {
         }
 
         /**
-         * ResourceCategoryId.
+         * <p>The resource category ID. Optional. If specified, only the specified resource category is queried. If not specified, all resource categories are queried.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rc-123****7890</p>
          */
         public Builder resourceCategoryId(String resourceCategoryId) {
             this.putQueryParameter("ResourceCategoryId", resourceCategoryId);

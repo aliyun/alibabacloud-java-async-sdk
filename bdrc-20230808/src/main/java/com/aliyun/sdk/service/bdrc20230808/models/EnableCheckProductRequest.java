@@ -60,6 +60,7 @@ public class EnableCheckProductRequest extends Request {
         } 
 
         /**
+         * <p>The product type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

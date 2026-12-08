@@ -74,6 +74,7 @@ public class CheckRulesRequest extends Request {
         } 
 
         /**
+         * <p>The unique identifier of the resource. Required. You can specify multiple resource ARNs separated by commas (,).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -86,7 +87,10 @@ public class CheckRulesRequest extends Request {
         }
 
         /**
-         * RuleId.
+         * <p>The ID of the rule to check. If this parameter is not specified, all rules are checked.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rule-000***dav</p>
          */
         public Builder ruleId(String ruleId) {
             this.putBodyParameter("RuleId", ruleId);

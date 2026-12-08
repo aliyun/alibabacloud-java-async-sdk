@@ -60,10 +60,11 @@ public class GetResourceCategoryRequest extends Request {
         } 
 
         /**
+         * <p>The ID of the resource category.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>rc-123***7890</p>
+         * <p>rc-123****7890</p>
          */
         public Builder resourceCategoryId(String resourceCategoryId) {
             this.putQueryParameter("ResourceCategoryId", resourceCategoryId);

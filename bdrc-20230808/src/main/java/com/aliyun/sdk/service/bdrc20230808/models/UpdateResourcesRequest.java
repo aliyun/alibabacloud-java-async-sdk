@@ -59,7 +59,10 @@ public class UpdateResourcesRequest extends Request {
         } 
 
         /**
-         * ResourceType.
+         * <p>The resource type. If left empty, all types are updated. You can specify multiple resource types separated by commas (,).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ACS::ECS::Instance</p>
          */
         public Builder resourceType(String resourceType) {
             this.putBodyParameter("ResourceType", resourceType);

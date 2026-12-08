@@ -54,7 +54,10 @@ public class OpenBdrcServiceResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>86DEBAC9-AB6A-59AB-9E5C-A540E579ECC9</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

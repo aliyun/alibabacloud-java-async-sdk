@@ -88,10 +88,11 @@ public class UpdateResourceCategoryRequest extends Request {
         } 
 
         /**
+         * <p>The resource categorization ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>rc-123***7890</p>
+         * <p>rc-123****7890</p>
          */
         public Builder resourceCategoryId(String resourceCategoryId) {
             this.putBodyParameter("ResourceCategoryId", resourceCategoryId);
@@ -100,7 +101,10 @@ public class UpdateResourceCategoryRequest extends Request {
         }
 
         /**
-         * ResourceCategoryName.
+         * <p>The resource categorization name. Optional. If this parameter is not specified, the resource categorization name is not modified. The name of the default resource categorization cannot be modified.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>My***ResourceCategory</p>
          */
         public Builder resourceCategoryName(String resourceCategoryName) {
             this.putBodyParameter("ResourceCategoryName", resourceCategoryName);
@@ -109,7 +113,36 @@ public class UpdateResourceCategoryRequest extends Request {
         }
 
         /**
-         * ResourceMatcher.
+         * <p>The resource matcher. Optional. If this parameter is not specified, the matching rule is not modified. The format is the same as the ResourceMatcher parameter of the CreateResourceCategory operation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *    &quot;type&quot;: &quot;BOOL&quot;,
+         *    &quot;operator&quot;: &quot;AND&quot;,
+         *    &quot;values&quot;: [
+         *      {
+         *        &quot;type&quot;: &quot;TAG&quot;,
+         *        &quot;operator&quot;: &quot;EQUAL&quot;,
+         *        &quot;key&quot;: &quot;key0&quot;,
+         *        &quot;values&quot;: [
+         *          &quot;value0&quot;
+         *        ]
+         *      },
+         *      {
+         *        &quot;type&quot;: &quot;TAG&quot;,
+         *        &quot;operator&quot;: &quot;KEY_EXIST&quot;,
+         *        &quot;key&quot;: &quot;key1&quot;
+         *      },
+         *      {
+         *        &quot;type&quot;: &quot;TAG&quot;,
+         *        &quot;operator&quot;: &quot;KEY_EXIST_NOT_EQUAL&quot;,
+         *        &quot;key&quot;: &quot;key2&quot;,
+         *        &quot;values&quot;: [
+         *          &quot;value2-wrong&quot;
+         *        ]
+         *      }
+         *    ]
+         *  }</p>
          */
         public Builder resourceMatcher(String resourceMatcher) {
             this.putBodyParameter("ResourceMatcher", resourceMatcher);
