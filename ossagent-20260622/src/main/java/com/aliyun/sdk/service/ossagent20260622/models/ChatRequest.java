@@ -25,10 +25,15 @@ public class ChatRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("sessionId")
     private String sessionId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("env")
+    private String env;
+
     private ChatRequest(Builder builder) {
         super(builder);
         this.messages = builder.messages;
         this.sessionId = builder.sessionId;
+        this.env = builder.env;
     }
 
     public static Builder builder() {
@@ -58,9 +63,17 @@ public class ChatRequest extends Request {
         return this.sessionId;
     }
 
+    /**
+     * @return env
+     */
+    public String getEnv() {
+        return this.env;
+    }
+
     public static final class Builder extends Request.Builder<ChatRequest, Builder> {
         private java.util.List<Messages> messages; 
         private String sessionId; 
+        private String env; 
 
         private Builder() {
             super();
@@ -70,6 +83,7 @@ public class ChatRequest extends Request {
             super(request);
             this.messages = request.messages;
             this.sessionId = request.sessionId;
+            this.env = request.env;
         } 
 
         /**
@@ -90,6 +104,18 @@ public class ChatRequest extends Request {
         public Builder sessionId(String sessionId) {
             this.putBodyParameter("sessionId", sessionId);
             this.sessionId = sessionId;
+            return this;
+        }
+
+        /**
+         * <p>The name of the dedicated environment for the agent.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>poc</p>
+         */
+        public Builder env(String env) {
+            this.putQueryParameter("env", env);
+            this.env = env;
             return this;
         }
 
@@ -153,7 +179,7 @@ public class ChatRequest extends Request {
             } 
 
             /**
-             * <p>The conversation text content.</p>
+             * <p>The text content of the conversation.</p>
              * 
              * <strong>example:</strong>
              * <p>Hello</p>

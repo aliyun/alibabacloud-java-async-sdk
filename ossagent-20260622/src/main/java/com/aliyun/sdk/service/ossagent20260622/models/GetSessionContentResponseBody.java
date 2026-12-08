@@ -20,16 +20,24 @@ public class GetSessionContentResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("content")
     private java.util.List<Content> content;
 
+    @com.aliyun.core.annotation.NameInMap("contentSync")
+    private String contentSync;
+
     @com.aliyun.core.annotation.NameInMap("requestId")
     private String requestId;
 
     @com.aliyun.core.annotation.NameInMap("sessionId")
     private String sessionId;
 
+    @com.aliyun.core.annotation.NameInMap("status")
+    private String status;
+
     private GetSessionContentResponseBody(Builder builder) {
         this.content = builder.content;
+        this.contentSync = builder.contentSync;
         this.requestId = builder.requestId;
         this.sessionId = builder.sessionId;
+        this.status = builder.status;
     }
 
     public static Builder builder() {
@@ -52,6 +60,13 @@ public class GetSessionContentResponseBody extends TeaModel {
     }
 
     /**
+     * @return contentSync
+     */
+    public String getContentSync() {
+        return this.contentSync;
+    }
+
+    /**
      * @return requestId
      */
     public String getRequestId() {
@@ -65,25 +80,47 @@ public class GetSessionContentResponseBody extends TeaModel {
         return this.sessionId;
     }
 
+    /**
+     * @return status
+     */
+    public String getStatus() {
+        return this.status;
+    }
+
     public static final class Builder {
         private java.util.List<Content> content; 
+        private String contentSync; 
         private String requestId; 
         private String sessionId; 
+        private String status; 
 
         private Builder() {
         } 
 
         private Builder(GetSessionContentResponseBody model) {
             this.content = model.content;
+            this.contentSync = model.contentSync;
             this.requestId = model.requestId;
             this.sessionId = model.sessionId;
+            this.status = model.status;
         } 
 
         /**
-         * <p>The conversation text content.</p>
+         * <p>The text content of the conversation.</p>
          */
         public Builder content(java.util.List<Content> content) {
             this.content = content;
+            return this;
+        }
+
+        /**
+         * <p>The synchronization status of the session content. Use this status to determine whether the content returned in the next round of the session is complete.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>pending/ready/timed_out/unknow</p>
+         */
+        public Builder contentSync(String contentSync) {
+            this.contentSync = contentSync;
             return this;
         }
 
@@ -106,6 +143,17 @@ public class GetSessionContentResponseBody extends TeaModel {
          */
         public Builder sessionId(String sessionId) {
             this.sessionId = sessionId;
+            return this;
+        }
+
+        /**
+         * <p>The session status. Note that the idle status does not indicate that the session content has been completely returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>generating/waiting_confirm/idle/interrupted/error</p>
+         */
+        public Builder status(String status) {
+            this.status = status;
             return this;
         }
 
@@ -168,10 +216,10 @@ public class GetSessionContentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The detailed conversation chunk content. All chunks compose the complete response.</p>
+             * <p>The detailed conversation chunk content. All chunks form the complete response.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;id\&quot;:\&quot;16aa7737-9e6a-4500-abd2-96c5f17d1188\&quot;,\&quot;object\&quot;:\&quot;chat.completion.chunk\&quot;,\&quot;created\&quot;:1788408524,\&quot;model\&quot;:\&quot;oss-agent\&quot;,\&quot;choices\&quot;:[{\&quot;index\&quot;:0,\&quot;delta\&quot;:{\&quot;role\&quot;:\&quot;assistant\&quot;,\&quot;content\&quot;:\&quot;，Hello， I am OSS Agent\&quot;}}]}</p>
+             * <p>{&quot;id&quot;:&quot;16aa7737-9e6a-4500-abd2-96c5f17d1188&quot;,&quot;object&quot;:&quot;chat.completion.chunk&quot;,&quot;created&quot;:1788408524,&quot;model&quot;:&quot;oss-agent&quot;,&quot;choices&quot;:[{&quot;index&quot;:0,&quot;delta&quot;:{&quot;role&quot;:&quot;assistant&quot;,&quot;content&quot;:&quot;，Hello， I am OSS Agent&quot;}}]}</p>
              */
             public Builder agentContent(String agentContent) {
                 this.agentContent = agentContent;
@@ -308,7 +356,7 @@ public class GetSessionContentResponseBody extends TeaModel {
              * <p>The user content of the first message in the session.</p>
              * 
              * <strong>example:</strong>
-             * <p>[{\&quot;role\&quot;:\&quot;user\&quot;,\&quot;content\&quot;:\&quot;Hi OSS\&quot;}]</p>
+             * <p>[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Hi OSS&quot;}]</p>
              */
             public Builder userContent(String userContent) {
                 this.userContent = userContent;

@@ -40,6 +40,18 @@ public interface AsyncClient extends SdkAutoCloseable {
     ResponseIterable<String> confirmWithResponseIterable(ConfirmRequest request);
 
     /**
+     * @param request the request parameters of GetCreditsQuota  GetCreditsQuotaRequest
+     * @return GetCreditsQuotaResponse
+     */
+    CompletableFuture<GetCreditsQuotaResponse> getCreditsQuota(GetCreditsQuotaRequest request);
+
+    /**
+     * @param request the request parameters of GetCreditsUsage  GetCreditsUsageRequest
+     * @return GetCreditsUsageResponse
+     */
+    CompletableFuture<GetCreditsUsageResponse> getCreditsUsage(GetCreditsUsageRequest request);
+
+    /**
      * @param request the request parameters of GetSessionContent  GetSessionContentRequest
      * @return GetSessionContentResponse
      */
@@ -50,5 +62,11 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return InterruptResponse
      */
     CompletableFuture<InterruptResponse> interrupt(InterruptRequest request);
+
+    /**
+     * @param request the request parameters of SetCreditsQuota  SetCreditsQuotaRequest
+     * @return SetCreditsQuotaResponse
+     */
+    CompletableFuture<SetCreditsQuotaResponse> setCreditsQuota(SetCreditsQuotaRequest request);
 
 }

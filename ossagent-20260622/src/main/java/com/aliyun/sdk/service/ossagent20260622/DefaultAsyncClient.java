@@ -127,6 +127,42 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of GetCreditsQuota  GetCreditsQuotaRequest
+     * @return GetCreditsQuotaResponse
+     */
+    @Override
+    public CompletableFuture<GetCreditsQuotaResponse> getCreditsQuota(GetCreditsQuotaRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetCreditsQuota").setMethod(HttpMethod.GET).setPathRegex("/api/oss/agent/get_credits_quota.json").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetCreditsQuotaResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetCreditsQuotaResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetCreditsUsage  GetCreditsUsageRequest
+     * @return GetCreditsUsageResponse
+     */
+    @Override
+    public CompletableFuture<GetCreditsUsageResponse> getCreditsUsage(GetCreditsUsageRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetCreditsUsage").setMethod(HttpMethod.GET).setPathRegex("/api/oss/agent/get_credits_usage.json").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetCreditsUsageResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetCreditsUsageResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of GetSessionContent  GetSessionContentRequest
      * @return GetSessionContentResponse
      */
@@ -157,6 +193,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<InterruptResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of SetCreditsQuota  SetCreditsQuotaRequest
+     * @return SetCreditsQuotaResponse
+     */
+    @Override
+    public CompletableFuture<SetCreditsQuotaResponse> setCreditsQuota(SetCreditsQuotaRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("SetCreditsQuota").setMethod(HttpMethod.POST).setPathRegex("/api/oss/agent/set_credits_quota.json").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SetCreditsQuotaResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<SetCreditsQuotaResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

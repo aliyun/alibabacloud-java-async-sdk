@@ -37,6 +37,10 @@ public class ConfirmRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("toolCalls")
     private java.util.List<ToolCalls> toolCalls;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("env")
+    private String env;
+
     private ConfirmRequest(Builder builder) {
         super(builder);
         this.confirmed = builder.confirmed;
@@ -44,6 +48,7 @@ public class ConfirmRequest extends Request {
         this.reason = builder.reason;
         this.sessionId = builder.sessionId;
         this.toolCalls = builder.toolCalls;
+        this.env = builder.env;
     }
 
     public static Builder builder() {
@@ -94,12 +99,20 @@ public class ConfirmRequest extends Request {
         return this.toolCalls;
     }
 
+    /**
+     * @return env
+     */
+    public String getEnv() {
+        return this.env;
+    }
+
     public static final class Builder extends Request.Builder<ConfirmRequest, Builder> {
         private Boolean confirmed; 
         private String phase; 
         private String reason; 
         private String sessionId; 
         private java.util.List<ToolCalls> toolCalls; 
+        private String env; 
 
         private Builder() {
             super();
@@ -112,10 +125,11 @@ public class ConfirmRequest extends Request {
             this.reason = request.reason;
             this.sessionId = request.sessionId;
             this.toolCalls = request.toolCalls;
+            this.env = request.env;
         } 
 
         /**
-         * <p>Specifies whether to approve the tool execution.</p>
+         * <p>Specifies whether the tool execution is approved.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -139,7 +153,7 @@ public class ConfirmRequest extends Request {
         }
 
         /**
-         * <p>The reason for whether to call the tool.</p>
+         * <p>The reason for the tool call decision.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -151,7 +165,7 @@ public class ConfirmRequest extends Request {
         }
 
         /**
-         * <p>The Q&amp;A session ID.</p>
+         * <p>The ID of the Q&amp;A session.</p>
          * 
          * <strong>example:</strong>
          * <p>UUID</p>
@@ -168,6 +182,18 @@ public class ConfirmRequest extends Request {
         public Builder toolCalls(java.util.List<ToolCalls> toolCalls) {
             this.putBodyParameter("toolCalls", toolCalls);
             this.toolCalls = toolCalls;
+            return this;
+        }
+
+        /**
+         * <p>The dedicated environment name of the agent.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>poc</p>
+         */
+        public Builder env(String env) {
+            this.putQueryParameter("env", env);
+            this.env = env;
             return this;
         }
 
@@ -188,16 +214,32 @@ public class ConfirmRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("id")
         private String id;
 
+        @com.aliyun.core.annotation.NameInMap("input")
+        private java.util.Map<String, ?> input;
+
+        @com.aliyun.core.annotation.NameInMap("inputType")
+        private String inputType;
+
         @com.aliyun.core.annotation.NameInMap("modifiedInput")
         private java.util.Map<String, ?> modifiedInput;
 
         @com.aliyun.core.annotation.NameInMap("name")
         private String name;
 
+        @com.aliyun.core.annotation.NameInMap("requiresConfirmation")
+        private Boolean requiresConfirmation;
+
+        @com.aliyun.core.annotation.NameInMap("requiresParamInput")
+        private Boolean requiresParamInput;
+
         private ToolCalls(Builder builder) {
             this.id = builder.id;
+            this.input = builder.input;
+            this.inputType = builder.inputType;
             this.modifiedInput = builder.modifiedInput;
             this.name = builder.name;
+            this.requiresConfirmation = builder.requiresConfirmation;
+            this.requiresParamInput = builder.requiresParamInput;
         }
 
         public static Builder builder() {
@@ -216,6 +258,20 @@ public class ConfirmRequest extends Request {
         }
 
         /**
+         * @return input
+         */
+        public java.util.Map<String, ?> getInput() {
+            return this.input;
+        }
+
+        /**
+         * @return inputType
+         */
+        public String getInputType() {
+            return this.inputType;
+        }
+
+        /**
          * @return modifiedInput
          */
         public java.util.Map<String, ?> getModifiedInput() {
@@ -229,22 +285,44 @@ public class ConfirmRequest extends Request {
             return this.name;
         }
 
+        /**
+         * @return requiresConfirmation
+         */
+        public Boolean getRequiresConfirmation() {
+            return this.requiresConfirmation;
+        }
+
+        /**
+         * @return requiresParamInput
+         */
+        public Boolean getRequiresParamInput() {
+            return this.requiresParamInput;
+        }
+
         public static final class Builder {
             private String id; 
+            private java.util.Map<String, ?> input; 
+            private String inputType; 
             private java.util.Map<String, ?> modifiedInput; 
             private String name; 
+            private Boolean requiresConfirmation; 
+            private Boolean requiresParamInput; 
 
             private Builder() {
             } 
 
             private Builder(ToolCalls model) {
                 this.id = model.id;
+                this.input = model.input;
+                this.inputType = model.inputType;
                 this.modifiedInput = model.modifiedInput;
                 this.name = model.name;
+                this.requiresConfirmation = model.requiresConfirmation;
+                this.requiresParamInput = model.requiresParamInput;
             } 
 
             /**
-             * <p>The tool ID, returned by the Chat operation.</p>
+             * <p>The tool ID returned by the Chat operation.</p>
              * 
              * <strong>example:</strong>
              * <p>call_662cc029b3444d8d923a7ea6</p>
@@ -255,7 +333,32 @@ public class ConfirmRequest extends Request {
             }
 
             /**
-             * <p>The command to execute for the tool calling operation, returned by the Chat operation.</p>
+             * <p>The parameters for the tool invocation, returned by the Chat operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{
+             *     &quot;region&quot;: &quot;cn-beijing&quot;,
+             *      &quot;command&quot;: &quot;api put-bucket-acl --bucket xxx --acl private&quot;
+             * }</p>
+             */
+            public Builder input(java.util.Map<String, ?> input) {
+                this.input = input;
+                return this;
+            }
+
+            /**
+             * <p>The type of the tool invocation, returned by the Chat operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>create_bucket</p>
+             */
+            public Builder inputType(String inputType) {
+                this.inputType = inputType;
+                return this;
+            }
+
+            /**
+             * <p>The command executed during the tool invocation, returned by the Chat operation.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -276,6 +379,28 @@ public class ConfirmRequest extends Request {
              */
             public Builder name(String name) {
                 this.name = name;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether the user needs to provide the confirmed field. This value is returned by the Chat operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder requiresConfirmation(Boolean requiresConfirmation) {
+                this.requiresConfirmation = requiresConfirmation;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether the user needs to provide modified parameters. This value is returned by the Chat operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder requiresParamInput(Boolean requiresParamInput) {
+                this.requiresParamInput = requiresParamInput;
                 return this;
             }
 

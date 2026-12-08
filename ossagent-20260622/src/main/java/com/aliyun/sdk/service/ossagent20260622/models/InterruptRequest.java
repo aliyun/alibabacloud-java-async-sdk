@@ -21,9 +21,14 @@ public class InterruptRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("sessionId")
     private String sessionId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("env")
+    private String env;
+
     private InterruptRequest(Builder builder) {
         super(builder);
         this.sessionId = builder.sessionId;
+        this.env = builder.env;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class InterruptRequest extends Request {
         return this.sessionId;
     }
 
+    /**
+     * @return env
+     */
+    public String getEnv() {
+        return this.env;
+    }
+
     public static final class Builder extends Request.Builder<InterruptRequest, Builder> {
         private String sessionId; 
+        private String env; 
 
         private Builder() {
             super();
@@ -56,6 +69,7 @@ public class InterruptRequest extends Request {
         private Builder(InterruptRequest request) {
             super(request);
             this.sessionId = request.sessionId;
+            this.env = request.env;
         } 
 
         /**
@@ -67,6 +81,18 @@ public class InterruptRequest extends Request {
         public Builder sessionId(String sessionId) {
             this.putPathParameter("sessionId", sessionId);
             this.sessionId = sessionId;
+            return this;
+        }
+
+        /**
+         * <p>The name of the dedicated environment for the agent.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>poc</p>
+         */
+        public Builder env(String env) {
+            this.putQueryParameter("env", env);
+            this.env = env;
             return this;
         }
 
