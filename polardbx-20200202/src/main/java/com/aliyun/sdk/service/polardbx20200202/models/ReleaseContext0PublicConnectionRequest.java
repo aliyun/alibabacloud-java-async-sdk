@@ -103,7 +103,7 @@ public class ReleaseContext0PublicConnectionRequest extends Request {
         } 
 
         /**
-         * <p>The public connection string to release. This parameter is optional. If you do not specify this parameter, the Mem0 public endpoint is automatically released.</p>
+         * <p>The public connection string to be released. This parameter is optional. If you do not specify this parameter, the Mem0 public endpoint is automatically released.</p>
          * 
          * <strong>example:</strong>
          * <p>pxc-hzjasdyuoo.polarx.rds.aliyuncs.com</p>
@@ -128,7 +128,7 @@ public class ReleaseContext0PublicConnectionRequest extends Request {
         }
 
         /**
-         * <p>The type of the target node. Valid values: service, dashboard.</p>
+         * <p>The type of the target node. Valid values: service and dashboard.</p>
          * 
          * <strong>example:</strong>
          * <p>dn</p>

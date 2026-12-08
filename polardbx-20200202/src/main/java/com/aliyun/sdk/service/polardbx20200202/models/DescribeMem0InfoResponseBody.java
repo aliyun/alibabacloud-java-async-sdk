@@ -80,7 +80,7 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
         } 
 
         /**
-         * AccessDeniedDetail.
+         * <p>The authentication failure details.</p>
          */
         public Builder accessDeniedDetail(AccessDeniedDetail accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -88,7 +88,7 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned data.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -99,7 +99,7 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
          * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>C457B28E-9CAB-4B77-B5C6-5D71B7870B6E</p>
+         * <p>C457B28E-xxxx-xxxx-xxxx-5D71B7870B6E</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -230,7 +230,10 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
             } 
 
             /**
-             * AuthAction.
+             * <p>The authentication action.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>drds:DescribeDrdsInstances</p>
              */
             public Builder authAction(String authAction) {
                 this.authAction = authAction;
@@ -238,7 +241,10 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
             }
 
             /**
-             * AuthPrincipalDisplayName.
+             * <p>The display name of the authentication principal.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>demo-user</p>
              */
             public Builder authPrincipalDisplayName(String authPrincipalDisplayName) {
                 this.authPrincipalDisplayName = authPrincipalDisplayName;
@@ -246,7 +252,10 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
             }
 
             /**
-             * AuthPrincipalOwnerId.
+             * <p>The ID of the account to which the authentication principal belongs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567890123456</p>
              */
             public Builder authPrincipalOwnerId(String authPrincipalOwnerId) {
                 this.authPrincipalOwnerId = authPrincipalOwnerId;
@@ -254,7 +263,10 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
             }
 
             /**
-             * AuthPrincipalType.
+             * <p>The authentication principal type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SubUser</p>
              */
             public Builder authPrincipalType(String authPrincipalType) {
                 this.authPrincipalType = authPrincipalType;
@@ -262,7 +274,10 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
             }
 
             /**
-             * EncodedDiagnosticMessage.
+             * <p>The encoded diagnostic message.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ZXhhbXBsZS1kaWFnbm9zdGljLWluZm8=</p>
              */
             public Builder encodedDiagnosticMessage(String encodedDiagnosticMessage) {
                 this.encodedDiagnosticMessage = encodedDiagnosticMessage;
@@ -270,7 +285,10 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
             }
 
             /**
-             * NoPermissionType.
+             * <p>The no-permission type: ImplicitDeny or ExplicitDeny.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ExplicitDeny</p>
              */
             public Builder noPermissionType(String noPermissionType) {
                 this.noPermissionType = noPermissionType;
@@ -278,7 +296,10 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
             }
 
             /**
-             * PolicyType.
+             * <p>The policy type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>IdentityBasedPolicy</p>
              */
             public Builder policyType(String policyType) {
                 this.policyType = policyType;
@@ -400,7 +421,7 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
              * <p>The endpoint.</p>
              * 
              * <strong>example:</strong>
-             * <p>pxc-spsil01pww4hfz.polarx.singapore.rds.aliyuncs.com</p>
+             * <p>pxc-spsil01pwwxxxx.polarx.singapore.rds.aliyuncs.com</p>
              */
             public Builder connectionString(String connectionString) {
                 this.connectionString = connectionString;
@@ -433,7 +454,7 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
              * <p>VPC ID</p>
              * 
              * <strong>example:</strong>
-             * <p>vpc-t4n4hf9xey7ea3lp4bwwx</p>
+             * <p>vpc-t4n4hf9xey7ea3lp4xxxx</p>
              */
             public Builder VPCId(String VPCId) {
                 this.VPCId = VPCId;
@@ -444,7 +465,7 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
              * <p>The vSwitch ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>vsw-t4ny14pr37spmjsbv5dc2</p>
+             * <p>vsw-t4ny14pr37spmjsbvxxxx</p>
              */
             public Builder vSwitchId(String vSwitchId) {
                 this.vSwitchId = vSwitchId;
@@ -452,10 +473,10 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC instance ID.</p>
+             * <p>The VPC-connected instance ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>pxc-spsil01pww4hfzjayd-cn-20251013180429</p>
+             * <p>pxc-spsil01pww4hfxxxx-cn-20251013180429</p>
              */
             public Builder vpcInstanceId(String vpcInstanceId) {
                 this.vpcInstanceId = vpcInstanceId;
@@ -672,7 +693,7 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
              * <p>The instance ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>pxc-spsil01pww4hfz-mem</p>
+             * <p>pxc-spsil01pwwxxxx-mem</p>
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -727,7 +748,7 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
              * <p>VPC ID</p>
              * 
              * <strong>example:</strong>
-             * <p>vpc-t4n4hf9xey7ea3lp4bwwx</p>
+             * <p>vpc-t4n4hf9xey7ea3lp4xxxx</p>
              */
             public Builder VPCId(String VPCId) {
                 this.VPCId = VPCId;
@@ -738,7 +759,7 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
              * <p>The vSwitch ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>vsw-t4ny14pr37spmjsbv5dc2</p>
+             * <p>vsw-t4ny14pr37spmjsbvxxxx</p>
              */
             public Builder vSwitchId(String vSwitchId) {
                 this.vSwitchId = vSwitchId;

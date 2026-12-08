@@ -96,7 +96,7 @@ public class AllocateContextDBPublicConnectionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>C458B1E8-1683-3645-B154-6BA32080EEA</p>
@@ -252,7 +252,7 @@ public class AllocateContextDBPublicConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>See the preceding description.</p>
+             * <p>Same as above.</p>
              * 
              * <strong>example:</strong>
              * <p>111</p>
@@ -263,7 +263,7 @@ public class AllocateContextDBPublicConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>See the preceding description.</p>
+             * <p>Same as above.</p>
              * 
              * <strong>example:</strong>
              * <p>222</p>
@@ -274,7 +274,7 @@ public class AllocateContextDBPublicConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The diagnostic information.</p>
+             * <p>The diagnostic message.</p>
              * 
              * <strong>example:</strong>
              * <p>AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==</p>
@@ -490,7 +490,7 @@ public class AllocateContextDBPublicConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID.</p>
+             * <p>The ID of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>pxsp-*********</p>
@@ -534,7 +534,7 @@ public class AllocateContextDBPublicConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The backend task ID.</p>
+             * <p>The ID of the backend task.</p>
              * 
              * <strong>example:</strong>
              * <p>2209883</p>

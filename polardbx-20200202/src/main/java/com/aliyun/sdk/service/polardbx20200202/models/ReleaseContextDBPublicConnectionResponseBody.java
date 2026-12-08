@@ -80,7 +80,7 @@ public class ReleaseContextDBPublicConnectionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the access denial.</p>
+         * <p>The detailed reason for the access denial.</p>
          */
         public Builder accessDeniedDetail(AccessDeniedDetail accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -233,7 +233,7 @@ public class ReleaseContextDBPublicConnectionResponseBody extends TeaModel {
              * <p>The authentication action.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>polardbx:ReleaseContextDBPublicConnection</p>
              */
             public Builder authAction(String authAction) {
                 this.authAction = authAction;
@@ -244,7 +244,7 @@ public class ReleaseContextDBPublicConnectionResponseBody extends TeaModel {
              * <p>The identity used for authentication in the request.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>Sample RAM user</p>
              */
             public Builder authPrincipalDisplayName(String authPrincipalDisplayName) {
                 this.authPrincipalDisplayName = authPrincipalDisplayName;
@@ -285,7 +285,7 @@ public class ReleaseContextDBPublicConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the permission denial.</p>
+             * <p>The type of missing permissions.</p>
              * 
              * <strong>example:</strong>
              * <p>ImplicitDeny</p>
@@ -458,7 +458,7 @@ public class ReleaseContextDBPublicConnectionResponseBody extends TeaModel {
              * <p>The instance ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>pxc-xxxxxxxxxx</p>
+             * <p>123456</p>
              */
             public Builder DBInstanceId(Integer DBInstanceId) {
                 this.DBInstanceId = DBInstanceId;
@@ -466,7 +466,7 @@ public class ReleaseContextDBPublicConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID.</p>
+             * <p>The instance name.</p>
              * 
              * <strong>example:</strong>
              * <p>pxc-xxxxxxxxxx</p>
@@ -488,7 +488,7 @@ public class ReleaseContextDBPublicConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The query node type. Valid values:</p>
+             * <p>The queried node type. Valid values:</p>
              * <ul>
              * <li>service</li>
              * <li>dashboard</li>
@@ -503,7 +503,7 @@ public class ReleaseContextDBPublicConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database endpoint before the switchover.</p>
+             * <p>The database connection address before the switchover.</p>
              * 
              * <strong>example:</strong>
              * <p>***.polarxcontextdb.rds.aliyuncs.com</p>
@@ -514,7 +514,7 @@ public class ReleaseContextDBPublicConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The previous port value.</p>
+             * <p>The previous port number.</p>
              * 
              * <strong>example:</strong>
              * <p>8080</p>

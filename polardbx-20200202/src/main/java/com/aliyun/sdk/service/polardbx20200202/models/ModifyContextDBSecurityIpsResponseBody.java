@@ -290,7 +290,7 @@ public class ModifyContextDBSecurityIpsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The no permission type.</p>
+             * <p>The no-permission type.</p>
              * 
              * <strong>example:</strong>
              * <p>ImplicitDeny</p>
@@ -454,7 +454,7 @@ public class ModifyContextDBSecurityIpsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of task IDs in the task group.</p>
+             * <p>The list of task IDs under the task group.</p>
              */
             public Builder taskIds(java.util.List<Integer> taskIds) {
                 this.taskIds = taskIds;

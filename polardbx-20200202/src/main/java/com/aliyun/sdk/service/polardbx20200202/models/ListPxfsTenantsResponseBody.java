@@ -505,7 +505,7 @@ public class ListPxfsTenantsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current number of logical files for the tenant.</p>
+             * <p>The current number of logical files of the tenant.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>

@@ -80,7 +80,7 @@ public class DeleteContextDBResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the access denial.</p>
+         * <p>The access denied details.</p>
          */
         public Builder accessDeniedDetail(AccessDeniedDetail accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -233,7 +233,7 @@ public class DeleteContextDBResponseBody extends TeaModel {
              * <p>The authentication action.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>polardbx:DeleteContextDB</p>
              */
             public Builder authAction(String authAction) {
                 this.authAction = authAction;
@@ -244,7 +244,7 @@ public class DeleteContextDBResponseBody extends TeaModel {
              * <p>The display name of the authentication principal.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>Sample RAM user</p>
              */
             public Builder authPrincipalDisplayName(String authPrincipalDisplayName) {
                 this.authPrincipalDisplayName = authPrincipalDisplayName;
@@ -263,7 +263,7 @@ public class DeleteContextDBResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the authentication principal.</p>
+             * <p>The authentication principal type.</p>
              * 
              * <strong>example:</strong>
              * <p>222</p>
@@ -285,7 +285,7 @@ public class DeleteContextDBResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the permission denial.</p>
+             * <p>The no permission type.</p>
              * 
              * <strong>example:</strong>
              * <p>ImplicitDeny</p>
@@ -427,7 +427,7 @@ public class DeleteContextDBResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The context service dashboard instance name.</p>
+             * <p>The dashboard instance name of the context service.</p>
              * 
              * <strong>example:</strong>
              * <p>pxt-*********-d</p>
@@ -438,7 +438,7 @@ public class DeleteContextDBResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The context service service instance name.</p>
+             * <p>The service instance name of the context service.</p>
              * 
              * <strong>example:</strong>
              * <p>pxt-*********-s</p>

@@ -1008,7 +1008,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Deletes the custom endpoint of a specified database instance and closes the access entry for the domain name.</p>
+     * <p>Deletes the custom endpoint of a specified database instance and disables access to the domain name.</p>
      * 
      * @param request the request parameters of DeleteContext0  DeleteContext0Request
      * @return DeleteContext0Response
@@ -1029,7 +1029,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Deletes the custom endpoint of a specified database instance and disables access through the domain name.</p>
+     * <p>Deletes the custom endpoint of a specified database instance and disables access to the domain name.</p>
      * 
      * @param request the request parameters of DeleteContextDB  DeleteContextDBRequest
      * @return DeleteContextDBResponse
@@ -1211,8 +1211,8 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <ul>
      * <li>Binary log files are retained for 15 days by default.</li>
-     * <li>The returned log list includes all log records whose log record end time is later than the query start time and whose log record start time is earlier than the query end time.</li>
-     * <li>If the DownloadLink parameter is not NULL, you can use this URL to download the backup file. The URL is valid for two days after it is generated. Download the file before it expires.</li>
+     * <li>The returned log list includes all log records whose end time is later than the query start time and whose start time is earlier than the query end time.</li>
+     * <li>If DownloadLink is not NULL, you can use this URL to download the backup file. The URL is valid for two days after it is generated. Download the file before it expires.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteOpenSearchWhitelistGroup  DeleteOpenSearchWhitelistGroupRequest
@@ -2264,7 +2264,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <blockquote>
      * <ul>
-     * <li>The SQL audit and analysis feature of PolarDB-X 2.0 is free of charge. However, Simple Log Service charges fees for storage space, read traffic, number of requests, data transformation, and data shipping. For more information about the SQL audit feature, see <a href="https://help.aliyun.com/document_detail/184619.html">Enable SQL audit and analysis</a>.</li>
+     * <li>The SQL audit and analysis feature of PolarDB-X 2.0 is free of charge. However, Simple Log Service charges fees for storage space, read traffic, number of requests, data processing, and data shipping. For more information about the SQL audit feature, see <a href="https://help.aliyun.com/document_detail/184619.html">Enable SQL audit and analysis</a>.</li>
      * </ul>
      * </blockquote>
      * 
@@ -3304,7 +3304,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the PXFS tenants of a specified PolarDB-X instance and returns the quota, throttling, and usage information of the tenants.</p>
+     * <p>Queries the list of PXFS tenants under a specified PolarDB-X instance and returns the tenant quota, throttling, and usage information.</p>
      * 
      * @param request the request parameters of ListPxfsTenants  ListPxfsTenantsRequest
      * @return ListPxfsTenantsResponse
@@ -4006,6 +4006,184 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Specify the target instance and Key. The API operation executes the corresponding read-only SHOW query based on the Key. To specify a database or table, pass the original name, and the API operation constructs the query. If you call this operation as a RAM user, you must have the <code>polardbx:QueryShow</code> permission on the target instance.
+     * For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, Full support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API operation may return <code>UnsupportedCapability</code>.
+     * Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query returns more than 5,000 rows or a single page exceeds 60 KiB, <code>MetaQueryResultExceeded</code> is returned. If a single page is too large, reduce PageSize.
+     * The following table lists the SQL statements executed by default. <code>{db}</code> and <code>{table}</code> are taken from DatabaseName and TableName, respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When Full=true is passed, the API operation uses <code>SHOW FULL</code>, and support is determined by the target kernel. <code>?</code> represents the bound variable name.</p>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th>Key</th>
+     * <th>Query content</th>
+     * <th>Name parameters</th>
+     * <th>Corresponding SQL</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td>DATABASES</td>
+     * <td>Database list</td>
+     * <td>None</td>
+     * <td><code>SHOW DATABASES</code></td>
+     * </tr>
+     * <tr>
+     * <td>CREATE_DATABASE</td>
+     * <td>Database definition</td>
+     * <td>Database name</td>
+     * <td><code>SHOW CREATE DATABASE `{db}`</code></td>
+     * </tr>
+     * <tr>
+     * <td>CREATE_TABLE</td>
+     * <td>Table definition</td>
+     * <td>Database name, table name</td>
+     * <td><code>SHOW CREATE TABLE `{db}`.`{table}`</code></td>
+     * </tr>
+     * <tr>
+     * <td>TABLES</td>
+     * <td>List of tables and views in a database</td>
+     * <td>Database name</td>
+     * <td><code>SHOW TABLES FROM `{db}`</code></td>
+     * </tr>
+     * <tr>
+     * <td>BROADCASTS</td>
+     * <td>Broadcast table list</td>
+     * <td>Database name</td>
+     * <td><code>SHOW BROADCASTS</code></td>
+     * </tr>
+     * <tr>
+     * <td>TABLEGROUP</td>
+     * <td>Table group information</td>
+     * <td>Database name</td>
+     * <td><code>SHOW TABLEGROUP</code></td>
+     * </tr>
+     * <tr>
+     * <td>TOPOLOGY</td>
+     * <td>Physical topology of a table</td>
+     * <td>Database name, table name</td>
+     * <td><code>SHOW TOPOLOGY FROM `{db}`.`{table}`</code></td>
+     * </tr>
+     * <tr>
+     * <td>TABLE_INFO</td>
+     * <td>Detailed table information</td>
+     * <td>Database name, table name</td>
+     * <td><code>SHOW TABLE INFO `{db}`.`{table}`</code></td>
+     * </tr>
+     * <tr>
+     * <td>STORAGE</td>
+     * <td>Storage node information</td>
+     * <td>None</td>
+     * <td><code>SHOW STORAGE</code></td>
+     * </tr>
+     * <tr>
+     * <td>DS</td>
+     * <td>Data source information</td>
+     * <td>None</td>
+     * <td><code>SHOW DS</code></td>
+     * </tr>
+     * <tr>
+     * <td>PROCESSLIST</td>
+     * <td>Sessions and executing statements</td>
+     * <td>None</td>
+     * <td><code>SHOW PROCESSLIST</code></td>
+     * </tr>
+     * <tr>
+     * <td>PHYSICAL_PROCESSLIST</td>
+     * <td>Sessions on physical storage nodes</td>
+     * <td>None</td>
+     * <td><code>SHOW PHYSICAL_PROCESSLIST</code></td>
+     * </tr>
+     * <tr>
+     * <td>TRANS</td>
+     * <td>Active transactions</td>
+     * <td>Database name</td>
+     * <td><code>SHOW TRANS</code></td>
+     * </tr>
+     * <tr>
+     * <td>COLUMNAR_TRANS</td>
+     * <td>Column store transactions</td>
+     * <td>Database name</td>
+     * <td><code>SHOW COLUMNAR TRANS</code></td>
+     * </tr>
+     * <tr>
+     * <td>LOCAL_DEADLOCKS</td>
+     * <td>Local deadlocks</td>
+     * <td>None</td>
+     * <td><code>SHOW LOCAL DEADLOCKS</code></td>
+     * </tr>
+     * <tr>
+     * <td>GLOBAL_DEADLOCKS</td>
+     * <td>Global deadlocks</td>
+     * <td>None</td>
+     * <td><code>SHOW GLOBAL DEADLOCKS</code></td>
+     * </tr>
+     * <tr>
+     * <td>METADATA_LOCK</td>
+     * <td>Metadata locks of a table</td>
+     * <td>Database name, table name</td>
+     * <td><code>SHOW METADATA LOCK `{db}`.`{table}`</code></td>
+     * </tr>
+     * <tr>
+     * <td>VARIABLES</td>
+     * <td>Global variables</td>
+     * <td>Variable name (optional)</td>
+     * <td><code>SHOW GLOBAL VARIABLES</code>. If VariableName is passed, <code>SHOW GLOBAL VARIABLES WHERE Variable_name = ?</code> is executed.</td>
+     * </tr>
+     * <tr>
+     * <td>STATS</td>
+     * <td>Instance running statistics</td>
+     * <td>None</td>
+     * <td><code>SHOW STATS</code></td>
+     * </tr>
+     * <tr>
+     * <td>DDL</td>
+     * <td>DDL job list</td>
+     * <td>Database name</td>
+     * <td><code>SHOW DDL</code></td>
+     * </tr>
+     * <tr>
+     * <td>DDL_RESULT</td>
+     * <td>DDL job execution results</td>
+     * <td>Database name</td>
+     * <td><code>SHOW DDL RESULT</code></td>
+     * </tr>
+     * <tr>
+     * <td>DDL_STATUS</td>
+     * <td>DDL job execution status</td>
+     * <td>Database name</td>
+     * <td><code>SHOW DDL STATUS</code></td>
+     * </tr>
+     * <tr>
+     * <td>CCL_RULES</td>
+     * <td>Concurrency control rules</td>
+     * <td>None</td>
+     * <td><code>SHOW CCL_RULES</code></td>
+     * </tr>
+     * <tr>
+     * <td>SEQUENCES</td>
+     * <td>Sequence list</td>
+     * <td>Database name</td>
+     * <td><code>SHOW SEQUENCES</code></td>
+     * </tr>
+     * </tbody></table>
+     * 
+     * @param request the request parameters of QueryShow  QueryShowRequest
+     * @return QueryShowResponse
+     */
+    @Override
+    public CompletableFuture<QueryShowResponse> queryShow(QueryShowRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("QueryShow").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(QueryShowResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<QueryShowResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of RefreshImportMeta  RefreshImportMetaRequest
      * @return RefreshImportMetaResponse
      */
@@ -4043,7 +4221,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>This API operation confirms that no active connections exist before a rollback task to ensure operational security.</p>
+     * <p>This operation verifies that no active connections exist before a rollback task to ensure operational security.</p>
      * 
      * @param request the request parameters of ReleaseContext0PublicConnection  ReleaseContext0PublicConnectionRequest
      * @return ReleaseContext0PublicConnectionResponse
@@ -4064,7 +4242,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>This operation is used to confirm that no active connections exist before a rollback task, ensuring operation safety.</p>
+     * <p>This API operation verifies that no active connections exist before a rollback task to ensure operational security.</p>
      * 
      * @param request the request parameters of ReleaseContextDBPublicConnection  ReleaseContextDBPublicConnectionRequest
      * @return ReleaseContextDBPublicConnectionResponse

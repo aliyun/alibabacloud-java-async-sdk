@@ -75,11 +75,11 @@ public class DescribeMem0InfoRequest extends Request {
         } 
 
         /**
-         * <p>The name of the instance.</p>
+         * <p>The instance name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>pxc-spsil01pww4hfz</p>
+         * <p>pxc-spsil01pwwxxxx</p>
          */
         public Builder DBInstanceName(String DBInstanceName) {
             this.putQueryParameter("DBInstanceName", DBInstanceName);

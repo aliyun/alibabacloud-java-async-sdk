@@ -105,7 +105,7 @@ public class QueryColumnarLogSSERequest extends Request {
         } 
 
         /**
-         * <p>The ID of the PolarDB-X instance whose column store audit logs you want to query.</p>
+         * <p>The ID of the PolarDB-X instance for which you want to query the column store audit logs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -118,7 +118,7 @@ public class QueryColumnarLogSSERequest extends Request {
         }
 
         /**
-         * <p>The maximum number of result rows to return for this request. Valid values: 1 to 10000. If this parameter is not specified, no additional row limit is applied to the SQL statement submitted by the caller. The result is still subject to the server-side SSE upper limit of 10000 rows and the top-level LIMIT clause in the SQL statement.</p>
+         * <p>The maximum number of result rows to return for this request. Valid values: 1 to 10000. If this parameter is not specified, the SQL statement submitted by the caller is not additionally restricted, but it is still subject to the server-side Server-Sent Events (SSE) limit of 10,000 rows and the top-level LIMIT clause in the SQL statement.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -130,7 +130,7 @@ public class QueryColumnarLogSSERequest extends Request {
         }
 
         /**
-         * <p>The region ID of the request. The value must match the region where the SQLQuery service is deployed.</p>
+         * <p>The region ID. It must be the same as the region where the SQLQuery service is deployed.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -143,7 +143,7 @@ public class QueryColumnarLogSSERequest extends Request {
         }
 
         /**
-         * <p>The read-only query statement to execute. Only a single MySQL SELECT statement is supported. The query table must use the fully qualified form polardbx_sls.<table_name>, and only the following tables are allowed: polardbx_sls.polardbx_log (kernel logs), polardbx_sls.slow_detail_log (slow query logs), polardbx_sls.slow_trans_log (slow transaction logs), and polardbx_sls.sql_audit_log (audit logs). Multi-statement queries, write operations, locks, user variables, dynamic placeholders, and reserved hints are not supported.</p>
+         * <p>The read-only query statement to be executed. Only a single MySQL SELECT statement is supported. The queried table must be fully qualified in the polardbx_sls.<table_name> format. Only the following tables are supported: polardbx_sls.polardbx_log (kernel logs), polardbx_sls.slow_detail_log (slow query logs), polardbx_sls.slow_trans_log (slow transaction logs), and polardbx_sls.sql_audit_log (audit logs). Multi-statements, write operations, locks, user variables, dynamic placeholders, and reserved hints are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

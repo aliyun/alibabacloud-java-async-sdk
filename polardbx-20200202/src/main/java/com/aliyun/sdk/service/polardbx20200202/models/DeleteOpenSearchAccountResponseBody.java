@@ -80,7 +80,7 @@ public class DeleteOpenSearchAccountResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The access denial details.</p>
+         * <p>The details of the access denial.</p>
          */
         public Builder accessDeniedDetail(AccessDeniedDetail accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -88,7 +88,7 @@ public class DeleteOpenSearchAccountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data structure.</p>
+         * <p>The data struct.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -241,7 +241,7 @@ public class DeleteOpenSearchAccountResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the authentication principal.</p>
+             * <p>The display name of the security principal.</p>
              * 
              * <strong>example:</strong>
              * <p>Sample RAM user</p>
@@ -252,7 +252,7 @@ public class DeleteOpenSearchAccountResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The owner ID of the authentication principal.</p>
+             * <p>The owner ID of the security principal.</p>
              * 
              * <strong>example:</strong>
              * <p>111</p>
@@ -263,7 +263,7 @@ public class DeleteOpenSearchAccountResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the authentication principal.</p>
+             * <p>The type of the security principal.</p>
              * 
              * <strong>example:</strong>
              * <p>222</p>

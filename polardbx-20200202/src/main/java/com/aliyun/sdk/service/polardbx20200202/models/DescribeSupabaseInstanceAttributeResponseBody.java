@@ -233,7 +233,7 @@ public class DescribeSupabaseInstanceAttributeResponseBody extends TeaModel {
              * <p>The authentication action.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>testxxx</p>
              */
             public Builder authAction(String authAction) {
                 this.authAction = authAction;
@@ -244,7 +244,7 @@ public class DescribeSupabaseInstanceAttributeResponseBody extends TeaModel {
              * <p>The display name of the authentication principal.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>testxxx</p>
              */
             public Builder authPrincipalDisplayName(String authPrincipalDisplayName) {
                 this.authPrincipalDisplayName = authPrincipalDisplayName;
@@ -274,7 +274,7 @@ public class DescribeSupabaseInstanceAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The encoded diagnostic message.</p>
+             * <p>The diagnostic message.</p>
              * 
              * <strong>example:</strong>
              * <p>AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==</p>
@@ -285,7 +285,7 @@ public class DescribeSupabaseInstanceAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of missing permissions.</p>
+             * <p>The no permission type.</p>
              * 
              * <strong>example:</strong>
              * <p>ImplicitDeny</p>
@@ -884,7 +884,7 @@ public class DescribeSupabaseInstanceAttributeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The connection endpoints.</p>
+             * <p>The endpoints.</p>
              */
             public Builder connAddrs(java.util.List<ConnAddrs> connAddrs) {
                 this.connAddrs = connAddrs;
@@ -914,7 +914,7 @@ public class DescribeSupabaseInstanceAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DPI engine version.</p>
+             * <p>The database engine version.</p>
              * 
              * <strong>example:</strong>
              * <p>2.0</p>
@@ -936,7 +936,7 @@ public class DescribeSupabaseInstanceAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The latest minor engine version.</p>
+             * <p>The latest minor version.</p>
              * 
              * <strong>example:</strong>
              * <p>polardb-2.6.0_xcluster8.4.21-20260716_pxbaas-20260915</p>
@@ -958,7 +958,7 @@ public class DescribeSupabaseInstanceAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minor engine version.</p>
+             * <p>The minor version.</p>
              * 
              * <strong>example:</strong>
              * <p>polardb-2.6.0_xcluster8.4.21-20260716_pxbaas-20260915</p>
@@ -1087,7 +1087,7 @@ public class DescribeSupabaseInstanceAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The complete HTTP access URL for WebApps. This parameter is not returned if WebApps is not enabled.</p>
+             * <p>The HTTP access URL of the app.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://example.com:8000/apps/">http://example.com:8000/apps/</a></p>
@@ -1098,7 +1098,7 @@ public class DescribeSupabaseInstanceAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The complete HTTPS access URL for WebApps. This parameter is not returned if WebApps is not enabled.</p>
+             * <p>The HTTPS access URL of the app.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://example.com:8443/apps/">https://example.com:8443/apps/</a></p>

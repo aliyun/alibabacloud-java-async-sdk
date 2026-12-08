@@ -80,7 +80,7 @@ public class ReleasePxfsPublicConnectionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The detailed cause of the access denial.</p>
+         * <p>The details of the access denial.</p>
          */
         public Builder accessDeniedDetail(AccessDeniedDetail accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -241,7 +241,7 @@ public class ReleasePxfsPublicConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identity used for authentication in the request.</p>
+             * <p>The display name of the identity used for authentication in the request.</p>
              * 
              * <strong>example:</strong>
              * <p>Sample RAM user</p>
@@ -252,7 +252,7 @@ public class ReleasePxfsPublicConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The owner ID of the authentication principal.</p>
+             * <p>The owner ID of the authenticated principal.</p>
              * 
              * <strong>example:</strong>
              * <p>111</p>
@@ -263,7 +263,7 @@ public class ReleasePxfsPublicConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the authentication principal.</p>
+             * <p>The type of the authenticated principal.</p>
              * 
              * <strong>example:</strong>
              * <p>222</p>
@@ -390,7 +390,7 @@ public class ReleasePxfsPublicConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Agent file service instance ID.</p>
+             * <p>The agent file service instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>pxfs-xxxxxxxx</p>

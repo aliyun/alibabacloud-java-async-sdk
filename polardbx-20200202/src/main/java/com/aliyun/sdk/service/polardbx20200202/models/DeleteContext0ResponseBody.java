@@ -427,7 +427,7 @@ public class DeleteContext0ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the dashboard instance for the context service.</p>
+             * <p>The name of the dashboard replica set for the context service.</p>
              * 
              * <strong>example:</strong>
              * <p>pxt-*********-d</p>
@@ -438,7 +438,7 @@ public class DeleteContext0ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the service instance for the context service.</p>
+             * <p>The name of the service replica set for the context service.</p>
              * 
              * <strong>example:</strong>
              * <p>pxt-*********-s</p>

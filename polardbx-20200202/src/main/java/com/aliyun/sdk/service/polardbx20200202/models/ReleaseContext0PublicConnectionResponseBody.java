@@ -80,7 +80,7 @@ public class ReleaseContext0PublicConnectionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The detailed reasons for the access denial.</p>
+         * <p>The details of the access denial.</p>
          */
         public Builder accessDeniedDetail(AccessDeniedDetail accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -230,7 +230,7 @@ public class ReleaseContext0PublicConnectionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description as mentioned above.</p>
+             * <p>The authentication action.</p>
              * 
              * <strong>example:</strong>
              * <p>polardbx:ReleaseContext0PublicConnection</p>
@@ -252,7 +252,7 @@ public class ReleaseContext0PublicConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description as mentioned above.</p>
+             * <p>The authentication action.</p>
              * 
              * <strong>example:</strong>
              * <p>111</p>
@@ -263,7 +263,7 @@ public class ReleaseContext0PublicConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description as mentioned above.</p>
+             * <p>The authentication action.</p>
              * 
              * <strong>example:</strong>
              * <p>222</p>
@@ -274,7 +274,7 @@ public class ReleaseContext0PublicConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The diagnostic information.</p>
+             * <p>The diagnostic message.</p>
              * 
              * <strong>example:</strong>
              * <p>AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==</p>
