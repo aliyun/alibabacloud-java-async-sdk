@@ -48,6 +48,10 @@ public class CreateOpaStrategyNewRequest extends Request {
     private Boolean maliciousImage;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("RegistryScope")
+    private RegistryScope registryScope;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleAction")
     private Integer ruleAction;
 
@@ -84,6 +88,7 @@ public class CreateOpaStrategyNewRequest extends Request {
         this.imageName = builder.imageName;
         this.label = builder.label;
         this.maliciousImage = builder.maliciousImage;
+        this.registryScope = builder.registryScope;
         this.ruleAction = builder.ruleAction;
         this.scopes = builder.scopes;
         this.strategyId = builder.strategyId;
@@ -156,6 +161,13 @@ public class CreateOpaStrategyNewRequest extends Request {
     }
 
     /**
+     * @return registryScope
+     */
+    public RegistryScope getRegistryScope() {
+        return this.registryScope;
+    }
+
+    /**
      * @return ruleAction
      */
     public Integer getRuleAction() {
@@ -212,6 +224,7 @@ public class CreateOpaStrategyNewRequest extends Request {
         private java.util.List<String> imageName; 
         private java.util.List<String> label; 
         private Boolean maliciousImage; 
+        private RegistryScope registryScope; 
         private Integer ruleAction; 
         private java.util.List<Scopes> scopes; 
         private Long strategyId; 
@@ -233,6 +246,7 @@ public class CreateOpaStrategyNewRequest extends Request {
             this.imageName = request.imageName;
             this.label = request.label;
             this.maliciousImage = request.maliciousImage;
+            this.registryScope = request.registryScope;
             this.ruleAction = request.ruleAction;
             this.scopes = request.scopes;
             this.strategyId = request.strategyId;
@@ -255,7 +269,7 @@ public class CreateOpaStrategyNewRequest extends Request {
         /**
          * <p>The cluster ID.</p>
          * <blockquote>
-         * <p>Notice: <strong>[Deprecated]</strong></notice></p>
+         * <p>Notice: Deprecated.</notice></p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -270,7 +284,7 @@ public class CreateOpaStrategyNewRequest extends Request {
         /**
          * <p>The cluster name.</p>
          * <blockquote>
-         * <p>Notice: <strong>[Deprecated]</strong></notice></p>
+         * <p>Notice: Deprecated.</notice></p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -313,7 +327,7 @@ public class CreateOpaStrategyNewRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the policy supports malicious images from the Internet. Valid values:</p>
+         * <p>Specifies whether the policy applies to malicious images from the Internet. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: Supported.</li>
          * <li><strong>false</strong>: Not supported.</li>
@@ -325,6 +339,16 @@ public class CreateOpaStrategyNewRequest extends Request {
         public Builder maliciousImage(Boolean maliciousImage) {
             this.putQueryParameter("MaliciousImage", maliciousImage);
             this.maliciousImage = maliciousImage;
+            return this;
+        }
+
+        /**
+         * <p>The list of sources included in the check. If this parameter is left empty, all sources are included. Limits the ACR image sources to which the rule applies. If this parameter is omitted, images are not filtered by source.</p>
+         */
+        public Builder registryScope(RegistryScope registryScope) {
+            String registryScopeShrink = shrink(registryScope, "RegistryScope", "json");
+            this.putQueryParameter("RegistryScope", registryScopeShrink);
+            this.registryScope = registryScope;
             return this;
         }
 
@@ -355,11 +379,8 @@ public class CreateOpaStrategyNewRequest extends Request {
         }
 
         /**
-         * <p>The policy ID.</p>
-         * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to obtain this parameter.</p>
-         * </blockquote>
-         * <p><notice>This parameter does not take effect when you create a policy.</notice></p>
+         * <p>The policy ID. You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to obtain this parameter.</p>
+         * <p><notice>This parameter is ignored when creating a policy.</notice></p>
          * 
          * <strong>example:</strong>
          * <p>16</p>
@@ -383,10 +404,7 @@ public class CreateOpaStrategyNewRequest extends Request {
         }
 
         /**
-         * <p>The policy template ID.</p>
-         * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/2539952.html">GetOpaStrategyTemplateSummary</a> operation to obtain this parameter.</p>
-         * </blockquote>
+         * <p>The policy template ID. You can call the <a href="https://help.aliyun.com/document_detail/2539952.html">GetOpaStrategyTemplateSummary</a> operation to obtain this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>109</p>
@@ -398,7 +416,7 @@ public class CreateOpaStrategyNewRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the policy supports unscanned images. Valid values:</p>
+         * <p>Specifies whether the policy applies to unscanned images. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: Supported.</li>
          * <li><strong>false</strong>: Not supported.</li>
@@ -482,10 +500,7 @@ public class CreateOpaStrategyNewRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the baseline check item.</p>
-             * <blockquote>
-             * <p>You can call the <a href="https://help.aliyun.com/document_detail/2539883.html">GetOpaClusterBaseLineList</a> operation to query this value (ItemKey).</p>
-             * </blockquote>
+             * <p>The ID of the baseline check item. You can call the <a href="https://help.aliyun.com/document_detail/2539883.html">GetOpaClusterBaseLineList</a> operation to query this value (ItemKey).</p>
              * 
              * <strong>example:</strong>
              * <p>hc.image.checklist.identify.hc_exploit_couchdb_linux.item</p>
@@ -496,10 +511,7 @@ public class CreateOpaStrategyNewRequest extends Request {
             }
 
             /**
-             * <p>The name of the baseline check item.</p>
-             * <blockquote>
-             * <p>You can call the <a href="https://help.aliyun.com/document_detail/2539883.html">GetOpaClusterBaseLineList</a> operation to query this value (Alias).</p>
-             * </blockquote>
+             * <p>The name of the baseline check item. You can call the <a href="https://help.aliyun.com/document_detail/2539883.html">GetOpaClusterBaseLineList</a> operation to query this value (Alias).</p>
              * 
              * <strong>example:</strong>
              * <p>Unauthorized access to CouchDB configuration risk</p>
@@ -644,10 +656,7 @@ public class CreateOpaStrategyNewRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the risky image build command type.</p>
-             * <blockquote>
-             * <p>You can call the <a href="~~ListImageBuildRiskItem~~">ListImageBuildRiskItem</a> operation to query this value.</p>
-             * </blockquote>
+             * <p>The ID of the risky image build command type. You can call the <a href="~~ListImageBuildRiskItem~~">ListImageBuildRiskItem</a> operation to query this value.</p>
              * 
              * <strong>example:</strong>
              * <p>key</p>
@@ -658,10 +667,7 @@ public class CreateOpaStrategyNewRequest extends Request {
             }
 
             /**
-             * <p>The name of the risky image build command type.</p>
-             * <blockquote>
-             * <p>You can call the <a href="~~ListImageBuildRiskItem~~">ListImageBuildRiskItem</a> operation to query this value.</p>
-             * </blockquote>
+             * <p>The name of the risky image build command type. You can call the <a href="~~ListImageBuildRiskItem~~">ListImageBuildRiskItem</a> operation to query this value.</p>
              * 
              * <strong>example:</strong>
              * <p>name</p>
@@ -806,10 +812,7 @@ public class CreateOpaStrategyNewRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the malicious sample.</p>
-             * <blockquote>
-             * <p>You can call the <a href="~~DescribeMatchedMaliciousNames~~">DescribeMatchedMaliciousNames</a> operation to query this value.</p>
-             * </blockquote>
+             * <p>The ID of the malicious sample. You can call the <a href="~~DescribeMatchedMaliciousNames~~">DescribeMatchedMaliciousNames</a> operation to query this value.</p>
              * 
              * <strong>example:</strong>
              * <p>3685699</p>
@@ -820,10 +823,7 @@ public class CreateOpaStrategyNewRequest extends Request {
             }
 
             /**
-             * <p>The name of the malicious sample.</p>
-             * <blockquote>
-             * <p>You can call the <a href="~~DescribeMatchedMaliciousNames~~">DescribeMatchedMaliciousNames</a> operation to query this value.</p>
-             * </blockquote>
+             * <p>The name of the malicious sample. You can call the <a href="~~DescribeMatchedMaliciousNames~~">DescribeMatchedMaliciousNames</a> operation to query this value.</p>
              * 
              * <strong>example:</strong>
              * <p>abnormal binary file</p>
@@ -968,10 +968,7 @@ public class CreateOpaStrategyNewRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the sensitive file type.</p>
-             * <blockquote>
-             * <p>You can call the <a href="~~GetSensitiveDefineRuleConfig~~">GetSensitiveDefineRuleConfig</a> operation to query this value.</p>
-             * </blockquote>
+             * <p>The ID of the sensitive file type. You can call the <a href="~~GetSensitiveDefineRuleConfig~~">GetSensitiveDefineRuleConfig</a> operation to query this value.</p>
              * 
              * <strong>example:</strong>
              * <p>key</p>
@@ -982,10 +979,7 @@ public class CreateOpaStrategyNewRequest extends Request {
             }
 
             /**
-             * <p>The name of the sensitive file type.</p>
-             * <blockquote>
-             * <p>You can call the <a href="~~GetSensitiveDefineRuleConfig~~">GetSensitiveDefineRuleConfig</a> operation to query this value.</p>
-             * </blockquote>
+             * <p>The name of the sensitive file type. You can call the <a href="~~GetSensitiveDefineRuleConfig~~">GetSensitiveDefineRuleConfig</a> operation to query this value.</p>
              * 
              * <strong>example:</strong>
              * <p>name</p>
@@ -1130,10 +1124,7 @@ public class CreateOpaStrategyNewRequest extends Request {
             } 
 
             /**
-             * <p>The vulnerability ID.</p>
-             * <blockquote>
-             * <p>You can call the <a href="https://help.aliyun.com/document_detail/471928.html">DescribeVulListPage</a> operation to query this value.</p>
-             * </blockquote>
+             * <p>The vulnerability ID. You can call the <a href="https://help.aliyun.com/document_detail/471928.html">DescribeVulListPage</a> operation to query this value.</p>
              * 
              * <strong>example:</strong>
              * <p>CVE-2023-36034</p>
@@ -1144,10 +1135,7 @@ public class CreateOpaStrategyNewRequest extends Request {
             }
 
             /**
-             * <p>The vulnerability name.</p>
-             * <blockquote>
-             * <p>You can call the <a href="https://help.aliyun.com/document_detail/471928.html">DescribeVulListPage</a> operation to query this value.</p>
-             * </blockquote>
+             * <p>The vulnerability name. You can call the <a href="https://help.aliyun.com/document_detail/471928.html">DescribeVulListPage</a> operation to query this value.</p>
              * 
              * <strong>example:</strong>
              * <p>Microsoft Edge vul</p>
@@ -1493,6 +1481,291 @@ public class CreateOpaStrategyNewRequest extends Request {
      *
      * <p>CreateOpaStrategyNewRequest</p>
      */
+    public static class Exclude extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Namespace")
+        private String namespace;
+
+        @com.aliyun.core.annotation.NameInMap("Registry")
+        private String registry;
+
+        @com.aliyun.core.annotation.NameInMap("Repository")
+        private String repository;
+
+        private Exclude(Builder builder) {
+            this.namespace = builder.namespace;
+            this.registry = builder.registry;
+            this.repository = builder.repository;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Exclude create() {
+            return builder().build();
+        }
+
+        /**
+         * @return namespace
+         */
+        public String getNamespace() {
+            return this.namespace;
+        }
+
+        /**
+         * @return registry
+         */
+        public String getRegistry() {
+            return this.registry;
+        }
+
+        /**
+         * @return repository
+         */
+        public String getRepository() {
+            return this.repository;
+        }
+
+        public static final class Builder {
+            private String namespace; 
+            private String registry; 
+            private String repository; 
+
+            private Builder() {
+            } 
+
+            private Builder(Exclude model) {
+                this.namespace = model.namespace;
+                this.registry = model.registry;
+                this.repository = model.repository;
+            } 
+
+            /**
+             * <p>The name of the ACR namespace. If only the namespace is specified, the scope covers existing and future repositories in the namespace.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example-team</p>
+             */
+            public Builder namespace(String namespace) {
+                this.namespace = namespace;
+                return this;
+            }
+
+            /**
+             * <p>The domain name of the repository in the image pull address, which can include a port. Use the domain name that is actually used when the image is pulled.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>registry.cn-hangzhou.aliyuncs.com</p>
+             */
+            public Builder registry(String registry) {
+                this.registry = registry;
+                return this;
+            }
+
+            /**
+             * <p>The name of the ACR repository. If specified, only this repository is matched. If omitted, the entire namespace is matched.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>order-api</p>
+             */
+            public Builder repository(String repository) {
+                this.repository = repository;
+                return this;
+            }
+
+            public Exclude build() {
+                return new Exclude(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateOpaStrategyNewRequest} extends {@link TeaModel}
+     *
+     * <p>CreateOpaStrategyNewRequest</p>
+     */
+    public static class Include extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Namespace")
+        private String namespace;
+
+        @com.aliyun.core.annotation.NameInMap("Registry")
+        private String registry;
+
+        @com.aliyun.core.annotation.NameInMap("Repository")
+        private String repository;
+
+        private Include(Builder builder) {
+            this.namespace = builder.namespace;
+            this.registry = builder.registry;
+            this.repository = builder.repository;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Include create() {
+            return builder().build();
+        }
+
+        /**
+         * @return namespace
+         */
+        public String getNamespace() {
+            return this.namespace;
+        }
+
+        /**
+         * @return registry
+         */
+        public String getRegistry() {
+            return this.registry;
+        }
+
+        /**
+         * @return repository
+         */
+        public String getRepository() {
+            return this.repository;
+        }
+
+        public static final class Builder {
+            private String namespace; 
+            private String registry; 
+            private String repository; 
+
+            private Builder() {
+            } 
+
+            private Builder(Include model) {
+                this.namespace = model.namespace;
+                this.registry = model.registry;
+                this.repository = model.repository;
+            } 
+
+            /**
+             * <p>The name of the ACR namespace. If only the namespace is specified, the scope covers existing and future repositories in the namespace.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example-team</p>
+             */
+            public Builder namespace(String namespace) {
+                this.namespace = namespace;
+                return this;
+            }
+
+            /**
+             * <p>The domain name of the repository in the image pull address, which can include a port. Use the domain name that is actually used when the image is pulled.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>registry.cn-hangzhou.aliyuncs.com</p>
+             */
+            public Builder registry(String registry) {
+                this.registry = registry;
+                return this;
+            }
+
+            /**
+             * <p>The name of the ACR repository. If specified, only this repository is matched. If omitted, the entire namespace is matched.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>order-api</p>
+             */
+            public Builder repository(String repository) {
+                this.repository = repository;
+                return this;
+            }
+
+            public Include build() {
+                return new Include(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateOpaStrategyNewRequest} extends {@link TeaModel}
+     *
+     * <p>CreateOpaStrategyNewRequest</p>
+     */
+    public static class RegistryScope extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Exclude")
+        private java.util.List<Exclude> exclude;
+
+        @com.aliyun.core.annotation.NameInMap("Include")
+        private java.util.List<Include> include;
+
+        private RegistryScope(Builder builder) {
+            this.exclude = builder.exclude;
+            this.include = builder.include;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static RegistryScope create() {
+            return builder().build();
+        }
+
+        /**
+         * @return exclude
+         */
+        public java.util.List<Exclude> getExclude() {
+            return this.exclude;
+        }
+
+        /**
+         * @return include
+         */
+        public java.util.List<Include> getInclude() {
+            return this.include;
+        }
+
+        public static final class Builder {
+            private java.util.List<Exclude> exclude; 
+            private java.util.List<Include> include; 
+
+            private Builder() {
+            } 
+
+            private Builder(RegistryScope model) {
+                this.exclude = model.exclude;
+                this.include = model.include;
+            } 
+
+            /**
+             * <p>The list of excluded sources. If an image matches both an included source and an excluded source, the exclusion takes precedence.</p>
+             */
+            public Builder exclude(java.util.List<Exclude> exclude) {
+                this.exclude = exclude;
+                return this;
+            }
+
+            /**
+             * <p>The list of sources included in the check. If this parameter is left empty, all sources are included.</p>
+             */
+            public Builder include(java.util.List<Include> include) {
+                this.include = include;
+                return this;
+            }
+
+            public RegistryScope build() {
+                return new RegistryScope(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateOpaStrategyNewRequest} extends {@link TeaModel}
+     *
+     * <p>CreateOpaStrategyNewRequest</p>
+     */
     public static class Scopes extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("AckPolicyInstanceId")
         private String ackPolicyInstanceId;
@@ -1568,7 +1841,7 @@ public class CreateOpaStrategyNewRequest extends Request {
             /**
              * <p>The instance ID of the policy in the cluster.</p>
              * <blockquote>
-             * <p>Notice: This parameter is not required during creation.</p>
+             * <p>Notice: This parameter is not required when creating a policy.</notice></p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1595,10 +1868,7 @@ public class CreateOpaStrategyNewRequest extends Request {
             }
 
             /**
-             * <p>The ID of the cluster included in the policy.</p>
-             * <blockquote>
-             * <p>You can call the <a href="https://help.aliyun.com/document_detail/421736.html">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
-             * </blockquote>
+             * <p>The ID of the cluster included in the policy. You can call the <a href="https://help.aliyun.com/document_detail/421736.html">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>cc50d***015d2</p>
