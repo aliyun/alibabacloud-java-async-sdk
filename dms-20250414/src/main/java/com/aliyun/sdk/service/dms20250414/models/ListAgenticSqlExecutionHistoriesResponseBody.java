@@ -127,7 +127,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code. This field is empty when the request is successful.</p>
+         * <p>The error code. This parameter is empty when the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>INVALID_PARAMETER</p>
@@ -210,6 +210,12 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("AgentOwnerId")
         private String agentOwnerId;
 
+        @com.aliyun.core.annotation.NameInMap("ApiId")
+        private String apiId;
+
+        @com.aliyun.core.annotation.NameInMap("ApiName")
+        private String apiName;
+
         @com.aliyun.core.annotation.NameInMap("CatalogUuid")
         private String catalogUuid;
 
@@ -261,6 +267,8 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
             this.actorType = builder.actorType;
             this.affectedRows = builder.affectedRows;
             this.agentOwnerId = builder.agentOwnerId;
+            this.apiId = builder.apiId;
+            this.apiName = builder.apiName;
             this.catalogUuid = builder.catalogUuid;
             this.clientIp = builder.clientIp;
             this.cost = builder.cost;
@@ -319,6 +327,20 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
          */
         public String getAgentOwnerId() {
             return this.agentOwnerId;
+        }
+
+        /**
+         * @return apiId
+         */
+        public String getApiId() {
+            return this.apiId;
+        }
+
+        /**
+         * @return apiName
+         */
+        public String getApiName() {
+            return this.apiName;
         }
 
         /**
@@ -432,6 +454,8 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
             private String actorType; 
             private Long affectedRows; 
             private String agentOwnerId; 
+            private String apiId; 
+            private String apiName; 
             private String catalogUuid; 
             private String clientIp; 
             private Long cost; 
@@ -457,6 +481,8 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
                 this.actorType = model.actorType;
                 this.affectedRows = model.affectedRows;
                 this.agentOwnerId = model.agentOwnerId;
+                this.apiId = model.apiId;
+                this.apiName = model.apiName;
                 this.catalogUuid = model.catalogUuid;
                 this.clientIp = model.clientIp;
                 this.cost = model.cost;
@@ -523,13 +549,35 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user to whom the agent belongs, starting with usr_.</p>
+             * <p>The ID of the user to which the agent belongs. The ID starts with usr_.</p>
              * 
              * <strong>example:</strong>
              * <p>usr_10001</p>
              */
             public Builder agentOwnerId(String agentOwnerId) {
                 this.agentOwnerId = agentOwnerId;
+                return this;
+            }
+
+            /**
+             * <p>The API ID of the data service.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>api-hzkp1dtxxxxxx</p>
+             */
+            public Builder apiId(String apiId) {
+                this.apiId = apiId;
+                return this;
+            }
+
+            /**
+             * <p>The name of the data service API.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>user_test_api</p>
+             */
+            public Builder apiName(String apiName) {
+                this.apiName = apiName;
                 return this;
             }
 
@@ -545,7 +593,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP address of the client that initiated the execution, excluding the port. This field is empty in workflow scenarios or when not recorded.</p>
+             * <p>The IP address of the client that initiated the execution, excluding the port. This parameter is empty in workflow scenarios or when not recorded.</p>
              * 
              * <strong>example:</strong>
              * <p>203.0.113.10</p>
@@ -663,7 +711,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
              * <p>The execution scenario. Valid values:</p>
              * <ul>
              * <li>AGENT_QUERY: The agent directly executes the SQL statement.</li>
-             * <li>WORKFLOW_QUERY: The SQL statement is executed asynchronously through a workflow.</li>
+             * <li>WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -686,7 +734,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution start time, in the yyyy-MM-dd HH:mm:ss format.</p>
+             * <p>The execution start time. Format: yyyy-MM-dd HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-01-01 00:00:00</p>
@@ -697,7 +745,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The workflow ID. This field may be empty in non-workflow scenarios.</p>
+             * <p>The workflow ID. This parameter may be empty in non-workflow scenarios.</p>
              * 
              * <strong>example:</strong>
              * <p>wf-10001</p>

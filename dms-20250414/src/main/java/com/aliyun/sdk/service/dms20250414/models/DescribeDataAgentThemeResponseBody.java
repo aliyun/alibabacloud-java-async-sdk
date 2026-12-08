@@ -114,7 +114,7 @@ public class DescribeDataAgentThemeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code returned when the request fails.</p>
+         * <p>The error code returned when an exception occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -147,7 +147,7 @@ public class DescribeDataAgentThemeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <p>Specifies whether the request is successful. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: The request is successful.</li>
          * <li><strong>false</strong>: The request fails.</li>
@@ -186,6 +186,9 @@ public class DescribeDataAgentThemeResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ReferTo")
         private String referTo;
 
+        @com.aliyun.core.annotation.NameInMap("RelatedCustomAgentIds")
+        private java.util.List<String> relatedCustomAgentIds;
+
         @com.aliyun.core.annotation.NameInMap("ThemeFrom")
         private String themeFrom;
 
@@ -204,6 +207,7 @@ public class DescribeDataAgentThemeResponseBody extends TeaModel {
             this.description = builder.description;
             this.modifiedAt = builder.modifiedAt;
             this.referTo = builder.referTo;
+            this.relatedCustomAgentIds = builder.relatedCustomAgentIds;
             this.themeFrom = builder.themeFrom;
             this.themeId = builder.themeId;
             this.themeName = builder.themeName;
@@ -254,6 +258,13 @@ public class DescribeDataAgentThemeResponseBody extends TeaModel {
         }
 
         /**
+         * @return relatedCustomAgentIds
+         */
+        public java.util.List<String> getRelatedCustomAgentIds() {
+            return this.relatedCustomAgentIds;
+        }
+
+        /**
          * @return themeFrom
          */
         public String getThemeFrom() {
@@ -287,6 +298,7 @@ public class DescribeDataAgentThemeResponseBody extends TeaModel {
             private String description; 
             private String modifiedAt; 
             private String referTo; 
+            private java.util.List<String> relatedCustomAgentIds; 
             private String themeFrom; 
             private String themeId; 
             private String themeName; 
@@ -301,6 +313,7 @@ public class DescribeDataAgentThemeResponseBody extends TeaModel {
                 this.description = model.description;
                 this.modifiedAt = model.modifiedAt;
                 this.referTo = model.referTo;
+                this.relatedCustomAgentIds = model.relatedCustomAgentIds;
                 this.themeFrom = model.themeFrom;
                 this.themeId = model.themeId;
                 this.themeName = model.themeName;
@@ -308,7 +321,7 @@ public class DescribeDataAgentThemeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The common scenarios. Valid values: report, infographic, and others.</p>
+             * <p>The common scenarios of the theme, such as report or infographic.</p>
              * 
              * <strong>example:</strong>
              * <p>custom</p>
@@ -352,7 +365,7 @@ public class DescribeDataAgentThemeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tracing information of the theme. This field is currently not enabled.</p>
+             * <p>The tracing information of the theme. This feature is currently disabled.</p>
              * 
              * <strong>example:</strong>
              * <p>6d1e3f9a-<strong><strong>-</strong></strong>-****-2b8c4e6f0a1d</p>
@@ -363,7 +376,15 @@ public class DescribeDataAgentThemeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source of the theme. Valid values: system, custom.</p>
+             * <p>The list of custom agents associated with the theme.</p>
+             */
+            public Builder relatedCustomAgentIds(java.util.List<String> relatedCustomAgentIds) {
+                this.relatedCustomAgentIds = relatedCustomAgentIds;
+                return this;
+            }
+
+            /**
+             * <p>The source of the theme: system or custom.</p>
              * 
              * <strong>example:</strong>
              * <p>custom</p>
@@ -374,7 +395,7 @@ public class DescribeDataAgentThemeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The business ID of the theme.</p>
+             * <p>The business identifier of the theme.</p>
              * 
              * <strong>example:</strong>
              * <p>0f8b2c1d***********9a3e5f7b1c2d</p>
@@ -396,11 +417,7 @@ public class DescribeDataAgentThemeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The stage of the theme. Valid values:</p>
-             * <ul>
-             * <li>design: The theme contains only design.md.</li>
-             * <li>template: The theme is complete and renderable.</li>
-             * </ul>
+             * <p>The stage of the theme: design (design.md only) or template (complete and renderable).</p>
              * 
              * <strong>example:</strong>
              * <p>template</p>
