@@ -145,7 +145,7 @@ public class GetVideoTaskResultResponseBody extends TeaModel {
         } 
 
         /**
-         * <p><strong>Business error code.</strong> Returns &quot;OK&quot; if the request succeeds.</p>
+         * <p><strong>The business error code.</strong> &quot;OK&quot; is returned if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -167,7 +167,7 @@ public class GetVideoTaskResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The cause of the failure. This parameter is returned only when the task status is failed.</p>
+         * <p>The reason for the failure. This parameter is returned only when the task status is failed.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -189,7 +189,7 @@ public class GetVideoTaskResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The task status. Valid values: <code>running</code>, <code>succeeded</code>, and <code>failed</code>. Set the polling interval to at least 5 seconds.</p>
+         * <p>The node status. Valid values: running, succeeded, and failed. Poll the node status at a polling interval of no less than 5 seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>succeeded</p>
@@ -288,7 +288,7 @@ public class GetVideoTaskResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The OSS key of the output object.</p>
+             * <p>The OSS object key of the generated video.</p>
              * 
              * <strong>example:</strong>
              * <p>ai_deep_sign/1192853035118460/image-generation/2026/06/25/024d6974-1b14-4741-8919-9d02b7e3901b.mp4</p>
@@ -299,7 +299,7 @@ public class GetVideoTaskResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The presigned download URL of the C2PA-signed object stored in OSS.</p>
+             * <p>The presigned download URL for the video stored in OSS after C2PA signing.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://duguang-database-public.oss-cn-hangzhou.aliyuncs.com/cosmetic_plicense_init/024d6974-1b14-4741-8919-9d02b7e3901b.mp4">http://duguang-database-public.oss-cn-hangzhou.aliyuncs.com/cosmetic_plicense_init/024d6974-1b14-4741-8919-9d02b7e3901b.mp4</a></p>

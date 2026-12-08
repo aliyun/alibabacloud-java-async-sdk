@@ -60,7 +60,7 @@ public class GetC2paSignResultRequest extends Request {
         } 
 
         /**
-         * <p>The opaque task ID returned by CreateC2paSignTask. The ID can be up to 64 characters in length.</p>
+         * <p>The opaque task ID returned by <code>CreateC2paSignTask</code>, which contains a maximum of 64 characters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
