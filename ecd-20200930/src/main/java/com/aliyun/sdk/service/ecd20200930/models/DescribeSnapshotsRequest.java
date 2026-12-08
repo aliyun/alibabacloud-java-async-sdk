@@ -304,7 +304,7 @@ public class DescribeSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return per page during paging in a paged query.    </p>
+         * <p>The number of entries to return on each page during paging in a paged query.    </p>
          * <ul>
          * <li>Maximum value: 100.    </li>
          * <li>Default value: 10.</li>
@@ -320,7 +320,7 @@ public class DescribeSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The query token. Set the value to the NextToken value returned from the previous API call.</p>
+         * <p>The query token. The value is the NextToken parameter value returned from the previous API call.</p>
          * 
          * <strong>example:</strong>
          * <p>8051af8d01b5479bec9f5ddf02e4a8fbd0ab6e7e43f8****</p>
@@ -344,7 +344,7 @@ public class DescribeSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The region ID. You can call the <a href="~~DescribeRegions~~">DescribeRegions</a> operation to query the list of regions supported by Wuying Workspace.</p>
+         * <p>The region ID. You can call <a href="~~DescribeRegions~~">DescribeRegions</a> to query the list of regions supported by Elastic Desktop Service.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -369,7 +369,7 @@ public class DescribeSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The display name of the snapshot. The name must be 2 to 127 characters in length. It must start with a letter or a Chinese character and can contain digits, underscores (_), or hyphens (-). To prevent name conflicts with automatic snapshots, the name cannot start with <code>auto</code>.</p>
+         * <p>The display name of the snapshot. The name must be 2 to 127 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter or a Chinese character. To prevent name conflicts with automatic snapshots, the name cannot start with <code>auto</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>test data cloud disk</p>
@@ -393,10 +393,7 @@ public class DescribeSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The type of the cloud disk for which you want to create a snapshot.</p>
-         * <blockquote>
-         * <p>The values are not case-sensitive.</p>
-         * </blockquote>
+         * <p>The type of the cloud disk for which you want to create a snapshot. The values are not case-sensitive.</p>
          * 
          * <strong>example:</strong>
          * <p>system</p>

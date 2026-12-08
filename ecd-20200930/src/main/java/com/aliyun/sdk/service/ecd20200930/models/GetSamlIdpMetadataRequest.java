@@ -74,7 +74,7 @@ public class GetSamlIdpMetadataRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the office network for which to query the SAML IdP metadata.</p>
+         * <p>The ID of the office network for which you want to query the SAML IdP metadata.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou+dir-66xxxx</p>
