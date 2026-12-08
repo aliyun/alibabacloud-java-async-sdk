@@ -91,7 +91,7 @@ public class MultiModalAsyncCancelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message for the request.</p>
+         * <p>The response message for the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
