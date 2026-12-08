@@ -89,6 +89,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetInstanceAttributeResponse> getInstanceAttribute(GetInstanceAttributeRequest request);
 
     /**
+     * @param request the request parameters of ListAuditRiskRules  ListAuditRiskRulesRequest
+     * @return ListAuditRiskRulesResponse
+     */
+    CompletableFuture<ListAuditRiskRulesResponse> listAuditRiskRules(ListAuditRiskRulesRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Performs a paging query for the columns in a data table and the detection results. If both DataAssetSourceId and InstanceName are specified, DataAssetSourceId takes precedence. In PostgreSQL and Oracle scenarios, you can use the schema.table format for TableName and pass the corresponding EngineType. To query the execution status of column encryption, call ListDataMaskingColumns.
      * To be compatible with historical detection results, if the specified template has no first-screen results and is not filtered by sensitivity level or detection model, the results may fall back to the built-in general detection results. If strict template attribution is required, use the level or model conditions within the template for verification.
