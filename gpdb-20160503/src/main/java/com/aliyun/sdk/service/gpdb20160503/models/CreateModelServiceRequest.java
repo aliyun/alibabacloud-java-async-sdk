@@ -213,7 +213,7 @@ public class CreateModelServiceRequest extends Request {
         }
 
         /**
-         * <p>The idempotency check. For more information, see <a href="https://help.aliyun.com/document_detail/327176.html">How to ensure idempotence</a>.</p>
+         * <p>The client token that is used to ensure idempotence. For more information, see <a href="https://help.aliyun.com/document_detail/327176.html">Ensure idempotence</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>0c593ea1-3bea-11e9-b96b-88**********</p>
@@ -227,7 +227,7 @@ public class CreateModelServiceRequest extends Request {
         /**
          * <p>The instance ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the IDs of all AnalyticDB for PostgreSQL instances in a region.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the IDs of all AnalyticDB for PostgreSQL instances in a specific region.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -290,10 +290,10 @@ public class CreateModelServiceRequest extends Request {
         }
 
         /**
-         * <p>The model parameters. This parameter is not supported.</p>
+         * <p>The model parameters. This parameter is not yet supported.</p>
          * 
          * <strong>example:</strong>
-         * <p>暂未开放</p>
+         * <p>Not yet available</p>
          */
         public Builder modelParams(java.util.Map<String, ?> modelParams) {
             String modelParamsShrink = shrink(modelParams, "ModelParams", "json");
@@ -303,7 +303,7 @@ public class CreateModelServiceRequest extends Request {
         }
 
         /**
-         * <p>The number of model service replicas.</p>
+         * <p>The number of replicas for the model service.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -315,7 +315,7 @@ public class CreateModelServiceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group to which the instance belongs. For information about how to obtain the resource group ID, see <a href="https://help.aliyun.com/document_detail/151181.html">View basic information of a resource group</a>.</p>
+         * <p>The ID of the resource group to which the instance belongs. For more information about how to obtain the resource group ID, see <a href="https://help.aliyun.com/document_detail/151181.html">View the basic information of a resource group</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-bp67acfmxazb4p****</p>
@@ -327,8 +327,8 @@ public class CreateModelServiceRequest extends Request {
         }
 
         /**
-         * <p>The IP whitelist.</p>
-         * <p>The value 127.0.0.1 indicates that no external IP addresses are allowed to access the instance. After the instance is created, you can call the <a href="https://help.aliyun.com/document_detail/86928.html">ModifySecurityIps</a> operation to modify the IP whitelist.</p>
+         * <p>The IP address whitelist.</p>
+         * <p>A value of 127.0.0.1 indicates that no external IP addresses are allowed to access the instance. After the instance is created, you can call the <a href="https://help.aliyun.com/document_detail/86928.html">ModifySecurityIps</a> operation to modify the IP address whitelist.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.0.1</p>

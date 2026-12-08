@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class UpdateSupabaseVersionRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("EnableMultiTenant")
+    private Boolean enableMultiTenant;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("MinorVersion")
     private String minorVersion;
 
@@ -32,6 +36,7 @@ public class UpdateSupabaseVersionRequest extends Request {
 
     private UpdateSupabaseVersionRequest(Builder builder) {
         super(builder);
+        this.enableMultiTenant = builder.enableMultiTenant;
         this.minorVersion = builder.minorVersion;
         this.projectId = builder.projectId;
         this.regionId = builder.regionId;
@@ -48,6 +53,13 @@ public class UpdateSupabaseVersionRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return enableMultiTenant
+     */
+    public Boolean getEnableMultiTenant() {
+        return this.enableMultiTenant;
     }
 
     /**
@@ -72,6 +84,7 @@ public class UpdateSupabaseVersionRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<UpdateSupabaseVersionRequest, Builder> {
+        private Boolean enableMultiTenant; 
         private String minorVersion; 
         private String projectId; 
         private String regionId; 
@@ -82,10 +95,20 @@ public class UpdateSupabaseVersionRequest extends Request {
 
         private Builder(UpdateSupabaseVersionRequest request) {
             super(request);
+            this.enableMultiTenant = request.enableMultiTenant;
             this.minorVersion = request.minorVersion;
             this.projectId = request.projectId;
             this.regionId = request.regionId;
         } 
+
+        /**
+         * <p>Specifies whether to enable schema multi-tenant mode. Set the value to true to enable multi-tenant mode for an existing single-tenant instance. If you do not specify this parameter, the original version upgrade behavior is retained. Multi-tenant mode cannot be disabled for instances where it is already enabled.</p>
+         */
+        public Builder enableMultiTenant(Boolean enableMultiTenant) {
+            this.putQueryParameter("EnableMultiTenant", enableMultiTenant);
+            this.enableMultiTenant = enableMultiTenant;
+            return this;
+        }
 
         /**
          * <p>The target minor version. You can query the supported upgrade versions for the current project by calling GetSupabaseUpdateVersion.</p>
@@ -113,7 +136,7 @@ public class UpdateSupabaseVersionRequest extends Request {
         }
 
         /**
-         * <p>The region ID.</p>
+         * <p>The region ID. It specifies the region for the query or operation.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>

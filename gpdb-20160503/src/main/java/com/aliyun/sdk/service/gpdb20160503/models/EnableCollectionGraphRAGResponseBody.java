@@ -128,8 +128,8 @@ public class EnableCollectionGraphRAGResponseBody extends TeaModel {
         /**
          * <p>The status. Valid values:</p>
          * <ul>
-         * <li><strong>success</strong>: Success.</li>
-         * <li><strong>fail</strong>: Failure.</li>
+         * <li><strong>success</strong>: The operation is successful.</li>
+         * <li><strong>fail</strong>: The operation failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

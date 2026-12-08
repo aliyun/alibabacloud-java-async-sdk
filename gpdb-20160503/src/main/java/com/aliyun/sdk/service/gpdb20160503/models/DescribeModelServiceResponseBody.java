@@ -252,7 +252,7 @@ public class DescribeModelServiceResponseBody extends TeaModel {
          * <p>The model parameters.</p>
          * 
          * <strong>example:</strong>
-         * <p>暂未开放</p>
+         * <p>Not yet available</p>
          */
         public Builder modelParams(java.util.Map<String, ?> modelParams) {
             this.modelParams = modelParams;
@@ -304,7 +304,7 @@ public class DescribeModelServiceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of IP addresses in the IP whitelist, separated by commas.</p>
+         * <p>The list of IP addresses in the IP whitelist group, separated by commas.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.0.1</p>

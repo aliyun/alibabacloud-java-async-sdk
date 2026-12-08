@@ -448,7 +448,7 @@ public class CreateDocumentCollectionRequest extends Request {
          * <ul>
          * <li>hnswflat: HNSW index without quantization compression (default).</li>
          * <li>novam: Graph index without quantization compression, suitable for high-performance scenarios such as real-time recommendation.</li>
-         * <li>novad: Partitioned index with rabitq quantization, suitable for large-scale, low-cost retrieval scenarios.</li>
+         * <li>novad: Partitioned index with RaBitQ quantization, suitable for large-scale, low-cost retrieval scenarios.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -461,9 +461,9 @@ public class CreateDocumentCollectionRequest extends Request {
         }
 
         /**
-         * <p>The name of the document library to create.</p>
+         * <p>The name of the document library to be created.</p>
          * <blockquote>
-         * <p>The name must comply with the object naming conventions of PostgreSQL.</p>
+         * <p>The name must comply with PostgreSQL object naming limits.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -493,7 +493,7 @@ public class CreateDocumentCollectionRequest extends Request {
         }
 
         /**
-         * <p>The vector dimensions. The default value is the dimension supported by the embedding algorithm.</p>
+         * <p>The vector dimensions. The default value is the dimension supported by the vectorization algorithm.</p>
          * 
          * <strong>example:</strong>
          * <p>1024</p>
@@ -505,26 +505,26 @@ public class CreateDocumentCollectionRequest extends Request {
         }
 
         /**
-         * <p>The embedding algorithm. Default value: text-embedding-v3.</p>
+         * <p>The vectorization algorithm. Default value: text-embedding-v3.</p>
          * <blockquote>
          * <p>Supported algorithms:</p>
          * <ul>
-         * <li>text-embedding-v3 (recommended, default): 1024, 768, or 512 dimensions</li>
-         * <li>multimodal-embedding-v1 (recommended): 1024 dimensions, multimodal embedding algorithm</li>
-         * <li>text-embedding-v1: 1536 dimensions</li>
-         * <li>text-embedding-v2: 1536 dimensions</li>
-         * <li>text2vec (not recommended): 1024 dimensions</li>
-         * <li>m3e-base (not recommended): 768 dimensions</li>
-         * <li>m3e-small (not recommended): 512 dimensions</li>
-         * <li>clip-vit-b-32 (not recommended): CLIP ViT-B/32 model, 512 dimensions, image embedding algorithm</li>
-         * <li>clip-vit-b-16 (not recommended): CLIP ViT-B/16 model, 512 dimensions, image embedding algorithm</li>
-         * <li>clip-vit-l-14 (not recommended): CLIP ViT-L/14 model, 768 dimensions, image embedding algorithm</li>
-         * <li>clip-vit-l-14-336px (not recommended): CLIP ViT-L/14@336px model, 768 dimensions, image embedding algorithm</li>
-         * <li>clip-rn50 (not recommended): CLIP RN50 model, 1024 dimensions, image embedding algorithm</li>
-         * <li>clip-rn101 (not recommended): CLIP RN101 model, 512 dimensions, image embedding algorithm</li>
-         * <li>clip-rn50x4 (not recommended): CLIP RN50x4 model, 640 dimensions, image embedding algorithm</li>
-         * <li>clip-rn50x16 (not recommended): CLIP RN50x16 model, 768 dimensions, image embedding algorithm</li>
-         * <li>clip-rn50x64 (not recommended): CLIP RN50x64 model, 1024 dimensions, image embedding algorithm</li>
+         * <li>text-embedding-v3 (recommended, default): 1024, 768, or 512 dimensions.</li>
+         * <li>multimodal-embedding-v1 (recommended): 1024 dimensions, multimodal embedding algorithm.</li>
+         * <li>text-embedding-v1: 1536 dimensions.</li>
+         * <li>text-embedding-v2: 1536 dimensions.</li>
+         * <li>text2vec (not recommended): 1024 dimensions.</li>
+         * <li>m3e-base (not recommended): 768 dimensions.</li>
+         * <li>m3e-small (not recommended): 512 dimensions.</li>
+         * <li>clip-vit-b-32 (not recommended): CLIP ViT-B/32 model, 512 dimensions, image vectorization algorithm.</li>
+         * <li>clip-vit-b-16 (not recommended): CLIP ViT-B/16 model, 512 dimensions, image vectorization algorithm.</li>
+         * <li>clip-vit-l-14 (not recommended): CLIP ViT-L/14 model, 768 dimensions, image vectorization algorithm.</li>
+         * <li>clip-vit-l-14-336px (not recommended): CLIP ViT-L/14@336px model, 768 dimensions, image vectorization algorithm.</li>
+         * <li>clip-rn50 (not recommended): CLIP RN50 model, 1024 dimensions, image vectorization algorithm.</li>
+         * <li>clip-rn101 (not recommended): CLIP RN101 model, 512 dimensions, image vectorization algorithm.</li>
+         * <li>clip-rn50x4 (not recommended): CLIP RN50x4 model, 640 dimensions, image vectorization algorithm.</li>
+         * <li>clip-rn50x16 (not recommended): CLIP RN50x16 model, 768 dimensions, image vectorization algorithm.</li>
+         * <li>clip-rn50x64 (not recommended): CLIP RN50x64 model, 1024 dimensions, image vectorization algorithm.</li>
          * </ul>
          * </blockquote>
          * 
@@ -557,9 +557,6 @@ public class CreateDocumentCollectionRequest extends Request {
          * <blockquote>
          * <p>This parameter is required when knowledge graph construction is enabled.</p>
          * </blockquote>
-         * 
-         * <strong>example:</strong>
-         * <p>Location</p>
          */
         public Builder entityTypes(java.util.List<String> entityTypes) {
             String entityTypesShrink = shrink(entityTypes, "EntityTypes", "json");
@@ -569,14 +566,14 @@ public class CreateDocumentCollectionRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to use mmap to build the HNSW index. Default value: 0. If data deletion is not required and high data upload speed is needed, we recommend that you set this parameter to 1.</p>
+         * <p>Specifies whether to use mmap to build the HNSW index. Default value: 0. If data deletion is not required and high data upload speed is required, we recommend that you set this parameter to 1.</p>
          * <p>Valid values:</p>
          * <ul>
-         * <li>0: Uses the default segment-page storage to build the index. In this mode, shared_buffer in PostgreSQL can be used for caching, and operations such as deletion and update are supported.</li>
-         * <li>1: Uses mmap to build the index. In this mode, operations such as deletion and update are not supported.</li>
+         * <li>0: Uses segment-page storage to build the index by default. This mode can use shared_buffer in PostgreSQL for caching and supports operations such as deletion and updates.</li>
+         * <li>1: Uses mmap to build the index. This mode does not support operations such as deletion and updates.</li>
          * </ul>
          * <blockquote>
-         * <p>Notice: The ExternalStorage parameter is supported only in V6.0. It is not supported in V7.0.</p>
+         * <p>Notice: The ExternalStorage parameter is supported only in V6.0. It is not supported in V7.0.</notice></p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -589,7 +586,7 @@ public class CreateDocumentCollectionRequest extends Request {
         }
 
         /**
-         * <p>The fields used to retrieve data from the full-text index. Separate multiple fields with commas (,). The fields must be keys defined in Metadata.</p>
+         * <p>The fields used for full-text retrieval. Separate multiple fields with commas (,). The fields must be keys defined in Metadata.</p>
          * 
          * <strong>example:</strong>
          * <p>title,page</p>
@@ -601,7 +598,7 @@ public class CreateDocumentCollectionRequest extends Request {
         }
 
         /**
-         * <p>The size of the candidate set when building the index with the HNSW algorithm. The value must be greater than or equal to 2 × HNSW_M.</p>
+         * <p>The size of the candidate set when the HNSW algorithm builds the index. The value must be greater than or equal to 2*HNSW_M.</p>
          * <blockquote>
          * <p>Valid values:</p>
          * <ul>
@@ -629,12 +626,12 @@ public class CreateDocumentCollectionRequest extends Request {
          * </ul>
          * </blockquote>
          * <blockquote>
-         * <p>Recommended values based on vector dimensions:</p>
+         * <p>Recommended settings based on vector dimensions:</p>
          * <ul>
-         * <li>Less than or equal to 384: 16</li>
-         * <li>Greater than 384 and less than or equal to 768: 32</li>
-         * <li>Greater than 768 and less than or equal to 1024: 64</li>
-         * <li>Greater than 1024: 128</li>
+         * <li>Less than or equal to 384: 16.</li>
+         * <li>Greater than 384 and less than or equal to 768: 32.</li>
+         * <li>Greater than 768 and less than or equal to 1024: 64.</li>
+         * <li>Greater than 1024: 128.</li>
          * </ul>
          * </blockquote>
          * 
@@ -648,7 +645,7 @@ public class CreateDocumentCollectionRequest extends Request {
         }
 
         /**
-         * <p>The name of the LLM. Valid values:</p>
+         * <p>The name of the LLM model. Valid values:</p>
          * <ul>
          * <li>knowledge-extract-standard: Default value.</li>
          * <li>knowledge-extract-mini<blockquote>
@@ -686,9 +683,9 @@ public class CreateDocumentCollectionRequest extends Request {
         }
 
         /**
-         * <p>The name of the management account that has the rds_superuser permission.</p>
+         * <p>The name of the administrator account that has the rds_superuser permission.</p>
          * <blockquote>
-         * <p>You can create an account in the console by navigating to Account Management, or by calling the <a href="https://help.aliyun.com/document_detail/2361789.html">CreateAccount</a> operation.</p>
+         * <p>You can create an account in the console by navigating to Account Management, or call the <a href="https://help.aliyun.com/document_detail/2361789.html">CreateAccount</a> operation.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -702,7 +699,7 @@ public class CreateDocumentCollectionRequest extends Request {
         }
 
         /**
-         * <p>The password of the management account.</p>
+         * <p>The password of the administrator account.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -719,12 +716,12 @@ public class CreateDocumentCollectionRequest extends Request {
          * <blockquote>
          * <p>Supported data types:</p>
          * <ul>
-         * <li>For a list of data types, see <a href="https://help.aliyun.com/document_detail/424383.html">Data types</a>.</li>
+         * <li>For the list of data types, see <a href="https://help.aliyun.com/document_detail/424383.html">Data types</a>.</li>
          * <li>The money type is not supported.</li>
          * </ul>
          * </blockquote>
          * <blockquote>
-         * <p>Warning: The id, vector, doc_name, content, loader_metadata, source, and to_tsvector fields are reserved and cannot be used.</p>
+         * <p>Warning: The id, vector, doc_name, content, loader_metadata, source, and to_tsvector fields are reserved and cannot be used.</warning></p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -749,7 +746,7 @@ public class CreateDocumentCollectionRequest extends Request {
         }
 
         /**
-         * <p>The distance metric used when building the vector index.</p>
+         * <p>The method used to build the vector index.</p>
          * <p>Valid values:</p>
          * <ul>
          * <li><strong>l2</strong>: Euclidean distance.</li>
@@ -791,7 +788,7 @@ public class CreateDocumentCollectionRequest extends Request {
         }
 
         /**
-         * <p>The tokenizer used to retrieve data from the full-text index. Default value: zh_cn.</p>
+         * <p>The tokenizer used for full-text retrieval. Default value: zh_cn.</p>
          * 
          * <strong>example:</strong>
          * <p>zh_cn</p>
@@ -803,10 +800,10 @@ public class CreateDocumentCollectionRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the Product Quantization (PQ) algorithm to accelerate index building. It is recommended to enable this feature when the data volume exceeds 500,000. Valid values:</p>
+         * <p>Specifies whether to enable the Product Quantization (PQ) algorithm to accelerate the index. We recommend that you enable this feature when the data volume exceeds 500,000. Valid values:</p>
          * <ul>
-         * <li>0: Disable.</li>
-         * <li>1: Enable (default).</li>
+         * <li>0: Disabled.</li>
+         * <li>1: Enabled (default).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -836,9 +833,6 @@ public class CreateDocumentCollectionRequest extends Request {
          * <blockquote>
          * <p>This parameter is required when knowledge graph construction is enabled.</p>
          * </blockquote>
-         * 
-         * <strong>example:</strong>
-         * <p>Occurred</p>
          */
         public Builder relationshipTypes(java.util.List<String> relationshipTypes) {
             String relationshipTypesShrink = shrink(relationshipTypes, "RelationshipTypes", "json");
@@ -848,7 +842,7 @@ public class CreateDocumentCollectionRequest extends Request {
         }
 
         /**
-         * <p>The metadata fields used to build sparse vectors. Separate multiple fields with commas (,). The fields must be keys defined in Metadata.</p>
+         * <p>The metadata fields used to construct sparse vectors. Separate multiple fields with commas (,). The fields must be keys defined in Metadata.</p>
          * 
          * <strong>example:</strong>
          * <p>title,abstract</p>
@@ -860,7 +854,7 @@ public class CreateDocumentCollectionRequest extends Request {
         }
 
         /**
-         * <p>The sparse vector index configuration. If this parameter is specified, a sparse vector index is created.</p>
+         * <p>The sparse vector index configuration. If this parameter is passed, a sparse vector index is created.</p>
          */
         public Builder sparseVectorIndexConfig(SparseVectorIndexConfig sparseVectorIndexConfig) {
             String sparseVectorIndexConfigShrink = shrink(sparseVectorIndexConfig, "SparseVectorIndexConfig", "json");
@@ -980,9 +974,9 @@ public class CreateDocumentCollectionRequest extends Request {
             }
 
             /**
-             * <p>The size of the candidate set when building the index with the HNSW algorithm. Valid values: 4 to 1000. Default value: 64.</p>
+             * <p>The size of the candidate set when the HNSW algorithm builds the index. Valid values: 4 to 1000. Default value: 64.</p>
              * <blockquote>
-             * <p>This parameter is required only for AnalyticDB for PostgreSQL V7.0 instances, and the value must be greater than or equal to 2 × HNSW_M.</p>
+             * <p>This value is required only for AnalyticDB for PostgreSQL V7.0 instances, and the value must be greater than or equal to 2*HNSW_M.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1003,12 +997,12 @@ public class CreateDocumentCollectionRequest extends Request {
              * </ul>
              * </blockquote>
              * <blockquote>
-             * <p>Recommended values based on vector dimensions:</p>
+             * <p>Recommended settings based on vector dimensions:</p>
              * <ul>
-             * <li>Less than or equal to 384: 16</li>
-             * <li>Greater than 384 and less than or equal to 768: 32</li>
-             * <li>Greater than 768 and less than or equal to 1024: 64</li>
-             * <li>Greater than 1024: 128</li>
+             * <li>Less than or equal to 384: 16.</li>
+             * <li>Greater than 384 and less than or equal to 768: 32.</li>
+             * <li>Greater than 768 and less than or equal to 1024: 64.</li>
+             * <li>Greater than 1024: 128.</li>
              * </ul>
              * </blockquote>
              * 
@@ -1080,7 +1074,7 @@ public class CreateDocumentCollectionRequest extends Request {
             } 
 
             /**
-             * <p>The number of lists (partitions) for Novad. Valid values: [2, 1073741824]. Default value: 256.</p>
+             * <p>The number of Novad lists (partitions). Valid values: [2, 1073741824]. Default value: 256.</p>
              * 
              * <strong>example:</strong>
              * <p>256</p>
@@ -1091,7 +1085,7 @@ public class CreateDocumentCollectionRequest extends Request {
             }
 
             /**
-             * <p>The number of compression bits for rabitq. Valid values: [1, 8]. Default value: 3.</p>
+             * <p>The number of RaBitQ compression bits. Valid values: [1, 8]. Default value: 3.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>

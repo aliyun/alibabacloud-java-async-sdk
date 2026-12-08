@@ -134,7 +134,7 @@ public class DeleteChunksRequest extends Request {
         } 
 
         /**
-         * <p>A list of chunk IDs.</p>
+         * <p>The list of document chunk IDs.</p>
          * <p>This parameter is required.</p>
          */
         public Builder chunkIds(java.util.List<String> chunkIds) {
@@ -147,7 +147,7 @@ public class DeleteChunksRequest extends Request {
         /**
          * <p>The name of the document collection.</p>
          * <blockquote>
-         * <p>You create this document collection by calling the <a href="https://help.aliyun.com/document_detail/2618448.html">CreateDocumentCollection</a> operation. To view existing document collections, call the <a href="https://help.aliyun.com/document_detail/2618452.html">ListDocumentCollections</a> operation.</p>
+         * <p>The document collection is created by the <a href="https://help.aliyun.com/document_detail/2618448.html">CreateDocumentCollection</a> operation. You can call the <a href="https://help.aliyun.com/document_detail/2618452.html">ListDocumentCollections</a> operation to view created document collections.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -163,7 +163,7 @@ public class DeleteChunksRequest extends Request {
         /**
          * <p>The instance ID.</p>
          * <blockquote>
-         * <p>Call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to view details for all AnalyticDB for PostgreSQL instances in a specific region, including their instance IDs.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to view the details of all AnalyticDB for PostgreSQL instances in the target region, including instance IDs.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -177,9 +177,9 @@ public class DeleteChunksRequest extends Request {
         }
 
         /**
-         * <p>The name of the namespace. The default value is public.</p>
+         * <p>The namespace. Default value: public.</p>
          * <blockquote>
-         * <p>Call the <a href="https://help.aliyun.com/document_detail/2401502.html">ListNamespaces</a> operation to view a list of namespaces.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/2401502.html">ListNamespaces</a> operation to view the list.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -194,7 +194,7 @@ public class DeleteChunksRequest extends Request {
         /**
          * <p>The password for the namespace.</p>
          * <blockquote>
-         * <p>This password is set when you call the <a href="https://help.aliyun.com/document_detail/2401495.html">CreateNamespace</a> operation.</p>
+         * <p>This value is specified when you call the <a href="https://help.aliyun.com/document_detail/2401495.html">CreateNamespace</a> operation.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

@@ -223,7 +223,7 @@ public class EnableCollectionGraphRAGRequest extends Request {
         /**
          * <p>The name of the document collection.</p>
          * <blockquote>
-         * <p>The document collection is created by calling the <a href="https://help.aliyun.com/document_detail/2618448.html">CreateDocumentCollection</a> operation. You can call the <a href="https://help.aliyun.com/document_detail/2618452.html">ListDocumentCollections</a> operation to view the created document collections.</p>
+         * <p>A document collection is created by calling the <a href="https://help.aliyun.com/document_detail/2618448.html">CreateDocumentCollection</a> operation. You can call the <a href="https://help.aliyun.com/document_detail/2618452.html">ListDocumentCollections</a> operation to view the created document collections.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -258,9 +258,6 @@ public class EnableCollectionGraphRAGRequest extends Request {
          * <p>This parameter is required when knowledge graph construction is enabled.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Location</p>
          */
         public Builder entityTypes(java.util.List<String> entityTypes) {
             String entityTypesShrink = shrink(entityTypes, "EntityTypes", "json");
@@ -274,7 +271,7 @@ public class EnableCollectionGraphRAGRequest extends Request {
          * <blockquote>
          * <p>Valid values:</p>
          * <ul>
-         * <li>knowledge-extract-standard: Default value.</li>
+         * <li>knowledge-extract-standard: the default value.</li>
          * <li>knowledge-extract-mini</li>
          * </ul>
          * </blockquote>
@@ -294,7 +291,7 @@ public class EnableCollectionGraphRAGRequest extends Request {
         /**
          * <p>The language used to construct the knowledge graph. Valid values:</p>
          * <ul>
-         * <li>Simplified Chinese: Simplified Chinese. Default value.</li>
+         * <li>Simplified Chinese: simplified Chinese. Default value.</li>
          * <li>English: English.</li>
          * </ul>
          * <blockquote>
@@ -355,7 +352,7 @@ public class EnableCollectionGraphRAGRequest extends Request {
         }
 
         /**
-         * <p>The password for the namespace.</p>
+         * <p>The password corresponding to the namespace.</p>
          * <blockquote>
          * <p>This value is specified when you call the <a href="https://help.aliyun.com/document_detail/2401495.html">CreateNamespace</a> operation.</p>
          * </blockquote>
@@ -401,9 +398,6 @@ public class EnableCollectionGraphRAGRequest extends Request {
          * <p>This parameter is required when knowledge graph construction is enabled.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Occurred</p>
          */
         public Builder relationshipTypes(java.util.List<String> relationshipTypes) {
             String relationshipTypesShrink = shrink(relationshipTypes, "RelationshipTypes", "json");

@@ -162,9 +162,6 @@ public class TextEmbeddingRequest extends Request {
 
         /**
          * <p>The list of text content to vectorize. The list can contain up to 100 items.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>What is ADBPG?</p>
          */
         public Builder input(java.util.List<String> input) {
             String inputShrink = shrink(input, "Input", "json");
@@ -174,11 +171,11 @@ public class TextEmbeddingRequest extends Request {
         }
 
         /**
-         * <p>The embedding model. Valid values:</p>
+         * <p>The vector model. Valid values:</p>
          * <ul>
          * <li>text-embedding-v1: 1536 dimensions</li>
          * <li>text-embedding-v2: 1536 dimensions</li>
-         * <li>text-embedding-v3 (default): 1024, 768, and 512 dimensions</li>
+         * <li>text-embedding-v3 (default): 1024, 768, or 512 dimensions</li>
          * <li>text2vec (not recommended): 1024 dimensions</li>
          * <li>m3e-base (not recommended): 768 dimensions</li>
          * <li>m3e-small (not recommended): 512 dimensions</li>

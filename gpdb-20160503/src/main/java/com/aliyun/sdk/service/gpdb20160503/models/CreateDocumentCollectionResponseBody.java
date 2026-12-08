@@ -102,10 +102,10 @@ public class CreateDocumentCollectionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The execution status of the operation. Valid values:</p>
+         * <p>The API execution status. Valid values:</p>
          * <ul>
-         * <li><strong>success</strong>: The operation is successful.</li>
-         * <li><strong>fail</strong>: The operation fails.</li>
+         * <li><strong>success</strong>: The execution is successful.</li>
+         * <li><strong>fail</strong>: The execution fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>

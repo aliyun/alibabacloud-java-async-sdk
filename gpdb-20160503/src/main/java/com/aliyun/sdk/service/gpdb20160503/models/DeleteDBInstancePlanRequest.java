@@ -89,9 +89,9 @@ public class DeleteDBInstancePlanRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the instance.</p>
+         * <p>The instance ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including instance IDs.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the details of all AnalyticDB for PostgreSQL instances in a specified region, including the instance ID.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -114,9 +114,9 @@ public class DeleteDBInstancePlanRequest extends Request {
         }
 
         /**
-         * <p>The ID of the plan.</p>
+         * <p>The plan ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/449398.html">DescribeDBInstancePlans</a> operation to query the details of plans, including plan IDs.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/449398.html">DescribeDBInstancePlans</a> operation to query the details of plans, including the plan ID.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

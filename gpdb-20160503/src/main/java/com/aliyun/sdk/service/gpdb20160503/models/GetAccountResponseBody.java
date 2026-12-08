@@ -119,16 +119,16 @@ public class GetAccountResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The modified account description. The description must meet the following requirements:</p>
+         * <p>The modified description of the account. The description must meet the following requirements:</p>
          * <ul>
-         * <li>The description must start with a Chinese character or an English letter.</li>
-         * <li>The description cannot start with <code>http://</code> or <code>https://</code>.</li>
-         * <li>The description can contain Chinese characters, English characters, underscores (_), hyphens (-), and digits.</li>
-         * <li>The description must be 2 to 256 characters in length.</li>
+         * <li>It must start with a Chinese or English letter.</li>
+         * <li>It cannot start with <code>http://</code> or <code>https://</code>.</li>
+         * <li>It can contain Chinese characters, English letters, underscores (_), hyphens (-), and digits.</li>
+         * <li>It must be 2 to 256 characters in length.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>该账号用来登录的实例为DBInstanceId。用来登录的名称为AccountName。</p>
+         * <p>The instance used for logon is DBInstanceId. The logon name is AccountName</p>
          */
         public Builder accountDescription(String accountDescription) {
             this.accountDescription = accountDescription;
@@ -136,12 +136,12 @@ public class GetAccountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the initial account. The name must meet the following requirements:</p>
+         * <p>The initial account name. The name must meet the following requirements:</p>
          * <ul>
-         * <li>The name can contain lowercase letters, digits, and underscores (_).</li>
-         * <li>The name must start with a lowercase letter and end with a lowercase letter or digit.</li>
-         * <li>The name cannot start with gp.</li>
-         * <li>The name must be 2 to 16 characters in length.</li>
+         * <li>It can contain lowercase letters, digits, and underscores (_).</li>
+         * <li>It must start with a lowercase letter and end with a lowercase letter or a digit.</li>
+         * <li>It cannot start with gp.</li>
+         * <li>It must be 2 to 16 characters in length.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -155,9 +155,9 @@ public class GetAccountResponseBody extends TeaModel {
         /**
          * <p>The status of the database account. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Being created.</li>
-         * <li><strong>1</strong>: In use.</li>
-         * <li><strong>3</strong>: Being deleted.</li>
+         * <li><strong>0</strong>: Creating.</li>
+         * <li><strong>1</strong>: Active.</li>
+         * <li><strong>3</strong>: Deleting.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -174,7 +174,7 @@ public class GetAccountResponseBody extends TeaModel {
          * <li><strong>Normal</strong>: standard account.</li>
          * <li><strong>Admin</strong>: administrator account.</li>
          * </ul>
-         * <p>For more information about the permissions of host accounts, see <a href="https://help.aliyun.com/document_detail/176240.html">Host account permissions</a>.</p>
+         * <p>For more information about the permissions of host accounts, see <a href="https://help.aliyun.com/document_detail/176240.html">Host permissions</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>Normal</p>
@@ -187,7 +187,7 @@ public class GetAccountResponseBody extends TeaModel {
         /**
          * <p>The instance ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the details of all AnalyticDB for PostgreSQL instances in a region, including instance IDs.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance IDs.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

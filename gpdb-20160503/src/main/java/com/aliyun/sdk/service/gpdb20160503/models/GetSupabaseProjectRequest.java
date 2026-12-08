@@ -74,7 +74,7 @@ public class GetSupabaseProjectRequest extends Request {
         } 
 
         /**
-         * <p>The Supabase instance ID. You can obtain this value from the Supabase page in the console.</p>
+         * <p>Instance ID of the Supabase instance. You can obtain instance ID on the Supabase page in the console.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
