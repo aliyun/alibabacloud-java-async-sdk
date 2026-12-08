@@ -99,7 +99,7 @@ public class ListSkillsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of results.</p>
+         * <p>The total number of query results.</p>
          * 
          * <strong>example:</strong>
          * <p>15</p>
@@ -233,10 +233,10 @@ public class ListSkillsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The changelog of the skill version.</p>
+             * <p>The change log of the skill version.</p>
              * 
              * <strong>example:</strong>
-             * <p>修复已知问题。</p>
+             * <p>Fixed known issues</p>
              */
             public Builder changeLog(String changeLog) {
                 this.changeLog = changeLog;
@@ -244,7 +244,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time of the skill version.</p>
+             * <p>The creation time of the skill version. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -256,6 +256,9 @@ public class ListSkillsResponseBody extends TeaModel {
 
             /**
              * <p>The publish status of the skill version.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PUBLISHED</p>
              */
             public Builder publishStatus(String publishStatus) {
                 this.publishStatus = publishStatus;
@@ -266,7 +269,7 @@ public class ListSkillsResponseBody extends TeaModel {
              * <p>The reason for the security scan failure of the skill version.</p>
              * 
              * <strong>example:</strong>
-             * <p>安全扫描未通过。</p>
+             * <p>The security scan failed</p>
              */
             public Builder securityScanFailReason(String securityScanFailReason) {
                 this.securityScanFailReason = securityScanFailReason;
@@ -286,6 +289,9 @@ public class ListSkillsResponseBody extends TeaModel {
 
             /**
              * <p>The security scan status of the skill version.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PASSED</p>
              */
             public Builder securityScanStatus(String securityScanStatus) {
                 this.securityScanStatus = securityScanStatus;
@@ -364,6 +370,9 @@ public class ListSkillsResponseBody extends TeaModel {
 
             /**
              * <p>The agent tag ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>t-0a1b2c3d4e5f6g7h8</p>
              */
             public Builder tagId(String tagId) {
                 this.tagId = tagId;
@@ -419,6 +428,9 @@ public class ListSkillsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("GmtCreated")
         private String gmtCreated;
 
+        @com.aliyun.core.annotation.NameInMap("IsBuiltIn")
+        private Boolean isBuiltIn;
+
         @com.aliyun.core.annotation.NameInMap("SkillIconUrl")
         private String skillIconUrl;
 
@@ -455,6 +467,7 @@ public class ListSkillsResponseBody extends TeaModel {
             this.enable = builder.enable;
             this.envVars = builder.envVars;
             this.gmtCreated = builder.gmtCreated;
+            this.isBuiltIn = builder.isBuiltIn;
             this.skillIconUrl = builder.skillIconUrl;
             this.skillId = builder.skillId;
             this.skillName = builder.skillName;
@@ -531,6 +544,13 @@ public class ListSkillsResponseBody extends TeaModel {
         }
 
         /**
+         * @return isBuiltIn
+         */
+        public Boolean getIsBuiltIn() {
+            return this.isBuiltIn;
+        }
+
+        /**
          * @return skillIconUrl
          */
         public String getSkillIconUrl() {
@@ -602,6 +622,7 @@ public class ListSkillsResponseBody extends TeaModel {
             private Boolean enable; 
             private java.util.Map<String, String> envVars; 
             private String gmtCreated; 
+            private Boolean isBuiltIn; 
             private String skillIconUrl; 
             private String skillId; 
             private String skillName; 
@@ -624,6 +645,7 @@ public class ListSkillsResponseBody extends TeaModel {
                 this.enable = model.enable;
                 this.envVars = model.envVars;
                 this.gmtCreated = model.gmtCreated;
+                this.isBuiltIn = model.isBuiltIn;
                 this.skillIconUrl = model.skillIconUrl;
                 this.skillId = model.skillId;
                 this.skillName = model.skillName;
@@ -658,7 +680,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current effective version number. If no effective version is available, an empty value is returned.</p>
+             * <p>The current effective version number. If no effective version exists, an empty value is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0.0</p>
@@ -703,6 +725,9 @@ public class ListSkillsResponseBody extends TeaModel {
 
             /**
              * <p>The environment variables.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;key&quot;:&quot;value&quot;}</p>
              */
             public Builder envVars(java.util.Map<String, String> envVars) {
                 this.envVars = envVars;
@@ -721,6 +746,14 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
+             * <p>Indicates whether the skill is a built-in skill. If the skill ID is in the built-in skill configuration, true is returned. Otherwise, false is returned.</p>
+             */
+            public Builder isBuiltIn(Boolean isBuiltIn) {
+                this.isBuiltIn = isBuiltIn;
+                return this;
+            }
+
+            /**
              * <p>The URL of the skill icon.</p>
              * 
              * <strong>example:</strong>
@@ -732,7 +765,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique identifier of the skill.</p>
+             * <p>The unique ID of the skill.</p>
              * 
              * <strong>example:</strong>
              * <p>s-04rj8mzqj1fu****</p>
@@ -762,7 +795,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The slug identifier of the skill, which is user-defined and unique within a tenant.</p>
+             * <p>The slug identifier of the skill. It is user-defined and unique within a tenant.</p>
              * 
              * <strong>example:</strong>
              * <p>find-skills****</p>
@@ -773,7 +806,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code of the source market.</p>
+             * <p>The code of the source marketplace.</p>
              * 
              * <strong>example:</strong>
              * <p>CLAWHUB</p>
@@ -784,7 +817,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the source market.</p>
+             * <p>The name of the source marketplace.</p>
              * 
              * <strong>example:</strong>
              * <p>ClawHub</p>
@@ -806,7 +839,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of agent tags that support this skill.</p>
+             * <p>The list of agent tags that support using this skill.</p>
              */
             public Builder supportAgentList(java.util.List<SupportAgentList> supportAgentList) {
                 this.supportAgentList = supportAgentList;
