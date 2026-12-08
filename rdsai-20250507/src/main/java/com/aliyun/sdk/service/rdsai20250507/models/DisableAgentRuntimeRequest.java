@@ -103,6 +103,9 @@ public class DisableAgentRuntimeRequest extends Request {
 
         /**
          * <p>The reserved parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ra-branch-123456789012abcd</p>
          */
         public Builder branchName(String branchName) {
             this.putQueryParameter("BranchName", branchName);

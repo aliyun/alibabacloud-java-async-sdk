@@ -122,7 +122,7 @@ public class StartContextDatabaseSyncSourceDiscoveryResponseBody extends TeaMode
          * <p>The error code.</p>
          * 
          * <strong>example:</strong>
-         * <p>Example value</p>
+         * <p>Sample value</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -152,7 +152,7 @@ public class StartContextDatabaseSyncSourceDiscoveryResponseBody extends TeaMode
          * <p>The message.</p>
          * 
          * <strong>example:</strong>
-         * <p>Example value</p>
+         * <p>Sample value</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -171,7 +171,7 @@ public class StartContextDatabaseSyncSourceDiscoveryResponseBody extends TeaMode
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

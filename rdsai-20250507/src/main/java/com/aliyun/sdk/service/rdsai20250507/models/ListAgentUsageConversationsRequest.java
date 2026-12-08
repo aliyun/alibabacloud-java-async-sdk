@@ -129,7 +129,7 @@ public class ListAgentUsageConversationsRequest extends Request {
         } 
 
         /**
-         * <p>The UUIDs of the IM channels. Separate multiple values with commas. This parameter takes effect only when the IM source is selected.</p>
+         * <p>The UUIDs of the IM channels. Separate multiple UUIDs with commas (,). This parameter takes effect only when the IM source is selected.</p>
          * 
          * <strong>example:</strong>
          * <p>c72ca8e4-70f7-4a2a-9a09-c3c35c4738ec</p>
@@ -141,7 +141,7 @@ public class ListAgentUsageConversationsRequest extends Request {
         }
 
         /**
-         * <p>The NextCursor value returned from the previous query.</p>
+         * <p>The cursor returned from the previous query.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-02T08:15:42|14bd2b24-0cb1-4b13-8c58-ec472830824f</p>
@@ -165,7 +165,7 @@ public class ListAgentUsageConversationsRequest extends Request {
         }
 
         /**
-         * <p>The model IDs. Separate multiple values with commas. If a match is found, the total consumption of the session or message is displayed.</p>
+         * <p>The model IDs. Separate multiple IDs with commas (,). If a match is found, the total consumption of the session or message is displayed.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen4-max</p>
@@ -189,7 +189,7 @@ public class ListAgentUsageConversationsRequest extends Request {
         }
 
         /**
-         * <p>The usage sources. Valid values: chat, im, scheduled_task, and ai_post. Separate multiple values with commas.</p>
+         * <p>The sources. Valid values: chat, im, scheduled_task, and ai_post. Separate multiple values with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>chat,im</p>

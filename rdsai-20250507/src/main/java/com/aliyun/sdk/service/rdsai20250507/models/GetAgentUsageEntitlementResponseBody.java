@@ -67,7 +67,7 @@ public class GetAgentUsageEntitlementResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The current plan, free quota, and pay-as-you-go instances. If a subscription plan is active, the plan edition is returned. Otherwise, the free quota for the current month and available pay-as-you-go instances are returned. The credit value is returned as a string with one decimal place.</p>
+         * <p>The active subscription plan version if a subscription is active. Otherwise, the free quota and available pay-as-you-go instances for the current month, with credits returned as a string with one decimal place.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,7 @@ public class GetAgentUsageEntitlementResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The unique identifier of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>20B57C06-AB61-4A87-9F43-D3AD4399319F</p>
@@ -254,7 +254,7 @@ public class GetAgentUsageEntitlementResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The month to which the free quota belongs, in YYYY-MM format.</p>
+             * <p>The month to which the free quota belongs, in the YYYY-MM format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-12</p>
@@ -265,7 +265,7 @@ public class GetAgentUsageEntitlementResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The edition of the currently active subscription plan. For example, PRO indicates the Professional Edition.</p>
+             * <p>The version of the active subscription plan. For example, PRO indicates the Professional Edition.</p>
              * 
              * <strong>example:</strong>
              * <p>PRO</p>
@@ -295,7 +295,7 @@ public class GetAgentUsageEntitlementResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The date when the free quota is next reset, in YYYY-MM-DD format, calculated based on the time zone specified by Timezone.</p>
+             * <p>The next reset date for the free quota, in the YYYY-MM-DD format, calculated based on the specified time zone.</p>
              * 
              * <strong>example:</strong>
              * <p>2027-01-01</p>

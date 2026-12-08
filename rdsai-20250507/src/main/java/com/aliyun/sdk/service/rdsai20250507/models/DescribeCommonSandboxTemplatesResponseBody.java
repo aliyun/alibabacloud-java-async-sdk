@@ -96,7 +96,7 @@ public class DescribeCommonSandboxTemplatesResponseBody extends TeaModel {
          * <p>A reserved parameter. You can ignore this parameter.</p>
          * 
          * <strong>example:</strong>
-         * <p>None</p>
+         * <p>10</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.maxResults = maxResults;
@@ -104,7 +104,7 @@ public class DescribeCommonSandboxTemplatesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token that specifies the starting position for the query. If you leave this parameter empty, the query starts from the beginning.</p>
+         * <p>The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAc3HCuYhJi/wvpk4xOr0VLYz/NvD85HpgBeRBCusEIeVQ0dHZH9jr+NP3X9Jx0iSoql55b9nd4PIDm252/a0f+U=</p>
@@ -266,7 +266,7 @@ public class DescribeCommonSandboxTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The default memory size for sandboxes created by using this template, in Gi.</p>
+             * <p>The default memory size for sandboxes created by using this template. The unit is Gi.</p>
              * 
              * <strong>example:</strong>
              * <p>1Gi</p>

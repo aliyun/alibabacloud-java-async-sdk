@@ -130,7 +130,10 @@ public class ModifyInstanceConfigRequest extends Request {
         } 
 
         /**
-         * <p>The reserved parameter.</p>
+         * <p>A reserved parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ra-branch-123456789012abcd</p>
          */
         public Builder branchName(String branchName) {
             this.putQueryParameter("BranchName", branchName);
@@ -139,7 +142,7 @@ public class ModifyInstanceConfigRequest extends Request {
         }
 
         /**
-         * <p>The idempotency parameter.</p>
+         * <p>The client token.</p>
          * 
          * <strong>example:</strong>
          * <p>ETnLKlblzczshOTUbOCz****</p>
@@ -151,7 +154,7 @@ public class ModifyInstanceConfigRequest extends Request {
         }
 
         /**
-         * <p>The name of the configuration item to modify. This parameter must be used together with ConfigValue.</p>
+         * <p>The name of the configuration item to be modified. This parameter must be used together with ConfigValue.</p>
          * 
          * <strong>example:</strong>
          * <p>eip、nat</p>
@@ -163,7 +166,7 @@ public class ModifyInstanceConfigRequest extends Request {
         }
 
         /**
-         * <p>The value of the configuration item to modify. This parameter must be used together with ConfigName.</p>
+         * <p>The value of the configuration item to be modified. This parameter must be used together with ConfigName.</p>
          * 
          * <strong>example:</strong>
          * <p>on、off</p>

@@ -80,7 +80,7 @@ public class ModifyInstanceConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The reserved parameter.</p>
+         * <p>A reserved parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>Reserved parameter</p>
@@ -91,7 +91,10 @@ public class ModifyInstanceConfigResponseBody extends TeaModel {
         }
 
         /**
-         * InstanceName.
+         * <p>The ID of the AI application instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ra-supabase-8moov5lxba****</p>
          */
         public Builder instanceName(String instanceName) {
             this.instanceName = instanceName;

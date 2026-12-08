@@ -67,7 +67,7 @@ public class ListAgentUsageMessagesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The settled message usage for the specified conversation. The usage type can be free, postpay, included, or mixed.</p>
+         * <p>The settled message usage of the specified conversation. The usage type can be free, postpay, included, or mixed.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -222,7 +222,7 @@ public class ListAgentUsageMessagesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The UUID of the associated instant messaging (IM) channel. This parameter can be empty if there is no associated IM channel or if the channel is invisible to the caller.</p>
+             * <p>The UUID of the associated IM channel. This parameter is empty if there is no associated IM channel or if it is invisible to the caller.</p>
              * 
              * <strong>example:</strong>
              * <p>c72ca8e4-70f7-4a2a-9a09-c3c35c4738ec</p>
@@ -233,7 +233,7 @@ public class ListAgentUsageMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the associated flow. This parameter can be empty if no visible association exists.</p>
+             * <p>The ID of the associated connection flow. This parameter is empty if there is no visible association.</p>
              * 
              * <strong>example:</strong>
              * <p>flow-0bf1640de8714271a2d5</p>
@@ -274,7 +274,7 @@ public class ListAgentUsageMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The message source. A value of chat indicates a regular conversation, im indicates instant messaging, and scheduled_task indicates a scheduled task.</p>
+             * <p>The message source. A value of chat indicates a regular conversation, im indicates an IM message, and scheduled_task indicates a scheduled task.</p>
              * 
              * <strong>example:</strong>
              * <p>im</p>
@@ -285,7 +285,7 @@ public class ListAgentUsageMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The settled usage for the record, in credits, rounded to one decimal place.</p>
+             * <p>The settled usage of the record in credits, rounded to one decimal place.</p>
              * 
              * <strong>example:</strong>
              * <p>48.5</p>
@@ -296,7 +296,7 @@ public class ListAgentUsageMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The usage type. A value of free indicates free quota, postpay indicates pay-as-you-go, included indicates usage within a plan, and mixed indicates a combination of multiple usage types.</p>
+             * <p>The usage type. A value of free indicates free quota, postpay indicates pay-as-you-go billing, included indicates usage within a plan, and mixed indicates a combination of multiple usage types.</p>
              * 
              * <strong>example:</strong>
              * <p>free</p>
@@ -374,7 +374,7 @@ public class ListAgentUsageMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cursor for the next page. This parameter is empty when the end of the list is reached.</p>
+             * <p>The cursor for the next page. This parameter is empty when the list ends.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-12-02T08:15:42|7f4a9b2c-63de-4e81-9a27-5cb8d103e6f2</p>

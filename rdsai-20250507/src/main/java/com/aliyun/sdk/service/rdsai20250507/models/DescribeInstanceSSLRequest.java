@@ -89,6 +89,9 @@ public class DescribeInstanceSSLRequest extends Request {
 
         /**
          * <p>Reserved parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ra-branch-123456789012abcd</p>
          */
         public Builder branchName(String branchName) {
             this.putQueryParameter("BranchName", branchName);

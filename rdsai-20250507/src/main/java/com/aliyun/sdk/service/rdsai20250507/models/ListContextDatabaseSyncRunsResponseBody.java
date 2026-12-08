@@ -171,7 +171,7 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -405,7 +405,7 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of accepted uploads.</p>
+             * <p>The number of accepted items.</p>
              * 
              * <strong>example:</strong>
              * <p>12</p>
@@ -452,6 +452,9 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("FinishedAt")
         private String finishedAt;
 
+        @com.aliyun.core.annotation.NameInMap("Force")
+        private Boolean force;
+
         @com.aliyun.core.annotation.NameInMap("JobConfigVersion")
         private Integer jobConfigVersion;
 
@@ -496,6 +499,7 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
             this.cancelRequestedAt = builder.cancelRequestedAt;
             this.dryRun = builder.dryRun;
             this.finishedAt = builder.finishedAt;
+            this.force = builder.force;
             this.jobConfigVersion = builder.jobConfigVersion;
             this.jobId = builder.jobId;
             this.jobName = builder.jobName;
@@ -545,6 +549,13 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
          */
         public String getFinishedAt() {
             return this.finishedAt;
+        }
+
+        /**
+         * @return force
+         */
+        public Boolean getForce() {
+            return this.force;
         }
 
         /**
@@ -643,6 +654,7 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
             private String cancelRequestedAt; 
             private Boolean dryRun; 
             private String finishedAt; 
+            private Boolean force; 
             private Integer jobConfigVersion; 
             private String jobId; 
             private String jobName; 
@@ -665,6 +677,7 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
                 this.cancelRequestedAt = model.cancelRequestedAt;
                 this.dryRun = model.dryRun;
                 this.finishedAt = model.finishedAt;
+                this.force = model.force;
                 this.jobConfigVersion = model.jobConfigVersion;
                 this.jobId = model.jobId;
                 this.jobName = model.jobName;
@@ -725,6 +738,14 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
             }
 
             /**
+             * <p>Specifies whether this run is a forced resynchronization. Runs created before the forced resynchronization feature was released return false.</p>
+             */
+            public Builder force(Boolean force) {
+                this.force = force;
+                return this;
+            }
+
+            /**
              * <p>The configuration version number of the import job.</p>
              * 
              * <strong>example:</strong>
@@ -772,7 +793,7 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
              * <p>The latest error message.</p>
              * 
              * <strong>example:</strong>
-             * <p>Data source authorization has expired</p>
+             * <p>The data source authorization has expired</p>
              */
             public Builder lastError(String lastError) {
                 this.lastError = lastError;
@@ -953,7 +974,7 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The page number. Pages start from 1.</p>
+             * <p>The page number, starting from 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

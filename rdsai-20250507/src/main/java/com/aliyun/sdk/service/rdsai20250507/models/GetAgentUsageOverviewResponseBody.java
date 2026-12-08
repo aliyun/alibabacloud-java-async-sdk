@@ -157,7 +157,7 @@ public class GetAgentUsageOverviewResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The settled usage for the grouping item on the specified day, measured in Credits.</p>
+             * <p>The settled daily usage for the grouping item, in Credits.</p>
              * 
              * <strong>example:</strong>
              * <p>48.5</p>
@@ -168,7 +168,7 @@ public class GetAgentUsageOverviewResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The date to which the usage belongs in YYYY-MM-DD format.</p>
+             * <p>The date to which the usage belongs, in YYYY-MM-DD format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-12-02</p>
@@ -179,7 +179,7 @@ public class GetAgentUsageOverviewResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The grouping item. The value is determined by GroupBy. For example, when grouped by source, chat indicates a regular conversation.</p>
+             * <p>The grouping item. The value is determined by the GroupBy parameter. For example, when grouped by source, chat indicates a regular conversation.</p>
              * 
              * <strong>example:</strong>
              * <p>chat</p>
@@ -262,7 +262,7 @@ public class GetAgentUsageOverviewResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The free quota deducted for the specified month, measured in Credits.</p>
+             * <p>The free quota deducted in the specified month, in Credits.</p>
              * 
              * <strong>example:</strong>
              * <p>162.4</p>
@@ -273,7 +273,7 @@ public class GetAgentUsageOverviewResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The settled plan-included usage for the specified month, measured in Credits.</p>
+             * <p>The settled plan-included usage for the specified month, in Credits.</p>
              * 
              * <strong>example:</strong>
              * <p>0.0</p>
@@ -284,7 +284,7 @@ public class GetAgentUsageOverviewResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The settled pay-as-you-go usage for the specified month, measured in Credits.</p>
+             * <p>The settled pay-as-you-go usage for the specified month, in Credits.</p>
              * 
              * <strong>example:</strong>
              * <p>86.4</p>
@@ -393,7 +393,7 @@ public class GetAgentUsageOverviewResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The grouping dimension for usage trends. Valid values: source (source), model (model), or usage_type (usage type).</p>
+             * <p>The grouping dimension for usage trends. Valid values: source, model, and usage_type.</p>
              * 
              * <strong>example:</strong>
              * <p>source</p>
@@ -404,7 +404,7 @@ public class GetAgentUsageOverviewResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The month to which the usage belongs in YYYY-MM format.</p>
+             * <p>The month to which the usage belongs, in YYYY-MM format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-12</p>
@@ -423,7 +423,7 @@ public class GetAgentUsageOverviewResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sum of free, pay-as-you-go, and plan-included usage for the specified month, measured in Credits.</p>
+             * <p>The sum of free, pay-as-you-go, and plan-included usage for the specified month, in Credits.</p>
              * 
              * <strong>example:</strong>
              * <p>248.8</p>
@@ -434,7 +434,7 @@ public class GetAgentUsageOverviewResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Credits aggregated by usage type for the specified month.</p>
+             * <p>The Credit usage aggregated by usage type for the specified month.</p>
              */
             public Builder totals(Totals totals) {
                 this.totals = totals;

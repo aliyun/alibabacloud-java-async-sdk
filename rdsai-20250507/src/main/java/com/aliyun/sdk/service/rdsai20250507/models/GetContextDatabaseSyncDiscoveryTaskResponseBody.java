@@ -122,7 +122,7 @@ public class GetContextDatabaseSyncDiscoveryTaskResponseBody extends TeaModel {
          * <p>The error code.</p>
          * 
          * <strong>example:</strong>
-         * <p>Example value</p>
+         * <p>Sample value</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -149,10 +149,10 @@ public class GetContextDatabaseSyncDiscoveryTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message.</p>
+         * <p>The message.</p>
          * 
          * <strong>example:</strong>
-         * <p>Example value</p>
+         * <p>Sample value</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -171,7 +171,7 @@ public class GetContextDatabaseSyncDiscoveryTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -400,7 +400,7 @@ public class GetContextDatabaseSyncDiscoveryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the task was created.</p>
+             * <p>The creation time.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-23T10:00:00+08:00</p>
@@ -422,7 +422,7 @@ public class GetContextDatabaseSyncDiscoveryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The plug-in reference.</p>
+             * <p>The plugin reference.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="mailto:dingtalk@1.0.0">dingtalk@1.0.0</a></p>
@@ -444,7 +444,7 @@ public class GetContextDatabaseSyncDiscoveryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The datasource config. The structure varies depending on the plug-in.</p>
+             * <p>The datasource config. The structure varies depending on the plugin.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;folderIds&quot;:[&quot;<a href="https://alidocs.dingtalk.com/i/p/p2N9kLmQxYz****%22%5D,%22pageSize%22:50,%22maxDepth%22:5%7D">https://alidocs.dingtalk.com/i/p/p2N9kLmQxYz****&quot;],&quot;pageSize&quot;:50,&quot;maxDepth&quot;:5}</a></p>
@@ -466,7 +466,7 @@ public class GetContextDatabaseSyncDiscoveryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The discovery task status. Valid values: queued, running, succeeded, cancelled, and failed.</p>
+             * <p>The status of the discovery task. Valid values: queued, running, succeeded, cancelled, and failed. The queued status indicates that the task is enqueued for execution. This is a normal state when concurrent discovery tasks for the same data source reach the limit. Continue polling.</p>
              * 
              * <strong>example:</strong>
              * <p>running</p>
@@ -488,7 +488,7 @@ public class GetContextDatabaseSyncDiscoveryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the task was last updated.</p>
+             * <p>The update time.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-23T10:00:00+08:00</p>

@@ -363,6 +363,9 @@ public class GetMessagesResponseBody extends TeaModel {
 
             /**
              * <p>The tool invocation parameters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;query&quot;: &quot;实例磁盘使用率&quot;}</p>
              */
             public Builder toolArguments(java.util.Map<String, ?> toolArguments) {
                 this.toolArguments = toolArguments;

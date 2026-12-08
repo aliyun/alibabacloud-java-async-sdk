@@ -122,7 +122,7 @@ public class ListContextDatabaseSyncSourceTreeNodesResponseBody extends TeaModel
          * <p>The error code.</p>
          * 
          * <strong>example:</strong>
-         * <p>Example value</p>
+         * <p>Sample value</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -152,7 +152,7 @@ public class ListContextDatabaseSyncSourceTreeNodesResponseBody extends TeaModel
          * <p>The message.</p>
          * 
          * <strong>example:</strong>
-         * <p>Example value</p>
+         * <p>Sample value</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -191,8 +191,14 @@ public class ListContextDatabaseSyncSourceTreeNodesResponseBody extends TeaModel
      * <p>ListContextDatabaseSyncSourceTreeNodesResponseBody</p>
      */
     public static class Data extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("ChildrenDiscoveredAt")
+        private String childrenDiscoveredAt;
+
         @com.aliyun.core.annotation.NameInMap("DiscoveredAt")
         private String discoveredAt;
+
+        @com.aliyun.core.annotation.NameInMap("Expanded")
+        private Boolean expanded;
 
         @com.aliyun.core.annotation.NameInMap("Extension")
         private String extension;
@@ -219,7 +225,9 @@ public class ListContextDatabaseSyncSourceTreeNodesResponseBody extends TeaModel
         private String unsupportedReason;
 
         private Data(Builder builder) {
+            this.childrenDiscoveredAt = builder.childrenDiscoveredAt;
             this.discoveredAt = builder.discoveredAt;
+            this.expanded = builder.expanded;
             this.extension = builder.extension;
             this.hasChildren = builder.hasChildren;
             this.kind = builder.kind;
@@ -239,10 +247,24 @@ public class ListContextDatabaseSyncSourceTreeNodesResponseBody extends TeaModel
         }
 
         /**
+         * @return childrenDiscoveredAt
+         */
+        public String getChildrenDiscoveredAt() {
+            return this.childrenDiscoveredAt;
+        }
+
+        /**
          * @return discoveredAt
          */
         public String getDiscoveredAt() {
             return this.discoveredAt;
+        }
+
+        /**
+         * @return expanded
+         */
+        public Boolean getExpanded() {
+            return this.expanded;
         }
 
         /**
@@ -302,7 +324,9 @@ public class ListContextDatabaseSyncSourceTreeNodesResponseBody extends TeaModel
         }
 
         public static final class Builder {
+            private String childrenDiscoveredAt; 
             private String discoveredAt; 
+            private Boolean expanded; 
             private String extension; 
             private Boolean hasChildren; 
             private String kind; 
@@ -316,7 +340,9 @@ public class ListContextDatabaseSyncSourceTreeNodesResponseBody extends TeaModel
             } 
 
             private Builder(Data model) {
+                this.childrenDiscoveredAt = model.childrenDiscoveredAt;
                 this.discoveredAt = model.discoveredAt;
+                this.expanded = model.expanded;
                 this.extension = model.extension;
                 this.hasChildren = model.hasChildren;
                 this.kind = model.kind;
@@ -328,6 +354,17 @@ public class ListContextDatabaseSyncSourceTreeNodesResponseBody extends TeaModel
             } 
 
             /**
+             * <p>The time when the most recent expansion and discovery of the direct child nodes of the node was completed. The time is in UTC and formatted as yyyy-MM-ddTHH:mm:ss.SSSZ. This field is empty if the nodes have not been expanded.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-12-02T08:00:00.000Z</p>
+             */
+            public Builder childrenDiscoveredAt(String childrenDiscoveredAt) {
+                this.childrenDiscoveredAt = childrenDiscoveredAt;
+                return this;
+            }
+
+            /**
              * <p>The discovery time.</p>
              * 
              * <strong>example:</strong>
@@ -335,6 +372,17 @@ public class ListContextDatabaseSyncSourceTreeNodesResponseBody extends TeaModel
              */
             public Builder discoveredAt(String discoveredAt) {
                 this.discoveredAt = discoveredAt;
+                return this;
+            }
+
+            /**
+             * <p>Indicates whether the direct child nodes of the node have been expanded and discovered. A value of true indicates that the nodes have been expanded, and you can use DiscoveryScope=children to directly read the cache for this level. A value of false indicates that the nodes have not been expanded, and you must first initiate a children discovery task. This field does not indicate whether the cache is up to date.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder expanded(Boolean expanded) {
+                this.expanded = expanded;
                 return this;
             }
 
