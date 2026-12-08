@@ -395,7 +395,10 @@ public class DescribeProcessTasksRequest extends Request {
         } 
 
         /**
-         * AlertId.
+         * <p>The alert ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>48091706570****</p>
          */
         public Builder alertId(String alertId) {
             this.putQueryParameter("AlertId", alertId);
@@ -406,8 +409,8 @@ public class DescribeProcessTasksRequest extends Request {
         /**
          * <p>The sort order. Valid values:</p>
          * <ul>
-         * <li><strong>desc</strong> (default).</li>
-         * <li><strong>asc</strong>.</li>
+         * <li><strong>desc</strong>: Descending (default).</li>
+         * <li><strong>asc</strong>: Ascending.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -420,7 +423,7 @@ public class DescribeProcessTasksRequest extends Request {
         }
 
         /**
-         * <p>The name of the handling entity.</p>
+         * <p>The name of the entity.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.0.1</p>
@@ -432,11 +435,11 @@ public class DescribeProcessTasksRequest extends Request {
         }
 
         /**
-         * <p>The type of the handling entity. Valid values:</p>
+         * <p>The type of the entity. Valid values:</p>
          * <ul>
-         * <li><strong>ip</strong>.</li>
-         * <li><strong>file</strong>.</li>
-         * <li><strong>process</strong>.</li>
+         * <li><strong>ip</strong>: IP address.</li>
+         * <li><strong>file</strong>: File.</li>
+         * <li><strong>process</strong>: Process.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -449,7 +452,7 @@ public class DescribeProcessTasksRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the handling entity.</p>
+         * <p>The UUID of the entity.</p>
          * 
          * <strong>example:</strong>
          * <p>69d189e2-ec17-4676-a2fe-02969234****</p>
@@ -473,7 +476,10 @@ public class DescribeProcessTasksRequest extends Request {
         }
 
         /**
-         * ExecuteUuid.
+         * <p>The UUID of the workflow task execution record.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>550e8400-e29b-41d4-a716-4466***0000</p>
          */
         public Builder executeUuid(String executeUuid) {
             this.putQueryParameter("ExecuteUuid", executeUuid);
@@ -482,9 +488,9 @@ public class DescribeProcessTasksRequest extends Request {
         }
 
         /**
-         * <p>The field that you use to sort the result.</p>
+         * <p>The field by which to sort the results.</p>
          * <blockquote>
-         * <p> You can obtain the field from the response result.</p>
+         * <p>You can obtain the field name from the response of the relevant operation.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -497,7 +503,7 @@ public class DescribeProcessTasksRequest extends Request {
         }
 
         /**
-         * <p>The page number. Default value: 1. Pages start from page 1.</p>
+         * <p>The page number of the page to return. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -509,9 +515,9 @@ public class DescribeProcessTasksRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Default value: 10. If you do not specify the PageSize parameter, 10 entries are returned by default.</p>
+         * <p>The maximum number of entries to return on each page in a paged query. The default number of entries per page is 20. If this parameter is left empty, 10 entries are returned by default during paging.</p>
          * <blockquote>
-         * <p> We recommend that you do not leave this parameter empty.</p>
+         * <p>Do not leave this parameter empty.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -524,7 +530,7 @@ public class DescribeProcessTasksRequest extends Request {
         }
 
         /**
-         * <p>The handling entity, handling scenario, or handling parameter that is used for fuzzy match.</p>
+         * <p>Specifies the keyword for fuzzy match. The system searches entities, response scenarios, and response parameter fields.</p>
          * 
          * <strong>example:</strong>
          * <p>12.x.x.x</p>
@@ -536,7 +542,7 @@ public class DescribeProcessTasksRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range for a handling task. The value is a 13-digit timestamp.</p>
+         * <p>The end time of the query for the response time. The value is a 13-digit timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1700031183572</p>
@@ -548,7 +554,7 @@ public class DescribeProcessTasksRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range for a handling task. The value is a 13-digit timestamp.</p>
+         * <p>The start time of the query for the response time. The value is a 13-digit timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1700031183572</p>
@@ -560,7 +566,7 @@ public class DescribeProcessTasksRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range for an unblocking task. The value is a 13-digit timestamp.</p>
+         * <p>The end time of the query for the unblocking time. The value is a 13-digit timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1700031183572</p>
@@ -572,7 +578,7 @@ public class DescribeProcessTasksRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range for an unblocking task. The value is a 13-digit timestamp.</p>
+         * <p>The start time of the query for the unblocking time. The value is a 13-digit timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1700031183572</p>
@@ -584,13 +590,13 @@ public class DescribeProcessTasksRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the handling policy.</p>
+         * <p>The UUID of the response strategy.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/2584440.html">ListDisposeStrategy</a> operation to query the UUID of the handling policy.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/2584440.html">ListDisposeStrategy</a> operation to query this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>92af3c79-1754-4646-9366-9ddbd1e45536_xxxx</p>
+         * <p>92af3c79-1754-4646-9366-9ddbd1e45536_****</p>
          */
         public Builder processStrategyUuid(String processStrategyUuid) {
             this.putQueryParameter("ProcessStrategyUuid", processStrategyUuid);
@@ -599,7 +605,10 @@ public class DescribeProcessTasksRequest extends Request {
         }
 
         /**
-         * ReqUuid.
+         * <p>The ID of the playbook trigger.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>b73d0b08-f1bd-4e8f-967a-8e2982c9****</p>
          */
         public Builder reqUuid(String reqUuid) {
             this.putQueryParameter("ReqUuid", reqUuid);
@@ -608,7 +617,10 @@ public class DescribeProcessTasksRequest extends Request {
         }
 
         /**
-         * ResponseRuleId.
+         * <p>The ID of the response rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>my-test-rule</p>
          */
         public Builder responseRuleId(String responseRuleId) {
             this.putQueryParameter("ResponseRuleId", responseRuleId);
@@ -617,9 +629,9 @@ public class DescribeProcessTasksRequest extends Request {
         }
 
         /**
-         * <p>The scenario code of the handling task.</p>
+         * <p>The scenario code of the response task.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~DescribeEnumItems~~">DescribeEnumItems</a> operation to query the scenario code of the handling task. This parameter is available when you set <strong>EnumType</strong> to <strong>process</strong>.</p>
+         * <p>You can call the <a href="~~DescribeEnumItems~~">DescribeEnumItems</a> operation to query this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -632,7 +644,7 @@ public class DescribeProcessTasksRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Alibaba Cloud account that is specified in the handling task.</p>
+         * <p>The ID of the Alibaba Cloud account for the response task.</p>
          * 
          * <strong>example:</strong>
          * <p>125xxxxx9870</p>
@@ -644,13 +656,13 @@ public class DescribeProcessTasksRequest extends Request {
         }
 
         /**
-         * <p>The triggering source of the handling task. The value is a string array. Valid values:</p>
+         * <p>The trigger sources of the response tasks. The value is a string array. Valid values:</p>
          * <ul>
-         * <li><strong>system</strong>: triggered when you manually handle an event.</li>
-         * <li><strong>custom</strong>: triggered by an event based on an automatic response rule.</li>
-         * <li><strong>custom_alert</strong>: triggered by an alert based on an automatic response rule.</li>
-         * <li><strong>soar-manual</strong>: triggered when you use SOAR to manually run a playbook.</li>
-         * <li><strong>soar-mdr</strong>: triggered by Managed Security Service.</li>
+         * <li><strong>system</strong>: Triggered by manual event response.</li>
+         * <li><strong>custom</strong>: Triggered by an event based on an automatic response rule.</li>
+         * <li><strong>custom_alert</strong>: Triggered by an alert based on an automatic response rule.</li>
+         * <li><strong>soar-manual</strong>: Triggered by manually calling a playbook in SOAR.</li>
+         * <li><strong>soar-mdr</strong>: Triggered by Managed Security Service.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -663,9 +675,9 @@ public class DescribeProcessTasksRequest extends Request {
         }
 
         /**
-         * <p>The unique identifier of the handling task.</p>
+         * <p>The unique identifier of the response task.</p>
          * <blockquote>
-         * <p> This parameter is used to query a specific task. You can obtain the value from the response result.</p>
+         * <p>This parameter is used to query a specific task. You can obtain the value from the response of the relevant operation.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -678,17 +690,17 @@ public class DescribeProcessTasksRequest extends Request {
         }
 
         /**
-         * <p>The status of the handling task. The value is a string. Valid values:</p>
+         * <p>The statuses of the response tasks. The value is a string. Valid values:</p>
          * <ul>
-         * <li><strong>11</strong>: being handled.</li>
-         * <li><strong>21</strong>: being blocked.</li>
-         * <li><strong>22</strong>: being quarantined.</li>
-         * <li><strong>23</strong>: completed.</li>
-         * <li><strong>24</strong>: added to the whitelist.</li>
-         * <li><strong>20</strong>: successful.</li>
-         * <li><strong>90</strong>: failed.</li>
-         * <li><strong>91</strong>: unblocking failed.</li>
-         * <li><strong>92</strong>: restoring quarantined files failed</li>
+         * <li><strong>11</strong>: Processing.</li>
+         * <li><strong>21</strong>: Blocking.</li>
+         * <li><strong>22</strong>: Isolating.</li>
+         * <li><strong>23</strong>: Completed.</li>
+         * <li><strong>24</strong>: Whitelisted.</li>
+         * <li><strong>20</strong>: Successful.</li>
+         * <li><strong>90</strong>: Failed.</li>
+         * <li><strong>91</strong>: Unblocking failed.</li>
+         * <li><strong>92</strong>: De-isolation failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -701,13 +713,13 @@ public class DescribeProcessTasksRequest extends Request {
         }
 
         /**
-         * <p>The triggering source of the handling task. Valid values:</p>
+         * <p>The trigger source of the response task. Valid values:</p>
          * <ul>
-         * <li><strong>system</strong>: triggered when you manually handle an event.</li>
-         * <li><strong>custom</strong>: triggered by an event based on an automatic response rule.</li>
-         * <li><strong>custom_alert</strong>: triggered by an alert based on an automatic response rule.</li>
-         * <li><strong>soar-manual</strong>: triggered when you use SOAR to manually run a playbook.</li>
-         * <li><strong>soar-mdr</strong>: triggered by Managed Security Service.</li>
+         * <li><strong>system</strong>: Triggered by manual event response.</li>
+         * <li><strong>custom</strong>: Triggered by an event based on an automatic response rule.</li>
+         * <li><strong>custom_alert</strong>: Triggered by an alert based on an automatic response rule.</li>
+         * <li><strong>soar-manual</strong>: Triggered by manually calling a playbook in SOAR.</li>
+         * <li><strong>soar-mdr</strong>: Triggered by Managed Security Service.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -720,7 +732,7 @@ public class DescribeProcessTasksRequest extends Request {
         }
 
         /**
-         * <p>The cloud service that is associated with the handling task. The value is a string. Valid values:</p>
+         * <p>The cloud service associated with the response tasks. The value is a string. Valid values:</p>
          * <ul>
          * <li><strong>WAF</strong>: Web Application Firewall (WAF).</li>
          * <li><strong>CFW</strong>: Cloud Firewall.</li>

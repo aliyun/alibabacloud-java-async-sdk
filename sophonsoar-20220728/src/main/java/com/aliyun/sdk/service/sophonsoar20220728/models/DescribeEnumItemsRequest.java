@@ -74,9 +74,9 @@ public class DescribeEnumItemsRequest extends Request {
         } 
 
         /**
-         * <p>The type of the enumeration item. Valid values:</p>
+         * <p>The type of the enumeration value. Valid values:</p>
          * <ul>
-         * <li><strong>process</strong>: scenarios</li>
+         * <li><strong>process</strong>: the enumeration for handling scenarios.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -90,10 +90,10 @@ public class DescribeEnumItemsRequest extends Request {
         }
 
         /**
-         * <p>The language of the content within the request and response. Valid values:</p>
+         * <p>The language of the request and response messages. Valid values:</p>
          * <ul>
-         * <li><strong>zh_cn</strong>: Simplified Chinese (default)</li>
-         * <li><strong>en_us</strong>: English</li>
+         * <li><strong>zh_cn</strong>: Simplified Chinese. This is the default value.</li>
+         * <li><strong>en_us</strong>: English (US).</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -74,10 +74,12 @@ public class DescribeFieldRequest extends Request {
         } 
 
         /**
-         * <p>The language of the content within the request and response. Valid values:</p>
+         * <p>The language of the request and response. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese (default)</li>
-         * <li><strong>en</strong>: English</li>
+         * <li><p><strong>zh</strong> (default): Chinese.</p>
+         * </li>
+         * <li><p><strong>en</strong>: English.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -92,7 +94,7 @@ public class DescribeFieldRequest extends Request {
         /**
          * <p>The key of the global configuration. Valid values:</p>
          * <ul>
-         * <li><strong>soar_filed_tags</strong>: queries the input template of the playbook.</li>
+         * <li><strong>soar_filed_tags</strong>: retrieves the input template for playbooks.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

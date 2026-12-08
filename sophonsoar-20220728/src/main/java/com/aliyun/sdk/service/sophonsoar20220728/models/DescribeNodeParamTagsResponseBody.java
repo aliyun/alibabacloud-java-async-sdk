@@ -67,7 +67,7 @@ public class DescribeNodeParamTagsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The configuration of the recommended path.</p>
+         * <p>The recommended path configurations.</p>
          */
         public Builder paramReferredPaths(java.util.List<ParamReferredPaths> paramReferredPaths) {
             this.paramReferredPaths = paramReferredPaths;
@@ -75,7 +75,7 @@ public class DescribeNodeParamTagsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request. Alibaba Cloud generates this unique ID for each request. Use this ID to troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>6BE94351-712A-505D-A40A-BC77CC8254A9</p>
@@ -144,7 +144,7 @@ public class DescribeNodeParamTagsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the upstream node.</p>
+             * <p>The name of the ancestor node.</p>
              * 
              * <strong>example:</strong>
              * <p>DataFormat_1</p>
@@ -155,7 +155,7 @@ public class DescribeNodeParamTagsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The paths.</p>
+             * <p>An array of paths.</p>
              */
             public Builder referredPath(java.util.List<String> referredPath) {
                 this.referredPath = referredPath;

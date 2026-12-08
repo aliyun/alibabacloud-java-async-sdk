@@ -115,12 +115,12 @@ public class DescribeExecutePlaybooksRequest extends Request {
         } 
 
         /**
-         * <p>The entity type of the script input parameter. When you want to query multiple entity types, separate them with commas.</p>
+         * <p>The entity types of the playbook input parameters. To query multiple entity types, separate them with commas. Valid values:</p>
          * <ul>
          * <li><strong>ip</strong>: IP entity.</li>
-         * <li><strong>file</strong>: file entity.</li>
-         * <li><strong>process</strong>: process entity.</li>
-         * <li><strong>incident</strong>: incident entity.</li>
+         * <li><strong>file</strong>: File entity.</li>
+         * <li><strong>process</strong>: Process entity.</li>
+         * <li><strong>incident</strong>: Incident entity.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -133,10 +133,10 @@ public class DescribeExecutePlaybooksRequest extends Request {
         }
 
         /**
-         * <p>The language of the content within the request and the response. Valid values:</p>
+         * <p>The language of the request and response. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese (default)</li>
-         * <li><strong>en</strong>: English</li>
+         * <li><strong>zh</strong> (default): Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -149,12 +149,12 @@ public class DescribeExecutePlaybooksRequest extends Request {
         }
 
         /**
-         * <p>The input parameter type of the playbook.</p>
+         * <p>The input parameter type of the playbook. Valid values:</p>
          * <ul>
-         * <li><strong>template-ip</strong></li>
-         * <li><strong>template-file</strong></li>
-         * <li><strong>template-process</strong></li>
-         * <li><strong>custom</strong></li>
+         * <li><strong>template-ip</strong>: IP request template.</li>
+         * <li><strong>template-file</strong>: File request template.</li>
+         * <li><strong>template-process</strong>: Process request template.</li>
+         * <li><strong>custom</strong>: Custom parameter.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -167,7 +167,7 @@ public class DescribeExecutePlaybooksRequest extends Request {
         }
 
         /**
-         * <p>The playbook name. Fuzzy search is supported.</p>
+         * <p>The name of the playbook. Fuzzy search is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>demo_test</p>
@@ -179,9 +179,9 @@ public class DescribeExecutePlaybooksRequest extends Request {
         }
 
         /**
-         * <p>The playbook UUID.</p>
+         * <p>The UUID of the playbook.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to query the playbook UUID.</p>
+         * <p>You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

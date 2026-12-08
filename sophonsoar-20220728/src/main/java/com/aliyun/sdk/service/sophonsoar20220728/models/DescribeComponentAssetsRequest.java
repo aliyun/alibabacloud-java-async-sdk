@@ -74,7 +74,7 @@ public class DescribeComponentAssetsRequest extends Request {
         } 
 
         /**
-         * <p>The name of the component.</p>
+         * <p>The name of the component, such as python3, sts_openapi, sophon_common_hsf, or AliyunCloudOpenAPI. You can obtain the component name by calling the DescribeComponentList operation. When you call this operation, you must provide the PlaybookUuid of the playbook.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,7 +87,7 @@ public class DescribeComponentAssetsRequest extends Request {
         }
 
         /**
-         * <p>The language of the content within the request and response. Valid values:</p>
+         * <p>The language of the request and response. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>

@@ -102,10 +102,12 @@ public class ConvertPlaybookRequest extends Request {
         } 
 
         /**
-         * <p>Language type for request and response messages. Values:</p>
+         * <p>The language of the request and response. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong> (default): Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><p><strong>zh</strong> (default): Chinese.</p>
+         * </li>
+         * <li><p><strong>en</strong>: English.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -118,7 +120,7 @@ public class ConvertPlaybookRequest extends Request {
         }
 
         /**
-         * <p>User ID for the administrator to switch to another member&quot;s perspective.</p>
+         * <p>The user ID used when an administrator switches to the perspective of another member.</p>
          * 
          * <strong>example:</strong>
          * <p>13760*****718726</p>
@@ -130,10 +132,10 @@ public class ConvertPlaybookRequest extends Request {
         }
 
         /**
-         * <p>View type. Values:</p>
+         * <p>The view type. Valid values:</p>
          * <ul>
-         * <li>0: Current Alibaba Cloud account view.</li>
-         * <li>1: View for all accounts under the enterprise.</li>
+         * <li>0: the view of the current Alibaba Cloud account.</li>
+         * <li>1: the view of all accounts within the enterprise.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -146,7 +148,7 @@ public class ConvertPlaybookRequest extends Request {
         }
 
         /**
-         * <p>XML configuration information for playbook orchestration.</p>
+         * <p>The XML configuration of the playbook orchestration.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

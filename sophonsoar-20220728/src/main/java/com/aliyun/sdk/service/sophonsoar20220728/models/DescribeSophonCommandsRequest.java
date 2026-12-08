@@ -59,7 +59,7 @@ public class DescribeSophonCommandsRequest extends Request {
         } 
 
         /**
-         * <p>The name of the command. Fuzzy match is supported.</p>
+         * <p>The name of the command. Fuzzy search is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>waf_process</p>

@@ -67,7 +67,7 @@ public class DescribeProcessStatisticsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The data returned.</p>
+         * <p>The returned result data.</p>
          */
         public Builder metrics(Metrics metrics) {
             this.metrics = metrics;
@@ -75,7 +75,7 @@ public class DescribeProcessStatisticsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use this ID to troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>4CFC0F8A-D600-5FFF-A0DF-3121C4C1B90F</p>
@@ -203,7 +203,7 @@ public class DescribeProcessStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of handling tasks.</p>
+             * <p>The number of disposal tasks.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

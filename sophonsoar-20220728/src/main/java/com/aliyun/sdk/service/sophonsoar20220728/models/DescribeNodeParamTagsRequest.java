@@ -89,10 +89,12 @@ public class DescribeNodeParamTagsRequest extends Request {
         } 
 
         /**
-         * <p>The language of the content within the request and response. Valid values:</p>
+         * <p>The language of the request and response.</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English</li>
+         * <li><p><strong>zh</strong>: Chinese</p>
+         * </li>
+         * <li><p><strong>en</strong>: English</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -105,7 +107,7 @@ public class DescribeNodeParamTagsRequest extends Request {
         }
 
         /**
-         * <p>The name of the node.</p>
+         * <p>The name of the component node.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -118,9 +120,9 @@ public class DescribeNodeParamTagsRequest extends Request {
         }
 
         /**
-         * <p>The playbook UUID.</p>
+         * <p>The UUID of the playbook.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a>operation to query the playbook UUID.</p>
+         * <p>Call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

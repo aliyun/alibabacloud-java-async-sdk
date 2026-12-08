@@ -74,10 +74,12 @@ public class DescribeComponentPlaybookRequest extends Request {
         } 
 
         /**
-         * <p>The language of the content within the request and the response. Valid values:</p>
+         * <p>The language of the request and response. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong> (default): Chinese</li>
-         * <li><strong>en</strong>: English</li>
+         * <li><p><strong>zh</strong> (default): Chinese.</p>
+         * </li>
+         * <li><p><strong>en</strong>: English.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -90,10 +92,8 @@ public class DescribeComponentPlaybookRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the playbook.</p>
-         * <blockquote>
-         * <p> You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a>operation to query the UUIDs of playbooks.</p>
-         * </blockquote>
+         * <p>The UUID of the playbook.
+         * You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to retrieve this parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

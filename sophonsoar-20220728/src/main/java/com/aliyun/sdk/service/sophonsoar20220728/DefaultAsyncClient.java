@@ -31,7 +31,6 @@ public final class DefaultAsyncClient implements AsyncClient {
         this.version = "2022-07-28";
         this.endpointRule = "regional";
         this.endpointMap = CommonUtil.buildMap(
-            new TeaPair("ap-southeast-1", "sophonsoar.ap-southeast-1.aliyuncs.com"),
             new TeaPair("public", "sophonsoar.aliyuncs.com")
         );
         this.REQUEST = TeaRequest.create().setProduct(product).setEndpointRule(endpointRule).setEndpointMap(endpointMap).setVersion(version);
@@ -62,7 +61,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Please ensure that you fully understand the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the orchestration product before using this interface.</p>
+     * <p>Before you use this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the Security Orchestration Automation Response (SOAR) product (threat analysis and response log ingestion traffic).</p>
      * 
      * @param request the request parameters of ConvertPlaybook  ConvertPlaybookRequest
      * @return ConvertPlaybookResponse
@@ -83,7 +82,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * @param request the request parameters of CopyPlaybook  CopyPlaybookRequest
      * @return CopyPlaybookResponse
@@ -103,9 +102,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * <b>description</b> :
-     * <p>Create Playbook.</p>
-     * 
      * @param request the request parameters of CreatePlaybook  CreatePlaybookRequest
      * @return CreatePlaybookResponse
      */
@@ -178,6 +174,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before you call this operation, you must activate the Cloud Threat Detection and Response (CTDR) service in Security Center. You can obtain the component name by calling the DescribeComponentList operation. When you call this operation, you must provide the PlaybookUuid of the playbook.</p>
+     * 
      * @param request the request parameters of DescribeComponentAssetForm  DescribeComponentAssetFormRequest
      * @return DescribeComponentAssetFormResponse
      */
@@ -250,6 +249,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>When you call this operation, include the view type parameter RoleType in the request to specify the account scope of the query. A value of <strong>0</strong> indicates the current Alibaba Cloud account view, and <strong>1</strong> indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the values described above.</p>
+     * 
      * @param request the request parameters of DescribeComponentsJs  DescribeComponentsJsRequest
      * @return DescribeComponentsJsResponse
      */
@@ -268,6 +270,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>When you call this operation, the request must include the RoleType parameter to specify the account scope for the query: <strong>0</strong> indicates the current Alibaba Cloud account view, and <strong>1</strong> indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with one of the preceding values.</p>
+     * 
      * @param request the request parameters of DescribeDistinctReleases  DescribeDistinctReleasesRequest
      * @return DescribeDistinctReleasesResponse
      */
@@ -322,6 +327,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>When you call this operation, the request must include the RoleType parameter to specify the account scope covered by the query. A value of <strong>0</strong> indicates the view of the current Alibaba Cloud account, and a value of <strong>1</strong> indicates the view of all accounts in the enterprise. This parameter is not listed separately in the request parameter list. Explicitly pass this parameter with the preceding values.</p>
+     * 
      * @param request the request parameters of DescribeField  DescribeFieldRequest
      * @return DescribeFieldResponse
      */
@@ -341,7 +349,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * @param request the request parameters of DescribeGroupProductions  DescribeGroupProductionsRequest
      * @return DescribeGroupProductionsResponse
@@ -398,7 +406,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * @param request the request parameters of DescribeNotifyTemplateList  DescribeNotifyTemplateListRequest
      * @return DescribeNotifyTemplateListResponse
@@ -419,7 +427,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * @param request the request parameters of DescribeOpenApiInfo  DescribeOpenApiInfoRequest
      * @return DescribeOpenApiInfoResponse
@@ -440,7 +448,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or the pricing for log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * @param request the request parameters of DescribeOpenApiList  DescribeOpenApiListRequest
      * @return DescribeOpenApiListResponse
@@ -568,6 +576,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
+     * 
      * @param request the request parameters of DescribePlaybooks  DescribePlaybooksRequest
      * @return DescribePlaybooksResponse
      */
@@ -605,7 +616,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * @param request the request parameters of DescribeProcessStatistics  DescribeProcessStatisticsRequest
      * @return DescribeProcessStatisticsResponse
@@ -644,7 +655,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods of the response orchestration service (specifically, the log ingestion traffic of Cloud Threat Detection and Response)&lt;props=&quot;china&quot;&gt; and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a>.</p>
      * 
      * @param request the request parameters of DescribeProcessTasks  DescribeProcessTasksRequest
      * @return DescribeProcessTasksResponse
@@ -755,7 +766,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Please ensure that you fully understand the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (i.e., threat analysis and response log access traffic) before using this interface.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * @param request the request parameters of DescribeVendorApiList  DescribeVendorApiListRequest
      * @return DescribeVendorApiListResponse
@@ -865,6 +876,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>When you call this operation, the request must include the RoleType parameter to specify the account scope of the query. A value of <strong>0</strong> specifies the current Alibaba Cloud account view, and <strong>1</strong> specifies the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the specified values.</p>
+     * 
      * @param request the request parameters of QueryTreeData  QueryTreeDataRequest
      * @return QueryTreeDataResponse
      */
@@ -883,6 +897,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation is valid only for user-defined (user) playbooks. System preset (preset) playbooks do not support rollback operations.</p>
+     * 
      * @param request the request parameters of RevertPlaybookRelease  RevertPlaybookReleaseRequest
      * @return RevertPlaybookReleaseResponse
      */
@@ -902,7 +919,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * @param request the request parameters of RunNotifyComponentWithEmail  RunNotifyComponentWithEmailRequest
      * @return RunNotifyComponentWithEmailResponse
@@ -923,7 +940,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Please ensure that you fully understand the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (i.e., Threat Analysis and Response Log Access Traffic) before using this interface.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (Threat Analysis and Response log ingestion traffic).</p>
      * 
      * @param request the request parameters of RunNotifyComponentWithMessageCenter  RunNotifyComponentWithMessageCenterRequest
      * @return RunNotifyComponentWithMessageCenterResponse
@@ -944,7 +961,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * @param request the request parameters of RunNotifyComponentWithWebhook  RunNotifyComponentWithWebhookRequest
      * @return RunNotifyComponentWithWebhookResponse
@@ -965,7 +982,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see <a href="https://www.alibabacloud.com/en/pricing-calculator?_p_lc=1&spm=openapi-amp.newDocPublishment.0.0.4c41281fWhbdPa#/commodity/vm_intl">Pricing</a>.</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods of the response orchestration feature (that is, the log ingestion traffic of Cloud Threat Detection and Response)&lt;props=&quot;china&quot;&gt; and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a>.</p>
      * 
      * @param request the request parameters of RunPython3Script  RunPython3ScriptRequest
      * @return RunPython3ScriptResponse
@@ -986,7 +1003,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing methods and pricing of Security Orchestration Automation Response (SOAR). For more information, see <a href="https://www.alibabacloud.com/en/pricing-calculator?_p_lc=1&spm=a2796.7960336.3034855210.1.7adab91arMeIx2#/commodity/vm_intl">Pricing</a>.</p>
+     * <p>Make sure that you fully understand the billing methods of the response orchestration feature (the traffic for log ingestion in Cloud Threat Detection and Response) &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> before you call this operation.</p>
      * 
      * @param request the request parameters of TriggerPlaybook  TriggerPlaybookRequest
      * @return TriggerPlaybookResponse
@@ -1025,7 +1042,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing methods and pricing of Security Orchestration Automation Response (SOAR). For more information, see <a href="https://www.alibabacloud.com/en/pricing-calculator?_p_lc=1&spm=a2796.7960336.3034855210.1.7adab91arMeIx2#/commodity/vm_intl">Pricing</a>.</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods of the response orchestration feature (log ingestion traffic for Cloud Threat Detection and Response)&lt;props=&quot;china&quot;&gt; and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a>.</p>
      * 
      * @param request the request parameters of TriggerSophonPlaybook  TriggerSophonPlaybookRequest
      * @return TriggerSophonPlaybookResponse

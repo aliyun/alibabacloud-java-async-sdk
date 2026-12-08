@@ -127,7 +127,7 @@ public class RunPython3ScriptRequest extends Request {
         }
 
         /**
-         * <p>The input parameters of the Python3 script.</p>
+         * <p>The input parameters for the Python 3 script.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -144,7 +144,8 @@ public class RunPython3ScriptRequest extends Request {
         /**
          * <p>The UUID of the playbook.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to query the UUIDs of playbooks.</p>
+         * <p>You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
+         * <p>When you call this operation, you must specify both PlaybookUuid and NodeName to locate the Python 3 node to be executed in the playbook.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -157,7 +158,7 @@ public class RunPython3ScriptRequest extends Request {
         }
 
         /**
-         * <p>The Python3 script.</p>
+         * <p>The Python 3 script. The entry function of the script must be named execute with the signature execute(params), where params is the dictionary parsed from the Params parameter (a JSON string). The script must return a tuple of (success, message, data), which indicates whether the execution is successful, the prompt message, and the returned data.</p>
          * 
          * <strong>example:</strong>
          * <p>import logging
@@ -176,7 +177,10 @@ public class RunPython3ScriptRequest extends Request {
         }
 
         /**
-         * PythonVersion.
+         * <p>The Python version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>python2.0</p>
          */
         public Builder pythonVersion(String pythonVersion) {
             this.putQueryParameter("PythonVersion", pythonVersion);

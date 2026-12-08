@@ -115,7 +115,7 @@ public class DescribeProcessStatisticsRequest extends Request {
         } 
 
         /**
-         * <p>The language of the content within the response. Valid values:</p>
+         * <p>The language of the response message. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong> (default): Chinese.</li>
          * <li><strong>en</strong>: English.</li>
@@ -131,7 +131,10 @@ public class DescribeProcessStatisticsRequest extends Request {
         }
 
         /**
-         * ProcessActionEnd.
+         * <p>The end time for querying disposal tasks. Format: a 13-digit timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>17561XXX77435</p>
          */
         public Builder processActionEnd(Long processActionEnd) {
             this.putQueryParameter("ProcessActionEnd", processActionEnd);
@@ -140,7 +143,10 @@ public class DescribeProcessStatisticsRequest extends Request {
         }
 
         /**
-         * ProcessActionStart.
+         * <p>The start time for querying disposal tasks. Format: a 13-digit timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>17000XXX83572</p>
          */
         public Builder processActionStart(Long processActionStart) {
             this.putQueryParameter("ProcessActionStart", processActionStart);
@@ -149,7 +155,7 @@ public class DescribeProcessStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the user who switches from the current view to the destination view by using the management account.</p>
+         * <p>The user ID used when an administrator switches to the perspective of another member.</p>
          * 
          * <strong>example:</strong>
          * <p>1709821xxxxx3093</p>
@@ -161,10 +167,10 @@ public class DescribeProcessStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The type of the view. Valid values:</p>
+         * <p>The view type. Valid values:</p>
          * <ul>
          * <li>0 (default): the view of the current Alibaba Cloud account.</li>
-         * <li>1: the view of all accounts for the enterprise.</li>
+         * <li>1: the view of all accounts within the enterprise.</li>
          * </ul>
          * 
          * <strong>example:</strong>

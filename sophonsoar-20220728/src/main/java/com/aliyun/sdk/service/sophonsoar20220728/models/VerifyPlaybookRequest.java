@@ -73,9 +73,10 @@ public class VerifyPlaybookRequest extends Request {
         } 
 
         /**
-         * <p>The playbook UUID.</p>
+         * <p>The UUID of the playbook.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to query the playbook UUID.</p>
+         * <p>Call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.
+         * Note: You must specify at least one of PlaybookUuid and TaskFlow. You can call the DescribePlaybooks operation to obtain a valid PlaybookUuid.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

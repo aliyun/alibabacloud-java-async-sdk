@@ -227,10 +227,10 @@ public class DescribePlaybooksRequest extends Request {
         } 
 
         /**
-         * <p>Activation status of the playbook. Values:</p>
+         * <p>The status of the playbook. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Indicates the playbook is activated.</li>
-         * <li><strong>0</strong>: Indicates the playbook is not activated.</li>
+         * <li><strong>1</strong>: Enabled.</li>
+         * <li><strong>0</strong>: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -243,7 +243,7 @@ public class DescribePlaybooksRequest extends Request {
         }
 
         /**
-         * <p>End time for the query, in 13-digit timestamp format.</p>
+         * <p>The end time of the query. Format: 13-digit timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1683858064361</p>
@@ -255,7 +255,7 @@ public class DescribePlaybooksRequest extends Request {
         }
 
         /**
-         * <p>Specifies the language type for the request and response, default is <strong>zh</strong>. Values:</p>
+         * <p>The language type of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese.</li>
          * <li><strong>en</strong>: English.</li>
@@ -283,10 +283,10 @@ public class DescribePlaybooksRequest extends Request {
         }
 
         /**
-         * <p>The sorting logic, with a default value of <strong>desc</strong>. Values:</p>
+         * <p>The sort order. Default value: <strong>desc</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>desc</strong>: Descending order.</li>
-         * <li><strong>asc</strong>: Ascending order.</li>
+         * <li><strong>desc</strong>: descending order.</li>
+         * <li><strong>asc</strong>: ascending order.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -299,10 +299,10 @@ public class DescribePlaybooksRequest extends Request {
         }
 
         /**
-         * <p>Type of the playbook. Values:</p>
+         * <p>The type of the playbook. Valid values:</p>
          * <ul>
-         * <li><strong>preset</strong>: Predefined playbook.</li>
-         * <li><strong>user</strong>: Custom playbook.</li>
+         * <li><strong>preset</strong>: predefined playbook.</li>
+         * <li><strong>user</strong>: custom playbook.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -315,7 +315,7 @@ public class DescribePlaybooksRequest extends Request {
         }
 
         /**
-         * <p>Sets the page number from which to start displaying the query results. The default value is 1, indicating the first page.</p>
+         * <p>The page number from which to start displaying query results. Default value: 1, which indicates that results are displayed starting from page 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -327,9 +327,9 @@ public class DescribePlaybooksRequest extends Request {
         }
 
         /**
-         * <p>Specifies the maximum number of items to display per page in a paginated query. The default number of items per page is 20. If the PageSize parameter is empty, it will return 10 items by default.</p>
+         * <p>The maximum number of entries per page in a paginated query. The default number of entries per page is 20. If the PageSize parameter is left empty, 10 entries are returned by default.</p>
          * <blockquote>
-         * <p>It is recommended that the PageSize value is not empty.</p>
+         * <p>Do not leave PageSize empty.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -342,17 +342,17 @@ public class DescribePlaybooksRequest extends Request {
         }
 
         /**
-         * <p>The trigger method for the playbook, with a default value of <strong>query all</strong>. Values:</p>
+         * <p>The playbook trigger type. Default value: <strong>query all</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>template-incident</strong>: Security incident.</li>
+         * <li><strong>template-incident</strong>: security incident.</li>
          * <li><strong>template-ip</strong>: IP entity.</li>
-         * <li><strong>template-file</strong>: File entity.</li>
-         * <li><strong>template-process</strong>: Process entity.</li>
-         * <li><strong>template-alert</strong>: Security alert.</li>
-         * <li><strong>template-domain</strong>: Domain entity.</li>
-         * <li><strong>template-container</strong>: Container entity.</li>
-         * <li><strong>template-host</strong>: Host entity.</li>
-         * <li><strong>template-custom</strong>: Custom.</li>
+         * <li><strong>template-file</strong>: file entity.</li>
+         * <li><strong>template-process</strong>: process entity.</li>
+         * <li><strong>template-alert</strong>: security alert.</li>
+         * <li><strong>template-domain</strong>: domain entity.</li>
+         * <li><strong>template-container</strong>: container entity.</li>
+         * <li><strong>template-host</strong>: host entity.</li>
+         * <li><strong>template-custom</strong>: custom.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -367,10 +367,7 @@ public class DescribePlaybooksRequest extends Request {
         /**
          * <p>The UUID of the playbook.</p>
          * <blockquote>
-         * <p>You can use the UUID to query specific playbook information.</p>
-         * <ul>
-         * <li>Call the <a href="~~CreatePlaybook~~">CreatePlaybook</a> API to obtain this parameter.</li>
-         * </ul>
+         * <p>You can call the <a href="~~CreatePlaybook~~">CreatePlaybook</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -383,12 +380,10 @@ public class DescribePlaybooksRequest extends Request {
         }
 
         /**
-         * <p>UUID List of the playbook.</p>
-         * <p>Note You can use the UUID list to query specific playbook information.
-         * Call the DescribePlaybooks API to obtain this parameter.</p>
+         * <p>The collection of playbook UUIDs. A maximum of 100 UUIDs are supported. Separate multiple UUIDs with commas (,).</p>
          * 
          * <strong>example:</strong>
-         * <p>8baa6cff-319e-4ede-97bc-1xxxxxx,7745e6cff-319e-4ede-97bc-1xxxxxx</p>
+         * <p>8baa6cff-319e-4ede-97bc-1xxxxxx,8rrt6cff-319e-4ede-97bc-1xxxxxx</p>
          */
         public Builder playbookUuids(String playbookUuids) {
             this.putQueryParameter("PlaybookUuids", playbookUuids);
@@ -397,10 +392,10 @@ public class DescribePlaybooksRequest extends Request {
         }
 
         /**
-         * <p>The sorting basis, with a default value of <strong>1</strong>. Values:</p>
+         * <p>The sorting basis. Default value: <strong>1</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Last modified time.</li>
-         * <li><strong>2</strong>: Most recent execution time.</li>
+         * <li><strong>1</strong>: last modified time.</li>
+         * <li><strong>2</strong>: last execution time.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -413,7 +408,7 @@ public class DescribePlaybooksRequest extends Request {
         }
 
         /**
-         * <p>Start time for the query, in 13-digit timestamp format.</p>
+         * <p>The start time of the query. Format: 13-digit timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1683526277415</p>

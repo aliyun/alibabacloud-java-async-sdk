@@ -232,7 +232,7 @@ public class RunNotifyComponentWithMessageCenterRequest extends Request {
         }
 
         /**
-         * <p>The user ID receiving the message.</p>
+         * <p>The user ID of the message recipient.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -245,7 +245,7 @@ public class RunNotifyComponentWithMessageCenterRequest extends Request {
         }
 
         /**
-         * <p>Resource instance ID. This parameter is currently deprecated and no longer in use.</p>
+         * <p><strong>[Deprecated]</strong> The resource instance ID. This parameter is deprecated and no longer used.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -257,7 +257,7 @@ public class RunNotifyComponentWithMessageCenterRequest extends Request {
         }
 
         /**
-         * <p>Collection of channel types. If not provided, all channels will be used by default, and it is not required to provide this parameter by default.</p>
+         * <p>The list of channel types. If this parameter is not specified, messages are sent through all channels configured for the message event. By default, this parameter is left empty.</p>
          */
         public Builder channelTypeList(java.util.List<String> channelTypeList) {
             this.putQueryParameter("ChannelTypeList", channelTypeList);
@@ -279,11 +279,11 @@ public class RunNotifyComponentWithMessageCenterRequest extends Request {
         }
 
         /**
-         * <p>Cloud Pigeon&quot;s message event ID. Values:</p>
+         * <p>The message event ID. Valid values:</p>
          * <ul>
-         * <li>yundun_soar_incident_generate: Incident generation.</li>
-         * <li>yundun_soar_alert_generate: Alert generation.</li>
-         * <li>yundun_soar_incident_update: Incident update.</li>
+         * <li>yundun_soar_incident_generate: incident generation</li>
+         * <li>yundun_soar_alert_generate: alert generation</li>
+         * <li>yundun_soar_incident_update: incident update</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -297,10 +297,10 @@ public class RunNotifyComponentWithMessageCenterRequest extends Request {
         }
 
         /**
-         * <p>The language type for requesting and receiving messages. Values:</p>
+         * <p>The language type for the request and response messages. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong> (default): Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>zh</strong> (default): Chinese</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -326,11 +326,11 @@ public class RunNotifyComponentWithMessageCenterRequest extends Request {
         }
 
         /**
-         * <p>Template parameters for the message event.</p>
+         * <p>The template parameters of the message event.</p>
          * <ul>
-         * <li>For incident generation: aliyunUID, incidentName, incidentID, startTime</li>
-         * <li>For alert generation: aliyunUID, alertName, alertID, startTime</li>
-         * <li>For incident update: aliyunUID, incidentName, incidentID, startTime, endTime, status, level</li>
+         * <li>Incident generation: aliyunUID, incidentName, incidentID, startTime</li>
+         * <li>Alert generation: aliyunUID, alertName, alertID, startTime</li>
+         * <li>Incident update: aliyunUID, incidentName, incidentID, startTime, endTime, status, level</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -345,7 +345,7 @@ public class RunNotifyComponentWithMessageCenterRequest extends Request {
         /**
          * <p>The UUID of the playbook.</p>
          * <blockquote>
-         * <p>You can obtain this parameter by calling the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> interface.</p>
+         * <p>You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -359,7 +359,7 @@ public class RunNotifyComponentWithMessageCenterRequest extends Request {
         }
 
         /**
-         * <p>The user ID when an administrator switches to another member&quot;s perspective.</p>
+         * <p>The user ID of the member to which the administrator switches the view.</p>
          * 
          * <strong>example:</strong>
          * <p>1467894xxx733152</p>
@@ -371,10 +371,10 @@ public class RunNotifyComponentWithMessageCenterRequest extends Request {
         }
 
         /**
-         * <p>View type. Values:</p>
+         * <p>The view type. Valid values:</p>
          * <ul>
-         * <li>0 (default): Current Alibaba Cloud account view.</li>
-         * <li>1: View for all accounts under the enterprise.</li>
+         * <li>0 (default): the view of the current Alibaba Cloud account.</li>
+         * <li>1: the view of all accounts within the enterprise.</li>
          * </ul>
          * 
          * <strong>example:</strong>

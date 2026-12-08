@@ -87,10 +87,12 @@ public class DescribeNotifyTemplateListRequest extends Request {
         } 
 
         /**
-         * <p>The language of the content within the request and the response. Valid values:</p>
+         * <p>The language type for the request and response messages. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong> (default): Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><p><strong>zh</strong> (default): Chinese.</p>
+         * </li>
+         * <li><p><strong>en</strong>: English.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -103,7 +105,7 @@ public class DescribeNotifyTemplateListRequest extends Request {
         }
 
         /**
-         * <p>The ID of the user who switches from the current view to the destination view by using the management account.</p>
+         * <p>The user ID used when an administrator switches to the perspective of another member.</p>
          * 
          * <strong>example:</strong>
          * <p>137602425xxx8726</p>
@@ -115,10 +117,11 @@ public class DescribeNotifyTemplateListRequest extends Request {
         }
 
         /**
-         * <p>The type of the view. Default value: 0. Valid values:</p>
+         * <p>The view type. Default value: 0. Valid values:</p>
          * <ul>
          * <li>0: the view of the current Alibaba Cloud account.</li>
-         * <li>1: the view of all accounts for the enterprise.</li>
+         * <li>1: the view of all accounts within the enterprise.
+         * Note: The actual value of this parameter is an integer in string format (such as &quot;0&quot; or &quot;1&quot;). Pass a string value instead of an integer type.</li>
          * </ul>
          * 
          * <strong>example:</strong>

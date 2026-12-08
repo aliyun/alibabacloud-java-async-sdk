@@ -220,7 +220,7 @@ public class RunNotifyComponentWithWebhookRequest extends Request {
         } 
 
         /**
-         * <p>The name of the action in the playbook.</p>
+         * <p>The action name of the playbook.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -233,7 +233,7 @@ public class RunNotifyComponentWithWebhookRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource. This parameter is deprecated.</p>
+         * <p>The resource instance ID. This parameter is deprecated and no longer used.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -245,7 +245,7 @@ public class RunNotifyComponentWithWebhookRequest extends Request {
         }
 
         /**
-         * <p>The name of the component in the playbook.</p>
+         * <p>The component name of the playbook.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -258,7 +258,7 @@ public class RunNotifyComponentWithWebhookRequest extends Request {
         }
 
         /**
-         * <p>The message body sent by the DingTalk group chatbot webhook.</p>
+         * <p>The message body sent by the DingTalk group robot webhook.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -285,7 +285,7 @@ public class RunNotifyComponentWithWebhookRequest extends Request {
         }
 
         /**
-         * <p>The language of the content within the request and the response. Valid values:</p>
+         * <p>The language type for the request and response messages. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong> (default): Chinese.</li>
          * <li><strong>en</strong>: English.</li>
@@ -301,11 +301,11 @@ public class RunNotifyComponentWithWebhookRequest extends Request {
         }
 
         /**
-         * <p>The type of the webhook message. Valid values:</p>
+         * <p>The webhook message type. Valid values:</p>
          * <ul>
-         * <li>text.</li>
-         * <li>markdown.</li>
-         * <li>actionCard.</li>
+         * <li>text</li>
+         * <li>markdown</li>
+         * <li>actionCard</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -319,7 +319,7 @@ public class RunNotifyComponentWithWebhookRequest extends Request {
         }
 
         /**
-         * <p>The name of the node in the playbook.</p>
+         * <p>The node name of the playbook.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -334,7 +334,7 @@ public class RunNotifyComponentWithWebhookRequest extends Request {
         /**
          * <p>The UUID of the playbook.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to query the UUIDs of playbooks.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/3000306.html">DescribePlaybooks</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -348,7 +348,7 @@ public class RunNotifyComponentWithWebhookRequest extends Request {
         }
 
         /**
-         * <p>The ID of the user who switches from the current view to the destination view by using the management account.</p>
+         * <p>The user ID of the member whose perspective the administrator switches to.</p>
          * 
          * <strong>example:</strong>
          * <p>126339xxxx805497</p>
@@ -360,10 +360,10 @@ public class RunNotifyComponentWithWebhookRequest extends Request {
         }
 
         /**
-         * <p>The type of the view. Valid values:</p>
+         * <p>The view type. Valid values:</p>
          * <ul>
          * <li>0 (default): the view of the current Alibaba Cloud account.</li>
-         * <li>1: the view of all accounts for the enterprise.</li>
+         * <li>1: the view of all accounts within the enterprise.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -376,7 +376,7 @@ public class RunNotifyComponentWithWebhookRequest extends Request {
         }
 
         /**
-         * <p>The message key of the DingTalk chatbot webhook. This parameter is deprecated.</p>
+         * <p>The DingTalk group robot webhook message secret. This parameter is deprecated and no longer used.</p>
          * 
          * <strong>example:</strong>
          * <p>SECc1<em><strong><strong>e157b32b380f</strong></strong></em>***bb8c70e1a67a22072</p>
@@ -388,10 +388,7 @@ public class RunNotifyComponentWithWebhookRequest extends Request {
         }
 
         /**
-         * <p>The IDs of chatbots that are configured in the message center. Only DingTalk chatbots are supported.</p>
-         * <blockquote>
-         * <p> You can call the <a href="~~ListEncryptWebhooks~~">ListEncryptWebhooks</a> operation to query the chatbot IDs.</p>
-         * </blockquote>
+         * <p>The collection of robot IDs configured on the Message Center - Robot Receiving Management page. Currently, only DingTalk robot type is supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

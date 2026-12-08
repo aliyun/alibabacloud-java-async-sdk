@@ -104,7 +104,7 @@ public class ComparePlaybooksRequest extends Request {
         } 
 
         /**
-         * <p>The language of the content within the request and response. Valid values:</p>
+         * <p>The language of the request and response. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong> (default): Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -120,10 +120,8 @@ public class ComparePlaybooksRequest extends Request {
         }
 
         /**
-         * <p>The ID of the second version.</p>
-         * <blockquote>
-         * <p> You can call the <a href="~~DescribePlaybookReleases~~">DescribePlaybookReleases</a> operation to query the IDs of versions. The system automatically generates IDs for new versions.</p>
-         * </blockquote>
+         * <p>The UUID of the second published version used for comparison.
+         * You can call the <a href="~~DescribePlaybookReleases~~">DescribePlaybookReleases</a> operation to obtain this parameter for historical versions. The system automatically generates this parameter for newly published versions.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -136,10 +134,8 @@ public class ComparePlaybooksRequest extends Request {
         }
 
         /**
-         * <p>The ID of the first version.</p>
-         * <blockquote>
-         * <p> You can call the <a href="~~DescribePlaybookReleases~~">DescribePlaybookReleases</a> operation to query the IDs of versions. The system automatically generates IDs for new versions.</p>
-         * </blockquote>
+         * <p>The UUID of the first published version used for comparison.
+         * You can call the <a href="~~DescribePlaybookReleases~~">DescribePlaybookReleases</a> operation to obtain this parameter for historical versions. The system automatically generates this parameter for newly published versions.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -152,10 +148,8 @@ public class ComparePlaybooksRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the playbook.</p>
-         * <blockquote>
-         * <p> You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a>operation to query the UUIDs of playbooks.</p>
-         * </blockquote>
+         * <p>The UUID of the playbook.
+         * You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -131,7 +131,7 @@ public class DescribeOpenApiListRequest extends Request {
         } 
 
         /**
-         * <p>The operation that you want to perform.</p>
+         * <p>The name of the API.</p>
          * 
          * <strong>example:</strong>
          * <p>DescribePopApiItemList</p>
@@ -145,7 +145,7 @@ public class DescribeOpenApiListRequest extends Request {
         /**
          * <p>The version number of the API.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~DescribeGroupProductions~~">DescribeGroupProductions</a> operation to query the version number.</p>
+         * <p>Call the <a href="~~DescribeGroupProductions~~">DescribeGroupProductions</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -159,10 +159,10 @@ public class DescribeOpenApiListRequest extends Request {
         }
 
         /**
-         * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -175,7 +175,7 @@ public class DescribeOpenApiListRequest extends Request {
         }
 
         /**
-         * <p>The POP code of the Alibaba Cloud service.</p>
+         * <p>The POP code of the Alibaba Cloud product API.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -188,7 +188,7 @@ public class DescribeOpenApiListRequest extends Request {
         }
 
         /**
-         * <p>The ID of the user who switches from the current view to the destination view by using the management account.</p>
+         * <p>The user ID used when an administrator switches to the perspective of another member.</p>
          * 
          * <strong>example:</strong>
          * <p>137602xxx8718726</p>
@@ -200,10 +200,10 @@ public class DescribeOpenApiListRequest extends Request {
         }
 
         /**
-         * <p>The type of the view. Default value: 0. Valid values:</p>
+         * <p>The view type. Default value: 0. Valid values:</p>
          * <ul>
          * <li>0: the view of the current Alibaba Cloud account.</li>
-         * <li>1: the view of all accounts for the enterprise.</li>
+         * <li>1: the view of all accounts within the enterprise.</li>
          * </ul>
          * 
          * <strong>example:</strong>

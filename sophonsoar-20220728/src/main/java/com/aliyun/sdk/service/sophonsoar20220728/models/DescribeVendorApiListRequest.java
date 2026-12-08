@@ -129,7 +129,7 @@ public class DescribeVendorApiListRequest extends Request {
         } 
 
         /**
-         * <p>The name of the Alibaba Cloud product interface, supporting fuzzy search.</p>
+         * <p>The name of the Alibaba Cloud product API. Fuzzy search is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>AddAssetCleanConfig</p>
@@ -141,7 +141,7 @@ public class DescribeVendorApiListRequest extends Request {
         }
 
         /**
-         * <p>Keyword.</p>
+         * <p>The keyword.</p>
          * 
          * <strong>example:</strong>
          * <p>Create</p>
@@ -153,7 +153,7 @@ public class DescribeVendorApiListRequest extends Request {
         }
 
         /**
-         * <p>The current page number for pagination. The default value is 1.</p>
+         * <p>The page number of the current page. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -165,7 +165,7 @@ public class DescribeVendorApiListRequest extends Request {
         }
 
         /**
-         * <p>The number of items per page when displaying paginated results. The default is 10.</p>
+         * <p>The number of entries per page. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -177,9 +177,9 @@ public class DescribeVendorApiListRequest extends Request {
         }
 
         /**
-         * <p>Vendor&quot;s product identifier:</p>
+         * <p>The product code of the vendor. Valid values:</p>
          * <ul>
-         * <li><strong>waf</strong>: Web Application Firewall.</li>
+         * <li><strong>waf</strong>: Web Application Firewall (WAF).</li>
          * <li><strong>cfw</strong>: Cloud Firewall.</li>
          * </ul>
          * 
@@ -193,10 +193,10 @@ public class DescribeVendorApiListRequest extends Request {
         }
 
         /**
-         * <p>Vendor code:</p>
+         * <p>The vendor code. Valid values:</p>
          * <ul>
          * <li><strong>Tencent</strong>: Tencent.</li>
-         * <li><strong>HUAWEICLOUD</strong>: Huawei.</li>
+         * <li><strong>HUAWEICLOUD:</strong> Huawei.</li>
          * <li><strong>Azure</strong>: Microsoft Azure.</li>
          * <li><strong>AWS</strong>: Amazon Web Services.</li>
          * <li><strong>Chaitin</strong>: Chaitin.</li>

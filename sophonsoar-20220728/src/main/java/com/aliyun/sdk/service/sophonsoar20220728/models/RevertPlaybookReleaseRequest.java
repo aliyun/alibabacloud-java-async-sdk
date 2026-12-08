@@ -89,10 +89,10 @@ public class RevertPlaybookReleaseRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to directly publish the new playbook after the rollback.</p>
+         * <p>Specifies whether to publish the version directly after the rollback.</p>
          * <ul>
-         * <li><strong>true</strong> (default)</li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong> (default): Publish and roll back.</li>
+         * <li><strong>false</strong>: Only roll back without publishing.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -105,14 +105,14 @@ public class RevertPlaybookReleaseRequest extends Request {
         }
 
         /**
-         * <p>The version of the playbook that you want to publish.</p>
+         * <p>The ID of the playbook release version.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~DescribePlaybookReleases~~">DescribePlaybookReleases</a> operation to query the playbook version.</p>
+         * <p>You can call the <a href="~~DescribePlaybookReleases~~">DescribePlaybookReleases</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>3f97b56e-064e-47e7-a309-xxxxxxx</p>
+         * <p>32372</p>
          */
         public Builder playReleaseId(Integer playReleaseId) {
             this.putBodyParameter("PlayReleaseId", playReleaseId);
@@ -123,7 +123,7 @@ public class RevertPlaybookReleaseRequest extends Request {
         /**
          * <p>The UUID of the playbook.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a>operation to query the playbook UUID.</p>
+         * <p>You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

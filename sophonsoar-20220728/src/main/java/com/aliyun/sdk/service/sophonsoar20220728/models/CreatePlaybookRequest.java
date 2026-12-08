@@ -130,7 +130,7 @@ public class CreatePlaybookRequest extends Request {
         } 
 
         /**
-         * <p>Description of the playbook.</p>
+         * <p>The description of the playbook.</p>
          * 
          * <strong>example:</strong>
          * <p>This is a new version</p>
@@ -142,7 +142,7 @@ public class CreatePlaybookRequest extends Request {
         }
 
         /**
-         * <p>Name of the playbook.</p>
+         * <p>The name of the playbook.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -155,7 +155,10 @@ public class CreatePlaybookRequest extends Request {
         }
 
         /**
-         * InputParams.
+         * <p>The input configuration of the playbook.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;key1&quot;: &quot;value1&quot;, &quot;key2&quot;: &quot;value2&quot;}</p>
          */
         public Builder inputParams(String inputParams) {
             this.putBodyParameter("InputParams", inputParams);
@@ -164,10 +167,10 @@ public class CreatePlaybookRequest extends Request {
         }
 
         /**
-         * <p>Language type for receiving messages. Values:</p>
+         * <p>The language in which messages are received. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong> (default): Chinese</li>
-         * <li><strong>en</strong>: English</li>
+         * <li><strong>zh</strong> (default): Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -180,7 +183,10 @@ public class CreatePlaybookRequest extends Request {
         }
 
         /**
-         * OutputParams.
+         * <p>The output configuration of the playbook.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;result&quot;: &quot;success&quot;}</p>
          */
         public Builder outputParams(String outputParams) {
             this.putBodyParameter("OutputParams", outputParams);
@@ -189,10 +195,10 @@ public class CreatePlaybookRequest extends Request {
         }
 
         /**
-         * <p>Playbook TaskFlow type.</p>
+         * <p>The configuration format of the playbook. Valid values:</p>
          * <ul>
-         * <li><strong>x6</strong> : x6</li>
-         * <li><strong>bpmn</strong>: bpmn</li>
+         * <li><strong>xml</strong>: XML format.</li>
+         * <li><strong>x6</strong>: JSON format.</li>
          * </ul>
          * 
          * <strong>example:</strong>

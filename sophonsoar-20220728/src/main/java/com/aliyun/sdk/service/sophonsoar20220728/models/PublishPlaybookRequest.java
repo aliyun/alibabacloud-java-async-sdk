@@ -75,7 +75,7 @@ public class PublishPlaybookRequest extends Request {
         } 
 
         /**
-         * <p>The description of the released version.</p>
+         * <p>The description of the published version.</p>
          * 
          * <strong>example:</strong>
          * <p>This is a waf processing playbook</p>
@@ -87,9 +87,9 @@ public class PublishPlaybookRequest extends Request {
         }
 
         /**
-         * <p>The playbook UUID.</p>
+         * <p>The UUID of the playbook.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to query the playbook UUID.</p>
+         * <p>Call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

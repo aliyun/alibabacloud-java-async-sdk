@@ -102,10 +102,10 @@ public class DescribePlaybookRequest extends Request {
         } 
 
         /**
-         * <p>The flag that indicates whether the playbook is of the debugging or published version. Valid values:</p>
+         * <p>Specifies whether to retrieve the online version or the debug version. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: playbook of the debugging version</li>
-         * <li><strong>0</strong>: playbook of the published version</li>
+         * <li><strong>1</strong>: debug version</li>
+         * <li><strong>0</strong>: online release version</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -118,7 +118,7 @@ public class DescribePlaybookRequest extends Request {
         }
 
         /**
-         * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language type of the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -136,7 +136,7 @@ public class DescribePlaybookRequest extends Request {
         /**
          * <p>The UUID of the playbook.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a>operation to query the UUIDs of playbooks.</p>
+         * <p>Call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -150,7 +150,7 @@ public class DescribePlaybookRequest extends Request {
         }
 
         /**
-         * <p>The MD5 hash value of the playbook.</p>
+         * <p>The MD5 hash value of the playbook configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>7a8f608dc64c242632aa578xxxxx</p>
