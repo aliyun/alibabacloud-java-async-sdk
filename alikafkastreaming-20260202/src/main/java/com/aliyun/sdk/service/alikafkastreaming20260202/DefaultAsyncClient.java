@@ -365,7 +365,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Configures the network and deploys a compute instance in the pending deployment state.</p>
+     * <p>Configures the network and initiates deployment for a compute instance in the pending deployment state.</p>
      * <ul>
      * <li>API version: 2026-02-02</li>
      * <li>Action: StartComputeInstance</li>
@@ -518,7 +518,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific compute job. Before calling this operation, ensure that the specified <code>InstanceId</code> and <code>JobName</code> are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the <code>CuLimit</code> and <code>CuReserved</code> parameters to prevent request failures caused by exceeding limits or violating business logic.</p>
+     * <p>This API operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific computing job. Before calling this operation, ensure that the provided <code>InstanceId</code> and <code>JobName</code> are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the <code>CuLimit</code> and <code>CuReserved</code> parameters to avoid request failures caused by exceeding limits or violating business logic.</p>
      * 
      * @param request the request parameters of UpdateComputeJobCu  UpdateComputeJobCuRequest
      * @return UpdateComputeJobCuResponse

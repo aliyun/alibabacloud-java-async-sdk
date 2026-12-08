@@ -104,7 +104,7 @@ public class GetComputeInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned data.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -176,6 +176,9 @@ public class GetComputeInstanceResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ResourceGroupId")
         private String resourceGroupId;
 
+        @com.aliyun.core.annotation.NameInMap("SecurityGroupId")
+        private String securityGroupId;
+
         @com.aliyun.core.annotation.NameInMap("ServiceStatus")
         private String serviceStatus;
 
@@ -202,6 +205,7 @@ public class GetComputeInstanceResponseBody extends TeaModel {
             this.instanceName = builder.instanceName;
             this.regionId = builder.regionId;
             this.resourceGroupId = builder.resourceGroupId;
+            this.securityGroupId = builder.securityGroupId;
             this.serviceStatus = builder.serviceStatus;
             this.totalJobs = builder.totalJobs;
             this.totalRunningJobs = builder.totalRunningJobs;
@@ -288,6 +292,13 @@ public class GetComputeInstanceResponseBody extends TeaModel {
         }
 
         /**
+         * @return securityGroupId
+         */
+        public String getSecurityGroupId() {
+            return this.securityGroupId;
+        }
+
+        /**
          * @return serviceStatus
          */
         public String getServiceStatus() {
@@ -333,6 +344,7 @@ public class GetComputeInstanceResponseBody extends TeaModel {
             private String instanceName; 
             private String regionId; 
             private String resourceGroupId; 
+            private String securityGroupId; 
             private String serviceStatus; 
             private Long totalJobs; 
             private Long totalRunningJobs; 
@@ -353,6 +365,7 @@ public class GetComputeInstanceResponseBody extends TeaModel {
                 this.instanceName = model.instanceName;
                 this.regionId = model.regionId;
                 this.resourceGroupId = model.resourceGroupId;
+                this.securityGroupId = model.securityGroupId;
                 this.serviceStatus = model.serviceStatus;
                 this.totalJobs = model.totalJobs;
                 this.totalRunningJobs = model.totalRunningJobs;
@@ -469,6 +482,17 @@ public class GetComputeInstanceResponseBody extends TeaModel {
              */
             public Builder resourceGroupId(String resourceGroupId) {
                 this.resourceGroupId = resourceGroupId;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the security group configured during the deployment of the stream compute instance.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sg-bp1a2b3c4d5e6f7g8h9i</p>
+             */
+            public Builder securityGroupId(String securityGroupId) {
+                this.securityGroupId = securityGroupId;
                 return this;
             }
 
