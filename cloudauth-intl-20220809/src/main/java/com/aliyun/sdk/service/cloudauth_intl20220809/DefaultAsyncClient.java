@@ -82,6 +82,27 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>基于设备相关信息判断当前设备是否位于允许的国家</p>
+     * 
+     * @param request the request parameters of AddressVerifyPro  AddressVerifyProRequest
+     * @return AddressVerifyProResponse
+     */
+    @Override
+    public CompletableFuture<AddressVerifyProResponse> addressVerifyPro(AddressVerifyProRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("AddressVerifyPro").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(AddressVerifyProResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<AddressVerifyProResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of AddressVerifyV2Intl  AddressVerifyV2IntlRequest
      * @return AddressVerifyV2IntlResponse
      */

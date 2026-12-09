@@ -38,6 +38,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<AddressVerifyIntlResponse> addressVerifyIntl(AddressVerifyIntlRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>基于设备相关信息判断当前设备是否位于允许的国家</p>
+     * 
+     * @param request the request parameters of AddressVerifyPro  AddressVerifyProRequest
+     * @return AddressVerifyProResponse
+     */
+    CompletableFuture<AddressVerifyProResponse> addressVerifyPro(AddressVerifyProRequest request);
+
+    /**
      * @param request the request parameters of AddressVerifyV2Intl  AddressVerifyV2IntlRequest
      * @return AddressVerifyV2IntlResponse
      */
