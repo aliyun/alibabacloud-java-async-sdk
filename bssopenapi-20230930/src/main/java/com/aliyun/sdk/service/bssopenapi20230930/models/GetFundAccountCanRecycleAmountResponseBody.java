@@ -132,7 +132,7 @@ public class GetFundAccountCanRecycleAmountResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The available balance of the account from which funds are reclaimed.</p>
+         * <p>The available balance of the reclaimed account.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -165,7 +165,7 @@ public class GetFundAccountCanRecycleAmountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the source account from which funds are reclaimed.</p>
+         * <p>The ID of the source account for reclamation.</p>
          * 
          * <strong>example:</strong>
          * <p>1232122132</p>
@@ -176,7 +176,7 @@ public class GetFundAccountCanRecycleAmountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of accounts to which funds can be reclaimed.</p>
+         * <p>The list of accounts to which the funds can be reclaimed.</p>
          */
         public Builder recycleToFundAccountList(java.util.List<RecycleToFundAccountList> recycleToFundAccountList) {
             this.recycleToFundAccountList = recycleToFundAccountList;
@@ -195,7 +195,7 @@ public class GetFundAccountCanRecycleAmountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The transfer ledger balance.</p>
+         * <p>The balance of the transfer ledger.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -303,7 +303,7 @@ public class GetFundAccountCanRecycleAmountResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the target account to which funds can be reclaimed.</p>
+             * <p>The ID of the reclaimable account.</p>
              * 
              * <strong>example:</strong>
              * <p>122323121</p>
@@ -314,10 +314,10 @@ public class GetFundAccountCanRecycleAmountResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the target account to which funds can be reclaimed.</p>
+             * <p>The name of the reclaimable account.</p>
              * 
              * <strong>example:</strong>
-             * <p>云某的账户</p>
+             * <p>Yun&quot;s account</p>
              */
             public Builder fundAccountName(String fundAccountName) {
                 this.fundAccountName = fundAccountName;
@@ -325,7 +325,7 @@ public class GetFundAccountCanRecycleAmountResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account ID that owns the target account to which funds can be reclaimed.</p>
+             * <p>The ID of the account that owns the reclaimable account.</p>
              * 
              * <strong>example:</strong>
              * <p>183221321</p>
@@ -347,7 +347,7 @@ public class GetFundAccountCanRecycleAmountResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remaining transfer amount that can be reclaimed through the original transfer path.</p>
+             * <p>The transfer amount that can be reclaimed through the original route.</p>
              * 
              * <strong>example:</strong>
              * <p>120</p>

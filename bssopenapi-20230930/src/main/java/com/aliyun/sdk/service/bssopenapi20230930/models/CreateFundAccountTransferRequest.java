@@ -150,7 +150,7 @@ public class CreateFundAccountTransferRequest extends Request {
         } 
 
         /**
-         * <p>The transfer amount.</p>
+         * <p>The transfer amount. The value must be greater than 0.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

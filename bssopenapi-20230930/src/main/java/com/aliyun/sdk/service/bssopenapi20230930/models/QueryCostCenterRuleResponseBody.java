@@ -184,7 +184,7 @@ public class QueryCostCenterRuleResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The cost center ID.</p>
+         * <p>The ID of the cost center.</p>
          * 
          * <strong>example:</strong>
          * <p>597745</p>
@@ -238,12 +238,12 @@ public class QueryCostCenterRuleResponseBody extends TeaModel {
         /**
          * <p>The deletion status. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Active.</li>
-         * <li><strong>1</strong>: Inactive.</li>
+         * <li><strong>0</strong>: active.</li>
+         * <li><strong>1</strong>: inactive.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>false</p>
+         * <p>0</p>
          */
         public Builder isDeleted(Integer isDeleted) {
             this.isDeleted = isDeleted;
@@ -251,7 +251,7 @@ public class QueryCostCenterRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response struct metadata.</p>
+         * <p>The metadata of the response structure.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -262,7 +262,7 @@ public class QueryCostCenterRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The owner of the cost center.</p>
+         * <p>The owner account of the cost center.</p>
          * 
          * <strong>example:</strong>
          * <p>1977800748053695</p>
@@ -284,7 +284,7 @@ public class QueryCostCenterRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The root cost center ID.</p>
+         * <p>The ID of the root cost center.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -297,8 +297,8 @@ public class QueryCostCenterRuleResponseBody extends TeaModel {
         /**
          * <p>The status. Valid values:</p>
          * <ul>
-         * <li>on: Active.</li>
-         * <li>off: Inactive.</li>
+         * <li>on: valid.</li>
+         * <li>off: invalid.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -405,7 +405,7 @@ public class QueryCostCenterRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The condition filter key name (deprecated).</p>
+             * <p><strong>[Deprecated]</strong> The name of the condition filter key.</p>
              * 
              * <strong>example:</strong>
              * <p>None</p>
@@ -416,7 +416,7 @@ public class QueryCostCenterRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The association between the code and value.</p>
+             * <p>The association between code and value.</p>
              * 
              * <strong>example:</strong>
              * <p>IN</p>
@@ -427,7 +427,7 @@ public class QueryCostCenterRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The attribute value type corresponding to the module Code. Valid values:</p>
+             * <p>The property value type corresponding to the module code. Valid values:</p>
              * <ul>
              * <li>single_float: single value type.</li>
              * <li>range_float: range value type.</li>
@@ -556,7 +556,7 @@ public class QueryCostCenterRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The filter condition (deprecated).</p>
+             * <p><strong>[Deprecated]</strong> The filter condition.</p>
              * 
              * <strong>example:</strong>
              * <p>None</p>

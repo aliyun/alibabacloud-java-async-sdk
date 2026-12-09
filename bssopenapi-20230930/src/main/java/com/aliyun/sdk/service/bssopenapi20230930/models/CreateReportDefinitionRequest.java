@@ -63,10 +63,6 @@ public class CreateReportDefinitionRequest extends Request {
     private String reportType;
 
     @com.aliyun.core.annotation.Query
-    @com.aliyun.core.annotation.NameInMap("SelectedFields")
-    private java.util.List<String> selectedFields;
-
-    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SendWithAttach")
     private String sendWithAttach;
 
@@ -87,7 +83,6 @@ public class CreateReportDefinitionRequest extends Request {
         this.ossBucketPath = builder.ossBucketPath;
         this.reportSourceType = builder.reportSourceType;
         this.reportType = builder.reportType;
-        this.selectedFields = builder.selectedFields;
         this.sendWithAttach = builder.sendWithAttach;
         this.splitFileOnUserId = builder.splitFileOnUserId;
     }
@@ -183,13 +178,6 @@ public class CreateReportDefinitionRequest extends Request {
     }
 
     /**
-     * @return selectedFields
-     */
-    public java.util.List<String> getSelectedFields() {
-        return this.selectedFields;
-    }
-
-    /**
      * @return sendWithAttach
      */
     public String getSendWithAttach() {
@@ -215,7 +203,6 @@ public class CreateReportDefinitionRequest extends Request {
         private String ossBucketPath; 
         private String reportSourceType; 
         private String reportType; 
-        private java.util.List<String> selectedFields; 
         private String sendWithAttach; 
         private String splitFileOnUserId; 
 
@@ -236,13 +223,12 @@ public class CreateReportDefinitionRequest extends Request {
             this.ossBucketPath = request.ossBucketPath;
             this.reportSourceType = request.reportSourceType;
             this.reportType = request.reportType;
-            this.selectedFields = request.selectedFields;
             this.sendWithAttach = request.sendWithAttach;
             this.splitFileOnUserId = request.splitFileOnUserId;
         } 
 
         /**
-         * <p>The start billing cycle for data push. After the subscription is created, the system automatically pushes data from the start billing cycle to the current time. This parameter is invalid for monthly billing PDF subscriptions, and historical data is not pushed again. Data within the most recent year can be pushed.</p>
+         * <p>The start billing cycle for data push. After the subscription is created, the system automatically pushes data from the start billing cycle to the current time. This parameter is invalid for monthly billing PDF subscriptions, and historical data is not pushed again. Data within the recent year can be pushed at most.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-05</p>
@@ -254,7 +240,7 @@ public class CreateReportDefinitionRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to include enterprise multi-account members in bills for email subscriptions.</p>
+         * <p>The email subscription configuration. Specifies whether to include enterprise multi-account members in bills.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -302,7 +288,7 @@ public class CreateReportDefinitionRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to skip sending emails when no bills are generated for email subscriptions.</p>
+         * <p>The email subscription configuration. Specifies whether to skip sending emails when no bills are generated.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -326,7 +312,7 @@ public class CreateReportDefinitionRequest extends Request {
         }
 
         /**
-         * <p>The UID of the OSS owner that stores the files. Specify this parameter if the subscription is made by a bidder or reseller and the files need to be pushed to the OSS bucket of a RAM user. The RAM user must be a subordinate account of the calling account and must be granted the AliyunConsumeDump2OSSRole permission. Regular users do not need to specify this parameter. The default value is the calling account.</p>
+         * <p>The UID of the OSS owner that stores the files. Specify this parameter when a BID or reseller subscription needs to push files to the OSS bucket of a RAM user. The RAM user must be a subordinate account of the calling account and must be granted the AliyunConsumeDump2OSSRole permission. Regular users do not need to specify this parameter. The default value is the calling account.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567812345678</p>
@@ -364,11 +350,11 @@ public class CreateReportDefinitionRequest extends Request {
         /**
          * <p>The subscription type. Valid values:</p>
          * <ul>
-         * <li>consumeDetailBillV2: consumption details. Supported only for OSS and MC subscriptions.</li>
-         * <li>splitDetailBillV2: split details. Supported only for OSS and MC subscriptions.</li>
-         * <li>costDetailBillV2: cost details. Supported only for OSS and MC subscriptions.</li>
-         * <li>monthBillOverview: monthly bill overview. Supported only for OSS and MSC_EMAIL subscriptions.</li>
-         * <li>focus: focus bills. Supported only for OSS and MC subscriptions.</li>
+         * <li>consumeDetailBillV2: consumption details (supported only by OSS and MC subscriptions).</li>
+         * <li>splitDetailBillV2: split details (supported only by OSS and MC subscriptions).</li>
+         * <li>costDetailBillV2: cost details (supported only by OSS and MC subscriptions).</li>
+         * <li>monthBillOverview: monthly bill summary (supported only by OSS and MSC_EMAIL subscriptions).</li>
+         * <li>focus: focus bills (supported only by OSS and MC subscriptions).</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -382,17 +368,7 @@ public class CreateReportDefinitionRequest extends Request {
         }
 
         /**
-         * <p>The fields to which the user subscribes.</p>
-         */
-        public Builder selectedFields(java.util.List<String> selectedFields) {
-            String selectedFieldsShrink = shrink(selectedFields, "SelectedFields", "json");
-            this.putQueryParameter("SelectedFields", selectedFieldsShrink);
-            this.selectedFields = selectedFields;
-            return this;
-        }
-
-        /**
-         * <p>Specifies whether to include bill attachments in emails for email subscriptions.</p>
+         * <p>The email subscription configuration. Specifies whether to include bill attachments in emails.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -404,7 +380,7 @@ public class CreateReportDefinitionRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to split attachments by user ID for email subscriptions.</p>
+         * <p>The email subscription configuration. Specifies whether to split attachments by user ID.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

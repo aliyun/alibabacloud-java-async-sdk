@@ -130,7 +130,7 @@ public class QueryMonthlySlaListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data list.</p>
+         * <p>The list of data.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -138,7 +138,7 @@ public class QueryMonthlySlaListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response metadata.</p>
+         * <p>The metadata of the response structure.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -160,7 +160,7 @@ public class QueryMonthlySlaListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>6000EE23-274B-4E07-A697-FF2E999520A4</p>
@@ -355,7 +355,7 @@ public class QueryMonthlySlaListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique identifier of the damaged record, which is used to call the applyCoupon operation for targeted claim.</p>
+             * <p>The unique identifier of the damage record, which is used for targeted claims.</p>
              * 
              * <strong>example:</strong>
              * <p>9b7***9413</p>
@@ -366,7 +366,7 @@ public class QueryMonthlySlaListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID.</p>
+             * <p>The ID of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>OSSBAG-cn-0xl0n****003</p>
@@ -388,7 +388,7 @@ public class QueryMonthlySlaListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The monthly service charge.</p>
+             * <p>The monthly service fee.</p>
              * 
              * <strong>example:</strong>
              * <p>365.00</p>
@@ -410,7 +410,7 @@ public class QueryMonthlySlaListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The compensation ratio, in percentage (%).</p>
+             * <p>The compensation ratio, in percentage.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -421,12 +421,7 @@ public class QueryMonthlySlaListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The compensation status. Valid values:</p>
-             * <ul>
-             * <li>0: not compensated.</li>
-             * <li>1: compensated.</li>
-             * <li>2: no compensation required.</li>
-             * </ul>
+             * <p>The compensation status. Valid values: 0: Not compensated. 1: Compensated. 2: No compensation required.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -437,7 +432,7 @@ public class QueryMonthlySlaListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The product code.</p>
+             * <p>The code of the product.</p>
              * 
              * <strong>example:</strong>
              * <p>oss</p>
@@ -448,7 +443,7 @@ public class QueryMonthlySlaListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The compensation amount that should be paid.</p>
+             * <p>The compensation amount to be paid.</p>
              * 
              * <strong>example:</strong>
              * <p>36.5</p>

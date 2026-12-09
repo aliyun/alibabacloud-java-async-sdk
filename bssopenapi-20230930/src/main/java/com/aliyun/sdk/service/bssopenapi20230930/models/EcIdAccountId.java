@@ -67,7 +67,7 @@ public class EcIdAccountId extends TeaModel {
         } 
 
         /**
-         * AccountIds.
+         * <p>The list of accessed accounts. An empty value indicates that all accounts under the current entity ID are selected.</p>
          */
         public Builder accountIds(java.util.List<Long> accountIds) {
             this.accountIds = accountIds;
@@ -75,7 +75,10 @@ public class EcIdAccountId extends TeaModel {
         }
 
         /**
-         * EcId.
+         * <p>The enterprise entity ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1004064243473974</p>
          */
         public Builder ecId(String ecId) {
             this.ecId = ecId;

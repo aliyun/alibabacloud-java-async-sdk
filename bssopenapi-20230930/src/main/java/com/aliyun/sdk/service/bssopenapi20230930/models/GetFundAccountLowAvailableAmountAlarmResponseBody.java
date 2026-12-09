@@ -93,7 +93,7 @@ public class GetFundAccountLowAvailableAmountAlarmResponseBody extends TeaModel 
         } 
 
         /**
-         * <p>Whether the alert is enabled</p>
+         * <p>Indicates whether the low balance alert is enabled.</p>
          */
         public Builder alarmEnabled(Boolean alarmEnabled) {
             this.alarmEnabled = alarmEnabled;
@@ -101,7 +101,7 @@ public class GetFundAccountLowAvailableAmountAlarmResponseBody extends TeaModel 
         }
 
         /**
-         * <p>Response structure metadata</p>
+         * <p>The metadata of the response struct.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -112,7 +112,7 @@ public class GetFundAccountLowAvailableAmountAlarmResponseBody extends TeaModel 
         }
 
         /**
-         * <p>Request ID</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>6000EE23-274B-4E07-A697-FF2E999520A4</p>
@@ -123,7 +123,7 @@ public class GetFundAccountLowAvailableAmountAlarmResponseBody extends TeaModel 
         }
 
         /**
-         * <p>Alert threshold</p>
+         * <p>The alert threshold.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

@@ -89,7 +89,7 @@ public class CreateFundAccountPayRelationRequest extends Request {
         } 
 
         /**
-         * <p>List of enterprises and accounts.</p>
+         * <p>The list of enterprises and accounts.</p>
          * <p>This parameter is required.</p>
          */
         public Builder ecIdAccountIds(java.util.List<EcIdAccountIds> ecIdAccountIds) {
@@ -100,7 +100,7 @@ public class CreateFundAccountPayRelationRequest extends Request {
         }
 
         /**
-         * <p>Fund account ID.</p>
+         * <p>The fund account ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -113,7 +113,7 @@ public class CreateFundAccountPayRelationRequest extends Request {
         }
 
         /**
-         * <p>Primary marketplace ID. If this parameter is left empty, the marketplace ID of the current user is used by default.</p>
+         * <p>The level-1 marketplace ID. If this parameter is left empty, the marketplace ID of the current user is used by default.</p>
          * 
          * <strong>example:</strong>
          * <p>2684201000001</p>
@@ -185,7 +185,7 @@ public class CreateFundAccountPayRelationRequest extends Request {
             } 
 
             /**
-             * <p>List of Alibaba Cloud accounts for delegated payment.</p>
+             * <p>The list of Alibaba Cloud accounts to be paid on behalf.</p>
              * <p>This parameter is required.</p>
              */
             public Builder accountIds(java.util.List<Long> accountIds) {
@@ -194,7 +194,7 @@ public class CreateFundAccountPayRelationRequest extends Request {
             }
 
             /**
-             * <p>Enterprise entity ID.</p>
+             * <p>The enterprise entity ID.</p>
              * 
              * <strong>example:</strong>
              * <p>1501603440974415</p>

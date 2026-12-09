@@ -310,7 +310,7 @@ public class ListFundAccountResponseBody extends TeaModel {
              * <p>The username of the MA user corresponding to the account.</p>
              * 
              * <strong>example:</strong>
-             * <p>Yun\&quot;s account</p>
+             * <p>Yun&quot;s account</p>
              */
             public Builder fundAccountAdminAccountName(String fundAccountAdminAccountName) {
                 this.fundAccountAdminAccountName = fundAccountAdminAccountName;
@@ -332,7 +332,7 @@ public class ListFundAccountResponseBody extends TeaModel {
              * <p>The fund account name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Yun\&quot;s account</p>
+             * <p>Yun&quot;s account</p>
              */
             public Builder fundAccountName(String fundAccountName) {
                 this.fundAccountName = fundAccountName;

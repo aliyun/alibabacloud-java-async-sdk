@@ -95,18 +95,18 @@ public class DataModuleMapListSpnTypeMapListValue extends TeaModel {
      * <p>DataModuleMapListSpnTypeMapListValue</p>
      */
     public static class FilterModules extends TeaModel {
-        @com.aliyun.core.annotation.NameInMap("ModuleId")
-        private Long moduleId;
-
         @com.aliyun.core.annotation.NameInMap("ModuleCode")
         private String moduleCode;
+
+        @com.aliyun.core.annotation.NameInMap("ModuleId")
+        private Long moduleId;
 
         @com.aliyun.core.annotation.NameInMap("ModuleName")
         private String moduleName;
 
         private FilterModules(Builder builder) {
-            this.moduleId = builder.moduleId;
             this.moduleCode = builder.moduleCode;
+            this.moduleId = builder.moduleId;
             this.moduleName = builder.moduleName;
         }
 
@@ -119,17 +119,17 @@ public class DataModuleMapListSpnTypeMapListValue extends TeaModel {
         }
 
         /**
-         * @return moduleId
-         */
-        public Long getModuleId() {
-            return this.moduleId;
-        }
-
-        /**
          * @return moduleCode
          */
         public String getModuleCode() {
             return this.moduleCode;
+        }
+
+        /**
+         * @return moduleId
+         */
+        public Long getModuleId() {
+            return this.moduleId;
         }
 
         /**
@@ -140,32 +140,32 @@ public class DataModuleMapListSpnTypeMapListValue extends TeaModel {
         }
 
         public static final class Builder {
-            private Long moduleId; 
             private String moduleCode; 
+            private Long moduleId; 
             private String moduleName; 
 
             private Builder() {
             } 
 
             private Builder(FilterModules model) {
-                this.moduleId = model.moduleId;
                 this.moduleCode = model.moduleCode;
+                this.moduleId = model.moduleId;
                 this.moduleName = model.moduleName;
             } 
-
-            /**
-             * ModuleId.
-             */
-            public Builder moduleId(Long moduleId) {
-                this.moduleId = moduleId;
-                return this;
-            }
 
             /**
              * ModuleCode.
              */
             public Builder moduleCode(String moduleCode) {
                 this.moduleCode = moduleCode;
+                return this;
+            }
+
+            /**
+             * ModuleId.
+             */
+            public Builder moduleId(Long moduleId) {
+                this.moduleId = moduleId;
                 return this;
             }
 
@@ -191,18 +191,18 @@ public class DataModuleMapListSpnTypeMapListValue extends TeaModel {
      * <p>DataModuleMapListSpnTypeMapListValue</p>
      */
     public static class ShowModules extends TeaModel {
-        @com.aliyun.core.annotation.NameInMap("ModuleId")
-        private Long moduleId;
-
         @com.aliyun.core.annotation.NameInMap("ModuleCode")
         private String moduleCode;
+
+        @com.aliyun.core.annotation.NameInMap("ModuleId")
+        private Long moduleId;
 
         @com.aliyun.core.annotation.NameInMap("ModuleName")
         private String moduleName;
 
         private ShowModules(Builder builder) {
-            this.moduleId = builder.moduleId;
             this.moduleCode = builder.moduleCode;
+            this.moduleId = builder.moduleId;
             this.moduleName = builder.moduleName;
         }
 
@@ -215,17 +215,17 @@ public class DataModuleMapListSpnTypeMapListValue extends TeaModel {
         }
 
         /**
-         * @return moduleId
-         */
-        public Long getModuleId() {
-            return this.moduleId;
-        }
-
-        /**
          * @return moduleCode
          */
         public String getModuleCode() {
             return this.moduleCode;
+        }
+
+        /**
+         * @return moduleId
+         */
+        public Long getModuleId() {
+            return this.moduleId;
         }
 
         /**
@@ -236,32 +236,32 @@ public class DataModuleMapListSpnTypeMapListValue extends TeaModel {
         }
 
         public static final class Builder {
-            private Long moduleId; 
             private String moduleCode; 
+            private Long moduleId; 
             private String moduleName; 
 
             private Builder() {
             } 
 
             private Builder(ShowModules model) {
-                this.moduleId = model.moduleId;
                 this.moduleCode = model.moduleCode;
+                this.moduleId = model.moduleId;
                 this.moduleName = model.moduleName;
             } 
-
-            /**
-             * ModuleId.
-             */
-            public Builder moduleId(Long moduleId) {
-                this.moduleId = moduleId;
-                return this;
-            }
 
             /**
              * ModuleCode.
              */
             public Builder moduleCode(String moduleCode) {
                 this.moduleCode = moduleCode;
+                return this;
+            }
+
+            /**
+             * ModuleId.
+             */
+            public Builder moduleId(Long moduleId) {
+                this.moduleId = moduleId;
                 return this;
             }
 

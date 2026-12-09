@@ -59,7 +59,7 @@ public class GetFundAccountLowAvailableAmountAlarmRequest extends Request {
         } 
 
         /**
-         * <p>Fund account ID. If not specified, the account ID owned by the current account is used by default.</p>
+         * <p>The ID of the fund account. If this parameter is not specified, the ID of the account owned by the current logon account is used by default.</p>
          * 
          * <strong>example:</strong>
          * <p>12332112</p>

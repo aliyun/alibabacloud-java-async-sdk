@@ -343,7 +343,7 @@ public class DescribeFrInstancesRequest extends Request {
         }
 
         /**
-         * <p>The end time, specified as a UNIX timestamp in milliseconds.</p>
+         * <p>The end time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1710604800000</p>
@@ -355,7 +355,7 @@ public class DescribeFrInstancesRequest extends Request {
         }
 
         /**
-         * <p>The resource dimension.</p>
+         * <p>The resource dimension to query.</p>
          * 
          * <strong>example:</strong>
          * <p>cu</p>
@@ -379,7 +379,7 @@ public class DescribeFrInstancesRequest extends Request {
         }
 
         /**
-         * <p>The label value of the resource plan instance tag.</p>
+         * <p>The tag value of the resource plan instance.</p>
          * 
          * <strong>example:</strong>
          * <p>FR-***</p>
@@ -451,7 +451,7 @@ public class DescribeFrInstancesRequest extends Request {
         }
 
         /**
-         * <p>The sorting collation.</p>
+         * <p>The sorting rule.</p>
          * 
          * <strong>example:</strong>
          * <p>asc</p>
@@ -463,7 +463,7 @@ public class DescribeFrInstancesRequest extends Request {
         }
 
         /**
-         * <p>The specifications.</p>
+         * <p>The specification.</p>
          * 
          * <strong>example:</strong>
          * <ul>
@@ -477,7 +477,7 @@ public class DescribeFrInstancesRequest extends Request {
         }
 
         /**
-         * <p>The start time, specified as a UNIX timestamp in milliseconds.</p>
+         * <p>The start time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1678939035000</p>
@@ -573,7 +573,7 @@ public class DescribeFrInstancesRequest extends Request {
             } 
 
             /**
-             * <p>The list of accessed accounts. If this parameter is left empty, all accounts under the current entity ID are selected.</p>
+             * <p>The list of accounts to access. If this parameter is left empty, all accounts under the current entity ID are selected.</p>
              */
             public Builder accountIds(java.util.List<Long> accountIds) {
                 this.accountIds = accountIds;

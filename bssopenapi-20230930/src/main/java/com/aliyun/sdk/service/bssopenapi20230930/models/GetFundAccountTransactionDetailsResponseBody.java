@@ -149,7 +149,7 @@ public class GetFundAccountTransactionDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page size.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -483,7 +483,7 @@ public class GetFundAccountTransactionDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The external transaction serial number.</p>
+             * <p>The external transaction reference number.</p>
              * 
              * <strong>example:</strong>
              * <p>20244389232</p>
@@ -530,7 +530,7 @@ public class GetFundAccountTransactionDetailsResponseBody extends TeaModel {
              * <p>The account name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Sample account name</p>
+             * <p>Name of the user</p>
              */
             public Builder fundAccountName(String fundAccountName) {
                 this.fundAccountName = fundAccountName;
@@ -560,7 +560,7 @@ public class GetFundAccountTransactionDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The primary marketplace.</p>
+             * <p>The primary sales channel.</p>
              * 
              * <strong>example:</strong>
              * <p>2684210001</p>
@@ -593,7 +593,7 @@ public class GetFundAccountTransactionDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The corresponding transaction account, such as the Alipay top-up account or the counterparty account for a transfer.</p>
+             * <p>The corresponding transaction account, such as the Alipay top-up account or the peer account for transfers.</p>
              * 
              * <strong>example:</strong>
              * <p>186****3975</p>
@@ -615,16 +615,16 @@ public class GetFundAccountTransactionDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of transaction channels. If you specify this parameter, transactions are queried by channel. If you do not specify this parameter, all channels are queried by default. Valid values:</p>
+             * <p>The list of transaction channels. If you specify transaction channels, the query returns results of the specified channels. If this parameter is not specified, all transaction channels are queried by default. Valid values:</p>
              * <ul>
-             * <li>ACCT_CASH: User balance.</li>
+             * <li>ACCT_CASH: Account balance.</li>
              * <li>ALIPAY: Alipay.</li>
              * <li>ALIPAY_ZHIFUTONG: Alipay Zhifutong.</li>
-             * <li>OFFLINE_REMIT: Corporate remittance.</li>
+             * <li>OFFLINE_REMIT: Offline remittance.</li>
              * <li>REFUND: Credit limit refund.</li>
              * <li>UNION_PAY_BANK: Online banking.</li>
-             * <li>CREDIT_CARD: Credit card. Available only on the international site.</li>
-             * <li>AYPAL: PayPal. Available only on the international site.</li>
+             * <li>CREDIT_CARD: Credit card. (Available only on the international site.)</li>
+             * <li>PAYPAL: PayPal. (Available only on the international site.)</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -669,7 +669,7 @@ public class GetFundAccountTransactionDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The transaction type. If you specify a transaction type, the query returns results of the corresponding type. If no results exist, an empty result is returned. If you do not specify this parameter, all types are returned by default. Valid values:</p>
+             * <p>The transaction type. If you specify a transaction type, the query returns results of the specified type. If no results exist, an empty result is returned. If this parameter is not specified, all transaction types are returned by default. Valid values:</p>
              * <ul>
              * <li>CHARGE: Top-up.</li>
              * <li>WITHDRAW: Withdrawal.</li>
@@ -677,7 +677,7 @@ public class GetFundAccountTransactionDetailsResponseBody extends TeaModel {
              * <li>PAY: Payment.</li>
              * <li>TRANSFER: Transfer.</li>
              * <li>ADJUST: Adjustment.</li>
-             * <li>PAY_FAILED: Refund for failed order.</li>
+             * <li>PAY_FAILED: Refund for an invalid order.</li>
              * </ul>
              * 
              * <strong>example:</strong>

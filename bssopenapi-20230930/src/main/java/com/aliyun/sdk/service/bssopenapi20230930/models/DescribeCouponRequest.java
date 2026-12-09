@@ -411,7 +411,10 @@ public class DescribeCouponRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return for a single request.</p>
+         * <p>The maximum number of entries to return for a single query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -420,7 +423,7 @@ public class DescribeCouponRequest extends Request {
         }
 
         /**
-         * <p>The first-level site information.</p>
+         * <p>The level-1 site information.</p>
          * 
          * <strong>example:</strong>
          * <p>2684201000001</p>
@@ -432,7 +435,10 @@ public class DescribeCouponRequest extends Request {
         }
 
         /**
-         * <p>The token for the next query. If this parameter is empty, no more pages are available.</p>
+         * <p>The token used to start the next query. If this parameter is left empty, no more pages exist.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -441,7 +447,7 @@ public class DescribeCouponRequest extends Request {
         }
 
         /**
-         * <p>The page size.</p>
+         * <p>The number of items per page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -455,6 +461,9 @@ public class DescribeCouponRequest extends Request {
 
         /**
          * <p>The product code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sfm</p>
          */
         public Builder productCode(String productCode) {
             this.putQueryParameter("ProductCode", productCode);
@@ -534,7 +543,7 @@ public class DescribeCouponRequest extends Request {
             } 
 
             /**
-             * <p>The list of accounts to access. If this parameter is left empty, all accounts under the current entity ID are selected.</p>
+             * <p>The list of accessed accounts. If this parameter is left empty, all accounts under the current entity ID are selected.</p>
              */
             public Builder accountIds(java.util.List<Long> accountIds) {
                 this.accountIds = accountIds;

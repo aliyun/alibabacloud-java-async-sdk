@@ -227,7 +227,7 @@ public class DescribeDeductLogsRequest extends Request {
         }
 
         /**
-         * <p>The commodity code for deduction.</p>
+         * <p>The commodity code of the deducted item.</p>
          * 
          * <strong>example:</strong>
          * <p>snapshot</p>
@@ -239,7 +239,7 @@ public class DescribeDeductLogsRequest extends Request {
         }
 
         /**
-         * <p>The billing end time. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The end time of the billing cycle. The time is a UNIX timestamp in milliseconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -252,7 +252,7 @@ public class DescribeDeductLogsRequest extends Request {
         }
 
         /**
-         * <p>The billing start time. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The start time of the billing cycle. The time is a UNIX timestamp in milliseconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -287,7 +287,7 @@ public class DescribeDeductLogsRequest extends Request {
         }
 
         /**
-         * <p>The resource dimension.</p>
+         * <p>The resource dimension to query.</p>
          * 
          * <strong>example:</strong>
          * <p>oss_rc</p>
@@ -299,7 +299,7 @@ public class DescribeDeductLogsRequest extends Request {
         }
 
         /**
-         * <p>The instance name.</p>
+         * <p>The name of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>OSSBAG-cn******</p>
@@ -311,7 +311,7 @@ public class DescribeDeductLogsRequest extends Request {
         }
 
         /**
-         * <p>The level-1 marketplace ID. If this parameter is left empty, the marketplace ID of the current user is used by default.</p>
+         * <p>The ID of the level-1 marketplace. If this parameter is left empty, the ID of the marketplace to which the current user belongs is used by default.</p>
          * 
          * <strong>example:</strong>
          * <p>2684201000001</p>
@@ -347,7 +347,7 @@ public class DescribeDeductLogsRequest extends Request {
         }
 
         /**
-         * <p>The list of accounts for deduction.</p>
+         * <p>The list of deduction accounts.</p>
          */
         public Builder relationAccountIds(java.util.List<Long> relationAccountIds) {
             String relationAccountIdsShrink = shrink(relationAccountIds, "RelationAccountIds", "json");
@@ -425,7 +425,7 @@ public class DescribeDeductLogsRequest extends Request {
             }
 
             /**
-             * <p>The enterprise entity ID.</p>
+             * <p>The ID of the enterprise entity.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

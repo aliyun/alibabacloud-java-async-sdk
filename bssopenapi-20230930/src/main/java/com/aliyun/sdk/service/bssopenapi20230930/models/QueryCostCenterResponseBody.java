@@ -138,7 +138,7 @@ public class QueryCostCenterResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response metadata.</p>
+         * <p>The metadata of the response structure.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -351,10 +351,10 @@ public class QueryCostCenterResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The node level of the cost center.</p>
+             * <p>The level of the cost center node.</p>
              * 
              * <strong>example:</strong>
-             * <p>loose</p>
+             * <p>1</p>
              */
             public Builder level(Integer level) {
                 this.level = level;
@@ -362,7 +362,7 @@ public class QueryCostCenterResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the owner account for the cost center.</p>
+             * <p>The ID of the owner account of the cost center.</p>
              * 
              * <strong>example:</strong>
              * <p>1314839403940987</p>

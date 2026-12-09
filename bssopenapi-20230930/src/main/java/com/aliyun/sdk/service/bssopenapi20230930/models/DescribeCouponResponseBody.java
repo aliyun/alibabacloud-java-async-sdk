@@ -125,7 +125,7 @@ public class DescribeCouponResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page size.</p>
+         * <p>The number of items per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -608,6 +608,9 @@ public class DescribeCouponResponseBody extends TeaModel {
 
             /**
              * <p>CertainAmount</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100.00</p>
              */
             public Builder certainAmount(String certainAmount) {
                 this.certainAmount = certainAmount;
@@ -670,7 +673,7 @@ public class DescribeCouponResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time in ISO 8601 format. The time is displayed in UTC.</p>
+             * <p>The end time in ISO 8601 format. The time zone is UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-03-06T15:12Z</p>
@@ -681,7 +684,7 @@ public class DescribeCouponResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the coupon is limited to first-time purchases.</p>
+             * <p>Indicates whether a first-purchase limit applies.</p>
              */
             public Builder firstBuy(Boolean firstBuy) {
                 this.firstBuy = firstBuy;
@@ -722,7 +725,7 @@ public class DescribeCouponResponseBody extends TeaModel {
              * <p>The order duration limit rule.</p>
              * 
              * <strong>example:</strong>
-             * <p>Subscription rule: The coupon can be used only for purchase orders with a duration greater than 3,600 seconds</p>
+             * <p>Subscription rule: The coupon can be used only for orders with a duration greater than 3,600 seconds</p>
              */
             public Builder orderTimeRule(String orderTimeRule) {
                 this.orderTimeRule = orderTimeRule;
@@ -760,7 +763,7 @@ public class DescribeCouponResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the tag deduction button is displayed.</p>
+             * <p>Indicates whether the tag deduction button is displayed.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -793,7 +796,7 @@ public class DescribeCouponResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time in ISO 8601 format. The time is displayed in UTC.</p>
+             * <p>The start time in ISO 8601 format. The time zone is UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-03-02T15:12Z</p>
@@ -826,7 +829,7 @@ public class DescribeCouponResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The applicable product type: all for all products, white for specified applicable products, and black for specified inapplicable products.</p>
+             * <p>The applicable product type. Valid values: all: Applicable to all products. white: Applicable to specified products. black: Not applicable to specified products.</p>
              * 
              * <strong>example:</strong>
              * <p>all</p>

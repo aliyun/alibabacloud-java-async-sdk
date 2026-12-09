@@ -102,7 +102,7 @@ public class SubmitSlaCouponApplyRequest extends Request {
         } 
 
         /**
-         * <p>Optional. The IDs of the damaged records.</p>
+         * <p>The damaged record IDs.</p>
          */
         public Builder damagedIds(java.util.List<String> damagedIds) {
             this.putBodyParameter("DamagedIds", damagedIds);
@@ -133,7 +133,7 @@ public class SubmitSlaCouponApplyRequest extends Request {
         }
 
         /**
-         * <p>The ID of the primary marketplace. If this parameter is left empty, the marketplace ID of the current user is used by default.</p>
+         * <p>The level-1 marketplace ID. If this parameter is left empty, the marketplace ID of the current user is used by default.</p>
          * 
          * <strong>example:</strong>
          * <p>2084210001</p>
@@ -204,7 +204,7 @@ public class SubmitSlaCouponApplyRequest extends Request {
             } 
 
             /**
-             * <p>The list of accounts to access. If this parameter is left empty, all accounts under the current entity ID are selected.</p>
+             * <p>The list of accessed accounts. If this parameter is left empty, all accounts under the current entity ID are selected.</p>
              */
             public Builder accountIds(java.util.List<Long> accountIds) {
                 this.accountIds = accountIds;
@@ -212,7 +212,7 @@ public class SubmitSlaCouponApplyRequest extends Request {
             }
 
             /**
-             * <p>The ID of the enterprise entity.</p>
+             * <p>The enterprise entity ID.</p>
              * 
              * <strong>example:</strong>
              * <p>1501603440974415</p>

@@ -210,7 +210,7 @@ public class GetFundAccountCanTransferAmountResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Available amount</p>
+         * <p>The available amount.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -221,7 +221,7 @@ public class GetFundAccountCanTransferAmountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Cash ledger balance</p>
+         * <p>The cash ledger balance.</p>
          * 
          * <strong>example:</strong>
          * <p>500</p>
@@ -232,7 +232,7 @@ public class GetFundAccountCanTransferAmountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Currency</p>
+         * <p>The currency.</p>
          * 
          * <strong>example:</strong>
          * <p>CNY</p>
@@ -243,7 +243,7 @@ public class GetFundAccountCanTransferAmountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Enterprise entity ID of the account owner</p>
+         * <p>The enterprise entity ID of the fund account owner.</p>
          * 
          * <strong>example:</strong>
          * <p>2032121324</p>
@@ -254,7 +254,7 @@ public class GetFundAccountCanTransferAmountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Account ID</p>
+         * <p>The fund account ID.</p>
          * 
          * <strong>example:</strong>
          * <p>12332112</p>
@@ -265,10 +265,10 @@ public class GetFundAccountCanTransferAmountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Account name</p>
+         * <p>The fund account name.</p>
          * 
          * <strong>example:</strong>
-         * <p>云某的账户</p>
+         * <p>Yun&quot;s account</p>
          */
         public Builder fundAccountName(String fundAccountName) {
             this.fundAccountName = fundAccountName;
@@ -276,7 +276,7 @@ public class GetFundAccountCanTransferAmountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Alibaba Cloud account ID of the fund account owner</p>
+         * <p>The Alibaba Cloud account ID of the fund account owner.</p>
          * 
          * <strong>example:</strong>
          * <p>154738212323</p>
@@ -287,7 +287,7 @@ public class GetFundAccountCanTransferAmountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Transferable amount</p>
+         * <p>The maximum transferable amount.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -298,7 +298,7 @@ public class GetFundAccountCanTransferAmountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Response metadata</p>
+         * <p>The metadata of the response structure.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -309,7 +309,7 @@ public class GetFundAccountCanTransferAmountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Primary marketplace</p>
+         * <p>The primary sales site.</p>
          * 
          * <strong>example:</strong>
          * <p>2684210001</p>
@@ -320,7 +320,7 @@ public class GetFundAccountCanTransferAmountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>6000EE23-274B-4E07-A697-FF2E999520A4</p>
@@ -331,7 +331,7 @@ public class GetFundAccountCanTransferAmountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Site</p>
+         * <p>The site.</p>
          * 
          * <strong>example:</strong>
          * <p>26842</p>
@@ -342,7 +342,7 @@ public class GetFundAccountCanTransferAmountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Transfer ledger balance</p>
+         * <p>The transfer ledger balance.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

@@ -229,7 +229,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the resource has been auto-purchased.</p>
+             * <p>Indicates whether auto-purchase is already applied.</p>
              */
             public Builder alreadyAutoPurchase(Boolean alreadyAutoPurchase) {
                 this.alreadyAutoPurchase = alreadyAutoPurchase;
@@ -312,7 +312,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The attribute code.</p>
+             * <p>The property code.</p>
              * 
              * <strong>example:</strong>
              * <p>deadlineAcc</p>
@@ -323,10 +323,10 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The attribute name.</p>
+             * <p>The property name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Decreasing total capacity</p>
+             * <p>Total decreasing type</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -393,7 +393,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The attribute code.</p>
+             * <p>The property code.</p>
              * 
              * <strong>example:</strong>
              * <p>slb_albcubag_dp_cn</p>
@@ -404,7 +404,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The attribute name.</p>
+             * <p>The property name.</p>
              * 
              * <strong>example:</strong>
              * <p>ALB resource plan</p>
@@ -555,7 +555,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The code of the region where deductions are applicable.</p>
+             * <p>The code of the deductible region.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-beijing</p>
@@ -566,7 +566,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region where deductions are applicable.</p>
+             * <p>The deductible region.</p>
              * 
              * <strong>example:</strong>
              * <p>Beijing</p>
@@ -636,7 +636,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The attribute code.</p>
+             * <p>The property code.</p>
              * 
              * <strong>example:</strong>
              * <p>slb</p>
@@ -647,7 +647,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The attribute name.</p>
+             * <p>The property name.</p>
              * 
              * <strong>example:</strong>
              * <p>Server Load Balancer</p>
@@ -717,7 +717,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The attribute code.</p>
+             * <p>The property code.</p>
              * 
              * <strong>example:</strong>
              * <p>valid</p>
@@ -728,7 +728,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The attribute name.</p>
+             * <p>The property name.</p>
              * 
              * <strong>example:</strong>
              * <p>Valid</p>
@@ -798,7 +798,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The attribute code.</p>
+             * <p>The property code.</p>
              * 
              * <strong>example:</strong>
              * <p>alb_cubag*******</p>
@@ -809,10 +809,10 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The attribute name.</p>
+             * <p>The property name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Mainland China</p>
+             * <p>Chinese mainland region</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -1497,7 +1497,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
              * <p>The capacity type name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Decreasing total capacity</p>
+             * <p>Total decreasing type</p>
              */
             public Builder capacitiyTypeName(String capacitiyTypeName) {
                 this.capacitiyTypeName = capacitiyTypeName;
@@ -1546,7 +1546,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
              * <p>The commodity name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Performance Testing</p>
+             * <p>Performance testing</p>
              */
             public Builder commodityName(String commodityName) {
                 this.commodityName = commodityName;
@@ -1628,7 +1628,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of regions where deductions are applicable.</p>
+             * <p>The list of deductible regions.</p>
              */
             public Builder deductRegions(java.util.List<DeductRegions> deductRegions) {
                 this.deductRegions = deductRegions;
@@ -1644,7 +1644,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether exchanges are supported.</p>
+             * <p>Indicates whether exchange is supported.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1666,7 +1666,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether upgrades are supported.</p>
+             * <p>Indicates whether upgrade is supported.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1677,7 +1677,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The expiration time. This value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1710604800000</p>
@@ -1776,7 +1776,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The period time unit, such as hour for hours.</p>
+             * <p>The period time unit, such as hour.</p>
              * 
              * <strong>example:</strong>
              * <p>hour</p>
@@ -1809,7 +1809,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
              * <p>The product name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Performance Testing</p>
+             * <p>Performance testing</p>
              */
             public Builder productName(String productName) {
                 this.productName = productName;
@@ -1817,7 +1817,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The purchase time. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The purchase time. This value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1678939036000</p>
@@ -1831,9 +1831,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
              * <p>The region.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>cn-qingdao</p>
              */
             public Builder region(String region) {
                 this.region = region;
@@ -1852,12 +1850,10 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The specifications.</p>
+             * <p>The specification.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>1000CU</p>
              */
             public Builder spec(String spec) {
                 this.spec = spec;
@@ -1865,7 +1861,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The effective period. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The effective period. This value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1678939035000</p>
@@ -1936,7 +1932,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The periodic capacity base unit.</p>
+             * <p>The base unit of the period capacity.</p>
              * 
              * <strong>example:</strong>
              * <p>CU</p>
@@ -1947,7 +1943,7 @@ public class DescribeFrInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The periodic capacity base value.</p>
+             * <p>The base value of the period capacity.</p>
              * 
              * <strong>example:</strong>
              * <p>1000.000000</p>

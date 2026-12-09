@@ -17,43 +17,43 @@ import com.aliyun.sdk.gateway.pop.models.*;
  * <p>DataStepPriceMapValue</p>
  */
 public class DataStepPriceMapValue extends TeaModel {
-    @com.aliyun.core.annotation.NameInMap("RightClose")
-    private Boolean rightClose;
-
-    @com.aliyun.core.annotation.NameInMap("Min")
-    private String min;
-
-    @com.aliyun.core.annotation.NameInMap("Max")
-    private String max;
-
     @com.aliyun.core.annotation.NameInMap("Currency")
     private String currency;
-
-    @com.aliyun.core.annotation.NameInMap("LeftClose")
-    private Boolean leftClose;
-
-    @com.aliyun.core.annotation.NameInMap("StepPriceValue")
-    private String stepPriceValue;
-
-    @com.aliyun.core.annotation.NameInMap("PriceValueType")
-    private String priceValueType;
-
-    @com.aliyun.core.annotation.NameInMap("PriceValue")
-    private String priceValue;
 
     @com.aliyun.core.annotation.NameInMap("DeductCycleType")
     private String deductCycleType;
 
+    @com.aliyun.core.annotation.NameInMap("LeftClose")
+    private Boolean leftClose;
+
+    @com.aliyun.core.annotation.NameInMap("Max")
+    private String max;
+
+    @com.aliyun.core.annotation.NameInMap("Min")
+    private String min;
+
+    @com.aliyun.core.annotation.NameInMap("PriceValue")
+    private String priceValue;
+
+    @com.aliyun.core.annotation.NameInMap("PriceValueType")
+    private String priceValueType;
+
+    @com.aliyun.core.annotation.NameInMap("RightClose")
+    private Boolean rightClose;
+
+    @com.aliyun.core.annotation.NameInMap("StepPriceValue")
+    private String stepPriceValue;
+
     private DataStepPriceMapValue(Builder builder) {
-        this.rightClose = builder.rightClose;
-        this.min = builder.min;
-        this.max = builder.max;
         this.currency = builder.currency;
-        this.leftClose = builder.leftClose;
-        this.stepPriceValue = builder.stepPriceValue;
-        this.priceValueType = builder.priceValueType;
-        this.priceValue = builder.priceValue;
         this.deductCycleType = builder.deductCycleType;
+        this.leftClose = builder.leftClose;
+        this.max = builder.max;
+        this.min = builder.min;
+        this.priceValue = builder.priceValue;
+        this.priceValueType = builder.priceValueType;
+        this.rightClose = builder.rightClose;
+        this.stepPriceValue = builder.stepPriceValue;
     }
 
     public static Builder builder() {
@@ -69,31 +69,17 @@ public class DataStepPriceMapValue extends TeaModel {
     }
 
     /**
-     * @return rightClose
-     */
-    public Boolean getRightClose() {
-        return this.rightClose;
-    }
-
-    /**
-     * @return min
-     */
-    public String getMin() {
-        return this.min;
-    }
-
-    /**
-     * @return max
-     */
-    public String getMax() {
-        return this.max;
-    }
-
-    /**
      * @return currency
      */
     public String getCurrency() {
         return this.currency;
+    }
+
+    /**
+     * @return deductCycleType
+     */
+    public String getDeductCycleType() {
+        return this.deductCycleType;
     }
 
     /**
@@ -104,17 +90,17 @@ public class DataStepPriceMapValue extends TeaModel {
     }
 
     /**
-     * @return stepPriceValue
+     * @return max
      */
-    public String getStepPriceValue() {
-        return this.stepPriceValue;
+    public String getMax() {
+        return this.max;
     }
 
     /**
-     * @return priceValueType
+     * @return min
      */
-    public String getPriceValueType() {
-        return this.priceValueType;
+    public String getMin() {
+        return this.min;
     }
 
     /**
@@ -125,67 +111,65 @@ public class DataStepPriceMapValue extends TeaModel {
     }
 
     /**
-     * @return deductCycleType
+     * @return priceValueType
      */
-    public String getDeductCycleType() {
-        return this.deductCycleType;
+    public String getPriceValueType() {
+        return this.priceValueType;
+    }
+
+    /**
+     * @return rightClose
+     */
+    public Boolean getRightClose() {
+        return this.rightClose;
+    }
+
+    /**
+     * @return stepPriceValue
+     */
+    public String getStepPriceValue() {
+        return this.stepPriceValue;
     }
 
     public static final class Builder {
-        private Boolean rightClose; 
-        private String min; 
-        private String max; 
         private String currency; 
-        private Boolean leftClose; 
-        private String stepPriceValue; 
-        private String priceValueType; 
-        private String priceValue; 
         private String deductCycleType; 
+        private Boolean leftClose; 
+        private String max; 
+        private String min; 
+        private String priceValue; 
+        private String priceValueType; 
+        private Boolean rightClose; 
+        private String stepPriceValue; 
 
         private Builder() {
         } 
 
         private Builder(DataStepPriceMapValue model) {
-            this.rightClose = model.rightClose;
-            this.min = model.min;
-            this.max = model.max;
             this.currency = model.currency;
-            this.leftClose = model.leftClose;
-            this.stepPriceValue = model.stepPriceValue;
-            this.priceValueType = model.priceValueType;
-            this.priceValue = model.priceValue;
             this.deductCycleType = model.deductCycleType;
+            this.leftClose = model.leftClose;
+            this.max = model.max;
+            this.min = model.min;
+            this.priceValue = model.priceValue;
+            this.priceValueType = model.priceValueType;
+            this.rightClose = model.rightClose;
+            this.stepPriceValue = model.stepPriceValue;
         } 
-
-        /**
-         * RightClose.
-         */
-        public Builder rightClose(Boolean rightClose) {
-            this.rightClose = rightClose;
-            return this;
-        }
-
-        /**
-         * Min.
-         */
-        public Builder min(String min) {
-            this.min = min;
-            return this;
-        }
-
-        /**
-         * Max.
-         */
-        public Builder max(String max) {
-            this.max = max;
-            return this;
-        }
 
         /**
          * Currency.
          */
         public Builder currency(String currency) {
             this.currency = currency;
+            return this;
+        }
+
+        /**
+         * DeductCycleType.
+         */
+        public Builder deductCycleType(String deductCycleType) {
+            this.deductCycleType = deductCycleType;
             return this;
         }
 
@@ -198,18 +182,18 @@ public class DataStepPriceMapValue extends TeaModel {
         }
 
         /**
-         * StepPriceValue.
+         * Max.
          */
-        public Builder stepPriceValue(String stepPriceValue) {
-            this.stepPriceValue = stepPriceValue;
+        public Builder max(String max) {
+            this.max = max;
             return this;
         }
 
         /**
-         * PriceValueType.
+         * Min.
          */
-        public Builder priceValueType(String priceValueType) {
-            this.priceValueType = priceValueType;
+        public Builder min(String min) {
+            this.min = min;
             return this;
         }
 
@@ -222,10 +206,26 @@ public class DataStepPriceMapValue extends TeaModel {
         }
 
         /**
-         * DeductCycleType.
+         * PriceValueType.
          */
-        public Builder deductCycleType(String deductCycleType) {
-            this.deductCycleType = deductCycleType;
+        public Builder priceValueType(String priceValueType) {
+            this.priceValueType = priceValueType;
+            return this;
+        }
+
+        /**
+         * RightClose.
+         */
+        public Builder rightClose(Boolean rightClose) {
+            this.rightClose = rightClose;
+            return this;
+        }
+
+        /**
+         * StepPriceValue.
+         */
+        public Builder stepPriceValue(String stepPriceValue) {
+            this.stepPriceValue = stepPriceValue;
             return this;
         }
 

@@ -216,7 +216,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The property code.</p>
+             * <p>The attribute code.</p>
              * 
              * <strong>example:</strong>
              * <p>snapshot</p>
@@ -227,10 +227,10 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The property name.</p>
+             * <p>The attribute name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Elastic Compute Service (ECS) - Snapshot</p>
+             * <p>ECS - Snapshot</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -297,7 +297,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The property code.</p>
+             * <p>The attribute code.</p>
              * 
              * <strong>example:</strong>
              * <p>Storage</p>
@@ -308,10 +308,10 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The property name.</p>
+             * <p>The attribute name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Zero-discount used capacity</p>
+             * <p>Fully offset used capacity</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -378,7 +378,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The property code.</p>
+             * <p>The attribute code.</p>
              * 
              * <strong>example:</strong>
              * <p>absolute</p>
@@ -389,7 +389,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The property name.</p>
+             * <p>The attribute name.</p>
              * 
              * <strong>example:</strong>
              * <p>Fixed total capacity</p>
@@ -459,7 +459,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The property code.</p>
+             * <p>The attribute code.</p>
              * 
              * <strong>example:</strong>
              * <p>ossbag</p>
@@ -470,10 +470,10 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The property name.</p>
+             * <p>The attribute name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Object Storage Service (OSS) resource plan (subscription)</p>
+             * <p>OSS resource plan (subscription)</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -621,7 +621,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The property code.</p>
+             * <p>The attribute code.</p>
              * 
              * <strong>example:</strong>
              * <p>oss</p>
@@ -632,7 +632,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The property name.</p>
+             * <p>The attribute name.</p>
              * 
              * <strong>example:</strong>
              * <p>Object Storage Service</p>
@@ -702,7 +702,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The property code.</p>
+             * <p>The attribute code.</p>
              * 
              * <strong>example:</strong>
              * <p>FPT_ossbag********</p>
@@ -713,7 +713,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The property name.</p>
+             * <p>The attribute name.</p>
              * 
              * <strong>example:</strong>
              * <p>Standard storage plan</p>
@@ -1364,7 +1364,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The deducted commodity.</p>
+             * <p>The offset commodity.</p>
              */
             public Builder billingCommodity(BillingCommodity billingCommodity) {
                 this.billingCommodity = billingCommodity;
@@ -1372,7 +1372,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The deducted commodity code.</p>
+             * <p>The offset commodity code.</p>
              * 
              * <strong>example:</strong>
              * <p>snapshot</p>
@@ -1383,10 +1383,10 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the offset commodity.</p>
+             * <p>The offset commodity name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Elastic Compute Service (ECS) - Snapshot</p>
+             * <p>ECS - Snapshot</p>
              */
             public Builder billingCommodityName(String billingCommodityName) {
                 this.billingCommodityName = billingCommodityName;
@@ -1394,7 +1394,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time, specified as a UNIX timestamp in milliseconds.</p>
+             * <p>The expiration time. This value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1679036400000</p>
@@ -1438,7 +1438,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
              * <p>The offset billable item name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Zero-discount used capacity</p>
+             * <p>Fully offset used capacity</p>
              */
             public Builder billingPriceFieldName(String billingPriceFieldName) {
                 this.billingPriceFieldName = billingPriceFieldName;
@@ -1446,7 +1446,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The effective period, specified as a UNIX timestamp in milliseconds.</p>
+             * <p>The effective period. This value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1679032800000</p>
@@ -1457,7 +1457,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display unit of the capacity after deduction.</p>
+             * <p>The display unit for capacity after offset.</p>
              * 
              * <strong>example:</strong>
              * <p>GB</p>
@@ -1468,7 +1468,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display value of the capacity after deduction.</p>
+             * <p>The display value for capacity after offset.</p>
              * 
              * <strong>example:</strong>
              * <p>23.896484</p>
@@ -1479,7 +1479,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display unit of the capacity before deduction.</p>
+             * <p>The display unit for capacity before offset.</p>
              * 
              * <strong>example:</strong>
              * <p>GB</p>
@@ -1490,7 +1490,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display value of the capacity before deduction.</p>
+             * <p>The display value for capacity before offset.</p>
              * 
              * <strong>example:</strong>
              * <p>40.000000</p>
@@ -1501,7 +1501,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display unit of the deducted capacity.</p>
+             * <p>The display unit for offset capacity.</p>
              * 
              * <strong>example:</strong>
              * <p>GB</p>
@@ -1512,7 +1512,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display value of the deducted capacity.</p>
+             * <p>The display value for offset capacity.</p>
              * 
              * <strong>example:</strong>
              * <p>16.103515</p>
@@ -1575,7 +1575,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
              * <p>The commodity name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Object Storage Service (OSS) resource plan (subscription)</p>
+             * <p>OSS resource plan (subscription)</p>
              */
             public Builder commodityName(String commodityName) {
                 this.commodityName = commodityName;
@@ -1613,7 +1613,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The deduction time. This value is a UNIX timestamp in milliseconds.</p>
+             * <p>The offset time. This value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1679039572000</p>
@@ -1624,7 +1624,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The offset factor.</p>
+             * <p>The deduction factor.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1635,7 +1635,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account ID of the instance owner.</p>
+             * <p>The ID of the account to which the instance belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>1990699401005016</p>
@@ -1646,7 +1646,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account name of the instance owner.</p>
+             * <p>The name of the account to which the instance belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>icloudtest</p>
@@ -1657,7 +1657,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance name.</p>
+             * <p>The name of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>OSSBAG-cn-****s</p>
@@ -1668,7 +1668,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display unit of the metered amount after offset.</p>
+             * <p>The display unit of the usage after deduction.</p>
              * 
              * <strong>example:</strong>
              * <p>Byte</p>
@@ -1679,7 +1679,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display value of the metered amount after offset.</p>
+             * <p>The display value of the usage after deduction.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -1690,7 +1690,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display unit of the metered amount before offset.</p>
+             * <p>The display unit of the usage before deduction.</p>
              * 
              * <strong>example:</strong>
              * <p>GB</p>
@@ -1701,7 +1701,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display value of the metered amount before offset.</p>
+             * <p>The display value of the usage before deduction.</p>
              * 
              * <strong>example:</strong>
              * <p>16.103515</p>
@@ -1712,7 +1712,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display unit of the metered offset amount.</p>
+             * <p>The display unit of the deducted usage.</p>
              * 
              * <strong>example:</strong>
              * <p>GB</p>
@@ -1723,7 +1723,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display value of the metered offset amount.</p>
+             * <p>The display value of the deducted usage.</p>
              * 
              * <strong>example:</strong>
              * <p>16.103515</p>
@@ -1764,7 +1764,7 @@ public class DescribeDeductLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the account for deduction.</p>
+             * <p>The ID of the deduction account.</p>
              * 
              * <strong>example:</strong>
              * <p>1990699401005016</p>

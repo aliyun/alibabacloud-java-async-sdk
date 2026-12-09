@@ -307,26 +307,26 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <p>When you call this operation, note the following items:</p>
      * <ul>
      * <li>You can subscribe to only one type of billing file at a time.</li>
-     * <li>Except for monthly billing PDFs, starting from the day after the subscription is created, a billing file containing all detailed data from the beginning of the current month to the current day is pushed daily. A full billing file for the entire previous billing cycle is pushed before the 4th day of each month.</li>
-     * <li>Monthly billing PDFs for the previous month are pushed before the 4th day of each month.</li>
-     * <li>Billing files generated on a daily basis may be delayed. Delayed bills are pushed on the day after they are generated and may include bills that were delayed and generated on the previous day. Pull the full files for the previous month at the beginning of each month.<blockquote>
-     * <p>Apply for the billing subscription permissions as described in the documentation: <a href="https://www.alibabacloud.com/help/en/user-center/user-guide/billing-subscription">Billing subscription</a>.</p>
+     * <li>Except for monthly billing PDF files, starting from the day after the subscription is created, a billing file that contains all detailed data from the beginning of the current month to the current day is pushed every day. A full billing file for the entire previous billing cycle is pushed before the 4th day of each month.</li>
+     * <li>Monthly billing PDF files for the previous month are pushed before the 4th day of each month.</li>
+     * <li>Billing files generated on a daily basis may be delayed. Delayed billing files are pushed on the day after they are generated, and may also include billing files that were delayed and generated on the previous day. Pull the full files for the previous month at the beginning of each month.<blockquote>
+     * <p>Apply for permissions by following the instructions in <a href="https://www.alibabacloud.com/help/en/user-center/user-guide/billing-subscription">Billing subscription</a>.</p>
      * </blockquote>
      * </li>
-     * <li>This subscription and the billing subscription in the Expenses and Costs console are the same feature, and subscriptions are interoperable.</li>
+     * <li>This subscription and the billing subscription feature in Expenses and Costs are the same feature, and subscriptions are interoperable.</li>
      * <li>When you subscribe to a directory under a bucket, make sure that the directory naming conventions are met:<ul>
-     * <li>Emojis are not allowed. Use valid UTF-8 characters.</li>
-     * <li>The forward slash (/) is used to separate paths and create subdirectories. Do not start the path with a forward slash (/) or a backslash (\), and do not use consecutive forward slashes.</li>
-     * <li>Subdirectories named .. are not allowed.</li>
-     * <li>The total length must be 1 to 254 characters.</li>
+     * <li>Do not use emojis. Use valid UTF-8 characters.</li>
+     * <li>Use forward slashes (/) to separate paths and quickly create subdirectories. Do not start a path with a forward slash (/) or a backslash (\), and do not use consecutive forward slashes.</li>
+     * <li>Do not use subdirectories named <code>..</code>.</li>
+     * <li>Limit the total length to 1 to 254 characters.</li>
      * </ul>
      * </li>
      * <li>File names:<ul>
      * <li><p>Example: <strong>consumeDetailBillV2</strong> (billing item details)</p>
      * <ul>
-     * <li><p>Format of the file name pushed daily: <code>{Account UID}_{Site ID}_{Bill type}_{YYYYMM|YYYYMMDD}</code>. Example: <code>169**_2688801000001_consumeDetailBillV2_20190312</code>.</p>
+     * <li><p>Format of the file name pushed every day: <code>{Account UID}_{Site ID}_{Billing type}_{YYYYMM|YYYYMMDD}</code>. Example: <code>169**_2688801000001_consumeDetailBillV2_20190312</code>.</p>
      * </li>
-     * <li><p>Format of the complete file name pushed at the beginning of the next month: <code>{Account UID}_{Site ID}_{Bill type}_{YYYYMM|YYYYMM}</code>. Example: <code>169**_2688801000001_consumeDetailBillV2_201903</code>.</p>
+     * <li><p>Format of the complete file name pushed at the beginning of the next month: <code>{Account UID}_{Site ID}_{Billing type}_{YYYYMM|YYYYMM}</code>. Example: <code>169**_2688801000001_consumeDetailBillV2_201903</code>.</p>
      * </li>
      * </ul>
      * </li>
@@ -737,6 +737,64 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <ol>
+     * <li>当月最终的账单详情数据将在次月3日12点出具，在此之前的数据查询结果仅供参考，不作为对账依据（月中会发生包括但不限于以下少数场景：延迟出账，退款，调账，欠费核销等）。</li>
+     * <li>账单详情数据相对于实际费用消耗延迟24小时更新，其中实例ID相关的信息（ 资源名称）延迟48小时更新。</li>
+     * <li>账单数据不支持提供分拆型云产品（例如：CDN、OSS、共享带宽等）各个分拆项（例如：域名、Bucket、EIP等）的具体费用（如需统计含分拆项数据，请前往分账明细）</li>
+     * <li>支持近 18 个月数据。</li>
+     * <li>金额、用量、时长均以字符串返回。请使用十进制数值类型处理金额，避免使用二进制浮点数造成精度损失。</li>
+     * <li>字段是否有值取决于汇总维度、产品计费方式和账单数据。空值或未返回字段不表示数值为零。</li>
+     * <li>本接口沿用新版账单的字段术语。相关概念请参见 <a href="https://help.aliyun.com/zh/user-center/v2-version-bill-field-description">新版账单差异和字段说明</a>。帮助文档中的英文路径为 OSS 订阅字段，本接口的参数名、字段名和返回结构以本文为准。</li>
+     * </ol>
+     * 
+     * @param request the request parameters of ListConsumeDetailSummary  ListConsumeDetailSummaryRequest
+     * @return ListConsumeDetailSummaryResponse
+     */
+    @Override
+    public CompletableFuture<ListConsumeDetailSummaryResponse> listConsumeDetailSummary(ListConsumeDetailSummaryRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ListConsumeDetailSummary").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListConsumeDetailSummaryResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListConsumeDetailSummaryResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <ol>
+     * <li>The final billing details for the current month are generated at 12:00 on the 3rd day of the following month. Query results before this time are for reference only and cannot be used as the basis for reconciliation. During the month, a few scenarios may occur, including but not limited to delayed billing, refunds, adjustments, and overdue payment write-offs.</li>
+     * <li>Billing details are updated with a 24-hour delay compared to actual consumption. Information related to instance IDs (resource names) is updated with a 48-hour delay.</li>
+     * <li>Billing data does not support providing the specific expenses for each split item (such as domain names, buckets, and EIPs) of cloud products that support split billing (such as CDN, OSS, and Internet Shared Bandwidth). To view statistics that include split item data, go to split bills.</li>
+     * <li>Data for the last 18 months is supported.</li>
+     * <li>Amounts, usage, and durations are returned as character strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.</li>
+     * <li>Whether a field has a value depends on the aggregation dimension, product billing methods, and billing data. A null value or an unreturned field does not indicate that the value is zero.</li>
+     * <li>This operation uses the field terminology of the new billing version. For related concepts, refer to <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new billing version</a>. The English path in the help documentation refers to OSS subscription fields. The parameter names, field names, and return structure of this operation are subject to this topic.</li>
+     * </ol>
+     * 
+     * @param request the request parameters of ListConsumeSummary  ListConsumeSummaryRequest
+     * @return ListConsumeSummaryResponse
+     */
+    @Override
+    public CompletableFuture<ListConsumeSummaryResponse> listConsumeSummary(ListConsumeSummaryRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ListConsumeSummary").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListConsumeSummaryResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListConsumeSummaryResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of ListCouponDeductTag  ListCouponDeductTagRequest
      * @return ListCouponDeductTagResponse
      */
@@ -839,6 +897,60 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ListReportDefinitionsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <ol>
+     * <li>本接口按天或按月汇总分账记录，可用于查看分拆后资源的费用归属。对于支持自动分拆的产品，可通过分拆项查看费用，例如 OSS 的 Bucket、CDN 的域名和共享带宽的 EIP。支持范围以<a href="https://help.aliyun.com/zh/user-center/splitting-bill">分账明细</a>说明为准。</li>
+     * <li>当月最终分账数据在次月 4 日 12 点出具；此前的查询结果仅供参考，不作为最终对账依据。分拆项费用的生成存在延迟，数据尚未完整时应在更新后重新查询。</li>
+     * <li>金额、用量、时长均以字符串返回。请使用十进制数值类型处理金额，避免使用二进制浮点数造成精度损失。</li>
+     * <li>字段是否有值取决于产品计费方式、分拆规则和账单数据。空值或未返回字段不表示数值为零；公网IP、私网IP和资源名称等信息还取决于产品的资源信息查询能力。</li>
+     * <li>本接口沿用新版账单的字段术语。相关概念请参见<a href="https://help.aliyun.com/zh/user-center/v2-version-bill-field-description">新版账单差异和字段说明</a>。本接口的参数名和返回结构以本文为准。</li>
+     * </ol>
+     * 
+     * @param request the request parameters of ListSplitDetailSummary  ListSplitDetailSummaryRequest
+     * @return ListSplitDetailSummaryResponse
+     */
+    @Override
+    public CompletableFuture<ListSplitDetailSummaryResponse> listSplitDetailSummary(ListSplitDetailSummaryRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ListSplitDetailSummary").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListSplitDetailSummaryResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListSplitDetailSummaryResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <ol>
+     * <li>This operation aggregates split bill records by day or month. You can use it to view the cost attribution of split resources. For products that support automatic splitting, you can view costs by attached resource, such as OSS buckets, CDN domain names, and EIPs of Internet Shared Bandwidth. The supported scope is subject to the <a href="https://www.alibabacloud.com/help/en/user-center/splitting-bill">Split bill details</a> documentation.</li>
+     * <li>The final split bill data for the current month is generated at 12:00 on the 4th day of the following month. Query results before this time are for reference only and must not be used as the final basis for reconciliation. The generation of attached resource costs is delayed. If the data is incomplete, query again after the data is updated and active.</li>
+     * <li>Amounts, usage, and durations are returned as strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.</li>
+     * <li>Whether a field has a value depends on the product billing methods, splitting rules, and bill data. A null value or an unreturned field does not mean the value is zero. Information such as public IP, private IP, and resource names also depends on the resource information query capability of the product.</li>
+     * <li>This operation uses the field Glossary of the new version of bills. For related concepts, see <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new version of bills</a>. The parameter names and response structure of this operation are subject to this topic.</li>
+     * </ol>
+     * 
+     * @param request the request parameters of ListSplitSummary  ListSplitSummaryRequest
+     * @return ListSplitSummaryResponse
+     */
+    @Override
+    public CompletableFuture<ListSplitSummaryResponse> listSplitSummary(ListSplitSummaryRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ListSplitSummary").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListSplitSummaryResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListSplitSummaryResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -966,7 +1078,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries a parent cost center and its child cost centers.</p>
+     * <p>Queries the parent cost center and its child cost centers.</p>
      * 
      * @param request the request parameters of QueryCostCenterRule  QueryCostCenterRuleRequest
      * @return QueryCostCenterRuleResponse
@@ -1008,7 +1120,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the SLA compensation details list for a user. Only data from the last two months is available.</p>
+     * <p>Provides the list of SLA compensation details for users, including only data from the last two months.</p>
      * 
      * @param request the request parameters of QueryMonthlySlaList  QueryMonthlySlaListRequest
      * @return QueryMonthlySlaListResponse

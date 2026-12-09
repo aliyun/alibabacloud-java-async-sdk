@@ -179,8 +179,8 @@ public class CreateInvoiceRequest extends Request {
         /**
          * <p>Specifies the invoice amount. Two decimal places are supported.</p>
          * <ul>
-         * <li>If left empty, the invoice is issued for the total invoiceable amount of all invoice candidate IDs.</li>
-         * <li>If specified, the invoice is issued for the specified amount. The specified amount cannot exceed the total invoiceable amount of all invoice candidate IDs.</li>
+         * <li>If you do not specify this parameter, the invoice is issued for the total invoiceable amount of all invoiceCandidateIds.</li>
+         * <li>If you specify this parameter, the invoice is issued for the specified amount. The specified amount cannot exceed the total invoiceable amount of all invoiceCandidateIds.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -214,11 +214,11 @@ public class CreateInvoiceRequest extends Request {
         }
 
         /**
-         * <p>The invoicing mode. Valid values:</p>
+         * <p>The invoice mode. Valid values:</p>
          * <ul>
          * <li>0: Independent invoicing. The consumption of multiple accounts under an enterprise is invoiced independently for each account.</li>
-         * <li>1: Consolidated invoicing. The consumption of multiple accounts under an enterprise is consolidated and invoiced based on the invoicing entity.
-         * If only one account is specified in the AccountIds request parameter, independent invoicing is applied.</li>
+         * <li>1: Consolidated invoicing. The consumption of multiple accounts under an enterprise is invoiced in a consolidated manner based on the invoicing entity.
+         * If only one account is specified in the AccountIds parameter, independent invoicing is used.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -235,7 +235,7 @@ public class CreateInvoiceRequest extends Request {
          * <p>The invoice remark.</p>
          * 
          * <strong>example:</strong>
-         * <p>Remark information</p>
+         * <p>Remark</p>
          */
         public Builder invoiceRemark(String invoiceRemark) {
             this.putQueryParameter("InvoiceRemark", invoiceRemark);
@@ -244,10 +244,7 @@ public class CreateInvoiceRequest extends Request {
         }
 
         /**
-         * <p>The invoice title ID.</p>
-         * <ul>
-         * <li>The ID returned by the ListInvoiceTitle operation for the current logon account.</li>
-         * </ul>
+         * <p>The invoice title ID. You can obtain the ID by calling the ListInvoiceTitle operation for the current logon account.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -273,7 +270,7 @@ public class CreateInvoiceRequest extends Request {
         }
 
         /**
-         * <p>The level-1 marketplace ID. If this parameter is left empty, the marketplace ID of the current user is used by default.</p>
+         * <p>The level-1 sales site ID. If this parameter is left empty, the site ID of the current user is used by default.</p>
          * 
          * <strong>example:</strong>
          * <p>2684201000001</p>
