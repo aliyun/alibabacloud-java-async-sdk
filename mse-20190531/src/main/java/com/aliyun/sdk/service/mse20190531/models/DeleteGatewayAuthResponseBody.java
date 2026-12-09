@@ -119,7 +119,7 @@ public class DeleteGatewayAuthResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The code returned in synchronization with the Success parameter. When Success is true, the value is 200.</p>
+         * <p>The status code that is synchronized with the Success parameter. If Success is true, the value of Code is 200.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -173,8 +173,8 @@ public class DeleteGatewayAuthResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li>true: The request is successful.</li>
-         * <li>false: The request fails.</li>
+         * <li><code>true</code>: The request is successful.                                </li>
+         * <li><code>false</code>: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -491,7 +491,7 @@ public class DeleteGatewayAuthResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The application ID registered for the service. This parameter is used for OIDC or IDaaS.</p>
+             * <p>The application ID registered in the service. This parameter is used for OIDC or IDaaS.</p>
              * 
              * <strong>example:</strong>
              * <p>example-app</p>
@@ -502,10 +502,10 @@ public class DeleteGatewayAuthResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The application secret registered for the service. This parameter is used for OIDC or IDaaS.</p>
+             * <p>The application secret registered in the service. This parameter is used for OIDC or IDaaS.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxxxx</p>
+             * <p>example****secret</p>
              */
             public Builder clientSecret(String clientSecret) {
                 this.clientSecret = clientSecret;
@@ -524,7 +524,7 @@ public class DeleteGatewayAuthResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The gateway ID.</p>
+             * <p>The ID of the gateway.</p>
              * 
              * <strong>example:</strong>
              * <p>399</p>
@@ -579,10 +579,10 @@ public class DeleteGatewayAuthResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The authorization blacklist and whitelist mode. Valid values:</p>
+             * <p>The authorization blacklists and whitelists pattern. Valid values:</p>
              * <ul>
-             * <li>true: whitelist mode. Hosts and paths in the whitelist can be accessed without verification, while all other hosts and paths require verification.</li>
-             * <li>false: blacklist mode. Hosts and paths in the blacklist require verification, while all other hosts and paths can be accessed directly.</li>
+             * <li>true: whitelist pattern. Hosts and paths in the list can be accessed without verification, while all other hosts and paths require verification.</li>
+             * <li>false: blacklist pattern. Hosts and paths in the list require verification, while all other hosts and paths can be accessed directly.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -594,10 +594,10 @@ public class DeleteGatewayAuthResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The issuer used when the authentication type is JWT or OIDC:</p>
+             * <p>This parameter is used when the authentication type is JWT or OIDC:</p>
              * <ul>
-             * <li>JWT: the iss (issuer) claim of the JWT, which represents the issuer.</li>
-             * <li>OIDC: the iss (issuer) claim of the OIDC, which represents the issuer.</li>
+             * <li>JWT: the iss (issuer) claim of the JWT, which indicates the issuer.</li>
+             * <li>OIDC: the iss (issuer) claim of the OIDC token, which indicates the issuer.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -640,7 +640,7 @@ public class DeleteGatewayAuthResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The authentication name.</p>
+             * <p>The name of the authentication.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -672,8 +672,10 @@ public class DeleteGatewayAuthResponseBody extends TeaModel {
             /**
              * <p>The enabling status. Valid values:</p>
              * <ul>
-             * <li>true: enabled.</li>
-             * <li>false: disabled.</li>
+             * <li><p>false: disabled.</p>
+             * </li>
+             * <li><p>true: enabled.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -685,7 +687,7 @@ public class DeleteGatewayAuthResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the token parameter to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header. Example: <code>Authorization: Bearer token</code>.</p>
+             * <p>The name of the token parameter to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header, for example, <code>Authorization: Bearer token</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>Authorization</p>
@@ -720,9 +722,9 @@ public class DeleteGatewayAuthResponseBody extends TeaModel {
             /**
              * <p>The position of the JWT token. Valid values:</p>
              * <ul>
-             * <li>HEADER: transmitted through the header.
-             * The token parameter to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header. Example: <code>Authorization: Bearer token</code>.</li>
+             * <li>HEADER: The token is transmitted in the header.</li>
              * </ul>
+             * <p>The token parameter to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header, for example, Authorization: Bearer token.</p>
              * 
              * <strong>example:</strong>
              * <p>HEADER</p>
@@ -738,7 +740,7 @@ public class DeleteGatewayAuthResponseBody extends TeaModel {
              * <li>JWT</li>
              * <li>OIDC</li>
              * <li>IDaaS</li>
-             * <li>ExternalAuthZ: custom authentication service.</li>
+             * <li>ExternalAuthZ: a self-managed authentication service.</li>
              * </ul>
              * 
              * <strong>example:</strong>

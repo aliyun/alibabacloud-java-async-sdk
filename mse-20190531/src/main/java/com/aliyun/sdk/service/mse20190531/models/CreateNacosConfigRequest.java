@@ -245,7 +245,7 @@ public class CreateNacosConfigRequest extends Request {
          * <p>The content of the configuration.</p>
          * 
          * <strong>example:</strong>
-         * <p>text</p>
+         * <p>asdf</p>
          */
         public Builder content(String content) {
             this.putBodyParameter("Content", content);

@@ -119,7 +119,7 @@ public class DeleteBlackWhiteListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response code, which is used only to indicate whether the request is successful, similar to the Success parameter.</p>
+         * <p>The code used only to synchronize with the success status.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -171,10 +171,10 @@ public class DeleteBlackWhiteListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><code>true</code>: The request was successful.</li>
-         * <li><code>false</code>: The request failed.</li>
+         * <li>true: The request is successful.</li>
+         * <li>false: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -416,7 +416,7 @@ public class DeleteBlackWhiteListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the blacklists and whitelists entry.</p>
+             * <p>The ID of the blacklists and whitelists.</p>
              * 
              * <strong>example:</strong>
              * <p>120</p>
@@ -427,7 +427,7 @@ public class DeleteBlackWhiteListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the entry is a whitelist.</p>
+             * <p>Indicates whether the list is a whitelist.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -438,7 +438,7 @@ public class DeleteBlackWhiteListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Deprecated.</p>
+             * <p><strong>[Deprecated]</strong></p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -449,14 +449,11 @@ public class DeleteBlackWhiteListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The granularity at which the blacklist or whitelist takes effect. Valid values:</p>
+             * <p>The effective granularity. Valid values:</p>
              * <ul>
-             * <li><p>GATEWAY: gateway-wide</p>
-             * </li>
-             * <li><p>DOMAIN: domain name</p>
-             * </li>
-             * <li><p>ROUTE: route</p>
-             * </li>
+             * <li>GATEWAY: The gateway level.</li>
+             * <li>DOMAIN: The domain name level.</li>
+             * <li>ROUTE: The route level.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -470,14 +467,12 @@ public class DeleteBlackWhiteListResponseBody extends TeaModel {
             /**
              * <p>The enabling status. Valid values:</p>
              * <ul>
-             * <li><p>0: disabled</p>
-             * </li>
-             * <li><p>1: enabled</p>
-             * </li>
+             * <li>0: Disabled.</li>
+             * <li>1: Enabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>1</p>
+             * <p>true</p>
              */
             public Builder status(Boolean status) {
                 this.status = status;
@@ -485,7 +480,7 @@ public class DeleteBlackWhiteListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Deprecated. A fixed value.</p>
+             * <p><strong>[Deprecated]</strong> The fixed value.</p>
              * 
              * <strong>example:</strong>
              * <p>IP</p>

@@ -428,7 +428,7 @@ public class DeleteGatewayRouteResponseBody extends TeaModel {
              * <p>The matching rules.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;PathPredicates\&quot;:{\&quot;Path\&quot;:\&quot;/metas\&quot;,\&quot;Type\&quot;:\&quot;PRE\&quot;,\&quot;IgnoreCase\&quot;:false}}</p>
+             * <p>{&quot;PathPredicates&quot;:{&quot;Path&quot;:&quot;/metas&quot;,&quot;Type&quot;:&quot;PRE&quot;,&quot;IgnoreCase&quot;:false}}</p>
              */
             public Builder predicates(String predicates) {
                 this.predicates = predicates;

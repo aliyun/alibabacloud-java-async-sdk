@@ -273,7 +273,7 @@ public class UpdateNacosConfigRequest extends Request {
          * <p>The content of the configuration.</p>
          * 
          * <strong>example:</strong>
-         * <p>test</p>
+         * <p>attribute1=1221111\r\nattribute2=Chinese\r\nattribute3=abc11\r\nattribute4=1.00111</p>
          */
         public Builder content(String content) {
             this.putBodyParameter("Content", content);

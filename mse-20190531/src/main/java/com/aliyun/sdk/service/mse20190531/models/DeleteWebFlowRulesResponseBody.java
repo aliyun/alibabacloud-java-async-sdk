@@ -131,6 +131,9 @@ public class DeleteWebFlowRulesResponseBody extends TeaModel {
 
         /**
          * <p>The returned data.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[1,2,3]</p>
          */
         public Builder data(java.util.List<Long> data) {
             this.data = data;

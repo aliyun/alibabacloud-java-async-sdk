@@ -171,10 +171,10 @@ public class ListGatewayAuthResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <p>The request result. Valid values:</p>
          * <ul>
-         * <li>true: The request is successful.</li>
-         * <li>false: The request fails.</li>
+         * <li><code>true</code>: The request is successful.</li>
+         * <li><code>false</code>: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -490,7 +490,7 @@ public class ListGatewayAuthResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The names of the allowed request headers.</p>
+             * <p>The names of allowed request headers.</p>
              */
             public Builder allowRequestHeaders(java.util.List<String> allowRequestHeaders) {
                 this.allowRequestHeaders = allowRequestHeaders;
@@ -498,7 +498,7 @@ public class ListGatewayAuthResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The names of the allowed response headers.</p>
+             * <p>The names of allowed response headers.</p>
              */
             public Builder allowUpstreamHeaders(java.util.List<String> allowUpstreamHeaders) {
                 this.allowUpstreamHeaders = allowUpstreamHeaders;
@@ -506,7 +506,7 @@ public class ListGatewayAuthResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of bytes for the request body.</p>
+             * <p>The maximum number of bytes for the body.</p>
              * 
              * <strong>example:</strong>
              * <p>1024</p>
@@ -517,10 +517,10 @@ public class ListGatewayAuthResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom authentication mode. Valid values:</p>
+             * <p>The custom authentication mode:</p>
              * <ul>
-             * <li>true: strict mode. When the authentication service is unavailable (connection establishment fails or a 5xx status code is returned), the gateway rejects the client request.</li>
-             * <li>false: loose mode. When the authentication service is unavailable (connection establishment fails or a 5xx status code is returned), the gateway allows the client request.</li>
+             * <li>true: Strict mode. When the authentication service is unavailable (connection fails or returns a 5xx error), the gateway rejects the client request.</li>
+             * <li>false: Loose mode. When the authentication service is unavailable (connection fails or returns a 5xx error), the gateway allows the client request.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -551,7 +551,7 @@ public class ListGatewayAuthResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the authentication service.</p>
+             * <p>The authentication service ID.</p>
              * 
              * <strong>example:</strong>
              * <p>45186</p>
@@ -562,7 +562,7 @@ public class ListGatewayAuthResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timeout period of the authentication service. Unit: seconds.</p>
+             * <p>The timeout period of the authentication service, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>30</p>
@@ -595,7 +595,7 @@ public class ListGatewayAuthResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to include the request body.</p>
+             * <p>Specifies whether to allow carrying the body.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -951,10 +951,10 @@ public class ListGatewayAuthResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The authorization resource mode. Valid values:</p>
+             * <p>The authorization resource mode:</p>
              * <ul>
-             * <li>0: simple mode.</li>
-             * <li>1: complex mode.</li>
+             * <li>0: Simple mode.</li>
+             * <li>1: Complex mode.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -966,7 +966,7 @@ public class ListGatewayAuthResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The application ID registered in the service. This parameter is used for OIDC or IDaaS.</p>
+             * <p>The application ID registered for the service. This is used for OIDC or IDaaS.</p>
              * 
              * <strong>example:</strong>
              * <p>app_mnvxaavggw7hcdcnr6usi6***</p>
@@ -977,7 +977,7 @@ public class ListGatewayAuthResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The application secret registered in the service. This parameter is used for OIDC or IDaaS.</p>
+             * <p>The application secret registered for the service. This is used for OIDC or IDaaS.</p>
              * 
              * <strong>example:</strong>
              * <p>CS6EYfx3k9yTRR9EtQ2MXWP97P6UAUwFg4teoWJ19Z****</p>
@@ -988,7 +988,7 @@ public class ListGatewayAuthResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The domain name of the cookie. After authentication, the cookie is sent to the specified domain name to maintain the logon status. This parameter is used for OIDC or IDaaS.</p>
+             * <p>The domain name of the cookie. After authentication, the cookie is sent to the specified domain name to maintain the logon state. This is used for OIDC or IDaaS.</p>
              * 
              * <strong>example:</strong>
              * <p>test.com</p>
@@ -1062,10 +1062,10 @@ public class ListGatewayAuthResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The authorization blacklists and whitelists mode. Valid values:</p>
+             * <p>The authorization blacklist and whitelist mode:</p>
              * <ul>
-             * <li>true: whitelist mode. Hosts and paths in the whitelist can be accessed without verification, while all other hosts and paths require verification.</li>
-             * <li>false: blacklist mode. Hosts and paths in the blacklist require verification, while all other hosts and paths can be accessed directly.</li>
+             * <li>true: Whitelist mode. Hosts and paths in the list can be accessed without authentication, while all others require authentication.</li>
+             * <li>false: Blacklist mode. Hosts and paths in the list require authentication, while all others can be accessed directly.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1079,8 +1079,8 @@ public class ListGatewayAuthResponseBody extends TeaModel {
             /**
              * <p>Used when the authentication type is JWT or OIDC:</p>
              * <ul>
-             * <li>JWT: the iss (issuer) claim in the JWT, which represents the issuer.</li>
-             * <li>OIDC: the iss (issuer) claim in the OIDC token, which represents the issuer.</li>
+             * <li>JWT: Indicates the iss (issuer) claim in JWT, which is the issuer.</li>
+             * <li>OIDC: Indicates the iss (issuer) claim in OIDC, which is the issuer.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1095,7 +1095,7 @@ public class ListGatewayAuthResponseBody extends TeaModel {
              * <p>The JWT public key in JSON format.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;keys\&quot;:[{\&quot;kty\&quot;:\&quot;oct\&quot;,\&quot;k\&quot;:\&quot;9V9lpiuAQsME1efQChI0kEQz6fdVlJbDRFFa1lvEB_A\&quot;,\&quot;alg\&quot;:\&quot;HS256\&quot;}]}</p>
+             * <p>{&quot;keys&quot;:[{&quot;kty&quot;:&quot;oct&quot;,&quot;k&quot;:&quot;9V9lpiuAQsME1efQChI0kEQz6fdVlJbDRFFa1lvEB_A&quot;,&quot;alg&quot;:&quot;HS256&quot;}]}</p>
              */
             public Builder jwks(String jwks) {
                 this.jwks = jwks;
@@ -1103,7 +1103,7 @@ public class ListGatewayAuthResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URL of the user logon page for the IDaaS instance. This parameter is used for IDaaS.</p>
+             * <p>The URL of the user logon page for the IDaaS instance. This is used for IDaaS.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://daxxxxcn.aliyunidaas.com/">https://daxxxxcn.aliyunidaas.com/</a></p>
@@ -1125,7 +1125,7 @@ public class ListGatewayAuthResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The redirect URL after successful authorization. This parameter is used for OIDC or IDaaS and must be consistent with the redirect URL configured in OIDC or IDaaS.</p>
+             * <p>The redirect URL after successful authorization. This is used for OIDC or IDaaS and must be consistent with the redirect URL configured in OIDC or IDaaS.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://test.com/oauth2/callback">http://test.com/oauth2/callback</a></p>
@@ -1136,7 +1136,7 @@ public class ListGatewayAuthResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The OIDC authorization scopes. This parameter is used for OIDC.</p>
+             * <p>The OIDC authorization scopes. This is used for OIDC.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;openid&quot;]</p>
@@ -1147,10 +1147,10 @@ public class ListGatewayAuthResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The enabling status. Valid values:</p>
+             * <p>The enabling status:</p>
              * <ul>
-             * <li>false: disabled.</li>
-             * <li>true: enabled.</li>
+             * <li>false: Disabled.</li>
+             * <li>true: Enabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1162,7 +1162,7 @@ public class ListGatewayAuthResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Used when the authentication type is JWT. The sub (subject) claim in the JWT, which represents the subject.</p>
+             * <p>Used when the authentication type is JWT. Indicates the sub (subject) claim in JWT, which is the subject.</p>
              * 
              * <strong>example:</strong>
              * <p>example-app</p>
@@ -1174,7 +1174,7 @@ public class ListGatewayAuthResponseBody extends TeaModel {
 
             /**
              * <p>The location where the JWT token is stored.</p>
-             * <p>By default, the token to be verified is prefixed with Bearer and placed in the Authorization header, for example, <code>Authorization: Bearer token</code>.</p>
+             * <p>The token parameter information to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header, for example, <code>Authorization: Bearer token</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>Authorization</p>
@@ -1186,7 +1186,7 @@ public class ListGatewayAuthResponseBody extends TeaModel {
 
             /**
              * <p>The prefix of the JWT token.</p>
-             * <p>By default, the token to be verified is prefixed with Bearer and placed in the Authorization header, for example, <code>Authorization: Bearer token</code>.</p>
+             * <p>The token parameter information to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header, for example, <code>Authorization: Bearer token</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>Bearer</p>
@@ -1208,11 +1208,11 @@ public class ListGatewayAuthResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The JWT token position. Valid values:</p>
+             * <p>The JWT token type:</p>
              * <ul>
-             * <li>HEADER: transmitted through the header.</li>
+             * <li>HEADER: Transmitted through the header.</li>
              * </ul>
-             * <p>By default, the token to be verified is prefixed with Bearer and placed in the Authorization header, for example, Authorization: Bearer token.</p>
+             * <p>The token parameter information to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header, for example, Authorization: Bearer token.</p>
              * 
              * <strong>example:</strong>
              * <p>HEADER</p>
@@ -1228,7 +1228,7 @@ public class ListGatewayAuthResponseBody extends TeaModel {
              * <li>JWT</li>
              * <li>OIDC</li>
              * <li>IDaaS</li>
-             * <li>ExternalAuthZ: self-managed authentication service</li>
+             * <li>ExternalAuthZ: Custom authentication service.</li>
              * </ul>
              * 
              * <strong>example:</strong>

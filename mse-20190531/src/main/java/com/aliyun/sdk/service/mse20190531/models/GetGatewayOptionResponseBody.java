@@ -145,7 +145,7 @@ public class GetGatewayOptionResponseBody extends TeaModel {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;LogConfigDetails\&quot;: {\&quot;LogEnabled\&quot;: False}, \&quot;TraceDetails\&quot;: {\&quot;TraceEnabled\&quot;: False}}</p>
+         * <p>{&quot;LogConfigDetails&quot;: {&quot;LogEnabled&quot;: False}, &quot;TraceDetails&quot;: {&quot;TraceEnabled&quot;: False}}</p>
          */
         public Builder data(GatewayOption data) {
             this.data = data;

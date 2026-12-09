@@ -215,7 +215,7 @@ public class ListNacosConfigsResponseBody extends TeaModel {
          * <p>The returned message.</p>
          * 
          * <strong>example:</strong>
-         * <p>Request processed successfully</p>
+         * <p>The request is processed successfully</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -256,9 +256,9 @@ public class ListNacosConfigsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <p>The request result. Valid values:</p>
          * <ul>
-         * <li><code>true</code>: The request is successful.</li>
+         * <li><code>true</code>: The request succeeds.</li>
          * <li><code>false</code>: The request fails.</li>
          * </ul>
          * 
@@ -403,7 +403,7 @@ public class ListNacosConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tags of the configuration. Multiple tags are separated by commas.</p>
+             * <p>The tags of the configuration. Separate multiple tags with commas (,).</p>
              * 
              * <strong>example:</strong>
              * <p>tag1,tag2</p>

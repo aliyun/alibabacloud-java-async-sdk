@@ -119,7 +119,7 @@ public class QueryConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The result code returned.</p>
+         * <p>The result code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -149,10 +149,10 @@ public class QueryConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message returned.</p>
+         * <p>The message.</p>
          * 
          * <strong>example:</strong>
-         * <p>The request is processed successfully.</p>
+         * <p>Request processed successfully</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -160,7 +160,7 @@ public class QueryConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>8BD1E58D-0755-42AC-A599-E6B55112EC53</p>
@@ -171,12 +171,10 @@ public class QueryConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>The request result. Valid values:</p>
          * <ul>
-         * <li><p><code>true</code>: The request was successful.</p>
-         * </li>
-         * <li><p><code>false</code>: The request failed.</p>
-         * </li>
+         * <li>true: The request is successful.</li>
+         * <li>false: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -259,7 +257,7 @@ public class QueryConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * enabledModules.
+             * <p>The list of modules for which security protection is enabled.</p>
              */
             public Builder enabledModules(java.util.List<String> enabledModules) {
                 this.enabledModules = enabledModules;
@@ -267,7 +265,7 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * interceptPolicy.
+             * <p>The interception policy mapping for security protection.</p>
              */
             public Builder interceptPolicy(java.util.Map<String, String> interceptPolicy) {
                 this.interceptPolicy = interceptPolicy;
@@ -275,7 +273,10 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * serviceName.
+             * <p>The service name for security protection.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>query_security_check</p>
              */
             public Builder serviceName(String serviceName) {
                 this.serviceName = serviceName;
@@ -368,7 +369,7 @@ public class QueryConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The switch for push-empty protection.</p>
+             * <p>Specifies whether empty push protection is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -379,7 +380,11 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * fenceEnabled.
+             * <p>Specifies whether Nacos security protection is enabled. Valid values:</p>
+             * <ul>
+             * <li>true: Enabled.</li>
+             * <li>false: Disabled.</li>
+             * </ul>
              */
             public Builder fenceEnabled(Boolean fenceEnabled) {
                 this.fenceEnabled = fenceEnabled;
@@ -387,7 +392,7 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * fencePolicy.
+             * <p>The Nacos security protection policy.</p>
              */
             public Builder fencePolicy(FencePolicy fencePolicy) {
                 this.fencePolicy = fencePolicy;
@@ -395,7 +400,14 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * grayAuth.
+             * <p>Specifies whether Nacos canary authentication is enabled. Valid values:</p>
+             * <ul>
+             * <li>true: Enabled.</li>
+             * <li>false: Disabled.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder grayAuth(String grayAuth) {
                 this.grayAuth = grayAuth;
@@ -878,7 +890,7 @@ public class QueryConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The switch for ZooKeeper SASL-based forced identity authentication.</p>
+             * <p>The ZooKeeper SASL forced authentication switch.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -889,7 +901,7 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A reserved field.</p>
+             * <p>The reserved field.</p>
              * 
              * <strong>example:</strong>
              * <p>none</p>
@@ -900,7 +912,7 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A reserved field.</p>
+             * <p>The reserved field.</p>
              * 
              * <strong>example:</strong>
              * <p>none</p>
@@ -911,7 +923,7 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the cluster.</p>
+             * <p>The cluster name.</p>
              * 
              * <strong>example:</strong>
              * <p>name</p>
@@ -922,12 +934,10 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Nacos configuration. This parameter indicates whether RAM authentication is enabled for the configuration center. Valid values:</p>
+             * <p>The Nacos configuration. Specifies whether RAM authentication is enabled for the configuration center. Valid values:</p>
              * <ul>
-             * <li><p><code>true</code>: enabled</p>
-             * </li>
-             * <li><p><code>false</code>: disabled</p>
-             * </li>
+             * <li>true: Enabled.</li>
+             * <li>false: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -939,12 +949,10 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Nacos configuration. This parameter indicates whether the configuration center of the current cluster supports RAM authentication. Valid values:</p>
+             * <p>The Nacos configuration. Specifies whether the configuration center of the current cluster supports Resource Access Management (RAM) authentication. Valid values:</p>
              * <ul>
-             * <li><p><code>true</code>: supported</p>
-             * </li>
-             * <li><p><code>false</code>: not supported</p>
-             * </li>
+             * <li>true: Supported.</li>
+             * <li>false: Not supported.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -956,7 +964,7 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum size of the content of a single configuration. Unit: KB.</p>
+             * <p>The maximum content size for a single configuration, in KB.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -967,12 +975,10 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Nacos configuration. This parameter indicates whether configuration encryption is enabled for the cluster. Valid values:</p>
+             * <p>The Nacos configuration. Specifies whether configuration encryption is enabled in the configuration center of the current cluster. Valid values:</p>
              * <ul>
-             * <li><p><code>true</code>: enabled</p>
-             * </li>
-             * <li><p><code>false</code>: disabled</p>
-             * </li>
+             * <li>true: Enabled.</li>
+             * <li>false: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -984,12 +990,10 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Nacos configuration. This parameter indicates whether the cluster supports configuration encryption. Valid values:</p>
+             * <p>The Nacos configuration. Specifies whether the current cluster supports configuration encryption in the configuration center. Valid values:</p>
              * <ul>
-             * <li><p><code>true</code>: supported</p>
-             * </li>
-             * <li><p><code>false</code>: not supported</p>
-             * </li>
+             * <li>true: Supported.</li>
+             * <li>false: Not supported.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1001,7 +1005,7 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable the Nacos open source console.</p>
+             * <p>Specifies whether the Nacos open source console is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1012,7 +1016,7 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable the four-letter words command.</p>
+             * <p>Specifies whether four-letter-word commands are enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1023,7 +1027,7 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable port 8761 for access to the Eureka protocol. If you disable this port, applications cannot use the Eureka protocol for service registration and discovery.</p>
+             * <p>Specifies whether to open port 8761 for Eureka protocol access. If this port is closed, applications cannot use the Eureka protocol for service registration and discovery.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1034,7 +1038,7 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ZooKeeper parameter that specifies whether to enable the TTL configuration.</p>
+             * <p>The ZooKeeper parameter. Specifies whether TTL configuration is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1045,7 +1049,7 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ZooKeeper configuration. This parameter indicates the maximum connection duration of an instance. Unit: seconds.</p>
+             * <p>The ZooKeeper configuration. The maximum connection time for the instance, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1056,7 +1060,7 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ZooKeeper configuration. This parameter indicates the maximum data size of each node. Unit: bytes.</p>
+             * <p>The ZooKeeper configuration. The maximum amount of data for each node, in bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1067,7 +1071,7 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A reserved field.</p>
+             * <p>The reserved field.</p>
              * 
              * <strong>example:</strong>
              * <p>none</p>
@@ -1078,12 +1082,10 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Nacos configuration. This parameter indicates whether Mesh Configuration Protocol (MCP) is enabled. Valid values:</p>
+             * <p>The Nacos configuration. Specifies whether MCP is enabled. Valid values:</p>
              * <ul>
-             * <li><p><code>true</code>: enabled</p>
-             * </li>
-             * <li><p><code>false</code>: disabled</p>
-             * </li>
+             * <li>true: Enabled.</li>
+             * <li>false: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1095,12 +1097,10 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Nacos configuration. This parameter indicates whether MCP is supported. Valid values:</p>
+             * <p>The Nacos configuration. Specifies whether MCP is supported. Valid values:</p>
              * <ul>
-             * <li><p><code>true</code>: supported</p>
-             * </li>
-             * <li><p><code>false</code>: not supported</p>
-             * </li>
+             * <li>true: Supported.</li>
+             * <li>false: Not supported.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1112,8 +1112,7 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ZooKeeper configuration. This parameter indicates the number of connections between a client and a server.<br>
-             * If this parameter is set to 0, no limit is imposed.<br></p>
+             * <p>The ZooKeeper configuration. The maximum number of connections between a single client and a single server. If this parameter is set to 0, no limit is imposed.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -1124,7 +1123,7 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ZooKeeper configuration. This parameter indicates the maximum timeout duration.</p>
+             * <p>The ZooKeeper configuration. The maximum timeout period.</p>
              * 
              * <strong>example:</strong>
              * <p>-1</p>
@@ -1135,7 +1134,7 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ZooKeeper configuration. This parameter indicates the minimum timeout duration.</p>
+             * <p>The ZooKeeper configuration. The minimum timeout period.</p>
              * 
              * <strong>example:</strong>
              * <p>-1</p>
@@ -1146,7 +1145,7 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The runtime configuration of Nacos.</p>
+             * <p>The Nacos runtime configuration.</p>
              */
             public Builder nacosRunningEnv(NacosRunningEnv nacosRunningEnv) {
                 this.nacosRunningEnv = nacosRunningEnv;
@@ -1154,12 +1153,10 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Nacos configuration. This parameter indicates whether RAM authentication is enabled for the service registry. Valid values:</p>
+             * <p>The Nacos configuration. Specifies whether RAM authentication is enabled for the registry center. Valid values:</p>
              * <ul>
-             * <li><p><code>true</code>: enabled</p>
-             * </li>
-             * <li><p><code>false</code>: disabled</p>
-             * </li>
+             * <li>true: Enabled.</li>
+             * <li>false: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1171,12 +1168,10 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Nacos configuration. This parameter indicates whether the cluster supports RAM authentication for services. Valid values:</p>
+             * <p>The Nacos configuration. Specifies whether the current cluster supports RAM authentication for services. Valid values:</p>
              * <ul>
-             * <li><p><code>true</code>: supported</p>
-             * </li>
-             * <li><p><code>false</code>: not supported</p>
-             * </li>
+             * <li>true: Supported.</li>
+             * <li>false: Not supported.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1188,12 +1183,10 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Nacos configuration. This parameter indicates whether the cluster supports service creation. Valid values:</p>
+             * <p>The Nacos configuration. Specifies whether the current cluster supports service creation. Valid values:</p>
              * <ul>
-             * <li><p><code>true</code>: supported</p>
-             * </li>
-             * <li><p><code>false</code>: not supported</p>
-             * </li>
+             * <li>true: Supported.</li>
+             * <li>false: Not supported.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1205,12 +1198,10 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ZooKeeper configuration. This parameter indicates whether the super permission is enabled. Valid values:</p>
+             * <p>The ZooKeeper configuration. Specifies whether super permissions are enabled. Valid values:</p>
              * <ul>
-             * <li><p><code>true</code>: enabled</p>
-             * </li>
-             * <li><p><code>false</code>: disabled</p>
-             * </li>
+             * <li>true: Enabled.</li>
+             * <li>false: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1222,7 +1213,7 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The password. This parameter is returned only when OpenSuperAcl is set to true.</p>
+             * <p>The user password. This value is displayed when OpenSuperAcl is set to true.</p>
              * 
              * <strong>example:</strong>
              * <p>password</p>
@@ -1233,7 +1224,14 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * PrometheusSdProtocolEnabled.
+             * <p>Specifies whether the Prometheus service discovery protocol is enabled. Valid values:</p>
+             * <ul>
+             * <li>true: Enabled.</li>
+             * <li>false: Disabled.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder prometheusSdProtocolEnabled(String prometheusSdProtocolEnabled) {
                 this.prometheusSdProtocolEnabled = prometheusSdProtocolEnabled;
@@ -1241,12 +1239,10 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the cluster is restarted and the new configuration is applied. Valid values:</p>
+             * <p>Specifies whether the current cluster has been restarted and the new configuration is applied. Valid values:</p>
              * <ul>
-             * <li><p><code>true</code>: The cluster is restarted.</p>
-             * </li>
-             * <li><p><code>false</code>: The cluster fails to be restarted.</p>
-             * </li>
+             * <li>true: The restart succeeded.</li>
+             * <li>false: The restart failed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1258,7 +1254,7 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ZooKeeper configuration. This parameter indicates the frequency of generating snapshots.</p>
+             * <p>The ZooKeeper configuration. The frequency of generating snapshots.</p>
              * 
              * <strong>example:</strong>
              * <p>100000</p>
@@ -1269,7 +1265,7 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ZooKeeper configuration. This parameter indicates the connection timeout duration of an instance. Unit: seconds.</p>
+             * <p>The ZooKeeper configuration. The connection timeout period for the instance, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -1280,7 +1276,7 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>MSE Nacos instances of version 2.1.2.1 or later support Transport Layer Security (TLS) encryption. The version of the Nacos client must be 2.2.1 or later. After you enable TLS, the performance may decrease by about 10%. You must evaluate the system capacity. For more information about the operations, see Nacos TLS transport encryption.</p>
+             * <p>MSE Nacos supports TLS encryption in transit starting from version 2.1.2.1. You must upgrade nacos-client to version 2.2.1 or later. After TLS is enabled, performance decreases by about 10%. Evaluate the system capacity properly. For operation guidelines, refer to Nacos TLS encryption in transit.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1291,7 +1287,7 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ZooKeeper configuration. This parameter indicates a unit of time in the engine. The default value is 2000. Unit: milliseconds.</p>
+             * <p>The ZooKeeper configuration. A time unit in the engine. The default value is 2000 milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>2000</p>
@@ -1302,7 +1298,7 @@ public class QueryConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The username. This parameter is returned only when OpenSuperAcl is set to true.</p>
+             * <p>The username. This value is displayed when OpenSuperAcl is set to true.</p>
              * 
              * <strong>example:</strong>
              * <p>name</p>

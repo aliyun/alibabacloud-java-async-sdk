@@ -185,7 +185,7 @@ public class UpdateServiceSourceRequest extends Request {
         } 
 
         /**
-         * <p>The language of the response. Valid values:</p>
+         * <p>The language of the returned information. Valid values:</p>
          * <ul>
          * <li>zh: Chinese.</li>
          * <li>en: English.</li>
@@ -213,7 +213,7 @@ public class UpdateServiceSourceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the gateway.</p>
+         * <p>The gateway ID.</p>
          * 
          * <strong>example:</strong>
          * <p>429</p>
@@ -225,7 +225,7 @@ public class UpdateServiceSourceRequest extends Request {
         }
 
         /**
-         * <p>The unique ID of the gateway.</p>
+         * <p>The unique ID of the gateway. Note: This parameter is actually required.</p>
          * 
          * <strong>example:</strong>
          * <p>gw-cdd1bb9bfb8341e9805f931a3ba1f4c6</p>
@@ -237,7 +237,7 @@ public class UpdateServiceSourceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the service source.</p>
+         * <p>The service source ID.</p>
          * 
          * <strong>example:</strong>
          * <p>63</p>
@@ -249,10 +249,7 @@ public class UpdateServiceSourceRequest extends Request {
         }
 
         /**
-         * <p>The configurations of Ingress resources.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>zh</p>
+         * <p>The Ingress configurations.</p>
          */
         public Builder ingressOptionsRequest(IngressOptionsRequest ingressOptionsRequest) {
             String ingressOptionsRequestShrink = shrink(ingressOptionsRequest, "IngressOptionsRequest", "json");
@@ -274,7 +271,7 @@ public class UpdateServiceSourceRequest extends Request {
         }
 
         /**
-         * <p>An array of service root paths.</p>
+         * <p>The array of service root paths.</p>
          */
         public Builder pathList(java.util.List<String> pathList) {
             String pathListShrink = shrink(pathList, "PathList", "json");
@@ -284,10 +281,11 @@ public class UpdateServiceSourceRequest extends Request {
         }
 
         /**
-         * <p>The service source. Valid values:</p>
+         * <p>The source. Valid values:</p>
          * <ul>
-         * <li>K8s: ACK cluster.</li>
-         * <li>MSE: Nacos instance.</li>
+         * <li>K8s: container service.</li>
+         * <li>MSE: Nacos.
+         * Note: This parameter is actually required.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -300,10 +298,11 @@ public class UpdateServiceSourceRequest extends Request {
         }
 
         /**
-         * <p>The type of the service source. Valid values:</p>
+         * <p>The type. Valid values:</p>
          * <ul>
-         * <li>K8s: ACK cluster.</li>
-         * <li>NACOS: Nacos instance.</li>
+         * <li>K8s: container service.</li>
+         * <li>NACOS: Nacos.
+         * Note: This parameter is not used in the current version. Use the Source parameter to specify the service source type.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -423,7 +422,7 @@ public class UpdateServiceSourceRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to monitor Ingress classes.</p>
+             * <p>The Ingress class for the listener.</p>
              * 
              * <strong>example:</strong>
              * <p>com.test.xxx</p>
@@ -434,7 +433,7 @@ public class UpdateServiceSourceRequest extends Request {
             }
 
             /**
-             * <p>The namespace whose resources you want to monitor.</p>
+             * <p>The target namespace to watch.</p>
              * 
              * <strong>example:</strong>
              * <p>default</p>

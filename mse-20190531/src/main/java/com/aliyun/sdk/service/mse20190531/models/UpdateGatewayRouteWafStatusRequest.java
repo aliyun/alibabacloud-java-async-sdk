@@ -103,8 +103,8 @@ public class UpdateGatewayRouteWafStatusRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li>zh: Chinese.</li>
+         * <li>en: English.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -117,7 +117,7 @@ public class UpdateGatewayRouteWafStatusRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to activate Web Application Firewall (WAF).</p>
+         * <p>Specifies whether to enable WAF.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -141,7 +141,7 @@ public class UpdateGatewayRouteWafStatusRequest extends Request {
         }
 
         /**
-         * <p>The ID of the route.</p>
+         * <p>The route entry ID.</p>
          * 
          * <strong>example:</strong>
          * <p>645</p>

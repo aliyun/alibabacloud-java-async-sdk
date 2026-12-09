@@ -131,9 +131,6 @@ public class CreateApplicationResponseBody extends TeaModel {
 
         /**
          * <p>The data.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>data</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -426,7 +423,7 @@ public class CreateApplicationResponseBody extends TeaModel {
              * <p>The extra information.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;rpcTypes\&quot;:[\&quot;dubbo\&quot;,\&quot;springCloud\&quot;]}</p>
+             * <p>{&quot;rpcTypes&quot;:[&quot;dubbo&quot;,&quot;springCloud&quot;]}</p>
              */
             public Builder extraInfo(String extraInfo) {
                 this.extraInfo = extraInfo;

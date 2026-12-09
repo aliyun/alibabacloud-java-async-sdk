@@ -154,7 +154,7 @@ public class ListApplicationsWithTagRulesResponseBody extends TeaModel {
          * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
          * <li><code>true</code>: The request is successful.</li>
-         * <li><code>false</code>: The request fails.</li>
+         * <li><code>false</code>: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -362,6 +362,9 @@ public class ListApplicationsWithTagRulesResponseBody extends TeaModel {
 
             /**
              * <p>The expression. For more information, see the descriptions of other fields.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>.name</p>
              */
             public Builder expr(String expr) {
                 this.expr = expr;
@@ -388,7 +391,7 @@ public class ListApplicationsWithTagRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.</p>
+             * <p>The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates whitelist.</p>
              * 
              * <strong>example:</strong>
              * <p>rawvalue</p>
@@ -399,7 +402,7 @@ public class ListApplicationsWithTagRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The proportion rule, where 20% of traffic is routed to the node corresponding to this tag.</p>
+             * <p>The percentage rule, where 20% of traffic is routed to the node corresponding to the tag.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -606,7 +609,7 @@ public class ListApplicationsWithTagRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of parameter arguments.</p>
+             * <p>The list of parameter content.</p>
              */
             public Builder argumentItems(java.util.List<ArgumentItems> argumentItems) {
                 this.argumentItems = argumentItems;
@@ -614,7 +617,7 @@ public class ListApplicationsWithTagRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The logical relationship among the following items. Valid values: AND and OR.</p>
+             * <p>The logical operation relationship among the following items. Valid values: AND and OR.</p>
              * 
              * <strong>example:</strong>
              * <p>AND</p>
@@ -911,7 +914,7 @@ public class ListApplicationsWithTagRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.</p>
+             * <p>The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates whitelist.</p>
              * 
              * <strong>example:</strong>
              * <p>rawvalue</p>
@@ -922,7 +925,7 @@ public class ListApplicationsWithTagRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The proportion rule, where 20% of traffic is routed to the node corresponding to this tag.</p>
+             * <p>The percentage rule, where 20% of traffic is routed to the node corresponding to the tag.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -1127,7 +1130,7 @@ public class ListApplicationsWithTagRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The logical relationship among the following items. Valid values: AND and OR.</p>
+             * <p>The logical operation relationship among the following items. Valid values: AND and OR.</p>
              * 
              * <strong>example:</strong>
              * <p>AND</p>
@@ -1262,7 +1265,7 @@ public class ListApplicationsWithTagRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The Dubbo rule.</p>
+             * <p>The Dubbo rules.</p>
              */
             public Builder dubbo(java.util.List<Dubbo> dubbo) {
                 this.dubbo = dubbo;
@@ -1270,7 +1273,7 @@ public class ListApplicationsWithTagRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Spring Cloud rule.</p>
+             * <p>The Spring Cloud rules.</p>
              */
             public Builder springcloud(java.util.List<Springcloud> springcloud) {
                 this.springcloud = springcloud;
@@ -1463,7 +1466,7 @@ public class ListApplicationsWithTagRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The proportion.</p>
+             * <p>The percentage.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -1474,7 +1477,7 @@ public class ListApplicationsWithTagRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The applicable routes of the rule.</p>
+             * <p>The applicable routes for the rule.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -1774,7 +1777,7 @@ public class ListApplicationsWithTagRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page size.</p>
+             * <p>The number of entries per page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

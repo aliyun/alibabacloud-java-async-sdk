@@ -1497,6 +1497,9 @@ public class QueryClusterInfoResponseBody extends TeaModel {
 
             /**
              * <p>The tags.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;env&quot;:&quot;test&quot;}</p>
              */
             public Builder tags(java.util.Map<String, ?> tags) {
                 this.tags = tags;

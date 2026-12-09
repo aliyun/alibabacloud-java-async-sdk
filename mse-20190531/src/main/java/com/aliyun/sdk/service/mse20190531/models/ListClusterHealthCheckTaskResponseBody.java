@@ -188,7 +188,7 @@ public class ListClusterHealthCheckTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The dynamic error message used to replace \<em>\</em>%s\<em>\</em> in the <strong>ErrMessage</strong> parameter.</p>
+         * <p>The dynamic error message used to replace **%s** in the <strong>ErrMessage</strong> parameter.</p>
          * <blockquote>
          * <p>If <strong>ErrMessage</strong> returns <strong>The Value of Input Parameter %s is not valid</strong>, and <strong>DynamicMessage</strong> returns <strong>DtsJobId</strong>, it indicates that the <strong>DtsJobId</strong> request parameter is invalid.</p>
          * </blockquote>
@@ -233,7 +233,7 @@ public class ListClusterHealthCheckTaskResponseBody extends TeaModel {
          * <p>The returned message.</p>
          * 
          * <strong>example:</strong>
-         * <p>The request is processed successfully.</p>
+         * <p>请求处理成功</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -551,7 +551,7 @@ public class ListClusterHealthCheckTaskResponseBody extends TeaModel {
              * <p>The description.</p>
              * 
              * <strong>example:</strong>
-             * <p>{&quot;desc&quot;:&quot;The engine version is outdated and many features are missing. Upgrade to the latest version at the earliest opportunity.&quot;}</p>
+             * <p>{&quot;desc&quot;:&quot;引擎版本过低，有大量功能缺失，请尽快升级至最新版本！&quot;}</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -612,7 +612,7 @@ public class ListClusterHealthCheckTaskResponseBody extends TeaModel {
              * <p>Redundant field.</p>
              * 
              * <strong>example:</strong>
-             * <p>null</p>
+             * <p>false</p>
              */
             public Builder noticeFeature(Boolean noticeFeature) {
                 this.noticeFeature = noticeFeature;
@@ -664,7 +664,7 @@ public class ListClusterHealthCheckTaskResponseBody extends TeaModel {
              * <p>The risk name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Engine version too low</p>
+             * <p>引擎版本过低</p>
              */
             public Builder riskName(String riskName) {
                 this.riskName = riskName;
@@ -686,7 +686,7 @@ public class ListClusterHealthCheckTaskResponseBody extends TeaModel {
              * <p>The type of the risk.</p>
              * 
              * <strong>example:</strong>
-             * <p>Version risk</p>
+             * <p>版本风险</p>
              */
             public Builder riskType(String riskType) {
                 this.riskType = riskType;
@@ -697,7 +697,7 @@ public class ListClusterHealthCheckTaskResponseBody extends TeaModel {
              * <p>The current situation.</p>
              * 
              * <strong>example:</strong>
-             * <p>{&quot;desc&quot;:&quot;The current engine version is too low with many missing features&quot;,&quot;links&quot;:[{&quot;type&quot;:&quot;url&quot;,&quot;value&quot;:&quot;<a href="https://xxxx%22%22,%22desc%22:%22Version">https://xxxx&quot;&quot;,&quot;desc&quot;:&quot;Version</a> notes&quot;}]}</p>
+             * <p>{&quot;desc&quot;:&quot;当前引擎版本过低，有大量功能缺失&quot;,&quot;links&quot;:[{&quot;type&quot;:&quot;url&quot;,&quot;value&quot;:&quot;<a href="https://xxxx%22%5C%22,%5C%22desc%5C%22:%5C%22%E7%89%88%E6%9C%AC%E8%AF%B4%E6%98%8E%5C%22%7D%5D%7D">https://xxxx&quot;\&quot;,\&quot;desc\&quot;:\&quot;版本说明\&quot;}]}</a></p>
              */
             public Builder situation(String situation) {
                 this.situation = situation;
@@ -719,7 +719,7 @@ public class ListClusterHealthCheckTaskResponseBody extends TeaModel {
              * <p>The suggestion.</p>
              * 
              * <strong>example:</strong>
-             * <p>{&quot;desc&quot;: &quot;Upgrade to the latest version at the earliest opportunity.&quot;, &quot;links&quot;:[{&quot;type&quot;:&quot;upgrade&quot;,&quot;desc&quot;:&quot;Click to upgrade&quot;}]}</p>
+             * <p>{&quot;desc&quot;:&quot;请尽快升级至最新版本&quot;,&quot;links&quot;:[{&quot;type&quot;:&quot;upgrade&quot;,&quot;desc&quot;:&quot;点击升级&quot;}]}</p>
              */
             public Builder suggestion(String suggestion) {
                 this.suggestion = suggestion;
@@ -752,7 +752,7 @@ public class ListClusterHealthCheckTaskResponseBody extends TeaModel {
              * <p>Redundant field.</p>
              * 
              * <strong>example:</strong>
-             * <p>null</p>
+             * <p>1</p>
              */
             public Builder type(Integer type) {
                 this.type = type;

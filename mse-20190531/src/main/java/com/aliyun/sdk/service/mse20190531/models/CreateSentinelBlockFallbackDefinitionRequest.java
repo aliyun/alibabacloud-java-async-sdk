@@ -298,8 +298,7 @@ public class CreateSentinelBlockFallbackDefinitionRequest extends Request {
          * <p>The target resource type.</p>
          * 
          * <strong>example:</strong>
-         * <p>1 Web
-         * 2 Rpc</p>
+         * <p>1</p>
          */
         public Builder resourceClassification(Integer resourceClassification) {
             this.putQueryParameter("ResourceClassification", resourceClassification);

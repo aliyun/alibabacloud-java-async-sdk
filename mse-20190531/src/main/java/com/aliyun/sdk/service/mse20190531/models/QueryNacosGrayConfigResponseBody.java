@@ -248,7 +248,7 @@ public class QueryNacosGrayConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The application name.</p>
+             * <p>The name of the application.</p>
              * 
              * <strong>example:</strong>
              * <p>spring-cloud-a</p>
@@ -259,7 +259,7 @@ public class QueryNacosGrayConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configuration content.</p>
+             * <p>The content of the configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>text</p>
@@ -270,7 +270,7 @@ public class QueryNacosGrayConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DataId of the configuration.</p>
+             * <p>The data ID of the configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>test.yaml</p>
@@ -314,7 +314,7 @@ public class QueryNacosGrayConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The canary release type. Valid values: Beta or Tag.</p>
+             * <p>The type of the canary release. Valid values: Beta, Tag.</p>
              * 
              * <strong>example:</strong>
              * <p>Tags</p>
@@ -336,7 +336,7 @@ public class QueryNacosGrayConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modification time of the configuration.</p>
+             * <p>The time when the configuration was last modified.</p>
              * 
              * <strong>example:</strong>
              * <p>1742277568000</p>

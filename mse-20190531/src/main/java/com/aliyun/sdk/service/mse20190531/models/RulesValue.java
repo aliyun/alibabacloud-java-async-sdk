@@ -403,7 +403,7 @@ public class RulesValue extends TeaModel {
             }
 
             /**
-             * <p>The operator. A value of rawvalue indicates direct comparison. A value of mode indicates a modulo operation. A value of list indicates a whitelist.</p>
+             * <p>The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.</p>
              * 
              * <strong>example:</strong>
              * <p>rawvalue</p>
@@ -455,7 +455,7 @@ public class RulesValue extends TeaModel {
             }
 
             /**
-             * <p>The proportion rule. For example, 20% indicates that 20% of the traffic is routed to the node corresponding to the tag.</p>
+             * <p>The percentage rule. For example, 20% of the traffic is routed to the node corresponding to this tag.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -649,7 +649,7 @@ public class RulesValue extends TeaModel {
             } 
 
             /**
-             * <p>The logical operator used between the following items. Valid values: AND and OR.</p>
+             * <p>The logical operator for the items. Valid values: AND and OR.</p>
              * 
              * <strong>example:</strong>
              * <p>AND</p>
@@ -660,7 +660,7 @@ public class RulesValue extends TeaModel {
             }
 
             /**
-             * <p>The list of matching conditions for REST requests.</p>
+             * <p>The list of REST request matching conditions.</p>
              */
             public Builder restItems(java.util.List<RestItems> restItems) {
                 this.restItems = restItems;
@@ -902,7 +902,7 @@ public class RulesValue extends TeaModel {
             } 
 
             /**
-             * <p>The operator. A value of rawvalue indicates direct comparison. A value of mode indicates a modulo operation. A value of list indicates a whitelist.</p>
+             * <p>The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.</p>
              * 
              * <strong>example:</strong>
              * <p>rawvalue</p>
@@ -965,7 +965,7 @@ public class RulesValue extends TeaModel {
             }
 
             /**
-             * <p>The proportion rule. For example, 20% indicates that 20% of the traffic is routed to the node corresponding to the tag.</p>
+             * <p>The percentage rule. For example, 20% of the traffic is routed to the node corresponding to this tag.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -976,7 +976,7 @@ public class RulesValue extends TeaModel {
             }
 
             /**
-             * <p>The position of the parameter, starting from 0.</p>
+             * <p>The index of the parameter, starting from 0.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -988,6 +988,9 @@ public class RulesValue extends TeaModel {
 
             /**
              * <p>The expression. See other field descriptions for details.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>.name</p>
              */
             public Builder expr(String expr) {
                 this.expr = expr;
@@ -995,7 +998,7 @@ public class RulesValue extends TeaModel {
             }
 
             /**
-             * <p>The value to compare. The value obtained from the expression is compared with this value. If the operator is a list whitelist, separate values with commas (,), such as 1,2,3.</p>
+             * <p>The comparison value. The value obtained from the expression is compared with this value. If the operator is a list whitelist, separate values with commas (,), such as 1,2,3.</p>
              * 
              * <strong>example:</strong>
              * <p>1,2,3</p>
@@ -1199,7 +1202,7 @@ public class RulesValue extends TeaModel {
             }
 
             /**
-             * <p>The service name (interface).</p>
+             * <p>The name of the service (interface).</p>
              * 
              * <strong>example:</strong>
              * <p>HelloService</p>
@@ -1251,7 +1254,7 @@ public class RulesValue extends TeaModel {
             }
 
             /**
-             * <p>The logical operator used between the following items. Valid values: AND and OR.</p>
+             * <p>The logical operator for the items. Valid values: AND and OR.</p>
              * 
              * <strong>example:</strong>
              * <p>AND</p>
@@ -1262,7 +1265,7 @@ public class RulesValue extends TeaModel {
             }
 
             /**
-             * <p>The list of parameter content.</p>
+             * <p>The list of parameter contents.</p>
              */
             public Builder argumentItems(java.util.List<ArgumentItems> argumentItems) {
                 this.argumentItems = argumentItems;

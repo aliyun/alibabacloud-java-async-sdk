@@ -171,7 +171,7 @@ public class QueryNacosGrayConfigRequest extends Request {
         }
 
         /**
-         * <p>The DataId of the configuration.</p>
+         * <p>The data ID of the configuration.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -233,7 +233,7 @@ public class QueryNacosGrayConfigRequest extends Request {
         }
 
         /**
-         * <p>The region where the cluster resides.</p>
+         * <p>The region where the cluster is located.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -245,7 +245,7 @@ public class QueryNacosGrayConfigRequest extends Request {
         }
 
         /**
-         * <p>This field is deprecated.</p>
+         * <p><strong>[Deprecated]</strong> This field is deprecated.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>

@@ -251,6 +251,9 @@ public class ApplyTagPoliciesRequest extends Request {
 
         /**
          * <p>The routing rules.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;gray&quot;:{&quot;Enable&quot;:true,&quot;Name&quot;:&quot;gray&quot;,&quot;Rate&quot;:10}}</p>
          */
         public Builder rules(java.util.Map<String, RulesValue> rules) {
             String rulesShrink = shrink(rules, "Rules", "json");

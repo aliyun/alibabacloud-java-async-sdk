@@ -152,7 +152,7 @@ public class ListAuthPolicyResponseBody extends TeaModel {
          * <p>The returned message.</p>
          * 
          * <strong>example:</strong>
-         * <p>The request is processed successfully.</p>
+         * <p>请求处理成功</p>
          */
         public Builder message(String message) {
             this.message = message;

@@ -604,7 +604,7 @@ public class ListAnsServiceClustersResponseBody extends TeaModel {
              * <p>The metadata of the cluster.</p>
              * 
              * <strong>example:</strong>
-             * <p>111</p>
+             * <p>{&quot;env&quot;:&quot;test&quot;}</p>
              */
             public Builder metadata(java.util.Map<String, ?> metadata) {
                 this.metadata = metadata;
@@ -842,7 +842,7 @@ public class ListAnsServiceClustersResponseBody extends TeaModel {
              * <p>The metadata of the service.</p>
              * 
              * <strong>example:</strong>
-             * <p>111</p>
+             * <p>{&quot;env&quot;:&quot;test&quot;}</p>
              */
             public Builder metadata(java.util.Map<String, ?> metadata) {
                 this.metadata = metadata;

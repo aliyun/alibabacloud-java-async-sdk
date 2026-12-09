@@ -131,7 +131,7 @@ public class QuerySwimmingLaneByIdResponseBody extends TeaModel {
          * <p>The message.</p>
          * 
          * <strong>example:</strong>
-         * <p>The request is processed successfully.</p>
+         * <p>请求处理成功</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -343,7 +343,7 @@ public class QuerySwimmingLaneByIdResponseBody extends TeaModel {
              * <p>The number.</p>
              * 
              * <strong>example:</strong>
-             * <p>x</p>
+             * <p>gray</p>
              */
             public Builder datum(String datum) {
                 this.datum = datum;

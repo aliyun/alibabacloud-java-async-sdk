@@ -395,7 +395,11 @@ public class UpdateGatewayAuthRequest extends Request {
         } 
 
         /**
-         * <p>The language of the response. Valid values: zh (default): Chinese. en: English.</p>
+         * <p>The language of the returned result. Valid values:</p>
+         * <ul>
+         * <li>zh: Chinese. This is the default value.</li>
+         * <li>en: English.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>zh</p>
@@ -407,10 +411,10 @@ public class UpdateGatewayAuthRequest extends Request {
         }
 
         /**
-         * <p>The YAML configuration for complex mode.</p>
+         * <p>The YAML configuration for the complex mode.</p>
          * 
          * <strong>example:</strong>
-         * <p>\&quot;\&quot;</p>
+         * <p>&quot;&quot;</p>
          */
         public Builder authResourceConfig(String authResourceConfig) {
             this.putQueryParameter("AuthResourceConfig", authResourceConfig);
@@ -419,7 +423,7 @@ public class UpdateGatewayAuthRequest extends Request {
         }
 
         /**
-         * <p>The list of authorization rules for authentication. Multiple rule conditions have an OR relationship. Multiple matching items within a rule condition have an AND relationship.</p>
+         * <p>The list of authorization rules for authentication. Multiple rule conditions have an &quot;OR&quot; relationship, and multiple matching items within a rule condition have an &quot;AND&quot; relationship.</p>
          */
         public Builder authResourceList(java.util.List<AuthResourceList> authResourceList) {
             String authResourceListShrink = shrink(authResourceList, "AuthResourceList", "json");
@@ -445,7 +449,7 @@ public class UpdateGatewayAuthRequest extends Request {
         }
 
         /**
-         * <p>The application ID registered with the service. This parameter is used for OIDC/IDaaS.</p>
+         * <p>The application ID registered in the service. This parameter is used for OIDC or IDaaS.</p>
          * 
          * <strong>example:</strong>
          * <p>app_mnvxaavggw7hcdcnr6usi6***</p>
@@ -457,7 +461,7 @@ public class UpdateGatewayAuthRequest extends Request {
         }
 
         /**
-         * <p>The application secret registered with the OIDC authentication service.</p>
+         * <p>The application secret registered in the OIDC authentication service.</p>
          * 
          * <strong>example:</strong>
          * <p>CS6EYfx3k9yTRR9EtQ2MXWP97P6UAUwFg4teoWJ19Z****</p>
@@ -469,8 +473,8 @@ public class UpdateGatewayAuthRequest extends Request {
         }
 
         /**
-         * <p>The cookie domain name. After authentication succeeds, the cookie is sent to the specified domain name to maintain the logon state.</p>
-         * <p>Example: If you set <code>Cookie-domain=a.example.com</code>, the cookie is sent to the domain name <code>a.example.com</code>. If you set <code>Cookie-domain=.example.com</code>, the cookie is sent to all subdomains of <code>example.com</code>.</p>
+         * <p>The domain name of the cookie. After authentication, the cookie is sent to the specified domain name to maintain the logon state.</p>
+         * <p>For example, if you set <code>Cookie-domain=a.example.com</code>, the cookie is sent to the <code>a.example.com</code> domain name. If you set <code>Cookie-domain=.example.com</code>, the cookie is sent to all subdomains of <code>example.com</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>test.com</p>
@@ -482,7 +486,7 @@ public class UpdateGatewayAuthRequest extends Request {
         }
 
         /**
-         * <p>The list of resource record IDs to delete.</p>
+         * <p>The list of IDs of the deleted resource records.</p>
          */
         public Builder deleteResourceIdList(java.util.List<Long> deleteResourceIdList) {
             String deleteResourceIdListShrink = shrink(deleteResourceIdList, "DeleteResourceIdList", "json");
@@ -514,7 +518,7 @@ public class UpdateGatewayAuthRequest extends Request {
         }
 
         /**
-         * <p>The authentication rule ID.</p>
+         * <p>The ID of the authentication rule.</p>
          * 
          * <strong>example:</strong>
          * <p>719</p>
@@ -526,10 +530,10 @@ public class UpdateGatewayAuthRequest extends Request {
         }
 
         /**
-         * <p>The authorization blacklist/whitelist mode. Valid values:</p>
+         * <p>The authorization blacklist and whitelist mode. Valid values:</p>
          * <ul>
-         * <li>true: whitelist mode. Hosts and paths in the list can be accessed without verification. All others require verification.</li>
-         * <li>false: blacklist mode. Hosts and paths in the list require verification. All others can be accessed directly.</li>
+         * <li>true: whitelist mode. Hosts and paths in the whitelist can be accessed without verification, while all other hosts and paths require verification.</li>
+         * <li>false: blacklist mode. Hosts and paths in the blacklist require verification, while all other hosts and paths can be accessed directly.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -542,10 +546,10 @@ public class UpdateGatewayAuthRequest extends Request {
         }
 
         /**
-         * <p>Used when the authentication type is JWT or OIDC:</p>
+         * <p>The issuer. This parameter is used when the authentication type is JWT or OIDC.</p>
          * <ul>
-         * <li>JWT: the iss (issuer) in JWT claims, which specifies the token issuer.</li>
-         * <li>OIDC: the iss (issuer) in OIDC claims, which specifies the token issuer.</li>
+         * <li>JWT: specifies the <code>iss</code> (issuer) claim in the JWT.</li>
+         * <li>OIDC: specifies the <code>iss</code> (issuer) claim in the OIDC token.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -570,7 +574,7 @@ public class UpdateGatewayAuthRequest extends Request {
         }
 
         /**
-         * <p>The user logon page URL of the IDaaS instance. This parameter is used for IDaaS.</p>
+         * <p>The URL of the user logon page for the IDaaS instance. This parameter is used for IDaaS.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://daxxxxcn.aliyunidaas.com/">https://daxxxxcn.aliyunidaas.com/</a></p>
@@ -594,7 +598,7 @@ public class UpdateGatewayAuthRequest extends Request {
         }
 
         /**
-         * <p>The redirect URL after successful authorization. This parameter is used for OIDC/IDaaS and must be consistent with the redirect URL configured in OIDC/IDaaS.</p>
+         * <p>The redirect URL after successful authorization. This parameter is used for OIDC or IDaaS and must be consistent with the redirect URL configured in OIDC or IDaaS.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://test-.com/oauth2/callback">https://test-.com/oauth2/callback</a></p>
@@ -616,7 +620,7 @@ public class UpdateGatewayAuthRequest extends Request {
         }
 
         /**
-         * <p>The enabled status. Valid values:</p>
+         * <p>The enabling status. Valid values:</p>
          * <ul>
          * <li>false: disabled.</li>
          * <li>true: enabled.</li>
@@ -632,7 +636,7 @@ public class UpdateGatewayAuthRequest extends Request {
         }
 
         /**
-         * <p>Used when the authentication type is JWT. The sub (subject) in JWT claims, which specifies the principal. Make sure that the value of the sub field in the JWT payload is consistent with the value configured here. If this parameter is not set or is empty, the value defaults to the value of the Issuer parameter.</p>
+         * <p>The subject. This parameter is used when the authentication type is JWT. It specifies the <code>sub</code> (subject) claim in the JWT. Make sure that the value of the <code>sub</code> field in the JWT payload is consistent with the value configured here. If this parameter is not specified or is empty, the default value is the same as the value of the Issuer parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>example-app</p>
@@ -644,8 +648,8 @@ public class UpdateGatewayAuthRequest extends Request {
         }
 
         /**
-         * <p>The location where the JWT token is stored.</p>
-         * <p>The token parameter information to be verified. By default, the token is placed in the Authorization header with the Bearer prefix. Example: <code>Authorization: Bearer token</code>.</p>
+         * <p>The name of the JWT token.</p>
+         * <p>The token parameter to be verified. By default, the token is prefixed with <code>Bearer</code> and placed in the <code>Authorization</code> header, for example, <code>Authorization: Bearer token</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>Authorization</p>
@@ -658,7 +662,7 @@ public class UpdateGatewayAuthRequest extends Request {
 
         /**
          * <p>The prefix of the JWT token.</p>
-         * <p>The token parameter information to be verified. By default, the token is placed in the Authorization header with the Bearer prefix. Example: <code>Authorization: Bearer token</code>.</p>
+         * <p>The token parameter to be verified. By default, the token is prefixed with <code>Bearer</code> and placed in the <code>Authorization</code> header, for example, <code>Authorization: Bearer token</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>Bearer</p>
@@ -682,11 +686,11 @@ public class UpdateGatewayAuthRequest extends Request {
         }
 
         /**
-         * <p>The JWT token type. Valid values:</p>
+         * <p>The JWT token position. Valid values:</p>
          * <ul>
-         * <li>HEADER: transmitted through a header.</li>
+         * <li>HEADER: transmitted through the HTTP header.</li>
          * </ul>
-         * <p>The token parameter information to be verified. By default, the token is placed in the Authorization header with the Bearer prefix. Example: Authorization: Bearer token.</p>
+         * <p>The token parameter to be verified. By default, the token is prefixed with <code>Bearer</code> and placed in the <code>Authorization</code> header, for example, <code>Authorization: Bearer token</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>HEADER</p>
@@ -703,7 +707,7 @@ public class UpdateGatewayAuthRequest extends Request {
          * <li>JWT</li>
          * <li>OIDC</li>
          * <li>IDaaS</li>
-         * <li>ExternalAuthZ: a self-managed authentication service.</li>
+         * <li>ExternalAuthZ: self-managed authentication service</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -788,7 +792,7 @@ public class UpdateGatewayAuthRequest extends Request {
             } 
 
             /**
-             * <p>The request header name.</p>
+             * <p>The name of the request header.</p>
              * 
              * <strong>example:</strong>
              * <p>x-req</p>
@@ -805,8 +809,8 @@ public class UpdateGatewayAuthRequest extends Request {
              * <li>NOT_EQUAL: not equal to.</li>
              * <li>EXIST: exists.</li>
              * <li>NOT_EXIST: does not exist.</li>
-             * <li>INCLUDE: contains.</li>
-             * <li>EXCLUDE: does not contain.</li>
+             * <li>INCLUDE: includes.</li>
+             * <li>EXCLUDE: excludes.</li>
              * <li>PREFIX: prefix.</li>
              * <li>SUFFIX: suffix.</li>
              * <li>REGREX: regular expression.</li>
@@ -943,7 +947,7 @@ public class UpdateGatewayAuthRequest extends Request {
             } 
 
             /**
-             * <p>The request headers of the rule. Currently only used for custom authentication.</p>
+             * <p>The request headers of the rule. This parameter is currently only used for custom authentication.</p>
              */
             public Builder authResourceHeaderList(java.util.List<AuthResourceHeaderList> authResourceHeaderList) {
                 this.authResourceHeaderList = authResourceHeaderList;
@@ -962,7 +966,7 @@ public class UpdateGatewayAuthRequest extends Request {
             }
 
             /**
-             * <p>The resource record ID.</p>
+             * <p>The ID of the resource record.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -973,10 +977,10 @@ public class UpdateGatewayAuthRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether case sensitivity is enabled for the path. This parameter is used when creating custom authentication. Other authentication types enable case sensitivity by default. Valid values:</p>
+             * <p>Specifies whether the path is case-sensitive. This parameter is used when creating custom authentication. For other authentication types, case sensitivity is enabled by default. Valid values:</p>
              * <ul>
-             * <li>true: case sensitivity is enabled.</li>
-             * <li>false: case sensitivity is disabled.</li>
+             * <li>true: case-sensitive.</li>
+             * <li>false: case-insensitive.</li>
              * </ul>
              */
             public Builder ignoreCase(Boolean ignoreCase) {
@@ -985,7 +989,7 @@ public class UpdateGatewayAuthRequest extends Request {
             }
 
             /**
-             * <p>The matching type for the request path. Valid values:</p>
+             * <p>The matching type of the request path. Valid values:</p>
              * <ul>
              * <li>EQUAL: exact match.</li>
              * <li>PRE: prefix match.</li>
@@ -1175,7 +1179,7 @@ public class UpdateGatewayAuthRequest extends Request {
             } 
 
             /**
-             * <p>The allowed request header names.</p>
+             * <p>The names of the allowed request headers.</p>
              */
             public Builder allowRequestHeaders(java.util.List<String> allowRequestHeaders) {
                 this.allowRequestHeaders = allowRequestHeaders;
@@ -1183,7 +1187,7 @@ public class UpdateGatewayAuthRequest extends Request {
             }
 
             /**
-             * <p>The allowed response header names.</p>
+             * <p>The names of the allowed response headers.</p>
              */
             public Builder allowUpstreamHeaders(java.util.List<String> allowUpstreamHeaders) {
                 this.allowUpstreamHeaders = allowUpstreamHeaders;
@@ -1191,7 +1195,7 @@ public class UpdateGatewayAuthRequest extends Request {
             }
 
             /**
-             * <p>The maximum number of bytes for the body.</p>
+             * <p>The maximum number of bytes for the request body.</p>
              * 
              * <strong>example:</strong>
              * <p>4000000</p>
@@ -1204,8 +1208,8 @@ public class UpdateGatewayAuthRequest extends Request {
             /**
              * <p>The custom authentication mode. Valid values:</p>
              * <ul>
-             * <li>true: strict mode. When the authentication service is unavailable (connection establishment fails or a 5xx response is returned), the gateway rejects client requests.</li>
-             * <li>false: loose mode. When the authentication service is unavailable (connection establishment fails or a 5xx response is returned), the gateway allows client requests.</li>
+             * <li>true: strict mode. If the authentication service is unavailable (for example, the connection fails or a 5xx error is returned), the gateway rejects the client request.</li>
+             * <li>false: loose mode. If the authentication service is unavailable (for example, the connection fails or a 5xx error is returned), the gateway allows the client request.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1217,7 +1221,7 @@ public class UpdateGatewayAuthRequest extends Request {
             }
 
             /**
-             * <p>The path of the authentication API provided by the authentication service. The API path must use prefix matching.</p>
+             * <p>The path of the authentication API provided by the authentication service. The API path must be prefix-matched.</p>
              * 
              * <strong>example:</strong>
              * <p>/auth</p>
@@ -1228,7 +1232,7 @@ public class UpdateGatewayAuthRequest extends Request {
             }
 
             /**
-             * <p>The authentication service ID.</p>
+             * <p>The ID of the authentication service.</p>
              * 
              * <strong>example:</strong>
              * <p>37396</p>
@@ -1250,7 +1254,7 @@ public class UpdateGatewayAuthRequest extends Request {
             }
 
             /**
-             * <p>The header in which the token is located in the request message. Common values include Authorization and Cookie.</p>
+             * <p>The header in the request message that contains the token. Common headers include Authorization and Cookie.</p>
              * 
              * <strong>example:</strong>
              * <p>Authorization</p>
@@ -1261,7 +1265,7 @@ public class UpdateGatewayAuthRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to re-match routes after authentication is complete.</p>
+             * <p>Specifies whether to rematch the route after authentication is completed.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1272,7 +1276,7 @@ public class UpdateGatewayAuthRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to allow carrying the body.</p>
+             * <p>Specifies whether to allow the request body.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>

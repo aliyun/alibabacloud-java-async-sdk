@@ -145,7 +145,7 @@ public class QueryAllSwimmingLaneGroupResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The code is used only to synchronize with success.</p>
+         * <p>The code, which is used only to synchronize with the success status.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -156,10 +156,7 @@ public class QueryAllSwimmingLaneGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data returned.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>[{id:100,name:&quot;test&quot;}]</p>
+         * <p>The data overview.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -167,7 +164,7 @@ public class QueryAllSwimmingLaneGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The dynamic part in the error message.</p>
+         * <p>The placeholder in the dynamic error message.</p>
          * 
          * <strong>example:</strong>
          * <p>The specified parameter is invalid.</p>
@@ -200,16 +197,14 @@ public class QueryAllSwimmingLaneGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message that is returned for the request.</p>
+         * <p>The returned message.</p>
          * <ul>
-         * <li><p>If the request is successful, a success message is returned.</p>
-         * </li>
-         * <li><p>If the request fails, an error message is returned.</p>
-         * </li>
+         * <li>If the request is successful, a success message is returned.</li>
+         * <li>If the request fails, an error message is returned.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>The request is processed successfully.</p>
+         * <p>The request is processed successfully</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -228,12 +223,10 @@ public class QueryAllSwimmingLaneGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><p><code>true</code>: The request was successful.</p>
-         * </li>
-         * <li><p><code>false</code>: The request failed.</p>
-         * </li>
+         * <li>true: The request is successful.</li>
+         * <li>false: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -446,7 +439,7 @@ public class QueryAllSwimmingLaneGroupResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The application IDs.</p>
+             * <p>The list of application IDs.</p>
              * 
              * <strong>example:</strong>
              * <p>abcde@abcde,abcde@abcde</p>
@@ -457,11 +450,11 @@ public class QueryAllSwimmingLaneGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The routing mode for end-to-end canary release:</p>
+             * <p>The end-to-end canary release mode. Valid values:</p>
              * <ul>
-             * <li><p>0: routing based on request content</p>
+             * <li><p>0: Route by request content.</p>
              * </li>
-             * <li><p>1: routing based on percentages</p>
+             * <li><p>1: Route by proportion.</p>
              * </li>
              * </ul>
              * 
@@ -474,7 +467,7 @@ public class QueryAllSwimmingLaneGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the ingress application and the ID of the ingress application.</p>
+             * <p>The type and ID of the entry application.</p>
              * 
              * <strong>example:</strong>
              * <p>mse:abcde@abcde</p>
@@ -485,7 +478,7 @@ public class QueryAllSwimmingLaneGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the lane group.</p>
+             * <p>The ID of the swimlane group.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
@@ -496,7 +489,7 @@ public class QueryAllSwimmingLaneGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The side at which canary release for messaging is enabled.</p>
+             * <p>The side where message canary release is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>Client</p>
@@ -507,7 +500,7 @@ public class QueryAllSwimmingLaneGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether canary release for messaging is enabled.</p>
+             * <p>Specifies whether message canary release is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -518,7 +511,7 @@ public class QueryAllSwimmingLaneGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of a lane group.</p>
+             * <p>The name of the swimlane group.</p>
              * 
              * <strong>example:</strong>
              * <p>swimmingGroup</p>
@@ -529,7 +522,7 @@ public class QueryAllSwimmingLaneGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The MSE namespace to which the lane belongs.</p>
+             * <p>The MSE namespace to which the swimlane belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>default</p>
@@ -540,7 +533,7 @@ public class QueryAllSwimmingLaneGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is deprecated</p>
+             * <p><strong>[Deprecated]</strong></p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;/a&quot;]</p>
@@ -551,7 +544,7 @@ public class QueryAllSwimmingLaneGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether to record the request details (metrics of end-to-end canary release).</p>
+             * <p>Specifies whether to record request details for end-to-end canary release observability.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -562,7 +555,7 @@ public class QueryAllSwimmingLaneGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID.</p>
+             * <p>The region.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -573,7 +566,7 @@ public class QueryAllSwimmingLaneGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The canary version. Valid values: 0 and 2. Recommended value: 2.</p>
+             * <p>The end-to-end canary release version. Valid values: 0 and 2 (recommended).</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -584,7 +577,7 @@ public class QueryAllSwimmingLaneGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user to which the lane belongs.</p>
+             * <p>The ID of the user to which the swimlane belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>12345</p>

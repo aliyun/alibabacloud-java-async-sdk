@@ -278,7 +278,7 @@ public class UpdateMigrationTaskRequest extends Request {
          * <p>The name of the source instance.</p>
          * 
          * <strong>example:</strong>
-         * <p>Source cluster</p>
+         * <p>来源集群</p>
          */
         public Builder originInstanceName(String originInstanceName) {
             this.putQueryParameter("OriginInstanceName", originInstanceName);
@@ -302,7 +302,7 @@ public class UpdateMigrationTaskRequest extends Request {
          * <p>The description of the task.</p>
          * 
          * <strong>example:</strong>
-         * <p>This is a description.</p>
+         * <p>这是一段描述</p>
          */
         public Builder projectDesc(String projectDesc) {
             this.putQueryParameter("ProjectDesc", projectDesc);
@@ -338,7 +338,7 @@ public class UpdateMigrationTaskRequest extends Request {
          * <p>The name of the destination instance.</p>
          * 
          * <strong>example:</strong>
-         * <p>Target cluster</p>
+         * <p>目标集群</p>
          */
         public Builder targetClusterName(String targetClusterName) {
             this.putQueryParameter("TargetClusterName", targetClusterName);

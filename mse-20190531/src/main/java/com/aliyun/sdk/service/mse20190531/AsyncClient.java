@@ -262,6 +262,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateNacosServiceResponse> createNacosService(CreateNacosServiceRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Creates a skill draft in the specified Nacos instance and namespace. You can create the draft based on an existing version. Returns the draft version number.</p>
+     * 
+     * @param request the request parameters of CreateNacosSkillDraft  CreateNacosSkillDraftRequest
+     * @return CreateNacosSkillDraftResponse
+     */
+    CompletableFuture<CreateNacosSkillDraftResponse> createNacosSkillDraft(CreateNacosSkillDraftRequest request);
+
+    /**
      * @param request the request parameters of CreateNamespace  CreateNamespaceRequest
      * @return CreateNamespaceResponse
      */
@@ -457,6 +466,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteNacosInstanceResponse> deleteNacosInstance(DeleteNacosInstanceRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>删除 Nacos MCP Server。</p>
+     * <h2>前提条件</h2>
+     * <p>所依赖的 Nacos 集群须已初始化完成：通过 QueryClusterDetail 确认 InitStatus=INIT_SUCCESS；若为 INIT_ING 可调用 RetryCluster 加速，并轮询 QueryClusterDetail 直至 INIT_SUCCESS。集群未就绪时本接口返回 500 InternalError。</p>
+     * 
      * @param request the request parameters of DeleteNacosMcpServer  DeleteNacosMcpServerRequest
      * @return DeleteNacosMcpServerResponse
      */
@@ -474,12 +488,26 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteNacosServiceResponse> deleteNacosService(DeleteNacosServiceRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Deletes a specified skill in the target Nacos instance and namespace.</p>
+     * 
+     * @param request the request parameters of DeleteNacosSkill  DeleteNacosSkillRequest
+     * @return DeleteNacosSkillResponse
+     */
+    CompletableFuture<DeleteNacosSkillResponse> deleteNacosSkill(DeleteNacosSkillRequest request);
+
+    /**
      * @param request the request parameters of DeleteNamespace  DeleteNamespaceRequest
      * @return DeleteNamespaceResponse
      */
     CompletableFuture<DeleteNamespaceResponse> deleteNamespace(DeleteNamespaceRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>删除网关插件配置。</p>
+     * <h2>适用范围</h2>
+     * <p>仅适用于 mse_pro / mse_premium 传统网关；Serverless 网关（mse_serverless）不支持插件配置操作，调用会返回 IllegalRequest。</p>
+     * 
      * @param request the request parameters of DeletePluginConfig  DeletePluginConfigRequest
      * @return DeletePluginConfigResponse
      */
@@ -510,18 +538,32 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteSwimmingLaneGroupResponse> deleteSwimmingLaneGroup(DeleteSwimmingLaneGroupRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>删除热点参数防护规则（HTTP 请求）。</p>
+     * <h2>前提条件</h2>
+     * <p>调用前需先在 MSE 控制台开通 Sentinel 流量防护服务；未开通时接口返回 IllegalRequest（message 含内部术语）。</p>
+     * 
      * @param request the request parameters of DeleteWebFlowRules  DeleteWebFlowRulesRequest
      * @return DeleteWebFlowRulesResponse
      */
     CompletableFuture<DeleteWebFlowRulesResponse> deleteWebFlowRules(DeleteWebFlowRulesRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>释放 ZooKeeper 数据节点。</p>
+     * <h2>前提条件</h2>
+     * <p>调用前须先通过 CreateCluster 创建 ZooKeeper 类型集群（ClusterType=ZooKeeper），并等待集群 InitStatus 变为 INIT_SUCCESS；Nacos-Ans / Eureka 类型集群不支持该操作。</p>
+     * 
      * @param request the request parameters of DeleteZnode  DeleteZnodeRequest
      * @return DeleteZnodeResponse
      */
     CompletableFuture<DeleteZnodeResponse> deleteZnode(DeleteZnodeRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>开启或关闭 HTTP/2。
+     * <strong>响应说明</strong>：本接口在 HTTP 传输层固定返回状态码 400，不反映业务结果。请解析响应体判断：<code>Success=true</code> 表示请求成功，<code>Data=true</code> 表示已开启 HTTP/2（<code>Data=false</code> 表示已关闭）。不要依赖 HTTP 状态码。</p>
+     * 
      * @param request the request parameters of EnableHttp2  EnableHttp2Request
      * @return EnableHttp2Response
      */
@@ -561,6 +603,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return FetchLosslessRuleListResponse
      */
     CompletableFuture<FetchLosslessRuleListResponse> fetchLosslessRuleList(FetchLosslessRuleListRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Forcibly publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to control whether to update the latest label.</p>
+     * 
+     * @param request the request parameters of ForcePublishNacosSkillVersion  ForcePublishNacosSkillVersionRequest
+     * @return ForcePublishNacosSkillVersionResponse
+     */
+    CompletableFuture<ForcePublishNacosSkillVersionResponse> forcePublishNacosSkillVersion(ForcePublishNacosSkillVersionRequest request);
 
     /**
      * @param request the request parameters of GatewayBlackWhiteList  GatewayBlackWhiteListRequest
@@ -620,6 +671,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetGatewayAuthDetailResponse> getGatewayAuthDetail(GetGatewayAuthDetailRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>获取网关配置。
+     * <strong>响应说明</strong>：本接口在业务成功时 HTTP 传输层可能返回 400 而不是 200，请以响应体 <code>Success</code> 字段和 <code>ErrorCode</code>（成功为 <code>Success</code>）判断请求结果，不要仅依赖 HTTP 状态码。</p>
+     * 
      * @param request the request parameters of GetGatewayConfig  GetGatewayConfigRequest
      * @return GetGatewayConfigResponse
      */
@@ -732,6 +787,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetNacosMcpServerResponse
      */
     CompletableFuture<GetNacosMcpServerResponse> getNacosMcpServer(GetNacosMcpServerRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Queries skill information in a specified Nacos instance and namespace, including version summaries, tags, and enabled status.</p>
+     * 
+     * @param request the request parameters of GetNacosSkillDetail  GetNacosSkillDetailRequest
+     * @return GetNacosSkillDetailResponse
+     */
+    CompletableFuture<GetNacosSkillDetailResponse> getNacosSkillDetail(GetNacosSkillDetailRequest request);
 
     /**
      * <b>description</b> :
@@ -933,6 +997,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListEngineNamespacesResponse> listEngineNamespaces(ListEngineNamespacesRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>查询 Eureka 实例列表。</p>
+     * <h2>前提条件</h2>
+     * <p>需已存在 Eureka 类型的 MSE 集群；注意 Eureka 引擎已停止新建支持，新集群请使用 Nacos-Ans 或 ZooKeeper。</p>
+     * 
      * @param request the request parameters of ListEurekaInstances  ListEurekaInstancesRequest
      * @return ListEurekaInstancesResponse
      */
@@ -1041,6 +1110,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListInstanceCountResponse> listInstanceCount(ListInstanceCountRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>查询隔离规则列表。</p>
+     * <h2>前提条件</h2>
+     * <p>调用前需先在 MSE 控制台开通流量防护（Sentinel）服务，未开通时 API 返回 IllegalRequest。</p>
+     * 
      * @param request the request parameters of ListIsolationRules  ListIsolationRulesRequest
      * @return ListIsolationRulesResponse
      */
@@ -1077,7 +1151,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>The current OpenAPI is not the Nacos SDK API. For information about the Nacos SDK API, refer to the <a href="https://nacos.io/zh-cn/docs/sdk.html">official documentation</a>.</p>
+     * <p>The current OpenAPI is not the Nacos-SDK API. For information about the Nacos-SDK API, see the <a href="https://nacos.io/zh-cn/docs/sdk.html">official documentation</a>.</p>
      * </blockquote>
      * 
      * @param request the request parameters of ListNacosConfigs  ListNacosConfigsRequest
@@ -1097,10 +1171,24 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListNacosHistoryConfigsResponse> listNacosHistoryConfigs(ListNacosHistoryConfigsRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>查询 Nacos MCP Server 列表。</p>
+     * <h2>前提条件</h2>
+     * <p>该功能依赖 Nacos 3.x 后端，当前 MSE 托管实例（Nacos 2.x 系列）暂不支持，调用会返回 InternalError。</p>
+     * 
      * @param request the request parameters of ListNacosMcpServers  ListNacosMcpServersRequest
      * @return ListNacosMcpServersResponse
      */
     CompletableFuture<ListNacosMcpServersResponse> listNacosMcpServers(ListNacosMcpServersRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Queries a list of skills in a specified Nacos instance and namespace, with support for filtering by name, owner, and visibility, as well as pagination.</p>
+     * 
+     * @param request the request parameters of ListNacosSkills  ListNacosSkillsRequest
+     * @return ListNacosSkillsResponse
+     */
+    CompletableFuture<ListNacosSkillsResponse> listNacosSkills(ListNacosSkillsRequest request);
 
     /**
      * @param request the request parameters of ListNamespaces  ListNamespacesRequest
@@ -1133,6 +1221,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListSecurityGroupRuleResponse> listSecurityGroupRule(ListSecurityGroupRuleRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>查询流量防护行为列表。</p>
+     * <h2>前提条件</h2>
+     * <p>调用前需已在账户级开通 AHAS Sentinel（流量防护）服务（可通过 AHAS 控制台或 OpenAhasCommercial/OnAhas 等接口开通）；未开通时返回 IllegalRequest，可通过 QueryAhasUserStatus 查询开通状态。</p>
+     * 
      * @param request the request parameters of ListSentinelBlockFallbackDefinitions  ListSentinelBlockFallbackDefinitionsRequest
      * @return ListSentinelBlockFallbackDefinitionsResponse
      */
@@ -1151,6 +1244,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListTagResourcesResponse> listTagResources(ListTagResourcesRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>查询热点参数防护规则（HTTP 请求）。</p>
+     * <h2>前提条件</h2>
+     * <p>调用前须先激活 AHAS Sentinel（流量防护）服务：可在 MSE/AHAS 控制台开通或调用 OnAhas 接口；可通过 QueryAhasUserStatus 验证激活状态；未激活时返回 IllegalRequest。</p>
+     * 
      * @param request the request parameters of ListWebFlowRules  ListWebFlowRulesRequest
      * @return ListWebFlowRulesResponse
      */
@@ -1175,6 +1273,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListZooKeeperSaslUserResponse> listZooKeeperSaslUser(ListZooKeeperSaslUserRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>修改接入 MSE 治理中心的 Kubernetes 集群。</p>
+     * <h2>前提条件</h2>
+     * <p>目标集群须已通过 CreateGovernanceKubernetesCluster 注册到 MSE 治理中心，否则调用返回 InvalidParameter。</p>
+     * 
      * @param request the request parameters of ModifyGovernanceKubernetesCluster  ModifyGovernanceKubernetesClusterRequest
      * @return ModifyGovernanceKubernetesClusterResponse
      */
@@ -1193,6 +1296,24 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<OfflineGatewayRouteResponse> offlineGatewayRoute(OfflineGatewayRouteRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Disables an entire skill or takes a specified version offline in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.</p>
+     * 
+     * @param request the request parameters of OfflineNacosSkill  OfflineNacosSkillRequest
+     * @return OfflineNacosSkillResponse
+     */
+    CompletableFuture<OfflineNacosSkillResponse> offlineNacosSkill(OfflineNacosSkillRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Enables an entire skill or publishes a specified version in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.</p>
+     * 
+     * @param request the request parameters of OnlineNacosSkill  OnlineNacosSkillRequest
+     * @return OnlineNacosSkillResponse
+     */
+    CompletableFuture<OnlineNacosSkillResponse> onlineNacosSkill(OnlineNacosSkillRequest request);
+
+    /**
      * @param request the request parameters of OrderClusterHealthCheckRiskNotice  OrderClusterHealthCheckRiskNoticeRequest
      * @return OrderClusterHealthCheckRiskNoticeResponse
      */
@@ -1203,6 +1324,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return PreserveHeaderFormatResponse
      */
     CompletableFuture<PreserveHeaderFormatResponse> preserveHeaderFormat(PreserveHeaderFormatRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to specify whether to update the latest label.</p>
+     * 
+     * @param request the request parameters of PublishNacosSkillVersion  PublishNacosSkillVersionRequest
+     * @return PublishNacosSkillVersionResponse
+     */
+    CompletableFuture<PublishNacosSkillVersionResponse> publishNacosSkillVersion(PublishNacosSkillVersionRequest request);
 
     /**
      * @param request the request parameters of PullServices  PullServicesRequest
@@ -1295,6 +1425,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<QueryMonitorResponse> queryMonitor(QueryMonitorRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>查询 Nacos 灰度配置。</p>
+     * <h2>前提条件</h2>
+     * <p>InstanceId 必须指向处于运行中（InitStatus=Running/INIT_SUCCESS）且未过期（VersionLifecycle 非 EXPIRED）的 Nacos 实例，否则查询灰度配置会失败。</p>
+     * 
      * @param request the request parameters of QueryNacosGrayConfig  QueryNacosGrayConfigRequest
      * @return QueryNacosGrayConfigResponse
      */
@@ -1325,6 +1460,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<QueryZnodeDetailResponse> queryZnodeDetail(QueryZnodeDetailRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Restores a specified skill version in the destination Nacos instance and namespace to an editable draft for further modification.</p>
+     * 
+     * @param request the request parameters of RedraftNacosSkillVersion  RedraftNacosSkillVersionRequest
+     * @return RedraftNacosSkillVersionResponse
+     */
+    CompletableFuture<RedraftNacosSkillVersionResponse> redraftNacosSkillVersion(RedraftNacosSkillVersionRequest request);
+
+    /**
      * @param request the request parameters of RemoveApplication  RemoveApplicationRequest
      * @return RemoveApplicationResponse
      */
@@ -1343,6 +1487,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<RemoveZooKeeperSaslUserResponse> removeZooKeeperSaslUser(RemoveZooKeeperSaslUserRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>重启注册配置中心集群。
+     * <strong>响应说明</strong>：MSE 产品接口（含本接口）在 HTTP 传输层统一返回 400，请以响应体 <code>Success</code> 和 <code>ErrorCode</code>（成功为 <code>Success</code>）判断请求是否成功，不要依赖 HTTP 状态码。</p>
+     * 
      * @param request the request parameters of RestartCluster  RestartClusterRequest
      * @return RestartClusterResponse
      */
@@ -1359,6 +1507,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return SelectGatewaySlbResponse
      */
     CompletableFuture<SelectGatewaySlbResponse> selectGatewaySlb(SelectGatewaySlbRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Submits a draft version of a skill in a specified Nacos instance and namespace for review.</p>
+     * 
+     * @param request the request parameters of SubmitNacosSkillVersion  SubmitNacosSkillVersionRequest
+     * @return SubmitNacosSkillVersionResponse
+     */
+    CompletableFuture<SubmitNacosSkillVersionResponse> submitNacosSkillVersion(SubmitNacosSkillVersionRequest request);
 
     /**
      * @param request the request parameters of TagResources  TagResourcesRequest
@@ -1385,6 +1542,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateAuthPolicyResponse> updateAuthPolicy(UpdateAuthPolicyRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>更新网关黑白名单。
+     * <strong>注意：全量替换语义</strong>。每次调用必须重新提交所有核心字段（ResourceType、Type、Content、Status 等），不支持仅传需变更字段的部分更新；未提交的字段会被覆盖。</p>
+     * 
      * @param request the request parameters of UpdateBlackWhiteList  UpdateBlackWhiteListRequest
      * @return UpdateBlackWhiteListResponse
      */
@@ -1412,6 +1573,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateClusterSpecResponse> updateClusterSpec(UpdateClusterSpecRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>更新 Nacos 配置。
+     * <strong>异步生效说明</strong>：配置变更异步应用，引擎应用变更期间不接受新的配置变更请求（会返回 InvalidParameter/400，提示 Engine 正在变更）。建议调用后轮询 QueryConfig（关注 RestartFlag 等状态字段）确认引擎就绪后再发起下一次变更。</p>
+     * 
      * @param request the request parameters of UpdateConfig  UpdateConfigRequest
      * @return UpdateConfigResponse
      */
@@ -1424,6 +1589,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateEngineNamespaceResponse> updateEngineNamespace(UpdateEngineNamespaceRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>更新流控规则。</p>
+     * <h2>前提条件</h2>
+     * <p>需先开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest；可通过 QueryAhasUserStatus 查询开通状态（CreateFlowRule、ListFlowRules、DeleteFlowRules 同样适用）。</p>
+     * 
      * @param request the request parameters of UpdateFlowRule  UpdateFlowRuleRequest
      * @return UpdateFlowRuleResponse
      */
@@ -1589,6 +1759,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateImageResponse> updateImage(UpdateImageRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>更新隔离规则。</p>
+     * <h2>前提条件</h2>
+     * <p>调用前需先在 MSE 控制台开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest(400)。</p>
+     * 
      * @param request the request parameters of UpdateIsolationRule  UpdateIsolationRuleRequest
      * @return UpdateIsolationRuleResponse
      */
@@ -1658,12 +1833,53 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateNacosServiceResponse> updateNacosService(UpdateNacosServiceRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Updates the business tags of a specified skill in the destination Nacos instance and namespace. The tags are passed as a JSON array string.</p>
+     * 
+     * @param request the request parameters of UpdateNacosSkillBizTags  UpdateNacosSkillBizTagsRequest
+     * @return UpdateNacosSkillBizTagsResponse
+     */
+    CompletableFuture<UpdateNacosSkillBizTagsResponse> updateNacosSkillBizTags(UpdateNacosSkillBizTagsRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Updates the draft card information of a specified skill in the target Nacos instance and namespace. You can also specify a commit message.</p>
+     * 
+     * @param request the request parameters of UpdateNacosSkillDraft  UpdateNacosSkillDraftRequest
+     * @return UpdateNacosSkillDraftResponse
+     */
+    CompletableFuture<UpdateNacosSkillDraftResponse> updateNacosSkillDraft(UpdateNacosSkillDraftRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Updates the version label mapping of a specified Skill in the destination Nacos instance and namespace. The mapping is passed as a JSON string.</p>
+     * 
+     * @param request the request parameters of UpdateNacosSkillLabels  UpdateNacosSkillLabelsRequest
+     * @return UpdateNacosSkillLabelsResponse
+     */
+    CompletableFuture<UpdateNacosSkillLabelsResponse> updateNacosSkillLabels(UpdateNacosSkillLabelsRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Updates the visibility scope of a specified skill in the destination Nacos instance and namespace.</p>
+     * 
+     * @param request the request parameters of UpdateNacosSkillScope  UpdateNacosSkillScopeRequest
+     * @return UpdateNacosSkillScopeResponse
+     */
+    CompletableFuture<UpdateNacosSkillScopeResponse> updateNacosSkillScope(UpdateNacosSkillScopeRequest request);
+
+    /**
      * @param request the request parameters of UpdatePluginConfig  UpdatePluginConfigRequest
      * @return UpdatePluginConfigResponse
      */
     CompletableFuture<UpdatePluginConfigResponse> updatePluginConfig(UpdatePluginConfigRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>更新域名证书。</p>
+     * <h2>前提条件</h2>
+     * <p>目标域名必须已通过 AddGatewayDomain 以 HTTPS 协议创建并绑定初始证书（Protocol=HTTPS 且配置 CertIdentifier）；DomainId 即该域名 ID。</p>
+     * 
      * @param request the request parameters of UpdateSSLCert  UpdateSSLCertRequest
      * @return UpdateSSLCertResponse
      */
@@ -1698,5 +1914,14 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpgradeClusterResponse
      */
     CompletableFuture<UpgradeClusterResponse> upgradeCluster(UpgradeClusterRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Reads a skill ZIP file from a specified OSS object and uploads it to the destination Nacos instance and namespace, and returns the name of the uploaded skill.</p>
+     * 
+     * @param request the request parameters of UploadNacosSkillViaOss  UploadNacosSkillViaOssRequest
+     * @return UploadNacosSkillViaOssResponse
+     */
+    CompletableFuture<UploadNacosSkillViaOssResponse> uploadNacosSkillViaOss(UploadNacosSkillViaOssRequest request);
 
 }

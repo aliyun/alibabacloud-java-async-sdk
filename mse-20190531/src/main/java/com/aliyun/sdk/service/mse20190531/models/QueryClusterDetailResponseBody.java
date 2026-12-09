@@ -1293,6 +1293,9 @@ public class QueryClusterDetailResponseBody extends TeaModel {
 
             /**
              * <p>The tags bound to the instance.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;env&quot;:&quot;test&quot;}</p>
              */
             public Builder tags(java.util.Map<String, ?> tags) {
                 this.tags = tags;

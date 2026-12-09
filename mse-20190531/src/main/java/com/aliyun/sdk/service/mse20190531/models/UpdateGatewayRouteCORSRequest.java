@@ -365,9 +365,7 @@ public class UpdateGatewayRouteCORSRequest extends Request {
              * <p>The response headers allowed.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>ioecr</p>
              */
             public Builder exposeHeaders(String exposeHeaders) {
                 this.exposeHeaders = exposeHeaders;

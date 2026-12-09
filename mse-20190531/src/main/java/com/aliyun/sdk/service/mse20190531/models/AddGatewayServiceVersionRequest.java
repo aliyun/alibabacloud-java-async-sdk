@@ -144,7 +144,7 @@ public class AddGatewayServiceVersionRequest extends Request {
          * <p>The service version.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;name\&quot;:\&quot;v1\&quot;,\&quot;labels\&quot;:[{\&quot;key\&quot;:\&quot;version\&quot;,\&quot;value\&quot;:\&quot;v1\&quot;}]}</p>
+         * <p>{&quot;name&quot;:&quot;v1&quot;,&quot;labels&quot;:[{&quot;key&quot;:&quot;version&quot;,&quot;value&quot;:&quot;v1&quot;}]}</p>
          */
         public Builder serviceVersion(String serviceVersion) {
             this.putQueryParameter("ServiceVersion", serviceVersion);
