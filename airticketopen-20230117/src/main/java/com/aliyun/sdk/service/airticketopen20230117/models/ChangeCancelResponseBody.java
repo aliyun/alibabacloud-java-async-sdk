@@ -132,7 +132,10 @@ public class ChangeCancelResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -151,7 +154,7 @@ public class ChangeCancelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Business error code</p>
+         * <p>The business error code.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -173,7 +176,7 @@ public class ChangeCancelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Error message</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -184,7 +187,7 @@ public class ChangeCancelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>If the HTTP request is successful, the status value is 200.</p>
+         * <p>The HTTP status code. A value of 200 indicates that the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>

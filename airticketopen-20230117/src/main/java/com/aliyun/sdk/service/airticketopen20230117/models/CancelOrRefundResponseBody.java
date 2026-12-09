@@ -119,7 +119,7 @@ public class CancelOrRefundResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The business data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -127,7 +127,10 @@ public class CancelOrRefundResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorCode.
+         * <p>The error code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CreateOrderFailed</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -135,7 +138,10 @@ public class CancelOrRefundResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorMsg.
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Failed to create the order</p>
          */
         public Builder errorMsg(String errorMsg) {
             this.errorMsg = errorMsg;
@@ -143,7 +149,10 @@ public class CancelOrRefundResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>260E4F99-983D-1919-834C-5C42E98E5B2B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -151,7 +160,10 @@ public class CancelOrRefundResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -159,7 +171,10 @@ public class CancelOrRefundResponseBody extends TeaModel {
         }
 
         /**
-         * TracerId.
+         * <p>TraceId</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TraceId</p>
          */
         public Builder tracerId(String tracerId) {
             this.tracerId = tracerId;
@@ -238,7 +253,10 @@ public class CancelOrRefundResponseBody extends TeaModel {
             } 
 
             /**
-             * Amount.
+             * <p>The amount in the smallest currency unit.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10000</p>
              */
             public Builder amount(String amount) {
                 this.amount = amount;
@@ -246,7 +264,10 @@ public class CancelOrRefundResponseBody extends TeaModel {
             }
 
             /**
-             * Currency.
+             * <p>The currency code in ISO 4217 format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>USD</p>
              */
             public Builder currency(String currency) {
                 this.currency = currency;
@@ -254,7 +275,10 @@ public class CancelOrRefundResponseBody extends TeaModel {
             }
 
             /**
-             * TracerId.
+             * <p>TraceId</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TraceId</p>
              */
             public Builder tracerId(String tracerId) {
                 this.tracerId = tracerId;
@@ -334,7 +358,10 @@ public class CancelOrRefundResponseBody extends TeaModel {
             } 
 
             /**
-             * Amount.
+             * <p>The amount in the smallest currency unit.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10000</p>
              */
             public Builder amount(String amount) {
                 this.amount = amount;
@@ -342,7 +369,10 @@ public class CancelOrRefundResponseBody extends TeaModel {
             }
 
             /**
-             * Currency.
+             * <p>The currency code in ISO 4217 format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>USD</p>
              */
             public Builder currency(String currency) {
                 this.currency = currency;
@@ -350,7 +380,10 @@ public class CancelOrRefundResponseBody extends TeaModel {
             }
 
             /**
-             * TracerId.
+             * <p>TraceId</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TraceId</p>
              */
             public Builder tracerId(String tracerId) {
                 this.tracerId = tracerId;
@@ -443,7 +476,10 @@ public class CancelOrRefundResponseBody extends TeaModel {
             } 
 
             /**
-             * RefundOrderId.
+             * <p>The after-sales refund order number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>RF202606290001</p>
              */
             public Builder refundOrderId(String refundOrderId) {
                 this.refundOrderId = refundOrderId;
@@ -451,7 +487,7 @@ public class CancelOrRefundResponseBody extends TeaModel {
             }
 
             /**
-             * TotalPenaltyAmount.
+             * <p>The total penalty amount.</p>
              */
             public Builder totalPenaltyAmount(TotalPenaltyAmount totalPenaltyAmount) {
                 this.totalPenaltyAmount = totalPenaltyAmount;
@@ -459,7 +495,7 @@ public class CancelOrRefundResponseBody extends TeaModel {
             }
 
             /**
-             * TotalRefundAmount.
+             * <p>The total refund amount.</p>
              */
             public Builder totalRefundAmount(TotalRefundAmount totalRefundAmount) {
                 this.totalRefundAmount = totalRefundAmount;
@@ -467,7 +503,10 @@ public class CancelOrRefundResponseBody extends TeaModel {
             }
 
             /**
-             * TracerId.
+             * <p>TraceId</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TraceId</p>
              */
             public Builder tracerId(String tracerId) {
                 this.tracerId = tracerId;

@@ -177,6 +177,7 @@ public class QueryCalendarAvailabilityRequest extends Request {
         } 
 
         /**
+         * <p>The distributor account ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -189,6 +190,7 @@ public class QueryCalendarAvailabilityRequest extends Request {
         }
 
         /**
+         * <p>The number of adults.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -201,6 +203,7 @@ public class QueryCalendarAvailabilityRequest extends Request {
         }
 
         /**
+         * <p>The end check-in date for the query (yyyy-MM-dd).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -213,6 +216,7 @@ public class QueryCalendarAvailabilityRequest extends Request {
         }
 
         /**
+         * <p>The start check-in date for the query (yyyy-MM-dd).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -225,7 +229,10 @@ public class QueryCalendarAvailabilityRequest extends Request {
         }
 
         /**
-         * ChildCount.
+         * <p>The number of children.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder childCount(Integer childCount) {
             this.putBodyParameter("ChildCount", childCount);
@@ -234,7 +241,10 @@ public class QueryCalendarAvailabilityRequest extends Request {
         }
 
         /**
-         * ChildrenAges.
+         * <p>The ages of the children.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[]</p>
          */
         public Builder childrenAges(java.util.List<Integer> childrenAges) {
             String childrenAgesShrink = shrink(childrenAges, "ChildrenAges", "json");
@@ -244,6 +254,7 @@ public class QueryCalendarAvailabilityRequest extends Request {
         }
 
         /**
+         * <p>The number of rooms.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -256,6 +267,7 @@ public class QueryCalendarAvailabilityRequest extends Request {
         }
 
         /**
+         * <p>The standard hotel IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -269,7 +281,10 @@ public class QueryCalendarAvailabilityRequest extends Request {
         }
 
         /**
-         * TracerId.
+         * <p>TraceId</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TraceId</p>
          */
         public Builder tracerId(String tracerId) {
             this.putBodyParameter("TracerId", tracerId);

@@ -148,6 +148,7 @@ public class CreateAndPayRequest extends Request {
         } 
 
         /**
+         * <p>The reseller account ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -160,6 +161,7 @@ public class CreateAndPayRequest extends Request {
         }
 
         /**
+         * <p>The contact information.</p>
          * <p>This parameter is required.</p>
          */
         public Builder contact(Contact contact) {
@@ -170,7 +172,10 @@ public class CreateAndPayRequest extends Request {
         }
 
         /**
-         * ExternalOrderNo.
+         * <p>The external order number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>EXT_ORDER_001</p>
          */
         public Builder externalOrderNo(String externalOrderNo) {
             this.putBodyParameter("ExternalOrderNo", externalOrderNo);
@@ -179,6 +184,7 @@ public class CreateAndPayRequest extends Request {
         }
 
         /**
+         * <p>The guests, grouped by room.</p>
          * <p>This parameter is required.</p>
          */
         public Builder guests(java.util.List<java.util.List<Guests>> guests) {
@@ -189,6 +195,7 @@ public class CreateAndPayRequest extends Request {
         }
 
         /**
+         * <p>The offer ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -201,6 +208,7 @@ public class CreateAndPayRequest extends Request {
         }
 
         /**
+         * <p>The number of rooms.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -213,7 +221,10 @@ public class CreateAndPayRequest extends Request {
         }
 
         /**
-         * TracerId.
+         * <p>TracerId</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TracerId</p>
          */
         public Builder tracerId(String tracerId) {
             this.putBodyParameter("TracerId", tracerId);
@@ -320,7 +331,10 @@ public class CreateAndPayRequest extends Request {
             } 
 
             /**
-             * Email.
+             * <p>The mailbox of the contact.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="mailto:john@example.com">john@example.com</a></p>
              */
             public Builder email(String email) {
                 this.email = email;
@@ -328,7 +342,10 @@ public class CreateAndPayRequest extends Request {
             }
 
             /**
-             * FirstName.
+             * <p>The first name of the contact.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>John</p>
              */
             public Builder firstName(String firstName) {
                 this.firstName = firstName;
@@ -336,7 +353,10 @@ public class CreateAndPayRequest extends Request {
             }
 
             /**
-             * LastName.
+             * <p>The last name of the contact.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Doe</p>
              */
             public Builder lastName(String lastName) {
                 this.lastName = lastName;
@@ -344,7 +364,10 @@ public class CreateAndPayRequest extends Request {
             }
 
             /**
-             * Phone.
+             * <p>The phone number of the contact.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>+86-13800138000</p>
              */
             public Builder phone(String phone) {
                 this.phone = phone;
@@ -352,7 +375,10 @@ public class CreateAndPayRequest extends Request {
             }
 
             /**
-             * TracerId.
+             * <p>TraceId</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TraceId</p>
              */
             public Builder tracerId(String tracerId) {
                 this.tracerId = tracerId;
@@ -432,7 +458,10 @@ public class CreateAndPayRequest extends Request {
             } 
 
             /**
-             * FirstName.
+             * <p>The first name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>John</p>
              */
             public Builder firstName(String firstName) {
                 this.firstName = firstName;
@@ -440,7 +469,10 @@ public class CreateAndPayRequest extends Request {
             }
 
             /**
-             * LastName.
+             * <p>The last name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Doe</p>
              */
             public Builder lastName(String lastName) {
                 this.lastName = lastName;
@@ -448,7 +480,10 @@ public class CreateAndPayRequest extends Request {
             }
 
             /**
-             * TracerId.
+             * <p>TracerId</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TracerId</p>
              */
             public Builder tracerId(String tracerId) {
                 this.tracerId = tracerId;

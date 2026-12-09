@@ -106,7 +106,7 @@ public class TicketQueryShelfResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -114,7 +114,10 @@ public class TicketQueryShelfResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorCode.
+         * <p>The error code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ScenicIdInvalid</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -122,7 +125,10 @@ public class TicketQueryShelfResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorMsg.
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Invalid ScenicId</p>
          */
         public Builder errorMsg(String errorMsg) {
             this.errorMsg = errorMsg;
@@ -130,7 +136,10 @@ public class TicketQueryShelfResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +147,10 @@ public class TicketQueryShelfResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -204,7 +216,10 @@ public class TicketQueryShelfResponseBody extends TeaModel {
             } 
 
             /**
-             * SpuId.
+             * <p>The standard product unit (SPU) ID of the charge item.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3507</p>
              */
             public Builder spuId(Long spuId) {
                 this.spuId = spuId;
@@ -212,7 +227,10 @@ public class TicketQueryShelfResponseBody extends TeaModel {
             }
 
             /**
-             * TicketKindId.
+             * <p>The ticket type ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>60484007</p>
              */
             public Builder ticketKindId(Long ticketKindId) {
                 this.ticketKindId = ticketKindId;
@@ -292,7 +310,7 @@ public class TicketQueryShelfResponseBody extends TeaModel {
             } 
 
             /**
-             * Cells.
+             * <p>The shelf cells, which are combinations of SPUs and ticket types.</p>
              */
             public Builder cells(java.util.List<Cells> cells) {
                 this.cells = cells;
@@ -300,7 +318,10 @@ public class TicketQueryShelfResponseBody extends TeaModel {
             }
 
             /**
-             * TabIndex.
+             * <p>The tab index.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder tabIndex(Integer tabIndex) {
                 this.tabIndex = tabIndex;
@@ -308,7 +329,10 @@ public class TicketQueryShelfResponseBody extends TeaModel {
             }
 
             /**
-             * TabName.
+             * <p>The tab name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Attraction ticket</p>
              */
             public Builder tabName(String tabName) {
                 this.tabName = tabName;
@@ -401,7 +425,10 @@ public class TicketQueryShelfResponseBody extends TeaModel {
             } 
 
             /**
-             * ShelfId.
+             * <p>The shelf ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1951890</p>
              */
             public Builder shelfId(Long shelfId) {
                 this.shelfId = shelfId;
@@ -409,7 +436,10 @@ public class TicketQueryShelfResponseBody extends TeaModel {
             }
 
             /**
-             * ShelfIndex.
+             * <p>The shelf index.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder shelfIndex(Integer shelfIndex) {
                 this.shelfIndex = shelfIndex;
@@ -417,7 +447,10 @@ public class TicketQueryShelfResponseBody extends TeaModel {
             }
 
             /**
-             * ShelfName.
+             * <p>The shelf name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1-day ticket</p>
              */
             public Builder shelfName(String shelfName) {
                 this.shelfName = shelfName;
@@ -425,7 +458,7 @@ public class TicketQueryShelfResponseBody extends TeaModel {
             }
 
             /**
-             * Tabs.
+             * <p>The shelf tabs.</p>
              */
             public Builder tabs(java.util.List<Tabs> tabs) {
                 this.tabs = tabs;
@@ -479,7 +512,7 @@ public class TicketQueryShelfResponseBody extends TeaModel {
             } 
 
             /**
-             * Shelves.
+             * <p>The shelves.</p>
              */
             public Builder shelves(java.util.List<Shelves> shelves) {
                 this.shelves = shelves;

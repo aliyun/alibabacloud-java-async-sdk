@@ -102,7 +102,7 @@ public class ChangeConfirmRequest extends Request {
         }
 
         /**
-         * <p>access_token.</p>
+         * <p>access_token</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class ChangeConfirmRequest extends Request {
         }
 
         /**
-         * <p>The language. The buyer account configuration is used by default.</p>
+         * <p>The language. The default value is the language configured for the buyer account.</p>
          * 
          * <strong>example:</strong>
          * <p>en_US</p>

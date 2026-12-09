@@ -249,7 +249,7 @@ public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappi
         } 
 
         /**
-         * <p>托运行李件数</p>
+         * <p>The number of checked baggage pieces.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -260,7 +260,7 @@ public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappi
         }
 
         /**
-         * <p>托运行李重量</p>
+         * <p>The weight of checked baggage.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -271,7 +271,7 @@ public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappi
         }
 
         /**
-         * <p>托运行李重量单位</p>
+         * <p>The unit of the weight of checked baggage.</p>
          * 
          * <strong>example:</strong>
          * <p>KG</p>
@@ -282,7 +282,7 @@ public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappi
         }
 
         /**
-         * <p>是否所有托运行李重量</p>
+         * <p>Indicates whether the weight applies to all checked baggage.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -293,7 +293,7 @@ public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappi
         }
 
         /**
-         * <p>手提行李件数</p>
+         * <p>The number of carry-on baggage pieces.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -304,7 +304,7 @@ public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappi
         }
 
         /**
-         * <p>手提行李重量</p>
+         * <p>The weight of carry-on baggage.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -315,7 +315,7 @@ public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappi
         }
 
         /**
-         * <p>手提行李重量单位</p>
+         * <p>The unit of the weight of carry-on baggage.</p>
          * 
          * <strong>example:</strong>
          * <p>KG</p>
@@ -326,7 +326,7 @@ public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappi
         }
 
         /**
-         * <p>是否所有手提行李重量</p>
+         * <p>Indicates whether the weight applies to all carry-on baggage.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

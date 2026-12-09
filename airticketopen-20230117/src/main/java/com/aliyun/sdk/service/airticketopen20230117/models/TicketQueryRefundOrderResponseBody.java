@@ -106,7 +106,7 @@ public class TicketQueryRefundOrderResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -114,7 +114,10 @@ public class TicketQueryRefundOrderResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorCode.
+         * <p>The error code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DistributorOrderIdInvalid</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -122,7 +125,10 @@ public class TicketQueryRefundOrderResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorMsg.
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>The distributor order ID is invalid</p>
          */
         public Builder errorMsg(String errorMsg) {
             this.errorMsg = errorMsg;
@@ -130,7 +136,10 @@ public class TicketQueryRefundOrderResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +147,10 @@ public class TicketQueryRefundOrderResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -204,7 +216,10 @@ public class TicketQueryRefundOrderResponseBody extends TeaModel {
             } 
 
             /**
-             * FundStatus.
+             * <p>The fund status. Valid values: 1: Not refunded. 2: Refunding. 3: Refunded. 4: Refund failed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder fundStatus(Integer fundStatus) {
                 this.fundStatus = fundStatus;
@@ -212,7 +227,10 @@ public class TicketQueryRefundOrderResponseBody extends TeaModel {
             }
 
             /**
-             * OrderStatus.
+             * <p>The order status. Valid values: 1: Pending review. 2: Pending refund. 3: Completed. 4: Rejected. 5: Canceled.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder orderStatus(Integer orderStatus) {
                 this.orderStatus = orderStatus;
@@ -266,7 +284,7 @@ public class TicketQueryRefundOrderResponseBody extends TeaModel {
             } 
 
             /**
-             * RefundOrders.
+             * <p>The list of refund orders.</p>
              */
             public Builder refundOrders(java.util.List<RefundOrders> refundOrders) {
                 this.refundOrders = refundOrders;

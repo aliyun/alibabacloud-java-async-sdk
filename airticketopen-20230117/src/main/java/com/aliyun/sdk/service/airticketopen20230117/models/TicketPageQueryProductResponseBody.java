@@ -106,7 +106,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -114,7 +114,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorCode.
+         * <p>The error code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ScenicIdInvalid</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -122,7 +125,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorMsg.
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ScenicId is invalid</p>
          */
         public Builder errorMsg(String errorMsg) {
             this.errorMsg = errorMsg;
@@ -130,7 +136,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +147,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request succeeded.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -243,7 +255,16 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * Anchor.
+             * <p>The anchor type. Valid values:</p>
+             * <ul>
+             * <li>1: fixed time</li>
+             * <li>2: selected travel date</li>
+             * <li>3: ticket issuance time</li>
+             * <li>4: expiration date</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder anchor(Integer anchor) {
                 this.anchor = anchor;
@@ -251,7 +272,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * FixedTime.
+             * <p>The fixed time. Required when anchor=1. Format: yyyy-MM-dd.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-01-01</p>
              */
             public Builder fixedTime(String fixedTime) {
                 this.fixedTime = fixedTime;
@@ -259,7 +283,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetDayOfTime.
+             * <p>The time of day corresponding to the offset day, in HH:MM format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>18:00</p>
              */
             public Builder offsetDayOfTime(String offsetDayOfTime) {
                 this.offsetDayOfTime = offsetDayOfTime;
@@ -267,7 +294,15 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetUnit.
+             * <p>The offset unit. An empty value indicates no offset. Valid values:</p>
+             * <ul>
+             * <li>1: days</li>
+             * <li>2: hours</li>
+             * <li>3: minutes</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder offsetUnit(Integer offsetUnit) {
                 this.offsetUnit = offsetUnit;
@@ -275,7 +310,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetValue.
+             * <p>The offset value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder offsetValue(Integer offsetValue) {
                 this.offsetValue = offsetValue;
@@ -420,7 +458,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * Certificate.
+             * <p>Specifies whether a certificate is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder certificate(Boolean certificate) {
                 this.certificate = certificate;
@@ -428,7 +469,31 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * CertificateTypes.
+             * <p>The supported certificate types. Valid values:</p>
+             * <ul>
+             * <li>1: national ID card</li>
+             * <li>2: passport</li>
+             * <li>3: student ID card</li>
+             * <li>4: military ID card</li>
+             * <li>5: home return permit</li>
+             * <li>6: Taiwan compatriot permit</li>
+             * <li>7: Hong Kong and Macao travel permit</li>
+             * <li>8: international seafarer&quot;s certificate</li>
+             * <li>9: permanent residence permit for foreigners</li>
+             * <li>10: police officer ID card</li>
+             * <li>11: soldier ID card</li>
+             * <li>12: Taiwan travel permit</li>
+             * <li>13: Taiwan entry permit</li>
+             * <li>14: household register</li>
+             * <li>15: birth certificate</li>
+             * <li>16: driver&quot;s license</li>
+             * <li>17: Hong Kong and Macao resident permit</li>
+             * <li>18: Taiwan resident permit</li>
+             * <li>1000: other</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>[1, 2]</p>
              */
             public Builder certificateTypes(java.util.List<Integer> certificateTypes) {
                 this.certificateTypes = certificateTypes;
@@ -436,7 +501,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * DialingCode.
+             * <p>Specifies whether the international dialing code is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder dialingCode(Boolean dialingCode) {
                 this.dialingCode = dialingCode;
@@ -444,7 +512,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * Email.
+             * <p>Specifies whether the email address is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder email(Boolean email) {
                 this.email = email;
@@ -452,7 +523,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * FirstName.
+             * <p>Specifies whether the last name (English) is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder firstName(Boolean firstName) {
                 this.firstName = firstName;
@@ -460,7 +534,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * LastName.
+             * <p>Specifies whether the first name (English) is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder lastName(Boolean lastName) {
                 this.lastName = lastName;
@@ -468,7 +545,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * Mobile.
+             * <p>Specifies whether the mobile number is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder mobile(Boolean mobile) {
                 this.mobile = mobile;
@@ -476,7 +556,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>Specifies whether the name is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder name(Boolean name) {
                 this.name = name;
@@ -530,7 +613,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * ContactFieldRule.
+             * <p>The contact field rule.</p>
              */
             public Builder contactFieldRule(ContactFieldRule contactFieldRule) {
                 this.contactFieldRule = contactFieldRule;
@@ -649,7 +732,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * LimitDayType.
+             * <p>The limit day type. Valid values: 1: order date. 2: travel date.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder limitDayType(Integer limitDayType) {
                 this.limitDayType = limitDayType;
@@ -657,7 +743,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * LimitDays.
+             * <p>The number of days for the purchase limit. This field is required when the limit period is set to custom number of days.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>7</p>
              */
             public Builder limitDays(Integer limitDays) {
                 this.limitDays = limitDays;
@@ -665,7 +754,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * LimitPeriod.
+             * <p>The purchase limit period. Valid values: 1: current day. 2: current week. 3: current month. 4: current quarter. 5: current year. 6: custom number of days.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder limitPeriod(Integer limitPeriod) {
                 this.limitPeriod = limitPeriod;
@@ -673,7 +765,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * LimitQuantityType.
+             * <p>The limit quantity type. Valid values: 1: number of orders. 2: number of units.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder limitQuantityType(Integer limitQuantityType) {
                 this.limitQuantityType = limitQuantityType;
@@ -681,7 +776,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * LimitType.
+             * <p>The limit type. Valid values: 1: ID card. 2: phone number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder limitType(Integer limitType) {
                 this.limitType = limitType;
@@ -689,7 +787,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * MaxBuyQuantity.
+             * <p>The maximum purchase quantity.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
              */
             public Builder maxBuyQuantity(Integer maxBuyQuantity) {
                 this.maxBuyQuantity = maxBuyQuantity;
@@ -756,7 +857,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * MaxBuyQuantity.
+             * <p>The maximum purchase quantity.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
              */
             public Builder maxBuyQuantity(Integer maxBuyQuantity) {
                 this.maxBuyQuantity = maxBuyQuantity;
@@ -764,7 +868,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * MinBuyQuantity.
+             * <p>The minimum purchase quantity.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder minBuyQuantity(Integer minBuyQuantity) {
                 this.minBuyQuantity = minBuyQuantity;
@@ -870,7 +977,14 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * AgeBaseTimeType.
+             * <p>The age reference time type. Valid values:</p>
+             * <ul>
+             * <li>1: order date</li>
+             * <li>2: travel date</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder ageBaseTimeType(Integer ageBaseTimeType) {
                 this.ageBaseTimeType = ageBaseTimeType;
@@ -878,7 +992,14 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * AgeCalculateType.
+             * <p>The age calculation method. Valid values:</p>
+             * <ul>
+             * <li>1: by birthday</li>
+             * <li>2: by year</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder ageCalculateType(Integer ageCalculateType) {
                 this.ageCalculateType = ageCalculateType;
@@ -886,7 +1007,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * AgeMax.
+             * <p>The maximum age of the restriction range. A null value indicates no limit.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>65</p>
              */
             public Builder ageMax(Integer ageMax) {
                 this.ageMax = ageMax;
@@ -894,7 +1018,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * AgeMin.
+             * <p>The minimum age of the restriction range. A null value indicates no limit.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>18</p>
              */
             public Builder ageMin(Integer ageMin) {
                 this.ageMin = ageMin;
@@ -902,7 +1029,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The crowd name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Adult Ticket</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -969,7 +1099,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * Name.
+             * <p>The crowd name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Adult Ticket</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -977,7 +1110,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * Quantity.
+             * <p>The crowd quantity limits.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder quantity(Integer quantity) {
                 this.quantity = quantity;
@@ -1161,7 +1297,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * Birthday.
+             * <p>Specifies whether the traveler&quot;s date of birth is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder birthday(Boolean birthday) {
                 this.birthday = birthday;
@@ -1169,7 +1308,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * Certificate.
+             * <p>Specifies whether a certificate is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder certificate(Boolean certificate) {
                 this.certificate = certificate;
@@ -1177,7 +1319,31 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * CertificateTypes.
+             * <p>The supported certificate types. Valid values:</p>
+             * <ul>
+             * <li>1: national ID card</li>
+             * <li>2: passport</li>
+             * <li>3: student ID card</li>
+             * <li>4: military ID card</li>
+             * <li>5: home return permit</li>
+             * <li>6: Taiwan compatriot permit</li>
+             * <li>7: Hong Kong and Macao travel permit</li>
+             * <li>8: international seafarer&quot;s certificate</li>
+             * <li>9: permanent residence permit for foreigners</li>
+             * <li>10: police officer ID card</li>
+             * <li>11: soldier ID card</li>
+             * <li>12: Taiwan travel permit</li>
+             * <li>13: Taiwan entry permit</li>
+             * <li>14: household register</li>
+             * <li>15: birth certificate</li>
+             * <li>16: driver&quot;s license</li>
+             * <li>17: Hong Kong and Macao resident permit</li>
+             * <li>18: Taiwan resident permit</li>
+             * <li>1000: other</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>[1, 2]</p>
              */
             public Builder certificateTypes(java.util.List<Integer> certificateTypes) {
                 this.certificateTypes = certificateTypes;
@@ -1185,7 +1351,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * DialingCode.
+             * <p>Specifies whether the international dialing code is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder dialingCode(Boolean dialingCode) {
                 this.dialingCode = dialingCode;
@@ -1193,7 +1362,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * Email.
+             * <p>Specifies whether the traveler&quot;s email address is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder email(Boolean email) {
                 this.email = email;
@@ -1201,7 +1373,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * FirstName.
+             * <p>Specifies whether the traveler&quot;s last name (English) is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder firstName(Boolean firstName) {
                 this.firstName = firstName;
@@ -1209,7 +1384,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * Gender.
+             * <p>Specifies whether gender is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder gender(Boolean gender) {
                 this.gender = gender;
@@ -1217,7 +1395,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * LastName.
+             * <p>Specifies whether the traveler&quot;s first name (English) is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder lastName(Boolean lastName) {
                 this.lastName = lastName;
@@ -1225,7 +1406,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * Mobile.
+             * <p>Specifies whether the traveler&quot;s mobile number is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder mobile(Boolean mobile) {
                 this.mobile = mobile;
@@ -1233,7 +1417,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>Specifies whether the traveler&quot;s name is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder name(Boolean name) {
                 this.name = name;
@@ -1241,7 +1428,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * Nationality.
+             * <p>Specifies whether nationality is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder nationality(Boolean nationality) {
                 this.nationality = nationality;
@@ -1360,7 +1550,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * CrowdLimitRules.
+             * <p>The crowd limit rules.</p>
              */
             public Builder crowdLimitRules(java.util.List<CrowdLimitRules> crowdLimitRules) {
                 this.crowdLimitRules = crowdLimitRules;
@@ -1368,7 +1558,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * CrowdQuantityLimits.
+             * <p>The crowd quantity limits.</p>
              */
             public Builder crowdQuantityLimits(java.util.List<CrowdQuantityLimits> crowdQuantityLimits) {
                 this.crowdQuantityLimits = crowdQuantityLimits;
@@ -1376,7 +1566,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * NeedFillTraveler.
+             * <p>Specifies whether traveler information is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder needFillTraveler(Boolean needFillTraveler) {
                 this.needFillTraveler = needFillTraveler;
@@ -1384,7 +1577,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * TravelerFieldRule.
+             * <p>The traveler field rule.</p>
              */
             public Builder travelerFieldRule(TravelerFieldRule travelerFieldRule) {
                 this.travelerFieldRule = travelerFieldRule;
@@ -1392,7 +1585,14 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * TravelerFillDimension.
+             * <p>The dimension for filling in traveler information. Valid values:</p>
+             * <ul>
+             * <li>1: order level</li>
+             * <li>2: unit level</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder travelerFillDimension(Integer travelerFillDimension) {
                 this.travelerFillDimension = travelerFillDimension;
@@ -1400,7 +1600,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * TravelerQuantity.
+             * <p>The number of travelers.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
              */
             public Builder travelerQuantity(Integer travelerQuantity) {
                 this.travelerQuantity = travelerQuantity;
@@ -1506,7 +1709,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * AheadBuyTimePointRule.
+             * <p>The advance purchase time point rule.</p>
              */
             public Builder aheadBuyTimePointRule(AheadBuyTimePointRule aheadBuyTimePointRule) {
                 this.aheadBuyTimePointRule = aheadBuyTimePointRule;
@@ -1514,7 +1717,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * ContactRule.
+             * <p>The contact rule.</p>
              */
             public Builder contactRule(ContactRule contactRule) {
                 this.contactRule = contactRule;
@@ -1522,7 +1725,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * CrossOrderBuyQuantityLimitRules.
+             * <p>The cross-order purchase quantity limit rules.</p>
              */
             public Builder crossOrderBuyQuantityLimitRules(java.util.List<CrossOrderBuyQuantityLimitRules> crossOrderBuyQuantityLimitRules) {
                 this.crossOrderBuyQuantityLimitRules = crossOrderBuyQuantityLimitRules;
@@ -1530,7 +1733,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * PerOrderBuyQuantityLimitRule.
+             * <p>The per-order purchase quantity limit rule.</p>
              */
             public Builder perOrderBuyQuantityLimitRule(PerOrderBuyQuantityLimitRule perOrderBuyQuantityLimitRule) {
                 this.perOrderBuyQuantityLimitRule = perOrderBuyQuantityLimitRule;
@@ -1538,7 +1741,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * TravelerRule.
+             * <p>The traveler rule.</p>
              */
             public Builder travelerRule(TravelerRule travelerRule) {
                 this.travelerRule = travelerRule;
@@ -1644,7 +1847,16 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * Anchor.
+             * <p>The anchor type. Valid values:</p>
+             * <ul>
+             * <li>1: fixed time</li>
+             * <li>2: selected travel date</li>
+             * <li>3: ticket issuance time</li>
+             * <li>4: expiration date</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder anchor(Integer anchor) {
                 this.anchor = anchor;
@@ -1652,7 +1864,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * FixedTime.
+             * <p>The fixed time. Required when anchor=1. Format: yyyy-MM-dd.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-01-01</p>
              */
             public Builder fixedTime(String fixedTime) {
                 this.fixedTime = fixedTime;
@@ -1660,7 +1875,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetDayOfTime.
+             * <p>The time of day corresponding to the offset day, in HH:MM format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>18:00</p>
              */
             public Builder offsetDayOfTime(String offsetDayOfTime) {
                 this.offsetDayOfTime = offsetDayOfTime;
@@ -1668,7 +1886,15 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetUnit.
+             * <p>The offset unit. An empty value indicates no offset. Valid values:</p>
+             * <ul>
+             * <li>1: days</li>
+             * <li>2: hours</li>
+             * <li>3: minutes</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder offsetUnit(Integer offsetUnit) {
                 this.offsetUnit = offsetUnit;
@@ -1676,7 +1902,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetValue.
+             * <p>The offset value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder offsetValue(Integer offsetValue) {
                 this.offsetValue = offsetValue;
@@ -1782,7 +2011,16 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * Anchor.
+             * <p>The anchor type. Valid values:</p>
+             * <ul>
+             * <li>1: fixed time</li>
+             * <li>2: selected travel date</li>
+             * <li>3: ticket issuance time</li>
+             * <li>4: expiration date</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder anchor(Integer anchor) {
                 this.anchor = anchor;
@@ -1790,7 +2028,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * FixedTime.
+             * <p>The fixed time. Required when anchor=1. Format: yyyy-MM-dd.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-01-01</p>
              */
             public Builder fixedTime(String fixedTime) {
                 this.fixedTime = fixedTime;
@@ -1798,7 +2039,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetDayOfTime.
+             * <p>The time of day corresponding to the offset day, in HH:MM format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>18:00</p>
              */
             public Builder offsetDayOfTime(String offsetDayOfTime) {
                 this.offsetDayOfTime = offsetDayOfTime;
@@ -1806,7 +2050,15 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetUnit.
+             * <p>The offset unit. An empty value indicates no offset. Valid values:</p>
+             * <ul>
+             * <li>1: days</li>
+             * <li>2: hours</li>
+             * <li>3: minutes</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder offsetUnit(Integer offsetUnit) {
                 this.offsetUnit = offsetUnit;
@@ -1814,7 +2066,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetValue.
+             * <p>The offset value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder offsetValue(Integer offsetValue) {
                 this.offsetValue = offsetValue;
@@ -1920,7 +2175,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * Fee.
+             * <p>The service fee value. The meaning is determined by feeType:</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0.2056</p>
              */
             public Builder fee(Double fee) {
                 this.fee = fee;
@@ -1928,7 +2186,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * FeeBase.
+             * <p>The billing basis. Valid values: 1 (per ticket), 2 (per order).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder feeBase(Integer feeBase) {
                 this.feeBase = feeBase;
@@ -1936,7 +2197,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * FeeType.
+             * <p>The refund service fee type. Valid values: 1 (percentage), 2 (fixed amount).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder feeType(Integer feeType) {
                 this.feeType = feeType;
@@ -1944,7 +2208,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * From.
+             * <p>The tier start time. A null value means no restriction.</p>
              */
             public Builder from(From from) {
                 this.from = from;
@@ -1952,7 +2216,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * To.
+             * <p>The tier end time. A null value means no restriction.</p>
              */
             public Builder to(To to) {
                 this.to = to;
@@ -2019,7 +2283,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * RefundStageRules.
+             * <p>The tiered refund rules.</p>
              */
             public Builder refundStageRules(java.util.List<RefundStageRules> refundStageRules) {
                 this.refundStageRules = refundStageRules;
@@ -2027,7 +2291,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * RefundType.
+             * <p>The refund type. Valid values: 1 (anytime refund), 2 (conditional refund), 3 (non-refundable).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder refundType(Integer refundType) {
                 this.refundType = refundType;
@@ -2081,7 +2348,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * Name.
+             * <p>The region name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>General Area</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -2148,7 +2418,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * AgentName.
+             * <p>The store name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Fliggy Scenic Spots &amp; Theme Parks Flagship Store</p>
              */
             public Builder agentName(String agentName) {
                 this.agentName = agentName;
@@ -2156,7 +2429,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * AgentType.
+             * <p>The store type. Valid values: 1 (self-operated), 2 (official flagship), 3 (third-party). A null value means the type is not specified.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder agentType(Integer agentType) {
                 this.agentType = agentType;
@@ -2236,7 +2512,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * SessionEndTime.
+             * <p>The session end time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>12:00</p>
              */
             public Builder sessionEndTime(String sessionEndTime) {
                 this.sessionEndTime = sessionEndTime;
@@ -2244,7 +2523,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * SessionName.
+             * <p>The session name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>08:00-12:00</p>
              */
             public Builder sessionName(String sessionName) {
                 this.sessionName = sessionName;
@@ -2252,7 +2534,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * SessionStartTime.
+             * <p>The session start time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>08:00</p>
              */
             public Builder sessionStartTime(String sessionStartTime) {
                 this.sessionStartTime = sessionStartTime;
@@ -2371,7 +2656,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * PrimaryTypeName.
+             * <p>The primary type name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Admission Ticket</p>
              */
             public Builder primaryTypeName(String primaryTypeName) {
                 this.primaryTypeName = primaryTypeName;
@@ -2379,7 +2667,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * ReserveDetail.
+             * <p>The reservation details.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Ticket-level calendar details</p>
              */
             public Builder reserveDetail(String reserveDetail) {
                 this.reserveDetail = reserveDetail;
@@ -2387,7 +2678,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * ReserveTitle.
+             * <p>The reservation title.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Ticket-level calendar description</p>
              */
             public Builder reserveTitle(String reserveTitle) {
                 this.reserveTitle = reserveTitle;
@@ -2395,7 +2689,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * SecondaryTypeName.
+             * <p>The secondary type name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>First Gate Ticket</p>
              */
             public Builder secondaryTypeName(String secondaryTypeName) {
                 this.secondaryTypeName = secondaryTypeName;
@@ -2403,7 +2700,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * SpuId.
+             * <p>The chargeable item ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3507</p>
              */
             public Builder spuId(Long spuId) {
                 this.spuId = spuId;
@@ -2411,7 +2711,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * SpuName.
+             * <p>The chargeable item name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1-Day Pass</p>
              */
             public Builder spuName(String spuName) {
                 this.spuName = spuName;
@@ -2491,7 +2794,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Applicable to visitors aged 18 (inclusive) to 59 (inclusive)</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -2499,7 +2805,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * Id.
+             * <p>The ticket type ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>60484007</p>
              */
             public Builder id(Long id) {
                 this.id = id;
@@ -2507,7 +2816,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The ticket type name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Adult Ticket</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -2613,7 +2925,16 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * Anchor.
+             * <p>The anchor type. Valid values:</p>
+             * <ul>
+             * <li>1: fixed time</li>
+             * <li>2: selected travel date</li>
+             * <li>3: ticket issuance time</li>
+             * <li>4: expiration date</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder anchor(Integer anchor) {
                 this.anchor = anchor;
@@ -2621,7 +2942,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * FixedTime.
+             * <p>The fixed time. Required when anchor=1. Format: yyyy-MM-dd.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-01-01</p>
              */
             public Builder fixedTime(String fixedTime) {
                 this.fixedTime = fixedTime;
@@ -2629,7 +2953,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetDayOfTime.
+             * <p>The time of day corresponding to the offset day, in HH:MM format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>18:00</p>
              */
             public Builder offsetDayOfTime(String offsetDayOfTime) {
                 this.offsetDayOfTime = offsetDayOfTime;
@@ -2637,7 +2964,15 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetUnit.
+             * <p>The offset unit. An empty value indicates no offset. Valid values:</p>
+             * <ul>
+             * <li>1: days</li>
+             * <li>2: hours</li>
+             * <li>3: minutes</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder offsetUnit(Integer offsetUnit) {
                 this.offsetUnit = offsetUnit;
@@ -2645,7 +2980,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetValue.
+             * <p>The offset value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder offsetValue(Integer offsetValue) {
                 this.offsetValue = offsetValue;
@@ -2712,7 +3050,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * BeginTime.
+             * <p>The start time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>08:00</p>
              */
             public Builder beginTime(String beginTime) {
                 this.beginTime = beginTime;
@@ -2720,7 +3061,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * EndTime.
+             * <p>The end time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>17:00</p>
              */
             public Builder endTime(String endTime) {
                 this.endTime = endTime;
@@ -2787,7 +3131,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * VoucherRemark.
+             * <p>The supplementary information for the voucher.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Enter with QR code</p>
              */
             public Builder voucherRemark(String voucherRemark) {
                 this.voucherRemark = voucherRemark;
@@ -2795,7 +3142,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * VoucherTypes.
+             * <p>The voucher types.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[1]</p>
              */
             public Builder voucherTypes(java.util.List<Integer> voucherTypes) {
                 this.voucherTypes = voucherTypes;
@@ -2875,7 +3225,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * PickupsAddress.
+             * <p>The list of ticket collection addresses.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Scenic area visitor center</p>
              */
             public Builder pickupsAddress(String pickupsAddress) {
                 this.pickupsAddress = pickupsAddress;
@@ -2883,7 +3236,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * VoucherRemark.
+             * <p>The supplementary information for the voucher.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Collect ticket with SMS confirmation</p>
              */
             public Builder voucherRemark(String voucherRemark) {
                 this.voucherRemark = voucherRemark;
@@ -2891,7 +3247,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * VoucherTypes.
+             * <p>The voucher types.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[1]</p>
              */
             public Builder voucherTypes(java.util.List<Integer> voucherTypes) {
                 this.voucherTypes = voucherTypes;
@@ -2997,7 +3356,16 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * Anchor.
+             * <p>The anchor type. Valid values:</p>
+             * <ul>
+             * <li>1: fixed time</li>
+             * <li>2: selected travel date</li>
+             * <li>3: ticket issuance time</li>
+             * <li>4: expiration date</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder anchor(Integer anchor) {
                 this.anchor = anchor;
@@ -3005,7 +3373,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * FixedTime.
+             * <p>The fixed time. Required when anchor=1. Format: yyyy-MM-dd.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-01-01</p>
              */
             public Builder fixedTime(String fixedTime) {
                 this.fixedTime = fixedTime;
@@ -3013,7 +3384,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetDayOfTime.
+             * <p>The time of day corresponding to the offset day, in HH:MM format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>18:00</p>
              */
             public Builder offsetDayOfTime(String offsetDayOfTime) {
                 this.offsetDayOfTime = offsetDayOfTime;
@@ -3021,7 +3395,15 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetUnit.
+             * <p>The offset unit. An empty value indicates no offset. Valid values:</p>
+             * <ul>
+             * <li>1: days</li>
+             * <li>2: hours</li>
+             * <li>3: minutes</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder offsetUnit(Integer offsetUnit) {
                 this.offsetUnit = offsetUnit;
@@ -3029,7 +3411,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetValue.
+             * <p>The offset value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder offsetValue(Integer offsetValue) {
                 this.offsetValue = offsetValue;
@@ -3135,7 +3520,16 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * Anchor.
+             * <p>The anchor type. Valid values:</p>
+             * <ul>
+             * <li>1: fixed time</li>
+             * <li>2: selected travel date</li>
+             * <li>3: ticket issuance time</li>
+             * <li>4: expiration date</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder anchor(Integer anchor) {
                 this.anchor = anchor;
@@ -3143,7 +3537,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * FixedTime.
+             * <p>The fixed time. Required when anchor=1. Format: yyyy-MM-dd.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-01-01</p>
              */
             public Builder fixedTime(String fixedTime) {
                 this.fixedTime = fixedTime;
@@ -3151,7 +3548,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetDayOfTime.
+             * <p>The time of day corresponding to the offset day, in HH:MM format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>18:00</p>
              */
             public Builder offsetDayOfTime(String offsetDayOfTime) {
                 this.offsetDayOfTime = offsetDayOfTime;
@@ -3159,7 +3559,15 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetUnit.
+             * <p>The offset unit. An empty value indicates no offset. Valid values:</p>
+             * <ul>
+             * <li>1: days</li>
+             * <li>2: hours</li>
+             * <li>3: minutes</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder offsetUnit(Integer offsetUnit) {
                 this.offsetUnit = offsetUnit;
@@ -3167,7 +3575,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetValue.
+             * <p>The offset value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder offsetValue(Integer offsetValue) {
                 this.offsetValue = offsetValue;
@@ -3260,7 +3671,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * AvailableWeeks.
+             * <p>The available days per week. Valid values: 1 (Monday) through 7 (Sunday).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[1, 2, 3, 4, 5, 6, 7]</p>
              */
             public Builder availableWeeks(java.util.List<Integer> availableWeeks) {
                 this.availableWeeks = availableWeeks;
@@ -3268,7 +3682,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * From.
+             * <p>The start of the validity period. An empty value indicates negative infinity.</p>
              */
             public Builder from(ValidityPeriodRuleFrom from) {
                 this.from = from;
@@ -3276,7 +3690,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * To.
+             * <p>The end of the validity period. An empty value indicates positive infinity.</p>
              */
             public Builder to(ValidityPeriodRuleTo to) {
                 this.to = to;
@@ -3284,7 +3698,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * UnavailableDates.
+             * <p>The unavailable dates in yyyy-MM-dd format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;2026-01-01&quot;]</p>
              */
             public Builder unavailableDates(java.util.List<String> unavailableDates) {
                 this.unavailableDates = unavailableDates;
@@ -3468,7 +3885,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * EffectTimePointRule.
+             * <p>The effective period rule.</p>
              */
             public Builder effectTimePointRule(EffectTimePointRule effectTimePointRule) {
                 this.effectTimePointRule = effectTimePointRule;
@@ -3476,7 +3893,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * EntryAddress.
+             * <p>The entry address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Main entrance of the scenic area</p>
              */
             public Builder entryAddress(String entryAddress) {
                 this.entryAddress = entryAddress;
@@ -3484,7 +3904,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * EntryRemark.
+             * <p>The park entry instructions.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Please visit the manual service counter next to the ticket office at Hong Kong Disneyland Resort at least 2 hours before entry to collect and reserve your tickets. Service hours: 10:00 AM to 8:30 PM</p>
              */
             public Builder entryRemark(String entryRemark) {
                 this.entryRemark = entryRemark;
@@ -3492,7 +3915,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * EntryTimePeriods.
+             * <p>The entry time periods.</p>
              */
             public Builder entryTimePeriods(java.util.List<EntryTimePeriods> entryTimePeriods) {
                 this.entryTimePeriods = entryTimePeriods;
@@ -3500,7 +3923,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * EntryType.
+             * <p>The entry type. Valid values: 1: ticket collection entry. 2: voucher entry.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder entryType(Integer entryType) {
                 this.entryType = entryType;
@@ -3508,7 +3934,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * EntryWithVoucherRule.
+             * <p>The voucher entry rules.</p>
              */
             public Builder entryWithVoucherRule(EntryWithVoucherRule entryWithVoucherRule) {
                 this.entryWithVoucherRule = entryWithVoucherRule;
@@ -3516,7 +3942,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * NeedAssemble.
+             * <p>Specifies whether group assembly is required for park entry.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder needAssemble(Boolean needAssemble) {
                 this.needAssemble = needAssemble;
@@ -3524,7 +3953,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * NeedPrebook.
+             * <p>Specifies whether advance reservation is required for park entry.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder needPrebook(Boolean needPrebook) {
                 this.needPrebook = needPrebook;
@@ -3532,7 +3964,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * OtherNote.
+             * <p>Other precautions.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Bring a valid ID document</p>
              */
             public Builder otherNote(String otherNote) {
                 this.otherNote = otherNote;
@@ -3540,7 +3975,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * PickupsRule.
+             * <p>The ticket collection rules.</p>
              */
             public Builder pickupsRule(PickupsRule pickupsRule) {
                 this.pickupsRule = pickupsRule;
@@ -3548,7 +3983,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * ValidityPeriodRule.
+             * <p>The validity period rules.</p>
              */
             public Builder validityPeriodRule(ValidityPeriodRule validityPeriodRule) {
                 this.validityPeriodRule = validityPeriodRule;
@@ -3580,6 +4015,9 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("DeliverGuaranteeMinutes")
         private Integer deliverGuaranteeMinutes;
+
+        @com.aliyun.core.annotation.NameInMap("Description")
+        private String description;
 
         @com.aliyun.core.annotation.NameInMap("Images")
         private java.util.List<String> images;
@@ -3628,6 +4066,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             this.buyRule = builder.buyRule;
             this.costIncludeRemark = builder.costIncludeRemark;
             this.deliverGuaranteeMinutes = builder.deliverGuaranteeMinutes;
+            this.description = builder.description;
             this.images = builder.images;
             this.invoiceIssuerType = builder.invoiceIssuerType;
             this.paymentLimitMinutes = builder.paymentLimitMinutes;
@@ -3678,6 +4117,13 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
          */
         public Integer getDeliverGuaranteeMinutes() {
             return this.deliverGuaranteeMinutes;
+        }
+
+        /**
+         * @return description
+         */
+        public String getDescription() {
+            return this.description;
         }
 
         /**
@@ -3783,6 +4229,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             private BuyRule buyRule; 
             private String costIncludeRemark; 
             private Integer deliverGuaranteeMinutes; 
+            private String description; 
             private java.util.List<String> images; 
             private Integer invoiceIssuerType; 
             private Integer paymentLimitMinutes; 
@@ -3806,6 +4253,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
                 this.buyRule = model.buyRule;
                 this.costIncludeRemark = model.costIncludeRemark;
                 this.deliverGuaranteeMinutes = model.deliverGuaranteeMinutes;
+                this.description = model.description;
                 this.images = model.images;
                 this.invoiceIssuerType = model.invoiceIssuerType;
                 this.paymentLimitMinutes = model.paymentLimitMinutes;
@@ -3823,7 +4271,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * BookingType.
+             * <p>The booking type. Valid values: 1: validity period type. 2: reservation type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder bookingType(Integer bookingType) {
                 this.bookingType = bookingType;
@@ -3831,7 +4282,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * BuyRule.
+             * <p>The product purchase rules.</p>
              */
             public Builder buyRule(BuyRule buyRule) {
                 this.buyRule = buyRule;
@@ -3839,7 +4290,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * CostIncludeRemark.
+             * <p>The supplementary remarks on what is included in the cost.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Includes one scenic area entrance ticket</p>
              */
             public Builder costIncludeRemark(String costIncludeRemark) {
                 this.costIncludeRemark = costIncludeRemark;
@@ -3847,7 +4301,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * DeliverGuaranteeMinutes.
+             * <p>The ticket delivery guarantee period, in minutes.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>120</p>
              */
             public Builder deliverGuaranteeMinutes(Integer deliverGuaranteeMinutes) {
                 this.deliverGuaranteeMinutes = deliverGuaranteeMinutes;
@@ -3855,7 +4312,21 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * Images.
+             * <p>The description.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Applicable to visitors aged 18 (inclusive) to 59 (inclusive)</p>
+             */
+            public Builder description(String description) {
+                this.description = description;
+                return this;
+            }
+
+            /**
+             * <p>The product images.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;<a href="https://example.com/detail1.jpg%22%5D">https://example.com/detail1.jpg&quot;]</a></p>
              */
             public Builder images(java.util.List<String> images) {
                 this.images = images;
@@ -3863,7 +4334,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * InvoiceIssuerType.
+             * <p>The invoice issuer type. Valid values: 1: Alibaba Travel. 2: merchant.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder invoiceIssuerType(Integer invoiceIssuerType) {
                 this.invoiceIssuerType = invoiceIssuerType;
@@ -3871,7 +4345,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * PaymentLimitMinutes.
+             * <p>The payment time limit, in minutes.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>20</p>
              */
             public Builder paymentLimitMinutes(Integer paymentLimitMinutes) {
                 this.paymentLimitMinutes = paymentLimitMinutes;
@@ -3879,7 +4356,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * ProductId.
+             * <p>The product ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123456</p>
              */
             public Builder productId(String productId) {
                 this.productId = productId;
@@ -3887,7 +4367,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * ProductName.
+             * <p>The product name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>West Lake Boat Ride Adult Ticket</p>
              */
             public Builder productName(String productName) {
                 this.productName = productName;
@@ -3895,7 +4378,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * RefundRule.
+             * <p>The product refund rule.</p>
              */
             public Builder refundRule(RefundRule refundRule) {
                 this.refundRule = refundRule;
@@ -3903,7 +4386,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * Region.
+             * <p>The region.</p>
              */
             public Builder region(Region region) {
                 this.region = region;
@@ -3911,7 +4394,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * ScenicId.
+             * <p>The ID of the scenic spot.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123456</p>
              */
             public Builder scenicId(Long scenicId) {
                 this.scenicId = scenicId;
@@ -3919,7 +4405,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * SellerAgent.
+             * <p>The store information.</p>
              */
             public Builder sellerAgent(SellerAgent sellerAgent) {
                 this.sellerAgent = sellerAgent;
@@ -3927,7 +4413,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * Session.
+             * <p>The session information.</p>
              */
             public Builder session(Session session) {
                 this.session = session;
@@ -3935,7 +4421,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * SettlePriceCalculateType.
+             * <p>The settlement price calculation method. Valid values: 1: suggested retail price. 2: distribution price.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder settlePriceCalculateType(Integer settlePriceCalculateType) {
                 this.settlePriceCalculateType = settlePriceCalculateType;
@@ -3943,7 +4432,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * Spu.
+             * <p>The chargeable item.</p>
              */
             public Builder spu(Spu spu) {
                 this.spu = spu;
@@ -3951,7 +4440,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * TicketKind.
+             * <p>The ticket type.</p>
              */
             public Builder ticketKind(TicketKind ticketKind) {
                 this.ticketKind = ticketKind;
@@ -3959,7 +4448,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * UseRule.
+             * <p>The product use rules.</p>
              */
             public Builder useRule(UseRule useRule) {
                 this.useRule = useRule;
@@ -4026,7 +4515,7 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             } 
 
             /**
-             * Products.
+             * <p>The list of products.</p>
              */
             public Builder products(java.util.List<Products> products) {
                 this.products = products;
@@ -4034,7 +4523,10 @@ public class TicketPageQueryProductResponseBody extends TeaModel {
             }
 
             /**
-             * TotalSize.
+             * <p>The total number of records.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder totalSize(Long totalSize) {
                 this.totalSize = totalSize;

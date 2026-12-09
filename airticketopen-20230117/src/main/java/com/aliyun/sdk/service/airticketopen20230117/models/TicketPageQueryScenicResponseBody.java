@@ -106,7 +106,7 @@ public class TicketPageQueryScenicResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -114,7 +114,10 @@ public class TicketPageQueryScenicResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorCode.
+         * <p>The error code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ScenicIdInvalid</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -122,7 +125,10 @@ public class TicketPageQueryScenicResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorMsg.
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ScenicId is invalid</p>
          */
         public Builder errorMsg(String errorMsg) {
             this.errorMsg = errorMsg;
@@ -130,7 +136,10 @@ public class TicketPageQueryScenicResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +147,10 @@ public class TicketPageQueryScenicResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -386,7 +398,10 @@ public class TicketPageQueryScenicResponseBody extends TeaModel {
             } 
 
             /**
-             * Address.
+             * <p>The address of the scenic spot.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>No. 1, Longjing Road, Xihu District, Hangzhou</p>
              */
             public Builder address(String address) {
                 this.address = address;
@@ -394,7 +409,10 @@ public class TicketPageQueryScenicResponseBody extends TeaModel {
             }
 
             /**
-             * City.
+             * <p>The city where the scenic spot is located.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Hangzhou</p>
              */
             public Builder city(String city) {
                 this.city = city;
@@ -402,7 +420,10 @@ public class TicketPageQueryScenicResponseBody extends TeaModel {
             }
 
             /**
-             * Country.
+             * <p>The country where the scenic spot is located.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>China</p>
              */
             public Builder country(String country) {
                 this.country = country;
@@ -410,7 +431,10 @@ public class TicketPageQueryScenicResponseBody extends TeaModel {
             }
 
             /**
-             * Description.
+             * <p>The description of the scenic spot.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>National 5A-level tourist attraction</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -418,7 +442,10 @@ public class TicketPageQueryScenicResponseBody extends TeaModel {
             }
 
             /**
-             * Images.
+             * <p>The list of image URLs for the scenic spot.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;<a href="https://example.com/img1.jpg%22%5D">https://example.com/img1.jpg&quot;]</a></p>
              */
             public Builder images(java.util.List<String> images) {
                 this.images = images;
@@ -426,7 +453,10 @@ public class TicketPageQueryScenicResponseBody extends TeaModel {
             }
 
             /**
-             * Latitude.
+             * <p>The latitude of the scenic spot. The number of decimal places is consistent with the upstream.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>31.138026</p>
              */
             public Builder latitude(Double latitude) {
                 this.latitude = latitude;
@@ -434,7 +464,10 @@ public class TicketPageQueryScenicResponseBody extends TeaModel {
             }
 
             /**
-             * Level.
+             * <p>The level of the scenic spot.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AAAAA</p>
              */
             public Builder level(String level) {
                 this.level = level;
@@ -442,7 +475,10 @@ public class TicketPageQueryScenicResponseBody extends TeaModel {
             }
 
             /**
-             * Longitude.
+             * <p>The longitude of the scenic spot. The number of decimal places is consistent with the upstream.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>121.658793</p>
              */
             public Builder longitude(Double longitude) {
                 this.longitude = longitude;
@@ -450,7 +486,10 @@ public class TicketPageQueryScenicResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the scenic spot.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>West Lake Scenic Area</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -458,7 +497,10 @@ public class TicketPageQueryScenicResponseBody extends TeaModel {
             }
 
             /**
-             * OpeningTime.
+             * <p>The opening hours of the scenic spot. No fixed format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>08:00-17:30</p>
              */
             public Builder openingTime(String openingTime) {
                 this.openingTime = openingTime;
@@ -466,7 +508,10 @@ public class TicketPageQueryScenicResponseBody extends TeaModel {
             }
 
             /**
-             * Phone.
+             * <p>The contact phone number of the scenic spot.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0571-12345678</p>
              */
             public Builder phone(String phone) {
                 this.phone = phone;
@@ -474,7 +519,10 @@ public class TicketPageQueryScenicResponseBody extends TeaModel {
             }
 
             /**
-             * PreferentialPolicy.
+             * <p>The preferential policy of the scenic spot, in JSON string format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[{&quot;type&quot;:&quot;Children&quot;,&quot;typeDesc&quot;:&quot;Children aged 3 (inclusive) to 11 (inclusive) are eligible for discounted tickets&quot;},{&quot;type&quot;:&quot;Senior citizens&quot;,&quot;typeDesc&quot;:&quot;Visitors aged 65 (inclusive) and above are eligible for discounted tickets&quot;}]</p>
              */
             public Builder preferentialPolicy(String preferentialPolicy) {
                 this.preferentialPolicy = preferentialPolicy;
@@ -482,7 +530,10 @@ public class TicketPageQueryScenicResponseBody extends TeaModel {
             }
 
             /**
-             * Province.
+             * <p>The province where the scenic spot is located.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Zhejiang Province</p>
              */
             public Builder province(String province) {
                 this.province = province;
@@ -490,7 +541,10 @@ public class TicketPageQueryScenicResponseBody extends TeaModel {
             }
 
             /**
-             * ResidenceTime.
+             * <p>The recommended duration for visiting the scenic spot.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1 day</p>
              */
             public Builder residenceTime(String residenceTime) {
                 this.residenceTime = residenceTime;
@@ -498,7 +552,10 @@ public class TicketPageQueryScenicResponseBody extends TeaModel {
             }
 
             /**
-             * ScenicId.
+             * <p>The ID of the scenic spot.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123456</p>
              */
             public Builder scenicId(Long scenicId) {
                 this.scenicId = scenicId;
@@ -506,7 +563,10 @@ public class TicketPageQueryScenicResponseBody extends TeaModel {
             }
 
             /**
-             * Timezone.
+             * <p>The time zone where the scenic spot is located.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Asia/Shanghai</p>
              */
             public Builder timezone(String timezone) {
                 this.timezone = timezone;
@@ -573,7 +633,7 @@ public class TicketPageQueryScenicResponseBody extends TeaModel {
             } 
 
             /**
-             * Scenics.
+             * <p>The list of scenic spots.</p>
              */
             public Builder scenics(java.util.List<Scenics> scenics) {
                 this.scenics = scenics;
@@ -581,7 +641,10 @@ public class TicketPageQueryScenicResponseBody extends TeaModel {
             }
 
             /**
-             * TotalSize.
+             * <p>The total number of entries.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder totalSize(Long totalSize) {
                 this.totalSize = totalSize;

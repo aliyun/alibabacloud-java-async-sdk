@@ -75,6 +75,7 @@ public class TicketPayOrderRequest extends Request {
         } 
 
         /**
+         * <p>The distributor account number.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,6 +88,7 @@ public class TicketPayOrderRequest extends Request {
         }
 
         /**
+         * <p>The distributor order ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

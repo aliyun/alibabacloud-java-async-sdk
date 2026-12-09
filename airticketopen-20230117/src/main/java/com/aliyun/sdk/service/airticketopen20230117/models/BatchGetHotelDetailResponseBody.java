@@ -119,7 +119,7 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The business data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -127,7 +127,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorCode.
+         * <p>The error code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CityCodeRequired</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -135,7 +138,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorMsg.
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>The city code cannot be empty</p>
          */
         public Builder errorMsg(String errorMsg) {
             this.errorMsg = errorMsg;
@@ -143,7 +149,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>260E4F99-983D-1919-834C-5C42E98E5B2B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -151,7 +160,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -159,7 +171,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         }
 
         /**
-         * TracerId.
+         * <p>TraceId</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TraceId</p>
          */
         public Builder tracerId(String tracerId) {
             this.tracerId = tracerId;
@@ -238,7 +253,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The facility description.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Outdoor heated swimming pool</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -246,7 +264,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * FacilityId.
+             * <p>The facility ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>F001</p>
              */
             public Builder facilityId(String facilityId) {
                 this.facilityId = facilityId;
@@ -254,7 +275,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The facility name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Swimming pool</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -399,7 +423,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The picture description.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Hotel lobby</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -407,7 +434,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * FirstCategoryCode.
+             * <p>The level-1 category code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>HOTEL</p>
              */
             public Builder firstCategoryCode(String firstCategoryCode) {
                 this.firstCategoryCode = firstCategoryCode;
@@ -415,7 +445,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * FirstCategoryName.
+             * <p>The level-1 category name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Hotel</p>
              */
             public Builder firstCategoryName(String firstCategoryName) {
                 this.firstCategoryName = firstCategoryName;
@@ -423,7 +456,7 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * IsHeadPic.
+             * <p>Indicates whether the picture is the cover image.</p>
              */
             public Builder isHeadPic(Boolean isHeadPic) {
                 this.isHeadPic = isHeadPic;
@@ -431,7 +464,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * PictureId.
+             * <p>The picture ID (based on the URL).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PIC001</p>
              */
             public Builder pictureId(String pictureId) {
                 this.pictureId = pictureId;
@@ -439,7 +475,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * SecondCategoryCode.
+             * <p>The level-2 category code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>LOBBY</p>
              */
             public Builder secondCategoryCode(String secondCategoryCode) {
                 this.secondCategoryCode = secondCategoryCode;
@@ -447,7 +486,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * SecondCategoryName.
+             * <p>The level-2 category name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Lobby</p>
              */
             public Builder secondCategoryName(String secondCategoryName) {
                 this.secondCategoryName = secondCategoryName;
@@ -455,7 +497,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * Url.
+             * <p>The picture URL.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://img.example.com/1.jpg">https://img.example.com/1.jpg</a></p>
              */
             public Builder url(String url) {
                 this.url = url;
@@ -548,7 +593,7 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * Children.
+             * <p>The sub-item list.</p>
              */
             public Builder children(java.util.List<?> children) {
                 this.children = children;
@@ -556,7 +601,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * ItemName.
+             * <p>The item name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Check-in time</p>
              */
             public Builder itemName(String itemName) {
                 this.itemName = itemName;
@@ -564,7 +612,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * ItemTypeId.
+             * <p>The item type ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CHECK_IN_TIME</p>
              */
             public Builder itemTypeId(String itemTypeId) {
                 this.itemTypeId = itemTypeId;
@@ -572,7 +623,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The text value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>14:00</p>
              */
             public Builder value(String value) {
                 this.value = value;
@@ -652,7 +706,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * GroupName.
+             * <p>The group name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Check-in policy</p>
              */
             public Builder groupName(String groupName) {
                 this.groupName = groupName;
@@ -660,7 +717,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * GroupTypeId.
+             * <p>The group type ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CHECK_IN</p>
              */
             public Builder groupTypeId(String groupTypeId) {
                 this.groupTypeId = groupTypeId;
@@ -668,7 +728,7 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * Items.
+             * <p>The policy item list.</p>
              */
             public Builder items(java.util.List<Items> items) {
                 this.items = items;
@@ -748,7 +808,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * BedCount.
+             * <p>The number of beds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder bedCount(Integer bedCount) {
                 this.bedCount = bedCount;
@@ -756,7 +819,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * BedSize.
+             * <p>The bed width in meters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1.9</p>
              */
             public Builder bedSize(String bedSize) {
                 this.bedSize = bedSize;
@@ -764,7 +830,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * BedType.
+             * <p>The bed type name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>King bed</p>
              */
             public Builder bedType(String bedType) {
                 this.bedType = bedType;
@@ -909,7 +978,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The picture description.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Hotel lobby</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -917,7 +989,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * FirstCategoryCode.
+             * <p>The level-1 category code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>HOTEL</p>
              */
             public Builder firstCategoryCode(String firstCategoryCode) {
                 this.firstCategoryCode = firstCategoryCode;
@@ -925,7 +1000,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * FirstCategoryName.
+             * <p>The level-1 category name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Hotel</p>
              */
             public Builder firstCategoryName(String firstCategoryName) {
                 this.firstCategoryName = firstCategoryName;
@@ -933,7 +1011,7 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * IsHeadPic.
+             * <p>Indicates whether the picture is the cover image.</p>
              */
             public Builder isHeadPic(Boolean isHeadPic) {
                 this.isHeadPic = isHeadPic;
@@ -941,7 +1019,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * PictureId.
+             * <p>The picture ID (based on the URL).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PIC001</p>
              */
             public Builder pictureId(String pictureId) {
                 this.pictureId = pictureId;
@@ -949,7 +1030,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * SecondCategoryCode.
+             * <p>The level-2 category code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>LOBBY</p>
              */
             public Builder secondCategoryCode(String secondCategoryCode) {
                 this.secondCategoryCode = secondCategoryCode;
@@ -957,7 +1041,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * SecondCategoryName.
+             * <p>The level-2 category name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Lobby</p>
              */
             public Builder secondCategoryName(String secondCategoryName) {
                 this.secondCategoryName = secondCategoryName;
@@ -965,7 +1052,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * Url.
+             * <p>The picture URL.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://img.example.com/1.jpg">https://img.example.com/1.jpg</a></p>
              */
             public Builder url(String url) {
                 this.url = url;
@@ -1123,7 +1213,7 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * BedType.
+             * <p>The bed type list.</p>
              */
             public Builder bedType(java.util.List<BedType> bedType) {
                 this.bedType = bedType;
@@ -1131,7 +1221,7 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * Pictures.
+             * <p>The room type image list.</p>
              */
             public Builder pictures(java.util.List<RoomTypesPictures> pictures) {
                 this.pictures = pictures;
@@ -1139,7 +1229,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * RoomName.
+             * <p>The room type name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Deluxe King Room</p>
              */
             public Builder roomName(String roomName) {
                 this.roomName = roomName;
@@ -1147,7 +1240,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * RoomNameCn.
+             * <p>The Chinese room type name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>豪华大床房</p>
              */
             public Builder roomNameCn(String roomNameCn) {
                 this.roomNameCn = roomNameCn;
@@ -1155,7 +1251,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * RoomSize.
+             * <p>The room size.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>35.0</p>
              */
             public Builder roomSize(Double roomSize) {
                 this.roomSize = roomSize;
@@ -1163,7 +1262,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * RoomSizeUnit.
+             * <p>The area unit (SQM/SQFT).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SQM</p>
              */
             public Builder roomSizeUnit(String roomSizeUnit) {
                 this.roomSizeUnit = roomSizeUnit;
@@ -1171,7 +1273,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * StandardRoomId.
+             * <p>The platform standard room type ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>standardRoomId</p>
              */
             public Builder standardRoomId(String standardRoomId) {
                 this.standardRoomId = standardRoomId;
@@ -1179,7 +1284,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * WindowType.
+             * <p>The window type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>WINDOW</p>
              */
             public Builder windowType(String windowType) {
                 this.windowType = windowType;
@@ -1187,7 +1295,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * WindowTypeDefect.
+             * <p>The defect window type code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SMALL_WINDOW</p>
              */
             public Builder windowTypeDefect(String windowTypeDefect) {
                 this.windowTypeDefect = windowTypeDefect;
@@ -1553,7 +1664,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * Address.
+             * <p>The address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>No.33 East Chang An Avenue</p>
              */
             public Builder address(String address) {
                 this.address = address;
@@ -1561,7 +1675,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * CheckInTime.
+             * <p>The default check-in time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>14:00</p>
              */
             public Builder checkInTime(String checkInTime) {
                 this.checkInTime = checkInTime;
@@ -1569,7 +1686,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * CheckOutTime.
+             * <p>The default check-out time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>12:00</p>
              */
             public Builder checkOutTime(String checkOutTime) {
                 this.checkOutTime = checkOutTime;
@@ -1577,7 +1697,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * CityName.
+             * <p>The city name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Beijing</p>
              */
             public Builder cityName(String cityName) {
                 this.cityName = cityName;
@@ -1585,7 +1708,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * CountryName.
+             * <p>The country name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>China</p>
              */
             public Builder countryName(String countryName) {
                 this.countryName = countryName;
@@ -1593,7 +1719,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * Description.
+             * <p>The hotel description.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Five-star luxury hotel</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1601,7 +1730,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * ErrorCode.
+             * <p>The single hotel error code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>HOTEL_NOT_FOUND</p>
              */
             public Builder errorCode(String errorCode) {
                 this.errorCode = errorCode;
@@ -1609,7 +1741,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * ErrorMessage.
+             * <p>The single hotel error description.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Hotel does not exist</p>
              */
             public Builder errorMessage(String errorMessage) {
                 this.errorMessage = errorMessage;
@@ -1617,7 +1752,7 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * Facilities.
+             * <p>The list of facilities.</p>
              */
             public Builder facilities(java.util.List<Facilities> facilities) {
                 this.facilities = facilities;
@@ -1625,7 +1760,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * HotelName.
+             * <p>The hotel name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Beijing Hotel</p>
              */
             public Builder hotelName(String hotelName) {
                 this.hotelName = hotelName;
@@ -1633,7 +1771,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * HotelNameCn.
+             * <p>The Chinese hotel name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>北京饭店</p>
              */
             public Builder hotelNameCn(String hotelNameCn) {
                 this.hotelNameCn = hotelNameCn;
@@ -1641,7 +1782,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * HotelType.
+             * <p>The hotel type (LUXURY/DELUXE/COMFORT).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>LUXURY</p>
              */
             public Builder hotelType(String hotelType) {
                 this.hotelType = hotelType;
@@ -1649,7 +1793,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * Latitude.
+             * <p>The latitude.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>39.9042</p>
              */
             public Builder latitude(String latitude) {
                 this.latitude = latitude;
@@ -1657,7 +1804,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * Longitude.
+             * <p>The longitude.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>116.4074</p>
              */
             public Builder longitude(String longitude) {
                 this.longitude = longitude;
@@ -1665,7 +1815,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * OpeningTime.
+             * <p>The opening year.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2018</p>
              */
             public Builder openingTime(Integer openingTime) {
                 this.openingTime = openingTime;
@@ -1673,7 +1826,7 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * Pictures.
+             * <p>The list of pictures.</p>
              */
             public Builder pictures(java.util.List<Pictures> pictures) {
                 this.pictures = pictures;
@@ -1681,7 +1834,7 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * Policies.
+             * <p>The hotel policy information.</p>
              */
             public Builder policies(java.util.List<Policies> policies) {
                 this.policies = policies;
@@ -1689,7 +1842,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * PositionType.
+             * <p>The source of the coordinates.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>GOOGLE</p>
              */
             public Builder positionType(String positionType) {
                 this.positionType = positionType;
@@ -1697,7 +1853,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * RenovationTime.
+             * <p>The renovation year.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2021</p>
              */
             public Builder renovationTime(Integer renovationTime) {
                 this.renovationTime = renovationTime;
@@ -1705,7 +1864,7 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * RoomTypes.
+             * <p>The room type list.</p>
              */
             public Builder roomTypes(java.util.List<RoomTypes> roomTypes) {
                 this.roomTypes = roomTypes;
@@ -1713,7 +1872,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * StandardHotelId.
+             * <p>The standard hotel ID on the platform.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>H001</p>
              */
             public Builder standardHotelId(String standardHotelId) {
                 this.standardHotelId = standardHotelId;
@@ -1721,7 +1883,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * Star.
+             * <p>The star rating.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
              */
             public Builder star(String star) {
                 this.star = star;
@@ -1729,7 +1894,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The hotel status (ONLINE/OFFLINE).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ONLINE</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -1737,7 +1905,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * Tel.
+             * <p>The contact number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>+86-10-65137766</p>
              */
             public Builder tel(String tel) {
                 this.tel = tel;
@@ -1745,7 +1916,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             }
 
             /**
-             * Timezone.
+             * <p>The hotel time zone (IANA ID).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Asia/Shanghai</p>
              */
             public Builder timezone(String timezone) {
                 this.timezone = timezone;
@@ -1799,7 +1973,7 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * Hotels.
+             * <p>The list of hotel details.</p>
              */
             public Builder hotels(java.util.List<Hotels> hotels) {
                 this.hotels = hotels;

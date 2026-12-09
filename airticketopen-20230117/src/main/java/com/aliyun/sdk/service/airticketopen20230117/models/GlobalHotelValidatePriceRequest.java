@@ -185,7 +185,7 @@ public class GlobalHotelValidatePriceRequest extends Request {
         }
 
         /**
-         * <p>The list of children\&quot;s ages.</p>
+         * <p>The list of children&quot;s ages.</p>
          * 
          * <strong>example:</strong>
          * <p>[8]</p>

@@ -102,7 +102,7 @@ public class FlightChangeOfOrderRequest extends Request {
         }
 
         /**
-         * <p>access_token.</p>
+         * <p>access_token</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class FlightChangeOfOrderRequest extends Request {
         }
 
         /**
-         * <p>The language setting. Defaults to the buyer account configuration.</p>
+         * <p>The multi-language setting. By default, the configuration of the buyer account is used.</p>
          * 
          * <strong>example:</strong>
          * <p>en_US</p>

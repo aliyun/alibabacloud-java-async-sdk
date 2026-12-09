@@ -102,6 +102,7 @@ public class QueryOrderRequest extends Request {
         } 
 
         /**
+         * <p>The distributor account ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -114,7 +115,10 @@ public class QueryOrderRequest extends Request {
         }
 
         /**
-         * ExternalOrderNo.
+         * <p>The external order number. You must specify at least one of OrderNo and ExternalOrderNo.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>EXT_ORDER_001</p>
          */
         public Builder externalOrderNo(String externalOrderNo) {
             this.putBodyParameter("ExternalOrderNo", externalOrderNo);
@@ -123,7 +127,10 @@ public class QueryOrderRequest extends Request {
         }
 
         /**
-         * OrderNo.
+         * <p>The sales order number. You must specify at least one of OrderNo and ExternalOrderNo.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SO202606290001</p>
          */
         public Builder orderNo(String orderNo) {
             this.putBodyParameter("OrderNo", orderNo);
@@ -132,7 +139,10 @@ public class QueryOrderRequest extends Request {
         }
 
         /**
-         * TracerId.
+         * <p>TracerId</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TracerId</p>
          */
         public Builder tracerId(String tracerId) {
             this.putBodyParameter("TracerId", tracerId);

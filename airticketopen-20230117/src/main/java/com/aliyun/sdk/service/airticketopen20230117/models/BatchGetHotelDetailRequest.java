@@ -103,6 +103,7 @@ public class BatchGetHotelDetailRequest extends Request {
         } 
 
         /**
+         * <p>The ID of the distributor account.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +116,10 @@ public class BatchGetHotelDetailRequest extends Request {
         }
 
         /**
-         * Language.
+         * <p>The language, such as en or zh.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>en</p>
          */
         public Builder language(String language) {
             this.putBodyParameter("Language", language);
@@ -124,6 +128,7 @@ public class BatchGetHotelDetailRequest extends Request {
         }
 
         /**
+         * <p>The list of standard hotel IDs. You can specify a maximum of 100 IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -137,7 +142,10 @@ public class BatchGetHotelDetailRequest extends Request {
         }
 
         /**
-         * TracerId.
+         * <p>TraceId</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TraceId</p>
          */
         public Builder tracerId(String tracerId) {
             this.putBodyParameter("TracerId", tracerId);

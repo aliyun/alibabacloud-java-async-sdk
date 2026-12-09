@@ -119,7 +119,7 @@ public class SearchHotelListResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The business data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -127,7 +127,10 @@ public class SearchHotelListResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorCode.
+         * <p>The error code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CityCodeRequired</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -135,7 +138,10 @@ public class SearchHotelListResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorMsg.
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>The city code cannot be empty</p>
          */
         public Builder errorMsg(String errorMsg) {
             this.errorMsg = errorMsg;
@@ -143,7 +149,10 @@ public class SearchHotelListResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>260E4F99-983D-1919-834C-5C42E98E5B2B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -151,7 +160,10 @@ public class SearchHotelListResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -159,7 +171,10 @@ public class SearchHotelListResponseBody extends TeaModel {
         }
 
         /**
-         * TracerId.
+         * <p>traceId</p>
+         * 
+         * <strong>example:</strong>
+         * <p>traceId</p>
          */
         public Builder tracerId(String tracerId) {
             this.tracerId = tracerId;
@@ -264,7 +279,10 @@ public class SearchHotelListResponseBody extends TeaModel {
             } 
 
             /**
-             * CityName.
+             * <p>The name of the city.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Beijing</p>
              */
             public Builder cityName(String cityName) {
                 this.cityName = cityName;
@@ -272,7 +290,10 @@ public class SearchHotelListResponseBody extends TeaModel {
             }
 
             /**
-             * CountryName.
+             * <p>The name of the country.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>China</p>
              */
             public Builder countryName(String countryName) {
                 this.countryName = countryName;
@@ -280,7 +301,10 @@ public class SearchHotelListResponseBody extends TeaModel {
             }
 
             /**
-             * HotelName.
+             * <p>The name of the hotel.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Beijing Hotel</p>
              */
             public Builder hotelName(String hotelName) {
                 this.hotelName = hotelName;
@@ -288,7 +312,10 @@ public class SearchHotelListResponseBody extends TeaModel {
             }
 
             /**
-             * StandardHotelId.
+             * <p>The standard hotel ID on the platform.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>H001</p>
              */
             public Builder standardHotelId(String standardHotelId) {
                 this.standardHotelId = standardHotelId;
@@ -296,7 +323,10 @@ public class SearchHotelListResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The status of the hotel. Valid values: ONLINE and OFFLINE.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ONLINE</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -363,7 +393,7 @@ public class SearchHotelListResponseBody extends TeaModel {
             } 
 
             /**
-             * Hotels.
+             * <p>The list of hotels.</p>
              */
             public Builder hotels(java.util.List<Hotels> hotels) {
                 this.hotels = hotels;
@@ -371,7 +401,10 @@ public class SearchHotelListResponseBody extends TeaModel {
             }
 
             /**
-             * Total.
+             * <p>The total number of entries.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder total(Integer total) {
                 this.total = total;

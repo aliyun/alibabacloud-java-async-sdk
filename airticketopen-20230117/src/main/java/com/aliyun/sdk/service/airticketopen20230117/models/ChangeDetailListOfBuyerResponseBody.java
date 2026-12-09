@@ -132,7 +132,10 @@ public class ChangeDetailListOfBuyerResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -140,7 +143,7 @@ public class ChangeDetailListOfBuyerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data returned for a successful request.</p>
+         * <p>The data returned when the request is successful.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -159,7 +162,7 @@ public class ChangeDetailListOfBuyerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data returned with the error.</p>
+         * <p>The data returned in the error response.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -181,7 +184,7 @@ public class ChangeDetailListOfBuyerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code. The value is always 200 for successful HTTP requests.</p>
+         * <p>The HTTP status code. A value of 200 indicates that the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -335,13 +338,13 @@ public class ChangeDetailListOfBuyerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The application order status. Valid values:</p>
+             * <p>The status of the application. Valid values:</p>
              * <ul>
              * <li>0: initial state</li>
              * <li>1: pending payment</li>
              * <li>2: payment successful</li>
              * <li>3: change successful</li>
-             * <li>4: change closed.</li>
+             * <li>4: change closed</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -360,7 +363,7 @@ public class ChangeDetailListOfBuyerResponseBody extends TeaModel {
              * <li>2: payment successful</li>
              * <li>3: transaction successful</li>
              * <li>4: paid order closed successfully</li>
-             * <li>5: unpaid order closed successfully.</li>
+             * <li>5: unpaid order closed successfully</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -372,7 +375,7 @@ public class ChangeDetailListOfBuyerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The transaction number.</p>
+             * <p>The transaction serial number.</p>
              * 
              * <strong>example:</strong>
              * <p>hkduendkd-2023-dj0</p>
@@ -383,7 +386,7 @@ public class ChangeDetailListOfBuyerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The order creation time. The value is a UTC timestamp.</p>
+             * <p>The time when the order was created, specified as a UTC timestamp.</p>
              * 
              * <strong>example:</strong>
              * <p>1677415274000</p>
@@ -490,7 +493,7 @@ public class ChangeDetailListOfBuyerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of records per page.</p>
+             * <p>The number of entries per page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -501,7 +504,7 @@ public class ChangeDetailListOfBuyerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of records.</p>
+             * <p>The total number of entries.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -582,7 +585,7 @@ public class ChangeDetailListOfBuyerResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The data list.</p>
+             * <p>The list of data.</p>
              */
             public Builder list(java.util.List<List> list) {
                 this.list = list;

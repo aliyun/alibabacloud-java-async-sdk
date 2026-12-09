@@ -75,6 +75,7 @@ public class TicketQueryShelfRequest extends Request {
         } 
 
         /**
+         * <p>The distributor account.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,6 +88,7 @@ public class TicketQueryShelfRequest extends Request {
         }
 
         /**
+         * <p>The scenic spot ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

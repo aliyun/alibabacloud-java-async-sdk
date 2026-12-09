@@ -119,7 +119,7 @@ public class ValidatePriceResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The business data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -127,7 +127,10 @@ public class ValidatePriceResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorCode.
+         * <p>The error code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CreateOrderFailed</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -135,7 +138,10 @@ public class ValidatePriceResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorMsg.
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Failed to create the order</p>
          */
         public Builder errorMsg(String errorMsg) {
             this.errorMsg = errorMsg;
@@ -143,7 +149,10 @@ public class ValidatePriceResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>260E4F99-983D-1919-834C-5C42E98E5B2B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -151,7 +160,10 @@ public class ValidatePriceResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -159,7 +171,10 @@ public class ValidatePriceResponseBody extends TeaModel {
         }
 
         /**
-         * TracerId.
+         * <p>traceId</p>
+         * 
+         * <strong>example:</strong>
+         * <p>traceId</p>
          */
         public Builder tracerId(String tracerId) {
             this.tracerId = tracerId;
@@ -277,7 +292,10 @@ public class ValidatePriceResponseBody extends TeaModel {
             } 
 
             /**
-             * Currency.
+             * <p>The currency. This field has a value only when the penalty type is AMOUNT.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>USD</p>
              */
             public Builder currency(String currency) {
                 this.currency = currency;
@@ -285,7 +303,10 @@ public class ValidatePriceResponseBody extends TeaModel {
             }
 
             /**
-             * End.
+             * <p>The effective end time, expressed as a UTC millisecond timestamp.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1672617600000</p>
              */
             public Builder end(Long end) {
                 this.end = end;
@@ -293,7 +314,10 @@ public class ValidatePriceResponseBody extends TeaModel {
             }
 
             /**
-             * PenaltyType.
+             * <p>The penalty type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PERCENTAGE</p>
              */
             public Builder penaltyType(String penaltyType) {
                 this.penaltyType = penaltyType;
@@ -301,7 +325,10 @@ public class ValidatePriceResponseBody extends TeaModel {
             }
 
             /**
-             * PenaltyValue.
+             * <p>The penalty value, expressed as a ratio, amount, or number of nights.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>50</p>
              */
             public Builder penaltyValue(String penaltyValue) {
                 this.penaltyValue = penaltyValue;
@@ -309,7 +336,10 @@ public class ValidatePriceResponseBody extends TeaModel {
             }
 
             /**
-             * Start.
+             * <p>The effective start time, expressed as a UTC millisecond timestamp.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1672531200000</p>
              */
             public Builder start(Long start) {
                 this.start = start;
@@ -317,7 +347,10 @@ public class ValidatePriceResponseBody extends TeaModel {
             }
 
             /**
-             * TracerId.
+             * <p>traceId</p>
+             * 
+             * <strong>example:</strong>
+             * <p>traceId</p>
              */
             public Builder tracerId(String tracerId) {
                 this.tracerId = tracerId;
@@ -397,7 +430,7 @@ public class ValidatePriceResponseBody extends TeaModel {
             } 
 
             /**
-             * Penalties.
+             * <p>The list of cancellation penalty details.</p>
              */
             public Builder penalties(java.util.List<Penalties> penalties) {
                 this.penalties = penalties;
@@ -405,7 +438,10 @@ public class ValidatePriceResponseBody extends TeaModel {
             }
 
             /**
-             * PolicyType.
+             * <p>The cancellation policy type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>FREE_CANCELLATION</p>
              */
             public Builder policyType(String policyType) {
                 this.policyType = policyType;
@@ -413,7 +449,10 @@ public class ValidatePriceResponseBody extends TeaModel {
             }
 
             /**
-             * TracerId.
+             * <p>traceId</p>
+             * 
+             * <strong>example:</strong>
+             * <p>traceId</p>
              */
             public Builder tracerId(String tracerId) {
                 this.tracerId = tracerId;
@@ -493,7 +532,10 @@ public class ValidatePriceResponseBody extends TeaModel {
             } 
 
             /**
-             * Amount.
+             * <p>The amount, expressed in the smallest currency unit.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5000</p>
              */
             public Builder amount(String amount) {
                 this.amount = amount;
@@ -501,7 +543,10 @@ public class ValidatePriceResponseBody extends TeaModel {
             }
 
             /**
-             * Date.
+             * <p>The date in yyyy-MM-dd format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-07-01</p>
              */
             public Builder date(String date) {
                 this.date = date;
@@ -509,7 +554,10 @@ public class ValidatePriceResponseBody extends TeaModel {
             }
 
             /**
-             * TracerId.
+             * <p>traceId</p>
+             * 
+             * <strong>example:</strong>
+             * <p>traceId</p>
              */
             public Builder tracerId(String tracerId) {
                 this.tracerId = tracerId;
@@ -602,7 +650,10 @@ public class ValidatePriceResponseBody extends TeaModel {
             } 
 
             /**
-             * Currency.
+             * <p>The currency.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>USD</p>
              */
             public Builder currency(String currency) {
                 this.currency = currency;
@@ -610,7 +661,7 @@ public class ValidatePriceResponseBody extends TeaModel {
             }
 
             /**
-             * NightlyPrices.
+             * <p>The nightly price breakdown.</p>
              */
             public Builder nightlyPrices(java.util.List<NightlyPrices> nightlyPrices) {
                 this.nightlyPrices = nightlyPrices;
@@ -618,7 +669,10 @@ public class ValidatePriceResponseBody extends TeaModel {
             }
 
             /**
-             * TotalAmount.
+             * <p>The total amount, expressed in the smallest currency unit.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10000</p>
              */
             public Builder totalAmount(String totalAmount) {
                 this.totalAmount = totalAmount;
@@ -626,7 +680,10 @@ public class ValidatePriceResponseBody extends TeaModel {
             }
 
             /**
-             * TracerId.
+             * <p>traceId</p>
+             * 
+             * <strong>example:</strong>
+             * <p>traceId</p>
              */
             public Builder tracerId(String tracerId) {
                 this.tracerId = tracerId;
@@ -719,7 +776,7 @@ public class ValidatePriceResponseBody extends TeaModel {
             } 
 
             /**
-             * CancellationPolicies.
+             * <p>The cancellation policies.</p>
              */
             public Builder cancellationPolicies(java.util.List<CancellationPolicies> cancellationPolicies) {
                 this.cancellationPolicies = cancellationPolicies;
@@ -727,7 +784,10 @@ public class ValidatePriceResponseBody extends TeaModel {
             }
 
             /**
-             * ItemOfferId.
+             * <p>The price validation result ID, used for subsequent order creation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>itemOffer_123</p>
              */
             public Builder itemOfferId(String itemOfferId) {
                 this.itemOfferId = itemOfferId;
@@ -735,7 +795,7 @@ public class ValidatePriceResponseBody extends TeaModel {
             }
 
             /**
-             * Pricing.
+             * <p>The pricing information.</p>
              */
             public Builder pricing(Pricing pricing) {
                 this.pricing = pricing;
@@ -743,7 +803,10 @@ public class ValidatePriceResponseBody extends TeaModel {
             }
 
             /**
-             * TracerId.
+             * <p>traceId</p>
+             * 
+             * <strong>example:</strong>
+             * <p>traceId</p>
              */
             public Builder tracerId(String tracerId) {
                 this.tracerId = tracerId;

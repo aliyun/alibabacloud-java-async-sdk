@@ -147,6 +147,7 @@ public class ValidatePriceRequest extends Request {
         } 
 
         /**
+         * <p>The distributor account ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -159,6 +160,7 @@ public class ValidatePriceRequest extends Request {
         }
 
         /**
+         * <p>The number of adults per room.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -171,7 +173,10 @@ public class ValidatePriceRequest extends Request {
         }
 
         /**
-         * Children.
+         * <p>The number of children per room.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder children(Integer children) {
             this.putBodyParameter("Children", children);
@@ -180,7 +185,10 @@ public class ValidatePriceRequest extends Request {
         }
 
         /**
-         * ChildrenAges.
+         * <p>The list of children&quot;s ages.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder childrenAges(java.util.List<Integer> childrenAges) {
             String childrenAgesShrink = shrink(childrenAges, "ChildrenAges", "json");
@@ -190,6 +198,7 @@ public class ValidatePriceRequest extends Request {
         }
 
         /**
+         * <p>The offer key.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -202,6 +211,7 @@ public class ValidatePriceRequest extends Request {
         }
 
         /**
+         * <p>The number of rooms.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -214,7 +224,10 @@ public class ValidatePriceRequest extends Request {
         }
 
         /**
-         * TracerId.
+         * <p>traceId</p>
+         * 
+         * <strong>example:</strong>
+         * <p>traceId</p>
          */
         public Builder tracerId(String tracerId) {
             this.putBodyParameter("TracerId", tracerId);

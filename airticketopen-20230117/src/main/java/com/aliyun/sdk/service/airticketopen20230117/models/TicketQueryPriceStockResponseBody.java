@@ -106,7 +106,7 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -114,7 +114,10 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorCode.
+         * <p>The error code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ScenicIdInvalid</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -122,7 +125,10 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorMsg.
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Invalid ScenicId</p>
          */
         public Builder errorMsg(String errorMsg) {
             this.errorMsg = errorMsg;
@@ -130,7 +136,10 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +147,10 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -204,7 +216,10 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             } 
 
             /**
-             * Amount.
+             * <p>The amount in the smallest unit of the currency.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10000</p>
              */
             public Builder amount(Long amount) {
                 this.amount = amount;
@@ -212,7 +227,10 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             }
 
             /**
-             * CurrencyCode.
+             * <p>The currency code, such as USD or CNY.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>USD</p>
              */
             public Builder currencyCode(String currencyCode) {
                 this.currencyCode = currencyCode;
@@ -279,7 +297,10 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             } 
 
             /**
-             * Amount.
+             * <p>The amount in the smallest unit of the currency.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10000</p>
              */
             public Builder amount(Long amount) {
                 this.amount = amount;
@@ -287,7 +308,10 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             }
 
             /**
-             * CurrencyCode.
+             * <p>The currency code, such as USD or CNY.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>USD</p>
              */
             public Builder currencyCode(String currencyCode) {
                 this.currencyCode = currencyCode;
@@ -354,7 +378,10 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             } 
 
             /**
-             * Amount.
+             * <p>The amount in the smallest unit of the currency.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10000</p>
              */
             public Builder amount(Long amount) {
                 this.amount = amount;
@@ -362,7 +389,10 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             }
 
             /**
-             * CurrencyCode.
+             * <p>The currency code, such as USD or CNY.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>USD</p>
              */
             public Builder currencyCode(String currencyCode) {
                 this.currencyCode = currencyCode;
@@ -468,7 +498,10 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             } 
 
             /**
-             * Date.
+             * <p>The date. Format: yyyy-MM-dd.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-10-01</p>
              */
             public Builder date(String date) {
                 this.date = date;
@@ -476,7 +509,7 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             }
 
             /**
-             * DistributionPrice.
+             * <p>The distribution price.</p>
              */
             public Builder distributionPrice(DistributionPrice distributionPrice) {
                 this.distributionPrice = distributionPrice;
@@ -484,7 +517,7 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             }
 
             /**
-             * MarketPrice.
+             * <p>The market price.</p>
              */
             public Builder marketPrice(MarketPrice marketPrice) {
                 this.marketPrice = marketPrice;
@@ -492,7 +525,10 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             }
 
             /**
-             * Stock.
+             * <p>The inventory quantity.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder stock(Long stock) {
                 this.stock = stock;
@@ -500,7 +536,7 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             }
 
             /**
-             * SuggestedPrice.
+             * <p>The suggested retail price.</p>
              */
             public Builder suggestedPrice(SuggestedPrice suggestedPrice) {
                 this.suggestedPrice = suggestedPrice;
@@ -567,7 +603,10 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             } 
 
             /**
-             * Amount.
+             * <p>The amount in the smallest unit of the currency.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10000</p>
              */
             public Builder amount(Long amount) {
                 this.amount = amount;
@@ -575,7 +614,10 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             }
 
             /**
-             * CurrencyCode.
+             * <p>The currency code, such as USD or CNY.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>USD</p>
              */
             public Builder currencyCode(String currencyCode) {
                 this.currencyCode = currencyCode;
@@ -642,7 +684,10 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             } 
 
             /**
-             * Amount.
+             * <p>The amount in the smallest unit of the currency.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10000</p>
              */
             public Builder amount(Long amount) {
                 this.amount = amount;
@@ -650,7 +695,10 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             }
 
             /**
-             * CurrencyCode.
+             * <p>The currency code, such as USD or CNY.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>USD</p>
              */
             public Builder currencyCode(String currencyCode) {
                 this.currencyCode = currencyCode;
@@ -717,7 +765,10 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             } 
 
             /**
-             * Amount.
+             * <p>The amount in the smallest unit of the currency.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10000</p>
              */
             public Builder amount(Long amount) {
                 this.amount = amount;
@@ -725,7 +776,10 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             }
 
             /**
-             * CurrencyCode.
+             * <p>The currency code, such as USD or CNY.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>USD</p>
              */
             public Builder currencyCode(String currencyCode) {
                 this.currencyCode = currencyCode;
@@ -818,7 +872,7 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             } 
 
             /**
-             * DistributionPrice.
+             * <p>The distribution price.</p>
              */
             public Builder distributionPrice(NormalPriceStockDistributionPrice distributionPrice) {
                 this.distributionPrice = distributionPrice;
@@ -826,7 +880,7 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             }
 
             /**
-             * MarketPrice.
+             * <p>The market price.</p>
              */
             public Builder marketPrice(NormalPriceStockMarketPrice marketPrice) {
                 this.marketPrice = marketPrice;
@@ -834,7 +888,10 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             }
 
             /**
-             * Stock.
+             * <p>The inventory quantity.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder stock(Long stock) {
                 this.stock = stock;
@@ -842,7 +899,7 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             }
 
             /**
-             * SuggestedPrice.
+             * <p>The suggested selling price.</p>
              */
             public Builder suggestedPrice(NormalPriceStockSuggestedPrice suggestedPrice) {
                 this.suggestedPrice = suggestedPrice;
@@ -935,7 +992,7 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             } 
 
             /**
-             * CalendarPriceStocks.
+             * <p>The calendar inventory pricing information.</p>
              */
             public Builder calendarPriceStocks(java.util.List<CalendarPriceStocks> calendarPriceStocks) {
                 this.calendarPriceStocks = calendarPriceStocks;
@@ -943,7 +1000,7 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             }
 
             /**
-             * NormalPriceStock.
+             * <p>The regular inventory pricing information.</p>
              */
             public Builder normalPriceStock(NormalPriceStock normalPriceStock) {
                 this.normalPriceStock = normalPriceStock;
@@ -951,7 +1008,10 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             }
 
             /**
-             * ProductId.
+             * <p>The product ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123456</p>
              */
             public Builder productId(String productId) {
                 this.productId = productId;
@@ -959,7 +1019,10 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
             }
 
             /**
-             * StockType.
+             * <p>The inventory type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder stockType(Integer stockType) {
                 this.stockType = stockType;

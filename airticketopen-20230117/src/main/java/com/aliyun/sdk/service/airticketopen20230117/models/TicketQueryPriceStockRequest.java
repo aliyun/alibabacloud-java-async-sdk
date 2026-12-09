@@ -103,6 +103,7 @@ public class TicketQueryPriceStockRequest extends Request {
         } 
 
         /**
+         * <p>The distributor account.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +116,10 @@ public class TicketQueryPriceStockRequest extends Request {
         }
 
         /**
-         * EndDate.
+         * <p>The end date of the query. Format: yyyy-MM-dd.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-10-30</p>
          */
         public Builder endDate(String endDate) {
             this.putBodyParameter("EndDate", endDate);
@@ -124,6 +128,7 @@ public class TicketQueryPriceStockRequest extends Request {
         }
 
         /**
+         * <p>The product ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -136,7 +141,10 @@ public class TicketQueryPriceStockRequest extends Request {
         }
 
         /**
-         * StartDate.
+         * <p>The start date of the query. Format: yyyy-MM-dd.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-10-01</p>
          */
         public Builder startDate(String startDate) {
             this.putBodyParameter("StartDate", startDate);

@@ -143,7 +143,7 @@ public class BookResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data returned for a successful request.</p>
+         * <p>The data returned when the request is successfully processed.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -162,7 +162,7 @@ public class BookResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data returned with the error.</p>
+         * <p>The data carried in the error response.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -184,7 +184,7 @@ public class BookResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code. The value is always 200 for successful HTTP requests.</p>
+         * <p>The HTTP request status. The value is always 200.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -290,7 +290,10 @@ public class BookResponseBody extends TeaModel {
             } 
 
             /**
-             * pay_intended_amount.
+             * <p>The intended payment amount, which is the deduction price converted from the quotation price.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>14.2854</p>
              */
             public Builder payIntendedAmount(String payIntendedAmount) {
                 this.payIntendedAmount = payIntendedAmount;
@@ -298,7 +301,10 @@ public class BookResponseBody extends TeaModel {
             }
 
             /**
-             * pay_intended_currency_code.
+             * <p>The intended payment currency code, which is the deduction currency and the actual currency paid by the user.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CNY</p>
              */
             public Builder payIntendedCurrencyCode(String payIntendedCurrencyCode) {
                 this.payIntendedCurrencyCode = payIntendedCurrencyCode;
@@ -306,7 +312,10 @@ public class BookResponseBody extends TeaModel {
             }
 
             /**
-             * quotation_currency_code.
+             * <p>The quotation currency code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>USD</p>
              */
             public Builder quotationCurrencyCode(String quotationCurrencyCode) {
                 this.quotationCurrencyCode = quotationCurrencyCode;
@@ -314,7 +323,10 @@ public class BookResponseBody extends TeaModel {
             }
 
             /**
-             * to_pay_currency_rate.
+             * <p>The locked exchange rate, which is the exchange rate used to convert the quotation price to the actual payment price.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>7.1427</p>
              */
             public Builder toPayCurrencyRate(String toPayCurrencyRate) {
                 this.toPayCurrencyRate = toPayCurrencyRate;
@@ -368,7 +380,7 @@ public class BookResponseBody extends TeaModel {
             } 
 
             /**
-             * aba_pay_lock_rate_info.
+             * <p>The ABA locked exchange rate information. This parameter has a value only when the payment method is ABA payment and the quotation currency is different from the deduction currency.</p>
              */
             public Builder abaPayLockRateInfo(AbaPayLockRateInfo abaPayLockRateInfo) {
                 this.abaPayLockRateInfo = abaPayLockRateInfo;
@@ -435,7 +447,7 @@ public class BookResponseBody extends TeaModel {
             } 
 
             /**
-             * order_attribute.
+             * <p>The order attributes.</p>
              */
             public Builder orderAttribute(OrderAttribute orderAttribute) {
                 this.orderAttribute = orderAttribute;
@@ -593,7 +605,10 @@ public class BookResponseBody extends TeaModel {
             } 
 
             /**
-             * pay_intended_amount.
+             * <p>The intended payment amount, which is the deduction price converted from the quotation price.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>14.2854</p>
              */
             public Builder payIntendedAmount(String payIntendedAmount) {
                 this.payIntendedAmount = payIntendedAmount;
@@ -601,7 +616,10 @@ public class BookResponseBody extends TeaModel {
             }
 
             /**
-             * pay_intended_currency_code.
+             * <p>The intended payment currency code, which is the deduction currency and the actual currency paid by the user.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CNY</p>
              */
             public Builder payIntendedCurrencyCode(String payIntendedCurrencyCode) {
                 this.payIntendedCurrencyCode = payIntendedCurrencyCode;
@@ -609,7 +627,10 @@ public class BookResponseBody extends TeaModel {
             }
 
             /**
-             * quotation_currency_code.
+             * <p>The quotation currency code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>USD</p>
              */
             public Builder quotationCurrencyCode(String quotationCurrencyCode) {
                 this.quotationCurrencyCode = quotationCurrencyCode;
@@ -617,7 +638,10 @@ public class BookResponseBody extends TeaModel {
             }
 
             /**
-             * to_pay_currency_rate.
+             * <p>The locked exchange rate, which is the exchange rate used to convert the quotation price to the actual payment price.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>7.1427</p>
              */
             public Builder toPayCurrencyRate(String toPayCurrencyRate) {
                 this.toPayCurrencyRate = toPayCurrencyRate;
@@ -671,7 +695,7 @@ public class BookResponseBody extends TeaModel {
             } 
 
             /**
-             * aba_pay_lock_rate_info.
+             * <p>The ABA locked exchange rate information. This parameter has a value only when the payment method is ABA payment and the quotation currency is different from the deduction currency.</p>
              */
             public Builder abaPayLockRateInfo(OrderAttributeAbaPayLockRateInfo abaPayLockRateInfo) {
                 this.abaPayLockRateInfo = abaPayLockRateInfo;
@@ -738,7 +762,7 @@ public class BookResponseBody extends TeaModel {
             } 
 
             /**
-             * order_attribute.
+             * <p>The order attributes.</p>
              */
             public Builder orderAttribute(OrderListOrderAttribute orderAttribute) {
                 this.orderAttribute = orderAttribute;
@@ -803,7 +827,7 @@ public class BookResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of order information. If you call the Book operation again with the same parameters after a successful booking, the order number is returned.</p>
+             * <p>The list of order information. If a booking request is repeatedly submitted with the same input parameters and the previous booking was successful, the order number is returned.</p>
              */
             public Builder orderList(java.util.List<ErrorDataOrderList> orderList) {
                 this.orderList = orderList;

@@ -119,7 +119,7 @@ public class QueryOrderResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The business data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -127,7 +127,10 @@ public class QueryOrderResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorCode.
+         * <p>The error code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CreateOrderFailed</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -135,7 +138,10 @@ public class QueryOrderResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorMsg.
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Failed to create order</p>
          */
         public Builder errorMsg(String errorMsg) {
             this.errorMsg = errorMsg;
@@ -143,7 +149,10 @@ public class QueryOrderResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>260E4F99-983D-1919-834C-5C42E98E5B2B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -151,7 +160,10 @@ public class QueryOrderResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -159,7 +171,10 @@ public class QueryOrderResponseBody extends TeaModel {
         }
 
         /**
-         * TracerId.
+         * <p>TracerId</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TracerId</p>
          */
         public Builder tracerId(String tracerId) {
             this.tracerId = tracerId;
@@ -277,7 +292,10 @@ public class QueryOrderResponseBody extends TeaModel {
             } 
 
             /**
-             * Currency.
+             * <p>The currency code. This parameter has a value only when the penalty type is AMOUNT.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>USD</p>
              */
             public Builder currency(String currency) {
                 this.currency = currency;
@@ -285,7 +303,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * End.
+             * <p>The effective end time (UTC timestamp in milliseconds).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1672617600000</p>
              */
             public Builder end(Long end) {
                 this.end = end;
@@ -293,7 +314,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * PenaltyType.
+             * <p>The penalty type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PERCENTAGE</p>
              */
             public Builder penaltyType(String penaltyType) {
                 this.penaltyType = penaltyType;
@@ -301,7 +325,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * PenaltyValue.
+             * <p>The penalty value, which can be a percentage, an amount, or a number of nights.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>50</p>
              */
             public Builder penaltyValue(String penaltyValue) {
                 this.penaltyValue = penaltyValue;
@@ -309,7 +336,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * Start.
+             * <p>The effective start time (UTC timestamp in milliseconds).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1672531200000</p>
              */
             public Builder start(Long start) {
                 this.start = start;
@@ -317,7 +347,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * TracerId.
+             * <p>TracerId</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TracerId</p>
              */
             public Builder tracerId(String tracerId) {
                 this.tracerId = tracerId;
@@ -397,7 +430,7 @@ public class QueryOrderResponseBody extends TeaModel {
             } 
 
             /**
-             * Penalties.
+             * <p>The details of the cancellation and modification penalties.</p>
              */
             public Builder penalties(java.util.List<Penalties> penalties) {
                 this.penalties = penalties;
@@ -405,7 +438,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * PolicyType.
+             * <p>The type of the cancellation and modification policy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>FREE_CANCELLATION</p>
              */
             public Builder policyType(String policyType) {
                 this.policyType = policyType;
@@ -413,7 +449,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * TracerId.
+             * <p>TracerId</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TracerId</p>
              */
             public Builder tracerId(String tracerId) {
                 this.tracerId = tracerId;
@@ -493,7 +532,10 @@ public class QueryOrderResponseBody extends TeaModel {
             } 
 
             /**
-             * CurrencyCode.
+             * <p>The currency code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>USD</p>
              */
             public Builder currencyCode(String currencyCode) {
                 this.currencyCode = currencyCode;
@@ -501,7 +543,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * DefaultFractionDigits.
+             * <p>DefaultFractionDigits</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder defaultFractionDigits(Integer defaultFractionDigits) {
                 this.defaultFractionDigits = defaultFractionDigits;
@@ -509,7 +554,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * NumericCode.
+             * <p>NumericCode</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder numericCode(Integer numericCode) {
                 this.numericCode = numericCode;
@@ -576,7 +624,10 @@ public class QueryOrderResponseBody extends TeaModel {
             } 
 
             /**
-             * Cent.
+             * <p>cent</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder cent(Long cent) {
                 this.cent = cent;
@@ -584,7 +635,7 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * Currency.
+             * <p>The currency.</p>
              */
             public Builder currency(Currency currency) {
                 this.currency = currency;
@@ -651,7 +702,10 @@ public class QueryOrderResponseBody extends TeaModel {
             } 
 
             /**
-             * Date.
+             * <p>The date.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>LocalDate</p>
              */
             public Builder date(String date) {
                 this.date = date;
@@ -659,7 +713,7 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * Price.
+             * <p>The price.</p>
              */
             public Builder price(Price price) {
                 this.price = price;
@@ -739,7 +793,10 @@ public class QueryOrderResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Breakfast included</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -747,7 +804,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * MealType.
+             * <p>The meal type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>BREAKFAST</p>
              */
             public Builder mealType(String mealType) {
                 this.mealType = mealType;
@@ -755,7 +815,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * TracerId.
+             * <p>TracerId</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TracerId</p>
              */
             public Builder tracerId(String tracerId) {
                 this.tracerId = tracerId;
@@ -835,7 +898,10 @@ public class QueryOrderResponseBody extends TeaModel {
             } 
 
             /**
-             * Amount.
+             * <p>The amount in the smallest currency unit.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10000</p>
              */
             public Builder amount(String amount) {
                 this.amount = amount;
@@ -843,7 +909,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * Currency.
+             * <p>The currency code based on ISO 4217.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>USD</p>
              */
             public Builder currency(String currency) {
                 this.currency = currency;
@@ -851,7 +920,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * TracerId.
+             * <p>TracerId</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TraceId</p>
              */
             public Builder tracerId(String tracerId) {
                 this.tracerId = tracerId;
@@ -996,7 +1068,7 @@ public class QueryOrderResponseBody extends TeaModel {
             } 
 
             /**
-             * CancelPolicy.
+             * <p>The cancellation and modification policy.</p>
              */
             public Builder cancelPolicy(CancelPolicy cancelPolicy) {
                 this.cancelPolicy = cancelPolicy;
@@ -1004,7 +1076,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * CheckIn.
+             * <p>The check-in date in yyyy-MM-dd format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-07-01</p>
              */
             public Builder checkIn(String checkIn) {
                 this.checkIn = checkIn;
@@ -1012,7 +1087,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * CheckInNumber.
+             * <p>The number of guests.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder checkInNumber(Integer checkInNumber) {
                 this.checkInNumber = checkInNumber;
@@ -1020,7 +1098,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * CheckOut.
+             * <p>The check-out date in yyyy-MM-dd format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-07-03</p>
              */
             public Builder checkOut(String checkOut) {
                 this.checkOut = checkOut;
@@ -1028,7 +1109,7 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * DailyPrices.
+             * <p>The daily room rates.</p>
              */
             public Builder dailyPrices(java.util.List<DailyPrices> dailyPrices) {
                 this.dailyPrices = dailyPrices;
@@ -1036,7 +1117,7 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * Meal.
+             * <p>The meal information.</p>
              */
             public Builder meal(Meal meal) {
                 this.meal = meal;
@@ -1044,7 +1125,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * RoomCount.
+             * <p>The number of rooms.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder roomCount(Integer roomCount) {
                 this.roomCount = roomCount;
@@ -1052,7 +1136,7 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * SellingTotalPrice.
+             * <p>The total selling price.</p>
              */
             public Builder sellingTotalPrice(SellingTotalPrice sellingTotalPrice) {
                 this.sellingTotalPrice = sellingTotalPrice;
@@ -1132,7 +1216,10 @@ public class QueryOrderResponseBody extends TeaModel {
             } 
 
             /**
-             * Amount.
+             * <p>The amount in the smallest currency unit.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10000</p>
              */
             public Builder amount(String amount) {
                 this.amount = amount;
@@ -1140,7 +1227,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * Currency.
+             * <p>The currency code based on ISO 4217.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>USD</p>
              */
             public Builder currency(String currency) {
                 this.currency = currency;
@@ -1148,7 +1238,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * TracerId.
+             * <p>TracerId</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TracerId</p>
              */
             public Builder tracerId(String tracerId) {
                 this.tracerId = tracerId;
@@ -1241,7 +1334,7 @@ public class QueryOrderResponseBody extends TeaModel {
             } 
 
             /**
-             * Amount.
+             * <p>The payment amount.</p>
              */
             public Builder amount(Amount amount) {
                 this.amount = amount;
@@ -1249,7 +1342,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * GmtPaid.
+             * <p>The payment completion time (UTC timestamp in milliseconds).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1672531200000</p>
              */
             public Builder gmtPaid(Long gmtPaid) {
                 this.gmtPaid = gmtPaid;
@@ -1257,7 +1353,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * PaymentMethod.
+             * <p>The payment method.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>BALANCE</p>
              */
             public Builder paymentMethod(String paymentMethod) {
                 this.paymentMethod = paymentMethod;
@@ -1265,7 +1364,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * PaymentTransactionId.
+             * <p>The payment transaction ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PAY202606290001</p>
              */
             public Builder paymentTransactionId(String paymentTransactionId) {
                 this.paymentTransactionId = paymentTransactionId;
@@ -1345,7 +1447,10 @@ public class QueryOrderResponseBody extends TeaModel {
             } 
 
             /**
-             * Amount.
+             * <p>The amount in the smallest currency unit.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10000</p>
              */
             public Builder amount(String amount) {
                 this.amount = amount;
@@ -1353,7 +1458,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * Currency.
+             * <p>The currency code based on ISO 4217.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>USD</p>
              */
             public Builder currency(String currency) {
                 this.currency = currency;
@@ -1361,7 +1469,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * TracerId.
+             * <p>TracerId</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TraceId</p>
              */
             public Builder tracerId(String tracerId) {
                 this.tracerId = tracerId;
@@ -1441,7 +1552,10 @@ public class QueryOrderResponseBody extends TeaModel {
             } 
 
             /**
-             * Amount.
+             * <p>The amount in the smallest currency unit.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10000</p>
              */
             public Builder amount(String amount) {
                 this.amount = amount;
@@ -1449,7 +1563,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * Currency.
+             * <p>The currency code based on ISO 4217.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>USD</p>
              */
             public Builder currency(String currency) {
                 this.currency = currency;
@@ -1457,7 +1574,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * TracerId.
+             * <p>TracerId</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TraceId</p>
              */
             public Builder tracerId(String tracerId) {
                 this.tracerId = tracerId;
@@ -1589,7 +1709,10 @@ public class QueryOrderResponseBody extends TeaModel {
             } 
 
             /**
-             * GmtCreate.
+             * <p>The creation time of the refund order. The value is a UTC timestamp in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1672531200000</p>
              */
             public Builder gmtCreate(Long gmtCreate) {
                 this.gmtCreate = gmtCreate;
@@ -1597,7 +1720,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * RefundTransactionId.
+             * <p>The refund transaction ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TXN001</p>
              */
             public Builder refundTransactionId(String refundTransactionId) {
                 this.refundTransactionId = refundTransactionId;
@@ -1605,7 +1731,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * RejectReason.
+             * <p>The rejection reason.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Does not meet the conditions</p>
              */
             public Builder rejectReason(String rejectReason) {
                 this.rejectReason = rejectReason;
@@ -1613,7 +1742,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * SellRefundOrderNo.
+             * <p>The external refund order number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>RF202606290001</p>
              */
             public Builder sellRefundOrderNo(String sellRefundOrderNo) {
                 this.sellRefundOrderNo = sellRefundOrderNo;
@@ -1621,7 +1753,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The unified refund status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>REFUNDED</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -1629,7 +1764,7 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * TotalPenaltyAmount.
+             * <p>The total penalty amount on the sales side.</p>
              */
             public Builder totalPenaltyAmount(TotalPenaltyAmount totalPenaltyAmount) {
                 this.totalPenaltyAmount = totalPenaltyAmount;
@@ -1637,7 +1772,7 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * TotalRefundAmount.
+             * <p>The actual refund amount.</p>
              */
             public Builder totalRefundAmount(TotalRefundAmount totalRefundAmount) {
                 this.totalRefundAmount = totalRefundAmount;
@@ -1717,7 +1852,10 @@ public class QueryOrderResponseBody extends TeaModel {
             } 
 
             /**
-             * FirstName.
+             * <p>The first name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>John</p>
              */
             public Builder firstName(String firstName) {
                 this.firstName = firstName;
@@ -1725,7 +1863,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * LastName.
+             * <p>The last name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Doe</p>
              */
             public Builder lastName(String lastName) {
                 this.lastName = lastName;
@@ -1733,7 +1874,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * TracerId.
+             * <p>TraceId</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TracerId</p>
              */
             public Builder tracerId(String tracerId) {
                 this.tracerId = tracerId;
@@ -1826,7 +1970,10 @@ public class QueryOrderResponseBody extends TeaModel {
             } 
 
             /**
-             * ConfirmationId.
+             * <p>The room confirmation ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CONF001</p>
              */
             public Builder confirmationId(String confirmationId) {
                 this.confirmationId = confirmationId;
@@ -1834,7 +1981,7 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * Guests.
+             * <p>The list of guests.</p>
              */
             public Builder guests(java.util.List<Guests> guests) {
                 this.guests = guests;
@@ -1842,7 +1989,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * RoomIndex.
+             * <p>The room index, starting from 1.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder roomIndex(Integer roomIndex) {
                 this.roomIndex = roomIndex;
@@ -1850,7 +2000,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * RoomName.
+             * <p>The room name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Deluxe king room</p>
              */
             public Builder roomName(String roomName) {
                 this.roomName = roomName;
@@ -2034,7 +2187,10 @@ public class QueryOrderResponseBody extends TeaModel {
             } 
 
             /**
-             * BuyerId.
+             * <p>The buyer ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123456</p>
              */
             public Builder buyerId(String buyerId) {
                 this.buyerId = buyerId;
@@ -2042,7 +2198,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * ExternalOrderNo.
+             * <p>The external order number of the buyer.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>EXT_ORDER_001</p>
              */
             public Builder externalOrderNo(String externalOrderNo) {
                 this.externalOrderNo = externalOrderNo;
@@ -2050,7 +2209,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * GmtCreate.
+             * <p>The creation time (UTC timestamp in milliseconds).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1672531200000</p>
              */
             public Builder gmtCreate(Long gmtCreate) {
                 this.gmtCreate = gmtCreate;
@@ -2058,7 +2220,7 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * ItemInfo.
+             * <p>The item information.</p>
              */
             public Builder itemInfo(ItemInfo itemInfo) {
                 this.itemInfo = itemInfo;
@@ -2066,7 +2228,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * OrderNo.
+             * <p>The order number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SO202606290001</p>
              */
             public Builder orderNo(String orderNo) {
                 this.orderNo = orderNo;
@@ -2074,7 +2239,7 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * Payment.
+             * <p>The payment information.</p>
              */
             public Builder payment(Payment payment) {
                 this.payment = payment;
@@ -2082,7 +2247,7 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * RefundOrders.
+             * <p>The list of refund orders.</p>
              */
             public Builder refundOrders(java.util.List<RefundOrders> refundOrders) {
                 this.refundOrders = refundOrders;
@@ -2090,7 +2255,7 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * RoomStays.
+             * <p>The list of room stays.</p>
              */
             public Builder roomStays(java.util.List<RoomStays> roomStays) {
                 this.roomStays = roomStays;
@@ -2098,7 +2263,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * SalesChannel.
+             * <p>The sales channel.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>POP</p>
              */
             public Builder salesChannel(String salesChannel) {
                 this.salesChannel = salesChannel;
@@ -2106,7 +2274,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The unified order status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CONFIRMED</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -2114,7 +2285,10 @@ public class QueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * TracerId.
+             * <p>TracerId</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TracerId</p>
              */
             public Builder tracerId(String tracerId) {
                 this.tracerId = tracerId;

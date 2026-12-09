@@ -104,6 +104,7 @@ public class TicketCheckRefundRequest extends Request {
         } 
 
         /**
+         * <p>The distributor account number.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,6 +117,7 @@ public class TicketCheckRefundRequest extends Request {
         }
 
         /**
+         * <p>The distributor order ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -128,10 +130,11 @@ public class TicketCheckRefundRequest extends Request {
         }
 
         /**
+         * <p>The reason for the refund.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>计划有变</p>
+         * <p>Change of plans</p>
          */
         public Builder refundReason(String refundReason) {
             this.putBodyParameter("RefundReason", refundReason);
@@ -140,7 +143,10 @@ public class TicketCheckRefundRequest extends Request {
         }
 
         /**
-         * RefundRemark.
+         * <p>The remarks for the refund.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Schedule conflict</p>
          */
         public Builder refundRemark(String refundRemark) {
             this.putBodyParameter("RefundRemark", refundRemark);

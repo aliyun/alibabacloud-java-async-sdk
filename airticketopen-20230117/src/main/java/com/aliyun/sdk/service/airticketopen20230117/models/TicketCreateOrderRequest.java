@@ -149,6 +149,7 @@ public class TicketCreateOrderRequest extends Request {
         } 
 
         /**
+         * <p>The distributor account.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -161,6 +162,7 @@ public class TicketCreateOrderRequest extends Request {
         }
 
         /**
+         * <p>The contact person.</p>
          * <p>This parameter is required.</p>
          */
         public Builder contact(Contact contact) {
@@ -171,6 +173,7 @@ public class TicketCreateOrderRequest extends Request {
         }
 
         /**
+         * <p>The distributor order ID. This value must be unique.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -183,6 +186,7 @@ public class TicketCreateOrderRequest extends Request {
         }
 
         /**
+         * <p>The ticket product.</p>
          * <p>This parameter is required.</p>
          */
         public Builder orderProduct(OrderProduct orderProduct) {
@@ -193,6 +197,7 @@ public class TicketCreateOrderRequest extends Request {
         }
 
         /**
+         * <p>The purchase quantity.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -205,6 +210,7 @@ public class TicketCreateOrderRequest extends Request {
         }
 
         /**
+         * <p>The total distribution price of the order.</p>
          * <p>This parameter is required.</p>
          */
         public Builder totalDistributionPrice(TotalDistributionPrice totalDistributionPrice) {
@@ -215,7 +221,7 @@ public class TicketCreateOrderRequest extends Request {
         }
 
         /**
-         * Travelers.
+         * <p>The list of travelers.</p>
          */
         public Builder travelers(java.util.List<Travelers> travelers) {
             String travelersShrink = shrink(travelers, "Travelers", "json");
@@ -362,7 +368,10 @@ public class TicketCreateOrderRequest extends Request {
             } 
 
             /**
-             * CertificateNo.
+             * <p>The certificate number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>11010519900301001X</p>
              */
             public Builder certificateNo(String certificateNo) {
                 this.certificateNo = certificateNo;
@@ -370,7 +379,31 @@ public class TicketCreateOrderRequest extends Request {
             }
 
             /**
-             * CertificateType.
+             * <p>The certificate type. Valid values:</p>
+             * <ul>
+             * <li>1: ID card.</li>
+             * <li>2: Passport.</li>
+             * <li>3: Student ID card.</li>
+             * <li>4: Military ID card.</li>
+             * <li>5: Home Return Permit.</li>
+             * <li>6: Mainland Travel Permit for Taiwan Residents.</li>
+             * <li>7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao.</li>
+             * <li>8: International Seafarer Certificate.</li>
+             * <li>9: Permanent Residence Identity Card for Aliens.</li>
+             * <li>10: Police Officer Certificate.</li>
+             * <li>11: Soldier Certificate.</li>
+             * <li>12: Exit-Entry Permit for Travelling to and from Taiwan.</li>
+             * <li>13: Entry Permit for Taiwan.</li>
+             * <li>14: Household register.</li>
+             * <li>15: Birth certificate.</li>
+             * <li>16: Driver&quot;s license.</li>
+             * <li>17: Residence Permit for Hong Kong and Macao Residents.</li>
+             * <li>18: Residence Permit for Taiwan Residents.</li>
+             * <li>1000: Other.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder certificateType(Integer certificateType) {
                 this.certificateType = certificateType;
@@ -378,7 +411,10 @@ public class TicketCreateOrderRequest extends Request {
             }
 
             /**
-             * DialingCode.
+             * <p>The country calling code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>86</p>
              */
             public Builder dialingCode(String dialingCode) {
                 this.dialingCode = dialingCode;
@@ -386,7 +422,10 @@ public class TicketCreateOrderRequest extends Request {
             }
 
             /**
-             * Email.
+             * <p>The email address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="mailto:test@example.com">test@example.com</a></p>
              */
             public Builder email(String email) {
                 this.email = email;
@@ -394,7 +433,10 @@ public class TicketCreateOrderRequest extends Request {
             }
 
             /**
-             * FirstName.
+             * <p>The last name in English.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ZHANG</p>
              */
             public Builder firstName(String firstName) {
                 this.firstName = firstName;
@@ -402,7 +444,10 @@ public class TicketCreateOrderRequest extends Request {
             }
 
             /**
-             * LastName.
+             * <p>The first name in English.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SAN</p>
              */
             public Builder lastName(String lastName) {
                 this.lastName = lastName;
@@ -410,7 +455,10 @@ public class TicketCreateOrderRequest extends Request {
             }
 
             /**
-             * Mobile.
+             * <p>The mobile phone number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>13800000000</p>
              */
             public Builder mobile(String mobile) {
                 this.mobile = mobile;
@@ -418,7 +466,10 @@ public class TicketCreateOrderRequest extends Request {
             }
 
             /**
-             * Name.
+             * <p>The full name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>John Doe</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -487,6 +538,7 @@ public class TicketCreateOrderRequest extends Request {
             } 
 
             /**
+             * <p>The amount in the smallest unit of the currency.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -498,6 +550,7 @@ public class TicketCreateOrderRequest extends Request {
             }
 
             /**
+             * <p>The currency code, such as USD or CNY.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -584,6 +637,7 @@ public class TicketCreateOrderRequest extends Request {
             } 
 
             /**
+             * <p>The distribution unit price.</p>
              * <p>This parameter is required.</p>
              */
             public Builder distributionPrice(DistributionPrice distributionPrice) {
@@ -592,6 +646,7 @@ public class TicketCreateOrderRequest extends Request {
             }
 
             /**
+             * <p>The product ID.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -603,6 +658,7 @@ public class TicketCreateOrderRequest extends Request {
             }
 
             /**
+             * <p>The travel date. Format: yyyy-MM-dd.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -675,6 +731,7 @@ public class TicketCreateOrderRequest extends Request {
             } 
 
             /**
+             * <p>The amount in the smallest unit of the currency.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -686,6 +743,7 @@ public class TicketCreateOrderRequest extends Request {
             }
 
             /**
+             * <p>The currency code, such as USD or CNY.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -873,7 +931,10 @@ public class TicketCreateOrderRequest extends Request {
             } 
 
             /**
-             * Birthday.
+             * <p>The birthday. Format: yyyy-MM-dd.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1990-01-01</p>
              */
             public Builder birthday(String birthday) {
                 this.birthday = birthday;
@@ -881,7 +942,10 @@ public class TicketCreateOrderRequest extends Request {
             }
 
             /**
-             * CertificateNo.
+             * <p>The certificate number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567890</p>
              */
             public Builder certificateNo(String certificateNo) {
                 this.certificateNo = certificateNo;
@@ -889,7 +953,31 @@ public class TicketCreateOrderRequest extends Request {
             }
 
             /**
-             * CertificateType.
+             * <p>The certificate type. Valid values:</p>
+             * <ul>
+             * <li>1: ID card.</li>
+             * <li>2: Passport.</li>
+             * <li>3: Student ID card.</li>
+             * <li>4: Military ID card.</li>
+             * <li>5: Home Return Permit.</li>
+             * <li>6: Mainland Travel Permit for Taiwan Residents.</li>
+             * <li>7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao.</li>
+             * <li>8: International Seafarer Certificate.</li>
+             * <li>9: Permanent Residence Identity Card for Aliens.</li>
+             * <li>10: Police Officer Certificate.</li>
+             * <li>11: Soldier Certificate.</li>
+             * <li>12: Exit-Entry Permit for Travelling to and from Taiwan.</li>
+             * <li>13: Entry Permit for Taiwan.</li>
+             * <li>14: Household register.</li>
+             * <li>15: Birth certificate.</li>
+             * <li>16: Driver&quot;s license.</li>
+             * <li>17: Residence Permit for Hong Kong and Macao Residents.</li>
+             * <li>18: Residence Permit for Taiwan Residents.</li>
+             * <li>1000: Other.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder certificateType(Integer certificateType) {
                 this.certificateType = certificateType;
@@ -897,7 +985,10 @@ public class TicketCreateOrderRequest extends Request {
             }
 
             /**
-             * DialingCode.
+             * <p>The country calling code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>86</p>
              */
             public Builder dialingCode(String dialingCode) {
                 this.dialingCode = dialingCode;
@@ -905,7 +996,10 @@ public class TicketCreateOrderRequest extends Request {
             }
 
             /**
-             * Email.
+             * <p>The email address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="mailto:example@example.com">example@example.com</a></p>
              */
             public Builder email(String email) {
                 this.email = email;
@@ -913,7 +1007,10 @@ public class TicketCreateOrderRequest extends Request {
             }
 
             /**
-             * FirstName.
+             * <p>The last name in English.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Zhang</p>
              */
             public Builder firstName(String firstName) {
                 this.firstName = firstName;
@@ -921,7 +1018,14 @@ public class TicketCreateOrderRequest extends Request {
             }
 
             /**
-             * Gender.
+             * <p>The gender. Valid values:</p>
+             * <ul>
+             * <li>1: Male.</li>
+             * <li>2: Female.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder gender(Integer gender) {
                 this.gender = gender;
@@ -929,7 +1033,10 @@ public class TicketCreateOrderRequest extends Request {
             }
 
             /**
-             * LastName.
+             * <p>The first name in English.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>San</p>
              */
             public Builder lastName(String lastName) {
                 this.lastName = lastName;
@@ -937,7 +1044,10 @@ public class TicketCreateOrderRequest extends Request {
             }
 
             /**
-             * Mobile.
+             * <p>The mobile phone number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>13800000000</p>
              */
             public Builder mobile(String mobile) {
                 this.mobile = mobile;
@@ -945,7 +1055,10 @@ public class TicketCreateOrderRequest extends Request {
             }
 
             /**
-             * Name.
+             * <p>The full name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>John Doe</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -953,7 +1066,10 @@ public class TicketCreateOrderRequest extends Request {
             }
 
             /**
-             * Nationality.
+             * <p>The nationality.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CN</p>
              */
             public Builder nationality(String nationality) {
                 this.nationality = nationality;

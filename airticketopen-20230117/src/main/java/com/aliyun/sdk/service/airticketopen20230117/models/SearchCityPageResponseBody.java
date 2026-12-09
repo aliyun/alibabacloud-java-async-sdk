@@ -119,7 +119,7 @@ public class SearchCityPageResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The business data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -127,7 +127,10 @@ public class SearchCityPageResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorCode.
+         * <p>The error code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CityCodeRequired</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -135,7 +138,10 @@ public class SearchCityPageResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorMsg.
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>The city code cannot be empty</p>
          */
         public Builder errorMsg(String errorMsg) {
             this.errorMsg = errorMsg;
@@ -143,7 +149,10 @@ public class SearchCityPageResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>260E4F99-983D-1919-834C-5C42E98E5B2B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -151,7 +160,10 @@ public class SearchCityPageResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -159,7 +171,10 @@ public class SearchCityPageResponseBody extends TeaModel {
         }
 
         /**
-         * TracerId.
+         * <p>TraceId</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TraceId</p>
          */
         public Builder tracerId(String tracerId) {
             this.tracerId = tracerId;
@@ -316,7 +331,10 @@ public class SearchCityPageResponseBody extends TeaModel {
             } 
 
             /**
-             * CnName.
+             * <p>The Chinese name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>北京市</p>
              */
             public Builder cnName(String cnName) {
                 this.cnName = cnName;
@@ -324,7 +342,10 @@ public class SearchCityPageResponseBody extends TeaModel {
             }
 
             /**
-             * Code.
+             * <p>The city code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>110100</p>
              */
             public Builder code(Integer code) {
                 this.code = code;
@@ -332,7 +353,10 @@ public class SearchCityPageResponseBody extends TeaModel {
             }
 
             /**
-             * Country.
+             * <p>The country code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>156</p>
              */
             public Builder country(Integer country) {
                 this.country = country;
@@ -340,7 +364,10 @@ public class SearchCityPageResponseBody extends TeaModel {
             }
 
             /**
-             * CountryCode.
+             * <p>The country code based on ISO 3166-1 alpha-2.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CN</p>
              */
             public Builder countryCode(String countryCode) {
                 this.countryCode = countryCode;
@@ -348,7 +375,10 @@ public class SearchCityPageResponseBody extends TeaModel {
             }
 
             /**
-             * EnName.
+             * <p>The English name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Beijing</p>
              */
             public Builder enName(String enName) {
                 this.enName = enName;
@@ -356,7 +386,10 @@ public class SearchCityPageResponseBody extends TeaModel {
             }
 
             /**
-             * Level.
+             * <p>The administrative level.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
              */
             public Builder level(Integer level) {
                 this.level = level;
@@ -364,7 +397,10 @@ public class SearchCityPageResponseBody extends TeaModel {
             }
 
             /**
-             * ParentCode.
+             * <p>The code of the parent city.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>110000</p>
              */
             public Builder parentCode(Integer parentCode) {
                 this.parentCode = parentCode;
@@ -372,7 +408,10 @@ public class SearchCityPageResponseBody extends TeaModel {
             }
 
             /**
-             * Region.
+             * <p>The region.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder region(Integer region) {
                 this.region = region;
@@ -380,7 +419,10 @@ public class SearchCityPageResponseBody extends TeaModel {
             }
 
             /**
-             * Type.
+             * <p>The type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder type(Integer type) {
                 this.type = type;
@@ -460,7 +502,10 @@ public class SearchCityPageResponseBody extends TeaModel {
             } 
 
             /**
-             * Cities.
+             * <p>The list of cities.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[]</p>
              */
             public Builder cities(java.util.List<Cities> cities) {
                 this.cities = cities;
@@ -468,7 +513,10 @@ public class SearchCityPageResponseBody extends TeaModel {
             }
 
             /**
-             * HasNext.
+             * <p>Indicates whether a next page is available.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder hasNext(Boolean hasNext) {
                 this.hasNext = hasNext;
@@ -476,7 +524,10 @@ public class SearchCityPageResponseBody extends TeaModel {
             }
 
             /**
-             * Total.
+             * <p>The total count.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder total(Integer total) {
                 this.total = total;

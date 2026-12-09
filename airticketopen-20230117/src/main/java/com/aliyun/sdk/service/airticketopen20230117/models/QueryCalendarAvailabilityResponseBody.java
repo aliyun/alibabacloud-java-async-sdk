@@ -119,7 +119,7 @@ public class QueryCalendarAvailabilityResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The business data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -127,7 +127,10 @@ public class QueryCalendarAvailabilityResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorCode.
+         * <p>The error code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CityCodeRequired</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -135,7 +138,10 @@ public class QueryCalendarAvailabilityResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorMsg.
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>The city code cannot be empty</p>
          */
         public Builder errorMsg(String errorMsg) {
             this.errorMsg = errorMsg;
@@ -143,7 +149,10 @@ public class QueryCalendarAvailabilityResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>260E4F99-983D-1919-834C-5C42E98E5B2B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -151,7 +160,10 @@ public class QueryCalendarAvailabilityResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -159,7 +171,10 @@ public class QueryCalendarAvailabilityResponseBody extends TeaModel {
         }
 
         /**
-         * TracerId.
+         * <p>TraceId</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TraceId</p>
          */
         public Builder tracerId(String tracerId) {
             this.tracerId = tracerId;
@@ -238,7 +253,10 @@ public class QueryCalendarAvailabilityResponseBody extends TeaModel {
             } 
 
             /**
-             * ErrorCode.
+             * <p>The error code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>HOTEL_NOT_FOUND</p>
              */
             public Builder errorCode(String errorCode) {
                 this.errorCode = errorCode;
@@ -246,7 +264,10 @@ public class QueryCalendarAvailabilityResponseBody extends TeaModel {
             }
 
             /**
-             * ErrorMessage.
+             * <p>The error description.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>The hotel does not exist</p>
              */
             public Builder errorMessage(String errorMessage) {
                 this.errorMessage = errorMessage;
@@ -254,7 +275,10 @@ public class QueryCalendarAvailabilityResponseBody extends TeaModel {
             }
 
             /**
-             * StandardHotelId.
+             * <p>The ID of the standard hotel.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>H001</p>
              */
             public Builder standardHotelId(String standardHotelId) {
                 this.standardHotelId = standardHotelId;
@@ -334,7 +358,7 @@ public class QueryCalendarAvailabilityResponseBody extends TeaModel {
             } 
 
             /**
-             * FailedHotels.
+             * <p>The list of failed hotels in partial success mode.</p>
              */
             public Builder failedHotels(java.util.List<FailedHotels> failedHotels) {
                 this.failedHotels = failedHotels;
@@ -342,7 +366,7 @@ public class QueryCalendarAvailabilityResponseBody extends TeaModel {
             }
 
             /**
-             * Hotels.
+             * <p>The calendar rates grouped by standard hotel ID.</p>
              */
             public Builder hotels(java.util.Map<String, java.util.List<DataHotelsValue>> hotels) {
                 this.hotels = hotels;
@@ -350,7 +374,10 @@ public class QueryCalendarAvailabilityResponseBody extends TeaModel {
             }
 
             /**
-             * TracerId.
+             * <p>TraceId</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TraceId</p>
              */
             public Builder tracerId(String tracerId) {
                 this.tracerId = tracerId;

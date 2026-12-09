@@ -175,6 +175,7 @@ public class QueryAvailabilityRequest extends Request {
         } 
 
         /**
+         * <p>The ID of the distributor account.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -187,7 +188,10 @@ public class QueryAvailabilityRequest extends Request {
         }
 
         /**
-         * AdultCount.
+         * <p>The number of adults.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder adultCount(Integer adultCount) {
             this.putBodyParameter("AdultCount", adultCount);
@@ -196,6 +200,7 @@ public class QueryAvailabilityRequest extends Request {
         }
 
         /**
+         * <p>The check-in date in the yyyy-MM-dd format.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -208,6 +213,7 @@ public class QueryAvailabilityRequest extends Request {
         }
 
         /**
+         * <p>The check-out date in the yyyy-MM-dd format.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -220,7 +226,10 @@ public class QueryAvailabilityRequest extends Request {
         }
 
         /**
-         * ChildCount.
+         * <p>The number of children.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder childCount(Integer childCount) {
             this.putBodyParameter("ChildCount", childCount);
@@ -229,7 +238,10 @@ public class QueryAvailabilityRequest extends Request {
         }
 
         /**
-         * ChildrenAges.
+         * <p>The list of children&quot;s ages.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[8]</p>
          */
         public Builder childrenAges(java.util.List<Integer> childrenAges) {
             String childrenAgesShrink = shrink(childrenAges, "ChildrenAges", "json");
@@ -239,7 +251,10 @@ public class QueryAvailabilityRequest extends Request {
         }
 
         /**
-         * RoomCount.
+         * <p>The number of rooms.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder roomCount(Integer roomCount) {
             this.putBodyParameter("RoomCount", roomCount);
@@ -248,6 +263,7 @@ public class QueryAvailabilityRequest extends Request {
         }
 
         /**
+         * <p>The list of standard hotel IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -261,7 +277,10 @@ public class QueryAvailabilityRequest extends Request {
         }
 
         /**
-         * TracerId.
+         * <p>TraceId</p>
+         * 
+         * <strong>example:</strong>
+         * <p>string</p>
          */
         public Builder tracerId(String tracerId) {
             this.putBodyParameter("TracerId", tracerId);

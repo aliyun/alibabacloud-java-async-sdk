@@ -106,7 +106,7 @@ public class TicketCheckRefundResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -114,7 +114,10 @@ public class TicketCheckRefundResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorCode.
+         * <p>The error code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DistributorOrderIdInvalid</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -122,7 +125,10 @@ public class TicketCheckRefundResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorMsg.
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Invalid distributor order ID</p>
          */
         public Builder errorMsg(String errorMsg) {
             this.errorMsg = errorMsg;
@@ -130,7 +136,10 @@ public class TicketCheckRefundResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +147,10 @@ public class TicketCheckRefundResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -204,7 +216,10 @@ public class TicketCheckRefundResponseBody extends TeaModel {
             } 
 
             /**
-             * Amount.
+             * <p>The amount in the smallest unit of the currency.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10000</p>
              */
             public Builder amount(Long amount) {
                 this.amount = amount;
@@ -212,7 +227,10 @@ public class TicketCheckRefundResponseBody extends TeaModel {
             }
 
             /**
-             * CurrencyCode.
+             * <p>The currency code, such as USD or CNY.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>USD</p>
              */
             public Builder currencyCode(String currencyCode) {
                 this.currencyCode = currencyCode;
@@ -318,7 +336,10 @@ public class TicketCheckRefundResponseBody extends TeaModel {
             } 
 
             /**
-             * Anchor.
+             * <p>The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticket issuance time. 4: expiration date.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder anchor(Integer anchor) {
                 this.anchor = anchor;
@@ -326,7 +347,10 @@ public class TicketCheckRefundResponseBody extends TeaModel {
             }
 
             /**
-             * FixedTime.
+             * <p>The fixed time. Required when anchor is set to 1. Format: yyyy-MM-dd.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-01-01</p>
              */
             public Builder fixedTime(String fixedTime) {
                 this.fixedTime = fixedTime;
@@ -334,7 +358,10 @@ public class TicketCheckRefundResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetDayOfTime.
+             * <p>The time of day on the offset date, in HH:MM format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>18:00</p>
              */
             public Builder offsetDayOfTime(String offsetDayOfTime) {
                 this.offsetDayOfTime = offsetDayOfTime;
@@ -342,7 +369,10 @@ public class TicketCheckRefundResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetUnit.
+             * <p>The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder offsetUnit(Integer offsetUnit) {
                 this.offsetUnit = offsetUnit;
@@ -350,7 +380,10 @@ public class TicketCheckRefundResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetValue.
+             * <p>The offset value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder offsetValue(Integer offsetValue) {
                 this.offsetValue = offsetValue;
@@ -456,7 +489,10 @@ public class TicketCheckRefundResponseBody extends TeaModel {
             } 
 
             /**
-             * Anchor.
+             * <p>The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticket issuance time. 4: expiration date.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder anchor(Integer anchor) {
                 this.anchor = anchor;
@@ -464,7 +500,10 @@ public class TicketCheckRefundResponseBody extends TeaModel {
             }
 
             /**
-             * FixedTime.
+             * <p>The fixed time. Required when anchor is set to 1. Format: yyyy-MM-dd.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-01-01</p>
              */
             public Builder fixedTime(String fixedTime) {
                 this.fixedTime = fixedTime;
@@ -472,7 +511,10 @@ public class TicketCheckRefundResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetDayOfTime.
+             * <p>The time of day on the offset date, in HH:MM format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>18:00</p>
              */
             public Builder offsetDayOfTime(String offsetDayOfTime) {
                 this.offsetDayOfTime = offsetDayOfTime;
@@ -480,7 +522,10 @@ public class TicketCheckRefundResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetUnit.
+             * <p>The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder offsetUnit(Integer offsetUnit) {
                 this.offsetUnit = offsetUnit;
@@ -488,7 +533,10 @@ public class TicketCheckRefundResponseBody extends TeaModel {
             }
 
             /**
-             * OffsetValue.
+             * <p>The offset value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder offsetValue(Integer offsetValue) {
                 this.offsetValue = offsetValue;
@@ -594,7 +642,10 @@ public class TicketCheckRefundResponseBody extends TeaModel {
             } 
 
             /**
-             * Fee.
+             * <p>The service fee value. The meaning of this field depends on the value of feeType.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10000</p>
              */
             public Builder fee(Double fee) {
                 this.fee = fee;
@@ -602,7 +653,10 @@ public class TicketCheckRefundResponseBody extends TeaModel {
             }
 
             /**
-             * FeeBase.
+             * <p>The billing basis. Valid values: 1: per ticket. 2: per order.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder feeBase(Integer feeBase) {
                 this.feeBase = feeBase;
@@ -610,7 +664,10 @@ public class TicketCheckRefundResponseBody extends TeaModel {
             }
 
             /**
-             * FeeType.
+             * <p>The type of refund service fee. Valid values: 1: percentage. 2: fixed amount.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder feeType(Integer feeType) {
                 this.feeType = feeType;
@@ -618,7 +675,7 @@ public class TicketCheckRefundResponseBody extends TeaModel {
             }
 
             /**
-             * From.
+             * <p>The start time of the tier. A null value indicates no restriction.</p>
              */
             public Builder from(From from) {
                 this.from = from;
@@ -626,7 +683,7 @@ public class TicketCheckRefundResponseBody extends TeaModel {
             }
 
             /**
-             * To.
+             * <p>The end time of the tier. A null value indicates no restriction.</p>
              */
             public Builder to(To to) {
                 this.to = to;
@@ -693,7 +750,7 @@ public class TicketCheckRefundResponseBody extends TeaModel {
             } 
 
             /**
-             * RefundStageRules.
+             * <p>The tiered refund rules.</p>
              */
             public Builder refundStageRules(java.util.List<RefundStageRules> refundStageRules) {
                 this.refundStageRules = refundStageRules;
@@ -701,7 +758,10 @@ public class TicketCheckRefundResponseBody extends TeaModel {
             }
 
             /**
-             * RefundType.
+             * <p>The refund type. Valid values: 1: refundable at any time. 2: conditionally refundable. 3: non-refundable.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder refundType(Integer refundType) {
                 this.refundType = refundType;
@@ -781,7 +841,10 @@ public class TicketCheckRefundResponseBody extends TeaModel {
             } 
 
             /**
-             * CanRefund.
+             * <p>Indicates whether the order is eligible for a refund.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder canRefund(Boolean canRefund) {
                 this.canRefund = canRefund;
@@ -789,7 +852,7 @@ public class TicketCheckRefundResponseBody extends TeaModel {
             }
 
             /**
-             * RefundAmount.
+             * <p>The amount eligible for refund.</p>
              */
             public Builder refundAmount(RefundAmount refundAmount) {
                 this.refundAmount = refundAmount;
@@ -797,7 +860,7 @@ public class TicketCheckRefundResponseBody extends TeaModel {
             }
 
             /**
-             * RefundRule.
+             * <p>The refund rule.</p>
              */
             public Builder refundRule(RefundRule refundRule) {
                 this.refundRule = refundRule;

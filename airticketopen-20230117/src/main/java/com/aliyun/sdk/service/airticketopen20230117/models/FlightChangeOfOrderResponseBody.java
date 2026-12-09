@@ -132,7 +132,10 @@ public class FlightChangeOfOrderResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -140,7 +143,7 @@ public class FlightChangeOfOrderResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data returned for a successful request.</p>
+         * <p>The response data returned when the request is successful.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -159,7 +162,7 @@ public class FlightChangeOfOrderResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data returned with the error.</p>
+         * <p>The data returned when an error occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -181,7 +184,7 @@ public class FlightChangeOfOrderResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code. The value is always 200 for successful requests.</p>
+         * <p>The HTTP status code. A value of 200 indicates that the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -407,7 +410,7 @@ public class FlightChangeOfOrderResponseBody extends TeaModel {
              * <p>The reason for the flight change.</p>
              * 
              * <strong>example:</strong>
-             * <p>天气</p>
+             * <p>Weather</p>
              */
             public Builder changeReason(String changeReason) {
                 this.changeReason = changeReason;
@@ -415,7 +418,7 @@ public class FlightChangeOfOrderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time of the flight change in string format (yyyy-MM-dd HH:mm:ss).</p>
+             * <p>The time when the flight change occurred in the yyyy-MM-dd HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-02-01 10:01:00</p>
@@ -426,11 +429,7 @@ public class FlightChangeOfOrderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the flight change. Valid values:</p>
-             * <ul>
-             * <li>1: cancellation</li>
-             * <li>2: schedule change.</li>
-             * </ul>
+             * <p>The type of the flight change. Valid values: 1: Canceled. 2: Changed.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -441,7 +440,7 @@ public class FlightChangeOfOrderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The three-letter IATA code of the new arrival airport (uppercase).</p>
+             * <p>The three-letter IATA code of the new arrival airport in uppercase.</p>
              * 
              * <strong>example:</strong>
              * <p>MFM</p>
@@ -452,7 +451,7 @@ public class FlightChangeOfOrderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The arrival date and time of the new flight in string format (yyyy-MM-dd HH:mm:ss).</p>
+             * <p>The new arrival date and time in the yyyy-MM-dd HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-02-01 15:01:00</p>
@@ -463,7 +462,7 @@ public class FlightChangeOfOrderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The three-letter IATA code of the new departure airport (uppercase).</p>
+             * <p>The three-letter IATA code of the new departure airport in uppercase.</p>
              * 
              * <strong>example:</strong>
              * <p>PVG</p>
@@ -474,7 +473,7 @@ public class FlightChangeOfOrderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The departure date and time of the new flight in string format (yyyy-MM-dd HH:mm:ss).</p>
+             * <p>The new departure date and time in the yyyy-MM-dd HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-02-01 13:01:00</p>
@@ -496,7 +495,7 @@ public class FlightChangeOfOrderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The three-letter IATA code of the original arrival airport (uppercase).</p>
+             * <p>The three-letter IATA code of the original arrival airport in uppercase.</p>
              * 
              * <strong>example:</strong>
              * <p>MFM</p>
@@ -507,7 +506,7 @@ public class FlightChangeOfOrderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The arrival date and time of the original flight in string format (yyyy-MM-dd HH:mm:ss).</p>
+             * <p>The original arrival date and time in the yyyy-MM-dd HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>023-02-01 14:01:00</p>
@@ -518,7 +517,7 @@ public class FlightChangeOfOrderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The three-letter IATA code of the original departure airport (uppercase).</p>
+             * <p>The three-letter IATA code of the original departure airport in uppercase.</p>
              * 
              * <strong>example:</strong>
              * <p>PVG</p>
@@ -529,7 +528,7 @@ public class FlightChangeOfOrderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The departure date and time of the original flight in string format (yyyy-MM-dd HH:mm:ss).</p>
+             * <p>The original departure date and time in the yyyy-MM-dd HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-02-01 12:01:00</p>

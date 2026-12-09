@@ -102,7 +102,7 @@ public class TicketingRequest extends Request {
         }
 
         /**
-         * <p>access_token.</p>
+         * <p>access_token</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class TicketingRequest extends Request {
         }
 
         /**
-         * <p>The language. The buyer account configuration is used by default.</p>
+         * <p>Specifies the language. By default, the language configuration of the buyer account is used.</p>
          * 
          * <strong>example:</strong>
          * <p>en_US</p>

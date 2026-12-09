@@ -102,6 +102,7 @@ public class TicketPageQueryProductRequest extends Request {
         } 
 
         /**
+         * <p>The account number of the distributor.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -114,7 +115,10 @@ public class TicketPageQueryProductRequest extends Request {
         }
 
         /**
-         * PageNo.
+         * <p>The page number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNo(Integer pageNo) {
             this.putBodyParameter("PageNo", pageNo);
@@ -123,7 +127,10 @@ public class TicketPageQueryProductRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putBodyParameter("PageSize", pageSize);
@@ -132,7 +139,10 @@ public class TicketPageQueryProductRequest extends Request {
         }
 
         /**
-         * ScenicId.
+         * <p>The ID of the scenic spot.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123456</p>
          */
         public Builder scenicId(Long scenicId) {
             this.putBodyParameter("ScenicId", scenicId);

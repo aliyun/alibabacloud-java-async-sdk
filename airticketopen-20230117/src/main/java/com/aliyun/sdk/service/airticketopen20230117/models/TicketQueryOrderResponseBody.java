@@ -106,7 +106,7 @@ public class TicketQueryOrderResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -114,7 +114,10 @@ public class TicketQueryOrderResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorCode.
+         * <p>The error code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DistributorOrderIdInvalid</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -122,7 +125,10 @@ public class TicketQueryOrderResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorMsg.
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Invalid distributor order ID</p>
          */
         public Builder errorMsg(String errorMsg) {
             this.errorMsg = errorMsg;
@@ -130,7 +136,10 @@ public class TicketQueryOrderResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +147,10 @@ public class TicketQueryOrderResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -217,7 +229,16 @@ public class TicketQueryOrderResponseBody extends TeaModel {
             } 
 
             /**
-             * FundStatus.
+             * <p>The fund status. Valid values:</p>
+             * <ul>
+             * <li>1: Unpaid.</li>
+             * <li>2: Payment in progress.</li>
+             * <li>3: Completed.</li>
+             * <li>4: Refunded.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder fundStatus(Integer fundStatus) {
                 this.fundStatus = fundStatus;
@@ -225,7 +246,10 @@ public class TicketQueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * OrderId.
+             * <p>The Alibaba Travel order ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123456</p>
              */
             public Builder orderId(String orderId) {
                 this.orderId = orderId;
@@ -233,7 +257,16 @@ public class TicketQueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * OrderStatus.
+             * <p>The order status. Valid values:</p>
+             * <ul>
+             * <li>1: Pending payment.</li>
+             * <li>2: Pending ticketing.</li>
+             * <li>3: Completed.</li>
+             * <li>4: Closed.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder orderStatus(Integer orderStatus) {
                 this.orderStatus = orderStatus;
@@ -326,7 +359,10 @@ public class TicketQueryOrderResponseBody extends TeaModel {
             } 
 
             /**
-             * Code.
+             * <p>The voucher code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567890</p>
              */
             public Builder code(String code) {
                 this.code = code;
@@ -334,7 +370,10 @@ public class TicketQueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * TotalTimes.
+             * <p>The total number of times the voucher can be redeemed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
              */
             public Builder totalTimes(Integer totalTimes) {
                 this.totalTimes = totalTimes;
@@ -342,7 +381,15 @@ public class TicketQueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * Type.
+             * <p>The voucher type. Valid values:</p>
+             * <ul>
+             * <li>1: Voucher code.</li>
+             * <li>2: Image.</li>
+             * <li>3: PDF.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder type(Integer type) {
                 this.type = type;
@@ -350,7 +397,10 @@ public class TicketQueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * Url.
+             * <p>The URL of the QR code voucher image.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://www.alitrip.com/1234567890.png">https://www.alitrip.com/1234567890.png</a></p>
              */
             public Builder url(String url) {
                 this.url = url;
@@ -417,7 +467,7 @@ public class TicketQueryOrderResponseBody extends TeaModel {
             } 
 
             /**
-             * Order.
+             * <p>The order information.</p>
              */
             public Builder order(Order order) {
                 this.order = order;
@@ -425,7 +475,7 @@ public class TicketQueryOrderResponseBody extends TeaModel {
             }
 
             /**
-             * Vouchers.
+             * <p>The list of vouchers.</p>
              */
             public Builder vouchers(java.util.List<Vouchers> vouchers) {
                 this.vouchers = vouchers;
