@@ -99,7 +99,7 @@ public class GetDashboardRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the link is a shared link. If it is, the token parameter is also required.</p>
+         * <p>Specifies whether the link is shared. If true, the token parameter is currently required.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -111,7 +111,7 @@ public class GetDashboardRequest extends Request {
         }
 
         /**
-         * <p>The token obtained from the GetToken operation.</p>
+         * <p>The token obtained from GetToken.</p>
          * 
          * <strong>example:</strong>
          * <p>some_token_value</p>

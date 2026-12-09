@@ -131,7 +131,7 @@ public class ListRLSamplesRequest extends Request {
         }
 
         /**
-         * <p>The end time of the query window in UTC RFC 3339 format. Default value: now.</p>
+         * <p>The end time of the query window in UTC RFC 3339 format. Default value: the current time.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-07T00:00:00Z</p>
@@ -167,7 +167,7 @@ public class ListRLSamplesRequest extends Request {
         }
 
         /**
-         * <p>The start time of the query window in UTC RFC 3339 format. Default value: EndTime-7d.</p>
+         * <p>The start time of the query window in UTC RFC 3339 format. Default value: 7 days before the end time.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-04T00:00:00Z</p>

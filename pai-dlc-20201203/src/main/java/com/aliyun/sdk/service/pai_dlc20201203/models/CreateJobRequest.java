@@ -443,7 +443,7 @@ public class CreateJobRequest extends Request {
         }
 
         /**
-         * <p>The code source used by the job. Before the nodes of the job start, DLC automatically downloads the code configured in the code source and mounts it to the local directory of the container.</p>
+         * <p>The code source used by this job. Before the nodes of the job start, DLC automatically downloads the code configured in the code source and mounts it to the local directory of the container.</p>
          */
         public Builder codeSource(CodeSource codeSource) {
             this.putBodyParameter("CodeSource", codeSource);
@@ -470,7 +470,7 @@ public class CreateJobRequest extends Request {
         }
 
         /**
-         * <p>The list of data sources used for running the job.</p>
+         * <p>The list of data sources used for job execution.</p>
          */
         public Builder dataSources(java.util.List<DataSources> dataSources) {
             this.putBodyParameter("DataSources", dataSources);
@@ -491,7 +491,7 @@ public class CreateJobRequest extends Request {
         }
 
         /**
-         * <p>The description of the job.</p>
+         * <p>The description of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>This is a training job</p>
@@ -503,9 +503,9 @@ public class CreateJobRequest extends Request {
         }
 
         /**
-         * <p>The name of the job. The name must meet the following requirements:</p>
+         * <p>The name of the job. The naming conventions are as follows:</p>
          * <ul>
-         * <li>The name cannot exceed 256 characters in length.</li>
+         * <li>The name can be up to 256 characters in length.</li>
          * <li>The name can contain digits, letters, underscores (_), periods (.), and hyphens (-).</li>
          * </ul>
          * <p>This parameter is required.</p>
@@ -559,8 +559,8 @@ public class CreateJobRequest extends Request {
         }
 
         /**
-         * <p><strong>JobSpecs</strong> describes various configurations for the job at runtime, such as the image address, startup command, node resource declaration, and number of replicas.</p>
-         * <p>A DLC job consists of different types of nodes. Nodes of the same type have identical configurations, which are referred to as a JobSpec. <strong>JobSpecs</strong> describes the configurations for all types of nodes and is an array of JobSpec objects.</p>
+         * <p><strong>JobSpecs</strong> describes various configurations for job execution, such as the image address, startup command, node resource declaration, and number of replicas.</p>
+         * <p>A DLC job consists of different types of nodes. Nodes of the same type share the exact same configuration, which is called a JobSpec. <strong>JobSpecs</strong> describes the configurations for all types of nodes and is an array of JobSpec objects.</p>
          * <p>This parameter is required.</p>
          */
         public Builder jobSpecs(java.util.List<JobSpec> jobSpecs) {
@@ -594,7 +594,7 @@ public class CreateJobRequest extends Request {
         }
 
         /**
-         * <p>The additional configuration for the job. You can use this parameter to adjust the behavior of mounted data sources. For example, if the job mounts an OSS data source, you can set this parameter to <code>fs.oss.download.thread.concurrency=4,fs.oss.download.queue.size=16</code> to overwrite the default parameter settings of JindoFS.</p>
+         * <p>The additional configuration for this node. You can use this parameter to adjust the behavior of mounted data sources. For example, if the node mounts an OSS data source, you can set this parameter to <code>fs.oss.download.thread.concurrency=4,fs.oss.download.queue.size=16</code> to overwrite the default parameter settings of JindoFS.</p>
          * 
          * <strong>example:</strong>
          * <p>key1=value1,key2=value2</p>
@@ -625,7 +625,7 @@ public class CreateJobRequest extends Request {
          * <p>The ID of the resource group. This parameter is optional.</p>
          * <ul>
          * <li>If this parameter is left empty, the job is submitted to the public resource group.</li>
-         * <li>If the current workspace is attached to a resource quota, you can specify the corresponding resource quota ID here. For details about how to query the resource quota ID, see <a href="https://help.aliyun.com/document_detail/2651299.html">Manage resource quotas</a>.</li>
+         * <li>If the current workspace is attached to a resource quota, you can specify the corresponding resource quota ID here. For details on how to query the resource quota ID, see <a href="https://help.aliyun.com/document_detail/2651299.html">Manage resource quotas</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -661,8 +661,8 @@ public class CreateJobRequest extends Request {
         /**
          * <p>The success policy for distributed multi-node jobs. Currently, only multi-node TensorFlow jobs are supported. Valid values:</p>
          * <ul>
-         * <li>ChiefWorker: If this value is specified, the entire job is considered successful as long as the chief pod ends successfully.</li>
-         * <li>AllWorkers (default): The entire job is considered successful only when all worker pods end successfully.</li>
+         * <li>ChiefWorker: the entire job is considered successful as long as the chief pod ends successfully.</li>
+         * <li>AllWorkers (default): the entire job is considered successful only when all worker pods succeed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -675,7 +675,7 @@ public class CreateJobRequest extends Request {
         }
 
         /**
-         * <p>The ID of the job template.</p>
+         * <p>The ID of the task template.</p>
          * 
          * <strong>example:</strong>
          * <p>tplabc1234567</p>
@@ -687,7 +687,7 @@ public class CreateJobRequest extends Request {
         }
 
         /**
-         * <p>The version of the job template.</p>
+         * <p>The version of the task template.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -733,7 +733,7 @@ public class CreateJobRequest extends Request {
         }
 
         /**
-         * <p>The VPC configuration of the user.</p>
+         * <p>The user VPC configuration.</p>
          */
         public Builder userVpc(UserVpc userVpc) {
             this.putBodyParameter("UserVpc", userVpc);
@@ -852,7 +852,7 @@ public class CreateJobRequest extends Request {
             } 
 
             /**
-             * <p>The branch of the referenced code repository when the job runs. This parameter is optional. By default, the branch configured in the code source is used.</p>
+             * <p>The branch of the code repository referenced when this job runs. This parameter is optional. By default, the branch configured in the code source is used.</p>
              * 
              * <strong>example:</strong>
              * <p>master</p>
@@ -874,7 +874,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The commit ID of the code to be downloaded for the job. This parameter is optional. By default, the commit ID configured in the code source is used.</p>
+             * <p>The commit ID of the code to be downloaded for this job. This parameter is optional. By default, the commit ID configured in the code source is used.</p>
              * 
              * <strong>example:</strong>
              * <p>44da109b5******</p>
@@ -885,7 +885,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether the mount path configured in access code source is a shared cloud storage path. If this parameter is set to true, code clone optimization is enabled in the background. In multi-node job scenarios, the clone operation is performed on only one node, and other nodes can directly access access code through the shared cloud storage path.</p>
+             * <p>Specifies whether the MountPath configured in access code source is a shared cloud storage path. If this parameter is set to true, the system enables code clone optimization. In multi-node job scenarios, the clone operation is performed on only one node, and other nodes can directly access access code through the shared cloud storage path.</p>
              */
             public Builder isSharedMountPath(Boolean isSharedMountPath) {
                 this.isSharedMountPath = isSharedMountPath;
@@ -893,7 +893,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The path to be mounted for the job. This parameter is optional. By default, the mount path configured in the code source is used.</p>
+             * <p>The path to be mounted for this job. This parameter is optional. By default, the mount path configured in the code source is used.</p>
              * 
              * <strong>example:</strong>
              * <p>/root/data</p>
@@ -998,7 +998,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The visibility of the environment variable. Valid values: public and private.</p>
+             * <p>The visibility of the environment variable. A value of public indicates that the variable is public, and a value of private indicates that the variable is private.</p>
              * 
              * <strong>example:</strong>
              * <p>public</p>
@@ -1173,6 +1173,9 @@ public class CreateJobRequest extends Request {
 
             /**
              * <p>The ID of the access point. Currently, only access points of CPFS for AI are supported.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ap-1st8hg94cgxslmdba</p>
              */
             public Builder accessPointId(String accessPointId) {
                 this.accessPointId = accessPointId;
@@ -1191,7 +1194,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The version of the dataset.</p>
+             * <p>The dataset version.</p>
              * 
              * <strong>example:</strong>
              * <p>v1</p>
@@ -1202,7 +1205,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable the cache service for the data source. This parameter takes effect only when the cluster supports it and a resource group is configured.</p>
+             * <p>Specifies whether to enable the cache service for this data source. This parameter takes effect only when the cluster supports it and a resource group is configured.</p>
              */
             public Builder enableCache(Boolean enableCache) {
                 this.enableCache = enableCache;
@@ -1213,7 +1216,7 @@ public class CreateJobRequest extends Request {
              * <p>The permissions when the dataset is mounted. Valid values:</p>
              * <ul>
              * <li>RO: read-only mount.</li>
-             * <li>RW: read-write mount.</li>
+             * <li>RW: read/write mount.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1225,7 +1228,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The path to be mounted for the job. This parameter is optional. By default, the mount path in the data source is used.</p>
+             * <p>The path to be mounted for this job. This parameter is optional. By default, the mount path in the data source is used.</p>
              * 
              * <strong>example:</strong>
              * <p>/root/data</p>
@@ -1236,7 +1239,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The mount property of the custom dataset. Currently, only OSS is supported.</p>
+             * <p>The custom dataset mount property. Currently, only OSS is supported.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -1251,7 +1254,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The ARN of the data source role. This parameter is required when OSS and CPFS access point authentication are enabled.</p>
+             * <p>The ARN of the data source role. This parameter is required when OSS and CPFS access point authentication is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>acs:ram::1872xxxxxxxxx:role/account-pai-prod</p>
@@ -1262,10 +1265,10 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The role chain, which is a JSON-formatted string. Example: [{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::Cloud service resource account UID:role/xxxtodlcrole&quot;,&quot;assumeRoleFor&quot;:&quot;Cloud service resource account UID&quot;},{&quot;roleType&quot;:&quot;user&quot;,&quot;roleArn&quot;:&quot;acs:ram::Cloud service account UID:role/roletoassumecustomerrole&quot;},{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::End user UID:role/use-bmcpfs-access-ap-role&quot;,&quot;assumeRoleFor&quot;:&quot;End user UID&quot;}]</p>
+             * <p>The role chain, which is a JSON-formatted string. Example: [{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::cloud product resource account UID:role/xxxtodlcrole&quot;,&quot;assumeRoleFor&quot;:&quot;cloud product resource account UID&quot;},{&quot;roleType&quot;:&quot;user&quot;,&quot;roleArn&quot;:&quot;acs:ram::cloud product service account UID:role/roletoassumecustomerrole&quot;},{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::end user UID:role/use-bmcpfs-access-ap-role&quot;,&quot;assumeRoleFor&quot;:&quot;end user UID&quot;}]</p>
              * 
              * <strong>example:</strong>
-             * <p>[{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::Cloud service resource account UID:role/xxxtodlcrole&quot;,&quot;assumeRoleFor&quot;:&quot;Cloud service resource account UID&quot;},{&quot;roleType&quot;:&quot;user&quot;,&quot;roleArn&quot;:&quot;acs:ram::Cloud service account UID:role/roletoassumecustomerrole&quot;},{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::End user UID:role/use-bmcpfs-access-ap-role&quot;,&quot;assumeRoleFor&quot;:&quot;End user UID&quot;}]</p>
+             * <p>[{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::cloud product resource account UID:role/xxxtodlcrole&quot;,&quot;assumeRoleFor&quot;:&quot;cloud product resource account UID&quot;},{&quot;roleType&quot;:&quot;user&quot;,&quot;roleArn&quot;:&quot;acs:ram::cloud product service account UID:role/roletoassumecustomerrole&quot;},{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::end user UID:role/use-bmcpfs-access-ap-role&quot;,&quot;assumeRoleFor&quot;:&quot;end user UID&quot;}]</p>
              */
             public Builder roleChain(String roleChain) {
                 this.roleChain = roleChain;
@@ -1385,7 +1388,7 @@ public class CreateJobRequest extends Request {
              * <p>The default routing. Valid values:</p>
              * <ul>
              * <li>eth0: uses the default network interface controller (NIC) to access external networks through the public gateway.</li>
-             * <li>eth1: uses the user elastic network interface (ENI) to access external networks through the private gateway. For more information about the configuration method, see <a href="https://help.aliyun.com/document_detail/2525343.html">Configure a DSW instance to access the Internet through a dedicated public gateway</a>.</li>
+             * <li>eth1: uses elastic network interfaces (ENIs) to access external networks through the private gateway. For more information about the configuration method, see <a href="https://help.aliyun.com/document_detail/2525343.html">Configure a DSW instance to access the Internet through a dedicated public gateway</a>.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1399,8 +1402,8 @@ public class CreateJobRequest extends Request {
             /**
              * <p>The extended CIDR blocks.</p>
              * <ul>
-             * <li>If the vSwitch ID is empty, this parameter is optional and the system automatically obtains all CIDR blocks under the VPC.</li>
-             * <li>If the vSwitch ID is not empty, this parameter is required. We recommend that you specify all CIDR blocks under the VPC.</li>
+             * <li>If the vSwitch ID is empty, this parameter is optional and the system automatically retrieves all CIDR blocks under the VPC.</li>
+             * <li>If the vSwitch ID is not empty, this parameter is required. Specify all CIDR blocks under the VPC.</li>
              * </ul>
              */
             public Builder extendedCIDRs(java.util.List<String> extendedCIDRs) {

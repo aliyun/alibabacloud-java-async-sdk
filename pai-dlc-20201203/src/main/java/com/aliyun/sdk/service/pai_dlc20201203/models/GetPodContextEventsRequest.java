@@ -153,7 +153,7 @@ public class GetPodContextEventsRequest extends Request {
         }
 
         /**
-         * <p>The number of context events to retrieve before the event.</p>
+         * <p>The number of preceding context events to retrieve.</p>
          * 
          * <strong>example:</strong>
          * <p>25</p>
@@ -165,7 +165,7 @@ public class GetPodContextEventsRequest extends Request {
         }
 
         /**
-         * <p>The number of context events to retrieve after the event.</p>
+         * <p>The number of subsequent context events to retrieve.</p>
          * 
          * <strong>example:</strong>
          * <p>25</p>

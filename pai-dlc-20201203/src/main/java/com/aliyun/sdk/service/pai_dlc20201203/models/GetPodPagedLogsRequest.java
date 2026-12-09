@@ -239,7 +239,7 @@ public class GetPodPagedLogsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the task node to which the queried logs belong.</p>
+         * <p>The ID of the task node that contains the logs to query.</p>
          * 
          * <strong>example:</strong>
          * <p>dlcxxxxxx-master-0</p>
@@ -251,7 +251,7 @@ public class GetPodPagedLogsRequest extends Request {
         }
 
         /**
-         * <p>Filters logs for specified containers. Separate multiple container names with commas (,).</p>
+         * <p>Filters logs by specified containers. Separate multiple container names with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>pytorch,aimaster-worker</p>
@@ -263,8 +263,7 @@ public class GetPodPagedLogsRequest extends Request {
         }
 
         /**
-         * <p>The end time of the time range for the query. Logs within the [StartTime, EndTime) range are queried. The time is in UTC.
-         * If the job is running, the default value is the current time. If the job has finished or stopped, the default value is the end time of the job.</p>
+         * <p>The end time of the time range for the query. The system queries logs within the [StartTime, EndTime) range. The time is in UTC. If the job is running, the default value is the current time. If the job has finished or stopped, the default value is the end time of the job.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-11-09T16:00:00Z</p>
@@ -276,7 +275,7 @@ public class GetPodPagedLogsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to ignore log truncation. If this parameter is set to false, single log entries that exceed a specific length threshold are truncated in the response. If this parameter is set to true, no log entries are truncated, but the logs may be returned early.</p>
+         * <p>Specifies whether to ignore log truncation. If you set this parameter to false, single log entries that exceed a specific length threshold are truncated. If you set this parameter to true, no log entries are truncated, but the logs may be returned early.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -288,7 +287,7 @@ public class GetPodPagedLogsRequest extends Request {
         }
 
         /**
-         * <p>The keyword for search. If this parameter is not empty, only logs that contain the keyword are returned. Default value: empty, which means all logs are retrieved. For more information about search rules, see <a href="https://www.alibabacloud.com/help/en/pai/view-training-jobs#2d60e12b946si">View node logs</a>.</p>
+         * <p>The keyword for search. If this parameter is not empty, only logs that contain the keyword are returned. Default value: empty, which means all logs are retrieved. For more information about search rules, see <a href="https://www.alibabacloud.com/help/en/pai/view-training-jobs#2d60e12b946si">View task logs</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>Error</p>
@@ -300,7 +299,7 @@ public class GetPodPagedLogsRequest extends Request {
         }
 
         /**
-         * <p>The number of log lines to return for a paging query. Valid values: 0 to 500. Default value: 100. A larger value results in a longer response time. Recommended value: 100.</p>
+         * <p>The number of log lines to return for a paging query of logs. Valid values: 0 to 500. Default value: 100. A larger value results in a longer response time. Recommended value: 100.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -324,7 +323,7 @@ public class GetPodPagedLogsRequest extends Request {
         }
 
         /**
-         * <p>The list of UIDs of historical nodes to be aggregated. If this parameter is left empty, the aggregated logs of the current pod and historical pods are queried by default. Separate multiple UIDs with commas (,).</p>
+         * <p>The UIDs of the historical nodes to aggregate. If you leave this parameter empty, the system queries the aggregate logs of the current pod and historical pods by default. Separate multiple UIDs with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>5e4afefa-cc1e-49cf-bc87-xxxx,3ba4f9de-c4a8-45d3-972a-75645bxxxx</p>
@@ -336,7 +335,7 @@ public class GetPodPagedLogsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to search logs in reverse order. If this parameter is set to true, logs with an offset less than the specified value are searched, and the returned logs are sorted in reverse chronological order. If this parameter is set to false, logs are returned in normal order.</p>
+         * <p>Specifies whether to search logs in reverse order. If this parameter is set to true, the system searches for logs with an offset less than the specified value and returns the logs in reverse chronological order. If this parameter is set to false, the logs are returned in normal chronological order.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -352,7 +351,7 @@ public class GetPodPagedLogsRequest extends Request {
          * <ul>
          * <li>stdout: Standard output. </li>
          * <li>stderr: Standard error.
-         * If this parameter is left empty, logs from all sources are queried.</li>
+         * If this parameter is left empty, logs from all sources are returned.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -365,8 +364,7 @@ public class GetPodPagedLogsRequest extends Request {
         }
 
         /**
-         * <p>The start time of the time range for the query. Logs within the [StartTime, EndTime) range are queried.
-         * If this parameter is left empty, the default value is the start time of the job.</p>
+         * <p>The start time of the time range for the query. The system queries logs within the [StartTime, EndTime) range. If this parameter is left empty, the start time of the job is used by default.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-11-08T16:00:00Z</p>

@@ -104,7 +104,7 @@ public class GetPodContextLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of DLC job logs returned by the query.</p>
+         * <p>The list of DLC job logs returned in this query.</p>
          */
         public Builder logs(java.util.List<LogInfo> logs) {
             this.logs = logs;
@@ -112,7 +112,7 @@ public class GetPodContextLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the task node to which the log entry belongs.</p>
+         * <p>The ID of the task node to which the log to be queried belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>dlcxxxxxx-master-0</p>

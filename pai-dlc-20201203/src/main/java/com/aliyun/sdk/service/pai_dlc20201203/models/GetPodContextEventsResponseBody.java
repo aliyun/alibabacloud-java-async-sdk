@@ -93,7 +93,7 @@ public class GetPodContextEventsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of context events retrieved in this query.</p>
+         * <p>The list of context events returned by this query.</p>
          */
         public Builder events(java.util.List<EventInfo> events) {
             this.events = events;

@@ -93,7 +93,10 @@ public class AgentSandboxInfo extends TeaModel {
         } 
 
         /**
-         * CPUCount.
+         * <p>The number of CPU cores. This value is null if not collected.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder CPUCount(Long CPUCount) {
             this.CPUCount = CPUCount;
@@ -101,7 +104,10 @@ public class AgentSandboxInfo extends TeaModel {
         }
 
         /**
-         * CollectedAt.
+         * <p>The collection time in UTC RFC3339 format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-10-30T06:00:00.500Z</p>
          */
         public Builder collectedAt(String collectedAt) {
             this.collectedAt = collectedAt;
@@ -109,7 +115,10 @@ public class AgentSandboxInfo extends TeaModel {
         }
 
         /**
-         * DiskTotal.
+         * <p>The total disk capacity in bytes. This value is null if not collected.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>21474836480</p>
          */
         public Builder diskTotal(Long diskTotal) {
             this.diskTotal = diskTotal;
@@ -117,7 +126,10 @@ public class AgentSandboxInfo extends TeaModel {
         }
 
         /**
-         * MemoryMB.
+         * <p>The memory size in MB. This value is null if not collected.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4096</p>
          */
         public Builder memoryMB(Long memoryMB) {
             this.memoryMB = memoryMB;

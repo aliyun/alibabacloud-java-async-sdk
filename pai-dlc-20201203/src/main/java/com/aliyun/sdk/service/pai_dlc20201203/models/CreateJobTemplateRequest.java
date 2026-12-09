@@ -144,7 +144,7 @@ public class CreateJobTemplateRequest extends Request {
         }
 
         /**
-         * <p>The configuration content of the task template, including job configuration parameters, passed as a JSON string.</p>
+         * <p>The configuration content of the task template, which includes job configuration parameters and is passed in JSON string format.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

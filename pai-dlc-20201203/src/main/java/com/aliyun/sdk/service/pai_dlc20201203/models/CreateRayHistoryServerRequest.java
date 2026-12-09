@@ -175,7 +175,7 @@ public class CreateRayHistoryServerRequest extends Request {
         }
 
         /**
-         * <p>The hardware specifications of the public resource group. For a detailed list of specifications, see <a href="https://help.aliyun.com/document_detail/171758.html">PAI-DLC billing</a>. &gt;Notice: Prices vary based on specifications.</p>
+         * <p>The hardware specifications of the public resource group. For a detailed list of specifications, see <a href="https://help.aliyun.com/document_detail/171758.html">PAI-DLC billing</a>.&gt;Notice: Prices vary by specification.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs.c6.large</p>
@@ -202,7 +202,7 @@ public class CreateRayHistoryServerRequest extends Request {
          * <p>The resource group ID. This parameter is optional.</p>
          * <ul>
          * <li>If this parameter is left empty, the job is submitted to the public resource group.</li>
-         * <li>If a resource quota is bound to the current workspace, you can specify the corresponding resource quota ID. For more information about how to query the resource quota ID, see <a href="https://help.aliyun.com/document_detail/2651299.html">Manage resource quotas</a>.</li>
+         * <li>If a resource quota is attached to the current workspace, you can specify the corresponding resource quota ID here. For more information about how to query the resource quota ID, see <a href="https://help.aliyun.com/document_detail/2651299.html">Manage resource quotas</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>

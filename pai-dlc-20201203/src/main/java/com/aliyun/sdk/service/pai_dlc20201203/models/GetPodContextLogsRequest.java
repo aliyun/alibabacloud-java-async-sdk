@@ -155,7 +155,7 @@ public class GetPodContextLogsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the task node to which the log entry belongs.</p>
+         * <p>The ID of the task node to which the log to be queried belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>dlcxxxxxx-master-0</p>
@@ -191,7 +191,7 @@ public class GetPodContextLogsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the log entry.</p>
+         * <p>The ID of the log.</p>
          * 
          * <strong>example:</strong>
          * <p>4|xxxxxx|x|x%xxxxxx-x</p>
@@ -203,7 +203,7 @@ public class GetPodContextLogsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to ignore log truncation. If this parameter is set to false, single log entries that exceed a specific threshold are truncated in the response. If this parameter is set to true, no log entries are truncated, but the logs may be returned early.</p>
+         * <p>Specifies whether to truncate logs. If IgnoreTruncate is set to false, a single log entry that exceeds a specific threshold is truncated in the response. If IgnoreTruncate is set to true, no log entries are truncated, but the logs may be returned early.</p>
          */
         public Builder ignoreTruncate(Boolean ignoreTruncate) {
             this.putQueryParameter("IgnoreTruncate", ignoreTruncate);

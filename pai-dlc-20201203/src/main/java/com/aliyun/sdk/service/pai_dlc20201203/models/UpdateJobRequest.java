@@ -30,6 +30,10 @@ public class UpdateJobRequest extends Request {
     private String description;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("HotReplaceSpec")
+    private HotReplaceSpec hotReplaceSpec;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("JobSpecs")
     private java.util.List<JobSpec> jobSpecs;
 
@@ -46,6 +50,7 @@ public class UpdateJobRequest extends Request {
         this.jobId = builder.jobId;
         this.accessibility = builder.accessibility;
         this.description = builder.description;
+        this.hotReplaceSpec = builder.hotReplaceSpec;
         this.jobSpecs = builder.jobSpecs;
         this.priority = builder.priority;
         this.userCommand = builder.userCommand;
@@ -86,6 +91,13 @@ public class UpdateJobRequest extends Request {
     }
 
     /**
+     * @return hotReplaceSpec
+     */
+    public HotReplaceSpec getHotReplaceSpec() {
+        return this.hotReplaceSpec;
+    }
+
+    /**
      * @return jobSpecs
      */
     public java.util.List<JobSpec> getJobSpecs() {
@@ -110,6 +122,7 @@ public class UpdateJobRequest extends Request {
         private String jobId; 
         private String accessibility; 
         private String description; 
+        private HotReplaceSpec hotReplaceSpec; 
         private java.util.List<JobSpec> jobSpecs; 
         private Integer priority; 
         private String userCommand; 
@@ -123,13 +136,14 @@ public class UpdateJobRequest extends Request {
             this.jobId = request.jobId;
             this.accessibility = request.accessibility;
             this.description = request.description;
+            this.hotReplaceSpec = request.hotReplaceSpec;
             this.jobSpecs = request.jobSpecs;
             this.priority = request.priority;
             this.userCommand = request.userCommand;
         } 
 
         /**
-         * <p>The job ID. For information about how to obtain a job ID, see <a href="https://help.aliyun.com/document_detail/459676.html">ListJobs</a>.</p>
+         * <p>The job ID. For information about how to obtain the job ID, see <a href="https://help.aliyun.com/document_detail/459676.html">ListJobs</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>dlc*************</p>
@@ -141,7 +155,7 @@ public class UpdateJobRequest extends Request {
         }
 
         /**
-         * <p>The visibility of the job. The visibility can only be expanded, not reduced. Valid values:</p>
+         * <p>The visibility of the job. You can only increase the visibility scope, but cannot decrease it. Valid values:</p>
          * <ul>
          * <li>PUBLIC: The job is visible to all users in the workspace.</li>
          * </ul>
@@ -168,6 +182,15 @@ public class UpdateJobRequest extends Request {
         }
 
         /**
+         * <p>The hot replacement configuration.</p>
+         */
+        public Builder hotReplaceSpec(HotReplaceSpec hotReplaceSpec) {
+            this.putBodyParameter("HotReplaceSpec", hotReplaceSpec);
+            this.hotReplaceSpec = hotReplaceSpec;
+            return this;
+        }
+
+        /**
          * <p>The job specifications.</p>
          */
         public Builder jobSpecs(java.util.List<JobSpec> jobSpecs) {
@@ -179,8 +202,8 @@ public class UpdateJobRequest extends Request {
         /**
          * <p>The priority of the job. Valid values: 1 to 9.</p>
          * <ul>
-         * <li>1: The lowest priority.</li>
-         * <li>9: The highest priority.</li>
+         * <li>1: lowest priority.</li>
+         * <li>9: highest priority.</li>
          * </ul>
          * 
          * <strong>example:</strong>

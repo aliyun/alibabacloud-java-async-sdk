@@ -23,6 +23,9 @@ public class ImageConfig extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("DockerRegistry")
     private String dockerRegistry;
 
+    @com.aliyun.core.annotation.NameInMap("ImagePullPolicy")
+    private String imagePullPolicy;
+
     @com.aliyun.core.annotation.NameInMap("Password")
     private String password;
 
@@ -32,6 +35,7 @@ public class ImageConfig extends TeaModel {
     private ImageConfig(Builder builder) {
         this.auth = builder.auth;
         this.dockerRegistry = builder.dockerRegistry;
+        this.imagePullPolicy = builder.imagePullPolicy;
         this.password = builder.password;
         this.username = builder.username;
     }
@@ -63,6 +67,13 @@ public class ImageConfig extends TeaModel {
     }
 
     /**
+     * @return imagePullPolicy
+     */
+    public String getImagePullPolicy() {
+        return this.imagePullPolicy;
+    }
+
+    /**
      * @return password
      */
     public String getPassword() {
@@ -79,6 +90,7 @@ public class ImageConfig extends TeaModel {
     public static final class Builder {
         private String auth; 
         private String dockerRegistry; 
+        private String imagePullPolicy; 
         private String password; 
         private String username; 
 
@@ -88,12 +100,16 @@ public class ImageConfig extends TeaModel {
         private Builder(ImageConfig model) {
             this.auth = model.auth;
             this.dockerRegistry = model.dockerRegistry;
+            this.imagePullPolicy = model.imagePullPolicy;
             this.password = model.password;
             this.username = model.username;
         } 
 
         /**
-         * <p>Image repository authentication information</p>
+         * <p>The image repository authentication information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>YWxpeXVuMUBhbGl5dW4uY29tOnBhJnNzOndvci5k==</p>
          */
         public Builder auth(String auth) {
             this.auth = auth;
@@ -101,7 +117,7 @@ public class ImageConfig extends TeaModel {
         }
 
         /**
-         * <p>Image repository address</p>
+         * <p>The image repository address.</p>
          * 
          * <strong>example:</strong>
          * <p>docker****registry.com</p>
@@ -112,7 +128,18 @@ public class ImageConfig extends TeaModel {
         }
 
         /**
-         * <p>Image repository password</p>
+         * <p>The image pull policy for the main container. If not specified, the system default policy (usually Always) is used. Valid values: Always, Never, IfNotPresent.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Always</p>
+         */
+        public Builder imagePullPolicy(String imagePullPolicy) {
+            this.imagePullPolicy = imagePullPolicy;
+            return this;
+        }
+
+        /**
+         * <p>The image repository password.</p>
          * 
          * <strong>example:</strong>
          * <p>password</p>
@@ -123,7 +150,7 @@ public class ImageConfig extends TeaModel {
         }
 
         /**
-         * <p>Image repository username</p>
+         * <p>The image repository username.</p>
          * 
          * <strong>example:</strong>
          * <p>username</p>
