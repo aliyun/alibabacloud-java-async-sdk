@@ -35,6 +35,10 @@ public class ListIndexFileDetailsRequest extends Request {
     private String enableNameLike;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("FileIds")
+    private java.util.List<String> fileIds;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("IndexId")
     private String indexId;
 
@@ -52,6 +56,7 @@ public class ListIndexFileDetailsRequest extends Request {
         this.documentName = builder.documentName;
         this.documentStatus = builder.documentStatus;
         this.enableNameLike = builder.enableNameLike;
+        this.fileIds = builder.fileIds;
         this.indexId = builder.indexId;
         this.pageNumber = builder.pageNumber;
         this.pageSize = builder.pageSize;
@@ -99,6 +104,13 @@ public class ListIndexFileDetailsRequest extends Request {
     }
 
     /**
+     * @return fileIds
+     */
+    public java.util.List<String> getFileIds() {
+        return this.fileIds;
+    }
+
+    /**
      * @return indexId
      */
     public String getIndexId() {
@@ -124,6 +136,7 @@ public class ListIndexFileDetailsRequest extends Request {
         private String documentName; 
         private String documentStatus; 
         private String enableNameLike; 
+        private java.util.List<String> fileIds; 
         private String indexId; 
         private Integer pageNumber; 
         private Integer pageSize; 
@@ -138,13 +151,14 @@ public class ListIndexFileDetailsRequest extends Request {
             this.documentName = request.documentName;
             this.documentStatus = request.documentStatus;
             this.enableNameLike = request.enableNameLike;
+            this.fileIds = request.fileIds;
             this.indexId = request.indexId;
             this.pageNumber = request.pageNumber;
             this.pageSize = request.pageSize;
         } 
 
         /**
-         * <p>The workspace ID to which the knowledge base belongs. For information about how to obtain the workspace ID, see <a href="https://help.aliyun.com/document_detail/2587495.html">How to use a workspace</a>.</p>
+         * <p>The workspace ID of the knowledge base. For more information about how to obtain the workspace ID, see <a href="https://help.aliyun.com/document_detail/2587495.html">How to use a workspace</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -157,10 +171,10 @@ public class ListIndexFileDetailsRequest extends Request {
         }
 
         /**
-         * <p>Filters the returned file details list by file name. Default value: empty, which means no filtering by file name.</p>
+         * <p>Filters the returned file detail list by file name. Default value: empty. This indicates that the results are not filtered by file name.</p>
          * 
          * <strong>example:</strong>
-         * <p>TranslationPlatformO&amp;MDocument.</p>
+         * <p>Translation platform O&amp;M document</p>
          */
         public Builder documentName(String documentName) {
             this.putQueryParameter("DocumentName", documentName);
@@ -171,14 +185,14 @@ public class ListIndexFileDetailsRequest extends Request {
         /**
          * <p>Filters the returned file list by file import status. Valid values:</p>
          * <ul>
-         * <li>INSERT_ERROR: Import to index failed.</li>
+         * <li>INSERT_ERROR: Index import failed.</li>
          * <li>RUNNING: Index building in progress.</li>
          * <li>DELETED: Deleted.</li>
-         * <li>FINISH: Index building succeeded.</li>
+         * <li>FINISH: Index built successfully.</li>
          * <li>PARSE_FAILED: Parsing failed.</li>
          * <li>DOC_PARSING: Parsing in progress.</li>
          * </ul>
-         * <p>Default value: empty, which means no filtering by file import status.</p>
+         * <p>Default value: empty. This indicates that the results are not filtered by file import status.</p>
          * 
          * <strong>example:</strong>
          * <p>FINISH</p>
@@ -190,10 +204,10 @@ public class ListIndexFileDetailsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable fuzzy matching for file names. This parameter is used together with the <code>DocumentName</code> parameter. Valid values:</p>
+         * <p>Specifies whether to enable fuzzy match for file names. This parameter is used together with the <code>DocumentName</code> parameter. Valid values:</p>
          * <ul>
-         * <li>true: Performs fuzzy matching on the returned file list based on the file name.</li>
-         * <li>false: Performs exact matching on the returned file list based on the file name.</li>
+         * <li>true: Enables fuzzy match for the returned file list based on file names.</li>
+         * <li>false: Disables fuzzy match and uses exact match based on file names.</li>
          * </ul>
          * <p>Default value: false.</p>
          * 
@@ -207,7 +221,17 @@ public class ListIndexFileDetailsRequest extends Request {
         }
 
         /**
-         * <p>The knowledge base ID, which is the <code>Data.Id</code> returned by the <strong>CreateIndex</strong> operation.</p>
+         * <p>The list of file IDs to query. You can specify up to 100 file IDs in a single query.</p>
+         */
+        public Builder fileIds(java.util.List<String> fileIds) {
+            String fileIdsShrink = shrink(fileIds, "FileIds", "json");
+            this.putQueryParameter("FileIds", fileIdsShrink);
+            this.fileIds = fileIds;
+            return this;
+        }
+
+        /**
+         * <p>The knowledge base ID, which is the <code>Data.Id</code> value returned by the <strong>CreateIndex</strong> operation.</p>
          * 
          * <strong>example:</strong>
          * <p>79c0alxxxx</p>
@@ -219,7 +243,7 @@ public class ListIndexFileDetailsRequest extends Request {
         }
 
         /**
-         * <p>The page number to query. Minimum value: 1. Default value: 1.</p>
+         * <p>The page number to query. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -231,7 +255,7 @@ public class ListIndexFileDetailsRequest extends Request {
         }
 
         /**
-         * <p>The number of files to display per page in a paging query. Maximum value: 10.</p>
+         * <p>Specifies the number of files to return per page for a paged query. Maximum value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

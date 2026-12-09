@@ -119,7 +119,7 @@ public class ListIndexFileDetailsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error status code.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidParameter</p>
@@ -130,7 +130,7 @@ public class ListIndexFileDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The business data field of the operation.</p>
+         * <p>The business data field.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -160,7 +160,7 @@ public class ListIndexFileDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status code returned by the operation.</p>
+         * <p>The status code returned.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -171,10 +171,10 @@ public class ListIndexFileDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation was successful. Valid values:</p>
+         * <p>Indicates whether the call was successful. Valid values:</p>
          * <ul>
-         * <li>true: Successful.</li>
-         * <li>false: Failed.</li>
+         * <li>true: The call was successful.</li>
+         * <li>false: The call failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -424,7 +424,7 @@ public class ListIndexFileDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The chunk length, which is the number of characters in a text chunk.</p>
+             * <p>The chunk size, which is the number of characters in a text chunk.</p>
              * 
              * <strong>example:</strong>
              * <p>600</p>
@@ -435,7 +435,7 @@ public class ListIndexFileDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file import error status code.</p>
+             * <p>The error code for the file import.</p>
              * 
              * <strong>example:</strong>
              * <p>110002</p>
@@ -446,7 +446,7 @@ public class ListIndexFileDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file format type. Valid values: pdf, docx, doc, txt, md, pptx, ppt, png, jpg, jpeg, bmp, gif, EXCEL.</p>
+             * <p>The file format. Valid values: pdf, docx, doc, txt, md, pptx, ppt, png, jpg, jpeg, bmp, gif, and EXCEL.</p>
              * 
              * <strong>example:</strong>
              * <p>pdf</p>
@@ -457,7 +457,7 @@ public class ListIndexFileDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether Excel file headers support concatenation.</p>
+             * <p>Specifies whether header assembly is supported for Excel files.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -468,7 +468,7 @@ public class ListIndexFileDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the file was imported to the knowledge base, in UNIX timestamp format.</p>
+             * <p>The time when the file was imported to the knowledge base. The value is a UNIX timestamp.</p>
              * 
              * <strong>example:</strong>
              * <p>1744856423000</p>
@@ -518,7 +518,7 @@ public class ListIndexFileDetailsResponseBody extends TeaModel {
              * <p>The file name.</p>
              * 
              * <strong>example:</strong>
-             * <p>TranslationPlatformO&amp;MDocument.</p>
+             * <p>Translation platform O&amp;M document</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -526,7 +526,7 @@ public class ListIndexFileDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The chunk overlap length.</p>
+             * <p>The chunk overlap size.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -561,10 +561,10 @@ public class ListIndexFileDetailsResponseBody extends TeaModel {
             /**
              * <p>The file import status. Valid values:</p>
              * <ul>
-             * <li>INSERT_ERROR: File import failed.</li>
-             * <li>RUNNING: File import in progress.</li>
-             * <li>DELETED: File deleted.</li>
-             * <li>FINISH: File import succeeded.</li>
+             * <li>INSERT_ERROR: The file import failed.</li>
+             * <li>RUNNING: The file is being imported.</li>
+             * <li>DELETED: The file is deleted.</li>
+             * <li>FINISH: The file is imported.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -685,7 +685,7 @@ public class ListIndexFileDetailsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of files in the knowledge base, sorted in descending order by file import time (consistent with the console).</p>
+             * <p>The list of files in the knowledge base. The files are sorted in descending order of import time, which is consistent with the console.</p>
              */
             public Builder documents(java.util.List<Documents> documents) {
                 this.documents = documents;
@@ -704,7 +704,7 @@ public class ListIndexFileDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The returned page number.</p>
+             * <p>The page number returned.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -715,7 +715,7 @@ public class ListIndexFileDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The returned number of items per page.</p>
+             * <p>The number of entries returned per page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -726,7 +726,7 @@ public class ListIndexFileDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of returned results.</p>
+             * <p>The total number of returned entries.</p>
              * 
              * <strong>example:</strong>
              * <p>2437</p>

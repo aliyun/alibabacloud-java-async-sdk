@@ -23,6 +23,10 @@ public class ListIndicesRequest extends Request {
     private String workspaceId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("IndexId")
+    private String indexId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("IndexName")
     private String indexName;
 
@@ -37,6 +41,7 @@ public class ListIndicesRequest extends Request {
     private ListIndicesRequest(Builder builder) {
         super(builder);
         this.workspaceId = builder.workspaceId;
+        this.indexId = builder.indexId;
         this.indexName = builder.indexName;
         this.pageNumber = builder.pageNumber;
         this.pageSize = builder.pageSize;
@@ -63,6 +68,13 @@ public class ListIndicesRequest extends Request {
     }
 
     /**
+     * @return indexId
+     */
+    public String getIndexId() {
+        return this.indexId;
+    }
+
+    /**
      * @return indexName
      */
     public String getIndexName() {
@@ -85,6 +97,7 @@ public class ListIndicesRequest extends Request {
 
     public static final class Builder extends Request.Builder<ListIndicesRequest, Builder> {
         private String workspaceId; 
+        private String indexId; 
         private String indexName; 
         private String pageNumber; 
         private String pageSize; 
@@ -96,13 +109,14 @@ public class ListIndicesRequest extends Request {
         private Builder(ListIndicesRequest request) {
             super(request);
             this.workspaceId = request.workspaceId;
+            this.indexId = request.indexId;
             this.indexName = request.indexName;
             this.pageNumber = request.pageNumber;
             this.pageSize = request.pageSize;
         } 
 
         /**
-         * <p>The ID of the workspace to which the knowledge base belongs. For information about how to obtain the workspace ID, see <a href="https://help.aliyun.com/document_detail/2587495.html">How to use a workspace</a>.</p>
+         * <p>The ID of the workspace to which the knowledge base belongs. For more information about how to obtain the ID, see <a href="https://help.aliyun.com/document_detail/2587495.html">How to use workspaces</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,8 +129,20 @@ public class ListIndicesRequest extends Request {
         }
 
         /**
-         * <p>The name of the knowledge base. You can use this parameter to search for a knowledge base by name. The name must be 1 to 20 characters in length and can contain characters classified as letters in Unicode (including English letters, Chinese characters, and digits). The name can also contain colons (:), underscores (_), periods (.), or hyphens (-).</p>
-         * <p>Default value: empty, which queries all knowledge bases in the specified workspace.</p>
+         * <p>The ID of the knowledge base, which is the <code>Data.Id</code> value returned by the CreateIndex operation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>otoru9xxxx</p>
+         */
+        public Builder indexId(String indexId) {
+            this.putQueryParameter("IndexId", indexId);
+            this.indexId = indexId;
+            return this;
+        }
+
+        /**
+         * <p>The name of the knowledge base. You can search for a knowledge base by name. The name must be 1 to 20 characters in length and can contain Unicode letters, including English letters, Chinese characters, and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).</p>
+         * <p>Default value: empty. An empty value indicates that all knowledge bases in the specified workspace are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>idx_status_score</p>
@@ -128,7 +154,7 @@ public class ListIndicesRequest extends Request {
         }
 
         /**
-         * <p>The page number. Minimum value: 1. Default value: 1.</p>
+         * <p>The page number to query. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -140,7 +166,7 @@ public class ListIndicesRequest extends Request {
         }
 
         /**
-         * <p>The number of knowledge bases to display per page in a paging query. No maximum limit.
+         * <p>The number of knowledge bases to return on each page in a paged query. There is no maximum limit for paging.
          * Default value: 10.</p>
          * 
          * <strong>example:</strong>

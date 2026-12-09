@@ -119,7 +119,7 @@ public class ListIndicesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error status code.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>Index.InvalidParameter</p>
@@ -171,10 +171,10 @@ public class ListIndicesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful. Valid values:</p>
+         * <p>Specifies whether the operation is successful. Valid values:</p>
          * <ul>
-         * <li>true: Successful.</li>
-         * <li>false: Failed.</li>
+         * <li>true: successful</li>
+         * <li>false: failed</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -270,7 +270,7 @@ public class ListIndicesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether this field participates in model responses. A value of <strong>true</strong> indicates that the retrieval results of this column are used as input for the large language model to generate answers.</p>
+             * <p>Specifies whether the field participates in model responses. A value of <strong>true</strong> indicates that the retrieval results of this column are used as input information when the large language model generates responses.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -281,7 +281,7 @@ public class ListIndicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether this field participates in knowledge base retrieval. A value of <strong>true</strong> indicates that the knowledge base can search within the data of this column.</p>
+             * <p>Specifies whether the field participates in knowledge base retrieval. A value of <strong>true</strong> indicates that the knowledge base is allowed to search in the data of this column.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -620,7 +620,7 @@ public class ListIndicesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The estimated chunk size. Valid value range: [1-2048].</p>
+             * <p>The estimated chunk length. Valid values: 1 to 2048.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -631,10 +631,10 @@ public class ListIndicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configuration mode used by this knowledge base. Valid values:</p>
+             * <p>The configuration mode used by the knowledge base. Valid values:</p>
              * <ul>
-             * <li>recommend: recommended configuration.</li>
-             * <li>user-defined: custom configuration.</li>
+             * <li>recommend: recommended configuration</li>
+             * <li>user-defined: custom configuration</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -649,7 +649,7 @@ public class ListIndicesResponseBody extends TeaModel {
              * <p>The description of the knowledge base.</p>
              * 
              * <strong>example:</strong>
-             * <p>Products in this catalog are mainly for overseas customers</p>
+             * <p>The products in the list are mainly targeted at overseas customers</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -657,7 +657,7 @@ public class ListIndicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of file IDs.</p>
+             * <p>The list of document IDs.</p>
              */
             public Builder documentIds(java.util.List<String> documentIds) {
                 this.documentIds = documentIds;
@@ -668,13 +668,13 @@ public class ListIndicesResponseBody extends TeaModel {
              * <p>The name of the embedding model. Valid values:</p>
              * <p>&lt;props=&quot;china&quot;&gt;</p>
              * <ul>
-             * <li>text-embedding-v4: text-embedding-v4 model.</li>
-             * <li>text-embedding-v3: text-embedding-v3 model.</li>
-             * <li>text-embedding-v2: text-embedding-v2 model.</li>
+             * <li>text-embedding-v4: text-embedding-v4 model</li>
+             * <li>text-embedding-v3: text-embedding-v3 model</li>
+             * <li>text-embedding-v2: text-embedding-v2 model</li>
              * </ul>
              * <p>&lt;props=&quot;intl&quot;&gt;</p>
              * <ul>
-             * <li>text-embedding-v2: text-embedding-v2 model.</li>
+             * <li>text-embedding-v2: text-embedding-v2 model</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -686,10 +686,10 @@ public class ListIndicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji">multi-turn conversation rewriting</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji">multi-turn conversation rewriting</a> is enabled for this knowledge base. Valid values:</p>
+             * <p>Specifies whether &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji">multi-turn conversation rewriting</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji">multi-turn conversation rewriting</a> is enabled for the knowledge base. Valid values:</p>
              * <ul>
-             * <li>true: Enabled.</li>
-             * <li>false: Disabled.</li>
+             * <li>true: enabled</li>
+             * <li>false: disabled</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -701,7 +701,7 @@ public class ListIndicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The knowledge base ID, which is the <code>Data.Id</code> returned by the <strong>CreateIndex</strong> operation.</p>
+             * <p>The ID of the knowledge base, which is the <code>Data.Id</code> value returned by the <strong>CreateIndex</strong> operation.</p>
              * 
              * <strong>example:</strong>
              * <p>lecxr5xxxx</p>
@@ -715,7 +715,7 @@ public class ListIndicesResponseBody extends TeaModel {
              * <p>The name of the knowledge base.</p>
              * 
              * <strong>example:</strong>
-             * <p>Product Catalog</p>
+             * <p>XXXX product list</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -723,7 +723,7 @@ public class ListIndicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The chunk overlap size. Valid value range: [0-1024].</p>
+             * <p>The chunk overlap length. Valid values: 0 to 1024.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -734,7 +734,7 @@ public class ListIndicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The compute unit (CU) specification of the commercial knowledge base. This parameter is valid only for Enterprise Edition.</p>
+             * <p>The commercial knowledge base CU specification, which is valid only for the Enterprise Edition.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -745,7 +745,7 @@ public class ListIndicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The commercial knowledge base edition.</p>
+             * <p>The commercial knowledge base type specification.</p>
              * 
              * <strong>example:</strong>
              * <p>standard</p>
@@ -756,7 +756,7 @@ public class ListIndicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The storage usage of the knowledge base. Unit: GB.</p>
+             * <p>The storage usage of the knowledge base, in GB.</p>
              * 
              * <strong>example:</strong>
              * <p>0.03</p>
@@ -767,7 +767,7 @@ public class ListIndicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The similarity threshold. Valid value range: [0.01-1.00].</p>
+             * <p>The similarity threshold. Valid values: 0.01 to 1.00.</p>
              * 
              * <strong>example:</strong>
              * <p>0.01</p>
@@ -781,15 +781,15 @@ public class ListIndicesResponseBody extends TeaModel {
              * <p>The name of the rerank model. Valid values:</p>
              * <p>&lt;props=&quot;china&quot;&gt;</p>
              * <ul>
-             * <li>qwen3-rerank-hybrid: qwen3-rerank (hybrid) reranking.</li>
-             * <li>qwen3-rerank: qwen3-rerank reranking.</li>
-             * <li>gte-rerank-hybrid: gte-rerank (hybrid) reranking.</li>
-             * <li>gte-rerank: gte-rerank reranking.</li>
+             * <li>qwen3-rerank-hybrid: qwen3-rerank (hybrid) ranking</li>
+             * <li>qwen3-rerank: qwen3-rerank ranking</li>
+             * <li>gte-rerank-hybrid: gte-rerank (hybrid) ranking</li>
+             * <li>gte-rerank: gte-rerank ranking</li>
              * </ul>
              * <p>&lt;props=&quot;intl&quot;&gt;</p>
              * <ul>
-             * <li>gte-rerank-hybrid: official reranking.</li>
-             * <li>gte-rerank: gte-rerank reranking.</li>
+             * <li>gte-rerank-hybrid: official ranking</li>
+             * <li>gte-rerank: gte-rerank ranking</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -801,9 +801,9 @@ public class ListIndicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sentence separator. If multiple separators are used, they are separated by |. Valid values:</p>
+             * <h2>The sentence separators. If multiple separators are used, separate them with a vertical bar (|). Valid values:</h2>
+             * <p>: line break</p>
              * <ul>
-             * <li><br>: line break</li>
              * <li>，: Chinese comma</li>
              * <li>,: English comma</li>
              * <li>。: Chinese period</li>
@@ -849,9 +849,9 @@ public class ListIndicesResponseBody extends TeaModel {
             /**
              * <p>The vector storage type of the knowledge base. Valid values:</p>
              * <ul>
-             * <li>ES: built-in vector database.</li>
-             * <li>BUILT_IN: built-in vector database.</li>
-             * <li>ADB: AnalyticDB for PostgreSQL database.</li>
+             * <li>ES: built-in vector database</li>
+             * <li>BUILT_IN: built-in vector database</li>
+             * <li>ADB: AnalyticDB for PostgreSQL database</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -863,15 +863,15 @@ public class ListIndicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data type in Alibaba Cloud Model Studio &lt;props=&quot;china&quot;&gt;<a href="https://bailian.console.aliyun.com/?tab=app#/data-center">Application Data</a>&lt;props=&quot;intl&quot;&gt;<a href="https://modelstudio.console.alibabacloud.com/?tab=app#/data-center">Application Data</a>.</p>
+             * <p>The data type of &lt;props=&quot;china&quot;&gt;<a href="https://bailian.console.aliyun.com/?tab=app#/data-center">application data</a>&lt;props=&quot;intl&quot;&gt;<a href="https://modelstudio.console.alibabacloud.com/?tab=app#/data-center">application data</a> in Alibaba Cloud Model Studio.</p>
              * <p>For document search&lt;props=&quot;china&quot;&gt;/audio and video search knowledge bases, valid values:</p>
              * <ul>
-             * <li>DATA_CENTER_CATEGORY: category type.</li>
-             * <li>DATA_CENTER_FILE: file type.</li>
+             * <li>DATA_CENTER_CATEGORY: category</li>
+             * <li>DATA_CENTER_FILE: file</li>
              * </ul>
              * <p>For data query/image Q&amp;A knowledge bases, valid values:</p>
              * <ul>
-             * <li>DATA_CENTER_STRUCTURED_TABLE: data table type.</li>
+             * <li>DATA_CENTER_STRUCTURED_TABLE: data table</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -897,7 +897,7 @@ public class ListIndicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The index configuration for data query or image Q&amp;A knowledge bases.</p>
+             * <p>The index configuration information in a data query or image Q&amp;A knowledge base.</p>
              */
             public Builder structuredIndexConfig(java.util.List<StructuredIndexConfig> structuredIndexConfig) {
                 this.structuredIndexConfig = structuredIndexConfig;
@@ -998,7 +998,7 @@ public class ListIndicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number returned.</p>
+             * <p>The returned page number.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1009,7 +1009,7 @@ public class ListIndicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of entries per page returned.</p>
+             * <p>The returned number of entries per page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -1020,7 +1020,7 @@ public class ListIndicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries returned.</p>
+             * <p>The total number of returned entries.</p>
              * 
              * <strong>example:</strong>
              * <p>48</p>
