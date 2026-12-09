@@ -166,7 +166,7 @@ public class ListDataAgentSessionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code returned when the request fails.</p>
+         * <p>The error code returned when a request exception occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -221,10 +221,10 @@ public class ListDataAgentSessionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request was successful.</li>
-         * <li><strong>false</strong>: The request failed.</li>
+         * <li><strong>true</strong>: The request is successful.</li>
+         * <li><strong>false</strong>: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -236,7 +236,7 @@ public class ListDataAgentSessionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of records.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -379,9 +379,9 @@ public class ListDataAgentSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The stage of the custom agent. Valid values:</p>
+             * <p>The usage stage of the custom agent. Valid values:</p>
              * <ul>
-             * <li><strong>debug</strong>: Debug stage.</li>
+             * <li><strong>debug</strong>: Debugging stage.</li>
              * <li><strong>prod</strong>: Production stage.</li>
              * </ul>
              * 
@@ -394,7 +394,7 @@ public class ListDataAgentSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable web search.</p>
+             * <p>Specifies whether web search is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -422,7 +422,7 @@ public class ListDataAgentSessionResponseBody extends TeaModel {
             /**
              * <p>The mode. Valid values:</p>
              * <ul>
-             * <li><strong>ASK_DATA</strong>: Ask data mode.</li>
+             * <li><strong>ASK_DATA</strong>: Data query mode.</li>
              * <li><strong>ANALYSIS</strong>: Analysis mode.</li>
              * <li><strong>INSIGHT</strong>: Insight mode.</li>
              * </ul>
@@ -436,8 +436,7 @@ public class ListDataAgentSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the user OSS bucket.</p>
-             * <p>Analysis process files and report outputs can be uploaded to the user-specified OSS bucket.</p>
+             * <p>The name of the user&quot;s OSS bucket. Analysis process files and report outputs can be uploaded to the user-specified OSS bucket.</p>
              * 
              * <strong>example:</strong>
              * <p>user-oss-bucket</p>
@@ -657,7 +656,7 @@ public class ListDataAgentSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the session is favorited by the current logged-in user in the workspace.</p>
+             * <p>Specifies whether the session is favorited by the current logged-on user in the workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -679,7 +678,7 @@ public class ListDataAgentSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the session is favorited by the current logged-in user.</p>
+             * <p>Specifies whether the session is favorited by the current logged-on user.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -690,7 +689,7 @@ public class ListDataAgentSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The session configuration item.</p>
+             * <p>The session configurations.</p>
              */
             public Builder sessionConfig(SessionConfig sessionConfig) {
                 this.sessionConfig = sessionConfig;

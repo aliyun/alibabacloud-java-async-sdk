@@ -106,7 +106,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned struct.</p>
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -147,10 +147,10 @@ public class ListCustomAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request is successful.                                 </li>
-         * <li><strong>false</strong>: The request fails.</li>
+         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -259,7 +259,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The parameters to invoke the callback tool calling.</p>
+             * <p>The callback tool invocation parameters.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;ID&quot;:&quot;test&quot;}</p>
@@ -270,7 +270,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The prompt for generating parameters to invoke the callback tool calling.</p>
+             * <p>The prompt for generating callback tool invocation parameters.</p>
              * 
              * <strong>example:</strong>
              * <p>send report to <a href="mailto:123456@163.com">123456@163.com</a></p>
@@ -281,7 +281,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timing to invoke the callback tool calling.</p>
+             * <p>The callback tool invocation timing.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -425,14 +425,14 @@ public class ListCustomAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The tendency of the agent to ask follow-up questions to clarify requirements. <strong>This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false</strong>. Valid values: [0, 1].
-             * The following are descriptions of some tendency values:</p>
+             * <p>The tendency of the agent to ask clarifying questions. This parameter takes effect only when <strong>SkipAskHuman=false</strong> and <strong>SkipPlan=false</strong>. Valid values: [0, 1].
+             * The following are some typical values:</p>
              * <ul>
-             * <li>0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.</li>
-             * <li>0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.</li>
-             * <li>0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.</li>
-             * <li>0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the objectives, scope, business criteria, or acceptance criteria.</li>
-             * <li>1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.</li>
+             * <li>0.0: Do not ask questions at all. The agent does not ask the user any questions and executes directly after generating the plan without confirmation.</li>
+             * <li>0.1: Confirm plan only. The agent only asks for confirmation of the generated plan without additional questions about requirements or details.</li>
+             * <li>0.4: Ask questions when the task is blocked. The agent handles tasks autonomously by default and only asks questions when the task cannot proceed or be completed.</li>
+             * <li>0.7: Ask questions when key definitions are ambiguous. The agent proactively asks questions when there is critical ambiguity in the goals, scope, business definitions, or acceptance criteria.</li>
+             * <li>1.0: Full-process alignment. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or alternative approaches.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -455,7 +455,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to disable user inquiries during the process.</p>
+             * <p>Specifies whether to prohibit user inquiries during the process.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -488,7 +488,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to skip the confirmation for generating the web report.</p>
+             * <p>Specifies whether to skip the web report confirmation.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -571,10 +571,10 @@ public class ListCustomAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The access type. Valid values:</p>
+             * <p>The access type.</p>
              * <ul>
-             * <li>mcp: Access through MCP.</li>
-             * <li>dms_kb: Access through DMS knowledge base.</li>
+             * <li>mcp: Access via MCP.</li>
+             * <li>dms_kb: Access via DMS knowledge base.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -597,7 +597,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the MCP server.</p>
+             * <p>The MCP server ID.</p>
              * 
              * <strong>example:</strong>
              * <p>nhdpt9adf6ac**********ca</p>
@@ -726,7 +726,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The knowledge semantic type. Valid values:</p>
+             * <p>The knowledge semantic type.</p>
              * <ul>
              * <li>sql_template: SQL template.</li>
              * <li>ossie_model: Ossie semantic view.</li>
@@ -742,6 +742,111 @@ public class ListCustomAgentResponseBody extends TeaModel {
 
             public KnowledgeSemanticConfigList build() {
                 return new KnowledgeSemanticConfigList(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ListCustomAgentResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListCustomAgentResponseBody</p>
+     */
+    public static class OntologyConfigList extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("BusinessSpaceId")
+        private String businessSpaceId;
+
+        @com.aliyun.core.annotation.NameInMap("InstanceUuid")
+        private String instanceUuid;
+
+        @com.aliyun.core.annotation.NameInMap("KnowledgeSpaceId")
+        private String knowledgeSpaceId;
+
+        private OntologyConfigList(Builder builder) {
+            this.businessSpaceId = builder.businessSpaceId;
+            this.instanceUuid = builder.instanceUuid;
+            this.knowledgeSpaceId = builder.knowledgeSpaceId;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static OntologyConfigList create() {
+            return builder().build();
+        }
+
+        /**
+         * @return businessSpaceId
+         */
+        public String getBusinessSpaceId() {
+            return this.businessSpaceId;
+        }
+
+        /**
+         * @return instanceUuid
+         */
+        public String getInstanceUuid() {
+            return this.instanceUuid;
+        }
+
+        /**
+         * @return knowledgeSpaceId
+         */
+        public String getKnowledgeSpaceId() {
+            return this.knowledgeSpaceId;
+        }
+
+        public static final class Builder {
+            private String businessSpaceId; 
+            private String instanceUuid; 
+            private String knowledgeSpaceId; 
+
+            private Builder() {
+            } 
+
+            private Builder(OntologyConfigList model) {
+                this.businessSpaceId = model.businessSpaceId;
+                this.instanceUuid = model.instanceUuid;
+                this.knowledgeSpaceId = model.knowledgeSpaceId;
+            } 
+
+            /**
+             * <p>The ontology business space ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sp_43bd****9ef</p>
+             */
+            public Builder businessSpaceId(String businessSpaceId) {
+                this.businessSpaceId = businessSpaceId;
+                return this;
+            }
+
+            /**
+             * <p>The ontology instance ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>4z9dcgqhz*******t2bgu</p>
+             */
+            public Builder instanceUuid(String instanceUuid) {
+                this.instanceUuid = instanceUuid;
+                return this;
+            }
+
+            /**
+             * <p>The ontology knowledge space ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sp_d2bbf****986</p>
+             */
+            public Builder knowledgeSpaceId(String knowledgeSpaceId) {
+                this.knowledgeSpaceId = knowledgeSpaceId;
+                return this;
+            }
+
+            public OntologyConfigList build() {
+                return new OntologyConfigList(this);
             } 
 
         } 
@@ -813,7 +918,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The cron expression for time-based scheduling.</p>
+             * <p>The cron expression for scheduled execution.</p>
              * 
              * <strong>example:</strong>
              * <p>0 0 0 ? * 1-7</p>
@@ -824,10 +929,10 @@ public class ListCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The question for the scheduled task.</p>
+             * <p>The query for the scheduled task.</p>
              * 
              * <strong>example:</strong>
-             * <p>Analyze this data and provide a brief report</p>
+             * <p>分析一下这份数据，给出简报</p>
              */
             public Builder query(String query) {
                 this.query = query;
@@ -835,7 +940,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the referenced historical session.</p>
+             * <p>The referenced historical session ID.</p>
              * 
              * <strong>example:</strong>
              * <p>4m24*****mg7j2v</p>
@@ -931,6 +1036,9 @@ public class ListCustomAgentResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("OfflineTime")
         private String offlineTime;
 
+        @com.aliyun.core.annotation.NameInMap("OntologyConfigList")
+        private java.util.List<OntologyConfigList> ontologyConfigList;
+
         @com.aliyun.core.annotation.NameInMap("RecommendQuestionList")
         private java.util.List<String> recommendQuestionList;
 
@@ -989,6 +1097,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
             this.name = builder.name;
             this.nextRuntime = builder.nextRuntime;
             this.offlineTime = builder.offlineTime;
+            this.ontologyConfigList = builder.ontologyConfigList;
             this.recommendQuestionList = builder.recommendQuestionList;
             this.region = builder.region;
             this.relatedSessionId = builder.relatedSessionId;
@@ -1179,6 +1288,13 @@ public class ListCustomAgentResponseBody extends TeaModel {
         }
 
         /**
+         * @return ontologyConfigList
+         */
+        public java.util.List<OntologyConfigList> getOntologyConfigList() {
+            return this.ontologyConfigList;
+        }
+
+        /**
          * @return recommendQuestionList
          */
         public java.util.List<String> getRecommendQuestionList() {
@@ -1280,6 +1396,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
             private String name; 
             private Long nextRuntime; 
             private String offlineTime; 
+            private java.util.List<OntologyConfigList> ontologyConfigList; 
             private java.util.List<String> recommendQuestionList; 
             private String region; 
             private String relatedSessionId; 
@@ -1320,6 +1437,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
                 this.name = model.name;
                 this.nextRuntime = model.nextRuntime;
                 this.offlineTime = model.offlineTime;
+                this.ontologyConfigList = model.ontologyConfigList;
                 this.recommendQuestionList = model.recommendQuestionList;
                 this.region = model.region;
                 this.relatedSessionId = model.relatedSessionId;
@@ -1334,9 +1452,9 @@ public class ListCustomAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The type of the custom agent. Valid values:</p>
+             * <p>The custom agent type.</p>
              * <ul>
-             * <li>Default: System-built-in custom agent.</li>
+             * <li>Default: System built-in custom agent.</li>
              * <li>Common: Regular custom agent.</li>
              * </ul>
              * 
@@ -1349,7 +1467,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud parent account ID.</p>
+             * <p>The Alibaba Cloud primary account ID.</p>
              * 
              * <strong>example:</strong>
              * <p>16738266********</p>
@@ -1434,7 +1552,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the agent is displayed by default.</p>
+             * <p>Indicates whether this is the default agent to display.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1497,15 +1615,13 @@ public class ListCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instructions.</p>
+             * <p>The instruction.</p>
              * 
              * <strong>example:</strong>
-             * <p>Analysis framework:</p>
-             * <ol>
-             * <li>Monitor core metrics (GMV, order volume, UV, conversion rate) on a daily, weekly, and monthly basis, and analyze trend changes and year-over-year or month-over-month fluctuations.</li>
-             * <li>Segment data by new and returning customers, channels, and regions to identify growth drivers and weaknesses.</li>
-             * <li>Conduct funnel analysis based on the user behavior path (browse -&gt; add to cart -&gt; pay) to locate churn points</li>
-             * </ol>
+             * <p>分析框架：
+             * 1、需按日、周、月维度监控核心指标（GMV、订单量、UV、转化率），分析趋势变化及同比/环比波动；
+             * 2、划分新老客、渠道、地域进行拆解，识别增长来源与短板；
+             * 3、结合用户行为路径（浏览→加购→支付）开展漏斗分析，定位流失环节；</p>
              */
             public Builder instruction(String instruction) {
                 this.instruction = instruction;
@@ -1513,7 +1629,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether a scheduled task is configured.</p>
+             * <p>Indicates whether a scheduled task is configured.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1527,13 +1643,11 @@ public class ListCustomAgentResponseBody extends TeaModel {
              * <p>The knowledge.</p>
              * 
              * <strong>example:</strong>
-             * <p>Core metric definitions:</p>
-             * <ol>
-             * <li>GMV (Gross Merchandise Volume) refers to the total order amount, including both paid and unpaid orders.</li>
-             * <li>Order volume refers to the number of valid orders placed per day.</li>
-             * <li>UV (Unique Visitors) refers to the number of deduplicated users who visit the website or app.</li>
-             * <li>Conversion rate = Number of paid orders / UV, which reflects the traffic conversion efficiency</li>
-             * </ol>
+             * <p>核心指标定义：
+             * 1、GMV（成交总额）指订单金额总和，含已支付及未支付成功订单；
+             * 2、订单量为每日有效下单笔数；
+             * 3、UV（独立访客）指访问网站或APP的去重用户数；
+             * 4、转化率=支付订单数 / UV，反映流量转化效率；</p>
              */
             public Builder knowledge(String knowledge) {
                 this.knowledge = knowledge;
@@ -1549,7 +1663,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of knowledge semantic configurations.</p>
+             * <p>The knowledge semantic configuration list.</p>
              */
             public Builder knowledgeSemanticConfigList(java.util.List<KnowledgeSemanticConfigList> knowledgeSemanticConfigList) {
                 this.knowledgeSemanticConfigList = knowledgeSemanticConfigList;
@@ -1582,7 +1696,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
              * <p>The name of the custom agent.</p>
              * 
              * <strong>example:</strong>
-             * <p>Sample agent name</p>
+             * <p>Agent测试名称</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -1612,9 +1726,17 @@ public class ListCustomAgentResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The ontology configuration list.</p>
+             */
+            public Builder ontologyConfigList(java.util.List<OntologyConfigList> ontologyConfigList) {
+                this.ontologyConfigList = ontologyConfigList;
+                return this;
+            }
+
+            /**
              * <p>The list of recommended questions.</p>
              * <ul>
-             * <li>You can configure up to 10 recommended questions.</li>
+             * <li>Up to 10 recommended questions can be configured.</li>
              * </ul>
              */
             public Builder recommendQuestionList(java.util.List<String> recommendQuestionList) {
@@ -1678,7 +1800,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
              * <p>The text report format.</p>
              * 
              * <strong>example:</strong>
-             * <p>The text report requires all numbers to be written in Chinese characters instead of Arabic numerals</p>
+             * <p>文字报告要求所有数字不使用阿拉伯数字，全部转为中文数字</p>
              */
             public Builder textReportConfig(String textReportConfig) {
                 this.textReportConfig = textReportConfig;
@@ -1697,7 +1819,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
              * <p>The web report format.</p>
              * 
              * <strong>example:</strong>
-             * <p>The web report requires all numbers to be written in Chinese characters instead of Arabic numerals</p>
+             * <p>网页报告要求所有数字不使用阿拉伯数字，全部转为中文数字</p>
              */
             public Builder webReportConfig(String webReportConfig) {
                 this.webReportConfig = webReportConfig;
@@ -1705,7 +1827,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The web report theme. Valid values:</p>
+             * <p>The web report theme.</p>
              * <ul>
              * <li>default: Default.</li>
              * <li>journal: Journal.</li>
@@ -1862,7 +1984,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries.</p>
+             * <p>The total number of records.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>

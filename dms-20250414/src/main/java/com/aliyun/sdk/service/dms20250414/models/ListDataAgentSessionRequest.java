@@ -38,6 +38,10 @@ public class ListDataAgentSessionRequest extends Request {
     private String DMSUnit;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ExcludeSessionEntries")
+    private java.util.List<String> excludeSessionEntries;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("IsSaved")
     private Boolean isSaved;
 
@@ -72,6 +76,7 @@ public class ListDataAgentSessionRequest extends Request {
         this.creatorId = builder.creatorId;
         this.customAgentId = builder.customAgentId;
         this.DMSUnit = builder.DMSUnit;
+        this.excludeSessionEntries = builder.excludeSessionEntries;
         this.isSaved = builder.isSaved;
         this.mode = builder.mode;
         this.pageNumber = builder.pageNumber;
@@ -130,6 +135,13 @@ public class ListDataAgentSessionRequest extends Request {
     }
 
     /**
+     * @return excludeSessionEntries
+     */
+    public java.util.List<String> getExcludeSessionEntries() {
+        return this.excludeSessionEntries;
+    }
+
+    /**
      * @return isSaved
      */
     public Boolean getIsSaved() {
@@ -184,6 +196,7 @@ public class ListDataAgentSessionRequest extends Request {
         private String creatorId; 
         private String customAgentId; 
         private String DMSUnit; 
+        private java.util.List<String> excludeSessionEntries; 
         private Boolean isSaved; 
         private String mode; 
         private Integer pageNumber; 
@@ -203,6 +216,7 @@ public class ListDataAgentSessionRequest extends Request {
             this.creatorId = request.creatorId;
             this.customAgentId = request.customAgentId;
             this.DMSUnit = request.DMSUnit;
+            this.excludeSessionEntries = request.excludeSessionEntries;
             this.isSaved = request.isSaved;
             this.mode = request.mode;
             this.pageNumber = request.pageNumber;
@@ -213,7 +227,7 @@ public class ListDataAgentSessionRequest extends Request {
         } 
 
         /**
-         * <p>The end time of the session creation time range.</p>
+         * <p>The end time for session creation.</p>
          * 
          * <strong>example:</strong>
          * <p>1770912000000</p>
@@ -225,7 +239,7 @@ public class ListDataAgentSessionRequest extends Request {
         }
 
         /**
-         * <p>The start time of the session creation time range.</p>
+         * <p>The start time for session creation.</p>
          * 
          * <strong>example:</strong>
          * <p>1770825600000</p>
@@ -273,6 +287,19 @@ public class ListDataAgentSessionRequest extends Request {
         }
 
         /**
+         * <p>The session types to exclude.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;SDK&quot;]</p>
+         */
+        public Builder excludeSessionEntries(java.util.List<String> excludeSessionEntries) {
+            String excludeSessionEntriesShrink = shrink(excludeSessionEntries, "ExcludeSessionEntries", "json");
+            this.putQueryParameter("ExcludeSessionEntries", excludeSessionEntriesShrink);
+            this.excludeSessionEntries = excludeSessionEntries;
+            return this;
+        }
+
+        /**
          * <p>Specifies whether to retrieve only favorited sessions.</p>
          * 
          * <strong>example:</strong>
@@ -285,11 +312,7 @@ public class ListDataAgentSessionRequest extends Request {
         }
 
         /**
-         * <p>The mode. Valid values:</p>
-         * <ul>
-         * <li>Analysis</li>
-         * <li>Coding</li>
-         * </ul>
+         * <p>The mode. Valid values: Analysis, Coding.</p>
          * 
          * <strong>example:</strong>
          * <p>Analysis</p>
@@ -313,7 +336,7 @@ public class ListDataAgentSessionRequest extends Request {
         }
 
         /**
-         * <p>The number of records per page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
