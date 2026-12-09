@@ -140,7 +140,7 @@ public class ListIncidentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries to return in this request.</p>
+         * <p>The maximum number of entries to return in this call.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -151,7 +151,7 @@ public class ListIncidentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the value of NextToken returned by the previous API call.</p>
+         * <p>The token used to retrieve the next page of results. If this is the first call or no subsequent calls are required, leave this parameter empty. If a subsequent call is required, set this parameter to the value of NextToken returned in the previous API call.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAUqcj6VO4E3ECWIrFczs****</p>
@@ -173,7 +173,7 @@ public class ListIncidentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries to return on each page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -184,7 +184,7 @@ public class ListIncidentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>6276D891-*****-55B2-87B9-74D413F7****</p>
@@ -588,7 +588,7 @@ public class ListIncidentsResponseBody extends TeaModel {
              * <p>The description of the incident.</p>
              * 
              * <strong>example:</strong>
-             * <p>Sample incident: At 2026-01-01 00:00:00, an abnormal logon occurred on the sample host 192.0.2.10. The account is example-user</p>
+             * <p>Sample incident: On 2026-01-01 00:00:00, an abnormal logon occurred on the sample host 192.0.2.10 with the account example-user</p>
              */
             public Builder incidentDescription(String incidentDescription) {
                 this.incidentDescription = incidentDescription;
@@ -622,7 +622,7 @@ public class ListIncidentsResponseBody extends TeaModel {
              * <ul>
              * <li>0: Unhandled.</li>
              * <li>1: Processing.</li>
-             * <li>5: Processing failed.</li>
+             * <li>5: Failed.</li>
              * <li>10: Handled.</li>
              * </ul>
              * 

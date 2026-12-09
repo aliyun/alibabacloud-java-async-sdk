@@ -67,7 +67,7 @@ public class GetNormalizationRuleVersionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The version of the standardization rule.</p>
+         * <p>The version of the normalization rule.</p>
          */
         public Builder normalizationRuleVersion(NormalizationRuleVersion normalizationRuleVersion) {
             this.normalizationRuleVersion = normalizationRuleVersion;
@@ -337,7 +337,7 @@ public class GetNormalizationRuleVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The category ID of the standardization rule.</p>
+             * <p>The ID of the normalization rule category.</p>
              * 
              * <strong>example:</strong>
              * <p>NETWORK_CATEGORY</p>
@@ -348,7 +348,7 @@ public class GetNormalizationRuleVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the standardization rule.</p>
+             * <p>The description of the normalization rule.</p>
              * 
              * <strong>example:</strong>
              * <p>normalization_rule_Z57np</p>
@@ -359,7 +359,7 @@ public class GetNormalizationRuleVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expression of the standardization rule.</p>
+             * <p>The expression of the normalization rule.</p>
              * 
              * <strong>example:</strong>
              * <ul>
@@ -372,7 +372,7 @@ public class GetNormalizationRuleVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The format of the standardization rule.</p>
+             * <p>The format of the normalization rule.</p>
              * 
              * <strong>example:</strong>
              * <p>SPL</p>
@@ -383,7 +383,7 @@ public class GetNormalizationRuleVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the standardization rule.</p>
+             * <p>The ID of the normalization rule.</p>
              * 
              * <strong>example:</strong>
              * <p>nr-z0b2ssjteut85uoh9nzp</p>
@@ -394,7 +394,7 @@ public class GetNormalizationRuleVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the standardization rule.</p>
+             * <p>The name of the normalization rule.</p>
              * 
              * <strong>example:</strong>
              * <p>normalization_rule_Z57np</p>
@@ -405,7 +405,7 @@ public class GetNormalizationRuleVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the standardization rule.</p>
+             * <p>The status of the normalization rule.</p>
              * 
              * <strong>example:</strong>
              * <p>started</p>
@@ -416,10 +416,10 @@ public class GetNormalizationRuleVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the standardization rule. Valid values:</p>
+             * <p>The type of the normalization rule. Valid values:</p>
              * <ul>
-             * <li>predefined: predefined standardization rule</li>
-             * <li>custom: custom standardization rule</li>
+             * <li>predefined: Predefined normalization rule.</li>
+             * <li>custom: Custom normalization rule.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -431,10 +431,10 @@ public class GetNormalizationRuleVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version of the standardization rule.</p>
+             * <p>The version of the normalization rule.</p>
              * 
              * <strong>example:</strong>
-             * <p>V1</p>
+             * <p>1</p>
              */
             public Builder normalizationRuleVersion(Integer normalizationRuleVersion) {
                 this.normalizationRuleVersion = normalizationRuleVersion;
@@ -442,7 +442,7 @@ public class GetNormalizationRuleVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version name of the standardization rule.</p>
+             * <p>The version name of the normalization rule.</p>
              * 
              * <strong>example:</strong>
              * <p>v1</p>
@@ -453,7 +453,7 @@ public class GetNormalizationRuleVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the standardization schema.</p>
+             * <p>The ID of the normalization schema.</p>
              * 
              * <strong>example:</strong>
              * <p>HTTP_ACTIVITY</p>
@@ -477,8 +477,8 @@ public class GetNormalizationRuleVersionResponseBody extends TeaModel {
             /**
              * <p>The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</p>
              * <ul>
-             * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
-             * <li>ap-southeast-1: The assets are located outside the Chinese mainland.</li>
+             * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
+             * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -501,7 +501,7 @@ public class GetNormalizationRuleVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the vendor corresponding to the standardization rule.</p>
+             * <p>The ID of the vendor associated with the normalization rule.</p>
              * 
              * <strong>example:</strong>
              * <p>alibaba_cloud</p>

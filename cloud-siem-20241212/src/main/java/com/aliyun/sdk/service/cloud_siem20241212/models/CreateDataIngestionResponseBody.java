@@ -67,7 +67,7 @@ public class CreateDataIngestionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The data ingestion ID.</p>
+         * <p>The ID of the data ingestion.</p>
          * 
          * <strong>example:</strong>
          * <p>di-yxtm3l2rwa7fr5uvxtc7</p>

@@ -324,8 +324,9 @@ public class CreateDataIngestionRequest extends Request {
 
         /**
          * <p>The ID of the data source.
-         * Note: This parameter is actually required. If it is not provided, the API returns a 400 error: &quot;The specified DataSourceId is invalid.&quot;.
-         * Before calling this operation, call the CreateDataSource operation to create a data source and obtain the data source ID.</p>
+         * Note: This parameter is actually required. If you do not specify this parameter, the API returns a 400 error: &quot;The specified DataSourceId is invalid.&quot;.
+         * Before calling this operation, you must call the CreateDataSource operation to create a data source and obtain the data source ID.
+         * For custom ingestion, you can only select non-central data sources. If you select a central data source, the operation returns an error indicating that the data source origin is invalid.</p>
          * 
          * <strong>example:</strong>
          * <p>ds-3g6lyf4eonngyohaq7tr</p>
@@ -341,7 +342,7 @@ public class CreateDataIngestionRequest extends Request {
          * <ul>
          * <li><strong>zh</strong> (default): Chinese.</li>
          * <li><strong>en</strong>: English.
-         * Note: This parameter is actually required. If it is not provided, the API returns a 400 error: &quot;The specified Lang can not be empty.&quot;.</li>
+         * Note: This parameter is actually required. If you do not specify this parameter, the API returns a 400 error: &quot;The specified Lang can not be empty.&quot;.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -367,7 +368,7 @@ public class CreateDataIngestionRequest extends Request {
 
         /**
          * <p>The ID of the normalization rule.
-         * Before calling this operation, call the CreateNormalizationRule operation to create a normalization rule and obtain the normalization rule ID.</p>
+         * Before calling this operation, you must call the CreateNormalizationRule operation to create a normalization rule and obtain the normalization rule ID.</p>
          * 
          * <strong>example:</strong>
          * <p>nr-hdmady54piigkjfv17yp</p>
@@ -391,10 +392,10 @@ public class CreateDataIngestionRequest extends Request {
         }
 
         /**
-         * <p>The region of the data management center for threat analysis. You must select the region of the management center based on the region where your assets are located. Valid values:</p>
+         * <p>The location of the data management center for threat analysis. You must select the location of the management center based on the region where your assets reside. Valid values:</p>
          * <ul>
-         * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
-         * <li>ap-southeast-1: The assets are located outside China.</li>
+         * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
+         * <li>ap-southeast-1: Assets are located in regions outside the Chinese mainland.</li>
          * <li>cn-shanghai: The actual valid value. RegionId represents the concept of the management center location, which is a different dimension from the API endpoint region (cn-shanghai).</li>
          * </ul>
          * 

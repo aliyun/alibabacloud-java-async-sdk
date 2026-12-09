@@ -117,7 +117,7 @@ public class ListProductsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token for the next query. Valid values: If this is the first query or no subsequent query exists, you do not need to specify this parameter. If a subsequent query exists, set this parameter to the NextToken value returned in the previous API call.</p>
+         * <p>The token used to query the next page of results. You do not need to specify this parameter for the first query or when no subsequent queries are required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAUqcj6VO4E3ECWIrFczs****</p>
@@ -136,7 +136,7 @@ public class ListProductsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request message ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>6276D891-*****-55B2-87B9-74D413F7****</p>
@@ -372,7 +372,7 @@ public class ListProductsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of abnormal data ingestion entries.</p>
+             * <p>The number of abnormal data ingestion records.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -394,7 +394,7 @@ public class ListProductsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether data ingestion can be added.</p>
+             * <p>Indicates whether data collection can be added.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -418,12 +418,12 @@ public class ListProductsResponseBody extends TeaModel {
             /**
              * <p>The data ingestion status. Valid values:</p>
              * <ul>
-             * <li>enabled: enabled.</li>
-             * <li>disabled: disabled.</li>
+             * <li>enabled: Enabled.</li>
+             * <li>disabled: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>enabled</p>
+             * <p>true</p>
              */
             public Builder dataIngestionStatus(Boolean dataIngestionStatus) {
                 this.dataIngestionStatus = dataIngestionStatus;
@@ -431,7 +431,7 @@ public class ListProductsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of enabled data ingestion entries.</p>
+             * <p>The number of enabled data ingestion records.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -442,7 +442,7 @@ public class ListProductsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The product alias.</p>
+             * <p>The alias of the product.</p>
              * 
              * <strong>example:</strong>
              * <p>alibaba_cloud_sas</p>
@@ -464,7 +464,7 @@ public class ListProductsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is deprecated. You can ignore this parameter.</p>
+             * <p><strong>[Deprecated]</strong> This parameter is deprecated and can be ignored.</p>
              * 
              * <strong>example:</strong>
              * <p>sas</p>
@@ -490,7 +490,7 @@ public class ListProductsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of data ingestion entries.</p>
+             * <p>The total number of data ingestion records.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -523,7 +523,7 @@ public class ListProductsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vendor name.</p>
+             * <p>The name of the vendor.</p>
              * 
              * <strong>example:</strong>
              * <p>111</p>

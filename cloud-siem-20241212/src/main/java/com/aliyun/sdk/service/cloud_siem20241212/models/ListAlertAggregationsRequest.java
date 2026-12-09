@@ -229,10 +229,16 @@ public class ListAlertAggregationsRequest extends Request {
         } 
 
         /**
-         * <p>The aggregation method.</p>
+         * <p>The alerting aggregation method. This parameter is required. Valid values:</p>
+         * <ul>
+         * <li><code>alert_name</code>: Aggregates alerting by alert name.</li>
+         * <li><code>vendor_product</code>: Aggregates alerting by cloud provider and product.</li>
+         * <li><code>account</code>: Aggregates alerting by account.</li>
+         * <li><code>incident</code>: Aggregates alerting by event summaries.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
-         * <p>avg</p>
+         * <p>vendor_product</p>
          */
         public Builder aggregationType(String aggregationType) {
             this.putBodyParameter("AggregationType", aggregationType);
@@ -241,7 +247,7 @@ public class ListAlertAggregationsRequest extends Request {
         }
 
         /**
-         * <p>The time when the alert ended.</p>
+         * <p>The time when the alert ended. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1773936020000</p>
@@ -256,7 +262,8 @@ public class ListAlertAggregationsRequest extends Request {
          * <p>The language of the response message. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong> (default): Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>en</strong>: English.
+         * Note: This parameter is actually required. If it is not provided, the API returns a 400 error with the message &quot;The specified Lang can not be empty.&quot;.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -281,7 +288,7 @@ public class ListAlertAggregationsRequest extends Request {
         }
 
         /**
-         * <p>The token for the next query. If this is the first query or no subsequent query is required, you do not need to specify this parameter. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.</p>
+         * <p>The pagination token for the next query. If this is the first query or no subsequent query is required, leave this parameter empty. If a subsequent query is required, set this parameter to the value of NextToken returned by the previous API call.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAUqcj6VO4E3ECWIrFczs****</p>
@@ -293,7 +300,7 @@ public class ListAlertAggregationsRequest extends Request {
         }
 
         /**
-         * <p>The page number.</p>
+         * <p>The current page number.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -306,7 +313,7 @@ public class ListAlertAggregationsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of entries to return on each page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -324,10 +331,10 @@ public class ListAlertAggregationsRequest extends Request {
          * <li><code>{&quot;Type&quot;:&quot;maxCost&quot;, &quot;Value&quot;:&quot;100&quot;}</code>: The top 100 queries with the longest execution duration.</li>
          * <li><code>{&quot;Type&quot;:&quot;status&quot;,&quot;Value&quot;:&quot;finished&quot;}</code>: Completed queries.</li>
          * <li><code>{&quot;Type&quot;:&quot;status&quot;,&quot;Value&quot;:&quot;running&quot;}</code>: Running queries.</li>
-         * <li><code>{&quot;Type&quot;:&quot;cost&quot;,&quot;Min&quot;:&quot;30&quot;,&quot;Max&quot;:&quot;50&quot;}</code>: Custom execution duration queries. You can specify the minimum and maximum execution duration. <strong>Min</strong> specifies the minimum execution duration. <strong>Max</strong> specifies the maximum execution duration. Unit: milliseconds.<ul>
-         * <li>If only <strong>Min</strong> is specified, the system queries the queries whose execution duration is greater than the specified value.</li>
-         * <li>If only <strong>Max</strong> is specified, the system queries the queries whose execution duration is less than the specified value.</li>
-         * <li>If both <strong>Min</strong> and <strong>Max</strong> are specified, the system queries the queries whose execution duration is greater than or equal to the value of <strong>Min</strong> and less than or equal to the value of <strong>Max</strong>.</li>
+         * <li><code>{&quot;Type&quot;:&quot;cost&quot;,&quot;Min&quot;:&quot;30&quot;,&quot;Max&quot;:&quot;50&quot;}</code>: Custom execution duration queries. You can specify the minimum and maximum execution duration for queries. <strong>Min</strong> specifies the minimum execution duration. <strong>Max</strong> specifies the maximum execution duration. Unit: milliseconds.<ul>
+         * <li>If only <strong>Min</strong> is specified, the query returns queries whose execution duration is greater than this value.</li>
+         * <li>If only <strong>Max</strong> is specified, the query returns queries whose execution duration is less than this value.</li>
+         * <li>If both <strong>Min</strong> and <strong>Max</strong> are specified, the query returns queries whose execution duration is greater than or equal to the value of <strong>Min</strong> and less than or equal to the value of <strong>Max</strong>.</li>
          * </ul>
          * </li>
          * </ul>
@@ -354,10 +361,10 @@ public class ListAlertAggregationsRequest extends Request {
         }
 
         /**
-         * <p>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
+         * <p>The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets reside. Valid values:</p>
          * <ul>
-         * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
-         * <li>ap-southeast-1: The assets are located outside the Chinese mainland.</li>
+         * <li>cn-hangzhou: The assets reside in the Chinese mainland.</li>
+         * <li>ap-southeast-1: The assets reside outside China.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -370,7 +377,7 @@ public class ListAlertAggregationsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the member whose view the administrator assumes.</p>
+         * <p>The ID of the user whose perspective the administrator switches to.</p>
          * 
          * <strong>example:</strong>
          * <p>113091674488****</p>
@@ -398,7 +405,7 @@ public class ListAlertAggregationsRequest extends Request {
         }
 
         /**
-         * <p>The time when the alert first occurred.</p>
+         * <p>The time when the alert first occurred. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1791709871476</p>

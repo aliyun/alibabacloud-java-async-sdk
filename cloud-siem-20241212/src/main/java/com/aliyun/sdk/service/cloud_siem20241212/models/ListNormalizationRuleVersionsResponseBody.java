@@ -106,7 +106,7 @@ public class ListNormalizationRuleVersionsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The maximum number of entries returned for this request.</p>
+         * <p>The maximum number of entries returned for the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -117,7 +117,7 @@ public class ListNormalizationRuleVersionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token for the next query. Valid values: Leave this parameter empty for the first query and when no subsequent query is required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.</p>
+         * <p>The pagination token for the next query. You do not need to specify this parameter for the first query or when no subsequent query is required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAUqcj6VO4E3ECWIrFczs****</p>
@@ -147,7 +147,7 @@ public class ListNormalizationRuleVersionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of records. The current operation response does not return this field.</p>
+         * <p>The total number of records. This field is not returned in the response of the current API operation.</p>
          * 
          * <strong>example:</strong>
          * <p>57</p>
@@ -293,7 +293,7 @@ public class ListNormalizationRuleVersionsResponseBody extends TeaModel {
              * <p>The normalization rule version.</p>
              * 
              * <strong>example:</strong>
-             * <p>V1</p>
+             * <p>1</p>
              */
             public Builder normalizationRuleVersion(Integer normalizationRuleVersion) {
                 this.normalizationRuleVersion = normalizationRuleVersion;

@@ -107,9 +107,6 @@ public class ListCopilotMessagesResponseBody extends TeaModel {
 
         /**
          * <p>The API version.</p>
-         * <blockquote>
-         * <p>You can call the <a href="~~DescribeGroupProductions~~">DescribeGroupProductions</a> operation to obtain this parameter.</p>
-         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>v1.2</p>
@@ -120,7 +117,7 @@ public class ListCopilotMessagesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of session messages.</p>
+         * <p>The list of conversation messages.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -128,7 +125,7 @@ public class ListCopilotMessagesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum amount of data read in the current request.</p>
+         * <p>The maximum number of results returned in the current query.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -139,7 +136,7 @@ public class ListCopilotMessagesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token for the start of the next query.</p>
+         * <p>The token that specifies the starting position for the next query.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAUqcj6VO4E3ECWIrFczs****</p>
@@ -308,10 +305,10 @@ public class ListCopilotMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sent content.</p>
+             * <p>The content of the message.</p>
              * 
              * <strong>example:</strong>
-             * <p>The correlation analysis of alerts and network logs is complete</p>
+             * <p>The correlation analysis between alerts and network logs is complete</p>
              */
             public Builder content(String content) {
                 this.content = content;
@@ -319,7 +316,7 @@ public class ListCopilotMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time.</p>
+             * <p>The creation time in ISO 8601 format and UTC time zone.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-01-11T02:01:36Z</p>

@@ -29,6 +29,10 @@ public class ListIncidentsRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("EndTime")
     private Long endTime;
 
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("Flow")
+    private String flow;
+
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("IncidentName")
     private String incidentName;
@@ -104,6 +108,10 @@ public class ListIncidentsRequest extends Request {
     private Integer roleType;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("SnapshotId")
+    private String snapshotId;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("StartTime")
     private Long startTime;
 
@@ -116,6 +124,7 @@ public class ListIncidentsRequest extends Request {
         this.alertUuid = builder.alertUuid;
         this.detectionRuleIds = builder.detectionRuleIds;
         this.endTime = builder.endTime;
+        this.flow = builder.flow;
         this.incidentName = builder.incidentName;
         this.incidentStatus = builder.incidentStatus;
         this.incidentStatusList = builder.incidentStatusList;
@@ -134,6 +143,7 @@ public class ListIncidentsRequest extends Request {
         this.relateEntityId = builder.relateEntityId;
         this.roleFor = builder.roleFor;
         this.roleType = builder.roleType;
+        this.snapshotId = builder.snapshotId;
         this.startTime = builder.startTime;
         this.threatLevel = builder.threatLevel;
     }
@@ -170,6 +180,13 @@ public class ListIncidentsRequest extends Request {
      */
     public Long getEndTime() {
         return this.endTime;
+    }
+
+    /**
+     * @return flow
+     */
+    public String getFlow() {
+        return this.flow;
     }
 
     /**
@@ -299,6 +316,13 @@ public class ListIncidentsRequest extends Request {
     }
 
     /**
+     * @return snapshotId
+     */
+    public String getSnapshotId() {
+        return this.snapshotId;
+    }
+
+    /**
      * @return startTime
      */
     public Long getStartTime() {
@@ -316,6 +340,7 @@ public class ListIncidentsRequest extends Request {
         private String alertUuid; 
         private java.util.List<String> detectionRuleIds; 
         private Long endTime; 
+        private String flow; 
         private String incidentName; 
         private Integer incidentStatus; 
         private java.util.List<String> incidentStatusList; 
@@ -334,6 +359,7 @@ public class ListIncidentsRequest extends Request {
         private String relateEntityId; 
         private Long roleFor; 
         private Integer roleType; 
+        private String snapshotId; 
         private Long startTime; 
         private java.util.List<String> threatLevel; 
 
@@ -346,6 +372,7 @@ public class ListIncidentsRequest extends Request {
             this.alertUuid = request.alertUuid;
             this.detectionRuleIds = request.detectionRuleIds;
             this.endTime = request.endTime;
+            this.flow = request.flow;
             this.incidentName = request.incidentName;
             this.incidentStatus = request.incidentStatus;
             this.incidentStatusList = request.incidentStatusList;
@@ -364,6 +391,7 @@ public class ListIncidentsRequest extends Request {
             this.relateEntityId = request.relateEntityId;
             this.roleFor = request.roleFor;
             this.roleType = request.roleType;
+            this.snapshotId = request.snapshotId;
             this.startTime = request.startTime;
             this.threatLevel = request.threatLevel;
         } 
@@ -402,6 +430,18 @@ public class ListIncidentsRequest extends Request {
         }
 
         /**
+         * <p>The drill-down filter for the operations panorama. The value format is flow:domain:<id> or flow:source:<id>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>flow:domain:network</p>
+         */
+        public Builder flow(String flow) {
+            this.putBodyParameter("Flow", flow);
+            this.flow = flow;
+            return this;
+        }
+
+        /**
          * <p>The name of the incident.</p>
          * 
          * <strong>example:</strong>
@@ -418,7 +458,7 @@ public class ListIncidentsRequest extends Request {
          * <ul>
          * <li>0: Unhandled.</li>
          * <li>1: Processing.</li>
-         * <li>5: Processing failed.</li>
+         * <li>5: Failed.</li>
          * <li>10: Handled.</li>
          * </ul>
          * 
@@ -456,7 +496,7 @@ public class ListIncidentsRequest extends Request {
         }
 
         /**
-         * <p>The UUIDs of the incidents. Separate multiple UUIDs with commas (,).</p>
+         * <p>The list of incident UUIDs. Separate multiple UUIDs with commas.</p>
          */
         public Builder incidentUuids(java.util.List<String> incidentUuids) {
             String incidentUuidsShrink = shrink(incidentUuids, "IncidentUuids", "simple");
@@ -466,12 +506,12 @@ public class ListIncidentsRequest extends Request {
         }
 
         /**
-         * <p>The language of the response message. Valid values:</p>
+         * <p>The language of the returned message. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong> (default): Chinese.</li>
          * <li><strong>en</strong>: English.</li>
          * </ul>
-         * <p>Note: This parameter is required for actual API calls. If it is not provided, the service returns a 400 error with the message &quot;The specified Lang can not be empty.&quot; Explicitly specify the language code.</p>
+         * <p>Note: This parameter is required in actual calls. If it is not provided, the service returns a 400 error &quot;The specified Lang can not be empty.&quot;. Explicitly pass the language code.</p>
          * 
          * <strong>example:</strong>
          * <p>zh</p>
@@ -483,7 +523,7 @@ public class ListIncidentsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return in this request.</p>
+         * <p>The maximum number of entries to return in this call.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -495,7 +535,7 @@ public class ListIncidentsRequest extends Request {
         }
 
         /**
-         * <p>The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the value of NextToken returned by the previous API call.</p>
+         * <p>The token used to retrieve the next page of results. If this is the first call or no subsequent calls are required, leave this parameter empty. If a subsequent call is required, set this parameter to the value of NextToken returned in the previous API call.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAASLVeIxed4466E0LVmGkzwS6hJKd9DGVGMDRM6Lu****</p>
@@ -523,9 +563,9 @@ public class ListIncidentsRequest extends Request {
         }
 
         /**
-         * <p>The field used to sort the list. Valid values:</p>
+         * <p>The name of the field used to sort the list. Valid values:</p>
          * <ul>
-         * <li>GmtModified: The time when the incident was updated (default).</li>
+         * <li>GmtModified: The time when the incident was updated. This is the default value.</li>
          * <li>ThreatScore: The threat score.</li>
          * </ul>
          * 
@@ -561,7 +601,7 @@ public class ListIncidentsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page.</p>
+         * <p>The number of entries per page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -574,10 +614,10 @@ public class ListIncidentsRequest extends Request {
         }
 
         /**
-         * <p>The region of the data management center for Threat Analysis. Select the region based on the location of your assets. Valid values:</p>
+         * <p>The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:</p>
          * <ul>
-         * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
-         * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
+         * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
+         * <li>ap-southeast-1: The assets are located outside the Chinese mainland.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -638,6 +678,18 @@ public class ListIncidentsRequest extends Request {
         public Builder roleType(Integer roleType) {
             this.putBodyParameter("RoleType", roleType);
             this.roleType = roleType;
+            return this;
+        }
+
+        /**
+         * <p>The snapshot ID returned by the operations panorama. It is used together with Flow for incident drill-down.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>58b2932a-bc16-49e1-b567-bc069a6dfc48</p>
+         */
+        public Builder snapshotId(String snapshotId) {
+            this.putBodyParameter("SnapshotId", snapshotId);
+            this.snapshotId = snapshotId;
             return this;
         }
 
