@@ -93,7 +93,7 @@ public class UpdateInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code. This parameter is returned only when an exception occurs.</p>
+         * <p>The error code. Returned only when an error occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>InstanceNotFound</p>
@@ -104,7 +104,7 @@ public class UpdateInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message. This parameter is returned only when an exception occurs.</p>
+         * <p>The error message. Returned only when an error occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>The specified cluster does not exist. Check the cluster status and try again.</p>
@@ -253,7 +253,7 @@ public class UpdateInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The disk type, such as cloud_essd.</p>
+             * <p>The cloud disk type, such as cloud_essd.</p>
              * 
              * <strong>example:</strong>
              * <p>cloud_essd</p>
@@ -264,7 +264,7 @@ public class UpdateInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The disk performance level (PL), such as PL0.</p>
+             * <p>The cloud disk performance level (PL), such as PL0.</p>
              * 
              * <strong>example:</strong>
              * <p>PL0</p>
@@ -382,7 +382,7 @@ public class UpdateInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The storage space size of the node.</p>
+             * <p>The storage capacity of the node.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -511,7 +511,7 @@ public class UpdateInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The storage space size of the node. Unit: GB.</p>
+             * <p>The storage capacity of the node. Unit: GB.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -616,7 +616,7 @@ public class UpdateInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The storage space size of the node. Unit: GB.</p>
+             * <p>The storage capacity of the node. Unit: GB.</p>
              * 
              * <strong>example:</strong>
              * <p>40</p>
@@ -773,7 +773,7 @@ public class UpdateInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The disk type, such as cloud_essd.</p>
+             * <p>The cloud disk type, such as cloud_essd.</p>
              * 
              * <strong>example:</strong>
              * <p>cloud_essd</p>
@@ -784,7 +784,7 @@ public class UpdateInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The disk performance level (PL), such as PL0.</p>
+             * <p>The cloud disk performance level (PL), such as PL0.</p>
              * 
              * <strong>example:</strong>
              * <p>PL0</p>
@@ -1008,7 +1008,7 @@ public class UpdateInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the instance was created. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard.</p>
+             * <p>The time when the instance was created. The time is in UTC and formatted in accordance with the ISO 8601 standard.</p>
              * 
              * <strong>example:</strong>
              * <p>2018-07-13T03:58:07.253Z</p>
@@ -1030,7 +1030,7 @@ public class UpdateInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The internal-facing access domain name of the instance on the private network.</p>
+             * <p>The domain name for internal-facing access to the instance over a private network.</p>
              * 
              * <strong>example:</strong>
              * <p>es-cn-abc.elasticsearch.aliyuncs.com</p>
@@ -1041,7 +1041,7 @@ public class UpdateInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance version.</p>
+             * <p>The version of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>5.5.3_with_X-Pack</p>
@@ -1052,7 +1052,7 @@ public class UpdateInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The index node configuration. This parameter is supported only by AI engine instances.</p>
+             * <p>The index node configuration. This configuration is supported only by AI engine instances.</p>
              */
             public Builder indexNodeConfiguration(IndexNodeConfiguration indexNodeConfiguration) {
                 this.indexNodeConfiguration = indexNodeConfiguration;
@@ -1079,7 +1079,7 @@ public class UpdateInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The master node configuration.</p>
+             * <p>The dedicated master node configuration.</p>
              */
             public Builder masterConfiguration(MasterConfiguration masterConfiguration) {
                 this.masterConfiguration = masterConfiguration;
@@ -1121,7 +1121,7 @@ public class UpdateInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The search node configuration. This parameter is supported only by AI engine instances.</p>
+             * <p>The search node configuration. This configuration is supported only by AI engine instances.</p>
              */
             public Builder searchNodeConfiguration(SearchNodeConfiguration searchNodeConfiguration) {
                 this.searchNodeConfiguration = searchNodeConfiguration;
@@ -1129,12 +1129,12 @@ public class UpdateInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the instance. Valid values:</p>
+             * <p>The instance status. Valid values:</p>
              * <ul>
-             * <li>active: Normal.</li>
-             * <li>activating: Activating.</li>
-             * <li>inactive: Inactive.</li>
-             * <li>invalid: Invalid.</li>
+             * <li>active: normal.</li>
+             * <li>activating: activating.</li>
+             * <li>inactive: frozen.</li>
+             * <li>invalid: invalid.</li>
              * </ul>
              * 
              * <strong>example:</strong>

@@ -287,7 +287,7 @@ public class UpdateInstanceRequest extends Request {
         }
 
         /**
-         * <p>The index node configuration. This parameter is supported only by AI engine instances.</p>
+         * <p>The index node configuration. This configuration is supported only by AI engine instances.</p>
          */
         public Builder indexNodeConfiguration(IndexNodeConfiguration indexNodeConfiguration) {
             this.putBodyParameter("indexNodeConfiguration", indexNodeConfiguration);
@@ -296,7 +296,7 @@ public class UpdateInstanceRequest extends Request {
         }
 
         /**
-         * <p>The edition type. Valid values:</p>
+         * <p>The edition. Valid values:</p>
          * <ul>
          * <li>x-pack: Commercial Edition.</li>
          * <li>advanced: Advanced Edition.</li>
@@ -356,7 +356,7 @@ public class UpdateInstanceRequest extends Request {
         }
 
         /**
-         * <p>The search node configuration. This parameter is supported only by AI engine instances.</p>
+         * <p>The search node configuration. This configuration is supported only by AI engine instances.</p>
          */
         public Builder searchNodeConfiguration(SearchNodeConfiguration searchNodeConfiguration) {
             this.putBodyParameter("searchNodeConfiguration", searchNodeConfiguration);
@@ -367,8 +367,8 @@ public class UpdateInstanceRequest extends Request {
         /**
          * <p>The update type. Valid values:</p>
          * <ul>
-         * <li>normal: In-place update.</li>
-         * <li>blue_green: Blue-green update.</li>
+         * <li>normal: in-place update.</li>
+         * <li>blue_green: blue-green update.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -390,7 +390,7 @@ public class UpdateInstanceRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can be up to 64 ASCII characters in length.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>5A2CFF0E-5718-45B5-9D4D-70B3FF****</p>
@@ -402,10 +402,10 @@ public class UpdateInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to force a restart. Valid values:</p>
+         * <p>Specifies whether to forcibly restart the cluster. Valid values:</p>
          * <ul>
-         * <li>true: Yes.</li>
-         * <li>false: No. This is the default value.</li>
+         * <li>true: yes.</li>
+         * <li>false: no. Default value.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -420,8 +420,8 @@ public class UpdateInstanceRequest extends Request {
         /**
          * <p>The configuration change type. Valid values:</p>
          * <ul>
-         * <li>upgrade: Upgrades the configuration. This is the default value.</li>
-         * <li>downgrade: Downgrades the configuration.</li>
+         * <li>upgrade: upgrades the configuration. Default value.</li>
+         * <li>downgrade: downgrades the configuration.</li>
          * </ul>
          * 
          * <strong>example:</strong>

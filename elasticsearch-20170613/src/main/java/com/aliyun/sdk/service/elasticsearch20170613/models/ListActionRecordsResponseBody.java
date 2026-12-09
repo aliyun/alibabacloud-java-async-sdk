@@ -247,6 +247,9 @@ public class ListActionRecordsResponseBody extends TeaModel {
 
             /**
              * <p>The end time of the sub-phase. The value is a UNIX timestamp in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1767225650000</p>
              */
             public Builder endTime(Long endTime) {
                 this.endTime = endTime;
@@ -254,7 +257,10 @@ public class ListActionRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The exception information for the sub-phase.</p>
+             * <p>The exception information that occurred in the sub-phase.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Task execution timed out.</p>
              */
             public Builder exception(String exception) {
                 this.exception = exception;
@@ -296,6 +302,9 @@ public class ListActionRecordsResponseBody extends TeaModel {
 
             /**
              * <p>The start time of the sub-phase. The value is a UNIX timestamp in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1767225610000</p>
              */
             public Builder startTime(Long startTime) {
                 this.startTime = startTime;
@@ -303,7 +312,7 @@ public class ListActionRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current state of the sub-phase.</p>
+             * <p>The current change status of the sub-phase.</p>
              * 
              * <strong>example:</strong>
              * <p>FINISHED</p>
@@ -500,6 +509,9 @@ public class ListActionRecordsResponseBody extends TeaModel {
 
             /**
              * <p>The end time of the phase. The value is a UNIX timestamp in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1767225660000</p>
              */
             public Builder endTime(Long endTime) {
                 this.endTime = endTime;
@@ -507,7 +519,10 @@ public class ListActionRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The exception information for the phase.</p>
+             * <p>The exception information that occurred in the phase.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Task execution timed out.</p>
              */
             public Builder exception(String exception) {
                 this.exception = exception;
@@ -549,6 +564,9 @@ public class ListActionRecordsResponseBody extends TeaModel {
 
             /**
              * <p>The start time of the phase. The value is a UNIX timestamp in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1767225600000</p>
              */
             public Builder startTime(Long startTime) {
                 this.startTime = startTime;
@@ -556,7 +574,7 @@ public class ListActionRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current state of the phase.</p>
+             * <p>The current change status of the phase.</p>
              * 
              * <strong>example:</strong>
              * <p>FINISHED</p>
@@ -865,6 +883,9 @@ public class ListActionRecordsResponseBody extends TeaModel {
 
             /**
              * <p>The parameters used for the change.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;force&quot;:&quot;true&quot;}</p>
              */
             public Builder actionParams(java.util.Map<String, ?> actionParams) {
                 this.actionParams = actionParams;
@@ -872,7 +893,7 @@ public class ListActionRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * actionResultAccessList.
+             * <p>The list of internal processing paths used to obtain the final status of the change.</p>
              */
             public Builder actionResultAccessList(java.util.List<String> actionResultAccessList) {
                 this.actionResultAccessList = actionResultAccessList;
@@ -881,6 +902,9 @@ public class ListActionRecordsResponseBody extends TeaModel {
 
             /**
              * <p>The end time of the change. The value is a UNIX timestamp in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1767225660000</p>
              */
             public Builder endTime(Long endTime) {
                 this.endTime = endTime;
@@ -888,7 +912,7 @@ public class ListActionRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Elasticsearch instance that was changed.</p>
+             * <p>The ID of the Elasticsearch instance where the change occurred.</p>
              * 
              * <strong>example:</strong>
              * <p>es-cn-nif24adwc0082****</p>
@@ -944,6 +968,9 @@ public class ListActionRecordsResponseBody extends TeaModel {
 
             /**
              * <p>The field differences before and after the change.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;nodeAmount&quot;:{&quot;old&quot;:&quot;2&quot;,&quot;now&quot;:&quot;3&quot;}}</p>
              */
             public Builder recordDiff(java.util.Map<String, ?> recordDiff) {
                 this.recordDiff = recordDiff;
@@ -951,7 +978,7 @@ public class ListActionRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * recordIds.
+             * <p>The list of associated asynchronous task or change order IDs for internal processing pipelines.</p>
              */
             public Builder recordIds(java.util.List<String> recordIds) {
                 this.recordIds = recordIds;
@@ -971,6 +998,9 @@ public class ListActionRecordsResponseBody extends TeaModel {
 
             /**
              * <p>The start time of the change. The value is a UNIX timestamp in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1767225600000</p>
              */
             public Builder startTime(Long startTime) {
                 this.startTime = startTime;
@@ -978,7 +1008,7 @@ public class ListActionRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current state of the change.</p>
+             * <p>The current status of the change.</p>
              * 
              * <strong>example:</strong>
              * <p>FINISHED</p>
@@ -1008,7 +1038,10 @@ public class ListActionRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * userInfo.
+             * <p>The additional user information for internal calls, represented as a JSON string.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;innerapi&quot;:true}</p>
              */
             public Builder userInfo(String userInfo) {
                 this.userInfo = userInfo;

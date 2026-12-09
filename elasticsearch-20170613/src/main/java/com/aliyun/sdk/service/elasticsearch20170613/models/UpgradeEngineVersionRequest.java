@@ -27,6 +27,10 @@ public class UpgradeEngineVersionRequest extends Request {
     private java.util.List<Plugins> plugins;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("skipSnapshotCheck")
+    private Boolean skipSnapshotCheck;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("type")
     private String type;
 
@@ -50,6 +54,7 @@ public class UpgradeEngineVersionRequest extends Request {
         super(builder);
         this.instanceId = builder.instanceId;
         this.plugins = builder.plugins;
+        this.skipSnapshotCheck = builder.skipSnapshotCheck;
         this.type = builder.type;
         this.version = builder.version;
         this.clientToken = builder.clientToken;
@@ -82,6 +87,13 @@ public class UpgradeEngineVersionRequest extends Request {
      */
     public java.util.List<Plugins> getPlugins() {
         return this.plugins;
+    }
+
+    /**
+     * @return skipSnapshotCheck
+     */
+    public Boolean getSkipSnapshotCheck() {
+        return this.skipSnapshotCheck;
     }
 
     /**
@@ -122,6 +134,7 @@ public class UpgradeEngineVersionRequest extends Request {
     public static final class Builder extends Request.Builder<UpgradeEngineVersionRequest, Builder> {
         private String instanceId; 
         private java.util.List<Plugins> plugins; 
+        private Boolean skipSnapshotCheck; 
         private String type; 
         private String version; 
         private String clientToken; 
@@ -136,6 +149,7 @@ public class UpgradeEngineVersionRequest extends Request {
             super(request);
             this.instanceId = request.instanceId;
             this.plugins = request.plugins;
+            this.skipSnapshotCheck = request.skipSnapshotCheck;
             this.type = request.type;
             this.version = request.version;
             this.clientToken = request.clientToken;
@@ -157,7 +171,7 @@ public class UpgradeEngineVersionRequest extends Request {
         }
 
         /**
-         * <p>The list of plug-in configurations to install or uninstall during the version upgrade.</p>
+         * <p>The list of plug-in configurations to be installed or uninstalled during the version upgrade.</p>
          */
         public Builder plugins(java.util.List<Plugins> plugins) {
             this.putBodyParameter("plugins", plugins);
@@ -166,10 +180,22 @@ public class UpgradeEngineVersionRequest extends Request {
         }
 
         /**
+         * <p>Specifies whether to skip the snapshot backup check. This parameter takes effect only for the current upgrade.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder skipSnapshotCheck(Boolean skipSnapshotCheck) {
+            this.putBodyParameter("skipSnapshotCheck", skipSnapshotCheck);
+            this.skipSnapshotCheck = skipSnapshotCheck;
+            return this;
+        }
+
+        /**
          * <p>The upgrade type. Valid values:</p>
          * <ul>
-         * <li>engineVersion: Major engine version upgrade. This is the default value.</li>
-         * <li>aliVersion: Kernel version upgrade.</li>
+         * <li>engineVersion: major engine version upgrade. This is the default value.</li>
+         * <li>aliVersion: kernel version upgrade.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -194,7 +220,7 @@ public class UpgradeEngineVersionRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can generate the token on the client side. The token must be unique across different requests and can be up to 64 ASCII characters in length.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>5A2CFF0E-5718-45B5-9D4D-70B3FF****</p>
@@ -208,11 +234,11 @@ public class UpgradeEngineVersionRequest extends Request {
         /**
          * <p>Specifies whether to perform a pre-upgrade check. Valid values:</p>
          * <ul>
-         * <li>true: Performs the check.</li>
-         * <li>false: Does not perform the check. This is the default value.</li>
+         * <li>true: performs a check.</li>
+         * <li>false: does not perform a check. This is the default value.</li>
          * </ul>
          * <blockquote>
-         * <p>Warning:  The version upgrade check includes checks on the cluster YML file, plug-in configurations, cluster status, indexes, and resources. Perform a pre-upgrade check before the upgrade to prevent upgrade issues.</p>
+         * <p>Warning:  A version upgrade check involves the cluster YML file, plug-in configurations, cluster status, indexes, and resources. Perform a pre-upgrade check before the upgrade to avoid upgrade issues.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -227,9 +253,9 @@ public class UpgradeEngineVersionRequest extends Request {
         /**
          * <p>The update strategy. Valid values:</p>
          * <ul>
-         * <li>blue_green: Blue-green deployment.</li>
-         * <li>normal: In-place update.</li>
-         * <li>intelligent: Intelligent update.</li>
+         * <li>blue_green: blue-green deployment.</li>
+         * <li>normal: in-place update.</li>
+         * <li>intelligent: intelligent update.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -327,10 +353,10 @@ public class UpgradeEngineVersionRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to install or uninstall the plug-in. Valid values:</p>
+             * <p>Specifies whether to install the plug-in. Valid values:</p>
              * <ul>
-             * <li>true: Installs the plug-in.</li>
-             * <li>false: Uninstalls the plug-in.</li>
+             * <li>true: installs the plug-in.</li>
+             * <li>false: uninstalls the plug-in.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -343,6 +369,9 @@ public class UpgradeEngineVersionRequest extends Request {
 
             /**
              * <p>The file version of the plug-in. For more information, see the response of ListUserPlugin.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CAEQaRiBgIDI2tie6hkiIGIwM2I3MjZmNjk3YzR***</p>
              */
             public Builder fileVersion(String fileVersion) {
                 this.fileVersion = fileVersion;
@@ -351,6 +380,9 @@ public class UpgradeEngineVersionRequest extends Request {
 
             /**
              * <p>The name of the plug-in.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>dynamic-name</p>
              */
             public Builder name(String name) {
                 this.name = name;

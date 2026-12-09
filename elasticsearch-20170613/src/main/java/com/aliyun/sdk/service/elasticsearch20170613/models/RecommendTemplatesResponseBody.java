@@ -147,7 +147,7 @@ public class RecommendTemplatesResponseBody extends TeaModel {
              * <p>The template configuration content.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\n\t\&quot;persistent\&quot;: {\n\t\t\&quot;search\&quot;: {\n\t\t\t\&quot;max_buckets\&quot;: \&quot;10000\&quot;\n\t\t}\n\t}\n}</p>
+             * <p>{\n\t&quot;persistent&quot;: {\n\t\t&quot;search&quot;: {\n\t\t\t&quot;max_buckets&quot;: &quot;10000&quot;\n\t\t}\n\t}\n}</p>
              */
             public Builder content(String content) {
                 this.content = content;

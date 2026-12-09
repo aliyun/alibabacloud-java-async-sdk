@@ -67,7 +67,7 @@ public class CreateCollectorResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>8466BDFB-C513-4B8D-B4E3-5AB256AB****</p>

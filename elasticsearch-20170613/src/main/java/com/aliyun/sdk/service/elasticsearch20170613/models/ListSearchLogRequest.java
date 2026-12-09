@@ -160,7 +160,7 @@ public class ListSearchLogRequest extends Request {
         }
 
         /**
-         * <p>The start timestamp of the log, in milliseconds. The value must be within the last 7 days. If this parameter is not specified, all logs within the range of [current time - 7 days, endTime\] are queried.</p>
+         * <p>The start timestamp of the log, in milliseconds. The value must be within the last 7 days. If this parameter is not specified, all logs within the range of [current time - 7 days, endTime] are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>1531910852074</p>

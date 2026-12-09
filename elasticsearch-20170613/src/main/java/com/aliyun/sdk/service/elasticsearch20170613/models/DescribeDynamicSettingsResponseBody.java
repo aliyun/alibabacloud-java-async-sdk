@@ -78,7 +78,10 @@ public class DescribeDynamicSettingsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Id of the request</p>
+         * <p>The dynamic configurations of the instance, including the persistent and transient configuration items.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;persistent&quot;:{&quot;action.auto_create_index&quot;:&quot;true&quot;},&quot;transient&quot;:{}}</p>
          */
         public Builder result(String result) {
             this.result = result;

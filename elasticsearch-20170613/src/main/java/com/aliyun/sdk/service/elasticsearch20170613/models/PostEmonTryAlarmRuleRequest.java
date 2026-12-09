@@ -102,7 +102,7 @@ public class PostEmonTryAlarmRuleRequest extends Request {
         }
 
         /**
-         * <p>The ID of an alert in the alert list obtained from the <a href="https://help.aliyun.com/document_detail/254890.html">GetEmonGrafanaAlerts</a> operation. You can specify the ID as needed.</p>
+         * <p>The ID of an alert in the alert list obtained from the <a href="https://help.aliyun.com/document_detail/254890.html">GetEmonGrafanaAlerts</a> operation. You can specify an ID as needed.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

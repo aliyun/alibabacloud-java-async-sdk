@@ -495,7 +495,7 @@ public class ListLogstashResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance type.</p>
+             * <p>The node specifications.</p>
              * 
              * <strong>example:</strong>
              * <p>logstash.n4.small</p>

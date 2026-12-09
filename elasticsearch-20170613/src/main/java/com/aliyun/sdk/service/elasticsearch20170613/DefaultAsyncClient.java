@@ -323,7 +323,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <p>Before you call this operation, note the following items:</p>
      * <ul>
      * <li>Make sure that you fully understand the billing methods and pricing of Logstash. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/260882.html">Billing</a>.</ph></li>
-     * <li>You must complete real-name verification before creating an instance. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></li>
+     * <li>You must pass real-name verification before you create an instance. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></li>
      * </ul>
      * 
      * @param request the request parameters of CreateLogstash  CreateLogstashRequest
@@ -686,7 +686,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Before installing a collector on an ACK cluster, call this operation to check the installation status of the Elasticsearch Operator on the target cluster.</p>
+     * <p>Before installing a collector on an ACK cluster, you can call this operation to check the installation status of the Elasticsearch Operator on the target cluster.</p>
      * </blockquote>
      * 
      * @param request the request parameters of DescribeAckOperator  DescribeAckOperatorRequest
@@ -726,7 +726,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Use OpenStore to store massive amounts of data</a>.</p>
+     * <p>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</p>
      * 
      * @param request the request parameters of DescribeComponentIndex  DescribeComponentIndexRequest
      * @return DescribeComponentIndexResponse
@@ -1101,8 +1101,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>This API is supported only for cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method.</li>
-     * <li>The Kibana node specifications must be greater than 1 vCPU and 2 GB.</li>
+     * <li>This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method. 2. The Kibana specifications must be greater than 1 vCPU and 2 GiB.</li>
      * </ol>
      * 
      * @param request the request parameters of EnableKibanaPvlNetwork  EnableKibanaPvlNetworkRequest
@@ -1436,7 +1435,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Before installing a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the destination cluster.</p>
+     * <p>Before you install a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the target cluster.</p>
      * </blockquote>
      * 
      * @param request the request parameters of InstallAckOperator  InstallAckOperatorRequest
@@ -1517,13 +1516,13 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. Instances with the V3 architecture are not affected. If you urgently need to use this feature, submit a ticket.
-     * To install custom plugins, follow these steps:</p>
+     * <p>For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. V3 architecture instances are not affected. If you urgently need to use this feature, submit a ticket to contact us.
+     * To install a custom plugin, follow these steps:</p>
      * </blockquote>
      * <ul>
      * <li>Step 1: Call the PluginAnalysis operation to upload the plugin stored in OSS to the custom plugin repository. The plugin is then in the pending installation state.</li>
      * <li>Step 2: Call the ListUserPlugin operation to view the information about the plugins pending installation.</li>
-     * <li>Step 3: Call the InstallUserPlugins operation to install the custom plugins. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.</li>
+     * <li>Step 3: Call the InstallUserPlugins operation to install the custom plugin. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.</li>
      * </ul>
      * 
      * @param request the request parameters of InstallUserPlugins  InstallUserPluginsRequest
@@ -1624,7 +1623,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Refer to the following example for RAM user authorization. Replace the region, account, and other information as needed.</p>
+     * <p>For RAM user authorization, refer to the following example and replace the region and account information as needed.</p>
      * <pre><code>{
      *     &quot;Version&quot;: &quot;1&quot;,
      *     &quot;Statement&quot;: [
@@ -1679,7 +1678,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>This operation is not recommended and will be taken offline soon.</p>
+     * <p>This operation is deprecated and will be retired soon.</p>
      * 
      * @param request the request parameters of ListAckNamespaces  ListAckNamespacesRequest
      * @return ListAckNamespacesResponse
@@ -2143,7 +2142,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The ListInstanceIndices operation applies only to Elasticsearch instances with the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html">cat indices API</a>.</p>
+     * <p>The ListInstanceIndices operation applies only to Elasticsearch instances that have the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html">cat indices API
+     * </a>.</p>
      * 
      * @param request the request parameters of ListInstanceIndices  ListInstanceIndicesRequest
      * @return ListInstanceIndicesResponse
@@ -2294,7 +2294,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Pipeline management is divided into configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the console of some regions.</p>
+     * <p>Pipeline management includes configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the consoles of some regions.</p>
      * </blockquote>
      * 
      * @param request the request parameters of ListPipelineIds  ListPipelineIdsRequest
@@ -2546,11 +2546,11 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, note the following information:</p>
+     * <p>Before you call this operation, take note of the following items:</p>
      * <ul>
-     * <li>Before formal maintenance begins, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages promptly.</li>
-     * <li>On the day of instance maintenance, to ensure stability throughout the maintenance process, the instance enters an active state before the maintenance window. When the instance is in this state, access to the cluster and query operations (such as performance monitoring) are not affected, but cluster change operations (such as cluster upgrades and restarts) are temporarily unavailable.</li>
-     * <li>During the maintenance window, transient disconnections may occur on the instance. Ensure that your application has a reconnection mechanism.</li>
+     * <li>Before the maintenance, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages and emails.</li>
+     * <li>On the day of maintenance, to ensure the stability of the maintenance process, the instance enters the effective state before the maintenance window starts. When the instance is in this state, access to the cluster and query operations such as performance monitoring are not affected. However, cluster modification operations such as cluster upgrades and restarts are temporarily unavailable.</li>
+     * <li>During the maintenance window, transient disconnections may occur. Make sure that your applications support a reconnection mechanism.</li>
      * </ul>
      * 
      * @param request the request parameters of ModifyInstanceMaintainTime  ModifyInstanceMaintainTimeRequest
@@ -3172,14 +3172,14 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>When calling this operation, note the following:</p>
+     * <p>When you call this operation, note the following items:</p>
      * <ul>
-     * <li><p>Only user tags can be deleted.</p>
+     * <li><p>You can delete only user-defined tags.</p>
      * <blockquote>
-     * <p>User tags are tags that users manually add to instances. System tags are tags that Alibaba Cloud services add to user instances. System tags are classified into visible tags and invisible tags.</p>
+     * <p>User-defined tags are tags that are manually added to instances by users. System tags are tags that are added to user instances by cloud services (Alibaba Cloud services). System tags are divided into visible tags and invisible tags.</p>
      * </blockquote>
      * </li>
-     * <li><p>If a tag is not associated with any resource after the tag relationship is deleted, the tag is also deleted.</p>
+     * <li><p>If a tag is not associated with any resources, the tag is also deleted when the resource tag associations are deleted.</p>
      * </li>
      * </ul>
      * 
@@ -3544,13 +3544,13 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <p>When you call this operation, take note of the following items:</p>
      * <ul>
-     * <li>You cannot change the configuration when the instance status is activating, invalid, or freeze (inactive).</li>
-     * <li>If the cluster load is excessively high, indexes do not have replicas, and a large number of write or query operations are performed during the procedure of an upgrade or when you decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism in the client access logic before you change the cluster configuration to minimize the impact on your business.</li>
-     * <li>You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm nodes, client nodes, Kibana nodes, and elastic nodes.</li>
-     * <li>To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch no longer supports the purchase of 1-core 2 GB specifications, 2-core 2 GB specifications for dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available for sale, you must complete the following operations first:<ul>
-     * <li>For 1-core 2 GB and 2-core 2 GB specifications, upgrade to the stable specifications available on the buy page in advance. For the specifications available on the buy page, see &lt;props=&quot;china&quot;&gt;<ph><a href="https://help.aliyun.com/document_detail/97672.html">Parameters on the buy page (Commercial Edition)</a> or <a href="https://help.aliyun.com/document_detail/143091.html">Parameters on the buy page (Advanced Edition)</a></ph>&lt;props=&quot;intl&quot;&gt;<a href="https://help.aliyun.com/document_detail/163243.html">Parameters on the buy page</a>.</li>
-     * <li>For version 7.4, purchase a version 7.10 instance and then migrate data. &lt;props=&quot;china&quot;&gt;<ph>For more information about data migration, see <a href="https://help.aliyun.com/document_detail/96650.html">Migration solution selection guide</a>.</ph>
-     * For more precautions, see <a href="https://help.aliyun.com/document_detail/96650.html">Upgrade a cluster</a> and <a href="https://help.aliyun.com/document_detail/198887.html">Downgrade a cluster</a>.</li>
+     * <li>You cannot change the configuration when the instance status is activating, invalid, or frozen (inactive).</li>
+     * <li>If the cluster load is high, indexes have no replicas, and a large number of write or query operations are performed during the procedure to upgrade or decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism on the client side before you change the cluster configuration to minimize the impact on your business.</li>
+     * <li>You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm data nodes, client nodes, Kibana nodes, and elastic nodes.</li>
+     * <li>To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch has stopped selling 1-core 2 GB instances, 2-core 2 GB dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available, you must perform the following operations:<ul>
+     * <li>For 1-core 2 GB and 2-core 2 GB specifications, upgrade them to stable specifications available on the buy page. For more information about the available specifications, see &lt;props=&quot;china&quot;&gt;<ph><a href="https://help.aliyun.com/document_detail/97672.html">Parameters on the buy page (Commercial Edition)</a> or <a href="https://help.aliyun.com/document_detail/143091.html">Parameters on the buy page (Advanced Edition)</a></ph>&lt;props=&quot;intl&quot;&gt;<a href="https://help.aliyun.com/document_detail/163243.html">Parameters on the buy page</a>.</li>
+     * <li>For version 7.4, purchase a version 7.10 instance and then migrate data. &lt;props=&quot;china&quot;&gt;<ph>For more information about data migration, see <a href="https://help.aliyun.com/document_detail/96650.html">Select a migration solution</a>.</ph>
+     * For more information, see <a href="https://help.aliyun.com/document_detail/96650.html">Upgrade a cluster</a> and <a href="https://help.aliyun.com/document_detail/198887.html">Downgrade a cluster</a>.</li>
      * </ul>
      * </li>
      * </ul>
@@ -3633,8 +3633,8 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>This API supports only cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork operation.</li>
-     * <li>The Kibana node specifications must be 1 vCPU and 2 GiB of memory or higher.</li>
+     * <li>This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method.</li>
+     * <li>The Kibana node specifications must be greater than 1 vCPU and 2 GiB of memory.</li>
      * </ol>
      * 
      * @param request the request parameters of UpdateKibanaPvlNetwork  UpdateKibanaPvlNetworkRequest
@@ -3784,8 +3784,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>When you invoke this operation, note the following:
-     * You cannot update the information when the instance status is activating, invalid, or freeze (inactive).</p>
+     * <p>When you call this operation, note the following:
+     * You cannot update information when the instance is in the activating, invalid, or inactive state.</p>
      * 
      * @param request the request parameters of UpdateLogstashSettings  UpdateLogstashSettingsRequest
      * @return UpdateLogstashSettingsResponse
@@ -4057,7 +4057,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see <a href="https://help.aliyun.com/document_detail/148786.html">Upgrade versions</a>.</p>
+     * <p>The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see <a href="https://help.aliyun.com/document_detail/148786.html">Upgrade the version</a>.</p>
      * </blockquote>
      * 
      * @param request the request parameters of UpgradeEngineVersion  UpgradeEngineVersionRequest
@@ -4181,9 +4181,9 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h3>Precautions</h3>
      * <ul>
-     * <li>Make sure that you fully understand the billing methods and pricing of Elasticsearch before you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/260947.html">Billing rules of Alibaba Cloud Elasticsearch</a>.</li>
-     * <li>You must pass real-name verification before you create an instance. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></li>
-     * <li>You do not need to specify a zone when you create an instance. By default, the instance is deployed in the same zone as the selected VPC.</li>
+     * <li>Before calling this operation, ensure that you fully understand the billing methods and pricing of Elasticsearch. For more information, see <a href="https://help.aliyun.com/document_detail/260947.html">Billing rules of Alibaba Cloud Elasticsearch</a>.</li>
+     * <li>To create an instance, you must pass real-name verification. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></li>
+     * <li>You do not need to specify a zone when creating an instance. By default, the instance is deployed in the same zone as the selected VPC.</li>
      * </ul>
      * 
      * @param request the request parameters of createInstance  CreateInstanceRequest

@@ -78,7 +78,7 @@ public class CreateILMPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the created lifecycle policy returned in the response.</p>
+         * <p>The name of the created index lifecycle policy.</p>
          * 
          * <strong>example:</strong>
          * <p>my-policy</p>

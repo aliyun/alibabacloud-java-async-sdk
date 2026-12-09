@@ -115,7 +115,7 @@ public class UpdateInstanceChargeTypeRequest extends Request {
         }
 
         /**
-         * <p>The billing information of the instance after the conversion.</p>
+         * <p>The billing information of the instance after the conversion. This parameter is required only when the target billing method is subscription.</p>
          */
         public Builder paymentInfo(PaymentInfo paymentInfo) {
             this.putBodyParameter("paymentInfo", paymentInfo);

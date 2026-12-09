@@ -78,10 +78,10 @@ public class UpdateReadWritePolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The result of the operation. Valid values:</p>
+         * <p>The returned result. Valid values:</p>
          * <ul>
-         * <li>true: The write high-availability feature was enabled or disabled.</li>
-         * <li>false: The write high-availability feature failed to be enabled or disabled.</li>
+         * <li>true: The write high availability feature is enabled or disabled.</li>
+         * <li>false: The write high availability feature fails to be enabled or disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -103,7 +103,7 @@ public class ListAckNamespacesRequest extends Request {
         }
 
         /**
-         * <p>The page number. (Deprecated)</p>
+         * <p><strong>[Deprecated]</strong> The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -115,7 +115,7 @@ public class ListAckNamespacesRequest extends Request {
         }
 
         /**
-         * <p>The number of records per page. (Deprecated)</p>
+         * <p><strong>[Deprecated]</strong> The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

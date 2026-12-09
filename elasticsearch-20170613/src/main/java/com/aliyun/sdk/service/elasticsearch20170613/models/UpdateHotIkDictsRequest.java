@@ -104,7 +104,7 @@ public class UpdateHotIkDictsRequest extends Request {
          * <p>RequestBody</p>
          * 
          * <strong>example:</strong>
-         * <p>请参见RequestBody中的示例</p>
+         * <p>Refer to the example in RequestBody.</p>
          */
         public Builder body(String body) {
             this.putBodyParameter("body", body);

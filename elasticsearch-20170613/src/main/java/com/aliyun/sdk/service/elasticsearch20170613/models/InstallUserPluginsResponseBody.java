@@ -78,7 +78,7 @@ public class InstallUserPluginsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of custom user plugins submitted for installation.</p>
+         * <p>The list of user-defined custom plugins submitted for installation.</p>
          */
         public Builder result(java.util.List<String> result) {
             this.result = result;

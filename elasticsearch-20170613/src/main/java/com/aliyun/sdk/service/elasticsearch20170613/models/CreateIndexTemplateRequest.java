@@ -204,7 +204,7 @@ public class CreateIndexTemplateRequest extends Request {
         }
 
         /**
-         * <p>The life epoch Policy Name.</p>
+         * <p>The name of the lifecycle policy.</p>
          * 
          * <strong>example:</strong>
          * <p>policy-1</p>
@@ -335,7 +335,7 @@ public class CreateIndexTemplateRequest extends Request {
              * <p>The aliases.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;mydata\&quot;:{}}</p>
+             * <p>{&quot;mydata&quot;:{}}</p>
              */
             public Builder aliases(String aliases) {
                 this.aliases = aliases;
@@ -346,7 +346,7 @@ public class CreateIndexTemplateRequest extends Request {
              * <p>The mappings.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;properties\&quot;:{\&quot;created_at\&quot;:{\&quot;format\&quot;:\&quot;EEE MMM dd HH:mm:ss Z yyyy\&quot;,\&quot;type\&quot;:\&quot;date\&quot;},\&quot;host_name\&quot;:{\&quot;type\&quot;:\&quot;keyword\&quot;}}}</p>
+             * <p>{&quot;properties&quot;:{&quot;created_at&quot;:{&quot;format&quot;:&quot;EEE MMM dd HH:mm:ss Z yyyy&quot;,&quot;type&quot;:&quot;date&quot;},&quot;host_name&quot;:{&quot;type&quot;:&quot;keyword&quot;}}}</p>
              */
             public Builder mappings(String mappings) {
                 this.mappings = mappings;
@@ -357,7 +357,7 @@ public class CreateIndexTemplateRequest extends Request {
              * <p>The settings.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;index.number_of_shards\&quot;:\&quot;1\&quot;}</p>
+             * <p>{&quot;index.number_of_shards&quot;:&quot;1&quot;}</p>
              */
             public Builder settings(String settings) {
                 this.settings = settings;

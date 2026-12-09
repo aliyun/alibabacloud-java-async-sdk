@@ -227,7 +227,7 @@ public class UpdateCollectorNameResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The status of each collector on the ECS instance. Valid values: <strong>heartOk</strong> (heartbeat normal), <strong>heartLost</strong> (heartbeat abnormal), <strong>uninstalled</strong> (not installed), and <strong>failed</strong> (installation failed).</p>
+             * <p>The status of each collector on the ECS instance. Valid values: <strong>heartOk</strong> (normal heartbeat), <strong>heartLost</strong> (abnormal heartbeat), <strong>uninstalled</strong> (not installed), and <strong>failed</strong> (installation failed).</p>
              * 
              * <strong>example:</strong>
              * <p>heartOk</p>
@@ -480,10 +480,10 @@ public class UpdateCollectorNameResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable monitoring. This parameter is displayed when <strong>configType</strong> is set to <strong>collectorTargetInstance</strong> and <strong>instanceType</strong> is set to <strong>elasticsearch</strong>. Valid values:</p>
+             * <p>Specifies whether to enable Monitoring. This parameter is displayed when <strong>configType</strong> is set to <strong>collectorTargetInstance</strong> and <strong>instanceType</strong> is set to <strong>elasticsearch</strong>. Valid values:</p>
              * <ul>
-             * <li>true: enables monitoring.</li>
-             * <li>false: disables monitoring.</li>
+             * <li>true: Enables Monitoring.</li>
+             * <li>false: Disables Monitoring.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -506,7 +506,7 @@ public class UpdateCollectorNameResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The internal-facing access address of Kibana on the private network after Kibana Dashboard is enabled. This parameter is displayed when <strong>configType</strong> is set to <strong>collectorElasticsearchForKibana</strong>.</p>
+             * <p>The address for internal-facing access to Kibana over the private network after Kibana Dashboard is enabled. This parameter is displayed when <strong>configType</strong> is set to <strong>collectorElasticsearchForKibana</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>es-cn-4591jumei000u****-kibana.internal.elasticsearch.aliyuncs.com:5601</p>
@@ -547,7 +547,7 @@ public class UpdateCollectorNameResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public network access address of Kibana after Kibana Dashboard is enabled. This parameter is displayed when <strong>configType</strong> is set to <strong>collectorElasticsearchForKibana</strong>.</p>
+             * <p>The address for public network access to Kibana after Kibana Dashboard is enabled. This parameter is displayed when <strong>configType</strong> is set to <strong>collectorElasticsearchForKibana</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://es-cn-4591jumei000u****.kibana.elasticsearch.aliyuncs.com:5601">https://es-cn-4591jumei000u****.kibana.elasticsearch.aliyuncs.com:5601</a></p>
@@ -602,7 +602,7 @@ public class UpdateCollectorNameResponseBody extends TeaModel {
              * <p>The type of the machine where the collector is deployed. This parameter is displayed when <strong>configType</strong> is set to <strong>collectorDeployMachine</strong>. Valid values:</p>
              * <ul>
              * <li>ECSInstanceId: ECS instance</li>
-             * <li>ACKCluster: Container Service for Kubernetes (ACK) cluster</li>
+             * <li>ACKCluster: ACK cluster</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -843,10 +843,10 @@ public class UpdateCollectorNameResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to verify and update the collector. Valid values:</p>
+             * <p>Specifies whether to perform a dry run. Valid values:</p>
              * <ul>
-             * <li>true: only verifies the request without updating the collector.</li>
-             * <li>false: verifies and updates the collector.</li>
+             * <li>true: Performs only a check and does not update the collector.</li>
+             * <li>false: Performs a check and updates the collector.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -866,7 +866,7 @@ public class UpdateCollectorNameResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the collector was created. The time is in the YYYY-MM-DDTHH:mm:ss.SSS+HHMM format, where the suffix indicates the time zone offset.</p>
+             * <p>The time when the collector was created. The time follows the YYYY-MM-DDTHH:mm:ss.SSS+HHMM format, where the suffix indicates the time zone offset.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-06-20T07:26:47.000+0000</p>
@@ -877,7 +877,7 @@ public class UpdateCollectorNameResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the collector was updated. The time is in the YYYY-MM-DDTHH:mm:ss.SSS+HHMM format, where the suffix indicates the time zone offset.</p>
+             * <p>The time when the collector was updated. The time follows the YYYY-MM-DDTHH:mm:ss.SSS+HHMM format, where the suffix indicates the time zone offset.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-06-20T07:26:47.000+0000</p>
@@ -932,7 +932,7 @@ public class UpdateCollectorNameResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version of the collector. The supported versions vary based on the type of the machine where the collector is deployed. Valid values:</p>
+             * <p>The version of the collector. The supported versions vary based on the type of the machine where the collector is deployed:</p>
              * <ul>
              * <li>ECS: 6.8.5_with_community</li>
              * <li>ACK: 6.8.13_with_community</li>
@@ -947,7 +947,7 @@ public class UpdateCollectorNameResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the collector. Valid values: activing (activating) and active (activated).</p>
+             * <p>The status of the collector. Valid values: activing (taking effect) and active (effective).</p>
              * 
              * <strong>example:</strong>
              * <p>active</p>

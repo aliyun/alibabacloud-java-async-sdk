@@ -185,6 +185,9 @@ public class MigrationJob extends TeaModel {
 
         /**
          * <p>currentState</p>
+         * 
+         * <strong>example:</strong>
+         * <p>FINAL</p>
          */
         public Builder currentState(String currentState) {
             this.currentState = currentState;
@@ -209,6 +212,9 @@ public class MigrationJob extends TeaModel {
 
         /**
          * <p>endTime</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1767229200000</p>
          */
         public Builder endTime(Long endTime) {
             this.endTime = endTime;
@@ -217,6 +223,9 @@ public class MigrationJob extends TeaModel {
 
         /**
          * <p>migrationJobId</p>
+         * 
+         * <strong>example:</strong>
+         * <p>mj-cn-1234567890abc****</p>
          */
         public Builder migrationJobId(String migrationJobId) {
             this.migrationJobId = migrationJobId;
@@ -225,6 +234,9 @@ public class MigrationJob extends TeaModel {
 
         /**
          * <p>phase</p>
+         * 
+         * <strong>example:</strong>
+         * <p>FINISH</p>
          */
         public Builder phase(String phase) {
             this.phase = phase;
@@ -241,6 +253,9 @@ public class MigrationJob extends TeaModel {
 
         /**
          * <p>startTime</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1767225600000</p>
          */
         public Builder startTime(Long startTime) {
             this.startTime = startTime;
@@ -265,6 +280,9 @@ public class MigrationJob extends TeaModel {
 
         /**
          * <p>updateTime</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1767229200000</p>
          */
         public Builder updateTime(Long updateTime) {
             this.updateTime = updateTime;
@@ -331,6 +349,9 @@ public class MigrationJob extends TeaModel {
 
             /**
              * <p>instanceId</p>
+             * 
+             * <strong>example:</strong>
+             * <p>es-cn-1234567890abc****</p>
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -339,6 +360,9 @@ public class MigrationJob extends TeaModel {
 
             /**
              * <p>type</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CloudInstance</p>
              */
             public Builder type(String type) {
                 this.type = type;
@@ -406,6 +430,9 @@ public class MigrationJob extends TeaModel {
 
             /**
              * <p>code</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SOURCE_XPACK_CHECK</p>
              */
             public Builder code(String code) {
                 this.code = code;
@@ -481,6 +508,9 @@ public class MigrationJob extends TeaModel {
 
             /**
              * <p>type</p>
+             * 
+             * <strong>example:</strong>
+             * <p>es-cn-2345678901bcd****</p>
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -489,6 +519,9 @@ public class MigrationJob extends TeaModel {
 
             /**
              * <p>type</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CloudInstance</p>
              */
             public Builder type(String type) {
                 this.type = type;

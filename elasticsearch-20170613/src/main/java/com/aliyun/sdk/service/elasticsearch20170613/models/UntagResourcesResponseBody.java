@@ -78,9 +78,9 @@ public class UntagResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned result:</p>
+         * <p>The returned result. Valid values:</p>
          * <ul>
-         * <li>true: The deletion was successful.</li>
+         * <li>true: The deletion succeeded.</li>
          * <li>false: The deletion failed.</li>
          * </ul>
          * 

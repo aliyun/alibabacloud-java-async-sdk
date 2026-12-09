@@ -101,7 +101,7 @@ public class EstimatedRestartTimeRequest extends Request {
         }
 
         /**
-         * <p>The restart parameters, such as the restart method, target nodes, and blue-green deployment, represented as a JSON string.</p>
+         * <p>The restart parameters such as the restart method, target nodes, and blue-green deployment, represented as a JSON string.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;restartType&quot;:&quot;nodeIp&quot;,&quot;nodes&quot;:[&quot;172.16.xx.xx&quot;],&quot;blueGreenDep&quot;:true}</p>
@@ -113,7 +113,7 @@ public class EstimatedRestartTimeRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to force a restart. Default value: false.</p>
+         * <p>Specifies whether the restart is forced. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

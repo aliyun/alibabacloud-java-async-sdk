@@ -67,7 +67,7 @@ public class UpdateCollectorResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>5FFD9ED4-C2EC-4E89-B22B-1ACB6FE1D***</p>
@@ -78,7 +78,7 @@ public class UpdateCollectorResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned result.</p>
+         * <p>The result.</p>
          */
         public Builder result(Result result) {
             this.result = result;
@@ -472,7 +472,7 @@ public class UpdateCollectorResponseBody extends TeaModel {
              * <ul>
              * <li>collectorTargetInstance: the output of the collector.</li>
              * <li>collectorDeployMachine: the machine on which the collector is deployed.</li>
-             * <li>collectorElasticsearchForKibana: the information about the Elasticsearch instance that supports Kibana Dashboard.</li>
+             * <li>collectorElasticsearchForKibana: the information about the Elasticsearch instance that supports the Kibana dashboard.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -484,11 +484,7 @@ public class UpdateCollectorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable monitoring. This parameter is displayed when <strong>configType</strong> is set to <strong>collectorTargetInstance</strong> and <strong>instanceType</strong> is set to <strong>elasticsearch</strong>. Valid values:</p>
-             * <ul>
-             * <li>true: Enables monitoring.</li>
-             * <li>false: Disables monitoring.</li>
-             * </ul>
+             * <p>Specifies whether to enable monitoring. This parameter is displayed when <strong>configType</strong> is set to <strong>collectorTargetInstance</strong> and <strong>instanceType</strong> is set to <strong>elasticsearch</strong>. Valid values: true (enables monitoring) and false (disables monitoring).</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -510,7 +506,7 @@ public class UpdateCollectorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The internal-facing access address of Kibana over the private network after Kibana Dashboard is enabled. This parameter is displayed when <strong>configType</strong> is set to <strong>collectorElasticsearchForKibana</strong>.</p>
+             * <p>The internal-facing access address of Kibana over the private network after the Kibana dashboard is enabled. This parameter is displayed when <strong>configType</strong> is set to <strong>collectorElasticsearchForKibana</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>es-cn-n6w1o1x0w001c****-kibana.internal.elasticsearch.aliyuncs.com:5601</p>
@@ -551,7 +547,7 @@ public class UpdateCollectorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public network access address of Kibana after Kibana Dashboard is enabled. This parameter is displayed when <strong>configType</strong> is set to <strong>collectorElasticsearchForKibana</strong>.</p>
+             * <p>The public network access address of Kibana after the Kibana dashboard is enabled. This parameter is displayed when <strong>configType</strong> is set to <strong>collectorElasticsearchForKibana</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://es-cn-nif1z89fz003i****.kibana.elasticsearch.aliyuncs.com:5601">https://es-cn-nif1z89fz003i****.kibana.elasticsearch.aliyuncs.com:5601</a></p>
@@ -562,7 +558,7 @@ public class UpdateCollectorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specific to the collectorDeployMachine type:</p>
+             * <p>Applicable only to the collectorDeployMachine type:</p>
              * <p>The information about the ECS instances or ACK cluster on which the collector is deployed.</p>
              */
             public Builder machines(java.util.List<Machines> machines) {
@@ -852,7 +848,7 @@ public class UpdateCollectorResponseBody extends TeaModel {
             /**
              * <p>Specifies whether to verify and create the collector. Valid values:</p>
              * <ul>
-             * <li>true: Only verifies the configuration and does not create the collector.</li>
+             * <li>true: Verifies the configuration without creating the collector.</li>
              * <li>false: Verifies the configuration and creates the collector.</li>
              * </ul>
              * 
@@ -865,7 +861,7 @@ public class UpdateCollectorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The extended parameter information.</p>
+             * <p>The extended configuration information.</p>
              */
             public Builder extendConfigs(java.util.List<ExtendConfigs> extendConfigs) {
                 this.extendConfigs = extendConfigs;
@@ -906,7 +902,7 @@ public class UpdateCollectorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the account.</p>
+             * <p>The account ID.</p>
              * 
              * <strong>example:</strong>
              * <p>16852099488*****</p>
@@ -917,7 +913,7 @@ public class UpdateCollectorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID of the collector.</p>
+             * <p>The collector instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>ct-cn-0v3xj86085dvq****</p>
@@ -952,9 +948,9 @@ public class UpdateCollectorResponseBody extends TeaModel {
             /**
              * <p>The status of the collector. Valid values:</p>
              * <ul>
-             * <li><p>activing: taking effect</p>
+             * <li><p>activing: Taking effect.</p>
              * </li>
-             * <li><p>active: effective</p>
+             * <li><p>active: Effective.</p>
              * </li>
              * </ul>
              * 
@@ -967,7 +963,7 @@ public class UpdateCollectorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the virtual private cloud (VPC) where the collector resides.</p>
+             * <p>The ID of the VPC where the collector is deployed.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-bp16k1dvzxtma*****</p>

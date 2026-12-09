@@ -100,11 +100,11 @@ public class PluginAnalysisRequest extends Request {
 
         /**
          * <p>The request body parameters.</p>
-         * <pre><code>[
+         * <pre><code class="language-json">[
          *   {
-         *     &quot;name&quot;: &quot;plugin_name.zip&quot;, // plugin name
+         *     &quot;name&quot;: &quot;plugin_name.zip&quot;,// plugin name
          *     &quot;ossObject&quot;: {
-         *       &quot;bucketName&quot;: &quot;bucketName&quot;, // OSS bucket name
+         *       &quot;bucketName&quot;: &quot;bucketName&quot;,// OSS bucket name
          *       &quot;key&quot;: &quot;my_plugin_dir/plugin_name.zip&quot; // OSS file name 
          *     }
          *   }
@@ -129,8 +129,8 @@ public class PluginAnalysisRequest extends Request {
         /**
          * <p>Specifies whether to perform a pre-upgrade check. Valid values:</p>
          * <ul>
-         * <li>true: performs only the check.</li>
-         * <li>false: uploads the plugin directly.</li>
+         * <li>true: Perform the check only.</li>
+         * <li>false: Upload the plugin directly.</li>
          * </ul>
          * 
          * <strong>example:</strong>

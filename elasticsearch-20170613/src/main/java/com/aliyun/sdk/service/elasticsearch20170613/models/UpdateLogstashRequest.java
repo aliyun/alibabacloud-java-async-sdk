@@ -235,8 +235,8 @@ public class UpdateLogstashRequest extends Request {
             /**
              * <p>The disk type. Valid values:</p>
              * <ul>
-             * <li>cloud_efficiency: ultra cloud disk</li>
-             * <li>cloud_ssd: SSD cloud disk</li>
+             * <li>cloud_efficiency: ultra disk</li>
+             * <li>cloud_ssd: standard SSD</li>
              * </ul>
              * 
              * <strong>example:</strong>

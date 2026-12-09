@@ -28,6 +28,9 @@ public class WarmNodeConfiguration extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("diskEncryption")
     private Boolean diskEncryption;
 
+    @com.aliyun.core.annotation.NameInMap("diskPreference")
+    private String diskPreference;
+
     @com.aliyun.core.annotation.NameInMap("diskType")
     private String diskType;
 
@@ -42,6 +45,7 @@ public class WarmNodeConfiguration extends TeaModel {
         this.amount = builder.amount;
         this.disk = builder.disk;
         this.diskEncryption = builder.diskEncryption;
+        this.diskPreference = builder.diskPreference;
         this.diskType = builder.diskType;
         this.performanceLevel = builder.performanceLevel;
         this.spec = builder.spec;
@@ -81,6 +85,13 @@ public class WarmNodeConfiguration extends TeaModel {
     }
 
     /**
+     * @return diskPreference
+     */
+    public String getDiskPreference() {
+        return this.diskPreference;
+    }
+
+    /**
      * @return diskType
      */
     public String getDiskType() {
@@ -105,6 +116,7 @@ public class WarmNodeConfiguration extends TeaModel {
         private Long amount; 
         private Long disk; 
         private Boolean diskEncryption; 
+        private String diskPreference; 
         private String diskType; 
         private String performanceLevel; 
         private String spec; 
@@ -116,6 +128,7 @@ public class WarmNodeConfiguration extends TeaModel {
             this.amount = model.amount;
             this.disk = model.disk;
             this.diskEncryption = model.diskEncryption;
+            this.diskPreference = model.diskPreference;
             this.diskType = model.diskType;
             this.performanceLevel = model.performanceLevel;
             this.spec = model.spec;
@@ -133,7 +146,7 @@ public class WarmNodeConfiguration extends TeaModel {
         }
 
         /**
-         * <p>The storage space size of cold data nodes, in GB.</p>
+         * <p>The storage space of cold data nodes. Unit: GB.</p>
          * 
          * <strong>example:</strong>
          * <p>500</p>
@@ -146,8 +159,8 @@ public class WarmNodeConfiguration extends TeaModel {
         /**
          * <p>Specifies whether to enable cloud disk encryption for cold data nodes. Valid values:</p>
          * <ul>
-         * <li>true: enabled.</li>
-         * <li>false: not enabled.</li>
+         * <li>true: Enables cloud disk encryption.</li>
+         * <li>false: Does not enable cloud disk encryption.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -159,7 +172,22 @@ public class WarmNodeConfiguration extends TeaModel {
         }
 
         /**
-         * <p>The storage type of cold data nodes. Only cloud_efficiency (ultra cloud disk) is supported.</p>
+         * <p>The storage preference settings. Valid values:</p>
+         * <ul>
+         * <li>high_availability: high availability (recommended)</li>
+         * <li>high_cost_performance: high cost performance</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>high_availability</p>
+         */
+        public Builder diskPreference(String diskPreference) {
+            this.diskPreference = diskPreference;
+            return this;
+        }
+
+        /**
+         * <p>The storage type of cold data nodes. Only cloud_efficiency (ultra disk) is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_efficiency</p>
@@ -170,7 +198,7 @@ public class WarmNodeConfiguration extends TeaModel {
         }
 
         /**
-         * <p>The performance level (PL) of the ESSD cloud disk. This parameter is required when the disk type of cold data nodes is a standard SSD. Valid values: PL1, PL2, and PL3.</p>
+         * <p>The performance level (PL) of the ESSD. Required when the disk type of cold data nodes is ESSD. Valid values: PL1, PL2, and PL3.</p>
          * 
          * <strong>example:</strong>
          * <p>PL1</p>

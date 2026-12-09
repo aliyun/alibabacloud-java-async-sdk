@@ -176,7 +176,7 @@ public class UpdateSnapshotSettingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The automatic backup start time.</p>
+             * <p>The start time for automatic backups.</p>
              * 
              * <strong>example:</strong>
              * <p>0 0 01 ? * * *</p>

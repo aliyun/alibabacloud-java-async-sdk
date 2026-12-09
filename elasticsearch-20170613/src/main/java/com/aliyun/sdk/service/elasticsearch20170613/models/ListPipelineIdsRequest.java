@@ -74,7 +74,7 @@ public class ListPipelineIdsRequest extends Request {
         } 
 
         /**
-         * <p>The Logstash instance ID.</p>
+         * <p>The instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

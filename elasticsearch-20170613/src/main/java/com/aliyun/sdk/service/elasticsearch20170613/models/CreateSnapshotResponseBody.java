@@ -78,7 +78,7 @@ public class CreateSnapshotResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned result. Valid values:</p>
+         * <p>Indicates whether the manual snapshot backup succeeded. Valid values:</p>
          * <ul>
          * <li>true: The manual snapshot backup succeeded.</li>
          * <li>false: The manual snapshot backup failed.</li>

@@ -78,7 +78,7 @@ public class PluginAnalysisResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned result.</p>
+         * <p>The result.</p>
          */
         public Builder result(java.util.List<Result> result) {
             this.result = result;

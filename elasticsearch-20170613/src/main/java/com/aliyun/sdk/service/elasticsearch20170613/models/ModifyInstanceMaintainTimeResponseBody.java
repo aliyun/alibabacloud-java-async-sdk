@@ -78,7 +78,7 @@ public class ModifyInstanceMaintainTimeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned result.</p>
+         * <p>The result.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

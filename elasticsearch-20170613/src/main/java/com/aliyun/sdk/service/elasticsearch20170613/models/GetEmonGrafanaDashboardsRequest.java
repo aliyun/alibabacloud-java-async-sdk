@@ -88,6 +88,9 @@ public class GetEmonGrafanaDashboardsRequest extends Request {
 
         /**
          * <p>This GET operation does not require a request body.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>None</p>
          */
         public Builder body(String body) {
             this.putQueryParameter("body", body);

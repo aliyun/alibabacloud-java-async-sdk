@@ -183,7 +183,7 @@ public class ListActionRecordsRequest extends Request {
         }
 
         /**
-         * <p>Filters records by the name of the change operation. Separate multiple names with commas.</p>
+         * <p>Filters records by the names of change operations. Separate multiple names with commas.</p>
          * 
          * <strong>example:</strong>
          * <p>RestartInstance</p>
@@ -195,7 +195,10 @@ public class ListActionRecordsRequest extends Request {
         }
 
         /**
-         * <p>The upper bound of the query range for the change start time. The value is a UNIX timestamp in milliseconds. If you do not specify this parameter, the current time is used.</p>
+         * <p>The upper bound of the change start time for the query. The value is a UNIX timestamp in milliseconds. If you do not specify this parameter, the current time is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1767312000000</p>
          */
         public Builder endTime(Long endTime) {
             this.putQueryParameter("endTime", endTime);
@@ -216,7 +219,7 @@ public class ListActionRecordsRequest extends Request {
         }
 
         /**
-         * <p>The page number of the returned results.</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -252,7 +255,10 @@ public class ListActionRecordsRequest extends Request {
         }
 
         /**
-         * <p>The lower bound of the query range for the change start time. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The lower bound of the change start time for the query. The value is a UNIX timestamp in milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1767225600000</p>
          */
         public Builder startTime(Long startTime) {
             this.putQueryParameter("startTime", startTime);

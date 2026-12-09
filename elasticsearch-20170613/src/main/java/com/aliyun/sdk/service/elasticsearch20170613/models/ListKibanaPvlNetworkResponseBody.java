@@ -78,7 +78,7 @@ public class ListKibanaPvlNetworkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The array of result objects.</p>
+         * <p>The array of returned result objects.</p>
          */
         public Builder result(java.util.List<Result> result) {
             this.result = result;
@@ -351,8 +351,10 @@ public class ListKibanaPvlNetworkResponseBody extends TeaModel {
             /**
              * <p>The endpoint status. Valid values:</p>
              * <ul>
-             * <li>Disconnected: Not connected.</li>
-             * <li>Connected: Connected.</li>
+             * <li><p>Disconnected: not connected</p>
+             * </li>
+             * <li><p>Connected: connected</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -364,7 +366,7 @@ public class ListKibanaPvlNetworkResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the security group is a managed security group.</p>
+             * <p>Specifies whether the security group is a managed security group.</p>
              */
             public Builder managedSecurityGroup(Boolean managedSecurityGroup) {
                 this.managedSecurityGroup = managedSecurityGroup;
@@ -383,7 +385,7 @@ public class ListKibanaPvlNetworkResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security groups.</p>
+             * <p>The list of security groups.</p>
              */
             public Builder securityGroups(java.util.List<String> securityGroups) {
                 this.securityGroups = securityGroups;

@@ -152,7 +152,7 @@ public class ListInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The total number of instances.</p>
+             * <p>The total number of instance records.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -294,7 +294,7 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</p>
+             * <p>The node specifications. You can view the specification information in <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>elasticsearch.sn2ne.large</p>
@@ -451,8 +451,10 @@ public class ListInstanceResponseBody extends TeaModel {
             /**
              * <p>Indicates whether cloud disk encryption is enabled for the node. Valid values:</p>
              * <ul>
-             * <li>true: Enabled.</li>
-             * <li>false: Disabled.</li>
+             * <li><p>true: Enabled.</p>
+             * </li>
+             * <li><p>false: Disabled.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -466,9 +468,12 @@ public class ListInstanceResponseBody extends TeaModel {
             /**
              * <p>The storage type of the node. Valid values:</p>
              * <ul>
-             * <li>cloud_ssd: Standard SSD.</li>
-             * <li>cloud_essd: ESSD.</li>
-             * <li>cloud_efficiency: Ultra disk.</li>
+             * <li><p>cloud_ssd: Standard SSD.</p>
+             * </li>
+             * <li><p>cloud_essd: ESSD.</p>
+             * </li>
+             * <li><p>cloud_efficiency: Ultra disk.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -480,7 +485,7 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</p>
+             * <p>The node specifications. You can view the specification information in <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>elasticsearch.sn2ne.large</p>
@@ -633,7 +638,7 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</p>
+             * <p>The node specifications. You can view the specification information in <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>elasticsearch.n4.small</p>
@@ -786,7 +791,7 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</p>
+             * <p>The node specifications. You can view the specification information in <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>elasticsearch.sn2ne.large</p>
@@ -899,13 +904,7 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network type. Valid values:</p>
-             * <ul>
-             * <li>PRIVATE_ES: Elasticsearch private network.</li>
-             * <li>PUBLIC_KIBANA: Kibana public network.</li>
-             * <li>PUBLIC_ES: Elasticsearch public network.</li>
-             * <li>PRIVATE_KIBANA: Kibana private network.</li>
-             * </ul>
+             * <p>The network type. PRIVATE_ES: Elasticsearch internal network. PUBLIC_KIBANA: Kibana Internet. PUBLIC_ES: Elasticsearch Internet. PRIVATE_KIBANA: Kibana internal network.</p>
              * 
              * <strong>example:</strong>
              * <p>PUBLIC_KIBANA</p>
@@ -1014,7 +1013,7 @@ public class ListInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The network type. Only virtual private clouds (VPCs) are supported.</p>
+             * <p>The network type. Only VPC is supported.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc</p>
@@ -1025,7 +1024,7 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC ID.</p>
+             * <p>The ID of the virtual private cloud (VPC).</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-abc</p>
@@ -1036,7 +1035,7 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The zone where the instance resides.</p>
+             * <p>The zone where the instance is deployed.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou-e</p>
@@ -1047,7 +1046,7 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch ID.</p>
+             * <p>The ID of the vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-def</p>
@@ -1058,7 +1057,7 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public and private network whitelist group settings for the cluster.</p>
+             * <p>The whitelist group settings for the public and internal networks of the cluster.</p>
              */
             public Builder whiteIpGroupList(java.util.List<WhiteIpGroupList> whiteIpGroupList) {
                 this.whiteIpGroupList = whiteIpGroupList;
@@ -1216,10 +1215,10 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The storage preference. Default value: high_availability. Valid values:</p>
+             * <p>The storage preference settings. Default value: high_availability. Valid values:</p>
              * <ul>
              * <li>high_availability: High availability.</li>
-             * <li>high_cost_performance: High cost-effectiveness.</li>
+             * <li>high_cost_performance: High cost performance.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1233,8 +1232,10 @@ public class ListInstanceResponseBody extends TeaModel {
             /**
              * <p>The storage type of the node. Valid values:</p>
              * <ul>
-             * <li>cloud_ssd: Standard SSD.</li>
-             * <li>cloud_efficiency: Ultra disk.</li>
+             * <li><p>cloud_ssd: Standard SSD.</p>
+             * </li>
+             * <li><p>cloud_efficiency: Ultra disk.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1246,7 +1247,7 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The performance level (PL) of the ESSD cloud disk. This parameter is required when diskType is set to cloud_essd, and does not apply to a standard SSD. Valid values: PL1, PL2, and PL3.</p>
+             * <p>The performance level (PL) of the ESSD. This parameter is required when diskType is set to cloud_essd. Valid values: PL1, PL2, and PL3.</p>
              * 
              * <strong>example:</strong>
              * <p>PL1</p>
@@ -1257,7 +1258,7 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</p>
+             * <p>The node specifications. You can view the specification information in <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>elasticsearch.n4.small</p>
@@ -1419,11 +1420,7 @@ public class ListInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The status of the zone. Valid values:</p>
-             * <ul>
-             * <li>NORMAL: Normal.</li>
-             * <li>ISOLATION: Isolated.</li>
-             * </ul>
+             * <p>The zone status. Valid values: NORMAL: Normal. ISOLATION: Isolated.</p>
              * 
              * <strong>example:</strong>
              * <p>NORMAL</p>
@@ -1560,6 +1557,9 @@ public class ListInstanceResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("vpcInstanceId")
         private String vpcInstanceId;
 
+        @com.aliyun.core.annotation.NameInMap("warmNodeConfiguration")
+        private WarmNodeConfiguration warmNodeConfiguration;
+
         @com.aliyun.core.annotation.NameInMap("zoneCount")
         private Integer zoneCount;
 
@@ -1601,6 +1601,7 @@ public class ListInstanceResponseBody extends TeaModel {
             this.tags = builder.tags;
             this.updatedAt = builder.updatedAt;
             this.vpcInstanceId = builder.vpcInstanceId;
+            this.warmNodeConfiguration = builder.warmNodeConfiguration;
             this.zoneCount = builder.zoneCount;
             this.zoneInfos = builder.zoneInfos;
         }
@@ -1852,6 +1853,13 @@ public class ListInstanceResponseBody extends TeaModel {
         }
 
         /**
+         * @return warmNodeConfiguration
+         */
+        public WarmNodeConfiguration getWarmNodeConfiguration() {
+            return this.warmNodeConfiguration;
+        }
+
+        /**
          * @return zoneCount
          */
         public Integer getZoneCount() {
@@ -1900,6 +1908,7 @@ public class ListInstanceResponseBody extends TeaModel {
             private java.util.List<Tags> tags; 
             private String updatedAt; 
             private String vpcInstanceId; 
+            private WarmNodeConfiguration warmNodeConfiguration; 
             private Integer zoneCount; 
             private java.util.List<ZoneInfos> zoneInfos; 
 
@@ -1941,6 +1950,7 @@ public class ListInstanceResponseBody extends TeaModel {
                 this.tags = model.tags;
                 this.updatedAt = model.updatedAt;
                 this.vpcInstanceId = model.vpcInstanceId;
+                this.warmNodeConfiguration = model.warmNodeConfiguration;
                 this.zoneCount = model.zoneCount;
                 this.zoneInfos = model.zoneInfos;
             } 
@@ -1948,8 +1958,10 @@ public class ListInstanceResponseBody extends TeaModel {
             /**
              * <p>Indicates whether dedicated master nodes are included. Valid values:</p>
              * <ul>
-             * <li>true: Included.</li>
-             * <li>false: Not included.</li>
+             * <li><p>true: Included.</p>
+             * </li>
+             * <li><p>false: Not included.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1964,7 +1976,7 @@ public class ListInstanceResponseBody extends TeaModel {
              * <p>The deployment mode and architecture type. Valid values:</p>
              * <ul>
              * <li>exclusive: Basic management and control.</li>
-             * <li>public: Cloud-native management and control.</li>
+             * <li>public: Cloud-native new management and control.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1976,7 +1988,7 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The client node configuration.</p>
+             * <p>The configuration of the client node.</p>
              */
             public Builder clientNodeConfiguration(ClientNodeConfiguration clientNodeConfiguration) {
                 this.clientNodeConfiguration = clientNodeConfiguration;
@@ -1997,8 +2009,10 @@ public class ListInstanceResponseBody extends TeaModel {
             /**
              * <p><strong>[Deprecated]</strong> Indicates whether dedicated master nodes are included. Valid values:</p>
              * <ul>
-             * <li>true: Included.</li>
-             * <li>false: Not included.</li>
+             * <li><p>true: Included.</p>
+             * </li>
+             * <li><p>false: Not included.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2032,7 +2046,7 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The elastic data node configuration.</p>
+             * <p>The configuration of elastic data nodes.</p>
              */
             public Builder elasticDataNodeConfiguration(ElasticDataNodeConfiguration elasticDataNodeConfiguration) {
                 this.elasticDataNodeConfiguration = elasticDataNodeConfiguration;
@@ -2070,7 +2084,7 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The index node information. This is supported only by AI engine instances.</p>
+             * <p>The index node configuration. This is supported only by AI engine instances.</p>
              */
             public Builder indexNodeConfiguration(IndexNodeConfiguration indexNodeConfiguration) {
                 this.indexNodeConfiguration = indexNodeConfiguration;
@@ -2100,7 +2114,7 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Kibana node configuration.</p>
+             * <p>The configuration of the Kibana node.</p>
              */
             public Builder kibanaConfiguration(KibanaConfiguration kibanaConfiguration) {
                 this.kibanaConfiguration = kibanaConfiguration;
@@ -2108,7 +2122,7 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public network access whitelist for the Kibana node of the cluster.</p>
+             * <p>The public network access whitelist for Kibana nodes in the cluster.</p>
              */
             public Builder kibanaIPWhitelist(java.util.List<String> kibanaIPWhitelist) {
                 this.kibanaIPWhitelist = kibanaIPWhitelist;
@@ -2116,7 +2130,7 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The private network access whitelist for the Kibana node of the cluster.</p>
+             * <p>The private network access whitelist for Kibana nodes in the cluster.</p>
              */
             public Builder kibanaPrivateIPWhitelist(java.util.List<String> kibanaPrivateIPWhitelist) {
                 this.kibanaPrivateIPWhitelist = kibanaPrivateIPWhitelist;
@@ -2124,7 +2138,7 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The master node configuration.</p>
+             * <p>The configuration of the master node.</p>
              */
             public Builder masterConfiguration(MasterConfiguration masterConfiguration) {
                 this.masterConfiguration = masterConfiguration;
@@ -2151,7 +2165,7 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data node configurations.</p>
+             * <p>The configuration of data nodes.</p>
              */
             public Builder nodeSpec(NodeSpec nodeSpec) {
                 this.nodeSpec = nodeSpec;
@@ -2161,8 +2175,10 @@ public class ListInstanceResponseBody extends TeaModel {
             /**
              * <p>The billing method of the instance. Valid values:</p>
              * <ul>
-             * <li><strong>prepaid</strong>: Subscription.</li>
-             * <li><strong>postpaid</strong>: Pay-as-you-go.</li>
+             * <li><p><strong>prepaid</strong>: Subscription.</p>
+             * </li>
+             * <li><p><strong>postpaid</strong>: Pay-as-you-go.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2188,11 +2204,14 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the pay-as-you-go service attached to a subscription instance. Valid values:</p>
+             * <p>The status of the pay-as-you-go service added to a subscription instance. Valid values:</p>
              * <ul>
-             * <li><strong>active</strong>: Normal.</li>
-             * <li><strong>closed</strong>: Disabled.</li>
-             * <li><strong>indebt</strong>: Frozen due to overdue payments.</li>
+             * <li><p><strong>active</strong>: Normal.</p>
+             * </li>
+             * <li><p><strong>closed</strong>: Disabled.</p>
+             * </li>
+             * <li><p><strong>indebt</strong>: Frozen due to overdue payments.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2223,7 +2242,7 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public access whitelist for the Elasticsearch cluster.</p>
+             * <p>The public network access whitelist for the Elasticsearch cluster.</p>
              */
             public Builder publicIpWhitelist(java.util.List<String> publicIpWhitelist) {
                 this.publicIpWhitelist = publicIpWhitelist;
@@ -2231,7 +2250,7 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource group ID.</p>
+             * <p>The ID of the resource group.</p>
              * 
              * <strong>example:</strong>
              * <p>rg-aekzvowej3i****</p>
@@ -2263,11 +2282,16 @@ public class ListInstanceResponseBody extends TeaModel {
             /**
              * <p>The status of the instance. Valid values:</p>
              * <ul>
-             * <li>active: Normal.</li>
-             * <li>activating: Activating.</li>
-             * <li>inactive: Frozen.</li>
-             * <li>invalid: Invalid. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing from the response.</li>
-             * <li>unknown: Unknown. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing from the response.</li>
+             * <li><p>active: Normal.</p>
+             * </li>
+             * <li><p>activating: Activating.</p>
+             * </li>
+             * <li><p>inactive: Frozen.</p>
+             * </li>
+             * <li><p>invalid: Invalid. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing from the response.</p>
+             * </li>
+             * <li><p>unknown: Unknown. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing from the response.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2279,7 +2303,7 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance tags.</p>
+             * <p>The instance labels.</p>
              */
             public Builder tags(java.util.List<Tags> tags) {
                 this.tags = tags;
@@ -2298,13 +2322,21 @@ public class ListInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC ID.</p>
+             * <p>The ID of the virtual private cloud (VPC).</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-bp1uag5jj38c****</p>
              */
             public Builder vpcInstanceId(String vpcInstanceId) {
                 this.vpcInstanceId = vpcInstanceId;
+                return this;
+            }
+
+            /**
+             * warmNodeConfiguration.
+             */
+            public Builder warmNodeConfiguration(WarmNodeConfiguration warmNodeConfiguration) {
+                this.warmNodeConfiguration = warmNodeConfiguration;
                 return this;
             }
 

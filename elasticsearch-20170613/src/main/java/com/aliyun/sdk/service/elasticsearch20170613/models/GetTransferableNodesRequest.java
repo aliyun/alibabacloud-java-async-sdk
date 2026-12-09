@@ -116,7 +116,7 @@ public class GetTransferableNodesRequest extends Request {
         }
 
         /**
-         * <p>The type of nodes for data migration. <strong>WORKER</strong> indicates hot nodes. <strong>WORKER_WARM</strong> indicates warm nodes.</p>
+         * <p>The type of node for data migration. <strong>WORKER</strong> indicates a hot node, and <strong>WORKER_WARM</strong> indicates a warm node.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

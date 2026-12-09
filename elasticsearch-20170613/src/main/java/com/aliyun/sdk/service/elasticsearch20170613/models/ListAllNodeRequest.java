@@ -87,11 +87,11 @@ public class ListAllNodeRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to return monitoring information for nodes. Valid values:</p>
+         * <p>Specifies whether to return the monitoring information of the nodes. Valid values:</p>
          * <ul>
-         * <li><p>true (default): Returns monitoring information.</p>
+         * <li><p>true: Returns the monitoring information. This is the default value.</p>
          * </li>
-         * <li><p>false: Does not return monitoring information.</p>
+         * <li><p>false: Does not return the monitoring information.</p>
          * </li>
          * </ul>
          * 

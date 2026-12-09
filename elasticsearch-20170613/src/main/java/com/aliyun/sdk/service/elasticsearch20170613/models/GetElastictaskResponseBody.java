@@ -224,7 +224,7 @@ public class GetElastictaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Cause. Currently, only <strong>crontab</strong> is supported, which indicates scheduled triggering.</p>
+             * <p>The trigger type. Currently, only <strong>crontab</strong> is supported, which indicates scheduled triggering.</p>
              * 
              * <strong>example:</strong>
              * <p>crontab</p>
@@ -374,7 +374,7 @@ public class GetElastictaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Cause. Currently, only crontab is supported, which indicates scheduled triggering.</p>
+             * <p>The trigger type. Currently, only crontab is supported, which indicates scheduled triggering.</p>
              * 
              * <strong>example:</strong>
              * <p>crontab</p>

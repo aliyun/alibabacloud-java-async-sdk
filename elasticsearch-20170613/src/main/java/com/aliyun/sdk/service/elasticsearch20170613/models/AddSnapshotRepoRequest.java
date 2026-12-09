@@ -74,7 +74,7 @@ public class AddSnapshotRepoRequest extends Request {
         } 
 
         /**
-         * <p>The destination instance ID. This is the instance ID for which you need to configure the cross-cluster OSS repository Settings.</p>
+         * <p>The destination instance ID. This is the instance ID for which you need to configure the cross-cluster OSS repository settings.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

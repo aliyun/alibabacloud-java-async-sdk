@@ -78,7 +78,7 @@ public class ListStatsEventRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned result.</p>
+         * <p>The returned results.</p>
          */
         public Builder result(Result result) {
             this.result = result;
@@ -273,7 +273,7 @@ public class ListStatsEventRecordsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The returned result.</p>
+             * <p>The returned results.</p>
              */
             public Builder result(java.util.List<ResultResult> result) {
                 this.result = result;

@@ -73,7 +73,7 @@ public class GrayPublishRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the Elasticsearch instance. This parameter is required.</p>
+         * <p>The ID of the Elasticsearch instance.</p>
          * 
          * <strong>example:</strong>
          * <p>es-cn-0pp1jxvcl000z****</p>

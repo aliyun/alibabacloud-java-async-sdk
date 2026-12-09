@@ -157,11 +157,11 @@ public class ListInstanceIndicesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to retrieve all indices. Valid values:</p>
+         * <p>Specifies whether to retrieve all indexes. Valid values:</p>
          * <ul>
-         * <li><p>true: returns a list of indices including system indices.</p>
+         * <li><p>true: Returns the list of indexes, including system indexes.</p>
          * </li>
-         * <li><p>false: returns a list of indices excluding system indices. Default value: false.</p>
+         * <li><p>false: Returns the list of indexes, excluding system indexes. This is the default value.</p>
          * </li>
          * </ul>
          * 
@@ -175,11 +175,11 @@ public class ListInstanceIndicesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to view only managed indices. Valid values:</p>
+         * <p>Specifies whether to view only managed indexes. Valid values:</p>
          * <ul>
-         * <li><p>true: views only managed indices.</p>
+         * <li><p>true: Views only managed indexes.</p>
          * </li>
-         * <li><p>false: views all indices. Default value: false.</p>
+         * <li><p>false: Views all indexes. This is the default value.</p>
          * </li>
          * </ul>
          * 
@@ -193,11 +193,11 @@ public class ListInstanceIndicesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to view only OpenStore cold-phase indices. Valid values:</p>
+         * <p>Specifies whether to view only OpenStore cold-phase indexes. Valid values:</p>
          * <ul>
-         * <li><p>true: views only OpenStore cold-phase indices.</p>
+         * <li><p>true: Views only OpenStore cold-phase indexes.</p>
          * </li>
-         * <li><p>false: views all indices. Default value: false.</p>
+         * <li><p>false: Views all indexes. This is the default value.</p>
          * </li>
          * </ul>
          * 
@@ -211,7 +211,7 @@ public class ListInstanceIndicesRequest extends Request {
         }
 
         /**
-         * <p>The index name. Fuzzy match is supported.</p>
+         * <p>The name of the index. Fuzzy matching is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>log-0001</p>
@@ -223,7 +223,7 @@ public class ListInstanceIndicesRequest extends Request {
         }
 
         /**
-         * <p>The page number. Minimum value: 1. Default value: 1.</p>
+         * <p>The page number. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -235,7 +235,7 @@ public class ListInstanceIndicesRequest extends Request {
         }
 
         /**
-         * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.</p>
+         * <p>The number of entries to return on each page in a paging query. Maximum value: 100. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>15</p>

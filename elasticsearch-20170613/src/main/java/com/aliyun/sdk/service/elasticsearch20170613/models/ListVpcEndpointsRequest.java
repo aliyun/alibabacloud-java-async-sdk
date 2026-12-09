@@ -101,8 +101,7 @@ public class ListVpcEndpointsRequest extends Request {
         }
 
         /**
-         * <p>The page number.</p>
-         * <p>Starting value: 1. Default value: 1.</p>
+         * <p>The page number. Starting value: 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -114,7 +113,7 @@ public class ListVpcEndpointsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page. Default value: 20.</p>
+         * <p>The number of entries to return per page. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

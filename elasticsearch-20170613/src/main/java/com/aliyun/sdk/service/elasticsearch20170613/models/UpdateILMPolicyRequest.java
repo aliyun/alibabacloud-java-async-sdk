@@ -116,7 +116,7 @@ public class UpdateILMPolicyRequest extends Request {
         }
 
         /**
-         * <p>The Policy Name of the index lifecycle epoch.</p>
+         * <p>The name of the index lifecycle policy.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -142,6 +142,9 @@ public class UpdateILMPolicyRequest extends Request {
 
         /**
          * <p>The name and phase configurations of the index lifecycle policy to be updated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;name&quot;:&quot;my-policy&quot;,&quot;phases&quot;:{&quot;delete&quot;:{&quot;minAge&quot;:&quot;30d&quot;,&quot;actions&quot;:{&quot;delete&quot;:{}}}}}</p>
          */
         public Builder body(String body) {
             this.putBodyParameter("body", body);

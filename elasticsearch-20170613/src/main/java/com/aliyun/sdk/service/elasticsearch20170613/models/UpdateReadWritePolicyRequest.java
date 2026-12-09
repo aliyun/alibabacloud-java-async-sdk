@@ -113,7 +113,7 @@ public class UpdateReadWritePolicyRequest extends Request {
         }
 
         /**
-         * <p>The write high-availability configuration to be updated, represented as a JSON string.</p>
+         * <p>The write high availability configuration to be updated, represented as a JSON string.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;writeHa&quot;:true,&quot;autoGeneratePk&quot;:true}</p>

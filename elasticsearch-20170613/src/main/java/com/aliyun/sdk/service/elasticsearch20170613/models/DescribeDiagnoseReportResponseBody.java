@@ -463,6 +463,9 @@ public class DescribeDiagnoseReportResponseBody extends TeaModel {
 
             /**
              * <p>The diagnostic details. This parameter is empty if details are not required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;result&quot;:&quot;Everything is normal&quot;,&quot;name&quot;:&quot;Cluster health&quot;,&quot;suggest&quot;:&quot;&quot;,&quot;type&quot;:&quot;TEXT&quot;,&quot;desc&quot;:&quot;Check the cluster health status.&quot;,&quot;score&quot;:100,&quot;state&quot;:&quot;GREEN&quot;}</p>
              */
             public Builder detail(java.util.Map<String, ?> detail) {
                 this.detail = detail;
@@ -506,7 +509,7 @@ public class DescribeDiagnoseReportResponseBody extends TeaModel {
              * <p>The handling suggestion.</p>
              * 
              * <strong>example:</strong>
-             * <p>Pay attention to GC</p>
+             * <p>Monitor GC</p>
              */
             public Builder suggest(String suggest) {
                 this.suggest = suggest;
@@ -683,7 +686,7 @@ public class DescribeDiagnoseReportResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The diagnosis mode. Valid values: RULE and AGENT.</p>
+             * <p>The diagnostic mode. Valid values: RULE and AGENT.</p>
              * 
              * <strong>example:</strong>
              * <p>RULE</p>
@@ -705,7 +708,7 @@ public class DescribeDiagnoseReportResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID.</p>
+             * <p>The instance ID of the diagnosed instance.</p>
              * 
              * <strong>example:</strong>
              * <p>es-cn-abc</p>
@@ -735,7 +738,7 @@ public class DescribeDiagnoseReportResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The diagnosis status. Valid values: SUCCESS, FAILED, and RUNNING.</p>
+             * <p>The diagnostic status. Valid values: SUCCESS, FAILED, and RUNNING.</p>
              * 
              * <strong>example:</strong>
              * <p>SUCCESS</p>
@@ -746,7 +749,7 @@ public class DescribeDiagnoseReportResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trigger method of the health diagnosis. Valid values: SYSTEM (automatically triggered by the system), INNER (internally triggered), and USER (manually triggered by the user).</p>
+             * <p>The trigger method for health diagnostics. Valid values: SYSTEM (automatically triggered by the system), INNER (internally triggered), and USER (manually triggered by the user).</p>
              * 
              * <strong>example:</strong>
              * <p>SYSTEM</p>

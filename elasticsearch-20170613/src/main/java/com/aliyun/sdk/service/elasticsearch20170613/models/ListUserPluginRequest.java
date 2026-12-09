@@ -113,7 +113,7 @@ public class ListUserPluginRequest extends Request {
         }
 
         /**
-         * <p>The plug-in name.</p>
+         * <p>The plugin name.</p>
          * 
          * <strong>example:</strong>
          * <p>my-plugin</p>
@@ -125,7 +125,7 @@ public class ListUserPluginRequest extends Request {
         }
 
         /**
-         * <p>The page number of the plug-in list.</p>
+         * <p>The page number of the plugin list.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -137,7 +137,7 @@ public class ListUserPluginRequest extends Request {
         }
 
         /**
-         * <p>The number of records per page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>

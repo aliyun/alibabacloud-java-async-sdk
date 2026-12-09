@@ -160,7 +160,7 @@ public class DescribeIndexTemplateResponseBody extends TeaModel {
              * <p>The aliases.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;mydata\&quot;:{}}</p>
+             * <p>{&quot;mydata&quot;:{}}</p>
              */
             public Builder aliases(String aliases) {
                 this.aliases = aliases;
@@ -171,7 +171,7 @@ public class DescribeIndexTemplateResponseBody extends TeaModel {
              * <p>The mappings.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;properties\&quot;:{\&quot;created_at\&quot;:{\&quot;format\&quot;:\&quot;EEE MMM dd HH:mm:ss Z yyyy\&quot;,\&quot;type\&quot;:\&quot;date\&quot;},\&quot;host_name\&quot;:{\&quot;type\&quot;:\&quot;keyword\&quot;}}}</p>
+             * <p>{&quot;properties&quot;:{&quot;created_at&quot;:{&quot;format&quot;:&quot;EEE MMM dd HH:mm:ss Z yyyy&quot;,&quot;type&quot;:&quot;date&quot;},&quot;host_name&quot;:{&quot;type&quot;:&quot;keyword&quot;}}}</p>
              */
             public Builder mappings(String mappings) {
                 this.mappings = mappings;
@@ -182,7 +182,7 @@ public class DescribeIndexTemplateResponseBody extends TeaModel {
              * <p>The settings.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;index.refresh_interval\&quot;:\&quot;1s\&quot;}</p>
+             * <p>{&quot;index.refresh_interval&quot;:&quot;1s&quot;}</p>
              */
             public Builder settings(String settings) {
                 this.settings = settings;
@@ -305,7 +305,7 @@ public class DescribeIndexTemplateResponseBody extends TeaModel {
              * <ul>
              * <li><p>true: Enabled.</p>
              * </li>
-             * <li><p>false: Not enabled.</p>
+             * <li><p>false: Disabled.</p>
              * </li>
              * </ul>
              * <p>Default value: false.</p>
@@ -319,7 +319,7 @@ public class DescribeIndexTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The life epoch Policy Name.</p>
+             * <p>The epoch policy name.</p>
              * 
              * <strong>example:</strong>
              * <p>cube_default_ilm_policy</p>

@@ -141,7 +141,7 @@ public class UpdateComponentIndexRequest extends Request {
         }
 
         /**
-         * <p>The composite template information.</p>
+         * <p>The composable template information.</p>
          */
         public Builder template(Template template) {
             this.putBodyParameter("template", template);

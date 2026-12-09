@@ -113,7 +113,7 @@ public class ListKibanaPluginsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page Settings for paging in a paged query.</p>
+         * <p>The number of entries per page settings for paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

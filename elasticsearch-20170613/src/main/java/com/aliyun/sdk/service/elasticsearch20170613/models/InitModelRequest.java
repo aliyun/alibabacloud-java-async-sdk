@@ -147,7 +147,7 @@ public class InitModelRequest extends Request {
         }
 
         /**
-         * <p>The API key for the AI Search Open Platform.</p>
+         * <p>The API key for the AI search open platform.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -160,7 +160,7 @@ public class InitModelRequest extends Request {
         }
 
         /**
-         * <p>The service registration address for the AI Search Open Platform.</p>
+         * <p>The service registration address of the AI search open platform.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -287,7 +287,7 @@ public class InitModelRequest extends Request {
             }
 
             /**
-             * <p>The service ID for the Search Open Platform.</p>
+             * <p>The service ID of the search open platform.</p>
              * 
              * <strong>example:</strong>
              * <p>ops-text-embedding-**</p>

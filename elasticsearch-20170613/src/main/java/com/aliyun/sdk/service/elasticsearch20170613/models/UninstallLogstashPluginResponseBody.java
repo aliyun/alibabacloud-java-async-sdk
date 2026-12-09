@@ -80,7 +80,10 @@ public class UninstallLogstashPluginResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response headers returned by this call.</p>
+         * <p>The response headers for this call.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         public Builder headers(java.util.Map<String, ?> headers) {
             this.headers = headers;
@@ -99,7 +102,7 @@ public class UninstallLogstashPluginResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The names of the Logstash plugins uninstalled by this request.</p>
+         * <p>The list of names of the Logstash plugins uninstalled in this request.</p>
          */
         public Builder result(java.util.List<String> result) {
             this.result = result;

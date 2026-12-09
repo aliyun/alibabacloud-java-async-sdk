@@ -88,7 +88,7 @@ public class DeleteILMPolicyRequest extends Request {
         }
 
         /**
-         * <p>The index life epoch policy Policy Name.</p>
+         * <p>The name of the index lifecycle policy.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

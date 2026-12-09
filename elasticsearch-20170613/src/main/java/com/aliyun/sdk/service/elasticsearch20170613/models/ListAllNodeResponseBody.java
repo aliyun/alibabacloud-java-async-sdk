@@ -78,7 +78,7 @@ public class ListAllNodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned results.</p>
+         * <p>The returned result.</p>
          */
         public Builder result(java.util.List<Result> result) {
             this.result = result;
@@ -122,6 +122,9 @@ public class ListAllNodeResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("port")
         private Integer port;
 
+        @com.aliyun.core.annotation.NameInMap("spreadState")
+        private String spreadState;
+
         @com.aliyun.core.annotation.NameInMap("zoneId")
         private String zoneId;
 
@@ -134,6 +137,7 @@ public class ListAllNodeResponseBody extends TeaModel {
             this.loadOneM = builder.loadOneM;
             this.nodeType = builder.nodeType;
             this.port = builder.port;
+            this.spreadState = builder.spreadState;
             this.zoneId = builder.zoneId;
         }
 
@@ -202,6 +206,13 @@ public class ListAllNodeResponseBody extends TeaModel {
         }
 
         /**
+         * @return spreadState
+         */
+        public String getSpreadState() {
+            return this.spreadState;
+        }
+
+        /**
          * @return zoneId
          */
         public String getZoneId() {
@@ -217,6 +228,7 @@ public class ListAllNodeResponseBody extends TeaModel {
             private String loadOneM; 
             private String nodeType; 
             private Integer port; 
+            private String spreadState; 
             private String zoneId; 
 
             private Builder() {
@@ -231,13 +243,14 @@ public class ListAllNodeResponseBody extends TeaModel {
                 this.loadOneM = model.loadOneM;
                 this.nodeType = model.nodeType;
                 this.port = model.port;
+                this.spreadState = model.spreadState;
                 this.zoneId = model.zoneId;
             } 
 
             /**
              * <p>The CPU usage.</p>
              * <blockquote>
-             * <p>When <strong>extended</strong> is set to <strong>true</strong> and the monitoring information of the node is being synchronized, the parameter value returns null. In this case, wait 10 seconds and resend the request to obtain the value.</p>
+             * <p>If <strong>extended</strong> is set to <strong>true</strong> and the monitoring information of the node is being synchronized, this parameter returns null. In this case, wait for 10 seconds and resend the request to obtain the value.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -293,7 +306,7 @@ public class ListAllNodeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The one-minute load average.</p>
+             * <p>The 1-minute load.</p>
              * 
              * <strong>example:</strong>
              * <p>0.12</p>
@@ -333,7 +346,18 @@ public class ListAllNodeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The zone where the node resides.</p>
+             * <p>The node spread state. Valid values: spread (the node is spread), notSpread (the node is not spread), and notInvolved (spreading is not supported). This parameter is not returned when no data is available. The absence of this parameter does not indicate that spreading is not supported.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>spread</p>
+             */
+            public Builder spreadState(String spreadState) {
+                this.spreadState = spreadState;
+                return this;
+            }
+
+            /**
+             * <p>The zone where the node is located.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou-i</p>

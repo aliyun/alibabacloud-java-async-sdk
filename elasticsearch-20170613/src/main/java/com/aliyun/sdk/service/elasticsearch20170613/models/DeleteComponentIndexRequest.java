@@ -88,7 +88,7 @@ public class DeleteComponentIndexRequest extends Request {
         }
 
         /**
-         * <p>The name of the composite template.</p>
+         * <p>The name of the composable template.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -144,7 +144,7 @@ public class InvokeEsRequestRequest extends Request {
         }
 
         /**
-         * <p>The request body passed through to ES. Set this parameter based on the requirements of the target ES API. This parameter is not required for calls such as GET that do not have a request body.</p>
+         * <p>The request body passed through to Elasticsearch. Specify this parameter based on the requirements of the destination Elasticsearch API operation. This parameter is not required for API operations that do not have a request body, such as GET.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;query&quot;:{&quot;match_all&quot;:{}}}</p>
@@ -168,7 +168,7 @@ public class InvokeEsRequestRequest extends Request {
         }
 
         /**
-         * <p>The HTTP method used to access ES. Default value: GET.</p>
+         * <p>The HTTP method used to access Elasticsearch. Default value: GET.</p>
          * 
          * <strong>example:</strong>
          * <p>GET</p>
@@ -180,7 +180,7 @@ public class InvokeEsRequestRequest extends Request {
         }
 
         /**
-         * <p>The ES path to access. This parameter is required. The leading / can be omitted.</p>
+         * <p>The Elasticsearch path to access. This parameter is required. The leading slash (/) can be omitted.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -193,7 +193,7 @@ public class InvokeEsRequestRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to use the Alibaba Cloud ES system credential. Default value: false.</p>
+         * <p>Specifies whether to use the Alibaba Cloud Elasticsearch system credential. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

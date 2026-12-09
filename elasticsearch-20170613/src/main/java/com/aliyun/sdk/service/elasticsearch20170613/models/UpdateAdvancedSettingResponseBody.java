@@ -78,7 +78,7 @@ public class UpdateAdvancedSettingResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The return result. Valid values:</p>
+         * <p>The returned result. Valid values:</p>
          * <ul>
          * <li>true: The garbage collector configuration is updated.</li>
          * <li>false: The garbage collector configuration fails to be updated.</li>

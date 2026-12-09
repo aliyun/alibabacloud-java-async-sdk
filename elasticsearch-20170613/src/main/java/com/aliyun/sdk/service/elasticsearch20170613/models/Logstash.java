@@ -289,6 +289,9 @@ public class Logstash extends TeaModel {
 
         /**
          * <p>The instance configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;slowlog.threshold.warn&quot;:&quot;2s&quot;,&quot;slowlog.threshold.info&quot;:&quot;1s&quot;,&quot;slowlog.threshold.debug&quot;:&quot;500ms&quot;,&quot;slowlog.threshold.trace&quot;:&quot;100ms&quot;}</p>
          */
         public Builder config(java.util.Map<String, String> config) {
             this.config = config;
@@ -307,7 +310,7 @@ public class Logstash extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to enable data nodes. This parameter must be set to true.</p>
+         * <p>Specifies whether the data node is enabled. This parameter must be set to true.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

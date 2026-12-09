@@ -101,7 +101,7 @@ public class InstallUserPluginsRequest extends Request {
         }
 
         /**
-         * <p>The list of custom plugins.</p>
+         * <p>The list of custom plugins to install.</p>
          * 
          * <strong>example:</strong>
          * <p>[
@@ -122,7 +122,7 @@ public class InstallUserPluginsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to forcibly install custom user plugins. Default value: false. Instances with the legacy architecture do not support forced installation.</p>
+         * <p>Specifies whether to forcibly install the user-defined custom plugin. Default value: false. Instances with the legacy architecture do not support forced installation.</p>
          */
         public Builder force(Boolean force) {
             this.putQueryParameter("force", force);

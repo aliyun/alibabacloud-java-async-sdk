@@ -114,6 +114,9 @@ public class CreateILMPolicyRequest extends Request {
 
         /**
          * <p>The name and phase configurations of the index lifecycle policy to be created.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;name&quot;:&quot;my-policy&quot;,&quot;phases&quot;:{&quot;delete&quot;:{&quot;minAge&quot;:&quot;30d&quot;,&quot;actions&quot;:{&quot;delete&quot;:{}}}}}</p>
          */
         public Builder body(String body) {
             this.putBodyParameter("body", body);
