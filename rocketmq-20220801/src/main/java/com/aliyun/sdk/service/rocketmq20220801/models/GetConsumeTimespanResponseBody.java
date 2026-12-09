@@ -156,7 +156,7 @@ public class GetConsumeTimespanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data returned.</p>
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -167,7 +167,7 @@ public class GetConsumeTimespanResponseBody extends TeaModel {
          * <p>The dynamic error code.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>InstanceId</p>
          */
         public Builder dynamicCode(String dynamicCode) {
             this.dynamicCode = dynamicCode;
@@ -178,7 +178,7 @@ public class GetConsumeTimespanResponseBody extends TeaModel {
          * <p>The dynamic error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>Sample error: The request parameters are invalid</p>
          */
         public Builder dynamicMessage(String dynamicMessage) {
             this.dynamicMessage = dynamicMessage;
@@ -208,7 +208,7 @@ public class GetConsumeTimespanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique ID of the request. Use this ID to troubleshoot issues.</p>
+         * <p>The request ID. Each request ID is unique and can be used for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>C115601B-8736-5BBF-AC99-7FEAE1245A80</p>
@@ -340,7 +340,7 @@ public class GetConsumeTimespanResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The last time the consumer group consumed a message from this topic.</p>
+             * <p>The latest time when the current group consumed messages from the topic.</p>
              * 
              * <strong>example:</strong>
              * <p>1570761026400</p>
@@ -362,7 +362,7 @@ public class GetConsumeTimespanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the instance.</p>
+             * <p>The instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>rmq-cn-7e22ody****</p>
@@ -373,7 +373,7 @@ public class GetConsumeTimespanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The production time of the latest message in the topic.</p>
+             * <p>The production time of the latest message currently stored in the topic.</p>
              * 
              * <strong>example:</strong>
              * <p>1570761026833</p>
@@ -384,7 +384,7 @@ public class GetConsumeTimespanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The production time of the earliest message in the topic.</p>
+             * <p>The production time of the earliest message currently stored in the topic.</p>
              * 
              * <strong>example:</strong>
              * <p>1570761026222</p>
@@ -395,7 +395,7 @@ public class GetConsumeTimespanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The topic to which the consumer group subscribes.</p>
+             * <p>The topic to which the specified consumer group subscribes.</p>
              * 
              * <strong>example:</strong>
              * <p>topic_test</p>

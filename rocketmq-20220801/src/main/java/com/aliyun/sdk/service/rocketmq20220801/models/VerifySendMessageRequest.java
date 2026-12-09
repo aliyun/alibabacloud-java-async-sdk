@@ -250,7 +250,7 @@ public class VerifySendMessageRequest extends Request {
          * <p>The business key.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>demo-key</p>
          */
         public Builder messageKey(String messageKey) {
             this.putBodyParameter("messageKey", messageKey);
@@ -262,7 +262,7 @@ public class VerifySendMessageRequest extends Request {
          * <p>The message tag.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>demo-tag</p>
          */
         public Builder messageTag(String messageTag) {
             this.putBodyParameter("messageTag", messageTag);

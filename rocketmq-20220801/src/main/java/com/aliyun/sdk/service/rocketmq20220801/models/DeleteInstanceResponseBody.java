@@ -145,7 +145,7 @@ public class DeleteInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned if the call failed.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>MissingInstanceId</p>
@@ -156,7 +156,7 @@ public class DeleteInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned result.</p>
+         * <p>The response data.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -189,7 +189,7 @@ public class DeleteInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code returned.</p>
+         * <p>The HTTP status code.</p>
          * 
          * <strong>example:</strong>
          * <p>400</p>
@@ -211,7 +211,7 @@ public class DeleteInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+         * <p>The request ID. Each request ID is unique and can be used for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>048242AA-BADA-5F29-B2CD-ED9FA344467F</p>
@@ -222,7 +222,7 @@ public class DeleteInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

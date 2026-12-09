@@ -102,7 +102,7 @@ public class FinishMigrationStageRequest extends Request {
         }
 
         /**
-         * <p>The migration stage type. Valid values: MIGRATE_MESSAGE: message migration.</p>
+         * <p>The migration stage type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

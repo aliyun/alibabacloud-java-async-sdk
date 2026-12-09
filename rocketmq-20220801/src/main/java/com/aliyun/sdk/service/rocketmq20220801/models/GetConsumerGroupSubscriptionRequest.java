@@ -103,7 +103,7 @@ public class GetConsumerGroupSubscriptionRequest extends Request {
         }
 
         /**
-         * <p>The ID of the consumer group whose subscriptions you want to query.</p>
+         * <p>The ID of the consumer group whose subscription relationship you want to query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

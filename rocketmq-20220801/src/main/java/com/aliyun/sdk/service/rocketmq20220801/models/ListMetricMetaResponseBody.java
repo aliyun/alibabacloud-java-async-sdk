@@ -145,7 +145,7 @@ public class ListMetricMetaResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Error code</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>Topic.NotFound</p>
@@ -156,7 +156,7 @@ public class ListMetricMetaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Return result</p>
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -164,10 +164,10 @@ public class ListMetricMetaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Dynamic error code</p>
+         * <p>The dynamic error code.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>InstanceId</p>
          */
         public Builder dynamicCode(String dynamicCode) {
             this.dynamicCode = dynamicCode;
@@ -178,7 +178,7 @@ public class ListMetricMetaResponseBody extends TeaModel {
          * <p>The dynamic error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>instanceId</p>
          */
         public Builder dynamicMessage(String dynamicMessage) {
             this.dynamicMessage = dynamicMessage;
@@ -186,7 +186,7 @@ public class ListMetricMetaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>HTTP status code</p>
+         * <p>The HTTP status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -197,7 +197,7 @@ public class ListMetricMetaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Error message</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>The topic already exists.</p>
@@ -208,7 +208,7 @@ public class ListMetricMetaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>8B459455-4A35-5796-BA9D-98EF1AB9A931</p>
@@ -219,7 +219,7 @@ public class ListMetricMetaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Whether the operation was successful</p>
+         * <p>Indicates whether the request was successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -301,7 +301,7 @@ public class ListMetricMetaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Monitoring item tag</p>
+             * <p>The tag of the monitoring metric.</p>
              * 
              * <strong>example:</strong>
              * <p>Bug</p>
@@ -312,7 +312,7 @@ public class ListMetricMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Monitoring item description</p>
+             * <p>The description of the monitoring metric.</p>
              * 
              * <strong>example:</strong>
              * <p>Using Serverless Devs to deploy the infrastructure of project:get-userinfo-v1-infrastructure-as-template-project</p>
@@ -323,7 +323,7 @@ public class ListMetricMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Monitoring item name</p>
+             * <p>The name of the monitoring metric.</p>
              * 
              * <strong>example:</strong>
              * <p>SendMessageCountPerInstance</p>
@@ -419,7 +419,7 @@ public class ListMetricMetaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Paged data</p>
+             * <p>The paged data.</p>
              */
             public Builder list(java.util.List<List> list) {
                 this.list = list;
@@ -427,7 +427,7 @@ public class ListMetricMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Current page number</p>
+             * <p>The current page number.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -438,7 +438,7 @@ public class ListMetricMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Page size</p>
+             * <p>The number of entries per page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -449,7 +449,7 @@ public class ListMetricMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Total record count</p>
+             * <p>The total number of entries.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

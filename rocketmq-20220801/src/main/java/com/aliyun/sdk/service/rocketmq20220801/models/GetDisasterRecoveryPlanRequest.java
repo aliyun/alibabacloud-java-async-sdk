@@ -60,7 +60,7 @@ public class GetDisasterRecoveryPlanRequest extends Request {
         } 
 
         /**
-         * <p>The backup plan ID.</p>
+         * <p>The ID of the backup plan.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

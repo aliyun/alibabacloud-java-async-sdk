@@ -156,7 +156,7 @@ public class GetTraceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned result.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -208,7 +208,7 @@ public class GetTraceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. Each request has a unique ID that you can use to troubleshoot issues.</p>
+         * <p>The request ID. Each request ID is unique and can be used for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>7779A8FC-1BCD-5A1D-A603-C4A9BD8ADC49</p>
@@ -219,7 +219,7 @@ public class GetTraceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -288,7 +288,7 @@ public class GetTraceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The operation time, in YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The operation time. Format: YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-03-22 12:17:08</p>
@@ -395,7 +395,7 @@ public class GetTraceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The scheduled message status.</p>
+             * <p>The scheduled status.</p>
              * 
              * <strong>example:</strong>
              * <p>SUCCESS</p>
@@ -414,7 +414,7 @@ public class GetTraceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The preset delivery time, in YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The preset delivery time. Format: YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-03-22 12:17:08</p>
@@ -425,7 +425,7 @@ public class GetTraceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The recall result. This field is non-empty when a recall record exists.</p>
+             * <p>The recall result. This field is not empty when a recall record exists.</p>
              * 
              * <strong>example:</strong>
              * <p>RECALL_OK | RECALL_FAIL</p>
@@ -519,7 +519,7 @@ public class GetTraceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the message arrived in the dead-letter queue, in YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The time when the message was sent to the dead-letter queue. Format: YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-03-22 12:17:08</p>
@@ -637,7 +637,7 @@ public class GetTraceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The invisible time, in milliseconds.</p>
+             * <p>The invisibility duration in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -648,7 +648,7 @@ public class GetTraceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operation time, in YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The operation time. Format: YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-03-22 12:17:08</p>
@@ -964,7 +964,7 @@ public class GetTraceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The dead-letter message information.</p>
+             * <p>The dead-letter information.</p>
              */
             public Builder deadLetterInfo(DeadLetterInfo deadLetterInfo) {
                 this.deadLetterInfo = deadLetterInfo;
@@ -1243,7 +1243,7 @@ public class GetTraceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The origin of the message.</p>
+             * <p>The host that generated the message.</p>
              * 
              * <strong>example:</strong>
              * <p>x.x.x.x</p>
@@ -1254,7 +1254,7 @@ public class GetTraceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the message was generated, in YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The time when the message was generated. Format: YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-03-22 12:17:08</p>
@@ -1287,10 +1287,10 @@ public class GetTraceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The previous sharding key. This field is exclusive to ordered messages.</p>
+             * <p>The message group. This field was previously known as the sharding key and is specific to ordered messages.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>demo-group</p>
              */
             public Builder messageGroup(String messageGroup) {
                 this.messageGroup = messageGroup;
@@ -1320,7 +1320,7 @@ public class GetTraceResponseBody extends TeaModel {
              * <p>The list of tags.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>demo-tag</p>
              */
             public Builder messageTag(String messageTag) {
                 this.messageTag = messageTag;
@@ -1350,7 +1350,7 @@ public class GetTraceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The log broker address where the message is stored.</p>
+             * <p>The log broker where the message is stored.</p>
              * 
              * <strong>example:</strong>
              * <p>x.x.x.x</p>
@@ -1361,7 +1361,7 @@ public class GetTraceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the message was stored in the log broker, in YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The time when the message was stored in the log broker. Format: YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-03-22 12:17:08</p>
@@ -1386,7 +1386,7 @@ public class GetTraceResponseBody extends TeaModel {
              * <p>The transaction ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>c1a5b3n9i2o9a***</p>
              */
             public Builder transactionId(String transactionId) {
                 this.transactionId = transactionId;
@@ -1565,7 +1565,7 @@ public class GetTraceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the message arrived, in YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The arrival time. Format: YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-03-22 12:17:08</p>
@@ -1587,7 +1587,7 @@ public class GetTraceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The dead-letter queue message ID.</p>
+             * <p>The message ID in the dead-letter queue.</p>
              * 
              * <strong>example:</strong>
              * <p>0A79275A00207A4F0F2916C92F9A0B94</p>
@@ -1620,7 +1620,7 @@ public class GetTraceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time taken to send the message.</p>
+             * <p>The send duration.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1642,7 +1642,7 @@ public class GetTraceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the message was sent, in YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The time when the message was sent. Format: YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-03-22 12:17:08</p>
@@ -1653,7 +1653,7 @@ public class GetTraceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the recall request was initiated. This field is non-empty when messageSource is &quot;recall&quot;.</p>
+             * <p>The time when the recall request was initiated. This field is not empty when the messageSource is recall.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-03-22 12:17:08</p>
@@ -1667,7 +1667,7 @@ public class GetTraceResponseBody extends TeaModel {
              * <p>The producer name.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>demo-producer</p>
              */
             public Builder userName(String userName) {
                 this.userName = userName;
@@ -1721,7 +1721,7 @@ public class GetTraceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of producer records.</p>
+             * <p>The list of production records.</p>
              */
             public Builder records(java.util.List<ProducerInfoRecords> records) {
                 this.records = records;
@@ -1853,7 +1853,7 @@ public class GetTraceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The broker message trace information.</p>
+             * <p>The broker trace information.</p>
              */
             public Builder brokerInfo(BrokerInfo brokerInfo) {
                 this.brokerInfo = brokerInfo;
@@ -1861,7 +1861,7 @@ public class GetTraceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The consumer message trace information.</p>
+             * <p>The consumer trace information.</p>
              */
             public Builder consumerInfos(java.util.List<ConsumerInfos> consumerInfos) {
                 this.consumerInfos = consumerInfos;
@@ -1888,7 +1888,7 @@ public class GetTraceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The producer message trace information.</p>
+             * <p>The producer trace information.</p>
              */
             public Builder producerInfo(ProducerInfo producerInfo) {
                 this.producerInfo = producerInfo;

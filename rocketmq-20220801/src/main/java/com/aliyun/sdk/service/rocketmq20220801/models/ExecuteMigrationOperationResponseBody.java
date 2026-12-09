@@ -156,7 +156,7 @@ public class ExecuteMigrationOperationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The return result.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -219,7 +219,7 @@ public class ExecuteMigrationOperationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -525,7 +525,7 @@ public class ExecuteMigrationOperationResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The operation business status.</p>
+             * <p>The business status of the operation.</p>
              * 
              * <strong>example:</strong>
              * <p>MIGRATE_WAIT</p>
@@ -536,7 +536,7 @@ public class ExecuteMigrationOperationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time, in YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The creation time. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-08-01 20:05:50</p>
@@ -580,7 +580,7 @@ public class ExecuteMigrationOperationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operation parameter.</p>
+             * <p>The operation parameters.</p>
              */
             public Builder operationParam(OperationParam operationParam) {
                 this.operationParam = operationParam;
@@ -629,7 +629,7 @@ public class ExecuteMigrationOperationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The modification time, in YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The update time. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-08-01 20:05:50</p>

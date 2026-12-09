@@ -328,7 +328,7 @@ public class GetInstanceAccountResponseBody extends TeaModel {
              * <p>The account password.</p>
              * 
              * <strong>example:</strong>
-             * <hr>
+             * <p>Demo@123456</p>
              */
             public Builder password(String password) {
                 this.password = password;
@@ -350,7 +350,7 @@ public class GetInstanceAccountResponseBody extends TeaModel {
              * <p>The username.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>demouser</p>
              */
             public Builder username(String username) {
                 this.username = username;

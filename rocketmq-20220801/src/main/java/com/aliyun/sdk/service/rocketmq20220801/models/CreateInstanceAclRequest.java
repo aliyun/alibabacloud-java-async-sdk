@@ -175,16 +175,13 @@ public class CreateInstanceAclRequest extends Request {
         }
 
         /**
-         * <p>The type of the authorized operation.</p>
-         * <p>Valid operations vary by resource type:</p>
+         * <p>The authorized operation types.</p>
+         * <p>The following operation types are supported for different resource types:</p>
          * <ul>
-         * <li>Topic: Pub, Sub, and Pub|Sub</li>
-         * <li>Consumer group: Sub</li>
+         * <li>Topic: Pub, Sub, and Pub|Sub.</li>
+         * <li>Consumer group: Sub.</li>
          * </ul>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Pub</p>
          */
         public Builder actions(java.util.List<String> actions) {
             this.putBodyParameter("actions", actions);
@@ -228,7 +225,7 @@ public class CreateInstanceAclRequest extends Request {
         }
 
         /**
-         * <p>The type of the authorized resource.</p>
+         * <p>The authorized resource type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

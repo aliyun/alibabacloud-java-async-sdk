@@ -3,7 +3,6 @@ package com.aliyun.sdk.service.rocketmq20220801;
 
 import com.aliyun.core.http.*;
 import com.aliyun.sdk.service.rocketmq20220801.models.*;
-import darabonba.core.sse.SSEHttpResponseHandler;
 import darabonba.core.utils.*;
 import com.aliyun.sdk.gateway.pop.*;
 import darabonba.core.*;
@@ -79,24 +78,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * @param request the request parameters of CreateAgentConversation  CreateAgentConversationRequest
-     * @return CreateAgentConversationResponse
-     */
-    @Override
-    public CompletableFuture<CreateAgentConversationResponse> createAgentConversation(CreateAgentConversationRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateAgentConversation").setMethod(HttpMethod.POST).setPathRegex("/api/v1/conversations").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateAgentConversationResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<CreateAgentConversationResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
      * <b>description</b> :
      * <blockquote>
      * <p>Notice: The OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query Alibaba Cloud service resources. Use these operations only in the management link. Do not use them in the core data link for sending and receiving messages, as this may introduce risks to the link.</p>
@@ -120,6 +101,16 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates a Global Replicator backup plan to synchronize data between RocketMQ instances involved in the backup.</p>
+     * <h2>Preparations before invoking</h2>
+     * <ul>
+     * <li>Activate the EventBridge event bus: Global Replicator relies on EventBridge for data synchronization. Before invoking this operation, you must activate EventBridge for the current account. You can activate it in the EventBridge console. For more information, see <a href="https://www.aliyun.com/product/eventbridge">https://www.aliyun.com/product/eventbridge</a>. If EventBridge is not activated, the operation returns the EventBridge.NotOpen error.</li>
+     * <li>Service-linked role: When you create a backup plan for the first time, the system automatically creates the service-linked role AliyunServiceRoleForRMQDisasterRecovery for ApsaraMQ for RocketMQ to associate with and access cloud resources such as EventBridge. Make sure that the current account has the permissions to create service-linked roles.</li>
+     * <li>Request parameters: planName, planType, and instances are required. For instances, you must specify the instance IDs and roles of the source instance and target instance involved in the backup. A backup plan must contain exactly two instances, and you cannot add the same instance more than once.
+     * After the backup plan is created, the planId is returned. You must use this planId when you invoke operations such as AddDisasterRecoveryItem and ListDisasterRecoveryCheckpoints.</li>
+     * </ul>
+     * 
      * @param request the request parameters of CreateDisasterRecoveryPlan  CreateDisasterRecoveryPlanRequest
      * @return CreateDisasterRecoveryPlanResponse
      */
@@ -140,7 +131,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query resources of Alibaba Cloud services. Integrate it only into the management and control link. Do not rely on OpenAPI in the core data link for message sending and receiving. Otherwise, risks may occur on the link.</p>
+     * <p>Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Use them only for management workflow integration. Do not rely on OpenAPIs in the core data link for sending and receiving messages. Otherwise, the workflow may be exposed to risks.</p>
      * </blockquote>
      * 
      * @param request the request parameters of CreateInstance  CreateInstanceRequest
@@ -197,24 +188,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * @param request the request parameters of CreateInstanceInspection  CreateInstanceInspectionRequest
-     * @return CreateInstanceInspectionResponse
-     */
-    @Override
-    public CompletableFuture<CreateInstanceInspectionResponse> createInstanceInspection(CreateInstanceInspectionRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateInstanceInspection").setMethod(HttpMethod.POST).setPathRegex("/api/v1/monitoring/instance-inspections/{instanceId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateInstanceInspectionResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<CreateInstanceInspectionResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
      * @param request the request parameters of CreateInstanceIpWhitelist  CreateInstanceIpWhitelistRequest
      * @return CreateInstanceIpWhitelistResponse
      */
@@ -245,24 +218,6 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<CreateTopicResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
-     * @param request the request parameters of DeleteAgentConversation  DeleteAgentConversationRequest
-     * @return DeleteAgentConversationResponse
-     */
-    @Override
-    public CompletableFuture<DeleteAgentConversationResponse> deleteAgentConversation(DeleteAgentConversationRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteAgentConversation").setMethod(HttpMethod.DELETE).setPathRegex("/api/v1/conversations/{conversationId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteAgentConversationResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DeleteAgentConversationResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -349,11 +304,11 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</p>
+     * <p>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.</p>
      * </blockquote>
      * <ul>
-     * <li>After an instance is deleted, the instance cannot be restored. Exercise caution when you call this operation.</li>
-     * <li>This operation is used to delete a pay-as-you-go instance. A subscription instance is automatically released after it expires. You do not need to manually delete a subscription instance.</li>
+     * <li>An instance cannot be recovered after it is deleted. Proceed with caution.</li>
+     * <li>This operation deletes pay-as-you-go instances. For subscription instances, automatic release occurs after the instance expires, and manual deletion is not required.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteInstance  DeleteInstanceRequest
@@ -410,24 +365,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * @param request the request parameters of DeleteInstanceInspection  DeleteInstanceInspectionRequest
-     * @return DeleteInstanceInspectionResponse
-     */
-    @Override
-    public CompletableFuture<DeleteInstanceInspectionResponse> deleteInstanceInspection(DeleteInstanceInspectionRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteInstanceInspection").setMethod(HttpMethod.DELETE).setPathRegex("/api/v1/monitoring/instance-inspections/{instanceId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteInstanceInspectionResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DeleteInstanceInspectionResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
      * @param request the request parameters of DeleteInstanceIpWhitelist  DeleteInstanceIpWhitelistRequest
      * @return DeleteInstanceIpWhitelistResponse
      */
@@ -467,6 +404,18 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Executes a specified migration operation on a specified migration task.</p>
+     * <h2>Preparations</h2>
+     * <ul>
+     * <li>The migration task corresponding to migrationId must exist, and its migrationStatus must be MIGRATING. If the task is completed, canceled, or in an invalid state, MigrationStatus.Error is returned.</li>
+     * <li>The current migration stage must not be completed (currentStage.stageStatus cannot be DONE). Otherwise, MigrationStage.Completed is returned.</li>
+     * <li>stageType must match the migration stage to which operationId belongs. Otherwise, MigrationStageType.Error is returned. You can call ListMigrations to view currentStage.stageType.</li>
+     * <li>operationId must be a migration operation ID generated based on the migrationId and stageType. You can call ListMigrationOperations to query it. If the operation does not exist, MigrationOperation.NotFound is returned.</li>
+     * <li>Operations such as message migration must be executed in the corresponding stage. You cannot obtain operations for subsequent stages if preceding stages (such as network connection and metadata migration) are not completed.</li>
+     * <li>instanceId is a required query parameter. You must specify a valid instance ID that exists in your account and matches the migration task. If the parameter does not match the actual migration task or the instance does not exist, Instance.NotFound may be returned.</li>
+     * </ul>
+     * 
      * @param request the request parameters of ExecuteMigrationOperation  ExecuteMigrationOperationRequest
      * @return ExecuteMigrationOperationResponse
      */
@@ -497,85 +446,6 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<FinishMigrationStageResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
-     * @param request the request parameters of GetAgentConversation  GetAgentConversationRequest
-     * @return GetAgentConversationResponse
-     */
-    @Override
-    public CompletableFuture<GetAgentConversationResponse> getAgentConversation(GetAgentConversationRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetAgentConversation").setMethod(HttpMethod.GET).setPathRegex("/api/v1/conversations/{conversationId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAgentConversationResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<GetAgentConversationResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
-     * @param request the request parameters of GetAgentConversationEvents  GetAgentConversationEventsRequest
-     * @return GetAgentConversationEventsResponse
-     */
-    @Override
-    public CompletableFuture<GetAgentConversationEventsResponse> getAgentConversationEvents(GetAgentConversationEventsRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetAgentConversationEvents").setMethod(HttpMethod.GET).setPathRegex("/api/v1/conversations/{conversationId}/events").setBodyType(BodyType.STRING).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAgentConversationEventsResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<GetAgentConversationEventsResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public <ReturnT> CompletableFuture<ReturnT> getAgentConversationEventsWithAsyncResponseHandler(GetAgentConversationEventsRequest request, AsyncResponseHandler<GetAgentConversationEventsResponse, ReturnT> responseHandler) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetAgentConversationEvents").setMethod(HttpMethod.GET).setPathRegex("/api/v1/conversations/{conversationId}/events").setBodyType(BodyType.STRING).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withResponseHandler(responseHandler).withOutput(GetAgentConversationEventsResponse.create());
-            return this.handler.execute(params)
-                    .thenCompose((output) -> CompletableFuture.completedFuture(responseHandler.transform((GetAgentConversationEventsResponse)output)));
-        } catch (Exception e) {
-            CompletableFuture<ReturnT> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public ResponseIterable<String> getAgentConversationEventsWithResponseIterable(GetAgentConversationEventsRequest request) {
-        this.handler.validateRequestModel(request);
-        TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.SSE).setAction("GetAgentConversationEvents").setMethod(HttpMethod.GET).setPathRegex("/api/v1/conversations/{conversationId}/events").setBodyType(BodyType.STRING).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-        GetAgentConversationEventsResponseBodyIterator iterator = GetAgentConversationEventsResponseBodyIterator.create();
-        ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withHttpResponseHandler(new SSEHttpResponseHandler(iterator));
-        this.handler.execute(params);
-        return new ResponseIterable<>(iterator);
-    }
-
-    /**
-     * @param request the request parameters of GetAgentConversationTimeline  GetAgentConversationTimelineRequest
-     * @return GetAgentConversationTimelineResponse
-     */
-    @Override
-    public CompletableFuture<GetAgentConversationTimelineResponse> getAgentConversationTimeline(GetAgentConversationTimelineRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetAgentConversationTimeline").setMethod(HttpMethod.GET).setPathRegex("/api/v1/conversations/{conversationId}/timeline").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAgentConversationTimelineResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<GetAgentConversationTimelineResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -696,7 +566,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before querying, make sure you have created a Global Replicator backup plan. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to grant authorization for ApsaraMQ for RocketMQ to access the EventBridge event bus. The system typically creates this role automatically the first time you use the associated feature. If automatic creation failed, create the role manually.</p>
+     * <p>Before querying, ensure that a Global Replicator backup plan is created. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to authorize ApsaraMQ for RocketMQ to access EventBridge. The system typically creates this role automatically when you use the related feature for the first time. If automatic creation fails, create the role manually.</p>
      * 
      * @param request the request parameters of GetDisasterRecoveryPlan  GetDisasterRecoveryPlanRequest
      * @return GetDisasterRecoveryPlanResponse
@@ -718,7 +588,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: The OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query Alibaba Cloud service resources. Use them only in management and control workflows. Do not rely on OpenAPI in core data link workflows for message sending and receiving, as this may introduce risks to the data link.</notice></p>
+     * <p>Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management workflows. Do not rely on OpenAPIs in the core data link for message sending and receiving, because this may introduce risks to the link.</p>
      * </blockquote>
      * 
      * @param request the request parameters of GetInstance  GetInstanceRequest
@@ -769,60 +639,6 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GetInstanceAclResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
-     * @param request the request parameters of GetInstanceInspection  GetInstanceInspectionRequest
-     * @return GetInstanceInspectionResponse
-     */
-    @Override
-    public CompletableFuture<GetInstanceInspectionResponse> getInstanceInspection(GetInstanceInspectionRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetInstanceInspection").setMethod(HttpMethod.GET).setPathRegex("/api/v1/monitoring/instance-inspections/{instanceId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetInstanceInspectionResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<GetInstanceInspectionResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
-     * @param request the request parameters of GetInstanceInspectionReport  GetInstanceInspectionReportRequest
-     * @return GetInstanceInspectionReportResponse
-     */
-    @Override
-    public CompletableFuture<GetInstanceInspectionReportResponse> getInstanceInspectionReport(GetInstanceInspectionReportRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetInstanceInspectionReport").setMethod(HttpMethod.GET).setPathRegex("/api/v1/monitoring/instance-inspections/reports/{reportId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetInstanceInspectionReportResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<GetInstanceInspectionReportResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
-     * @param request the request parameters of GetInstanceInspectionRun  GetInstanceInspectionRunRequest
-     * @return GetInstanceInspectionRunResponse
-     */
-    @Override
-    public CompletableFuture<GetInstanceInspectionRunResponse> getInstanceInspectionRun(GetInstanceInspectionRunRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetInstanceInspectionRun").setMethod(HttpMethod.GET).setPathRegex("/api/v1/monitoring/instance-inspections/{instanceId}/runs/{runId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetInstanceInspectionRunResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<GetInstanceInspectionRunResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -895,24 +711,6 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GetTraceResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
-     * @param request the request parameters of ListAgentConversations  ListAgentConversationsRequest
-     * @return ListAgentConversationsResponse
-     */
-    @Override
-    public CompletableFuture<ListAgentConversationsResponse> listAgentConversations(ListAgentConversationsRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListAgentConversations").setMethod(HttpMethod.GET).setPathRegex("/api/v1/conversations").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListAgentConversationsResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<ListAgentConversationsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -997,7 +795,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, create a Global Replicator backup plan and add topic mapping items to the plan. Then use the corresponding planId, itemId, and source instance ID to query consumer offset synchronization checkpoints. To use Global Replicator, make sure that your account has the AliyunServiceRoleForRMQDisasterRecovery service-linked role. The system typically performs automatic creation of this role when you first use the associated feature.</p>
+     * <p>Before querying, create a global message backup plan and add a topic mapping item to the plan. Then, use the corresponding planId, itemId, and source instance ID to query the consumer offset synchronization checkpoints. To use Global Replicator, ensure that you associate the AliyunServiceRoleForRMQDisasterRecovery service-linked role with your account. The system usually performs automatic creation of this role when you use the related feature for the first time.
+     * The complete invoke chain is: Activate EventBridge → CreateDisasterRecoveryPlan (create a backup plan) → AddDisasterRecoveryItem (add a topic mapping item) → ListDisasterRecoveryCheckpoints (query consumer offset synchronization checkpoints). The planId and itemId are obtained from the responses of the first two steps.</p>
      * 
      * @param request the request parameters of ListDisasterRecoveryCheckpoints  ListDisasterRecoveryCheckpointsRequest
      * @return ListDisasterRecoveryCheckpointsResponse
@@ -1053,24 +852,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * @param request the request parameters of ListInspectionTemplates  ListInspectionTemplatesRequest
-     * @return ListInspectionTemplatesResponse
-     */
-    @Override
-    public CompletableFuture<ListInspectionTemplatesResponse> listInspectionTemplates(ListInspectionTemplatesRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListInspectionTemplates").setMethod(HttpMethod.GET).setPathRegex("/api/v1/monitoring/templates").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListInspectionTemplatesResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<ListInspectionTemplatesResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
      * @param request the request parameters of ListInstanceAccount  ListInstanceAccountRequest
      * @return ListInstanceAccountResponse
      */
@@ -1101,60 +882,6 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ListInstanceAclResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
-     * @param request the request parameters of ListInstanceInspectionResources  ListInstanceInspectionResourcesRequest
-     * @return ListInstanceInspectionResourcesResponse
-     */
-    @Override
-    public CompletableFuture<ListInstanceInspectionResourcesResponse> listInstanceInspectionResources(ListInstanceInspectionResourcesRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListInstanceInspectionResources").setMethod(HttpMethod.GET).setPathRegex("/api/v1/monitoring/instance-inspections/{instanceId}/resources").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListInstanceInspectionResourcesResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<ListInstanceInspectionResourcesResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
-     * @param request the request parameters of ListInstanceInspectionRuns  ListInstanceInspectionRunsRequest
-     * @return ListInstanceInspectionRunsResponse
-     */
-    @Override
-    public CompletableFuture<ListInstanceInspectionRunsResponse> listInstanceInspectionRuns(ListInstanceInspectionRunsRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListInstanceInspectionRuns").setMethod(HttpMethod.GET).setPathRegex("/api/v1/monitoring/instance-inspections/{instanceId}/runs").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListInstanceInspectionRunsResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<ListInstanceInspectionRunsResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
-     * @param request the request parameters of ListInstanceInspections  ListInstanceInspectionsRequest
-     * @return ListInstanceInspectionsResponse
-     */
-    @Override
-    public CompletableFuture<ListInstanceInspectionsResponse> listInstanceInspections(ListInstanceInspectionsRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListInstanceInspections").setMethod(HttpMethod.GET).setPathRegex("/api/v1/monitoring/instance-inspections").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListInstanceInspectionsResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<ListInstanceInspectionsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1382,85 +1109,18 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * @param request the request parameters of RespondAgentConversationAction  RespondAgentConversationActionRequest
-     * @return RespondAgentConversationActionResponse
-     */
-    @Override
-    public CompletableFuture<RespondAgentConversationActionResponse> respondAgentConversationAction(RespondAgentConversationActionRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("RespondAgentConversationAction").setMethod(HttpMethod.POST).setPathRegex("/api/v1/conversations/{conversationId}/actions/{actionId}/respond").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(RespondAgentConversationActionResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<RespondAgentConversationActionResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
-     * @param request the request parameters of RunInstanceInspection  RunInstanceInspectionRequest
-     * @return RunInstanceInspectionResponse
-     */
-    @Override
-    public CompletableFuture<RunInstanceInspectionResponse> runInstanceInspection(RunInstanceInspectionRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("RunInstanceInspection").setMethod(HttpMethod.POST).setPathRegex("/api/v1/monitoring/instance-inspections/{instanceId}/runs").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(RunInstanceInspectionResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<RunInstanceInspectionResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
-     * @param request the request parameters of SendAgentConversationMessage  SendAgentConversationMessageRequest
-     * @return SendAgentConversationMessageResponse
-     */
-    @Override
-    public CompletableFuture<SendAgentConversationMessageResponse> sendAgentConversationMessage(SendAgentConversationMessageRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("SendAgentConversationMessage").setMethod(HttpMethod.POST).setPathRegex("/api/v1/conversations/{conversationId}/messages").setBodyType(BodyType.STRING).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SendAgentConversationMessageResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<SendAgentConversationMessageResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public <ReturnT> CompletableFuture<ReturnT> sendAgentConversationMessageWithAsyncResponseHandler(SendAgentConversationMessageRequest request, AsyncResponseHandler<SendAgentConversationMessageResponse, ReturnT> responseHandler) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("SendAgentConversationMessage").setMethod(HttpMethod.POST).setPathRegex("/api/v1/conversations/{conversationId}/messages").setBodyType(BodyType.STRING).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withResponseHandler(responseHandler).withOutput(SendAgentConversationMessageResponse.create());
-            return this.handler.execute(params)
-                    .thenCompose((output) -> CompletableFuture.completedFuture(responseHandler.transform((SendAgentConversationMessageResponse)output)));
-        } catch (Exception e) {
-            CompletableFuture<ReturnT> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public ResponseIterable<String> sendAgentConversationMessageWithResponseIterable(SendAgentConversationMessageRequest request) {
-        this.handler.validateRequestModel(request);
-        TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.SSE).setAction("SendAgentConversationMessage").setMethod(HttpMethod.POST).setPathRegex("/api/v1/conversations/{conversationId}/messages").setBodyType(BodyType.STRING).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-        SendAgentConversationMessageResponseBodyIterator iterator = SendAgentConversationMessageResponseBodyIterator.create();
-        ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withHttpResponseHandler(new SSEHttpResponseHandler(iterator));
-        this.handler.execute(params);
-        return new ResponseIterable<>(iterator);
-    }
-
-    /**
+     * <b>description</b> :
+     * <p>启用备份计划中的备份映射任务，开始将源实例的消费进度同步到目标实例。</p>
+     * <h2>调用前准备</h2>
+     * <p>调用前需完成以下步骤，并保证资源状态可用：</p>
+     * <ol>
+     * <li>开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。</li>
+     * <li>调用 CreateDisasterRecoveryPlan 创建备份计划，从响应中获取 planId。</li>
+     * <li>调用 AddDisasterRecoveryItem 为备份计划添加主题映射任务，从响应中获取 itemId。</li>
+     * <li>备份计划状态不能为 DELETING，映射任务不能为 DELETING；计划不存在返回 DisasterRecoveryPlan.NotFound，映射任务不存在返回 DisasterRecoveryItem.NotFound。
+     * 如需确认 planId、itemId，可分别调用 ListDisasterRecoveryPlans、ListDisasterRecoveryItems 查询。</li>
+     * </ol>
+     * 
      * @param request the request parameters of StartDisasterRecoveryItem  StartDisasterRecoveryItemRequest
      * @return StartDisasterRecoveryItemResponse
      */
@@ -1473,42 +1133,6 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<StartDisasterRecoveryItemResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
-     * @param request the request parameters of SteerAgentConversation  SteerAgentConversationRequest
-     * @return SteerAgentConversationResponse
-     */
-    @Override
-    public CompletableFuture<SteerAgentConversationResponse> steerAgentConversation(SteerAgentConversationRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("SteerAgentConversation").setMethod(HttpMethod.POST).setPathRegex("/api/v1/conversations/{conversationId}/actions/steer").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SteerAgentConversationResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<SteerAgentConversationResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
-     * @param request the request parameters of StopAgentConversation  StopAgentConversationRequest
-     * @return StopAgentConversationResponse
-     */
-    @Override
-    public CompletableFuture<StopAgentConversationResponse> stopAgentConversation(StopAgentConversationRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("StopAgentConversation").setMethod(HttpMethod.POST).setPathRegex("/api/v1/conversations/{conversationId}/actions/stop").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(StopAgentConversationResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<StopAgentConversationResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1533,6 +1157,18 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>将指定消费进度检查点同步到目标实例。</p>
+     * <h2>调用前准备</h2>
+     * <p>调用前需完成以下链路，并保证相关资源未被删除：</p>
+     * <ol>
+     * <li>开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。</li>
+     * <li>调用 CreateDisasterRecoveryPlan 创建备份计划，获取 planId。</li>
+     * <li>调用 AddDisasterRecoveryItem 添加主题映射项，获取 itemId。</li>
+     * <li>调用 ListDisasterRecoveryCheckpoints 查询消费进度，获取 checkpointId。
+     * 备份计划不存在返回 DisasterRecoveryPlan.NotFound，计划处于删除中返回 DisasterRecoveryPlanStatus.Error，映射任务不存在返回 DisasterRecoveryItem.NotFound，消费进度不存在返回 DisasterRecoveryCheckpoint.NotFound。同步依赖备份计划关联的 EventBridge 事件流，事件流尚未创建完成时返回 DisasterRecoveryEventBridge.Creating。</li>
+     * </ol>
+     * 
      * @param request the request parameters of SyncDisasterRecoveryCheckpoint  SyncDisasterRecoveryCheckpointRequest
      * @return SyncDisasterRecoveryCheckpointResponse
      */
@@ -1587,42 +1223,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * @param request the request parameters of UpdateAgentConversation  UpdateAgentConversationRequest
-     * @return UpdateAgentConversationResponse
-     */
-    @Override
-    public CompletableFuture<UpdateAgentConversationResponse> updateAgentConversation(UpdateAgentConversationRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateAgentConversation").setMethod(HttpMethod.PATCH).setPathRegex("/api/v1/conversations/{conversationId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateAgentConversationResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<UpdateAgentConversationResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
-     * @param request the request parameters of UpdateAgentConversationShareScope  UpdateAgentConversationShareScopeRequest
-     * @return UpdateAgentConversationShareScopeResponse
-     */
-    @Override
-    public CompletableFuture<UpdateAgentConversationShareScopeResponse> updateAgentConversationShareScope(UpdateAgentConversationShareScopeRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateAgentConversationShareScope").setMethod(HttpMethod.PUT).setPathRegex("/api/v1/conversations/{conversationId}/share-scope").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateAgentConversationShareScopeResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<UpdateAgentConversationShareScopeResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
      * <b>description</b> :
      * <blockquote>
      * <p>Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query resources of Alibaba Cloud services. It is recommended only for integration in management and control links. Do not use OpenAPI in the core data link for sending and receiving messages. Otherwise, risks may occur on the data link.</p>
@@ -1646,6 +1246,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>更新备份计划中的备份映射任务（例如主题映射列表）。</p>
+     * 
      * @param request the request parameters of UpdateDisasterRecoveryItem  UpdateDisasterRecoveryItemRequest
      * @return UpdateDisasterRecoveryItemResponse
      */
@@ -1741,24 +1344,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * @param request the request parameters of UpdateInstanceInspection  UpdateInstanceInspectionRequest
-     * @return UpdateInstanceInspectionResponse
-     */
-    @Override
-    public CompletableFuture<UpdateInstanceInspectionResponse> updateInstanceInspection(UpdateInstanceInspectionRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateInstanceInspection").setMethod(HttpMethod.PUT).setPathRegex("/api/v1/monitoring/instance-inspections/{instanceId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateInstanceInspectionResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<UpdateInstanceInspectionResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
      * @param request the request parameters of UpdateTopic  UpdateTopicRequest
      * @return UpdateTopicResponse
      */
@@ -1777,24 +1362,17 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * @param request the request parameters of UploadAgentConversationLog  UploadAgentConversationLogRequest
-     * @return UploadAgentConversationLogResponse
-     */
-    @Override
-    public CompletableFuture<UploadAgentConversationLogResponse> uploadAgentConversationLog(UploadAgentConversationLogRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UploadAgentConversationLog").setMethod(HttpMethod.POST).setPathRegex("/api/v1/conversations/{conversationId}/logs").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UploadAgentConversationLogResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<UploadAgentConversationLogResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
+     * <b>description</b> :
+     * <p>验证指定实例下、指定主题中的一条消息是否已被指定的消费者分组消费。</p>
+     * <h2>调用前准备</h2>
+     * <p>本接口是运行时消费验证接口，依赖实际在线的消费者客户端，不能脱离客户端单独查询。调用前通常需要确认：</p>
+     * <ul>
+     * <li>消费者分组 consumerGroupId 下存在在线消费者客户端：可调用 ListConsumerConnections 查询，通常要求返回的 connections 列表不为空。</li>
+     * <li>messageId 对应的消息通常已由该消费者分组消费；消息未被消费或与消费者分组不匹配时，验证可能无法成功。</li>
+     * <li>clientId 建议取自接收验证结果的在线客户端，可通过 ListConsumerConnections 返回的 connections[].clientId 查询。
+     * 消费者不在线或消息未被消费时，本接口可能无法返回预期的消费验证结果。</li>
+     * </ul>
+     * 
      * @param request the request parameters of VerifyConsumeMessage  VerifyConsumeMessageRequest
      * @return VerifyConsumeMessageResponse
      */

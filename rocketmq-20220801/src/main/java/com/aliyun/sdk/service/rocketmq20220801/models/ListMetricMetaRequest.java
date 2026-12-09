@@ -98,7 +98,7 @@ public class ListMetricMetaRequest extends Request {
         }
 
         /**
-         * <p>Page number, indicating which page of the results to return.</p>
+         * <p>The page number of the returned results.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -111,7 +111,7 @@ public class ListMetricMetaRequest extends Request {
         }
 
         /**
-         * <p>Page size, indicating the maximum number of results per page.</p>
+         * <p>The number of entries to return on each page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

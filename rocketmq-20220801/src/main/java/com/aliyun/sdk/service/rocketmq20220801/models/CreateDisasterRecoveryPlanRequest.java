@@ -153,10 +153,10 @@ public class CreateDisasterRecoveryPlanRequest extends Request {
         }
 
         /**
-         * <p>The description of the plan.</p>
+         * <p>The description of the backup plan.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>Disaster recovery plan for demonstration purposes</p>
          */
         public Builder planDesc(String planDesc) {
             this.putBodyParameter("planDesc", planDesc);
@@ -165,10 +165,10 @@ public class CreateDisasterRecoveryPlanRequest extends Request {
         }
 
         /**
-         * <p>The name of the plan. This parameter is required.</p>
+         * <p>The name of the backup plan. This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>Sample disaster recovery plan</p>
          */
         public Builder planName(String planName) {
             this.putBodyParameter("planName", planName);
@@ -177,10 +177,11 @@ public class CreateDisasterRecoveryPlanRequest extends Request {
         }
 
         /**
-         * <p>The type of the backup plan. This parameter is required. For more information, see <a href="https://help.aliyun.com/document_detail/2843187.html">Global Replicator</a>. Valid values:</p>
+         * <p>The type of the backup plan. This parameter is required. For more information, see <a href="https://help.aliyun.com/document_detail/2843187.html">Global Replicator</a>.
+         * Valid values:</p>
          * <ul>
-         * <li>ACTIVE_PASSIVE: one-way backup</li>
-         * <li>ACTIVE_ACTIVE: two-way backup</li>
+         * <li>ACTIVE_PASSIVE: One-way backup.</li>
+         * <li>ACTIVE_ACTIVE: Two-way backup.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -503,8 +504,8 @@ public class CreateDisasterRecoveryPlanRequest extends Request {
             /**
              * <p>The authentication method. This parameter is not required if instanceType is set to ALIYUN_ROCKETMQ and the instance version is 4.0. Valid values:</p>
              * <ul>
-             * <li>NO_AUTH: no authentication</li>
-             * <li>ACL_AUTH: ACL authentication</li>
+             * <li>NO_AUTH: No authentication.</li>
+             * <li>ACL_AUTH: ACL authentication.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -516,7 +517,7 @@ public class CreateDisasterRecoveryPlanRequest extends Request {
             }
 
             /**
-             * <p>The ID of the consumer group, which is used to pull messages from the source instance.
+             * <p>The ID of the consumer group used to pull messages from the source instance.
              * <notice>This parameter is required for self-managed instances. For Alibaba Cloud instances, this parameter is automatically generated.</notice></p>
              * 
              * <strong>example:</strong>
@@ -531,7 +532,7 @@ public class CreateDisasterRecoveryPlanRequest extends Request {
              * <p>The endpoint URL. This parameter is not required if instanceType is set to ALIYUN_ROCKETMQ. This parameter is required if instanceType is set to EXTERNAL_ROCKETMQ.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>rmq-cn-20p36ja4m0y-vpc.cn-hangzhou.rmq.aliyuncs.com:8080</p>
              */
             public Builder endpointUrl(String endpointUrl) {
                 this.endpointUrl = endpointUrl;
@@ -552,8 +553,8 @@ public class CreateDisasterRecoveryPlanRequest extends Request {
             /**
              * <p>The role of the instance. Valid values:</p>
              * <ul>
-             * <li>ACTIVE: primary</li>
-             * <li>PASSIVE: secondary</li>
+             * <li>ACTIVE: Primary.</li>
+             * <li>PASSIVE: Secondary.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -567,8 +568,8 @@ public class CreateDisasterRecoveryPlanRequest extends Request {
             /**
              * <p>The type of the instance. Valid values:</p>
              * <ul>
-             * <li>ALIYUN_ROCKETMQ: Alibaba Cloud instance</li>
-             * <li>EXTERNAL_ROCKETMQ: external instance, open-source instance, or open-source cluster</li>
+             * <li>ALIYUN_ROCKETMQ: Alibaba Cloud instance.</li>
+             * <li>EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -590,8 +591,8 @@ public class CreateDisasterRecoveryPlanRequest extends Request {
             /**
              * <p>The network type. This parameter is not required if instanceType is set to ALIYUN_ROCKETMQ. This parameter is required if instanceType is set to EXTERNAL_ROCKETMQ. Valid values:</p>
              * <ul>
-             * <li>TCP_INTERNET: TCP over the Internet</li>
-             * <li>TCP_VPC: TCP over a VPC</li>
+             * <li>TCP_INTERNET: TCP over the Internet.</li>
+             * <li>TCP_VPC: TCP over a VPC.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -606,7 +607,7 @@ public class CreateDisasterRecoveryPlanRequest extends Request {
              * <p>The password for authentication. This parameter is required if authType is set to ACL_AUTH. This parameter is not required if instanceType is set to ALIYUN_ROCKETMQ.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>Demo@123456</p>
              */
             public Builder password(String password) {
                 this.password = password;
@@ -639,7 +640,7 @@ public class CreateDisasterRecoveryPlanRequest extends Request {
              * <p>The username for authentication. This parameter is required if authType is set to ACL_AUTH.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>demouser</p>
              */
             public Builder username(String username) {
                 this.username = username;

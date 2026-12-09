@@ -156,7 +156,7 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned data.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -208,7 +208,7 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>AF9A8B10-C426-530F-A0DD-96320B39****</p>
@@ -410,7 +410,7 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The consumer group ID.</p>
+             * <p>The ID of the consumer group.</p>
              * 
              * <strong>example:</strong>
              * <p>GID_TEST</p>
@@ -432,10 +432,10 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance type. Valid values:</p>
+             * <p>The instance type.</p>
              * <ul>
              * <li>ALIYUN_ROCKETMQ: Alibaba Cloud instance.</li>
-             * <li>EXTERNAL_ROCKETMQ: external instance, open source instance, or open source cluster.</li>
+             * <li>EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -447,7 +447,7 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The most recent fetch time. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The last fetch time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1740724080343</p>
@@ -477,7 +477,7 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The topic name.</p>
+             * <p>The name of the topic.</p>
              * 
              * <strong>example:</strong>
              * <p>TOPIC_TEST</p>
@@ -669,7 +669,7 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The consumer group ID.</p>
+             * <p>The ID of the consumer group.</p>
              * 
              * <strong>example:</strong>
              * <p>GID_TEST</p>
@@ -691,10 +691,10 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance type. Valid values:</p>
+             * <p>The instance type.</p>
              * <ul>
              * <li>ALIYUN_ROCKETMQ: Alibaba Cloud instance.</li>
-             * <li>EXTERNAL_ROCKETMQ: external instance, open source instance, or open source cluster.</li>
+             * <li>EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -736,7 +736,7 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The topic name.</p>
+             * <p>The name of the topic.</p>
              * 
              * <strong>example:</strong>
              * <p>TOPIC_TEST</p>
@@ -858,7 +858,7 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The consumer offset checkpoint ID.</p>
+             * <p>The ID of the consumer offset.</p>
              * 
              * <strong>example:</strong>
              * <p>10000000xx</p>
@@ -880,7 +880,7 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The most recent synchronization time. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The last synchronization time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1740724080343</p>

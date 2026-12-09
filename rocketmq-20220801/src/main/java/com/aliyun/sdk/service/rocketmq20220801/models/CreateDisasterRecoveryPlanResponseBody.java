@@ -158,10 +158,10 @@ public class CreateDisasterRecoveryPlanResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the access denial. This parameter is returned only when the user is denied access due to lack of RAM permissions.</p>
+         * <p>The details of the access denial. This field is returned only when the user is denied access due to lack of RAM permissions.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>{&quot;AuthAction&quot;:&quot;rocketmq:CreateDisasterRecoveryPlan&quot;,&quot;AuthPrincipalType&quot;:&quot;SubUser&quot;,&quot;NoPermissionType&quot;:&quot;ImplicitDeny&quot;,&quot;PolicyType&quot;:&quot;AccountLevelIdentityBasedPolicy&quot;}</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -227,7 +227,7 @@ public class CreateDisasterRecoveryPlanResponseBody extends TeaModel {
          * <p>The error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>Sample error message: Processing failed</p>
          */
         public Builder message(String message) {
             this.message = message;

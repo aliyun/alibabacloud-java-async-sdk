@@ -158,10 +158,10 @@ public class UpdateInstanceAccountResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The access denial details. This field is returned only when user access is denied due to lack of RAM permissions.</p>
+         * <p>The access denial details. This field is returned only when user access is denied due to insufficient RAM permissions.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>{&quot;AuthAction&quot;:&quot;rocketmq:UpdateInstanceAccount&quot;,&quot;AuthPrincipalType&quot;:&quot;SubUser&quot;,&quot;NoPermissionType&quot;:&quot;ImplicitDeny&quot;,&quot;PolicyType&quot;:&quot;AccountLevelIdentityBasedPolicy&quot;}</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;

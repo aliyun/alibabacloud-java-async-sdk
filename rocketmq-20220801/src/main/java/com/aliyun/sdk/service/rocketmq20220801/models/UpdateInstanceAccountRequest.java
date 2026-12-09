@@ -130,7 +130,7 @@ public class UpdateInstanceAccountRequest extends Request {
         }
 
         /**
-         * <p>The username.</p>
+         * <p>The account name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

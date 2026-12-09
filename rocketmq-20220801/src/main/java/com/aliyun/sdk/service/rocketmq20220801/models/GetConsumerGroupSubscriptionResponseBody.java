@@ -156,7 +156,7 @@ public class GetConsumerGroupSubscriptionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data returned.</p>
+         * <p>The response data.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -186,7 +186,7 @@ public class GetConsumerGroupSubscriptionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response code.</p>
+         * <p>The HTTP status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -351,7 +351,7 @@ public class GetConsumerGroupSubscriptionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public IP address of the host.</p>
+             * <p>The IP address of the host or the Internet egress IP address.</p>
              * 
              * <strong>example:</strong>
              * <p>xx.xx.xx.xx</p>
@@ -362,7 +362,7 @@ public class GetConsumerGroupSubscriptionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The host name.</p>
+             * <p>The hostname.</p>
              * 
              * <strong>example:</strong>
              * <p>nginx</p>
@@ -373,7 +373,7 @@ public class GetConsumerGroupSubscriptionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The language used by the client.</p>
+             * <p>The client language.</p>
              * 
              * <strong>example:</strong>
              * <p>zh</p>
@@ -386,8 +386,8 @@ public class GetConsumerGroupSubscriptionResponseBody extends TeaModel {
             /**
              * <p>The consumption mode of the consumer group. Valid values:</p>
              * <ul>
-             * <li>BROADCASTING: broadcasting consumption</li>
-             * <li>CLUSTERING: clustering consumption</li>
+             * <li>BROADCASTING: Broadcasting consumption.</li>
+             * <li>CLUSTERING: Clustering consumption.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -535,9 +535,7 @@ public class GetConsumerGroupSubscriptionResponseBody extends TeaModel {
              * <p>The filter expression.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>TagA</p>
              */
             public Builder filterExpression(String filterExpression) {
                 this.filterExpression = filterExpression;
@@ -545,10 +543,10 @@ public class GetConsumerGroupSubscriptionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the filter expression. Valid values:</p>
+             * <p>The filter expression type. Valid values:</p>
              * <ul>
-             * <li>SQL: filters messages by using SQL expressions.</li>
-             * <li>TAG: filters messages by using tags.</li>
+             * <li>SQL: SQL filtering.</li>
+             * <li>TAG: Tag filtering.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -562,8 +560,8 @@ public class GetConsumerGroupSubscriptionResponseBody extends TeaModel {
             /**
              * <p>The consumption mode of the consumer group. Valid values:</p>
              * <ul>
-             * <li>BROADCASTING: broadcasting consumption</li>
-             * <li>CLUSTERING: clustering consumption</li>
+             * <li>BROADCASTING: Broadcasting consumption.</li>
+             * <li>CLUSTERING: Clustering consumption.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -577,8 +575,8 @@ public class GetConsumerGroupSubscriptionResponseBody extends TeaModel {
             /**
              * <p>The subscription status. Valid values:</p>
              * <ul>
-             * <li>ONLINE: The consumer group is online. If the consumer group contains multiple consumers, this value is returned if at least one of the consumers is online.</li>
-             * <li>OFFLINE: The consumer group is offline. If the consumer group contains multiple consumers, this value is returned only if all consumers are offline.</li>
+             * <li>ONLINE: Online. If the consumer group contains multiple consumers, the subscription status is displayed as online as long as at least one consumer is online.</li>
+             * <li>OFFLINE: Offline. If the consumer group contains multiple consumers, the subscription status is displayed as offline only when all consumers are offline.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -590,7 +588,7 @@ public class GetConsumerGroupSubscriptionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The topic to which the consumer group subscribes.</p>
+             * <p>The subscribed topic.</p>
              * 
              * <strong>example:</strong>
              * <p>Topic_normal_inspector</p>
@@ -668,7 +666,7 @@ public class GetConsumerGroupSubscriptionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The subscription details.</p>
+             * <p>The subscription information.</p>
              */
             public Builder subscriptionDTO(SubscriptionDTO subscriptionDTO) {
                 this.subscriptionDTO = subscriptionDTO;

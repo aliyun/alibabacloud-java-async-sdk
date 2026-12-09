@@ -60,7 +60,7 @@ public class DeleteInstanceRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the ApsaraMQ for RocketMQ instance that you want to delete.</p>
+         * <p>The ID of the instance to delete.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

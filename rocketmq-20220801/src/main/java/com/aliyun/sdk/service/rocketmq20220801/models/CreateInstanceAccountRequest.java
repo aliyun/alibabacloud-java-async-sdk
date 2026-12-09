@@ -121,7 +121,7 @@ public class CreateInstanceAccountRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>Demo@123456</p>
          */
         public Builder password(String password) {
             this.putBodyParameter("password", password);
@@ -146,7 +146,7 @@ public class CreateInstanceAccountRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>demouser</p>
          */
         public Builder username(String username) {
             this.putBodyParameter("username", username);

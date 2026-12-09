@@ -158,10 +158,10 @@ public class DeleteDisasterRecoveryItemResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the access denial. This field is returned only when the request is denied due to insufficient RAM permissions.</p>
+         * <p>The details of the access denial. This field is returned only when access is denied because the RAM user does not have the required permissions.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>{&quot;AuthAction&quot;:&quot;rocketmq:DeleteDisasterRecoveryItem&quot;,&quot;AuthPrincipalType&quot;:&quot;SubUser&quot;,&quot;NoPermissionType&quot;:&quot;ImplicitDeny&quot;,&quot;PolicyType&quot;:&quot;AccountLevelIdentityBasedPolicy&quot;}</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -180,7 +180,7 @@ public class DeleteDisasterRecoveryItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned data.</p>
+         * <p>The response data.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

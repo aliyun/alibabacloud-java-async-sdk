@@ -158,10 +158,10 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The access denied details. This field is returned only when the request is denied because the RAM user does not have the required permissions.</p>
+         * <p>The details of the access denial. This parameter is returned only when user access is denied due to lack of RAM permissions.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>{&quot;AuthAction&quot;:&quot;rocketmq:GetDisasterRecoveryPlan&quot;,&quot;AuthPrincipalType&quot;:&quot;SubUser&quot;,&quot;NoPermissionType&quot;:&quot;ImplicitDeny&quot;,&quot;PolicyType&quot;:&quot;AccountLevelIdentityBasedPolicy&quot;}</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -224,7 +224,7 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
          * <p>The error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>Sample error: Access denied</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -243,7 +243,7 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -315,7 +315,7 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
              * <p>The property key.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>aaa</p>
              */
             public Builder propertyKey(String propertyKey) {
                 this.propertyKey = propertyKey;
@@ -326,7 +326,7 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
              * <p>The property value.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>bbb</p>
              */
             public Builder propertyValue(String propertyValue) {
                 this.propertyValue = propertyValue;
@@ -560,7 +560,7 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The consumer group ID used to pull messages from the source instance.</p>
+             * <p>The ID of the consumer group, which is used to pull messages from the source instance.</p>
              * 
              * <strong>example:</strong>
              * <p>GID_DS_XXX_YYY</p>
@@ -571,10 +571,10 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoint address.</p>
+             * <p>The endpoint.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>rmq-cn-20p36ja4m0y-vpc.cn-hangzhou.rmq.aliyuncs.com:8080</p>
              */
             public Builder endpointUrl(String endpointUrl) {
                 this.endpointUrl = endpointUrl;
@@ -593,7 +593,7 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance role.</p>
+             * <p>The role of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>ACTIVE</p>
@@ -604,7 +604,7 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance type.</p>
+             * <p>The type of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>ALIYUN_ROCKETMQ</p>
@@ -634,10 +634,10 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The authentication password.</p>
+             * <p>The password for authentication.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>Demo@123456</p>
              */
             public Builder password(String password) {
                 this.password = password;
@@ -645,7 +645,7 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region where the instance resides.</p>
+             * <p>The region where the instance is deployed.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-shanghai</p>
@@ -656,7 +656,7 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security group ID.</p>
+             * <p>The ID of the security group.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-bp17hpmgz9******</p>
@@ -667,10 +667,10 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The authentication username.</p>
+             * <p>The username for authentication.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>demouser</p>
              */
             public Builder username(String username) {
                 this.username = username;
@@ -678,7 +678,7 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch ID.</p>
+             * <p>The ID of the vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-uf6gwtbn6etadpv******</p>
@@ -876,9 +876,9 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether automatic consumer automatic synchronization is enabled.</p>
+             * <p>Specifies whether automatic synchronization of consumer offsets is enabled.</p>
              * <blockquote>
-             * <p>This field is valid only when consumer automatic synchronization is enabled, that is, when the <code>syncCheckpointEnabled</code> field is set to true.</p>
+             * <p>This parameter takes effect only when consumer offset synchronization is enabled. That is, the <code>syncCheckpointEnabled</code> field is set to true.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -890,7 +890,7 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time, in YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-08-01 20:05:50</p>
@@ -909,7 +909,7 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instances participating in the backup plan.</p>
+             * <p>The instances that participate in the backup plan.</p>
              */
             public Builder instances(java.util.List<Instances> instances) {
                 this.instances = instances;
@@ -917,10 +917,10 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The plan description.</p>
+             * <p>The description of the plan.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxxx</p>
+             * <p>This is a sample plan</p>
              */
             public Builder planDesc(String planDesc) {
                 this.planDesc = planDesc;
@@ -928,7 +928,7 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The plan ID.</p>
+             * <p>The ID of the plan.</p>
              * 
              * <strong>example:</strong>
              * <p>1300000016</p>
@@ -939,10 +939,10 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The plan name.</p>
+             * <p>The name of the plan.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>demo-plan</p>
              */
             public Builder planName(String planName) {
                 this.planName = planName;
@@ -950,11 +950,11 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The plan status. Valid values:</p>
+             * <p>The status of the plan. Valid values:</p>
              * <ul>
-             * <li>CREATED: created.</li>
-             * <li>RUNNING: running.</li>
-             * <li>DELETED: deleted.</li>
+             * <li>CREATED: Created.</li>
+             * <li>RUNNING: Running.</li>
+             * <li>DELETED: Deleted.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -966,10 +966,10 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The plan type. Valid values:</p>
+             * <p>The type of the plan. Valid values:</p>
              * <ul>
-             * <li>ACTIVE_PASSIVE: one-way backup.</li>
-             * <li>ACTIVE_ACTIVE: two-way backup.</li>
+             * <li>ACTIVE_PASSIVE: One-way backup.</li>
+             * <li>ACTIVE_ACTIVE: Two-way backup.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -992,7 +992,7 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The modification time, in YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The update time. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-08-01 20:05:50</p>
