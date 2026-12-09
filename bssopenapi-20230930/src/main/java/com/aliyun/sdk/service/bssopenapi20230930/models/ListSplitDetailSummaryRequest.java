@@ -158,7 +158,7 @@ public class ListSplitDetailSummaryRequest extends Request {
         } 
 
         /**
-         * CommonFilters.
+         * <p>The list of common filter conditions. Each item specifies the filter field, matching operation, and values through FilterField, Operation, and Values. For supported combinations, refer to the supplementary description of request parameters below.</p>
          */
         public Builder commonFilters(java.util.List<CommonFilters> commonFilters) {
             String commonFiltersShrink = shrink(commonFilters, "CommonFilters", "json");
@@ -168,7 +168,7 @@ public class ListSplitDetailSummaryRequest extends Request {
         }
 
         /**
-         * CostCategoriesFilters.
+         * <p>Filters results by cost category. Each condition specifies a cost category name and the category values to match.</p>
          */
         public Builder costCategoriesFilters(java.util.List<CostCategoriesFilters> costCategoriesFilters) {
             String costCategoriesFiltersShrink = shrink(costCategoriesFilters, "CostCategoriesFilters", "json");
@@ -178,7 +178,7 @@ public class ListSplitDetailSummaryRequest extends Request {
         }
 
         /**
-         * EcIdAccountIds.
+         * <p>The list of enterprises and accounts. If this parameter is empty, the current account is queried.</p>
          */
         public Builder ecIdAccountIds(java.util.List<EcIdAccountIds> ecIdAccountIds) {
             String ecIdAccountIdsShrink = shrink(ecIdAccountIds, "EcIdAccountIds", "json");
@@ -188,7 +188,10 @@ public class ListSplitDetailSummaryRequest extends Request {
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of split bill summary records returned per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -197,7 +200,10 @@ public class ListSplitDetailSummaryRequest extends Request {
         }
 
         /**
-         * Nbid.
+         * <p>The ID of the primary sales site. If this parameter is empty, the ID of the sales site to which the current user belongs is used by default.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>26842</p>
          */
         public Builder nbid(String nbid) {
             this.putQueryParameter("Nbid", nbid);
@@ -206,7 +212,10 @@ public class ListSplitDetailSummaryRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The pagination cursor. Omit this parameter for the first query. To query the next page, pass the NextToken returned from the previous page as is, and keep the billing cycle and filter conditions consistent.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example-next-token</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -215,6 +224,7 @@ public class ListSplitDetailSummaryRequest extends Request {
         }
 
         /**
+         * <p>The billing cycle and time granularity for the query. For daily queries, specify a date range within the same billing month. For monthly queries, specify a single billing month.</p>
          * <p>This parameter is required.</p>
          */
         public Builder period(Period period) {
@@ -225,7 +235,7 @@ public class ListSplitDetailSummaryRequest extends Request {
         }
 
         /**
-         * TagFilters.
+         * <p>Filters results by custom tags on cloud resources. Each condition specifies a tag key and the values to match.</p>
          */
         public Builder tagFilters(java.util.List<TagFilters> tagFilters) {
             String tagFiltersShrink = shrink(tagFilters, "TagFilters", "json");
@@ -307,7 +317,10 @@ public class ListSplitDetailSummaryRequest extends Request {
             } 
 
             /**
-             * FilterField.
+             * <p>The name of the field used for filtering. For example, ProductCode represents the product code, and FinanceUnitId represents the financial unit ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ProductCode</p>
              */
             public Builder filterField(String filterField) {
                 this.filterField = filterField;
@@ -315,7 +328,10 @@ public class ListSplitDetailSummaryRequest extends Request {
             }
 
             /**
-             * Operation.
+             * <p>The matching operation. IN matches the given values. NOT excludes the given values. PREFIX matches by literal prefix. If omitted, IN is used. For the operations supported by each field, refer to the description below.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>IN</p>
              */
             public Builder operation(String operation) {
                 this.operation = operation;
@@ -323,7 +339,7 @@ public class ListSplitDetailSummaryRequest extends Request {
             }
 
             /**
-             * Values.
+             * <p>The list of string values to match with the FilterField. For example, to query Elastic Compute Service (ECS) by ProductCode, pass <code>[&quot;ecs&quot;]</code>.</p>
              */
             public Builder values(java.util.List<String> values) {
                 this.values = values;
@@ -391,10 +407,11 @@ public class ListSplitDetailSummaryRequest extends Request {
             } 
 
             /**
+             * <p>The cost category name used for filtering.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>业务线</p>
+             * <p>Business line</p>
              */
             public Builder costCategoriesKey(String costCategoriesKey) {
                 this.costCategoriesKey = costCategoriesKey;
@@ -402,7 +419,7 @@ public class ListSplitDetailSummaryRequest extends Request {
             }
 
             /**
-             * CostCategoriesValues.
+             * <p>The list of cost category values to match. If this parameter is omitted or an empty array is passed, records are filtered by the CostCategoriesKey, matching all records that have this cost category.</p>
              */
             public Builder costCategoriesValues(java.util.List<String> costCategoriesValues) {
                 this.costCategoriesValues = costCategoriesValues;
@@ -469,7 +486,7 @@ public class ListSplitDetailSummaryRequest extends Request {
             } 
 
             /**
-             * AccountIds.
+             * <p>The list of account IDs to access. If this parameter is empty, all accounts under the current entity ID are selected.</p>
              */
             public Builder accountIds(java.util.List<Long> accountIds) {
                 this.accountIds = accountIds;
@@ -477,7 +494,10 @@ public class ListSplitDetailSummaryRequest extends Request {
             }
 
             /**
-             * EcId.
+             * <p>The ID of the enterprise entity.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100001</p>
              */
             public Builder ecId(String ecId) {
                 this.ecId = ecId;
@@ -557,7 +577,10 @@ public class ListSplitDetailSummaryRequest extends Request {
             } 
 
             /**
-             * EndTime.
+             * <p>Required for daily aggregation. Specify the end date in the YYYY-MM-DD format. The end date can be the same as the start date, but it must fall within the same billing month and cannot be earlier than the start date. For monthly aggregation, this parameter is optional. If specified, it must be the same as StartTime.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2025-08-06</p>
              */
             public Builder endTime(String endTime) {
                 this.endTime = endTime;
@@ -565,7 +588,10 @@ public class ListSplitDetailSummaryRequest extends Request {
             }
 
             /**
-             * Granularity.
+             * <p>The aggregation granularity. DAILY aggregates data by billing date. MONTHLY aggregates data by billing month.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DAILY</p>
              */
             public Builder granularity(String granularity) {
                 this.granularity = granularity;
@@ -573,7 +599,10 @@ public class ListSplitDetailSummaryRequest extends Request {
             }
 
             /**
-             * StartTime.
+             * <p>Required. For daily aggregation, specify the start date in the YYYY-MM-DD format. For monthly aggregation, specify the billing month in the YYYY-MM format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2025-08-06</p>
              */
             public Builder startTime(String startTime) {
                 this.startTime = startTime;
@@ -641,6 +670,7 @@ public class ListSplitDetailSummaryRequest extends Request {
             } 
 
             /**
+             * <p>The resource tag key used for filtering.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -652,7 +682,7 @@ public class ListSplitDetailSummaryRequest extends Request {
             }
 
             /**
-             * TagValues.
+             * <p>The list of tag values to match. If this parameter is omitted or an empty array is passed, resources are filtered by the TagKey, matching all resources that have this tag key.</p>
              */
             public Builder tagValues(java.util.List<String> tagValues) {
                 this.tagValues = tagValues;

@@ -93,7 +93,7 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The split bill summary records for the current page. Each record corresponds to a split bill summary result at the selected daily or monthly granularity.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -101,7 +101,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of records returned per page for this query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.maxResults = maxResults;
@@ -109,7 +112,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * NextToken.
+         * <p>The pagination cursor for the next page. An empty value indicates that the last page is reached.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example-next-token</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -117,7 +123,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier for this API request. You can provide this value when troubleshooting issues.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>00000000-0000-4000-8000-000000000001</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -768,7 +777,11 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * AmountAfterDiscount.
+             * <p>The amount after discount. The amount after deducting the subscription-covered portion and the bill discount, which still includes the portion that can be offset by coupons.
+             * AmountAfterDiscount = GrossAmount - SubscriptionDeductGrossAmount - DiscountAmount.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder amountAfterDiscount(String amountAfterDiscount) {
                 this.amountAfterDiscount = amountAfterDiscount;
@@ -776,7 +789,12 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * AmountAfterSubscriptionDeduction.
+             * <p>The amount after subscription deduction. The remaining pay-as-you-go cost after deducting the gross amount of the subscription-covered portion from the total gross amount.
+             * AmountAfterSubscriptionDeduction = GrossAmount - SubscriptionDeductGrossAmount.
+             * In the example, the 5 CNY pay-as-you-go cost is fully covered by the savings plan, leaving 0 CNY.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder amountAfterSubscriptionDeduction(String amountAfterSubscriptionDeduction) {
                 this.amountAfterSubscriptionDeduction = amountAfterSubscriptionDeduction;
@@ -784,7 +802,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * BillingDate.
+             * <p>The billing date. The date when the customer incurred consumption by using cloud products. For daily summaries, this value is returned in the yyyy-MM-dd format. For example, August 6, 2025 is returned as 2025-08-06.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2025-08-06</p>
              */
             public Builder billingDate(String billingDate) {
                 this.billingDate = billingDate;
@@ -792,7 +813,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * BillingItemCode.
+             * <p>The billing item code. Identifies the specific item within the commodity that incurred the cost. In the new version of the bill, the billing item code for the instance type of the ECS commodity is instance_type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>instance_type</p>
              */
             public Builder billingItemCode(String billingItemCode) {
                 this.billingItemCode = billingItemCode;
@@ -800,7 +824,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * BillingItemName.
+             * <p>The billing item name. Indicates the specific charge item to which this cloud resource cost belongs, such as the instance type of ECS.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Instance type</p>
              */
             public Builder billingItemName(String billingItemName) {
                 this.billingItemName = billingItemName;
@@ -808,7 +835,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * BillingMonth.
+             * <p>The billing month. The month to which the bill belongs as listed in the contract. The API returns this value in the yyyy-MM format. For example, August 2025 is returned as 2025-08.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2025-08</p>
              */
             public Builder billingMonth(String billingMonth) {
                 this.billingMonth = billingMonth;
@@ -816,7 +846,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * ChargeDuration.
+             * <p>The duration. The duration that is billed when purchasing or using the cloud product. If the duration is offset by benefits such as reserved instances, the billed duration is equal to the duration before the offset minus the offset duration.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder chargeDuration(String chargeDuration) {
                 this.chargeDuration = chargeDuration;
@@ -824,7 +857,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * ChargeDurationUnit.
+             * <p>The duration unit. Used to explain the value of ChargeDuration. For example, 1 hour corresponds to the value 1 and the unit Hour.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Hour</p>
              */
             public Builder chargeDurationUnit(String chargeDurationUnit) {
                 this.chargeDurationUnit = chargeDurationUnit;
@@ -832,7 +868,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * CommodityCode.
+             * <p>The commodity code. Identifies a specific commodity sold under the cloud product. For example, the ECS product also includes the snapshot commodity with the code snapshot.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ecs</p>
              */
             public Builder commodityCode(String commodityCode) {
                 this.commodityCode = commodityCode;
@@ -840,7 +879,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * CommodityName.
+             * <p>The commodity name. The name of the commodity sold corresponding to CommodityCode. For example, when the commodity code is snapshot, the commodity name is snapshot.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Elastic Computing Service server - Pay-as-you-go</p>
              */
             public Builder commodityName(String commodityName) {
                 this.commodityName = commodityName;
@@ -848,7 +890,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * ConsumeType.
+             * <p>The transaction type. A subscription order can correspond to a new purchase, renewal, downgrade, upgrade, unsubscription, or exchange. Pay-as-you-go corresponds to postpaid. An increase or decrease in a historical bill corresponds to an adjustment. An installment business can correspond to a fixed-fee installment.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Postpaid</p>
              */
             public Builder consumeType(String consumeType) {
                 this.consumeType = consumeType;
@@ -856,7 +901,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * CostCategories.
+             * <p>The cost category. Records the name and value of the cost category that this cost matches, returned as a string. The example indicates that this cost is classified under the Retail value in the Business Line category.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;Business Line&quot;:&quot;Retail&quot;}</p>
              */
             public Builder costCategories(String costCategories) {
                 this.costCategories = costCategories;
@@ -864,7 +912,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * CostCenter.
+             * <p>The cost center. A cost classification unit maintained by the customer, which can be used to allocate split bill costs by department or project.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>R&amp;D Department</p>
              */
             public Builder costCenter(String costCenter) {
                 this.costCenter = costCenter;
@@ -872,7 +923,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * CouponDeductionAmount.
+             * <p>The coupon deduction amount. The amount offset by coupons for this bill. This amount cannot be used for invoicing.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder couponDeductionAmount(String couponDeductionAmount) {
                 this.couponDeductionAmount = couponDeductionAmount;
@@ -880,7 +934,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * Currency.
+             * <p>The currency. Indicates the currency used for the list price. CNY indicates Chinese Yuan.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CNY</p>
              */
             public Builder currency(String currency) {
                 this.currency = currency;
@@ -888,7 +945,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * DiscountAmount.
+             * <p>The discount amount. The total amount of discounts enjoyed by this bill, including official website discounts and contract discounts. The coupon deduction amount is separately listed in CouponDeductionAmount.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder discountAmount(String discountAmount) {
                 this.discountAmount = discountAmount;
@@ -896,7 +956,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * GrossAmount.
+             * <p>The gross amount. The total cost calculated based on the list price of the resource configuration selected by the customer. In the savings plan example in the documentation, 5 instances run for 1 hour each, and the list price per instance per hour is 1 CNY, resulting in a total gross amount of 5 CNY.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
              */
             public Builder grossAmount(String grossAmount) {
                 this.grossAmount = grossAmount;
@@ -904,7 +967,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * InstanceId.
+             * <p>The instance ID at the billing granularity. The cloud product aggregates costs based on this object. The billing granularity varies for different products. If the billing object is inconsistent with the resource granularity managed by the enterprise, costs can be further aggregated by attached resource.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>i-example001</p>
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -912,7 +978,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * InstanceSpec.
+             * <p>The instance specification. Indicates the cloud resource specification corresponding to this billing item. For example, ecs.g6.xlarge is an ECS instance type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ecs.g6.xlarge</p>
              */
             public Builder instanceSpec(String instanceSpec) {
                 this.instanceSpec = instanceSpec;
@@ -920,7 +989,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * InternetIp.
+             * <p>The public IP address. The public IP address of the cloud resource corresponding to the bill.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>203.0.113.10</p>
              */
             public Builder internetIp(String internetIp) {
                 this.internetIp = internetIp;
@@ -928,7 +1000,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * IntranetIp.
+             * <p>The private IP address. The IP address of the cloud resource corresponding to the bill in the private network.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10.0.0.10</p>
              */
             public Builder intranetIp(String intranetIp) {
                 this.intranetIp = intranetIp;
@@ -936,7 +1011,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * LineItemId.
+             * <p>The ID of the split bill summary record. Used to identify a record in the current daily or monthly summary result.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example-line-001</p>
              */
             public Builder lineItemId(String lineItemId) {
                 this.lineItemId = lineItemId;
@@ -944,7 +1022,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * LineItemType.
+             * <p>The line item type. Indicates the cause of the cost. Subscription prepaid costs are incurred when paying for subscription, resource plan, or savings plan orders. Subscription postpaid costs correspond to the postpaid portion of a subscription. Subscription unsubscription costs correspond to unsubscription refunds. Pay-as-you-go costs for cloud resources are generated based on the actual usage within the billing cycle. Other types include adjustment costs, rounding costs, minimum commitment and cap costs, and commission costs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Pay-as-you-go costs for cloud resources</p>
              */
             public Builder lineItemType(String lineItemType) {
                 this.lineItemType = lineItemType;
@@ -952,7 +1033,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * ListPrice.
+             * <p>The list price. The list unit price applicable to the commodity billing item. For example, when ECS is priced by instance and by hour, this parameter specifies the list unit price per instance per hour.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder listPrice(String listPrice) {
                 this.listPrice = listPrice;
@@ -960,7 +1044,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * ListPriceUnit.
+             * <p>The price unit. The pricing unit of the list price, corresponding to the usage and duration units of the billing item.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CNY/Instance/Hour</p>
              */
             public Builder listPriceUnit(String listPriceUnit) {
                 this.listPriceUnit = listPriceUnit;
@@ -968,7 +1055,13 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * PayableAmount.
+             * <p>&lt;props=&quot;china&quot;&gt;The payable amount (tax-inclusive): the actual amount payable by the user after enjoying subscription deduction, discounts, and coupon deduction.
+             * Payable amount = GrossAmount - SubscriptionDeductGrossAmount - DiscountAmount - CouponDeductionAmount.
+             * &lt;props=&quot;intl&quot;&gt;The payable amount: the actual amount payable by the user after enjoying subscription deduction, discounts, and coupon deduction. Taxes are listed separately as an independent line item type, so the payable amount in a single bill line is tax-exclusive.
+             * Payable amount = GrossAmount - SubscriptionDeductGrossAmount - DiscountAmount - CouponDeductionAmount.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder payableAmount(String payableAmount) {
                 this.payableAmount = payableAmount;
@@ -976,7 +1069,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * ProductCode.
+             * <p>The product code. Identifies the Alibaba Cloud product that incurred the cost. You can also verify the cost by specific commodity and billing item under the product.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ecs</p>
              */
             public Builder productCode(String productCode) {
                 this.productCode = productCode;
@@ -984,7 +1080,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * ProductName.
+             * <p>The product name. The name of the cloud product corresponding to ProductCode.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Elastic Compute Service</p>
              */
             public Builder productName(String productName) {
                 this.productName = productName;
@@ -992,7 +1091,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * PurchaseConfiguration.
+             * <p>The purchase configuration. Describes the configuration adopted for the current billing item, such as the vCPU and memory combination corresponding to the instance type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>4 vCPU 16 GiB</p>
              */
             public Builder purchaseConfiguration(String purchaseConfiguration) {
                 this.purchaseConfiguration = purchaseConfiguration;
@@ -1000,7 +1102,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * Region.
+             * <p>The region. The region selected when placing an order for a product deployed across regions, corresponding to RegionCode.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>China (Shanghai)</p>
              */
             public Builder region(String region) {
                 this.region = region;
@@ -1008,7 +1113,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * RegionCode.
+             * <p>The region code. The standard code of the logical region to which the cloud resource belongs. For example, cn-beijing indicates China (Beijing) and cn-shanghai indicates China (Shanghai).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-shanghai</p>
              */
             public Builder regionCode(String regionCode) {
                 this.regionCode = regionCode;
@@ -1016,7 +1124,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceGroup.
+             * <p>The resource group. The group specified by the customer for the cloud resource in the Resource Management console.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Production environment</p>
              */
             public Builder resourceGroup(String resourceGroup) {
                 this.resourceGroup = resourceGroup;
@@ -1024,7 +1135,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceId.
+             * <p>The resource ID. The identifier used to uniquely identify the resource in the cloud product, allowing the customer to verify the cost by actual cloud resource.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>i-example001</p>
              */
             public Builder resourceId(String resourceId) {
                 this.resourceId = resourceId;
@@ -1032,7 +1146,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceName.
+             * <p>The resource name. The name set by the customer for the cloud resource, which can be used to identify the resource in the bill.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>web-prod-01</p>
              */
             public Builder resourceName(String resourceName) {
                 this.resourceName = resourceName;
@@ -1040,7 +1157,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceOwnerAccount.
+             * <p>The resource ownership account. The name of the account that actually uses the cloud resource instance, corresponding to ResourceOwnerAccountId.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="mailto:owner@example.com">owner@example.com</a></p>
              */
             public Builder resourceOwnerAccount(String resourceOwnerAccount) {
                 this.resourceOwnerAccount = resourceOwnerAccount;
@@ -1048,7 +1168,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceOwnerAccountId.
+             * <p>The ID of the resource ownership account. Identifies the account that actually uses the cloud resource instance, which can be different from the ID of the account that purchased the instance.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1000000000000002</p>
              */
             public Builder resourceOwnerAccountId(String resourceOwnerAccountId) {
                 this.resourceOwnerAccountId = resourceOwnerAccountId;
@@ -1056,7 +1179,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * ResourcePurchaseAccount.
+             * <p>The resource purchase account. The name of the Alibaba Cloud account that purchased the cloud resource instance, corresponding to ResourcePurchaseAccountId.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="mailto:purchase@example.com">purchase@example.com</a></p>
              */
             public Builder resourcePurchaseAccount(String resourcePurchaseAccount) {
                 this.resourcePurchaseAccount = resourcePurchaseAccount;
@@ -1064,7 +1190,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * ResourcePurchaseAccountId.
+             * <p>The ID of the resource purchase account. Identifies the Alibaba Cloud account that purchased the cloud resource instance.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1000000000000001</p>
              */
             public Builder resourcePurchaseAccountId(String resourcePurchaseAccountId) {
                 this.resourcePurchaseAccountId = resourcePurchaseAccountId;
@@ -1072,7 +1201,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceTag.
+             * <p>The resource tag. The key-value pair added by the customer to the cloud resource. In the example, the tag key is department and the tag value is R&amp;D.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;department&quot;:&quot;R&amp;D&quot;}</p>
              */
             public Builder resourceTag(String resourceTag) {
                 this.resourceTag = resourceTag;
@@ -1080,7 +1212,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * ServiceEntity.
+             * <p>The service entity. The company that provides the product or service listed in the bill. The service entity may vary for different products.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Alibaba Cloud Computing Ltd</p>
              */
             public Builder serviceEntity(String serviceEntity) {
                 this.serviceEntity = serviceEntity;
@@ -1088,7 +1223,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * SplitItemId.
+             * <p>The ID of the attached resource. The identity of the specific object to which the cost is split. When billed by OSS bucket, this parameter returns the identity of the corresponding bucket. When billed by elastic IP address (EIP) under an Internet Shared Bandwidth, this parameter returns the identity of the corresponding EIP.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example-bucket</p>
              */
             public Builder splitItemId(String splitItemId) {
                 this.splitItemId = splitItemId;
@@ -1096,7 +1234,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * SplitItemName.
+             * <p>The name of the attached resource. The name of the specific object to which this cost is split. For example, when Object Storage Service (OSS) is billed by bucket, this parameter returns the name of the corresponding bucket.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example-bucket</p>
              */
             public Builder splitItemName(String splitItemName) {
                 this.splitItemName = splitItemName;
@@ -1104,7 +1245,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * SubscriptionDeductAmount.
+             * <p>The subscription deduction amount. The committed spend actually consumed by the savings plan to cover the pay-as-you-go costs. In the example, the 5 CNY list price is offset at a 40% discount, consuming 2 CNY of the committed spend.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder subscriptionDeductAmount(String subscriptionDeductAmount) {
                 this.subscriptionDeductAmount = subscriptionDeductAmount;
@@ -1112,7 +1256,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * SubscriptionDeductGrossAmount.
+             * <p>The subscription deducted gross amount. The pay-as-you-go resource costs covered by the savings plan are valued at the list price. In the documentation example, 5 instances run for 1 hour each, and the list price per instance per hour is 1 CNY, resulting in a total deducted gross amount of 5 CNY.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
              */
             public Builder subscriptionDeductGrossAmount(String subscriptionDeductGrossAmount) {
                 this.subscriptionDeductGrossAmount = subscriptionDeductGrossAmount;
@@ -1120,7 +1267,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * Usage.
+             * <p>The usage. The actual quantity that enters the billing formula after purchasing or using the cloud product. When the usage is offset by a resource plan or free quota, the billed usage is equal to the usage before the offset minus the offset usage.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
              */
             public Builder usage(String usage) {
                 this.usage = usage;
@@ -1128,7 +1278,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * UsageUnit.
+             * <p>The usage unit. Used to explain the value of Usage. The specific unit varies depending on the billing item.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Instance</p>
              */
             public Builder usageUnit(String usageUnit) {
                 this.usageUnit = usageUnit;
@@ -1136,7 +1289,10 @@ public class ListSplitDetailSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * Zone.
+             * <p>The zone. The specific zone within the region where the cloud resource is deployed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Shanghai Zone B</p>
              */
             public Builder zone(String zone) {
                 this.zone = zone;

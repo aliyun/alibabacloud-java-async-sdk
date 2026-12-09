@@ -115,7 +115,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token for the next page of query results. If a non-empty value is returned, pass it as is in the next request and keep other query conditions unchanged. If the value is not returned or is empty, pagination ends.</p>
+         * <p>The query token for the next page. If a non-empty value is returned, pass it as is to the next request and keep other query conditions unchanged. If it is not returned or is empty, pagination ends.</p>
          * 
          * <strong>example:</strong>
          * <p>example-next-token</p>
@@ -702,7 +702,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The amount after coupon deduction, which is the result of deducting coupons from the amount after discount. When all related fields are available, this value equals <code>AmountAfterPromotionDeduction - CouponAmount</code>.</p>
+             * <p>The amount after coupon deduction, which is the result of deducting coupons from the amount after discount. When all related fields are available, it equals AmountAfterPromotionDeduction - CouponAmount.</p>
              * 
              * <strong>example:</strong>
              * <p>65</p>
@@ -713,7 +713,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount after discount, which represents the amount after applying discounts such as website promotions and contract discounts. Coupons are not deducted at this stage. When all related fields are available, this value equals <code>AmountAfterSavingPlanDeduction - PromotionAmount</code>.</p>
+             * <p>The amount after discount, which represents the amount after applying discounts such as website promotions and contract discounts. Coupons are not deducted at this point. When all related fields are available, it equals AmountAfterSavingPlanDeduction - PromotionAmount.</p>
              * 
              * <strong>example:</strong>
              * <p>70</p>
@@ -724,7 +724,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount after savings plan deduction, which is the remaining amount after deducting the list price portion covered by the savings plan. When all related fields are available, this value equals <code>ListPrice - SavingPlanDeductListPrice</code>.</p>
+             * <p>The amount after savings plan deduction, which is the remaining amount after deducting the list price portion covered by the savings plan. When all related fields are available, it equals ListPrice - SavingPlanDeductListPrice.</p>
              * 
              * <strong>example:</strong>
              * <p>80</p>
@@ -735,7 +735,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The billing date, which is the consumption date of the cloud product. The format is yyyy-MM-dd. This field has a value only when data is summarized by day.</p>
+             * <p>The billing date, which is the consumption date of the cloud product, in the format of yyyy-MM-dd. It has a value only when summarized by day.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-01</p>
@@ -779,7 +779,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The billing month, which represents the billing month to which the fee belongs. The format is yyyy-MM.</p>
+             * <p>The billing month, which represents the billing month to which the fee belongs, in the format of yyyy-MM.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10</p>
@@ -790,7 +790,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The usage that is ultimately used for fee calculation. If usage deduction is applied, this value is the usage before deduction minus the usage deducted by resource plans, free quotas, and other deductions.</p>
+             * <p>The usage that is ultimately used for fee calculation. If usage deduction is applied, this is the usage before deduction minus the usage deducted by resource plans, free quotas, and other deductions.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -812,7 +812,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The duration, which represents the purchase or usage duration involved in billing. This field has a value only when the billing formula involves time. If duration deduction is applied, this value is the duration before deduction minus the deducted duration.</p>
+             * <p>The duration, which represents the purchase or usage duration involved in billing. It has a value only when the billing formula involves time. If duration deduction is applied, this is the duration before deduction minus the deducted duration.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -826,7 +826,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
              * <p>The duration unit, used in conjunction with ChargeDuration.</p>
              * 
              * <strong>example:</strong>
-             * <p>Hour</p>
+             * <p>Hours</p>
              */
             public Builder chargeDurationUnit(String chargeDurationUnit) {
                 this.chargeDurationUnit = chargeDurationUnit;
@@ -834,7 +834,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The billing method. Returns the display name, such as subscription or pay-as-you-go.</p>
+             * <p>The billing method. Returns the display name such as subscription or pay-as-you-go.</p>
              * 
              * <strong>example:</strong>
              * <p>Pay-as-you-go</p>
@@ -900,7 +900,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The summary record identifier, used as an opaque string. This field can be empty.</p>
+             * <p>The summary record identifier, used as an opaque string. It can be empty.</p>
              * 
              * <strong>example:</strong>
              * <p>example-summary-key</p>
@@ -911,7 +911,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID at the billing granularity, which represents the instance identity used to aggregate fees when a cloud product generates a bill. The billing granularity may differ from the resource management granularity, so it may differ from ResourceId.</p>
+             * <p>The instance ID at the billing granularity, which represents the instance identity used to aggregate fees when the cloud product generates bills. The billing granularity may differ from the resource management granularity, so it may be different from ResourceId.</p>
              * 
              * <strong>example:</strong>
              * <p>i-example001</p>
@@ -922,7 +922,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource name, which is the name set by the user for the cloud resource. Whether this field is returned depends on whether the product supports querying and whether the resource information is available.</p>
+             * <p>The resource name, which is the name set by the user for the cloud resource. Whether it is returned depends on whether the product supports querying and whether the resource information is available.</p>
              * 
              * <strong>example:</strong>
              * <p>example-resource</p>
@@ -944,7 +944,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The fee type, which describes the nature of the fee generation, such as subscription prepaid fee, subscription postpaid fee, subscription unsubscription fee, pay-as-you-go fee for cloud resources, adjustment fee, or rounding fee. Returns the display name.</p>
+             * <p>The line item type, which describes the nature of the fee, such as subscription prepaid fee, subscription postpaid fee, subscription unsubscription fee, pay-as-you-go fee for cloud resources, adjustment fee, or rounding fee. Returns the display name.</p>
              * 
              * <strong>example:</strong>
              * <p>Pay-as-you-go fee for cloud resources</p>
@@ -955,7 +955,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total list price, which represents the total amount calculated based on the list price for the purchased cloud resource configuration. Savings plan deductions, discounts, and coupons are not deducted yet. Note that ListPrice in this operation is the total amount. For the unit list price, see ListUnitPrice.</p>
+             * <p>The total list price, which represents the total amount calculated based on the list price for the purchased cloud resource configuration. Savings plan deductions, discounts, and coupons are not deducted yet. Note that ListPrice in this API operation is the total amount. For the unit list price, see ListUnitPrice.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1043,7 +1043,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region, which represents the display name of the region where the cloud resource is located. For products sold by region, this usually corresponds to the region selected when placing the order.</p>
+             * <p>The region, which represents the display name of the region where the cloud resource is located. For products sold by region, it usually corresponds to the region selected when placing the order.</p>
              * 
              * <strong>example:</strong>
              * <p>China (Hangzhou)</p>
@@ -1054,7 +1054,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The payable amount, which is the fee to be paid after savings plan deductions, discounts, and coupon deductions are applied. In the new version of bills, this corresponds to the &quot;Payable amount (tax-inclusive)&quot; caliber. For fee reconciliation, refer to the actual return value of this field.</p>
+             * <p>The payable amount, which is the fee to be paid after savings plan deductions, discounts, and coupon deductions. The new version of the bill corresponds to the &quot;payable amount (tax inclusive)&quot; caliber. For fee reconciliation, refer to the actual return value of this field.</p>
              * 
              * <strong>example:</strong>
              * <p>65</p>
@@ -1065,7 +1065,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource ID, used to uniquely identify a cloud resource in the corresponding cloud product or service.</p>
+             * <p>The resource ID, used to uniquely identify the cloud resource in the corresponding cloud product or service.</p>
              * 
              * <strong>example:</strong>
              * <p>i-example001</p>
@@ -1076,7 +1076,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource ownership account ID, which is the ID of the account that actually uses the cloud resource instance. This may differ from the purchasing account.</p>
+             * <p>The resource ownership account ID, which is the ID of the account that actually uses the cloud resource instance. It may be different from the purchasing account.</p>
              * 
              * <strong>example:</strong>
              * <p>1234567890123456</p>
@@ -1087,7 +1087,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource ownership account, which is the name of the account that actually uses the cloud resource instance. This may differ from the purchasing account.</p>
+             * <p>The resource ownership account name, which is the name of the account that actually uses the cloud resource instance. It may be different from the purchasing account.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="mailto:owner@example.com">owner@example.com</a></p>
@@ -1098,7 +1098,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the resource purchasing account, which is the ID of the account that placed the order for the cloud resource instance.</p>
+             * <p>The ID of the account that purchased the resource, which is the ID of the account that placed the order for the cloud resource instance.</p>
              * 
              * <strong>example:</strong>
              * <p>1234567890123456</p>
@@ -1109,7 +1109,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource purchasing account, which is the name of the account that placed the order for the cloud resource instance.</p>
+             * <p>The name of the account that purchased the resource, which is the name of the account that placed the order for the cloud resource instance.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="mailto:buyer@example.com">buyer@example.com</a></p>
@@ -1131,7 +1131,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The savings plan deduction list price, which is the amount calculated based on the list price for the pay-as-you-go resource fees deducted by the savings plan.</p>
+             * <p>The total list price deducted by the savings plan, which is the amount calculated based on the list price for the pay-as-you-go resource fees deducted by the savings plan.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>

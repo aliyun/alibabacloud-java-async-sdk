@@ -142,13 +142,11 @@ public class ListConsumeSummaryRequest extends Request {
         }
 
         /**
-         * <p>The aggregation dimension. Valid values:</p>
-         * <ul>
-         * <li><code>BILLING_ITEM</code>: Aggregates data by billing item. This is the default value.</li>
-         * <li><code>RESOURCE</code>: Aggregates data by resource.</li>
-         * <li><code>PRODUCT</code>: Aggregates data by product.</li>
-         * <li><code>ACCOUNT</code>: Aggregates data by account.</li>
-         * </ul>
+         * <p>The summary dimension. Valid values:</p>
+         * <p><code>BILLING_ITEM</code>: Summarizes by billing item. This is the default value.</p>
+         * <p><code>RESOURCE</code>: Summarizes by resource.</p>
+         * <p><code>PRODUCT</code>: Summarizes by product.</p>
+         * <p><code>ACCOUNT</code>: Summarizes by account.</p>
          * 
          * <strong>example:</strong>
          * <p>BILLING_ITEM</p>
@@ -160,7 +158,7 @@ public class ListConsumeSummaryRequest extends Request {
         }
 
         /**
-         * <p>The query scope for enterprises and accounts. If this parameter is not specified, the default billing scope of the current calling account is used. You can specify only one enterprise object in a single request, and the actual scope is limited by permissions.</p>
+         * <p>The query scope for enterprises and accounts. If not specified, the default billing scope of the current calling account is used. You can specify only one enterprise object in a single request. The actual scope is limited by permissions.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;EcId&quot;:&quot;123456&quot;,&quot;AccountIds&quot;:[1234567890123456]}]</p>
@@ -173,7 +171,7 @@ public class ListConsumeSummaryRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of records expected to be returned for a single query. We recommend that you explicitly pass a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.</p>
+         * <p>The maximum number of records expected to be returned in a single query. Explicitly pass a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -185,7 +183,7 @@ public class ListConsumeSummaryRequest extends Request {
         }
 
         /**
-         * <p>The token for the next page query. Do not specify this parameter for the first query. For subsequent queries, pass the value returned in the previous response.</p>
+         * <p>The token for the next page query. Omit this parameter for the first query. For subsequent queries, pass the value returned in the previous response.</p>
          * 
          * <strong>example:</strong>
          * <p>example-next-token</p>
@@ -293,7 +291,7 @@ public class ListConsumeSummaryRequest extends Request {
             }
 
             /**
-             * <p>The operator. Default value: <code>IN</code>. <code>IN</code> indicates inclusion or exact match, <code>NOT</code> indicates exclusion, and <code>PREFIX</code> indicates prefix match. For the specific support scope, see &quot;Common filtering&quot; in the supplementary description of request parameters.</p>
+             * <p>The operator. Default value: <code>IN</code>. <code>IN</code> indicates inclusion or exact match. <code>NOT</code> indicates exclusion. <code>PREFIX</code> indicates prefix match. For the specific support scope, see &quot;Common filtering&quot; in the supplementary description of request parameters.</p>
              * 
              * <strong>example:</strong>
              * <p>IN</p>
@@ -468,7 +466,8 @@ public class ListConsumeSummaryRequest extends Request {
             } 
 
             /**
-             * <p>The end time. For monthly queries, only one month is supported at a time. The value must be the same as the start month and formatted as <code>yyyy-MM</code>. For daily queries, this parameter is required and formatted as <code>yyyy-MM-dd</code>. The end date cannot be earlier than the start date, and both dates must be in the same month.</p>
+             * <p>The end time. For a monthly query, only one month is supported at a time. The value must be the same as the start month and formatted as <code>yyyy-MM</code>.</p>
+             * <p>For a daily query, this parameter is required and formatted as <code>yyyy-MM-dd</code>. It cannot be earlier than the start date, and the start and end dates must be in the same month.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-07</p>
@@ -479,11 +478,7 @@ public class ListConsumeSummaryRequest extends Request {
             }
 
             /**
-             * <p>The time granularity. Valid values:</p>
-             * <ul>
-             * <li><code>MONTHLY</code>: Aggregates data by month.</li>
-             * <li><code>DAILY</code>: Aggregates data by day.</li>
-             * </ul>
+             * <p>The time granularity. Valid values: <code>MONTHLY</code>: Summarizes by month. <code>DAILY</code>: Summarizes by day.</p>
              * 
              * <strong>example:</strong>
              * <p>DAILY</p>
@@ -494,7 +489,8 @@ public class ListConsumeSummaryRequest extends Request {
             }
 
             /**
-             * <p>The start time. The format is <code>yyyy-MM</code> for monthly queries and <code>yyyy-MM-dd</code> for daily queries.</p>
+             * <p>The start time. Format for monthly query: <code>yyyy-MM</code>.</p>
+             * <p>Format for daily query: <code>yyyy-MM-dd</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-01</p>

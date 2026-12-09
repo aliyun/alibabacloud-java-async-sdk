@@ -143,7 +143,7 @@ public class ListSplitSummaryRequest extends Request {
         } 
 
         /**
-         * <p>The common filter conditions. Supports filtering by product, commodity, region, billing item, fee type, resource, account, business unit, resource group, and split item. Different fields are combined by using the AND operator. Pass only one object for the same field. For more information, see the supplementary description of request parameters.</p>
+         * <p>The common filter conditions. Supports filtering by product, commodity, region, billing item, fee type, resource, account, financial unit, resource group, and split item. Different fields are combined by using the AND operator. Pass only one object for the same field. For more information, see the supplementary description of request parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;FilterField&quot;:&quot;SplitItemId&quot;,&quot;Operation&quot;:&quot;IN&quot;,&quot;Values&quot;:[&quot;example-bucket&quot;]}]</p>
@@ -169,7 +169,7 @@ public class ListSplitSummaryRequest extends Request {
         }
 
         /**
-         * <p>The query scope for enterprises and accounts. If this parameter is not passed, the bill scope of the current account is queried. Specify only one enterprise object per request. The actual accessible scope is limited by permissions.</p>
+         * <p>The query scope for enterprises and accounts. If this parameter is not specified, the billing scope of the current account is queried. Specify only one enterprise object per request. The actual accessible scope is limited by permissions.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;EcId&quot;:&quot;123456&quot;,&quot;AccountIds&quot;:[1234567890123456]}]</p>
@@ -182,7 +182,7 @@ public class ListSplitSummaryRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of records expected to return per page. Used in combination with <code>NextToken</code>. Pass a positive integer. We recommend that you explicitly set this parameter. Keep it unchanged during pagination. The actual number of returned records may be less than this value.</p>
+         * <p>The maximum number of records expected to return per page. This parameter is used together with <code>NextToken</code>. Pass a positive integer. Explicitly set this parameter and keep it unchanged during pagination. The actual number of returned records may be less than this value.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -194,7 +194,7 @@ public class ListSplitSummaryRequest extends Request {
         }
 
         /**
-         * <p>The token for querying the next page. Do not pass this parameter for the first query. For subsequent queries, pass the <code>NextToken</code> value returned in the previous response as is. The query ends when the token is empty or no longer returned. Do not construct or parse the token yourself. Keep <code>Period</code>, account scope, all filter conditions, and <code>MaxResults</code> consistent during pagination.</p>
+         * <p>The token for querying the next page. Do not specify this parameter for the first query. For subsequent queries, pass the <code>NextToken</code> value returned in the previous response. The query ends when the token is empty or no longer returned. Do not construct or parse the token yourself. Keep <code>Period</code>, account scope, all filter conditions, and <code>MaxResults</code> consistent during pagination.</p>
          * 
          * <strong>example:</strong>
          * <p>opaque-token-example</p>
@@ -206,7 +206,7 @@ public class ListSplitSummaryRequest extends Request {
         }
 
         /**
-         * <p>The query time range. This parameter is required and includes Granularity, StartTime, and EndTime. You can query only one billing month per request. If this parameter is passed, it overrides the legacy flat time parameters.</p>
+         * <p>The query time range. This parameter is required for business logic and includes Granularity, StartTime, and EndTime. You can query only one billing month per request. If specified, this parameter overrides the legacy flat time parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;Granularity&quot;:&quot;DAILY&quot;,&quot;StartTime&quot;:&quot;2026-09-01&quot;,&quot;EndTime&quot;:&quot;2026-09-07&quot;}</p>
@@ -304,7 +304,7 @@ public class ListSplitSummaryRequest extends Request {
             } 
 
             /**
-             * <p>The name of the filter field. This parameter is required when you set conditions. For supported fields and match rules, see the supplementary description of request parameters.</p>
+             * <p>The name of the filter field. This parameter is required when setting conditions. For supported fields and matching rules, see the supplementary description of request parameters.</p>
              * 
              * <strong>example:</strong>
              * <p>SplitItemId</p>
@@ -315,7 +315,7 @@ public class ListSplitSummaryRequest extends Request {
             }
 
             /**
-             * <p>The match method. Case-insensitive. If this parameter is not passed or is empty, the default value is IN. IN: includes. NOT: excludes. PREFIX: literal prefix match. For the supported scope of each field, see the supplementary description of request parameters.</p>
+             * <p>The matching method, which is case-insensitive. If this parameter is not specified or is empty, the default value is IN. Valid values: IN (includes), NOT (excludes), and PREFIX (literal prefix match). For the supported scope of each field, see the supplementary description of request parameters.</p>
              * 
              * <strong>example:</strong>
              * <p>IN</p>
@@ -397,7 +397,7 @@ public class ListSplitSummaryRequest extends Request {
             } 
 
             /**
-             * <p>The cost category name. It cannot be empty or consist only of whitespace characters.</p>
+             * <p>The cost category name. It cannot be empty or contain only whitespace characters.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -409,7 +409,7 @@ public class ListSplitSummaryRequest extends Request {
             }
 
             /**
-             * <p>The list of cost category values. Matches any given value under the specified cost category. If this parameter is not passed or an empty array is passed, only the existence of the cost category is required.</p>
+             * <p>The list of cost category values. The system matches any given value under the specified cost category. If this parameter is not specified or an empty array is passed, only the existence of the cost category is required.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;commerce&quot;]</p>
@@ -573,7 +573,7 @@ public class ListSplitSummaryRequest extends Request {
             } 
 
             /**
-             * <p>The end time. This parameter is inclusive. Required when Granularity is <code>DAILY</code>. The format is <code>yyyy-MM-dd</code>. It cannot be earlier than <code>StartTime</code> and must be in the same month as <code>StartTime</code>. Optional when Granularity is <code>MONTHLY</code>. If passed, it must be the same as <code>StartTime</code>.</p>
+             * <p>The end time, which is inclusive. This parameter is required for <code>DAILY</code> and must be in the <code>yyyy-MM-dd</code> format. It cannot be earlier than <code>StartTime</code> and must be in the same month as <code>StartTime</code>. For <code>MONTHLY</code>, this parameter is optional. If specified, it must be the same as <code>StartTime</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-07</p>
@@ -584,7 +584,7 @@ public class ListSplitSummaryRequest extends Request {
             }
 
             /**
-             * <p>The time granularity. This parameter is required. DAILY: aggregates by day. MONTHLY: aggregates by month. Case-insensitive.</p>
+             * <p>The time granularity. This parameter is required for business logic and is case-insensitive. Valid values: DAILY (aggregates by day) and MONTHLY (aggregates by month).</p>
              * 
              * <strong>example:</strong>
              * <p>DAILY</p>
@@ -595,7 +595,7 @@ public class ListSplitSummaryRequest extends Request {
             }
 
             /**
-             * <p>The start time. This parameter is required and is inclusive. The format is yyyy-MM when Granularity is MONTHLY, and yyyy-MM-dd when Granularity is DAILY.</p>
+             * <p>The start time. This parameter is required for business logic and is inclusive. The format is yyyy-MM for MONTHLY and yyyy-MM-dd for DAILY.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-01</p>
@@ -666,7 +666,7 @@ public class ListSplitSummaryRequest extends Request {
             } 
 
             /**
-             * <p>The tag key. It cannot be empty or consist only of whitespace characters.</p>
+             * <p>The tag key. It cannot be empty or contain only whitespace characters.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -678,7 +678,7 @@ public class ListSplitSummaryRequest extends Request {
             }
 
             /**
-             * <p>The list of tag values. Matches any given value under the specified tag key. If this parameter is not passed or an empty array is passed, only the existence of the tag key is required.</p>
+             * <p>The list of tag values. The system matches any given value under the specified tag key. If this parameter is not specified or an empty array is passed, only the existence of the tag key is required.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;prod&quot;]</p>

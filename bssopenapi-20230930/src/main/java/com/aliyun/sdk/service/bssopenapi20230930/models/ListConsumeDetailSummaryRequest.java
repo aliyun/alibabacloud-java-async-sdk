@@ -144,7 +144,10 @@ public class ListConsumeDetailSummaryRequest extends Request {
         } 
 
         /**
-         * CommonFilters.
+         * <p>The list of bill filter conditions. Each item specifies a field, a matching method, and candidate values. Multiple fields can be combined for filtering.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;FilterField&quot;:&quot;ProductCode&quot;,&quot;Operation&quot;:&quot;IN&quot;,&quot;Values&quot;:[&quot;ecs&quot;]}]</p>
          */
         public Builder commonFilters(java.util.List<CommonFilters> commonFilters) {
             String commonFiltersShrink = shrink(commonFilters, "CommonFilters", "json");
@@ -154,7 +157,10 @@ public class ListConsumeDetailSummaryRequest extends Request {
         }
 
         /**
-         * DimensionType.
+         * <p>The summary dimension. BILLING_ITEM summarizes by billing item, which is the default value. RESOURCE summarizes by resource. PRODUCT summarizes by product. ACCOUNT summarizes by account.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>BILLING_ITEM</p>
          */
         public Builder dimensionType(String dimensionType) {
             this.putQueryParameter("DimensionType", dimensionType);
@@ -163,7 +169,10 @@ public class ListConsumeDetailSummaryRequest extends Request {
         }
 
         /**
-         * EcIdAccountIds.
+         * <p>The enterprises and their accounts to query. If omitted or an empty list is passed, the current account is queried.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;EcId&quot;:&quot;100001&quot;,&quot;AccountIds&quot;:[1234567890123456]}]</p>
          */
         public Builder ecIdAccountIds(java.util.List<EcIdAccountIds> ecIdAccountIds) {
             String ecIdAccountIdsShrink = shrink(ecIdAccountIds, "EcIdAccountIds", "json");
@@ -173,7 +182,10 @@ public class ListConsumeDetailSummaryRequest extends Request {
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of summary records returned per page. Pass in a positive integer.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -182,7 +194,10 @@ public class ListConsumeDetailSummaryRequest extends Request {
         }
 
         /**
-         * Nbid.
+         * <p>The level-1 marketplace ID. If omitted, the marketplace to which the current user belongs is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>26842</p>
          */
         public Builder nbid(String nbid) {
             this.putQueryParameter("Nbid", nbid);
@@ -191,7 +206,10 @@ public class ListConsumeDetailSummaryRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The pagination token. Omit this parameter for the first query. For subsequent queries, pass in the NextToken returned in the previous response.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>eyJwYWdlIjoyfQ==</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -200,7 +218,11 @@ public class ListConsumeDetailSummaryRequest extends Request {
         }
 
         /**
+         * <p>The billing period and time granularity for the query. Query a date range within the same billing month by day, or query a single billing month by month.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;Granularity&quot;:&quot;DAILY&quot;,&quot;StartTime&quot;:&quot;2025-08-06&quot;,&quot;EndTime&quot;:&quot;2025-08-06&quot;}</p>
          */
         public Builder period(Period period) {
             String periodShrink = shrink(period, "Period", "json");
@@ -282,7 +304,10 @@ public class ListConsumeDetailSummaryRequest extends Request {
             } 
 
             /**
-             * FilterField.
+             * <p>The name of the filter field. For example, use ProductCode to filter cloud products and CommodityCode to filter commodities. For optional fields and operations, refer to the supplementary description of request parameters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ProductCode</p>
              */
             public Builder filterField(String filterField) {
                 this.filterField = filterField;
@@ -290,7 +315,10 @@ public class ListConsumeDetailSummaryRequest extends Request {
             }
 
             /**
-             * Operation.
+             * <p>The matching method. The operator is case-insensitive. IN indicates including any candidate value, which is the default value. NOT indicates excluding candidate values. PREFIX indicates matching a specified prefix. For operations supported by each field, refer to the supplementary description of request parameters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>IN</p>
              */
             public Builder operation(String operation) {
                 this.operation = operation;
@@ -298,7 +326,10 @@ public class ListConsumeDetailSummaryRequest extends Request {
             }
 
             /**
-             * Values.
+             * <p>The candidate values for the field. The elements are strings. For example, pass in product codes when filtering by cloud product.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;ecs&quot;]</p>
              */
             public Builder values(java.util.List<String> values) {
                 this.values = values;
@@ -365,7 +396,10 @@ public class ListConsumeDetailSummaryRequest extends Request {
             } 
 
             /**
-             * AccountIds.
+             * <p>The list of account IDs to query under the enterprise. Leave it empty to select all accounts that you have permission to query under the enterprise.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[1234567890123456]</p>
              */
             public Builder accountIds(java.util.List<Long> accountIds) {
                 this.accountIds = accountIds;
@@ -373,7 +407,10 @@ public class ListConsumeDetailSummaryRequest extends Request {
             }
 
             /**
-             * EcId.
+             * <p>The ID of the enterprise entity to query. Use this parameter together with AccountIds in the same item.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100001</p>
              */
             public Builder ecId(String ecId) {
                 this.ecId = ecId;
@@ -453,7 +490,10 @@ public class ListConsumeDetailSummaryRequest extends Request {
             } 
 
             /**
-             * EndTime.
+             * <p>Required for daily summary in YYYY-MM-DD format. The end date can be the same as the start date, must be within the same billing month, and must not be earlier than the start date. Optional for monthly summary. If specified, it must be the same as StartTime.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2025-08-06</p>
              */
             public Builder endTime(String endTime) {
                 this.endTime = endTime;
@@ -461,7 +501,10 @@ public class ListConsumeDetailSummaryRequest extends Request {
             }
 
             /**
-             * Granularity.
+             * <p>Required. DAILY indicates summary by day, and MONTHLY indicates summary by month.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DAILY</p>
              */
             public Builder granularity(String granularity) {
                 this.granularity = granularity;
@@ -469,7 +512,10 @@ public class ListConsumeDetailSummaryRequest extends Request {
             }
 
             /**
-             * StartTime.
+             * <p>Required. Specify the start date in YYYY-MM-DD format for daily summary, or the billing month in YYYY-MM format for monthly summary.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2025-08-06</p>
              */
             public Builder startTime(String startTime) {
                 this.startTime = startTime;
