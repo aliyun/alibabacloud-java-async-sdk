@@ -106,7 +106,7 @@ public class DescribeDiagnosisDimensionsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The source IP addresses.</p>
+         * <p>The list of source IP addresses.</p>
          */
         public Builder clientIps(java.util.List<String> clientIps) {
             this.clientIps = clientIps;
@@ -114,7 +114,7 @@ public class DescribeDiagnosisDimensionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The databases.</p>
+         * <p>The list of databases.</p>
          */
         public Builder databases(java.util.List<String> databases) {
             this.databases = databases;
@@ -133,7 +133,7 @@ public class DescribeDiagnosisDimensionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The resource groups.</p>
+         * <p>The list of resource groups.</p>
          */
         public Builder resourceGroups(java.util.List<String> resourceGroups) {
             this.resourceGroups = resourceGroups;
@@ -141,7 +141,7 @@ public class DescribeDiagnosisDimensionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The usernames.</p>
+         * <p>The list of usernames.</p>
          */
         public Builder userNames(java.util.List<String> userNames) {
             this.userNames = userNames;

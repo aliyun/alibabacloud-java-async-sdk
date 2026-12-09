@@ -215,9 +215,9 @@ public class DescribeSyncJobListRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.</p>
+         * <p>The ID of the Data Warehouse Edition cluster.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all Data Warehouse Edition clusters in the specified region.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -231,7 +231,7 @@ public class DescribeSyncJobListRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to obtain details about the source instance or cluster.</p>
+         * <p>Specifies whether to retrieve the details of the source instance.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -261,7 +261,7 @@ public class DescribeSyncJobListRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page 1. Default value: 1.</p>
+         * <p>The page number. Valid values: an integer greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -287,7 +287,7 @@ public class DescribeSyncJobListRequest extends Request {
         /**
          * <p>The region ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query information about supported regions and zones, including region IDs.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -319,7 +319,7 @@ public class DescribeSyncJobListRequest extends Request {
         }
 
         /**
-         * <p>The description of the source cluster.</p>
+         * <p>The description of the source instance.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -331,10 +331,7 @@ public class DescribeSyncJobListRequest extends Request {
         }
 
         /**
-         * <p>The ID of the source cluster. You can call the <a href="https://help.aliyun.com/document_detail/170879.html">DescribeDBClusters</a> operation to query backup set IDs.</p>
-         * <blockquote>
-         * <p> If you want to restore the data of an ApsaraDB for ClickHouse cluster, this parameter is required.</p>
-         * </blockquote>
+         * <p>The source instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>pc-t4n766v2llx852n81</p>
@@ -346,7 +343,7 @@ public class DescribeSyncJobListRequest extends Request {
         }
 
         /**
-         * <p>The source database type.</p>
+         * <p>The type of the source database.</p>
          * 
          * <strong>example:</strong>
          * <p>sls</p>

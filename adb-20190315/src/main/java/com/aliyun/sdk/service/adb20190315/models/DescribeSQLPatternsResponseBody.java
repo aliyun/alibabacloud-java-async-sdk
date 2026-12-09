@@ -117,7 +117,7 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of entries on the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -128,7 +128,7 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried SQL patterns.</p>
+         * <p>The detailed information of the SQL patterns.</p>
          */
         public Builder patternDetails(java.util.List<PatternDetails> patternDetails) {
             this.patternDetails = patternDetails;
@@ -147,7 +147,7 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -593,7 +593,7 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The IP address of the SQL client that commits the SQL pattern.</p>
+             * <p>The IP address of the client that submitted the SQL statement related to the pattern.</p>
              * 
              * <strong>example:</strong>
              * <p>192.168.xx.xx</p>
@@ -604,7 +604,7 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The average execution duration of the SQL pattern within the query time range. Unit: milliseconds.</p>
+             * <p>The average time taken to execute the pattern within the query time range. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>234.78</p>
@@ -615,7 +615,7 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The average operation duration.</p>
+             * <p>The average CPU cost. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -626,7 +626,7 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The average peak memory usage of the SQL pattern within the query time range. Unit: bytes.</p>
+             * <p>The average peak memory usage of the pattern within the query time range. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>234.22</p>
@@ -637,7 +637,7 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The average total amount of time consumed by the SQL pattern within the query time range. Unit: milliseconds.</p>
+             * <p>The average total time consumed by the pattern within the query time range. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -648,10 +648,10 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The average scan duration.</p>
+             * <p>The average CPU cost for table scans. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
-             * <p>3</p>
+             * <p>5</p>
              */
             public Builder averageScanCost(Double averageScanCost) {
                 this.averageScanCost = averageScanCost;
@@ -659,7 +659,7 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The average amount of data scanned based on the SQL pattern within the query time range. Unit: bytes.</p>
+             * <p>The average amount of data scanned by the pattern within the query time range. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>234149.23</p>
@@ -670,14 +670,14 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the execution of the SQL pattern can be blocked. Valid values:</p>
+             * <p>Specifies whether the execution of the current SQL pattern can be blocked. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * </ul>
-             * <blockquote>
-             * <p>Only SELECT and INSERT statements can be blocked.</p>
+             * <li><strong>true</strong>: The execution can be blocked.</li>
+             * <li><strong>false</strong>: The execution cannot be blocked.<blockquote>
+             * <p>Currently, AnalyticDB for MySQL only supports blocking SELECT and INSERT statements.</p>
              * </blockquote>
+             * </li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -688,7 +688,7 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of failed queries executed in association with the SQL pattern within the query time range.</p>
+             * <p>The number of failures of the pattern within the query time range.</p>
              * 
              * <strong>example:</strong>
              * <p>234</p>
@@ -699,7 +699,7 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum execution duration of the SQL pattern within the query time range. Unit: milliseconds.</p>
+             * <p>The maximum time taken to execute the pattern within the query time range. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>2142</p>
@@ -710,10 +710,10 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum operation duration.</p>
+             * <p>The maximum CPU cost. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
-             * <p>10</p>
+             * <p>5</p>
              */
             public Builder maxOperatorCost(Double maxOperatorCost) {
                 this.maxOperatorCost = maxOperatorCost;
@@ -721,7 +721,7 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum peak memory usage of the SQL pattern within the query time range. Unit: bytes.</p>
+             * <p>The maximum peak memory usage of the pattern within the query time range. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>234149</p>
@@ -732,7 +732,7 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum total amount of time consumed by the SQL pattern within the query time range. Unit: milliseconds.</p>
+             * <p>The maximum total time consumed by the pattern within the query time range. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>2341</p>
@@ -743,10 +743,10 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum scan duration.</p>
+             * <p>The maximum CPU cost for table scans. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
-             * <p>7</p>
+             * <p>5</p>
              */
             public Builder maxScanCost(Double maxScanCost) {
                 this.maxScanCost = maxScanCost;
@@ -754,7 +754,7 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum amount of data scanned based on the SQL pattern within the query time range. Unit: bytes.</p>
+             * <p>The maximum amount of data scanned by the pattern within the query time range. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>234149</p>
@@ -765,10 +765,10 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operation duration percentage.</p>
+             * <p>The percentage of the total CPU cost. Unit: %.</p>
              * 
              * <strong>example:</strong>
-             * <p>75</p>
+             * <p>20</p>
              */
             public Builder operatorCostPercentage(Double operatorCostPercentage) {
                 this.operatorCostPercentage = operatorCostPercentage;
@@ -776,10 +776,10 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total operation duration.</p>
+             * <p>The total CPU cost. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
-             * <p>20</p>
+             * <p>5</p>
              */
             public Builder operatorCostSum(Double operatorCostSum) {
                 this.operatorCostSum = operatorCostSum;
@@ -787,7 +787,7 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The earliest commit time of the SQL pattern within the query time range. Unit: milliseconds.</p>
+             * <p>The earliest submission time of the pattern within the query time range. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-11-12 03:06:00</p>
@@ -809,10 +809,10 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The peak memory percentage.</p>
+             * <p>The percentage of the total peak memory usage. Unit: %.</p>
              * 
              * <strong>example:</strong>
-             * <p>80</p>
+             * <p>10</p>
              */
             public Builder peakMemoryPercentage(Double peakMemoryPercentage) {
                 this.peakMemoryPercentage = peakMemoryPercentage;
@@ -820,10 +820,10 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total peak memory.</p>
+             * <p>The total peak memory usage. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
-             * <p>3600</p>
+             * <p>5</p>
              */
             public Builder peakMemorySum(Double peakMemorySum) {
                 this.peakMemorySum = peakMemorySum;
@@ -831,7 +831,7 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of queries executed in association with the SQL pattern within the query time range.</p>
+             * <p>The number of executions of the pattern within the query time range.</p>
              * 
              * <strong>example:</strong>
              * <p>345</p>
@@ -842,10 +842,10 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The queue duration of the SQL statement. Unit: milliseconds.</p>
+             * <p>The percentage of the total time consumed by a single pattern within the query time range out of the total time consumed by all patterns. Unit: %.</p>
              * 
              * <strong>example:</strong>
-             * <p>80</p>
+             * <p>10</p>
              */
             public Builder queryTimePercentage(Double queryTimePercentage) {
                 this.queryTimePercentage = queryTimePercentage;
@@ -853,7 +853,7 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total query duration.</p>
+             * <p>The total time consumed. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -864,7 +864,7 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The statement of the SQL pattern.</p>
+             * <p>The specific statement of the SQL pattern.</p>
              * 
              * <strong>example:</strong>
              * <p>SELECT * FROM KEPLER_META_NODE_STATIC_INFO WHERE elastic_node = ? OR (elastic_node = ? AND enable = ?)</p>
@@ -875,10 +875,10 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scan duration percentage.</p>
+             * <p>The percentage of the total data scan cost. Unit: %.</p>
              * 
              * <strong>example:</strong>
-             * <p>75</p>
+             * <p>5</p>
              */
             public Builder scanCostPercentage(Double scanCostPercentage) {
                 this.scanCostPercentage = scanCostPercentage;
@@ -886,10 +886,10 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total scan duration.</p>
+             * <p>The total data scan cost. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
-             * <p>11</p>
+             * <p>5</p>
              */
             public Builder scanCostSum(Double scanCostSum) {
                 this.scanCostSum = scanCostSum;
@@ -897,7 +897,7 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of time consumed to scan data from a data source in the task. Unit: milliseconds.</p>
+             * <p>The percentage of the total amount of data scanned. Unit: %.</p>
              * 
              * <strong>example:</strong>
              * <p>80</p>
@@ -908,10 +908,10 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Total total scan size.</p>
+             * <p>The total amount of data scanned. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
-             * <p>3</p>
+             * <p>5</p>
              */
             public Builder scanSizeSum(Double scanSizeSum) {
                 this.scanSizeSum = scanSizeSum;
@@ -919,7 +919,7 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tables scanned based on the SQL pattern.</p>
+             * <p>The names of the database tables scanned by the SQL pattern.</p>
              * 
              * <strong>example:</strong>
              * <p>tpch.orders</p>
@@ -930,7 +930,7 @@ public class DescribeSQLPatternsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database username that is used to commit the SQL pattern.</p>
+             * <p>The database username that submitted the SQL statement related to the pattern.</p>
              * 
              * <strong>example:</strong>
              * <p>reporter</p>

@@ -80,7 +80,7 @@ public class CreateAccountResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</p>
+         * <p>The ID of the Data Warehouse Edition cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>am-bp1r053byu48p****</p>
@@ -91,7 +91,7 @@ public class CreateAccountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>2FED790E-FB61-4721-8C1C-07C627FA5A19</p>
@@ -102,7 +102,7 @@ public class CreateAccountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The task ID.</p>
+         * <p>The ID of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>1564657730</p>

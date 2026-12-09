@@ -150,7 +150,7 @@ public class DescribeKmsKeysRequest extends Request {
         /**
          * <p>The region ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/612393.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/612393.html">DescribeRegions</a> operation to query the region ID of the cluster.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -184,7 +184,7 @@ public class DescribeKmsKeysRequest extends Request {
         /**
          * <p>The zone ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeRegions</a> operation to query the most recent zone list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the zone ID.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

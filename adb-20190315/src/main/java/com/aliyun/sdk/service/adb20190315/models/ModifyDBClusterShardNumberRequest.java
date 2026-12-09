@@ -202,7 +202,7 @@ public class ModifyDBClusterShardNumberRequest extends Request {
         /**
          * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the information about all AnalyticDB for MySQL Data Warehouse Edition clusters within a region, including cluster IDs.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters in the specified region.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -216,10 +216,10 @@ public class ModifyDBClusterShardNumberRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to perform only a dry run. Valid values:</p>
+         * <p>Specifies whether to only precheck the request. Default value: false. Valid values:</p>
          * <ul>
-         * <li>true: sends a request to check whether the cluster meets the prerequisites for changing the number of shards and whether the desired number of shards is valid, but <strong>does not</strong> perform the change operation.</li>
-         * <li>false (default): sends a request to perform a check and trigger the change operation.</li>
+         * <li>true: Sends a check request to verify whether the instance meets the prerequisites for modifying the number of shards and whether the specified target number of shards is valid. The modification is <strong>not</strong> executed.</li>
+         * <li>false (default): Sends a normal request. After the request passes the check, a background task is triggered to change the number of shards for the cluster.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -232,7 +232,7 @@ public class ModifyDBClusterShardNumberRequest extends Request {
         }
 
         /**
-         * IsRollback.
+         * <p>Specifies whether to roll back the operation.</p>
          */
         public Builder isRollback(Boolean isRollback) {
             this.putQueryParameter("IsRollback", isRollback);
@@ -241,7 +241,7 @@ public class ModifyDBClusterShardNumberRequest extends Request {
         }
 
         /**
-         * <p>The desired number of shards.</p>
+         * <p>The target number of shards.</p>
          * 
          * <strong>example:</strong>
          * <p>256</p>
@@ -273,7 +273,7 @@ public class ModifyDBClusterShardNumberRequest extends Request {
         /**
          * <p>The region ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query region IDs.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -304,7 +304,7 @@ public class ModifyDBClusterShardNumberRequest extends Request {
         }
 
         /**
-         * <p>The point in time when you want the system to perform the change operation. Specify the time in the ISO 8601 standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time must be in UTC.</p>
+         * <p>The time when the system executes the operation for the target pending O&amp;M event. Specify the time in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time must be in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-07-09T22:00:00Z</p>
@@ -316,15 +316,15 @@ public class ModifyDBClusterShardNumberRequest extends Request {
         }
 
         /**
-         * <p>The mode in which you want the change operation to be performed. Valid values:</p>
+         * <p>The execution time of the modification. Valid values:</p>
          * <ul>
-         * <li><strong>Immediate</strong> (default): immediately performs the change operation.</li>
-         * <li><strong>MaintainTime</strong>: performs the change operation within the maintenance window of the cluster. You can call the ModifyDBInstanceMaintainTime operation to change the maintenance window.</li>
-         * <li><strong>ScheduleTime</strong>: performs the change operation at the point in time that you specify. If you specify this value, you must also specify <strong>SwitchTime</strong>.</li>
+         * <li><strong>0</strong>: Default value. The modification is executed immediately.</li>
+         * <li><strong>1</strong>: The modification is executed within the O&amp;M window of the instance.</li>
+         * <li><strong>2</strong>: The modification is executed at a specified time. If you set this parameter to 2, you must also specify the <strong>SwitchTime</strong> parameter.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>Immediate</p>
+         * <p>0</p>
          */
         public Builder switchTimeMode(Long switchTimeMode) {
             this.putQueryParameter("SwitchTimeMode", switchTimeMode);

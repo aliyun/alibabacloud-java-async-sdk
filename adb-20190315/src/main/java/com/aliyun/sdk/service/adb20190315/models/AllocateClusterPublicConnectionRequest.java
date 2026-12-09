@@ -132,9 +132,9 @@ public class AllocateClusterPublicConnectionRequest extends Request {
         /**
          * <p>The prefix of the public endpoint.</p>
          * <ul>
-         * <li>The prefix must contain lowercase letters, digits, and hyphens (-). It must start with a lowercase letter.</li>
-         * <li>The prefix can be up to 30 characters in length.</li>
-         * <li>By default, the cluster name is used as the prefix of the public endpoint.</li>
+         * <li>It must start with a lowercase letter and consist of lowercase letters, digits, and hyphens (-).</li>
+         * <li>It can be up to 30 characters in length.</li>
+         * <li>The default value is the cluster name.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -147,7 +147,7 @@ public class AllocateClusterPublicConnectionRequest extends Request {
         }
 
         /**
-         * <p>The Data Warehouse Edition Cluster ID of AnalyticDB for MySQL. You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to retrieve all Data Warehouse Edition cluster IDs within the specified region.</p>
+         * <p>The ID of the Data Warehouse Edition cluster. You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all Data Warehouse Edition clusters in the specified region.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

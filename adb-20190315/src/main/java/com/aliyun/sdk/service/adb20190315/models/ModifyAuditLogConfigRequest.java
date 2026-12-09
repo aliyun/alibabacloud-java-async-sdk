@@ -146,10 +146,12 @@ public class ModifyAuditLogConfigRequest extends Request {
         } 
 
         /**
-         * <p>The status of SQL audit. Valid values:</p>
+         * <p>The status of the SQL audit feature. Valid values:</p>
          * <ul>
-         * <li><strong>on</strong>: SQL audit is enabled.</li>
-         * <li><strong>off</strong>: SQL audit is disabled.</li>
+         * <li><p><strong>on</strong>: Enable SQL audit.</p>
+         * </li>
+         * <li><p><strong>off</strong>: Disable SQL audit.</p>
+         * </li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -163,7 +165,7 @@ public class ModifyAuditLogConfigRequest extends Request {
         }
 
         /**
-         * <p>The ID of the cluster.</p>
+         * <p>The cluster ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -194,7 +196,7 @@ public class ModifyAuditLogConfigRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region. You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to view available region IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

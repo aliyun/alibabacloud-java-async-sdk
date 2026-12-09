@@ -106,7 +106,7 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The queried O&amp;M tasks.</p>
+         * <p>The list of items.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -147,7 +147,7 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -554,10 +554,12 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the O&amp;M task can be canceled. Valid values:</p>
+             * <p>Specifies whether the event can be canceled. Valid values:</p>
              * <ul>
-             * <li>0: no.</li>
-             * <li>1: yes.</li>
+             * <li><p>0: no</p>
+             * </li>
+             * <li><p>1: yes</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -569,10 +571,12 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the execution time of the O&amp;M task can be changed. Valid values:</p>
+             * <p>Specifies whether the time can be modified. Valid values:</p>
              * <ul>
-             * <li>0: no.</li>
-             * <li>1: yes.</li>
+             * <li><p>0: no</p>
+             * </li>
+             * <li><p>1: yes</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -584,7 +588,7 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trigger level of the O&amp;M task.</p>
+             * <p>The change level.</p>
              * 
              * <strong>example:</strong>
              * <p>all</p>
@@ -595,7 +599,7 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trigger level of the O&amp;M task.</p>
+             * <p>The change level in English.</p>
              * 
              * <strong>example:</strong>
              * <p>Risk repairment</p>
@@ -606,7 +610,7 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trigger level of the O&amp;M task in Chinese.</p>
+             * <p>The change level in Chinese.</p>
              * 
              * <strong>example:</strong>
              * <p>System maintenance</p>
@@ -617,7 +621,7 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the O&amp;M task was created.</p>
+             * <p>The creation time.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-06-15T16:00:00Z</p>
@@ -628,7 +632,7 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The zone ID.</p>
+             * <p>The current availability zone.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-beijing-k</p>
@@ -661,7 +665,7 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the O&amp;M task.</p>
+             * <p>The deadline.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-06-15T16:00:00Z</p>
@@ -672,7 +676,7 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The O&amp;M task ID.</p>
+             * <p>The task ID.</p>
              * 
              * <strong>example:</strong>
              * <p>2389899</p>
@@ -683,7 +687,7 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The impact of the O&amp;M task.</p>
+             * <p>The impact.</p>
              * 
              * <strong>example:</strong>
              * <p>TransientDisconnectionAndMinorVersionUpgrade</p>
@@ -694,7 +698,7 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The impact of the O&amp;M task.</p>
+             * <p>The impact description in English.</p>
              * 
              * <strong>example:</strong>
              * <p>Transient instance disconnection, minor version upgrade</p>
@@ -705,10 +709,10 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The impact of the O&amp;M task in Chinese.</p>
+             * <p>The impact description in Chinese.</p>
              * 
              * <strong>example:</strong>
-             * <p>Service interruption and minor version update</p>
+             * <p>Instance transient disconnection, minor version update</p>
              */
             public Builder impactZh(String impactZh) {
                 this.impactZh = impactZh;
@@ -716,10 +720,10 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the O&amp;M task.</p>
+             * <p>The description.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>The description of the cluster to be maintained</p>
              */
             public Builder insComment(String insComment) {
                 this.insComment = insComment;
@@ -727,7 +731,7 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the cluster.</p>
+             * <p>The cluster name.</p>
              * 
              * <strong>example:</strong>
              * <p>am-2ze307ym37t762hnl</p>
@@ -738,7 +742,7 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the O&amp;M task was modified.</p>
+             * <p>The modification time.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-06-15T16:00:00Z</p>
@@ -749,7 +753,7 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The preparation time period for the O&amp;M task.</p>
+             * <p>The preparation interval.</p>
              * 
              * <strong>example:</strong>
              * <p>03:00:00</p>
@@ -760,7 +764,7 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID.</p>
+             * <p>The region.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -771,10 +775,10 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The response message.</p>
+             * <p>The result information.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>The result information of the O&amp;M task</p>
              */
             public Builder resultInfo(String resultInfo) {
                 this.resultInfo = resultInfo;
@@ -782,7 +786,7 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the O&amp;M task.</p>
+             * <p>The start time.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-06-15T16:00:00Z</p>
@@ -793,10 +797,12 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the O&amp;M task. Valid values:</p>
+             * <p>The status. Valid values:</p>
              * <ul>
-             * <li>3: pending.</li>
-             * <li>4: executing.</li>
+             * <li><p>3: pending</p>
+             * </li>
+             * <li><p>4: running</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -808,7 +814,7 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The child instance IDs.</p>
+             * <p>The list of sub-instances.</p>
              */
             public Builder subInsNames(java.util.List<String> subInsNames) {
                 this.subInsNames = subInsNames;
@@ -816,7 +822,7 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the switchover was performed.</p>
+             * <p>The switchover time.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-06-15T16:00:00Z</p>
@@ -827,7 +833,7 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The parameters of the O&amp;M task.</p>
+             * <p>The task parameters.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;outer_user_params&quot;:{&quot;TargetMinorVersion&quot;:&quot;3.2.2.6&quot;,&quot;detailCode&quot;:&quot;OldKernelVersionUpgrade&quot;,&quot;cancelCode&quot;:&quot;OutOfNewFeatureAndStability&quot;},&quot;params&quot;:{},&quot;internal_params&quot;:{&quot;instanceInfo&quot;:[],&quot;destHostInfo&quot;:[]}}</p>
@@ -838,7 +844,7 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the O&amp;M task.</p>
+             * <p>The task type.</p>
              * 
              * <strong>example:</strong>
              * <p>rds_apsaradb_upgrade</p>
@@ -849,7 +855,7 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the O&amp;M task.</p>
+             * <p>The task type in English.</p>
              * 
              * <strong>example:</strong>
              * <p>Minor version update</p>
@@ -860,10 +866,10 @@ public class DescribeActiveOperationTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the O&amp;M task in Chinese.</p>
+             * <p>The task type in Chinese.</p>
              * 
              * <strong>example:</strong>
-             * <p>Minor version update</p>
+             * <p>Minor version upgrade</p>
              */
             public Builder taskTypeZh(String taskTypeZh) {
                 this.taskTypeZh = taskTypeZh;

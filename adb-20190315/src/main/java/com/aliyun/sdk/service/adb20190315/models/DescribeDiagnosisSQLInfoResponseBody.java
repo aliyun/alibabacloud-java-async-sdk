@@ -80,7 +80,7 @@ public class DescribeDiagnosisSQLInfoResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Execution details of the SQL statement, including the SQL statement text, statistics, execution plan, and operator information.</p>
+         * <p>The execute details of the SQL statement, including the detailed SQL statement, statistics information, execute plan, and operator information.</p>
          */
         public Builder diagnosisSQLInfo(String diagnosisSQLInfo) {
             this.diagnosisSQLInfo = diagnosisSQLInfo;
@@ -88,7 +88,7 @@ public class DescribeDiagnosisSQLInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -99,7 +99,7 @@ public class DescribeDiagnosisSQLInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Execution details of the query by stage.</p>
+         * <p>The stage execution information of the query.</p>
          */
         public Builder stageInfos(java.util.List<StageInfos> stageInfos) {
             this.stageInfos = stageInfos;
@@ -256,7 +256,7 @@ public class DescribeDiagnosisSQLInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The total amount of input data in the stage. Unit: bytes.</p>
+             * <p>The total amount of input data for the stage, in bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>2341</p>
@@ -267,7 +267,7 @@ public class DescribeDiagnosisSQLInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of input rows in the stage.</p>
+             * <p>The total number of input rows for the stage.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
@@ -278,7 +278,7 @@ public class DescribeDiagnosisSQLInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total amount of time consumed by all operators in the stage. Unit: milliseconds.</p>
+             * <p>The cumulative execution duration of operators in the stage, in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>2341</p>
@@ -289,7 +289,7 @@ public class DescribeDiagnosisSQLInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total amount of output data in the stage. Unit: bytes.</p>
+             * <p>The total amount of output data for the stage, in bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>12344</p>
@@ -300,7 +300,7 @@ public class DescribeDiagnosisSQLInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of output rows in the stage.</p>
+             * <p>The total number of output rows for the stage.</p>
              * 
              * <strong>example:</strong>
              * <p>231</p>
@@ -311,7 +311,7 @@ public class DescribeDiagnosisSQLInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total peak memory of the stage. Unit: bytes.</p>
+             * <p>The peak memory usage for the stage, in bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>3421</p>
@@ -333,7 +333,7 @@ public class DescribeDiagnosisSQLInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the stage.</p>
+             * <p>The stage ID.</p>
              * 
              * <strong>example:</strong>
              * <p>Stage[26]</p>
@@ -344,7 +344,7 @@ public class DescribeDiagnosisSQLInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The state of the stage.</p>
+             * <p>The status of the stage.</p>
              * 
              * <strong>example:</strong>
              * <p>RUNNING</p>

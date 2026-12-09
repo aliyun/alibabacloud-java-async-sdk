@@ -67,7 +67,7 @@ public class DescribeKmsKeysResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The queried KMS keys.</p>
+         * KmsKeys.
          */
         public Builder kmsKeys(KmsKeys kmsKeys) {
             this.kmsKeys = kmsKeys;
@@ -144,10 +144,7 @@ public class DescribeKmsKeysResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The alias of the key.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>mykey</p>
+             * KeyAlias.
              */
             public Builder keyAlias(String keyAlias) {
                 this.keyAlias = keyAlias;
@@ -155,10 +152,7 @@ public class DescribeKmsKeysResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the key.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2e81355b-f8e7-4090-8082-a8f8124a621c</p>
+             * KeyId.
              */
             public Builder keyId(String keyId) {
                 this.keyId = keyId;

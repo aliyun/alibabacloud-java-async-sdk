@@ -67,7 +67,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The queried cluster information.</p>
+         * Items.
          */
         public Builder items(Items items) {
             this.items = items;
@@ -144,13 +144,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The tag key.</p>
-             * <blockquote>
-             * <p> You can call the <a href="https://help.aliyun.com/document_detail/179253.html">TagResources</a> operation to add a tag to the cluster.</p>
-             * </blockquote>
-             * 
-             * <strong>example:</strong>
-             * <p>tag1</p>
+             * Key.
              */
             public Builder key(String key) {
                 this.key = key;
@@ -158,10 +152,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag value.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test1</p>
+             * Value.
              */
             public Builder value(String value) {
                 this.value = value;
@@ -334,10 +325,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The end time of the job step. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2024-03-10T10:28:34Z</p>
+             * EndTime.
              */
             public Builder endTime(String endTime) {
                 this.endTime = endTime;
@@ -345,10 +333,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the job step. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2024-03-10T09:28:34Z</p>
+             * StartTime.
              */
             public Builder startTime(String startTime) {
                 this.startTime = startTime;
@@ -356,10 +341,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the job step.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Apply resource</p>
+             * StepDesc.
              */
             public Builder stepDesc(String stepDesc) {
                 this.stepDesc = stepDesc;
@@ -367,10 +349,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the job step.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>ApplyResource</p>
+             * StepName.
              */
             public Builder stepName(String stepName) {
                 this.stepName = stepName;
@@ -378,10 +357,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The progress of the job step. Unit: %.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>50</p>
+             * StepProgress.
              */
             public Builder stepProgress(String stepProgress) {
                 this.stepProgress = stepProgress;
@@ -389,15 +365,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the job step. Valid values:</p>
-             * <ul>
-             * <li><strong>NOT_RUN</strong></li>
-             * <li><strong>RUNNING</strong></li>
-             * <li><strong>SUCCEED</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>SUCCEED</p>
+             * StepStatus.
              */
             public Builder stepStatus(String stepStatus) {
                 this.stepStatus = stepStatus;
@@ -544,10 +512,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the job.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>analyticDBFlexibleScaleOut</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -555,10 +520,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The progress of the job. Unit: %.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>10</p>
+             * Progress.
              */
             public Builder progress(String progress) {
                 this.progress = progress;
@@ -566,15 +528,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the job. Valid values:</p>
-             * <ul>
-             * <li><strong>NOT_RUN</strong></li>
-             * <li><strong>RUNNING</strong></li>
-             * <li><strong>SUCCEED</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>RUNNING</p>
+             * Status.
              */
             public Builder status(String status) {
                 this.status = status;
@@ -582,7 +536,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The job steps.</p>
+             * StepList.
              */
             public Builder stepList(TaskInfoStepList stepList) {
                 this.stepList = stepList;
@@ -702,6 +656,9 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("MaintainTime")
         private String maintainTime;
 
+        @com.aliyun.core.annotation.NameInMap("McpAccessEnabled")
+        private Boolean mcpAccessEnabled;
+
         @com.aliyun.core.annotation.NameInMap("Mode")
         private String mode;
 
@@ -740,6 +697,9 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("StorageResource")
         private String storageResource;
+
+        @com.aliyun.core.annotation.NameInMap("SupportedFeatures")
+        private java.util.Map<String, String> supportedFeatures;
 
         @com.aliyun.core.annotation.NameInMap("Tags")
         private Tags tags;
@@ -796,6 +756,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             this.lockMode = builder.lockMode;
             this.lockReason = builder.lockReason;
             this.maintainTime = builder.maintainTime;
+            this.mcpAccessEnabled = builder.mcpAccessEnabled;
             this.mode = builder.mode;
             this.payType = builder.payType;
             this.port = builder.port;
@@ -809,6 +770,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             this.secondaryVSwitchId = builder.secondaryVSwitchId;
             this.secondaryZoneId = builder.secondaryZoneId;
             this.storageResource = builder.storageResource;
+            this.supportedFeatures = builder.supportedFeatures;
             this.tags = builder.tags;
             this.taskInfo = builder.taskInfo;
             this.userENIStatus = builder.userENIStatus;
@@ -1058,6 +1020,13 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
         }
 
         /**
+         * @return mcpAccessEnabled
+         */
+        public Boolean getMcpAccessEnabled() {
+            return this.mcpAccessEnabled;
+        }
+
+        /**
          * @return mode
          */
         public String getMode() {
@@ -1149,6 +1118,13 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
         }
 
         /**
+         * @return supportedFeatures
+         */
+        public java.util.Map<String, String> getSupportedFeatures() {
+            return this.supportedFeatures;
+        }
+
+        /**
          * @return tags
          */
         public Tags getTags() {
@@ -1231,6 +1207,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             private String lockMode; 
             private String lockReason; 
             private String maintainTime; 
+            private Boolean mcpAccessEnabled; 
             private String mode; 
             private String payType; 
             private Integer port; 
@@ -1244,6 +1221,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             private String secondaryVSwitchId; 
             private String secondaryZoneId; 
             private String storageResource; 
+            private java.util.Map<String, String> supportedFeatures; 
             private Tags tags; 
             private TaskInfo taskInfo; 
             private Boolean userENIStatus; 
@@ -1289,6 +1267,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
                 this.lockMode = model.lockMode;
                 this.lockReason = model.lockReason;
                 this.maintainTime = model.maintainTime;
+                this.mcpAccessEnabled = model.mcpAccessEnabled;
                 this.mode = model.mode;
                 this.payType = model.payType;
                 this.port = model.port;
@@ -1302,6 +1281,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
                 this.secondaryVSwitchId = model.secondaryVSwitchId;
                 this.secondaryZoneId = model.secondaryZoneId;
                 this.storageResource = model.storageResource;
+                this.supportedFeatures = model.supportedFeatures;
                 this.tags = model.tags;
                 this.taskInfo = model.taskInfo;
                 this.userENIStatus = model.userENIStatus;
@@ -1312,18 +1292,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The edition of the cluster. Valid values:</p>
-             * <ul>
-             * <li><strong>BASIC</strong>: reserved mode for Basic Edition.</li>
-             * <li><strong>CLUSTER</strong>: reserved mode for Cluster Edition.</li>
-             * <li><strong>MIXED_STORAGE</strong>: elastic mode for Cluster Edition.</li>
-             * </ul>
-             * <blockquote>
-             * <p> For more information about cluster editions, see <a href="https://help.aliyun.com/document_detail/205001.html">Editions</a>.</p>
-             * </blockquote>
-             * 
-             * <strong>example:</strong>
-             * <p>MIXED_STORAGE</p>
+             * Category.
              */
             public Builder category(String category) {
                 this.category = category;
@@ -1331,14 +1300,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The billing method of the cluster. Valid values:</p>
-             * <ul>
-             * <li><strong>ads</strong>: pay-as-you-go.</li>
-             * <li><strong>ads_pre</strong>: subscription.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>ads</p>
+             * CommodityCode.
              */
             public Builder commodityCode(String commodityCode) {
                 this.commodityCode = commodityCode;
@@ -1346,10 +1308,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The specifications of computing resources that are used in the cluster in elastic mode. Computing resources are used to compute data. The increase in the computing resources can accelerate queries. You can scale computing resources based on your business requirements.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>8Core32GB</p>
+             * ComputeResource.
              */
             public Builder computeResource(String computeResource) {
                 this.computeResource = computeResource;
@@ -1357,10 +1316,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Virtual Private Cloud (VPC) endpoint that is used to connect to the cluster.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>am-bp111m2cfrdl1****.ads.aliyuncs.com</p>
+             * ConnectionString.
              */
             public Builder connectionString(String connectionString) {
                 this.connectionString = connectionString;
@@ -1368,10 +1324,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the cluster was created. The time follows the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mm:ssZ</em> format. The time is displayed in UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2021-04-01T09:50:18Z</p>
+             * CreationTime.
              */
             public Builder creationTime(String creationTime) {
                 this.creationTime = creationTime;
@@ -1379,10 +1332,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the cluster.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>adb_test</p>
+             * DBClusterDescription.
              */
             public Builder DBClusterDescription(String DBClusterDescription) {
                 this.DBClusterDescription = DBClusterDescription;
@@ -1390,10 +1340,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>am-bp111m2cfrdl1****</p>
+             * DBClusterId.
              */
             public Builder DBClusterId(String DBClusterId) {
                 this.DBClusterId = DBClusterId;
@@ -1401,10 +1348,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network type of the cluster. <strong>VPC</strong> is returned.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>vpc</p>
+             * DBClusterNetworkType.
              */
             public Builder DBClusterNetworkType(String DBClusterNetworkType) {
                 this.DBClusterNetworkType = DBClusterNetworkType;
@@ -1412,10 +1356,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the cluster. For more information, see <a href="https://help.aliyun.com/document_detail/143075.html">Cluster states</a>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Running</p>
+             * DBClusterStatus.
              */
             public Builder DBClusterStatus(String DBClusterStatus) {
                 this.DBClusterStatus = DBClusterStatus;
@@ -1423,14 +1364,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the cluster. Valid values:</p>
-             * <ul>
-             * <li><strong>Common</strong>: common cluster.</li>
-             * <li><strong>RDS_ANALYSIS</strong>: MySQL analytic instance.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Common</p>
+             * DBClusterType.
              */
             public Builder DBClusterType(String DBClusterType) {
                 this.DBClusterType = DBClusterType;
@@ -1438,10 +1372,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance type of the cluster.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>E8</p>
+             * DBNodeClass.
              */
             public Builder DBNodeClass(String DBNodeClass) {
                 this.DBNodeClass = DBNodeClass;
@@ -1449,10 +1380,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of node groups.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * DBNodeCount.
              */
             public Builder DBNodeCount(Long DBNodeCount) {
                 this.DBNodeCount = DBNodeCount;
@@ -1460,10 +1388,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The storage capacity of the cluster. Unit: GB.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>300</p>
+             * DBNodeStorage.
              */
             public Builder DBNodeStorage(Long DBNodeStorage) {
                 this.DBNodeStorage = DBNodeStorage;
@@ -1471,10 +1396,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The engine version of the cluster. <strong>3.0</strong> is returned.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3.0</p>
+             * DBVersion.
              */
             public Builder DBVersion(String DBVersion) {
                 this.DBVersion = DBVersion;
@@ -1482,14 +1404,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether disk encryption is enabled. Valid values:</p>
-             * <ul>
-             * <li>true</li>
-             * <li>false</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * DiskEncryption.
              */
             public Builder diskEncryption(Boolean diskEncryption) {
                 this.diskEncryption = diskEncryption;
@@ -1497,10 +1412,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ESSD performance level.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>PL1</p>
+             * DiskPerformanceLevel.
              */
             public Builder diskPerformanceLevel(String diskPerformanceLevel) {
                 this.diskPerformanceLevel = diskPerformanceLevel;
@@ -1508,23 +1420,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The disk type of the cluster. Valid values:</p>
-             * <ul>
-             * <li><strong>local_ssd</strong>: local disk.</li>
-             * <li><strong>cloud</strong>: basic disk.</li>
-             * <li><strong>cloud_ssd</strong>: standard SSD.</li>
-             * <li><strong>cloud_efficiency</strong>: ultra disk.</li>
-             * <li><strong>cloud_essd0</strong>: PL0 Enterprise SSD (ESSD).</li>
-             * <li><strong>cloud_essd</strong>: PL1 ESSD.</li>
-             * <li><strong>cloud_essd2</strong>: PL2 ESSD.</li>
-             * <li><strong>cloud_essd3</strong>: PL3 ESSD.</li>
-             * </ul>
-             * <blockquote>
-             * <p> For more information about ESSDs, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSDs</a>.</p>
-             * </blockquote>
-             * 
-             * <strong>example:</strong>
-             * <p>cloud_essd</p>
+             * DiskType.
              */
             public Builder diskType(String diskType) {
                 this.diskType = diskType;
@@ -1532,10 +1428,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Data Transmission Service (DTS) synchronization job. This parameter is returned only for MySQL analytic instances.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>dtsb1hp3790****</p>
+             * DtsJobId.
              */
             public Builder dtsJobId(String dtsJobId) {
                 this.dtsJobId = dtsJobId;
@@ -1543,10 +1436,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of elastic I/O units (EIUs).</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2</p>
+             * ElasticIOResource.
              */
             public Builder elasticIOResource(Integer elasticIOResource) {
                 this.elasticIOResource = elasticIOResource;
@@ -1554,14 +1444,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The single-node specifications of an EIU. Valid values:</p>
-             * <ul>
-             * <li>8Core64GB: If this value is returned, the specifications of an EIU are 24 cores and 192 GB memory.</li>
-             * <li>12Core96GB: If this value is returned, the specifications of an EIU are 36 cores and 288 GB memory.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>8Core64GB</p>
+             * ElasticIOResourceSize.
              */
             public Builder elasticIOResourceSize(String elasticIOResourceSize) {
                 this.elasticIOResourceSize = elasticIOResourceSize;
@@ -1569,14 +1452,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether an Airflow cluster was created. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * EnableAirflow.
              */
             public Builder enableAirflow(Boolean enableAirflow) {
                 this.enableAirflow = enableAirflow;
@@ -1584,14 +1460,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether a Spark cluster was created. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * EnableSpark.
              */
             public Builder enableSpark(Boolean enableSpark) {
                 this.enableSpark = enableSpark;
@@ -1599,10 +1468,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database engine of the cluster. <strong>AnalyticDB</strong> is returned.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>AnalyticDB</p>
+             * Engine.
              */
             public Builder engine(String engine) {
                 this.engine = engine;
@@ -1610,10 +1476,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minor version of the cluster.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3.1.1.9</p>
+             * EngineVersion.
              */
             public Builder engineVersion(String engineVersion) {
                 this.engineVersion = engineVersion;
@@ -1621,10 +1484,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of compute nodes that are used by the cluster in elastic mode.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * ExecutorCount.
              */
             public Builder executorCount(String executorCount) {
                 this.executorCount = executorCount;
@@ -1632,18 +1492,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time of the cluster. The time follows the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mm:ssZ</em> format. The time is displayed in UTC. Example: <em>2999-09-08T16:00:00Z</em>.</p>
-             * <blockquote>
-             * </blockquote>
-             * <ul>
-             * <li><p>If the billing method of the cluster is subscription, the actual expiration time is returned.</p>
-             * </li>
-             * <li><p>If the billing method of the cluster is pay-as-you-go, <strong>2999-09-08T16:00:00Z</strong> is returned.</p>
-             * </li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>2999-09-08T16:00:00Z</p>
+             * ExpireTime.
              */
             public Builder expireTime(String expireTime) {
                 this.expireTime = expireTime;
@@ -1651,14 +1500,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the cluster has expired. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * Expired.
              */
             public Builder expired(String expired) {
                 this.expired = expired;
@@ -1666,10 +1508,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public IP address of the cluster.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>10.1.XX.XX</p>
+             * InnerIp.
              */
             public Builder innerIp(String innerIp) {
                 this.innerIp = innerIp;
@@ -1677,10 +1516,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public port number.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3306</p>
+             * InnerPort.
              */
             public Builder innerPort(String innerPort) {
                 this.innerPort = innerPort;
@@ -1688,13 +1524,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the key that is used to encrypt disk data.</p>
-             * <blockquote>
-             * <p> This parameter is returned only when disk encryption is enabled.</p>
-             * </blockquote>
-             * 
-             * <strong>example:</strong>
-             * <p>e1935511-cf88-1123-a0f8-1be8d251****</p>
+             * KmsId.
              */
             public Builder kmsId(String kmsId) {
                 this.kmsId = kmsId;
@@ -1702,17 +1532,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The lock mode of the cluster. Valid values:</p>
-             * <ul>
-             * <li><strong>Unlock</strong>: The cluster is not locked.</li>
-             * <li><strong>ManualLock</strong>: The cluster is manually locked.</li>
-             * <li><strong>LockByExpiration</strong>: The cluster is automatically locked due to cluster expiration.</li>
-             * <li><strong>LockByRestoration</strong>: The cluster is automatically locked due to cluster restoration.</li>
-             * <li><strong>LockByDiskQuota</strong>: The cluster is automatically locked when 90% of the cluster storage is used.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Unlock</p>
+             * LockMode.
              */
             public Builder lockMode(String lockMode) {
                 this.lockMode = lockMode;
@@ -1720,13 +1540,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reason why the cluster is locked.</p>
-             * <blockquote>
-             * <p> This parameter is returned only when the cluster was locked. <strong>instance_expire</strong> is returned.</p>
-             * </blockquote>
-             * 
-             * <strong>example:</strong>
-             * <p>instance_expired</p>
+             * LockReason.
              */
             public Builder lockReason(String lockReason) {
                 this.lockReason = lockReason;
@@ -1734,13 +1548,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maintenance window of the cluster. The time is displayed in the <em>HH:mmZ-HH:mmZ</em> format in UTC. Example: <em>04:00Z-05:00Z</em>, which indicates that routine maintenance is performed from 04:00 to 05:00.</p>
-             * <blockquote>
-             * <p> For more information about maintenance windows, see <a href="https://help.aliyun.com/document_detail/122569.html">Configure a maintenance window</a>.</p>
-             * </blockquote>
-             * 
-             * <strong>example:</strong>
-             * <p>04:00Z-05:00Z</p>
+             * MaintainTime.
              */
             public Builder maintainTime(String maintainTime) {
                 this.maintainTime = maintainTime;
@@ -1748,17 +1556,15 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mode of the cluster. Valid values:</p>
-             * <ul>
-             * <li><strong>flexible</strong>: elastic mode.</li>
-             * <li><strong>reserver</strong>: reserved mode.</li>
-             * </ul>
-             * <blockquote>
-             * <p> For more information about cluster modes, see <a href="https://help.aliyun.com/document_detail/205001.html">Editions</a>.</p>
-             * </blockquote>
-             * 
-             * <strong>example:</strong>
-             * <p>flexible</p>
+             * <p>部署在 ASI 上的普通实例返回 MCP 访问开关。true 表示已开启，false 表示已关闭。</p>
+             */
+            public Builder mcpAccessEnabled(Boolean mcpAccessEnabled) {
+                this.mcpAccessEnabled = mcpAccessEnabled;
+                return this;
+            }
+
+            /**
+             * Mode.
              */
             public Builder mode(String mode) {
                 this.mode = mode;
@@ -1766,14 +1572,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The billing method of the cluster. Valid values:</p>
-             * <ul>
-             * <li><strong>Postpaid</strong>: pay-as-you-go.</li>
-             * <li><strong>Prepaid</strong>: subscription.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Postpaid</p>
+             * PayType.
              */
             public Builder payType(String payType) {
                 this.payType = payType;
@@ -1781,10 +1580,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port number that is used to connect to the cluster.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3306</p>
+             * Port.
              */
             public Builder port(Integer port) {
                 this.port = port;
@@ -1800,14 +1596,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The edition of the cluster. Valid values:</p>
-             * <ul>
-             * <li><strong>BasicVersion</strong>: Basic Edition.</li>
-             * <li><strong>EnterpriseVersion</strong>: Enterprise Edition.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>BasicVersion</p>
+             * ProductVersion.
              */
             public Builder productVersion(String productVersion) {
                 this.productVersion = productVersion;
@@ -1815,10 +1604,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the ApsaraDB RDS instance from which data is synchronized to the cluster. This parameter is returned only for MySQL analytic instances.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>rm-bp837jsdp2****</p>
+             * RdsInstanceId.
              */
             public Builder rdsInstanceId(String rdsInstanceId) {
                 this.rdsInstanceId = rdsInstanceId;
@@ -1826,10 +1612,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID of the cluster.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>cn-hangzhou</p>
+             * RegionId.
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
@@ -1853,10 +1636,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource group ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>rg-acfmyiu4ekp****</p>
+             * ResourceGroupId.
              */
             public Builder resourceGroupId(String resourceGroupId) {
                 this.resourceGroupId = resourceGroupId;
@@ -1864,13 +1644,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the secondary vSwitch.</p>
-             * <blockquote>
-             * <p> You cannot set this parameter to a value that is the same as that of the VSwitchId parameter.</p>
-             * </blockquote>
-             * 
-             * <strong>example:</strong>
-             * <p>vsw-0jlb72a9dan1ja9cvg9tf</p>
+             * SecondaryVSwitchId.
              */
             public Builder secondaryVSwitchId(String secondaryVSwitchId) {
                 this.secondaryVSwitchId = secondaryVSwitchId;
@@ -1878,13 +1652,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the secondary zone.</p>
-             * <blockquote>
-             * <p> You cannot set this parameter to a value that is the same as that of the ZoneId parameter.</p>
-             * </blockquote>
-             * 
-             * <strong>example:</strong>
-             * <p>cn-zhangjiakou-b</p>
+             * SecondaryZoneId.
              */
             public Builder secondaryZoneId(String secondaryZoneId) {
                 this.secondaryZoneId = secondaryZoneId;
@@ -1892,10 +1660,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The specifications of storage resources that are used in the cluster in elastic mode. Storage resources are used to read and write data. The increase in the storage resources can improve the read and write performance of the cluster.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>8Core32GB</p>
+             * StorageResource.
              */
             public Builder storageResource(String storageResource) {
                 this.storageResource = storageResource;
@@ -1903,7 +1668,15 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tags that are added to the cluster.</p>
+             * <p>实例支持的功能。McpAccess 与 AutoMC、ClickhouseEngine 取值格式相同。true 表示该普通实例部署在 ASI 上，支持 MCP；false 表示不支持。当前开关状态见 McpAccessEnabled。</p>
+             */
+            public Builder supportedFeatures(java.util.Map<String, String> supportedFeatures) {
+                this.supportedFeatures = supportedFeatures;
+                return this;
+            }
+
+            /**
+             * Tags.
              */
             public Builder tags(Tags tags) {
                 this.tags = tags;
@@ -1911,7 +1684,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The job information.</p>
+             * TaskInfo.
              */
             public Builder taskInfo(TaskInfo taskInfo) {
                 this.taskInfo = taskInfo;
@@ -1919,14 +1692,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether Elastic Network Interface (ENI) is enabled. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * UserENIStatus.
              */
             public Builder userENIStatus(Boolean userENIStatus) {
                 this.userENIStatus = userENIStatus;
@@ -1934,10 +1700,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the cluster that resides in the VPC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>am-bp111m2cfrdl1****-controller</p>
+             * VPCCloudInstanceId.
              */
             public Builder VPCCloudInstanceId(String VPCCloudInstanceId) {
                 this.VPCCloudInstanceId = VPCCloudInstanceId;
@@ -1945,10 +1708,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC ID of the cluster.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>vpc-bp13h7uzhulpuxvnp****</p>
+             * VPCId.
              */
             public Builder VPCId(String VPCId) {
                 this.VPCId = VPCId;
@@ -1956,10 +1716,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch ID of the cluster.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>vsw-bp1syh8vvw8yech7n****</p>
+             * VSwitchId.
              */
             public Builder vSwitchId(String vSwitchId) {
                 this.vSwitchId = vSwitchId;
@@ -1967,10 +1724,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The zone ID of the cluster.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>cn-hangzhou-h</p>
+             * ZoneId.
              */
             public Builder zoneId(String zoneId) {
                 this.zoneId = zoneId;

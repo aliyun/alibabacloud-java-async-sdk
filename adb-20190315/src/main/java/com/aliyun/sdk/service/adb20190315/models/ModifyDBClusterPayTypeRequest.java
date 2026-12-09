@@ -131,7 +131,7 @@ public class ModifyDBClusterPayTypeRequest extends Request {
         }
 
         /**
-         * <p>The billing method of the cluster. Valid values:</p>
+         * <p>The billing method. Valid values:</p>
          * <ul>
          * <li><strong>Postpaid</strong>: pay-as-you-go.</li>
          * <li><strong>Prepaid</strong>: subscription.</li>
@@ -139,7 +139,7 @@ public class ModifyDBClusterPayTypeRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Postpaid</p>
+         * <p>Prepaid</p>
          */
         public Builder payType(String payType) {
             this.putQueryParameter("PayType", payType);
@@ -148,13 +148,13 @@ public class ModifyDBClusterPayTypeRequest extends Request {
         }
 
         /**
-         * <p>The subscription type of the subscription cluster. Valid values:</p>
+         * <p>Specifies the billing cycle of a subscription cluster. Valid values:</p>
          * <ul>
-         * <li><strong>Year</strong>: subscription on a yearly basis.</li>
-         * <li><strong>Month</strong>: subscription on a monthly basis.</li>
+         * <li><strong>Year</strong>: yearly.</li>
+         * <li><strong>Month</strong>: monthly.</li>
          * </ul>
          * <blockquote>
-         * <p> This parameter must be specified when PayType is set to Prepaid.</p>
+         * <p>This parameter is required when PayType is set to Prepaid.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -167,7 +167,10 @@ public class ModifyDBClusterPayTypeRequest extends Request {
         }
 
         /**
-         * <p>The order ID.</p>
+         * <p>The region ID.</p>
+         * <blockquote>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the region ID.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -179,15 +182,15 @@ public class ModifyDBClusterPayTypeRequest extends Request {
         }
 
         /**
-         * <p>The subscription period of the subscription cluster.</p>
+         * <p>The subscription duration for a subscription cluster. Valid values:</p>
          * <ul>
-         * <li>Valid values when Period is set to Year: 1, 2, and 3 (integer)</li>
-         * <li>Valid values when Period is set to Month: 1 to 9 (integer)</li>
+         * <li>When Period is set to Year, valid values are 1, 2, 3, and 5.</li>
+         * <li>When Period is set to Month, valid values are 1 to 11.</li>
          * </ul>
          * <blockquote>
          * <ul>
-         * <li>This parameter is required if the PayType parameter is set to Prepaid.</li>
-         * <li>Longer subscription periods offer more savings. Purchasing a cluster for one year is more cost-effective than purchasing the cluster for 10 or 11 months.</li>
+         * <li>This parameter is required when PayType is set to Prepaid.</li>
+         * <li>A longer subscription duration provides a greater discount. Purchasing a one-year subscription is more cost-effective than purchasing a 10-month or 11-month subscription.</li>
          * </ul>
          * </blockquote>
          * 

@@ -299,9 +299,9 @@ public class ModifyDBClusterRequest extends Request {
         } 
 
         /**
-         * <p>The computing resources of the cluster. You can call the <a href="https://help.aliyun.com/document_detail/190632.html">DescribeAvailableResource</a> operation to query the computing resources that are available within a region.</p>
+         * <p>The compute resource. You can call the <a href="https://help.aliyun.com/document_detail/190632.html">DescribeAvailableResource</a> operation to query available compute resources in a specified region.</p>
          * <blockquote>
-         * <p>This parameter must be specified when Mode is set to Flexible.</p>
+         * <p>This parameter is required when Mode is set to Flexible (elastic mode).</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -314,14 +314,20 @@ public class ModifyDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The edition of the cluster. Valid values:</p>
+         * <p>The edition. Valid values:</p>
          * <ul>
-         * <li><strong>Cluster</strong>: reserved mode for Cluster Edition.</li>
-         * <li><strong>MixedStorage</strong>: elastic mode for Cluster Edition.</li>
+         * <li><strong>Cluster</strong>: Cluster Edition in reserved mode.</li>
          * </ul>
+         * <p>&lt;props=&quot;china&quot;&gt;</p>
          * <blockquote>
-         * <p>If you set DBClusterCategory to Cluster, you must set Mode to Reserver. If you set DBClusterCategory to MixedStorage, you must set Mode to Flexible. Otherwise, you fail to change the specifications of the cluster.</p>
+         * <p>You can purchase Cluster Edition in reserved mode only in regions in the Chinese mainland and the Singapore region. In the Singapore region, you can purchase Cluster Edition in reserved mode only in pay-as-you-go mode.</p>
          * </blockquote>
+         * <ul>
+         * <li><strong>MixedStorage</strong>: Cluster Edition in elastic mode (new version).<blockquote>
+         * <p>If DBClusterCategory is set to Cluster, Mode must be set to Reserver. If DBClusterCategory is set to MixedStorage, Mode must be set to Flexible. Otherwise, the cluster fails to be created.</p>
+         * </blockquote>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>MixedStorage</p>
@@ -333,7 +339,7 @@ public class ModifyDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</p>
+         * <p>The ID of the Data Warehouse Edition cluster.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -346,14 +352,14 @@ public class ModifyDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The node specifications of the cluster. Valid values:</p>
+         * <p>The node specifications. Valid values:</p>
          * <ul>
          * <li><strong>C8</strong></li>
-         * <li><strong>C32</strong></li>
-         * </ul>
-         * <blockquote>
-         * <p>This parameter must be specified when Mode is set to Reserver.</p>
+         * <li><strong>C32</strong><blockquote>
+         * <p>This parameter is required when Mode is set to Reserver (reserved mode).</p>
          * </blockquote>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>C32</p>
@@ -367,7 +373,7 @@ public class ModifyDBClusterRequest extends Request {
         /**
          * <p>The number of node groups. Valid values: 1 to 200.</p>
          * <blockquote>
-         * <p>This parameter must be specified when Mode is set to Reserver.</p>
+         * <p>This parameter is required when Mode is set to Reserver (reserved mode).</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -380,19 +386,20 @@ public class ModifyDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The storage capacity per node. Unit: GB.</p>
+         * <p>The storage space of a node. Valid values:
+         * &lt;props=&quot;china&quot;&gt;</p>
          * <ul>
-         * <li>Valid values when DBClusterClass is set to C8: 100 to 2000.</li>
-         * <li>Valid values when DBClusterClass is set to C32: 100 to 8000.</li>
+         * <li>If the node class is C8, valid values are 100 to 1000 GB.
+         * &lt;props=&quot;intl&quot;&gt;</li>
+         * <li>If the node class is C8, valid values are 100 to 2000 GB.</li>
+         * <li>If the node class is C32, valid values are 100 to 8000 GB.</li>
          * </ul>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>This parameter must be specified when Mode is set to Reserver.</p>
-         * </li>
-         * <li><p>The storage capacity less than 1,000 GB increases in 100 GB increments. The storage capacity greater than 1,000 GB increases in 1,000 GB increments.</p>
-         * </li>
+         * <li>This parameter is required when Mode is set to Reserver (reserved mode).</li>
+         * <li>The step size is 100 GB for values less than 1000 GB, and 1000 GB for values of 1000 GB or greater.</li>
          * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -404,7 +411,7 @@ public class ModifyDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The Enterprise SSD (ESSD) performance level of the cluster. Valid values:</p>
+         * <p>The performance level (PL) of the cloud disk. Valid values:</p>
          * <ul>
          * <li>PL0</li>
          * <li>PL1</li>
@@ -422,10 +429,10 @@ public class ModifyDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The number of EIUs. The number of EIUs that you can purchase varies based on the single-node EIU specifications.</p>
+         * <p>The number of elastic I/O resources. The maximum number of elastic I/O resources that you can purchase varies based on the specification.</p>
          * <ul>
-         * <li>If the single-node EIU specifications are 8 cores and 64 GB, you can purchase up to 32 EIUs.</li>
-         * <li>If the single-node EIU specifications are 12 cores and 96 GB, you can purchase up to 16 EIUs.</li>
+         * <li>If the elastic I/O resource specification is 8 cores and 64 GB, you can purchase up to 32 groups.</li>
+         * <li>If the elastic I/O resource specification is 12 cores and 96 GB, you can purchase up to 16 groups.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -438,22 +445,19 @@ public class ModifyDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The single-node specifications of an elastic I/O unit (EIU). Valid values:</p>
+         * <p>The node specifications for a single node of elastic I/O resources. Valid values:</p>
          * <ul>
-         * <li><strong>8Core64GB</strong>: If you set the parameter to <strong>8Core64GB</strong>, the specifications of an EIU are 24 cores and 192 GB memory.</li>
-         * <li><strong>12Core96GB</strong>: If you set the parameter to <strong>12Core96GB</strong>, the specifications of an EIU are 36 cores and 288 GB memory.</li>
+         * <li><strong>8Core64GB</strong>: If the node specifications for a single node are set to <strong>8Core64GB</strong>, the specifications of a group of elastic I/O resources are 24 cores and 192 GB.</li>
+         * <li><strong>12Core96GB</strong>: If the node specifications for a single node are set to <strong>12Core96GB</strong>, the specifications of a group of elastic I/O resources are 36 cores and 288 GB.</li>
          * </ul>
          * <blockquote>
-         * <p> This parameter takes effect only when your cluster meets the following requirements:</p>
-         * </blockquote>
+         * <p>This configuration is supported only when the cluster meets the following conditions:</p>
          * <ul>
-         * <li><p>The cluster is in elastic mode.</p>
-         * </li>
-         * <li><p>If the cluster resides in the China (Guangzhou), China (Shenzhen), China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), or China (Zhangjiakou) region, the cluster has 16 cores and 64 GB memory or higher specifications.</p>
-         * </li>
-         * <li><p>If the cluster resides in another region, the cluster has 32 cores and 128 GB memory or higher specifications.</p>
-         * </li>
+         * <li>The cluster must be in elastic mode.</li>
+         * <li>The cluster is in the China (Guangzhou), China (Shenzhen), China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), or China (Zhangjiakou) region, and has a compute resource of 16 cores and 64 GB (Cluster Edition) or higher specifications.</li>
+         * <li>The cluster is in other regions and has a compute resource of 32 cores and 128 GB or higher specifications.</li>
          * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>8Core64GB</p>
@@ -465,7 +469,7 @@ public class ModifyDBClusterRequest extends Request {
         }
 
         /**
-         * <p>N/A</p>
+         * <p>Not applicable.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -477,10 +481,10 @@ public class ModifyDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The mode of the cluster. Valid values:</p>
+         * <p>The mode. Valid values:</p>
          * <ul>
-         * <li><strong>Reserver</strong>: the reserved mode.</li>
-         * <li><strong>Flexible</strong>: the elastic mode.</li>
+         * <li><strong>Reserver</strong>: reserved mode.</li>
+         * <li><strong>Flexible</strong>: elastic mode.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -493,10 +497,10 @@ public class ModifyDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The change type. Valid values:</p>
+         * <p>The modification type. Valid values:</p>
          * <ul>
-         * <li><strong>Upgrade</strong></li>
-         * <li><strong>Downgrade</strong></li>
+         * <li><strong>Upgrade</strong>: Upgrades the cluster.</li>
+         * <li><strong>Downgrade</strong>: Downgrades the cluster.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -527,7 +531,7 @@ public class ModifyDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster. You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query available regions.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -557,7 +561,7 @@ public class ModifyDBClusterRequest extends Request {
         }
 
         /**
-         * <p>N/A</p>
+         * <p>Not applicable.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>

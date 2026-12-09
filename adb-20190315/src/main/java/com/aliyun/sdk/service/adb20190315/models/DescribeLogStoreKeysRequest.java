@@ -146,7 +146,7 @@ public class DescribeLogStoreKeysRequest extends Request {
         } 
 
         /**
-         * <p>The name of the Logstore.</p>
+         * <p>The name of the Log Service LogStore.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -177,7 +177,7 @@ public class DescribeLogStoreKeysRequest extends Request {
         }
 
         /**
-         * <p>The name of the Simple Log Service project.</p>
+         * <p>The name of the log project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -192,7 +192,7 @@ public class DescribeLogStoreKeysRequest extends Request {
         /**
          * <p>The region ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query region IDs.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

@@ -163,7 +163,7 @@ public class DescribeSyncJobListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried synchronization jobs.</p>
+         * <p>The list of synchronization jobs.</p>
          */
         public Builder syncJobs(java.util.List<SyncJobs> syncJobs) {
             this.syncJobs = syncJobs;
@@ -171,7 +171,7 @@ public class DescribeSyncJobListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -318,7 +318,7 @@ public class DescribeSyncJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the Spark job.</p>
+             * <p>The ID of the synchronization job.</p>
              * 
              * <strong>example:</strong>
              * <p>dts-xxxxx</p>
@@ -340,7 +340,7 @@ public class DescribeSyncJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the source instance or cluster.</p>
+             * <p>The description of the source instance.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -351,10 +351,7 @@ public class DescribeSyncJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the source cluster. You can call the <a href="https://help.aliyun.com/document_detail/170879.html">DescribeDBClusters</a> operation to query backup set IDs.</p>
-             * <blockquote>
-             * <p> If you want to restore the data of an ApsaraDB for ClickHouse cluster, this parameter is required.</p>
-             * </blockquote>
+             * <p>The source instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>pc-t4n766v2llx852n81</p>
@@ -365,7 +362,7 @@ public class DescribeSyncJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database type of the source instance or cluster.</p>
+             * <p>The database type of the source instance.</p>
              * 
              * <strong>example:</strong>
              * <p>polardb</p>
@@ -376,7 +373,7 @@ public class DescribeSyncJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The storage size of the source instance or cluster.</p>
+             * <p>The source instance storage size.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -387,7 +384,7 @@ public class DescribeSyncJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of tables in the source instance or cluster.</p>
+             * <p>The number of tables in the source instance.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>

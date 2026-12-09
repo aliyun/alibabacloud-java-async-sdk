@@ -67,11 +67,7 @@ public class BatchApplyAdviceByIdListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The message returned for the operation. Valid values:</p>
-         * <ul>
-         * <li><strong>SUCCESS</strong> is returned if the operation is successful.</li>
-         * <li>An error message is returned if the operation fails.</li>
-         * </ul>
+         * <p>The execution result of applying the suggestions in batches. If the request is successful, <strong>SUCCESS</strong> is returned. If the request fails, a specific error message is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -82,7 +78,7 @@ public class BatchApplyAdviceByIdListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>86F92D26-B774-5FA1-8E53-82CBEEEBB012</p>

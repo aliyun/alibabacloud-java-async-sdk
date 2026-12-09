@@ -80,7 +80,7 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The supported zones.</p>
+         * <p>The list of supported zones.</p>
          */
         public Builder availableZoneList(java.util.List<AvailableZoneList> availableZoneList) {
             this.availableZoneList = availableZoneList;
@@ -181,7 +181,7 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The maximum amount of elastic I/O resources.</p>
+             * <p>The maximum value.</p>
              * 
              * <strong>example:</strong>
              * <p>200</p>
@@ -192,7 +192,7 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum amount of elastic I/O resources.</p>
+             * <p>The minimum value.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -299,10 +299,10 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The disk storage type. Valid values:</p>
+             * <p>The disk type. Valid values:</p>
              * <ul>
-             * <li><strong>hdd</strong></li>
-             * <li><strong>ssd</strong></li>
+             * <li><strong>hdd</strong>: hard disk drive</li>
+             * <li><strong>ssd</strong>: solid state disk</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -314,7 +314,7 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The supported computing resources.</p>
+             * <p>The supported compute resources.</p>
              */
             public Builder supportedComputeResource(java.util.List<String> supportedComputeResource) {
                 this.supportedComputeResource = supportedComputeResource;
@@ -410,10 +410,10 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>A reserved parameter.</p>
+             * <p>Not applicable.</p>
              * 
              * <strong>example:</strong>
-             * <p>N/A</p>
+             * <p>None</p>
              */
             public Builder maxCount(String maxCount) {
                 this.maxCount = maxCount;
@@ -421,10 +421,10 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A reserved parameter.</p>
+             * <p>Not applicable.</p>
              * 
              * <strong>example:</strong>
-             * <p>N/A</p>
+             * <p>None</p>
              */
             public Builder minCount(String minCount) {
                 this.minCount = minCount;
@@ -432,10 +432,10 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A reserved parameter.</p>
+             * <p>Not applicable.</p>
              * 
              * <strong>example:</strong>
-             * <p>N/A</p>
+             * <p>None</p>
              */
             public Builder step(String step) {
                 this.step = step;
@@ -489,7 +489,7 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The information about the supported compute nodes.</p>
+             * <p>The details of the node count.</p>
              */
             public Builder nodeCount(NodeCount nodeCount) {
                 this.nodeCount = nodeCount;
@@ -569,7 +569,7 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The maximum number of compute nodes.</p>
+             * <p>The maximum value.</p>
              * 
              * <strong>example:</strong>
              * <p>200</p>
@@ -580,7 +580,7 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum number of compute nodes.</p>
+             * <p>The minimum value.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -661,7 +661,7 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of the supported compute nodes.</p>
+             * <p>The supported number of nodes.</p>
              */
             public Builder nodeCount(SupportedNodeCountListNodeCount nodeCount) {
                 this.nodeCount = nodeCount;
@@ -669,7 +669,7 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The support storage capacity. Unit: GB.</p>
+             * <p>The supported storage size. Unit: GB.</p>
              */
             public Builder storageSize(java.util.List<String> storageSize) {
                 this.storageSize = storageSize;
@@ -773,7 +773,7 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A reserved parameter.</p>
+             * <p>Not applicable.</p>
              */
             public Builder supportedExecutorList(java.util.List<SupportedExecutorList> supportedExecutorList) {
                 this.supportedExecutorList = supportedExecutorList;
@@ -781,7 +781,7 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The supported compute nodes.</p>
+             * <p>The supported number of compute nodes.</p>
              */
             public Builder supportedNodeCountList(java.util.List<SupportedNodeCountList> supportedNodeCountList) {
                 this.supportedNodeCountList = supportedNodeCountList;
@@ -874,9 +874,9 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
             /**
              * <p>The supported edition. Valid values:</p>
              * <ul>
-             * <li><strong>basic</strong>: Basic Edition.</li>
-             * <li><strong>cluster</strong>: Cluster Edition.</li>
-             * <li><strong>mixed_storage</strong>: elastic mode for Cluster Edition.</li>
+             * <li><strong>basic</strong>: basic edition</li>
+             * <li><strong>cluster</strong>: cluster edition</li>
+             * <li><strong>mixed_storage</strong>: cluster edition (new version)</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -888,7 +888,7 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The supported resources in elastic mode.</p>
+             * <p>The list of resources supported in elastic mode.</p>
              */
             public Builder supportedFlexibleResource(java.util.List<SupportedFlexibleResource> supportedFlexibleResource) {
                 this.supportedFlexibleResource = supportedFlexibleResource;
@@ -896,7 +896,7 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The supported resources in reserved mode.</p>
+             * <p>The list of resources supported in reserved mode.</p>
              */
             public Builder supportedInstanceClassList(java.util.List<SupportedInstanceClassList> supportedInstanceClassList) {
                 this.supportedInstanceClassList = supportedInstanceClassList;
@@ -965,8 +965,8 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
             /**
              * <p>The supported mode. Valid values:</p>
              * <ul>
-             * <li><strong>flexible</strong>: elastic mode.</li>
-             * <li><strong>reserver</strong>: reserved mode.</li>
+             * <li><strong>flexible</strong>: elastic mode</li>
+             * <li><strong>reserver</strong>: reserved mode</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -978,7 +978,7 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The supported editions.</p>
+             * <p>The list of supported editions.</p>
              */
             public Builder supportedSerialList(java.util.List<SupportedSerialList> supportedSerialList) {
                 this.supportedSerialList = supportedSerialList;
@@ -1084,7 +1084,7 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>A reserved parameter.</p>
+             * <p>Not applicable.</p>
              */
             public Builder supportedComputeResource(java.util.List<String> supportedComputeResource) {
                 this.supportedComputeResource = supportedComputeResource;
@@ -1092,7 +1092,7 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The supported modes.</p>
+             * <p>The list of supported modes.</p>
              */
             public Builder supportedMode(java.util.List<SupportedMode> supportedMode) {
                 this.supportedMode = supportedMode;
@@ -1100,7 +1100,7 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A reserved parameter.</p>
+             * <p>Not applicable.</p>
              */
             public Builder supportedStorageResource(java.util.List<String> supportedStorageResource) {
                 this.supportedStorageResource = supportedStorageResource;
@@ -1119,10 +1119,10 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the zone.</p>
+             * <p>The zone name.</p>
              * 
              * <strong>example:</strong>
-             * <p>cn-hangzhou-k</p>
+             * <p>Hangzhou Zone A</p>
              */
             public Builder zoneName(String zoneName) {
                 this.zoneName = zoneName;

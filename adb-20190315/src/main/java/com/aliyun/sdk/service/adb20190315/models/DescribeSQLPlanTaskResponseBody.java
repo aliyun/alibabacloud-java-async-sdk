@@ -67,7 +67,7 @@ public class DescribeSQLPlanTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>1AD222E9-E606-4A42-BF6D-8A4442913CEF</p>
@@ -78,7 +78,7 @@ public class DescribeSQLPlanTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried task.</p>
+         * <p>The list of tasks.</p>
          */
         public Builder taskList(java.util.List<TaskList> taskList) {
             this.taskList = taskList;
@@ -274,7 +274,7 @@ public class DescribeSQLPlanTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time elapsed from when the task was created to when the task was complete. Unit: milliseconds.</p>
+             * <p>The time elapsed from the creation to the completion of the task. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -285,7 +285,7 @@ public class DescribeSQLPlanTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of input rows in the task.</p>
+             * <p>The number of input data rows for the task.</p>
              * 
              * <strong>example:</strong>
              * <p>105</p>
@@ -296,7 +296,7 @@ public class DescribeSQLPlanTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of input data in the task. Unit: bytes.</p>
+             * <p>The amount of input data for the task. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>3763</p>
@@ -307,7 +307,7 @@ public class DescribeSQLPlanTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total amount of time consumed by all operators in the task on a specific node. This parameter can be used to determine whether long tails occur in computing. Unit: milliseconds.</p>
+             * <p>The total time consumed by operators of the task on a specific node. This is an accumulated value across multiple threads and can be used to determine whether long-tail computing exists. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -318,7 +318,7 @@ public class DescribeSQLPlanTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of output rows in the task.</p>
+             * <p>The number of output data rows for the task.</p>
              * 
              * <strong>example:</strong>
              * <p>105</p>
@@ -329,7 +329,7 @@ public class DescribeSQLPlanTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of output data in the task. Unit: bytes.</p>
+             * <p>The amount of output data for the task. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>945</p>
@@ -340,7 +340,7 @@ public class DescribeSQLPlanTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The peak memory of the task on a specific node. Unit: bytes.</p>
+             * <p>The peak memory usage of the task on a specific node. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>898576</p>
@@ -351,7 +351,7 @@ public class DescribeSQLPlanTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of time consumed to scan data from a data source in the task. Unit: milliseconds.</p>
+             * <p>The time consumed to scan data for tasks with data sources. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -362,7 +362,7 @@ public class DescribeSQLPlanTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of rows scanned from a data source in the task.</p>
+             * <p>The number of scanned data rows for tasks with data sources.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -373,7 +373,7 @@ public class DescribeSQLPlanTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of data scanned from a data source in the task. Unit: bytes.</p>
+             * <p>The amount of scanned data for tasks with data sources. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -384,12 +384,12 @@ public class DescribeSQLPlanTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The final execution status of the task. Valid values:</p>
+             * <p>The final execution state of the task. Valid values:</p>
              * <ul>
-             * <li>FINISHED</li>
-             * <li>CANCELED</li>
-             * <li>ABORTED</li>
-             * <li>FAILED</li>
+             * <li>FINISHED: The task is completed.</li>
+             * <li>CANCELED: The task is canceled.</li>
+             * <li>ABORTED: The task is aborted.</li>
+             * <li>FAILED: The task failed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -401,7 +401,7 @@ public class DescribeSQLPlanTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task ID.</p>
+             * <p>The ID of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>198877623</p>

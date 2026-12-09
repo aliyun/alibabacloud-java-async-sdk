@@ -104,7 +104,7 @@ public class DescribeAbnormalPatternDetectionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried detection items and detection results.</p>
+         * <p>The list of detection items and detection results.</p>
          */
         public Builder detectionItems(java.util.List<DetectionItems> detectionItems) {
             this.detectionItems = detectionItems;
@@ -123,7 +123,7 @@ public class DescribeAbnormalPatternDetectionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of records.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -283,7 +283,7 @@ public class DescribeAbnormalPatternDetectionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The IP address of the SQL client that submits the SQL pattern.</p>
+             * <p>The IP address of the SQL client that submitted the pattern.</p>
              * 
              * <strong>example:</strong>
              * <p>11.81.238.102</p>
@@ -294,7 +294,7 @@ public class DescribeAbnormalPatternDetectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details about the detection report of the SQL pattern.</p>
+             * <p>The details of the detection report for the current pattern.</p>
              * 
              * <strong>example:</strong>
              * <p>{}</p>
@@ -305,7 +305,7 @@ public class DescribeAbnormalPatternDetectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of failed SQL patterns within the time range.</p>
+             * <p>The number of failures of the pattern within the queried time range.</p>
              * 
              * <strong>example:</strong>
              * <p>63</p>
@@ -316,7 +316,7 @@ public class DescribeAbnormalPatternDetectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SQL pattern ID.</p>
+             * <p>The ID of the SQL pattern.</p>
              * 
              * <strong>example:</strong>
              * <p>5495577090378760322</p>
@@ -327,7 +327,7 @@ public class DescribeAbnormalPatternDetectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of executed SQL patterns within the time range.</p>
+             * <p>The number of executions of the pattern within the queried time range.</p>
              * 
              * <strong>example:</strong>
              * <p>72</p>
@@ -338,12 +338,12 @@ public class DescribeAbnormalPatternDetectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The metrics related to the SQL pattern.</p>
+             * <p>The metrics related to the pattern.</p>
              * 
              * <strong>example:</strong>
              * <p>Maximum query duration: 1.43s
              * Maximum peak memory: 20.73 MB
-             * Maximum read table data: 10.12 MB</p>
+             * Maximum table read data volume: 10.12 MB</p>
              */
             public Builder relatedMetrics(String relatedMetrics) {
                 this.relatedMetrics = relatedMetrics;
@@ -351,7 +351,7 @@ public class DescribeAbnormalPatternDetectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SQL statement that represents the SQL pattern.</p>
+             * <p>The specific statement of the SQL pattern.</p>
              * 
              * <strong>example:</strong>
              * <p>SELECT *nFROM HIVE.<code>ADB_EXTERNAL_TPCH_10GB</code>.<code>External_customer</code>nLIMIT ?</p>
@@ -362,7 +362,7 @@ public class DescribeAbnormalPatternDetectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The names of tables.</p>
+             * <p>The table name.</p>
              * 
              * <strong>example:</strong>
              * <p>ad_marketing_engine.prod_dws_oe_promotion_daily_trend_report</p>
@@ -373,7 +373,7 @@ public class DescribeAbnormalPatternDetectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the database account that is used to submit the query.</p>
+             * <p>The username of the user who submitted the query pattern.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -469,10 +469,10 @@ public class DescribeAbnormalPatternDetectionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the detection result.</p>
+             * <p>The detection result information.</p>
              * 
              * <strong>example:</strong>
-             * <p>Two SQL patterns that have abnormal totalTime metric values are detected. This may result in increased CPU utilization, query slowdown, and degraded system stability. Go to the monitoring page to diagnose the issue and then perform optimization.</p>
+             * <p>Two SQL patterns that have abnormal totalTime metric values are detected. This may cause high CPU usage or slow queries, which affects system stability. Go to the monitoring page and use one-click diagnostics to view details and optimize the queries.</p>
              */
             public Builder message(String message) {
                 this.message = message;
@@ -491,7 +491,7 @@ public class DescribeAbnormalPatternDetectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The detection result.</p>
+             * <p>The detection results.</p>
              */
             public Builder results(java.util.List<Results> results) {
                 this.results = results;
@@ -499,7 +499,7 @@ public class DescribeAbnormalPatternDetectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The severity level of the detection result. Valid values:</p>
+             * <p>The status of the detection result. Valid values:</p>
              * <ul>
              * <li>NORMAL</li>
              * <li>WARNING</li>

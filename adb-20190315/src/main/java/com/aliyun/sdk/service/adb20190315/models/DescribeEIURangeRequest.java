@@ -242,9 +242,9 @@ public class DescribeEIURangeRequest extends Request {
         } 
 
         /**
-         * <p>The specifications of computing resources.</p>
+         * <p>The compute resource specifications.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/469002.html">DescribeComputeResource</a> operation to query the specifications of computing resources.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/469002.html">DescribeComputeResource</a> operation to query the compute resource specifications.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -260,14 +260,14 @@ public class DescribeEIURangeRequest extends Request {
         }
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</p>
+         * <p>The ID of the Data Warehouse Edition cluster.</p>
          * <ul>
-         * <li>This parameter can be left empty when <strong>Operation</strong> is set to <strong>Buy</strong>.</li>
-         * <li>This parameter must be specified when <strong>Operation</strong> is set to <strong>Upgrade</strong> or <strong>Downgrade</strong>.</li>
-         * </ul>
-         * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.</p>
+         * <li>If <strong>Operation</strong> is <strong>Buy</strong>, this parameter can be left empty.</li>
+         * <li>If <strong>Operation</strong> is <strong>Upgrade</strong> or <strong>Downgrade</strong>, this parameter is required.<blockquote>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the ID of the Data Warehouse Edition cluster.</p>
          * </blockquote>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>am-bp16t5ci7r74s****</p>
@@ -279,7 +279,11 @@ public class DescribeEIURangeRequest extends Request {
         }
 
         /**
-         * <p>The version of the AnalyticDB for MySQL Data Warehouse Edition cluster. Set the value to <strong>3.0</strong>.</p>
+         * <p>The cluster version. Valid values:</p>
+         * <ul>
+         * <li><strong>3.0</strong> (default): Data Warehouse Edition.</li>
+         * <li><strong>5.0</strong>: includes Data Lakehouse Edition, Enterprise Edition, and Basic Edition.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>3.0</p>
@@ -291,10 +295,10 @@ public class DescribeEIURangeRequest extends Request {
         }
 
         /**
-         * <p>The type of the operation. Valid values:</p>
+         * <p>The operation type. Valid values:</p>
          * <ul>
-         * <li><strong>Buy</strong>: purchases a cluster.</li>
-         * <li><strong>Modify</strong>: changes configurations of a cluster.</li>
+         * <li><strong>Buy</strong>: creates a cluster.</li>
+         * <li><strong>Modify</strong>: modifies the specifications of a cluster.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -325,7 +329,14 @@ public class DescribeEIURangeRequest extends Request {
         }
 
         /**
-         * ProductVersion.
+         * <p>The product edition. Valid values:</p>
+         * <ul>
+         * <li><strong>EnterpriseVersion</strong>: Enterprise Edition.</li>
+         * <li><strong>BasicVersion</strong>: Basic Edition.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>EnterpriseVersion</p>
          */
         public Builder productVersion(String productVersion) {
             this.putQueryParameter("ProductVersion", productVersion);
@@ -334,9 +345,9 @@ public class DescribeEIURangeRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster.</p>
+         * <p>The region ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the region ID of the cluster.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -380,7 +391,7 @@ public class DescribeEIURangeRequest extends Request {
         }
 
         /**
-         * <p>The specifications of storage resources. Default value: <strong>8ACU</strong>. Valid values:</p>
+         * <p>The storage resource specifications. Default value: <strong>8ACU</strong>. Valid values:</p>
          * <ul>
          * <li><strong>8ACU</strong></li>
          * <li><strong>12ACU</strong></li>
@@ -397,10 +408,10 @@ public class DescribeEIURangeRequest extends Request {
         }
 
         /**
-         * <p>The type of the sub-operation. Valid values:</p>
+         * <p>The sub-operation type. Valid values:</p>
          * <ul>
-         * <li><strong>Upgrade</strong>: upgrades a cluster.</li>
-         * <li><strong>Downgrade</strong>: downgrades a cluster.</li>
+         * <li><strong>Upgrade</strong>: upgrades the specifications of a cluster.</li>
+         * <li><strong>Downgrade</strong>: downgrades the specifications of a cluster.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -413,9 +424,9 @@ public class DescribeEIURangeRequest extends Request {
         }
 
         /**
-         * <p>The zone ID of the cluster.</p>
+         * <p>The zone ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/612293.html">DescribeRegions</a> operation to query the most recent zone list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/612293.html">DescribeDBClusters</a> operation to query the zone ID of the cluster.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

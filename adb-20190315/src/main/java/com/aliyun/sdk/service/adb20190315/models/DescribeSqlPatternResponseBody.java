@@ -106,7 +106,7 @@ public class DescribeSqlPatternResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The queried SQL pattern.</p>
+         * <p>The SQL pattern details.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -125,7 +125,7 @@ public class DescribeSqlPatternResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of entries on the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -147,7 +147,7 @@ public class DescribeSqlPatternResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -398,9 +398,9 @@ public class DescribeSqlPatternResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The IP address of the client.</p>
+             * <p>The client IP address.</p>
              * <blockquote>
-             * <p>This parameter is returned only when <code>Type</code> is set to <code>accessip</code>.</p>
+             * <p>This parameter is returned only when the <code>Type</code> parameter is set to <code>accessip</code>.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -412,7 +412,7 @@ public class DescribeSqlPatternResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The average execution duration of the SQL pattern within the time range to query. Unit: milliseconds.</p>
+             * <p>The average computation time. Unit: ms.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0625</p>
@@ -423,7 +423,7 @@ public class DescribeSqlPatternResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The average peak memory usage of the SQL pattern within the query time range. Unit: KB.</p>
+             * <p>The average peak memory. Unit: KB.</p>
              * 
              * <strong>example:</strong>
              * <p>240048</p>
@@ -434,7 +434,7 @@ public class DescribeSqlPatternResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The average amount of data scanned based on the SQL pattern within the query time range. Unit: KB.</p>
+             * <p>The average scan size. Unit: KB.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -478,7 +478,7 @@ public class DescribeSqlPatternResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum execution duration of the SQL pattern within the time range to query. Unit: milliseconds.</p>
+             * <p>The maximum computation time. Unit: ms.</p>
              * 
              * <strong>example:</strong>
              * <p>17</p>
@@ -489,7 +489,7 @@ public class DescribeSqlPatternResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum peak memory usage of the SQL pattern within the query time range. Unit: KB.</p>
+             * <p>The Peak Volume memory. Unit: KB.</p>
              * 
              * <strong>example:</strong>
              * <p>480096</p>
@@ -500,7 +500,7 @@ public class DescribeSqlPatternResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum amount of data scanned based on the SQL pattern within the query time range. Unit: KB.</p>
+             * <p>The maximum scan size. Unit: KB.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -544,7 +544,7 @@ public class DescribeSqlPatternResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of queries performed in association with the SQL pattern within the query time range.</p>
+             * <p>The total number of queries.</p>
              * 
              * <strong>example:</strong>
              * <p>16</p>
@@ -555,7 +555,7 @@ public class DescribeSqlPatternResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start date of the query.</p>
+             * <p>The query date.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-08-30</p>
@@ -568,7 +568,7 @@ public class DescribeSqlPatternResponseBody extends TeaModel {
             /**
              * <p>The username.</p>
              * <blockquote>
-             * <p>This parameter is returned only when <code>Type</code> is left empty or set to <code>user</code>.</p>
+             * <p>This parameter is returned only when the <code>Type</code> parameter is left empty or set to <code>user</code>.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>

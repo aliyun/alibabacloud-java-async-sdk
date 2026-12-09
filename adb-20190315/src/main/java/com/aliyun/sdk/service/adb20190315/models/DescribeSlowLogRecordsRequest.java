@@ -248,7 +248,7 @@ public class DescribeSlowLogRecordsRequest extends Request {
         /**
          * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the cluster IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a specific region.</p>
+         * <p>Call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in the destination region.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -274,9 +274,9 @@ public class DescribeSlowLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query. Specify the time in the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mm:ssZ</em> format. The time must be in UTC.</p>
+         * <p>The end of the time range to query. Specify the time in the <em>yyyy-MM-ddTHH:mm:ssZ</em> format. The time must be in UTC.</p>
          * <blockquote>
-         * <p> The end time must be later than the start time. The specified time range must be less than seven days.</p>
+         * <p>The end time must be later than the start time. The time range between the start time and the end time cannot exceed 7 days.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -290,27 +290,40 @@ public class DescribeSlowLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The order in which to sort the retrieved entries by field. Specify this parameter in the JSON format. The value is an ordered array that uses the order of the input array and contains <code>Field</code> and <code>Type</code>. Example: <code>[{&quot;Field&quot;:&quot;ExecutionStartTime&quot;,&quot;Type&quot;:&quot;Desc&quot;},{&quot;Field&quot;:&quot;ScanRows&quot;,&quot;Type&quot;:&quot;Asc&quot;}]</code>.</p>
+         * <p>The sorting order of the results. The value is an ordered JSON array. The results are sorted in the order of the objects in the array. Each object contains the <code>Field</code> and <code>Type</code> parameters. Example: <code>[{&quot;Field&quot;:&quot;ExecutionStartTime&quot;,&quot;Type&quot;:&quot;Desc&quot;},{&quot;Field&quot;:&quot;ScanRows&quot;,&quot;Type&quot;:&quot;Asc&quot;}]</code>.</p>
          * <ul>
-         * <li><p><code>Field</code>: the field that is used to sort the retrieved entries. Valid values:</p>
+         * <li><p><code>Field</code>: the field to sort by. Valid values:</p>
          * <ul>
-         * <li><strong>HostAddress</strong>: the IP address of the client that is used to connect to the database.</li>
-         * <li><strong>UserName</strong>: the username.</li>
-         * <li><strong>ExecutionStartTime</strong>: the start time of the query execution.</li>
-         * <li><strong>QueryTime</strong>: the amount of time consumed to execute the SQL statement.</li>
-         * <li><strong>PeakMemoryUsage</strong>: the maximum memory usage when the SQL statement is executed.</li>
-         * <li><strong>ScanRows</strong>: the number of rows to be scanned from a data source in the task.</li>
-         * <li><strong>ScanSize</strong>: the amount of data to be scanned.</li>
-         * <li><strong>ScanTime</strong>: the total amount of time consumed to scan data.</li>
-         * <li><strong>PlanningTime</strong>: the amount of time consumed to generate execution plans.</li>
-         * <li><strong>WallTime</strong>: the accumulated CPU Time values of all operators in the query on each node.</li>
-         * <li><strong>ProcessID</strong>: the ID of the process.</li>
+         * <li><p><strong>HostAddress</strong>: the IP address of the client that is used to connect to the database.</p>
+         * </li>
+         * <li><p><strong>UserName</strong>: the username.</p>
+         * </li>
+         * <li><p><strong>ExecutionStartTime</strong>: the start time of the SQL statement execution.</p>
+         * </li>
+         * <li><p><strong>QueryTime</strong>: the execution duration of the SQL statement.</p>
+         * </li>
+         * <li><p><strong>PeakMemoryUsage</strong>: the peak memory usage for executing the SQL statement.</p>
+         * </li>
+         * <li><p><strong>ScanRows</strong>: the number of rows scanned from the data source.</p>
+         * </li>
+         * <li><p><strong>ScanSize</strong>: the amount of scanned data.</p>
+         * </li>
+         * <li><p><strong>ScanTime</strong>: the total time consumed to scan data.</p>
+         * </li>
+         * <li><p><strong>PlanningTime</strong>: the time consumed to generate the execution plan.</p>
+         * </li>
+         * <li><p><strong>WallTime</strong>: the total CPU time consumed by all operators in the query on each node.</p>
+         * </li>
+         * <li><p><strong>ProcessID</strong>: the process ID.</p>
+         * </li>
          * </ul>
          * </li>
-         * <li><p><code>Type</code>: the sorting type of the retrieved entries. Valid values:</p>
+         * <li><p><code>Type</code>: the sorting type. Valid values:</p>
          * <ul>
-         * <li><strong>Desc</strong>: descending order</li>
-         * <li><strong>Asc</strong>: ascending order</li>
+         * <li><p><strong>Desc</strong>: descending order.</p>
+         * </li>
+         * <li><p><strong>Asc</strong>: ascending order.</p>
+         * </li>
          * </ul>
          * </li>
          * </ul>
@@ -343,7 +356,7 @@ public class DescribeSlowLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The number of the page to return. The value must be an integer that is greater than 0. Default value: <strong>1</strong>.</p>
+         * <p>The page number. The value must be an integer that is greater than 0. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -355,7 +368,7 @@ public class DescribeSlowLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page. Valid values: <strong>30</strong>, <strong>50</strong>, and <strong>100</strong>. Default value: 30.</p>
+         * <p>The number of entries to return on each page. Valid values: <strong>30</strong> (default), <strong>50</strong>, and <strong>100</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -367,7 +380,7 @@ public class DescribeSlowLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the process.</p>
+         * <p>The process ID.</p>
          * 
          * <strong>example:</strong>
          * <p>2021052716044317201616624903453******</p>
@@ -379,15 +392,18 @@ public class DescribeSlowLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The range conditions used to filter specified fields, including <code>Max</code> and <code>Min</code>. Specify this parameter in the JSON format. Example: <code>[{&quot;Field&quot;:&quot;ScanSize&quot;,&quot;Min&quot;:&quot;1000000&quot;,&quot;Max&quot;:&quot;10000000&quot;},{&quot;Field&quot;:&quot;QueryTime&quot;,&quot;Min&quot;:&quot;1000&quot;,&quot;Max&quot;:&quot;10000&quot;}]</code>.</p>
-         * <p><code>Field</code>: the field to be filtered. Valid values:</p>
+         * <p>Filters the results by a specified range based on the maximum (<code>Max</code>) and minimum (<code>Min</code>) values of a field. The value is a JSON array. Example: <code>[{&quot;Field&quot;:&quot;ScanSize&quot;,&quot;Min&quot;:&quot;1000000&quot;,&quot;Max&quot;:&quot;10000000&quot;},{&quot;Field&quot;:&quot;QueryTime&quot;,&quot;Min&quot;:&quot;1000&quot;,&quot;Max&quot;:&quot;10000&quot;}]</code>.</p>
+         * <p>The <code>Field</code> parameter specifies the field to filter by. Valid values:</p>
          * <ul>
-         * <li><strong>ScanSize</strong>: the amount of data to be scanned. Unit: KB.</li>
-         * <li><strong>QueryTime</strong>: the amount of time consumed to execute the statement. Unit: milliseconds.</li>
-         * <li><strong>PeakMemoryUsage</strong>: the maximum memory usage when the SQL statement is executed. Unit: KB.</li>
+         * <li><p><strong>ScanSize</strong>: the amount of scanned data. Unit: KB.</p>
+         * </li>
+         * <li><p><strong>QueryTime</strong>: the execution duration. Unit: milliseconds (ms).</p>
+         * </li>
+         * <li><p><strong>PeakMemoryUsage</strong>: the peak memory usage for executing the SQL statement. Unit: KB.</p>
+         * </li>
          * </ul>
          * <blockquote>
-         * <p> <code>Min</code> indicates the minimum value of the query range (left operand). <code>Max</code> indicates the maximum value of the query range (right operand). Max and Min are both of the String type.</p>
+         * <p><code>Min</code> specifies the minimum value of the query range (left operand). <code>Max</code> specifies the maximum value of the query range (right operand). The data type of both parameters is String.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -418,7 +434,7 @@ public class DescribeSlowLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query. Specify the time in the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mm:ssZ</em> format. The time must be in UTC.</p>
+         * <p>The start of the time range to query. Specify the time in the <em>yyyy-MM-ddTHH:mm:ssZ</em> format. The time must be in UTC.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -431,10 +447,12 @@ public class DescribeSlowLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The state of the query. Valid values:</p>
+         * <p>The query state. Valid values:</p>
          * <ul>
-         * <li><strong>Successed</strong>: successful</li>
-         * <li><strong>Failed</strong>: failed</li>
+         * <li><p><strong>Successed</strong>: The query was successful.</p>
+         * </li>
+         * <li><p><strong>Failed</strong>: The query failed.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

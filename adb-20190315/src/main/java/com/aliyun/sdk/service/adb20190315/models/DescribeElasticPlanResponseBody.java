@@ -67,7 +67,7 @@ public class DescribeElasticPlanResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The queried scaling plans.</p>
+         * <p>The list of elastic plans.</p>
          */
         public Builder elasticPlanList(java.util.List<ElasticPlanList> elasticPlanList) {
             this.elasticPlanList = elasticPlanList;
@@ -75,7 +75,7 @@ public class DescribeElasticPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>1AD222E9-E606-4A42-BF6D-8A4442913CEF</p>
@@ -274,10 +274,12 @@ public class DescribeElasticPlanResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of nodes that are involved in the scaling plan.</p>
+             * <p>The number of nodes in the elastic plan.</p>
              * <ul>
-             * <li>If ElasticPlanType is set to <strong>worker</strong>, a value of 0 or null is returned.</li>
-             * <li>If ElasticPlanType is set to <strong>executorcombineworker</strong> or <strong>executor</strong>, a value greater than 0 is returned.</li>
+             * <li><p>If ElasticPlanType is set to <strong>worker</strong>, this parameter is not returned or 0 is returned.</p>
+             * </li>
+             * <li><p>If ElasticPlanType is set to <strong>executorcombineworker</strong> or <strong>executor</strong>, a value greater than 0 is returned.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -289,11 +291,11 @@ public class DescribeElasticPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the scaling plan. Valid values:</p>
+             * <p>The resource type of the elastic plan. Valid values:</p>
              * <ul>
-             * <li><strong>worker</strong>: scales only elastic I/O resources.</li>
-             * <li><strong>executor</strong>: scales only computing resources.</li>
-             * <li><strong>executorcombineworker</strong> (default): scales both elastic I/O resources and computing resources by proportion.</li>
+             * <li><strong>worker</strong>: Elastic I/O resources are scaled separately.</li>
+             * <li><strong>executor</strong>: Compute resources are scaled separately.</li>
+             * <li><strong>executorcombineworker</strong> (default): Compute and elastic I/O resources are scaled at the default ratio.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -305,15 +307,22 @@ public class DescribeElasticPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource specifications that can be scaled up by the scaling plan. Valid values:</p>
+             * <p>The resource specifications supported for scale-out in the elastic plan. Valid values:</p>
              * <ul>
-             * <li>8 Core 64 GB (default)</li>
-             * <li>16 Core 64 GB</li>
-             * <li>32 Core 64 GB</li>
-             * <li>64 Core 128 GB</li>
-             * <li>12 Core 96 GB</li>
-             * <li>24 Core 96 GB</li>
-             * <li>52 Core 86 GB</li>
+             * <li><p>8 cores, 64 GB (default)</p>
+             * </li>
+             * <li><p>16 cores, 64 GB</p>
+             * </li>
+             * <li><p>32 cores, 64 GB</p>
+             * </li>
+             * <li><p>64 cores, 128 GB</p>
+             * </li>
+             * <li><p>12 cores, 96 GB</p>
+             * </li>
+             * <li><p>24 cores, 96 GB</p>
+             * </li>
+             * <li><p>52 cores, 86 GB</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -325,10 +334,10 @@ public class DescribeElasticPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the scaling plan takes effect. Valid values:</p>
+             * <p>Specifies whether the elastic plan is enabled. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong> (default)</li>
-             * <li><strong>false</strong></li>
+             * <li><strong>true</strong> (default): The elastic plan is enabled.</li>
+             * <li><strong>false</strong>: The elastic plan is disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -340,7 +349,7 @@ public class DescribeElasticPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end date of the scaling plan. This parameter is returned only if the end date of the scaling plan is set. The date is in the yyyy-MM-dd format.</p>
+             * <p>The end date of the elastic plan. This parameter is returned only when the end date of the elastic plan is specified. Format: yyyy-MM-dd.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-12-09</p>
@@ -351,7 +360,7 @@ public class DescribeElasticPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The restoration time of the scaling plan. The interval between the scale-up time and the restoration time cannot be more than 24 hours. The time is in the HH:mm:ss format.</p>
+             * <p>The restoration time of the elastic plan. The interval between the restoration time and the scale-out time of the elastic plan cannot exceed 24 hours. Format: HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>10:00:00</p>
@@ -362,7 +371,7 @@ public class DescribeElasticPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The days of the month when the scaling plan was executed. A value indicates a day of the month. Multiple values are separated by commas (,).</p>
+             * <p>The monthly execution cycle of the elastic plan. The value indicates the day of the month. Separate multiple days with commas (,).</p>
              * 
              * <strong>example:</strong>
              * <p>1,15,25</p>
@@ -373,7 +382,7 @@ public class DescribeElasticPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the scaling plan.</p>
+             * <p>The name of the elastic plan.</p>
              * 
              * <strong>example:</strong>
              * <p>realtime</p>
@@ -395,7 +404,7 @@ public class DescribeElasticPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start date of the scaling plan. This parameter is returned only if the start date of the scaling plan is set. The date is in the yyyy-MM-dd format.</p>
+             * <p>The start date of the elastic plan. This parameter is returned only when the start date of the elastic plan is specified. Format: yyyy-MM-dd.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-12-02</p>
@@ -406,7 +415,7 @@ public class DescribeElasticPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scale-up time of the scaling plan. The time is in the HH:mm:ss format.</p>
+             * <p>The scale-out time of the elastic plan. Format: HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>08:00:00</p>
@@ -417,7 +426,7 @@ public class DescribeElasticPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The days of the week when the scaling plan was executed. Valid values: 0 to 6, which indicate Sunday to Saturday. Multiple values are separated by commas (,).</p>
+             * <p>The weekly execution cycle of the elastic plan. Valid values: 0 to 6, which indicate Sunday to Saturday. Separate multiple days with commas (,).</p>
              * 
              * <strong>example:</strong>
              * <p>3,4,5,6</p>

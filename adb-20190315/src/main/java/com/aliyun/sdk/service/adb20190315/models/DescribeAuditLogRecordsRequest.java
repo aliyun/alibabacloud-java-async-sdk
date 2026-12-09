@@ -315,9 +315,9 @@ public class DescribeAuditLogRecordsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</p>
+         * <p>The ID of the Data Warehouse Edition cluster.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to view the IDs of all Data Warehouse Edition clusters in the target region.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -331,7 +331,7 @@ public class DescribeAuditLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The name of the database on which you want to execute the SQL statement.</p>
+         * <p>The name of the database where the SQL statement is executed.</p>
          * 
          * <strong>example:</strong>
          * <p>adb_demo</p>
@@ -343,11 +343,11 @@ public class DescribeAuditLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.</p>
+         * <p>The end time of the query. The time is in UTC and follows the yyyy-MM-ddTHH:mmZ format.</p>
          * <blockquote>
          * <ul>
          * <li>The end time must be later than the start time.</li>
-         * <li>The maximum time range that can be specified is 24 hours.</li>
+         * <li>The interval between the start time and the end time cannot exceed 24 hours.</li>
          * </ul>
          * </blockquote>
          * 
@@ -361,7 +361,7 @@ public class DescribeAuditLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The IP address and port number of the client that is used to execute the SQL statement.</p>
+         * <p>The IP address and port number of the client that executed the target SQL statement.</p>
          * 
          * <strong>example:</strong>
          * <p>100.104.XX.XX:43908</p>
@@ -373,21 +373,19 @@ public class DescribeAuditLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The order in which specified fields are sorted. Specify this parameter as an ordered JSON array that consists of the Field and Type fields.</p>
+         * <p>The sorting criteria based on specified fields. The value is a JSON array that defines a composite sort order based on the sequence of the input array. It contains the Field and Type fields.</p>
          * <ul>
-         * <li><p>Field specifies the field that is used to sort the retrieved entries. Valid values:</p>
-         * <ul>
-         * <li>HostAddress: the IP address of the client that is used to connect to the database.</li>
-         * <li>Succeed: specifies whether the SQL statement is successfully executed.</li>
-         * <li>TotalTime: the total amount of time that is consumed to execute the SQL statement.</li>
-         * <li>DBName: the name of the database on which the SQL statement is executed.</li>
-         * <li>SQLType: the type of the SQL statement.</li>
-         * <li>User: the username that is used to execute the SQL statement.</li>
-         * <li>ExecuteTime: the time to start executing the SQL statement.</li>
+         * <li>Field: the name of the field to sort by. Valid values:<ul>
+         * <li>HostAddress: the address of the client connected to the database.</li>
+         * <li>Succeed: whether the target SQL statement was executed successfully.</li>
+         * <li>TotalTime: the total execution duration of the target SQL statement.</li>
+         * <li>DBName: the name of the database where the target SQL statement is executed.</li>
+         * <li>SQLType: the SQL statement type.</li>
+         * <li>User: the username of the user who executed the target SQL statement.</li>
+         * <li>ExecuteTime: the start time of the target SQL statement execution.</li>
          * </ul>
          * </li>
-         * <li><p>Type specifies the sorting order. Valid values:</p>
-         * <ul>
+         * <li>Type: the sort order. Valid values:<ul>
          * <li>Desc: descending order.</li>
          * <li>Asc: ascending order.</li>
          * </ul>
@@ -404,10 +402,10 @@ public class DescribeAuditLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The sorting order of the retrieved entries. Valid values:</p>
+         * <p>The sort order of SQL statements by execution time. Valid values:</p>
          * <ul>
-         * <li><strong>asc</strong>: sorts the retrieved entries by time in ascending order.</li>
-         * <li><strong>desc</strong>: sorts the retrieved entries by time in descending order.</li>
+         * <li><strong>asc</strong>: ascending order.</li>
+         * <li><strong>desc</strong>: descending order.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -438,7 +436,7 @@ public class DescribeAuditLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The number of the page to return. The value is an integer that is greater than 0. Default value: <strong>1</strong>.</p>
+         * <p>The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -455,11 +453,11 @@ public class DescribeAuditLogRecordsRequest extends Request {
          * <li><strong>10</strong></li>
          * <li><strong>30</strong></li>
          * <li><strong>50</strong></li>
-         * <li><strong>100</strong></li>
-         * </ul>
-         * <blockquote>
-         * <p> If you leave this parameter empty, the value 10 is used.</p>
+         * <li><strong>100</strong><blockquote>
+         * <p>If you do not specify this parameter, the default value is 10.</p>
          * </blockquote>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -471,7 +469,10 @@ public class DescribeAuditLogRecordsRequest extends Request {
         }
 
         /**
-         * ProcessId.
+         * <p>The process ID of the SQL query, used to filter audit logs for a specified process.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20210608175202172016166249034536****</p>
          */
         public Builder processId(String processId) {
             this.putQueryParameter("ProcessId", processId);
@@ -480,7 +481,7 @@ public class DescribeAuditLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The keywords that are included in the SQL statement to query.</p>
+         * <p>The keyword used to query SQL statements that contain the specified keyword.</p>
          * 
          * <strong>example:</strong>
          * <p>adb</p>
@@ -492,9 +493,9 @@ public class DescribeAuditLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster.</p>
+         * <p>The region ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -526,7 +527,7 @@ public class DescribeAuditLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The type of the SQL statement. Valid values:</p>
+         * <p>The SQL statement type. Valid values:</p>
          * <ul>
          * <li><strong>DELETE</strong></li>
          * <li><strong>SELECT</strong></li>
@@ -537,7 +538,7 @@ public class DescribeAuditLogRecordsRequest extends Request {
          * <li><strong>CREATE</strong></li>
          * </ul>
          * <blockquote>
-         * <p>You can query only a single type of SQL statements at a time. If you leave this parameter empty, the <strong>SELECT</strong> statements are queried.</p>
+         * <p>Only one type can be specified per query. If this parameter is left empty, all types are queried by default.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -550,9 +551,9 @@ public class DescribeAuditLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.</p>
+         * <p>The start time of the query. The time is in UTC and follows the yyyy-MM-ddTHH:mmZ format.</p>
          * <blockquote>
-         * <p>SQL audit logs can be queried only when SQL audit is enabled. Only SQL audit logs within the last 30 days can be queried. If SQL audit was disabled and re-enabled, only SQL audit logs from the time when SQL audit was re-enabled can be queried.</p>
+         * <p>SQL audit logs can be queried only when SQL audit is enabled, and only logs within the last 30 days are supported. If SQL audit is disabled and then re-enabled, only the logs generated after it is re-enabled can be queried.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -565,10 +566,10 @@ public class DescribeAuditLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the execution of the SQL statement succeeds. Valid values:</p>
+         * <p>Specifies whether the target SQL statement was executed successfully. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: The execution was successful.</li>
+         * <li><strong>false</strong>: The execution failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -581,7 +582,7 @@ public class DescribeAuditLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The name of the user who executed the SQL statement.</p>
+         * <p>The username of the user who executed the target SQL statement.</p>
          * 
          * <strong>example:</strong>
          * <p>test_user</p>

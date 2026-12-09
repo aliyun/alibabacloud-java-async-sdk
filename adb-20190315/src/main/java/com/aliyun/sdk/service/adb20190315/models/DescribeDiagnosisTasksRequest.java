@@ -176,7 +176,7 @@ public class DescribeDiagnosisTasksRequest extends Request {
         /**
          * <p>The cluster ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the cluster ID of an AnalyticDB for MySQL Data Warehouse Edition cluster in your account.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -190,7 +190,7 @@ public class DescribeDiagnosisTasksRequest extends Request {
         }
 
         /**
-         * <p>The IP address from which the query was initiated.</p>
+         * <p>The IP address from which the query is initiated.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.XX.XX</p>
@@ -202,15 +202,13 @@ public class DescribeDiagnosisTasksRequest extends Request {
         }
 
         /**
-         * <p>The order in which to sort the tasks by field. Specify the value in the JSON format. Example: <code>[{&quot;Field&quot;:&quot;CreateTime&quot;, &quot;Type&quot;:&quot;desc&quot;}]</code>.</p>
+         * <p>Sorts tasks in ascending or descending order based on a specified field. The parameter value must be a JSON string. Example: <code>[{&quot;Field&quot;:&quot;CreateTime&quot;, &quot;Type&quot;:&quot;desc&quot;}]</code></p>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p><code>Field</code> specifies the field that is used to sort the tasks. Valid values of Field: <code>State</code>, <code>CreateTime</code>, <code>DBName</code>, <code>ProcessID</code>, <code>UpdateTime</code>, <code>JobName</code>, and <code>ProcessRows</code>.</p>
-         * </li>
-         * <li><p><code>Type</code> specifies the sort order. Valid values of Type: <code>Desc</code> and <code>Asc</code>. The values are case-insensitive.</p>
-         * </li>
+         * <li><code>Field</code>: the name of the field to sort by. Valid fields: <code>State</code>, <code>CreateTime</code>, <code>DBName</code>, <code>ProcessID</code>, <code>UpdateTime</code>, <code>JobName</code>, and <code>ProcessRows</code>.</li>
+         * <li><code>Type</code>: the sort order. Valid values: <code>Desc</code> (descending order) and <code>Asc</code> (ascending order). The value is case-insensitive.</li>
          * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;Field&quot;:&quot;StartTime&quot;, &quot;Type&quot;: &quot;desc&quot; }]</p>
@@ -236,9 +234,15 @@ public class DescribeDiagnosisTasksRequest extends Request {
         /**
          * <p>The number of entries per page. Valid values:</p>
          * <ul>
-         * <li>30 (default)</li>
-         * <li>50</li>
-         * <li>100</li>
+         * <li>30 (default).</li>
+         * <li><ol start="50">
+         * <li></li>
+         * </ol>
+         * </li>
+         * <li><ol start="100">
+         * <li></li>
+         * </ol>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -251,9 +255,9 @@ public class DescribeDiagnosisTasksRequest extends Request {
         }
 
         /**
-         * <p>The query ID.</p>
+         * <p>The task ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/190092.html">DescribeProcessList</a> operation to query the IDs of queries that are being executed.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/190092.html">DescribeProcessList</a> operation to query the task ID of the target SQL query.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -267,9 +271,9 @@ public class DescribeDiagnosisTasksRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster.</p>
+         * <p>The region ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the region IDs supported by AnalyticDB for MySQL Data Warehouse Edition.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -282,7 +286,7 @@ public class DescribeDiagnosisTasksRequest extends Request {
         }
 
         /**
-         * <p>The ID of a stage in the query that is specified by the <code>ProcessId</code> parameter.</p>
+         * <p>The ID of a stage in the query that corresponds to the specified ProcessId.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -295,11 +299,11 @@ public class DescribeDiagnosisTasksRequest extends Request {
         }
 
         /**
-         * <p>The state of the asynchronous import or export task to be queried. Valid values:</p>
+         * <p>The status of the asynchronous import or export task to query. Valid values:</p>
          * <ul>
-         * <li><strong>RUNNING</strong></li>
-         * <li><strong>FINISHED</strong></li>
-         * <li><strong>FAILED</strong></li>
+         * <li><strong>RUNNING</strong>: The task is running.</li>
+         * <li><strong>FINISHED</strong>: The task is successful.</li>
+         * <li><strong>FAILED</strong>: The task failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

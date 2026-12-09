@@ -191,9 +191,9 @@ public class DescribeAvailableAdvicesRequest extends Request {
         } 
 
         /**
-         * <p>The date when the suggestion is generated. Specify the date in the yyyyMMdd format. The date must be in UTC.</p>
+         * <p>The generation date of the suggestion, in the yyyyMMdd format (UTC).</p>
          * <blockquote>
-         * <p> Suggestions are generated after analysis after midnight every day. You must specify a date that is at least one day earlier than the current date. For example, if the current date is 20240627, you must specify 20240626 or an earlier date.</p>
+         * <p>Data is generated after analysis in the early morning every day. Therefore, you must specify a date of T-1 or earlier to query the data. For example, if the current date is 20240627, you must specify 20240626 or an earlier date.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -209,8 +209,8 @@ public class DescribeAvailableAdvicesRequest extends Request {
         /**
          * <p>The type of the suggestion. Valid values:</p>
          * <ul>
-         * <li><strong>INDEX</strong>: index optimization.</li>
-         * <li><strong>TIERING</strong>: hot and cold data optimization.</li>
+         * <li><strong>INDEX</strong>: Index optimization.</li>
+         * <li><strong>TIERING</strong>: Hot and cold data optimization.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -223,9 +223,9 @@ public class DescribeAvailableAdvicesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the cluster.</p>
+         * <p>The cluster ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of Data Warehouse Edition (V3.0) clusters.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the cluster ID of a Data Warehouse Edition cluster.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -239,7 +239,7 @@ public class DescribeAvailableAdvicesRequest extends Request {
         }
 
         /**
-         * <p>The keyword that is used to query information by table name.</p>
+         * <p>The query keyword. Fuzzy search by table name is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>you_table_name</p>
@@ -251,12 +251,12 @@ public class DescribeAvailableAdvicesRequest extends Request {
         }
 
         /**
-         * <p>The display language of the suggestion. Default value: zh. Valid values:</p>
+         * <p>The display language of the suggestions. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: simplified Chinese</li>
-         * <li><strong>en</strong>: English</li>
-         * <li><strong>ja</strong>: Japanese</li>
-         * <li><strong>zh-tw</strong>: traditional Chinese</li>
+         * <li><strong>zh</strong>: Simplified Chinese (default).</li>
+         * <li><strong>en</strong>: English.</li>
+         * <li><strong>ja</strong>: Japanese.</li>
+         * <li><strong>zh-tw</strong>: Traditional Chinese.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -270,24 +270,22 @@ public class DescribeAvailableAdvicesRequest extends Request {
         }
 
         /**
-         * <p>The order by which to sort query results. Specify the parameter value in the JSON format. Example: <code>[{&quot;Field&quot;:&quot;SchemaName&quot;,&quot;Type&quot;:&quot;Asc&quot;}]</code>.</p>
+         * <p>The field by which to sort the query results. The value is a JSON string, such as <code>[{&quot;Field&quot;:&quot;SchemaName&quot;,&quot;Type&quot;:&quot;Asc&quot;}]</code>.</p>
          * <ul>
-         * <li><p><code>Field</code> specifies the field by which to sort the query results. Valid values:</p>
-         * <ul>
-         * <li><code>SchemaName</code>: the name of the database.</li>
-         * <li><code>TableName</code>: the name of the table.</li>
-         * <li><code>Benefit</code>: the expected benefits of the applied optimization suggestion.</li>
+         * <li><code>Field</code>: the sort field. Valid values:<ul>
+         * <li><code>SchemaName</code>: the database name.</li>
+         * <li><code>TableName</code>: the table name.</li>
+         * <li><code>Benefit</code>: the expected optimization benefit.</li>
          * </ul>
          * </li>
-         * <li><p><code>Type</code> specifies the sorting order. Valid values:</p>
-         * <ul>
+         * <li><code>Type</code>: the sort order. Valid values:<ul>
          * <li><code>Asc</code>: ascending order.</li>
          * <li><code>Desc</code>: descending order.</li>
          * </ul>
          * </li>
          * </ul>
          * <blockquote>
-         * <p> If you do not specify this parameter, the query results are sorted in descending order based on the Benefit field.</p>
+         * <p>If this parameter is not specified, the results are sorted in descending order of the expected optimization benefit by default.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -300,7 +298,7 @@ public class DescribeAvailableAdvicesRequest extends Request {
         }
 
         /**
-         * <p>The number of the page to return. The value must be an integer that is greater than 0. Default value: 1.</p>
+         * <p>The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -313,9 +311,9 @@ public class DescribeAvailableAdvicesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page. Default value: 30. Valid values:</p>
+         * <p>The number of entries per page. Valid values:</p>
          * <ul>
-         * <li><strong>30</strong></li>
+         * <li><strong>30</strong> (default)</li>
          * <li><strong>50</strong></li>
          * <li><strong>100</strong></li>
          * </ul>
@@ -331,9 +329,9 @@ public class DescribeAvailableAdvicesRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster.</p>
+         * <p>The region ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the IDs of available regions.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -347,7 +345,7 @@ public class DescribeAvailableAdvicesRequest extends Request {
         }
 
         /**
-         * <p>The name of the table in the <strong>DatabaseName.TableName</strong> format.</p>
+         * <p>The concatenated string of the database name and table name.</p>
          * 
          * <strong>example:</strong>
          * <p>tpch.lineitem</p>

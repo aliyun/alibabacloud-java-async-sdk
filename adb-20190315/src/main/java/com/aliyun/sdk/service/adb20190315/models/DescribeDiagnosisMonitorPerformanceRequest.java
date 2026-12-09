@@ -134,9 +134,9 @@ public class DescribeDiagnosisMonitorPerformanceRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</p>
+         * <p>The ID of the Data Warehouse Edition cluster.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the cluster IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all Data Warehouse Edition clusters in the specified region.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -150,7 +150,7 @@ public class DescribeDiagnosisMonitorPerformanceRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The end time. The time is a UNIX timestamp in milliseconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -163,12 +163,12 @@ public class DescribeDiagnosisMonitorPerformanceRequest extends Request {
         }
 
         /**
-         * <p>The language of file titles and error messages. Valid values:</p>
+         * <p>The language of the downloaded file title and specific error messages. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong> (default): simplified Chinese.</li>
+         * <li><strong>zh</strong>: Simplified Chinese (default).</li>
          * <li><strong>en</strong>: English.</li>
          * <li><strong>ja</strong>: Japanese.</li>
-         * <li><strong>zh-tw</strong>: traditional Chinese.</li>
+         * <li><strong>zh-tw</strong>: Traditional Chinese.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -181,11 +181,11 @@ public class DescribeDiagnosisMonitorPerformanceRequest extends Request {
         }
 
         /**
-         * <p>The query conditions for SQL statements, which can be a combination of the <code>Type</code> and <code>Value</code> fields or a combination of the Type, <code>Min</code>, and <code>Max</code> fields. Specify the conditions in the JSON format. <code>Type</code> specifies the query dimension. Valid values for Type: <code>maxCost</code>, <code>status</code>, and <code>cost</code>. <code>Value</code>, <code>Min</code>, or <code>Max</code> specifies the query range for the dimension. Valid values:</p>
+         * <p>The query conditions for SQL statements. The value is a JSON string that contains fields such as Type, Value, Min, and Max. The Type field specifies the query dimension. Valid values: maxCost, status, and cost. The Value, Min, or Max field specifies the query range for the dimension. Valid values:</p>
          * <ul>
-         * <li><code>{&quot;Type&quot;:&quot;maxCost&quot;,&quot;Value&quot;:&quot;100&quot;}</code>: queries the top 100 most time-consuming SQL statements. Set <code>Value</code> to 100.</li>
-         * <li><code>{&quot;Type&quot;:&quot;status&quot;,&quot;Value&quot;:&quot;finished&quot;}</code>: queries the executed SQL statements, <strong>including successful and failed SQL statements</strong>. You can set <code>Value</code> to <code>running</code> to query the SQL statements that are being executed. You can also set Value to <code>failed</code> to query the SQL statements that failed to be executed.</li>
-         * <li><code>{&quot;Type&quot;:&quot;cost&quot;,&quot;Min&quot;:&quot;10&quot;,&quot;Max&quot;:&quot;200&quot;}</code>: queries the SQL statements whose execution duration is in the range of 10 to 200 milliseconds. You can also specify custom values for the Min and Max fields.</li>
+         * <li><code>{&quot;Type&quot;:&quot;maxCost&quot;,&quot;Value&quot;:&quot;100&quot;}</code>: queries the details of the top 100 SQL statements that have the longest execution duration. The Value field can only be set to 100.</li>
+         * <li><code>{&quot;Type&quot;:&quot;status&quot;,&quot;Value&quot;:&quot;finished&quot;}</code>: queries the details of completed SQL statements, <strong>including successful and failed SQL statements</strong>. You can also set Value to running or failed to query the details of running or failed SQL statements.</li>
+         * <li><code>{&quot;Type&quot;:&quot;cost&quot;,&quot;Min&quot;:&quot;10&quot;,&quot;Max&quot;:&quot;200&quot;}</code>: queries the details of SQL statements whose execution duration is between 10 milliseconds and 200 milliseconds. You can also customize the minimum and maximum execution duration. Unit: milliseconds.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -199,9 +199,9 @@ public class DescribeDiagnosisMonitorPerformanceRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster.</p>
+         * <p>The region ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the IDs of regions where Data Warehouse Edition is supported.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -215,7 +215,7 @@ public class DescribeDiagnosisMonitorPerformanceRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The start time. The time is a UNIX timestamp in milliseconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

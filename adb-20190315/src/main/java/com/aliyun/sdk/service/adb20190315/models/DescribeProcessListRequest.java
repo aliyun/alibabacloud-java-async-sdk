@@ -216,7 +216,7 @@ public class DescribeProcessListRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the cluster.</p>
+         * <p>The cluster ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -229,7 +229,7 @@ public class DescribeProcessListRequest extends Request {
         }
 
         /**
-         * <p>The keyword in an SQL statement, which is used to filter queries. Set the value to <strong>SELECT</strong>.</p>
+         * <p>The filter keyword. Currently, only <strong>SELECT</strong> is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>SELECT</p>
@@ -241,10 +241,10 @@ public class DescribeProcessListRequest extends Request {
         }
 
         /**
-         * <p>The order in which queries are sorted based on the specified fields. Specify this parameter as an ordered JSON array in the <code>[{&quot;Field&quot;:&quot;Time&quot;,&quot;Type&quot;:&quot;Desc&quot; },{ &quot;Field&quot;:&quot;User&quot;, &quot;Type&quot;:&quot;Asc&quot; }]</code> format.</p>
+         * <p>The sorting rule in JSON format. Example: <code>[{&quot;Field&quot;:&quot;Time&quot;,&quot;Type&quot;:&quot;Desc&quot; },{ &quot;Field&quot;:&quot;User&quot;, &quot;Type&quot;:&quot;Asc&quot; }]</code>. Parameters:</p>
          * <ul>
-         * <li><strong>Field</strong> specifies the field used to sort queries. Valid values: Time, User, Host, and DB.</li>
-         * <li><strong>Type</strong> specifies the sorting sequence. Valid values: <strong>Desc</strong> and <strong>Asc</strong>.</li>
+         * <li><strong>Field</strong>: The name of the field by which to sort. Valid values: Time, User, Host, and DB.</li>
+         * <li><strong>Type</strong>: The sort order. <strong>Desc</strong> indicates descending order, and <strong>Asc</strong> indicates ascending order.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -275,7 +275,7 @@ public class DescribeProcessListRequest extends Request {
         }
 
         /**
-         * <p>The number of the page to return. The value must be an integer that is greater than 0. Default value: 1.</p>
+         * <p>The page number. Valid values: integers greater than 0 and up to the maximum value of the Integer data type. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -322,7 +322,7 @@ public class DescribeProcessListRequest extends Request {
         }
 
         /**
-         * <p>The execution duration used to filter queries. Queries that take a longer time than the specified execution duration are displayed. Unit: seconds.</p>
+         * <p>Filters queries by running time and displays queries whose running time is greater than the specified value. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -334,13 +334,13 @@ public class DescribeProcessListRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to show a complete SQL statement. Valid values:</p>
+         * <p>Specifies whether to display the complete SQL statement. Valid values:</p>
          * <ul>
-         * <li><strong>True</strong>: shows a complete SQL statement.</li>
-         * <li><strong>False</strong>: shows only the first 100 characters of an SQL statement.</li>
+         * <li><strong>True</strong>: Displays the complete SQL statement.</li>
+         * <li><strong>False</strong>: Displays only the first 100 characters of the SQL statement.</li>
          * </ul>
          * <blockquote>
-         * <p> The default value is False.</p>
+         * <p>Default value: false.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -353,7 +353,7 @@ public class DescribeProcessListRequest extends Request {
         }
 
         /**
-         * <p>The name of the user used to filter queries.</p>
+         * <p>Filters queries by username.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>

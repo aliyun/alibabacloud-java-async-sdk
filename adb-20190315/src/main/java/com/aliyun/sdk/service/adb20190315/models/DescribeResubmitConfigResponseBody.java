@@ -80,9 +80,9 @@ public class DescribeResubmitConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.</p>
+         * <p>The ID of the Data Warehouse Edition (V3.0) cluster.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all Data Warehouse Edition (V3.0) clusters in the destination region.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -105,7 +105,7 @@ public class DescribeResubmitConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The job resubmission rules.</p>
+         * <p>The list of rules.</p>
          */
         public Builder rules(java.util.List<Rules> rules) {
             this.rules = rules;
@@ -210,7 +210,7 @@ public class DescribeResubmitConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether out-of-memory (OOM) check is configured.</p>
+             * <p>Indicates whether an out-of-memory (OOM) exception is configured.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -243,7 +243,7 @@ public class DescribeResubmitConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The duration of the SQL statement. Unit: milliseconds.</p>
+             * <p>The execution duration of the SQL statement. Unit: milliseconds (ms).</p>
              * 
              * <strong>example:</strong>
              * <p>300</p>

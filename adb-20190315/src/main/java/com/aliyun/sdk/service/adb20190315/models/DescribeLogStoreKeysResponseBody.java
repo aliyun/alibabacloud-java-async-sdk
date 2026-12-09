@@ -67,7 +67,7 @@ public class DescribeLogStoreKeysResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The queried log keywords.</p>
+         * LogStoreKeys.
          */
         public Builder logStoreKeys(LogStoreKeys logStoreKeys) {
             this.logStoreKeys = logStoreKeys;

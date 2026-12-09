@@ -106,7 +106,7 @@ public class DescribeAutoRenewAttributeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The renewal information of the cluster.</p>
+         * Items.
          */
         public Builder items(Items items) {
             this.items = items;
@@ -268,14 +268,7 @@ public class DescribeAutoRenewAttributeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether auto-renewal is enabled for the cluster. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * AutoRenewEnabled.
              */
             public Builder autoRenewEnabled(Boolean autoRenewEnabled) {
                 this.autoRenewEnabled = autoRenewEnabled;
@@ -283,10 +276,7 @@ public class DescribeAutoRenewAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cluster ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>am-bp11q28kvl688****</p>
+             * DBClusterId.
              */
             public Builder DBClusterId(String DBClusterId) {
                 this.DBClusterId = DBClusterId;
@@ -294,10 +284,7 @@ public class DescribeAutoRenewAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The renewal duration.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * Duration.
              */
             public Builder duration(Integer duration) {
                 this.duration = duration;
@@ -305,14 +292,7 @@ public class DescribeAutoRenewAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the renewal duration. Valid values:</p>
-             * <ul>
-             * <li><strong>Year</strong></li>
-             * <li><strong>Month</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Year</p>
+             * PeriodUnit.
              */
             public Builder periodUnit(String periodUnit) {
                 this.periodUnit = periodUnit;
@@ -320,10 +300,7 @@ public class DescribeAutoRenewAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID of the cluster.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>cn-hangzhou</p>
+             * RegionId.
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
@@ -331,15 +308,7 @@ public class DescribeAutoRenewAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The renewal status of the cluster. Valid values:</p>
-             * <ul>
-             * <li><strong>AutoRenewal</strong>: The cluster is automatically renewed.</li>
-             * <li><strong>Normal</strong>: The cluster is manually renewed. Before the cluster expires, the system sends you a reminder by SMS message.</li>
-             * <li><strong>NotRenewal</strong>: The cluster is not renewed. Three days before the cluster expires, the system sends you a reminder by SMS message to remind you that the cluster is not renewed. However, the system does not send you a reminder when the cluster expires.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>AutoRenewal</p>
+             * RenewalStatus.
              */
             public Builder renewalStatus(String renewalStatus) {
                 this.renewalStatus = renewalStatus;

@@ -234,7 +234,7 @@ public class DescribeLoadTasksRecordsRequest extends Request {
         /**
          * <p>The cluster ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the information about all AnalyticDB for MySQL clusters in a region, including cluster IDs.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the details of all AnalyticDB for MySQL Data Warehouse Edition clusters in a specified region, including the cluster IDs.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -248,7 +248,7 @@ public class DescribeLoadTasksRecordsRequest extends Request {
         }
 
         /**
-         * <p>The name of the database that is involved in the import or export task.</p>
+         * <p>The name of the database involved in the import and export task.</p>
          * 
          * <strong>example:</strong>
          * <p>adb_demo</p>
@@ -260,7 +260,7 @@ public class DescribeLoadTasksRecordsRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query. The end time must be later than the start time. Specify the time in the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mm:ssZ</em> format. The time must be in UTC.</p>
+         * <p>The end time of the query, which must be later than the start time. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -273,15 +273,13 @@ public class DescribeLoadTasksRecordsRequest extends Request {
         }
 
         /**
-         * <p>The order in which to sort the tasks by field. Specify the field and the sort order in the JSON format. Example: <code>[{&quot;Field&quot;:&quot;CreateTime&quot;, &quot;Type&quot;:&quot;desc&quot;}]</code>.</p>
+         * <p>Sorts tasks in ascending or descending order based on a specified field. The parameter value must be a JSON string. Example: <code>[{&quot;Field&quot;:&quot;CreateTime&quot;, &quot;Type&quot;:&quot;desc&quot;}]</code>.</p>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p><code>Field</code> specifies the field that is used to sort the tasks. Valid values of Field: <code>State</code>, <code>CreateTime</code>, <code>DBName</code>, <code>ProcessID</code>, <code>UpdateTime</code>, <code>JobName</code>, and <code>ProcessRows</code>.</p>
-         * </li>
-         * <li><p><code>Type</code> specifies the sort order. Valid values of Type: <code>Desc</code> and <code>Asc</code>. The values are case-insensitive.</p>
-         * </li>
+         * <li><code>Field</code> specifies the name of the field to sort by. Supported fields: <code>State</code>, <code>CreateTime</code>, <code>DBName</code>, <code>ProcessID</code>, <code>UpdateTime</code>, <code>JobName</code>, and <code>ProcessRows</code>.</li>
+         * <li><code>Type</code> specifies the sort order. Valid values: <code>Desc</code> (descending order) and <code>Asc</code> (ascending order). The value is case-insensitive.</li>
          * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;Field&quot;:&quot;CreateTime&quot;, &quot;Type&quot;:&quot;desc&quot;}]</p>
@@ -311,7 +309,7 @@ public class DescribeLoadTasksRecordsRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page 1. Default value: 1.</p>
+         * <p>The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -325,9 +323,9 @@ public class DescribeLoadTasksRecordsRequest extends Request {
         /**
          * <p>The number of entries per page. Valid values:</p>
          * <ul>
-         * <li><strong>30</strong> (default)</li>
-         * <li><strong>50</strong></li>
-         * <li><strong>100</strong></li>
+         * <li><strong>30</strong> (default).</li>
+         * <li><strong>50</strong>.</li>
+         * <li><strong>100</strong>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -342,7 +340,7 @@ public class DescribeLoadTasksRecordsRequest extends Request {
         /**
          * <p>The region ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the region IDs supported by AnalyticDB for MySQL Data Warehouse Edition.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -373,9 +371,9 @@ public class DescribeLoadTasksRecordsRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query. Specify the time in the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mm:ssZ</em> format. The time must be in UTC.</p>
+         * <p>The start time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).</p>
          * <blockquote>
-         * <p>We recommend that you set the query start time to any point in time within 30 days.</p>
+         * <p>Set the start time to a point in time within the last 30 days.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -389,12 +387,12 @@ public class DescribeLoadTasksRecordsRequest extends Request {
         }
 
         /**
-         * <p>The state of the asynchronous import or export task to be queried. Valid values:</p>
+         * <p>The status of the asynchronous import or export task to query. Valid values:</p>
          * <ul>
-         * <li><strong>INIT</strong>: The task is being initialized.</li>
+         * <li><strong>INIT</strong>: The task is initialized.</li>
          * <li><strong>RUNNING</strong>: The task is running.</li>
-         * <li><strong>FINISH</strong>: The task is successful.</li>
-         * <li><strong>FAILED</strong>: The task fails.</li>
+         * <li><strong>FINISH</strong>: The task succeeded.</li>
+         * <li><strong>FAILED</strong>: The task failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

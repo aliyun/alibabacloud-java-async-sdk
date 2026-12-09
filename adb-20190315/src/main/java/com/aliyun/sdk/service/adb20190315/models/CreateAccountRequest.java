@@ -188,14 +188,14 @@ public class CreateAccountRequest extends Request {
         } 
 
         /**
-         * <p>The description of the database account.</p>
+         * <p>The description of the account.</p>
          * <ul>
-         * <li>The description cannot start with <code>http://</code> or <code>https://</code>.</li>
-         * <li>The description can be up to 256 characters in length.</li>
+         * <li>It cannot start with <code>http://</code> or <code>https://</code>.</li>
+         * <li>It can be up to 256 characters in length.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>Test account</p>
+         * <p>Database test account</p>
          */
         public Builder accountDescription(String accountDescription) {
             this.putQueryParameter("AccountDescription", accountDescription);
@@ -204,12 +204,12 @@ public class CreateAccountRequest extends Request {
         }
 
         /**
-         * <p>The name of the database account.</p>
+         * <p>The name of the database account. The name must meet the following requirements:</p>
          * <ul>
-         * <li>The name must start with a lowercase letter and end with a lowercase letter or a digit.</li>
-         * <li>The name can contain lowercase letters, digits, and underscores (_).</li>
-         * <li>The name must be 2 to 16 characters in length.</li>
-         * <li>Reserved account names such as root, admin, and opsadmin cannot be used.</li>
+         * <li>It must start with a lowercase letter and end with a lowercase letter or a digit.</li>
+         * <li>It can contain only lowercase letters, digits, and underscores (_).</li>
+         * <li>It must be 2 to 16 characters in length.</li>
+         * <li>It cannot be a reserved account name, such as root, admin, or opsadmin.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -223,11 +223,11 @@ public class CreateAccountRequest extends Request {
         }
 
         /**
-         * <p>The password of the database account.</p>
+         * <p>The password of the database account. The password must meet the following requirements:</p>
          * <ul>
-         * <li>The password must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.</li>
-         * <li>Special characters include <code>! @ # $ % ^ &amp; * ( ) _ + - =</code></li>
-         * <li>The password must be 8 to 32 characters in length.</li>
+         * <li>It must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.</li>
+         * <li>Special characters include: <code>!@#$%^&amp;*()_+-=</code></li>
+         * <li>It must be 8 to 32 characters in length.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -241,14 +241,17 @@ public class CreateAccountRequest extends Request {
         }
 
         /**
-         * <p>The type of the database account. Valid values:</p>
+         * <p>The type of the account. Valid values:</p>
          * <ul>
-         * <li><strong>Normal</strong>: standard account. Up to 256 standard accounts can be created for a cluster.</li>
-         * <li><strong>Super</strong> (default): privileged account. Only a single privileged account can be created for a cluster.</li>
+         * <li><strong>Normal</strong>: standard account. You can create up to 256 standard accounts in a cluster.</li>
+         * <li><strong>Super</strong> (default): privileged account. You can create only one privileged account in a cluster.<blockquote>
+         * <ul>
+         * <li>If the cluster does not have any accounts, you can create either a privileged account or a standard account when you call this operation. If the cluster already has a privileged account, you must set this parameter to Normal to create a standard account.</li>
+         * <li>After an account is created, the privileged account has permissions on all databases in the cluster. By default, a standard account does not have any permissions. You must use the privileged account to manually grant permissions on specific databases to the standard account. For more information, see <a href="https://help.aliyun.com/document_detail/123662.html">Grant permissions to a user</a>.</li>
          * </ul>
-         * <blockquote>
-         * <p> If a cluster does not have accounts, you can specify this parameter to create a privileged account or standard account. If a cluster has a privileged account, you must set this parameter to Normal to create a standard account. Otherwise, the operation fails. After an account is created, the privileged account has permissions on all databases of the cluster. The standard account does not have permissions and must be granted permissions on specific databases by the privileged account. For more information, see GRANT.</p>
          * </blockquote>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>Normal</p>
@@ -260,9 +263,9 @@ public class CreateAccountRequest extends Request {
         }
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</p>
+         * <p>The ID of the Data Warehouse Edition cluster.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to view cluster IDs.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the cluster ID.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -312,7 +315,7 @@ public class CreateAccountRequest extends Request {
         }
 
         /**
-         * Tag.
+         * <p>The list of tags.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             String tagShrink = shrink(tag, "Tag", "json");
@@ -381,7 +384,13 @@ public class CreateAccountRequest extends Request {
             } 
 
             /**
-             * Key.
+             * <p>The tag key. You can use tags to filter the cluster list. You can specify up to 20 tag key-value pairs. The number N in each tag key-value pair must be unique and must be a consecutive integer starting from 1. The value of <code>Tag.N.Key</code> corresponds to the value of <code>Tag.N.Value</code>.</p>
+             * <blockquote>
+             * <p>The tag key can be up to 64 characters in length and cannot start with <code>aliyun</code>, <code>acs:</code>, <code>http://</code>, or <code>https://</code>.</p>
+             * </blockquote>
+             * 
+             * <strong>example:</strong>
+             * <p>testkey1</p>
              */
             public Builder key(String key) {
                 this.key = key;
@@ -389,7 +398,13 @@ public class CreateAccountRequest extends Request {
             }
 
             /**
-             * Value.
+             * <p>The tag value. You can use tags to filter the cluster list. You can specify up to 20 tag key-value pairs. The number N in each tag key-value pair must be unique and must be a consecutive integer starting from 1. The value of <code>Tag.N.Key</code> corresponds to the value of <code>Tag.N.Value</code>.</p>
+             * <blockquote>
+             * <p>The tag value can be up to 64 characters in length and cannot start with <code>aliyun</code>, <code>acs:</code>, <code>http://</code>, or <code>https://</code>.</p>
+             * </blockquote>
+             * 
+             * <strong>example:</strong>
+             * <p>testvalue1</p>
              */
             public Builder value(String value) {
                 this.value = value;

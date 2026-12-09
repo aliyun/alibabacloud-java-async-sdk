@@ -78,7 +78,7 @@ public class DescribeVpcsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried VPCs.</p>
+         * <p>The details of the VPCs.</p>
          */
         public Builder vpcs(Vpcs vpcs) {
             this.vpcs = vpcs;
@@ -255,7 +255,9 @@ public class DescribeVpcsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the vSwitch is the default vSwitch. Valid values: <strong>true</strong> <strong>false</strong></p>
+             * <p>Indicates whether the vSwitch is the default vSwitch. Valid values:
+             * <strong>true</strong>: The vSwitch is the default vSwitch.
+             * <strong>false</strong>: The vSwitch is not the default vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -277,10 +279,10 @@ public class DescribeVpcsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the vSwitch. Valid values:</p>
+             * <p>The status of the VPC. Valid values:</p>
              * <ul>
-             * <li>Pending</li>
-             * <li>Available</li>
+             * <li>Pending: The VPC is being configured.</li>
+             * <li>Available: The VPC is available.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -292,7 +294,7 @@ public class DescribeVpcsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch ID.</p>
+             * <p>The IDs of the vSwitches.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-8vbxk6ij0yz16bu4l3ijj</p>
@@ -490,7 +492,7 @@ public class DescribeVpcsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the Alibaba Cloud account.</p>
+             * <p>The Alibaba Cloud account ID.</p>
              * 
              * <strong>example:</strong>
              * <p>1431771514176727</p>
@@ -547,8 +549,8 @@ public class DescribeVpcsResponseBody extends TeaModel {
             /**
              * <p>Indicates whether the VPC is the default VPC in the region. Valid values:</p>
              * <ul>
-             * <li>true</li>
-             * <li>false</li>
+             * <li>true: The VPC is the default VPC in the region.</li>
+             * <li>false: The VPC is not the default VPC in the region.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -560,7 +562,7 @@ public class DescribeVpcsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region in which the VPC resides.</p>
+             * <p>The region where the VPC is located.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -573,8 +575,8 @@ public class DescribeVpcsResponseBody extends TeaModel {
             /**
              * <p>The status of the VPC. Valid values:</p>
              * <ul>
-             * <li>Pending</li>
-             * <li>Available</li>
+             * <li>Pending: The VPC is being configured.</li>
+             * <li>Available: The VPC is available.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -586,7 +588,7 @@ public class DescribeVpcsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitches in the VPC.</p>
+             * <p>The IDs of the vSwitches.</p>
              */
             public Builder vSwitchs(java.util.List<VSwitchs> vSwitchs) {
                 this.vSwitchs = vSwitchs;
@@ -662,7 +664,7 @@ public class DescribeVpcsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The queried VPC.</p>
+             * <p>The details of the VPCs.</p>
              */
             public Builder vpc(java.util.List<Vpc> vpc) {
                 this.vpc = vpc;

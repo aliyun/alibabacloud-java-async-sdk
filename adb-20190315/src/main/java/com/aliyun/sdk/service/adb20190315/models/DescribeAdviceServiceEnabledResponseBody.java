@@ -80,10 +80,10 @@ public class DescribeAdviceServiceEnabledResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned message.</p>
+         * <p>The message about the call result. Valid values:</p>
          * <ul>
-         * <li>If the request was successful, <strong>Success</strong> is returned.</li>
-         * <li>If the request failed, an error message is returned.</li>
+         * <li><strong>Success</strong>: The request is successful. </li>
+         * <li>Other values: The specific error message returned when an exception occurs.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -106,10 +106,10 @@ public class DescribeAdviceServiceEnabledResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the suggestion feature is enabled. Valid values:</p>
+         * <p>Indicates whether the advice service is enabled. Valid values:</p>
          * <ul>
-         * <li><strong>True</strong></li>
-         * <li><strong>False</strong></li>
+         * <li><strong>True</strong>: Enabled. </li>
+         * <li><strong>False</strong>: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>

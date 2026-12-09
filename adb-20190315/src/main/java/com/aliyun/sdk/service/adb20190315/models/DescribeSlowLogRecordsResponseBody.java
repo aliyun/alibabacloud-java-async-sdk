@@ -130,7 +130,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Details of the slow query logs.</p>
+         * Items.
          */
         public Builder items(Items items) {
             this.items = items;
@@ -138,7 +138,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the returned page.</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -149,7 +149,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries returned on the current page.</p>
+         * <p>The number of entries on the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -160,7 +160,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>D7559209-7EC3-41E1-8F78-156990******</p>
@@ -171,7 +171,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -448,10 +448,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>adb_demo</p>
+             * DBName.
              */
             public Builder DBName(String DBName) {
                 this.DBName = DBName;
@@ -459,10 +456,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the execution started. The time follows the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mm:ssZ</em> format. The time is displayed in UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2021-05-27T08:04:43Z</p>
+             * ExecutionStartTime.
              */
             public Builder executionStartTime(String executionStartTime) {
                 this.executionStartTime = executionStartTime;
@@ -470,10 +464,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP address of the client that is used to connect to the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><code>172.16.**.**</code></p>
+             * HostAddress.
              */
             public Builder hostAddress(String hostAddress) {
                 this.hostAddress = hostAddress;
@@ -481,10 +472,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of output data in the task. Unit: bytes.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0.009</p>
+             * OutputSize.
              */
             public Builder outputSize(String outputSize) {
                 this.outputSize = outputSize;
@@ -492,10 +480,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of rows parsed by the SQL statement.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * ParseRowCounts.
              */
             public Builder parseRowCounts(Long parseRowCounts) {
                 this.parseRowCounts = parseRowCounts;
@@ -503,10 +488,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum memory usage when the SQL statement is executed. Unit: KB.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>431.447</p>
+             * PeakMemoryUsage.
              */
             public Builder peakMemoryUsage(String peakMemoryUsage) {
                 this.peakMemoryUsage = peakMemoryUsage;
@@ -514,10 +496,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of time consumed to generate execution plans. Unit: milliseconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>12</p>
+             * PlanningTime.
              */
             public Builder planningTime(Long planningTime) {
                 this.planningTime = planningTime;
@@ -525,10 +504,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the process.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2021052716044317201616624903453******</p>
+             * ProcessID.
              */
             public Builder processID(String processID) {
                 this.processID = processID;
@@ -536,10 +512,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time consumed to execute the SQL statement. Unit: milliseconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2344</p>
+             * QueryTime.
              */
             public Builder queryTime(Long queryTime) {
                 this.queryTime = queryTime;
@@ -547,10 +520,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The queuing duration before the query is executed. Unit: milliseconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * QueueTime.
              */
             public Builder queueTime(Long queueTime) {
                 this.queueTime = queueTime;
@@ -558,10 +528,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of rows returned by the SQL statement.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * ReturnRowCounts.
              */
             public Builder returnRowCounts(Long returnRowCounts) {
                 this.returnRowCounts = returnRowCounts;
@@ -569,10 +536,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Details of the SQL statement.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>INSERT OVERWRITE INTO hdfs_import_external\nSELECT *\nFROM adb_hdfs_import_source</p>
+             * SQLText.
              */
             public Builder SQLText(String SQLText) {
                 this.SQLText = SQLText;
@@ -580,10 +544,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of rows scanned from a data source in the task.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3</p>
+             * ScanRows.
              */
             public Builder scanRows(Long scanRows) {
                 this.scanRows = scanRows;
@@ -591,10 +552,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of scanned data. Unit: KB.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0.035</p>
+             * ScanSize.
              */
             public Builder scanSize(String scanSize) {
                 this.scanSize = scanSize;
@@ -602,10 +560,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total amount of time consumed to scan data. It is an accumulated value collected from multiple TableScanNode nodes. Unit: milliseconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>10</p>
+             * ScanTime.
              */
             public Builder scanTime(Long scanTime) {
                 this.scanTime = scanTime;
@@ -613,10 +568,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution state of the SQL statement.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>SUCCESSED</p>
+             * State.
              */
             public Builder state(String state) {
                 this.state = state;
@@ -624,10 +576,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The username.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * UserName.
              */
             public Builder userName(String userName) {
                 this.userName = userName;
@@ -635,10 +584,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The accumulated CPU Time value of all operators collected from all nodes. Unit: milliseconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>6100</p>
+             * WallTime.
              */
             public Builder wallTime(Long wallTime) {
                 this.wallTime = wallTime;

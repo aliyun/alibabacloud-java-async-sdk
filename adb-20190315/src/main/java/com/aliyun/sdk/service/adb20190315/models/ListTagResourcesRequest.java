@@ -173,7 +173,7 @@ public class ListTagResourcesRequest extends Request {
         } 
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results. You do not need to specify this parameter for the first request. You must specify the token that is obtained from the previous query as the value of NextToken.</p>
+         * <p>The token used to retrieve more results. You do not need to specify this parameter for the first query. If a query does not return all results, you can pass the token returned from the previous query in a subsequent query to continue the query.</p>
          * 
          * <strong>example:</strong>
          * <p>212db86sca4384811e0b5e8707ec21345</p>
@@ -203,7 +203,7 @@ public class ListTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster. You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query available region IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -216,13 +216,13 @@ public class ListTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The cluster ID. You can specify multiple cluster IDs. Valid values of N: 1 to 50.</p>
+         * <p>The cluster ID. You can specify multiple cluster IDs at a time. Valid values of N: 1 to 50.</p>
          * <blockquote>
-         * <p>You must specify at least one of the following parameters: ResourceId.N and Tag.N.Key.</p>
+         * <p>You must specify at least one of the ResourceId.N and Tag.N.Key parameters.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>am-bp1l20nxxxxxxxxxx</p>
+         * <p>[&quot;am-bp1l20nxxxxxxxxxx&quot;]</p>
          */
         public Builder resourceId(java.util.List<String> resourceId) {
             this.putQueryParameter("ResourceId", resourceId);
@@ -249,7 +249,7 @@ public class ListTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The type of the resource. Set the value to <strong>cluster</strong>.</p>
+         * <p>The resource type. Valid value: <strong>cluster</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -262,7 +262,7 @@ public class ListTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The tags that are added to clusters.</p>
+         * <p>The tags.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
@@ -330,9 +330,9 @@ public class ListTagResourcesRequest extends Request {
             } 
 
             /**
-             * <p>The key of the tag. You can specify multiple tag keys. The tag key cannot be an empty string. Valid values of N: 1 to 20.</p>
+             * <p>The tag key. You can specify multiple tag keys at a time. Empty strings are not allowed. Valid values of N: 1 to 20.</p>
              * <blockquote>
-             * <p>You must specify at least one of the following parameters: ResourceId.N and Tag.N.Key.</p>
+             * <p>You must specify at least one of the ResourceId.N and Tag.N.Key parameters.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -344,7 +344,7 @@ public class ListTagResourcesRequest extends Request {
             }
 
             /**
-             * <p>The value of the tag. You can specify multiple tag values. The tag value can be an empty string. Valid values of N: 1 to 20.</p>
+             * <p>The tag value corresponding to the tag key. You can specify multiple tag values at a time. Empty strings are allowed. Valid values of N: 1 to 20.</p>
              * 
              * <strong>example:</strong>
              * <p>testvalue1</p>

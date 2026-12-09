@@ -93,7 +93,7 @@ public class CreateDBClusterResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.</p>
+         * <p>The ID of the Data Warehouse Edition cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>am-bp1r053byu48p****</p>
@@ -104,7 +104,7 @@ public class CreateDBClusterResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the order.</p>
+         * <p>The order ID.</p>
          * 
          * <strong>example:</strong>
          * <p>202353278****</p>
@@ -115,7 +115,7 @@ public class CreateDBClusterResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1AD222E9-E606-4A42-BF6D-8A4442913CEF</p>
@@ -126,7 +126,7 @@ public class CreateDBClusterResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the resource group to which the cluster belongs.</p>
+         * <p>The resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-4690g37929****</p>

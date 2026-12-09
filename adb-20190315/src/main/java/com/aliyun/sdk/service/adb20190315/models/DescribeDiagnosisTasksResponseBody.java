@@ -91,7 +91,7 @@ public class DescribeDiagnosisTasksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried tasks.</p>
+         * <p>The subtask list.</p>
          */
         public Builder taskList(java.util.List<TaskList> taskList) {
             this.taskList = taskList;
@@ -99,7 +99,7 @@ public class DescribeDiagnosisTasksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of tasks in the stage.</p>
+         * <p>The total number of tasks in a specific stage.</p>
          * 
          * <strong>example:</strong>
          * <p>33</p>
@@ -376,7 +376,7 @@ public class DescribeDiagnosisTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The compute time ratio, which can be used to determine whether the task is really time-consuming. This parameter can be calculated by using the following formula: OperatorCost/Drivers/ElapsedTime. A greater value indicates that the task was executed for computing for most of the task time. A less value indicates that the task was waiting for scheduling or blocked due to other reasons for most of the task time.</p>
+             * <p>The ratio of the accumulated time consumed by all operators of the task divided by the task parallelism to the ElapsedTime. This ratio can be used to determine whether the task is genuinely time-consuming. A larger ratio indicates that the task spends most of its time actually executing computing tasks. A smaller ratio indicates that the task spends most of its time waiting to be scheduled or being blocked for other reasons.</p>
              * 
              * <strong>example:</strong>
              * <p>0.89</p>
@@ -387,7 +387,7 @@ public class DescribeDiagnosisTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of tasks that can be executed concurrently.</p>
+             * <p>The parallelism of the task execution.</p>
              * 
              * <strong>example:</strong>
              * <p>16</p>
@@ -398,7 +398,7 @@ public class DescribeDiagnosisTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of time that elapsed from when the task was created to when the task was completed. Unit: milliseconds.</p>
+             * <p>The duration from the creation to the completion of the task. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>456</p>
@@ -409,7 +409,7 @@ public class DescribeDiagnosisTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of input data in the task. Unit: bytes.</p>
+             * <p>The amount of input data for the task. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
@@ -420,7 +420,7 @@ public class DescribeDiagnosisTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of input rows in the task.</p>
+             * <p>The number of input data rows for the task.</p>
              * 
              * <strong>example:</strong>
              * <p>105</p>
@@ -431,7 +431,7 @@ public class DescribeDiagnosisTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total amount of time that is consumed by all operators in the task on a node. This parameter can be used to determine whether long tails occur in computing. Unit: milliseconds.</p>
+             * <p>The total time consumed by operators of the task on a specific node. This is the accumulated value across multiple threads and can be used to determine whether long-tail computing exists. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -442,7 +442,7 @@ public class DescribeDiagnosisTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of output data in the task. Unit: bytes.</p>
+             * <p>The amount of output data for the task. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
@@ -453,7 +453,7 @@ public class DescribeDiagnosisTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of output rows in the task.</p>
+             * <p>The number of output data rows for the task.</p>
              * 
              * <strong>example:</strong>
              * <p>105</p>
@@ -464,7 +464,7 @@ public class DescribeDiagnosisTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The peak memory of the task. Unit: bytes.</p>
+             * <p>The peak memory usage of the task. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>234</p>
@@ -475,7 +475,7 @@ public class DescribeDiagnosisTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The queuing duration of the task. Unit: milliseconds.</p>
+             * <p>The queuing time before the task is executed. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>12</p>
@@ -486,7 +486,7 @@ public class DescribeDiagnosisTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of time that is consumed to scan data from a data source in the task. Unit: milliseconds.</p>
+             * <p>The time consumed to scan data for tasks with data sources. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -497,7 +497,7 @@ public class DescribeDiagnosisTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of scanned data in the task. Unit: bytes.</p>
+             * <p>The amount of scanned data for the task. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
@@ -508,7 +508,7 @@ public class DescribeDiagnosisTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of rows that are scanned from a data source in the task.</p>
+             * <p>The number of scanned data rows for tasks with data sources.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -519,12 +519,12 @@ public class DescribeDiagnosisTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The final execution state of the task. Valid values:</p>
+             * <p>The final execution status of the task. Valid values:</p>
              * <ul>
-             * <li>FINISHED</li>
-             * <li>CANCELED</li>
-             * <li>ABORTED</li>
-             * <li>FAILED</li>
+             * <li>FINISHED: The task is completed.</li>
+             * <li>CANCELED: The task is canceled.</li>
+             * <li>ABORTED: The task is aborted.</li>
+             * <li>FAILED: The task failed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -547,7 +547,7 @@ public class DescribeDiagnosisTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp when the task ends.</p>
+             * <p>The timestamp when the task actually ended.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-12-22 00:00:00</p>
@@ -558,7 +558,7 @@ public class DescribeDiagnosisTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP address of the host where the task was executed.</p>
+             * <p>The IP address of the machine where the task is executed.</p>
              * 
              * <strong>example:</strong>
              * <p>192.168.XX.XX</p>

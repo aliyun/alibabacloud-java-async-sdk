@@ -80,7 +80,7 @@ public class DescribeActiveOperationMaintainConfResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The queried configuration information.</p>
+         * <p>The instance configuration information.</p>
          */
         public Builder config(Config config) {
             this.config = config;
@@ -88,10 +88,10 @@ public class DescribeActiveOperationMaintainConfResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the O&amp;M task is configured. Valid values:</p>
+         * <p>Indicates whether the configuration is applied. Valid values:</p>
          * <ul>
-         * <li>1: yes.</li>
-         * <li>0: no.</li>
+         * <li>1: Configured.</li>
+         * <li>0: Not configured.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -237,7 +237,7 @@ public class DescribeActiveOperationMaintainConfResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the O&amp;M task was created. The time follows the ISO 8601 standard in the <em>yyyy-mm-dd</em>T<em>hh:mm:ss</em>Z format. The time is displayed in UTC.</p>
+             * <p>The time when the O&amp;M task configuration was created. The time is in the <i>yyyy-mm-dd</i>T<i>hh:mm:ss</i>Z format (UTC).</p>
              * 
              * <strong>example:</strong>
              * <p>2023-06-08T02:23:13Z</p>
@@ -248,7 +248,7 @@ public class DescribeActiveOperationMaintainConfResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The days on which the O&amp;M task is executed every week.</p>
+             * <p>The cycle time.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -259,10 +259,10 @@ public class DescribeActiveOperationMaintainConfResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the O&amp;M task cycle. Valid values:</p>
+             * <p>The cycle type. Valid values:</p>
              * <ul>
-             * <li>Month</li>
-             * <li>Week</li>
+             * <li>Month: Monthly.</li>
+             * <li>Week: Weekly.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -274,7 +274,7 @@ public class DescribeActiveOperationMaintainConfResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the maintenance window.</p>
+             * <p>The O&amp;M end time.</p>
              * 
              * <strong>example:</strong>
              * <p>20:00:00Z</p>
@@ -285,7 +285,7 @@ public class DescribeActiveOperationMaintainConfResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the maintenance window.</p>
+             * <p>The O&amp;M start time.</p>
              * 
              * <strong>example:</strong>
              * <p>18:00:00Z</p>
@@ -296,7 +296,7 @@ public class DescribeActiveOperationMaintainConfResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the O&amp;M task was modified.</p>
+             * <p>The modification time.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-05-12T12:34:40Z</p>
@@ -307,10 +307,10 @@ public class DescribeActiveOperationMaintainConfResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the configuration takes effect. Valid values:</p>
+             * <p>Indicates whether the configuration is effective. Valid values:</p>
              * <ul>
-             * <li>1: yes.</li>
-             * <li>2: no.</li>
+             * <li>1: Effective.</li>
+             * <li>2: Invalid.</li>
              * </ul>
              * 
              * <strong>example:</strong>

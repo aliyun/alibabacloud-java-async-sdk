@@ -119,7 +119,7 @@ public class DescribeInclinedTablesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The queried detection items and detection results.</p>
+         * <p>The list of check items and check results.</p>
          */
         public Builder detectionItems(java.util.List<DetectionItems> detectionItems) {
             this.detectionItems = detectionItems;
@@ -127,7 +127,7 @@ public class DescribeInclinedTablesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried tables.</p>
+         * <p>The list of tables.</p>
          */
         public Builder items(Items items) {
             this.items = items;
@@ -157,7 +157,7 @@ public class DescribeInclinedTablesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>1AD222E9-E606-4A42-BF6D-8A4442913CEF</p>
@@ -168,7 +168,7 @@ public class DescribeInclinedTablesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>15</p>
@@ -250,7 +250,7 @@ public class DescribeInclinedTablesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The message of the detection result.</p>
+             * <p>The check result message.</p>
              * 
              * <strong>example:</strong>
              * <p>There are a total of 10 tables with an excessive number of primary keys.</p>
@@ -261,7 +261,7 @@ public class DescribeInclinedTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the detection item.</p>
+             * <p>The name of the check item.</p>
              * 
              * <strong>example:</strong>
              * <p>Excessive primary key fields</p>
@@ -272,7 +272,7 @@ public class DescribeInclinedTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The severity level of the detection result. Valid values:</p>
+             * <p>The status of the check result. Valid values:</p>
              * <ul>
              * <li>NORMAL</li>
              * <li>WARNING</li>
@@ -425,7 +425,7 @@ public class DescribeInclinedTablesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether data is skewed in the table.</p>
+             * <p>Indicates whether the table is skewed.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -436,7 +436,7 @@ public class DescribeInclinedTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the table.</p>
+             * <p>The name.</p>
              * 
              * <strong>example:</strong>
              * <p>ff</p>
@@ -469,7 +469,7 @@ public class DescribeInclinedTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of rows in the table.</p>
+             * <p>The size of the table and the number of rows.</p>
              * 
              * <strong>example:</strong>
              * <p>2416527</p>
@@ -480,7 +480,7 @@ public class DescribeInclinedTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The percentage of the table size.</p>
+             * <p>The space ratio.</p>
              * 
              * <strong>example:</strong>
              * <p>89</p>
@@ -491,7 +491,7 @@ public class DescribeInclinedTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total data size of the table.</p>
+             * <p>The total size.</p>
              * 
              * <strong>example:</strong>
              * <p>65</p>
@@ -559,7 +559,7 @@ public class DescribeInclinedTablesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The queried table.</p>
+             * <p>The list of database tables.</p>
              */
             public Builder table(java.util.List<Table> table) {
                 this.table = table;

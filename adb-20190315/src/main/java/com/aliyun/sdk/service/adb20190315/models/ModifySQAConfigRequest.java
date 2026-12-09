@@ -160,14 +160,14 @@ public class ModifySQAConfigRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</p>
+         * <p>The ID of the Data Warehouse Edition cluster.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.</p>
+         * <p>Call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all Data Warehouse Edition clusters in a specific region.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>am-8vb369k7zxdt10tz0</p>
+         * <p>am-xxxxxx</p>
          */
         public Builder DBClusterId(String DBClusterId) {
             this.putQueryParameter("DBClusterId", DBClusterId);
@@ -178,7 +178,7 @@ public class ModifySQAConfigRequest extends Request {
         /**
          * <p>The name of the resource group.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/459446.html">DescribeDBResourceGroup</a> operation to query the resource group name of a cluster.</p>
+         * <p>Call the <a href="https://help.aliyun.com/document_detail/459446.html">DescribeDBResourceGroup</a> operation to view the name of the resource group for a specific cluster.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -210,7 +210,7 @@ public class ModifySQAConfigRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-4690g37929****</p>
@@ -240,7 +240,7 @@ public class ModifySQAConfigRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable short query acceleration (SQA).</p>
+         * <p>Specifies whether to enable SQA.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

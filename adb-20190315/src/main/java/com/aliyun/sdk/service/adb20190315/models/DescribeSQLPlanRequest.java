@@ -133,7 +133,7 @@ public class DescribeSQLPlanRequest extends Request {
         /**
          * <p>The cluster ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the information about all AnalyticDB for MySQL clusters within a region, including cluster IDs.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the details of all AnalyticDB for MySQL clusters in a specific region, including the cluster ID.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -165,9 +165,9 @@ public class DescribeSQLPlanRequest extends Request {
         }
 
         /**
-         * <p>The query ID.</p>
+         * <p>The task ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/612277.html">DescribeProcessList</a> operation to query the IDs of queries that are being executed.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/612277.html">DescribeProcessList</a> operation to query the task ID of the target SQL statement.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

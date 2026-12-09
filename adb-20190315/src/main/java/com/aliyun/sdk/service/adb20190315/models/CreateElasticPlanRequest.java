@@ -287,9 +287,9 @@ public class CreateElasticPlanRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</p>
+         * <p>The ID of the Data Warehouse Edition cluster.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all Data Warehouse Edition clusters in the specified region.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -303,10 +303,12 @@ public class CreateElasticPlanRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the scaling plan takes effect. Valid values:</p>
+         * <p>Specifies whether the elastic plan takes effect. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong> (default)</li>
-         * <li><strong>false</strong></li>
+         * <li><p><strong>true</strong> (default): The elastic plan takes effect.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The elastic plan does not take effect.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -319,7 +321,7 @@ public class CreateElasticPlanRequest extends Request {
         }
 
         /**
-         * <p>The end date of the scaling plan. Specify the date in the yyyy-MM-dd format.</p>
+         * <p>The end date of the elastic plan. Format: yyyy-MM-dd.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-12-09</p>
@@ -331,7 +333,7 @@ public class CreateElasticPlanRequest extends Request {
         }
 
         /**
-         * <p>The dates of the month when you want to execute the scaling plan. A number specifies a date of the month. Separate multiple values with commas (,).</p>
+         * <p>The monthly recurrence of the elastic plan. The value represents the day of the month. Separate multiple days with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>1,15,25</p>
@@ -343,10 +345,10 @@ public class CreateElasticPlanRequest extends Request {
         }
 
         /**
-         * <p>The name of the scaling plan.</p>
+         * <p>The name of the elastic plan. Valid values:</p>
          * <ul>
          * <li>The name must be 2 to 30 characters in length.</li>
-         * <li>The name can contain letters, digits, and underscores (_).</li>
+         * <li>The name can contain uppercase letters, lowercase letters, digits, and underscores (_).</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -360,10 +362,12 @@ public class CreateElasticPlanRequest extends Request {
         }
 
         /**
-         * <p>The number of nodes that are involved in the scaling plan.</p>
+         * <p>The number of nodes in the elastic plan.</p>
          * <ul>
-         * <li>If ElasticPlanType is set to <strong>worker</strong>, you can set this parameter to 0 or leave this parameter empty.</li>
-         * <li>If ElasticPlanType is set to <strong>executorcombineworker</strong> or <strong>executor</strong>, you must set this parameter to a value that is greater than 0.</li>
+         * <li><p>If ElasticPlanType is set to <strong>worker</strong>, you can leave this parameter empty or set it to 0.</p>
+         * </li>
+         * <li><p>If ElasticPlanType is set to <strong>executorcombineworker</strong> or <strong>executor</strong>, you must set this parameter to a value greater than 0.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -376,7 +380,7 @@ public class CreateElasticPlanRequest extends Request {
         }
 
         /**
-         * <p>The start date of the scaling plan. Specify the date in the yyyy-MM-dd format.</p>
+         * <p>The start date of the elastic plan. Format: yyyy-MM-dd.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-12-02</p>
@@ -388,7 +392,7 @@ public class CreateElasticPlanRequest extends Request {
         }
 
         /**
-         * <p>The restoration time of the scaling plan. Specify the time on the hour in the HH:mm:ss format. The interval between the scale-up time and the restoration time cannot be more than 24 hours.</p>
+         * <p>The revert time of the elastic plan. Only time frame settings are supported. The interval between the scale-out time and the revert time cannot exceed 24 hours. Format: HH:mm:ss.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -401,7 +405,7 @@ public class CreateElasticPlanRequest extends Request {
         }
 
         /**
-         * <p>The scale-up time of the scaling plan. Specify the time on the hour in the HH:mm:ss format.</p>
+         * <p>The start time of the scale-out for the elastic plan. Only time frame settings are supported. Format: HH:mm:ss.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -414,18 +418,18 @@ public class CreateElasticPlanRequest extends Request {
         }
 
         /**
-         * <p>The type of the scaling plan. Valid values:</p>
+         * <p>The resource type of the elastic plan. Valid values:</p>
          * <ul>
-         * <li><strong>worker</strong>: scales only elastic I/O resources.</li>
-         * <li><strong>executor</strong>: scales only computing resources.</li>
-         * <li><strong>executorcombineworker</strong> (default): scales both elastic I/O resources and computing resources by proportion.<blockquote>
+         * <li><strong>worker</strong>: Independent scaling of elastic I/O resources.</li>
+         * <li><strong>executor</strong>: Independent scaling of compute resources.</li>
+         * <li><strong>executorcombineworker</strong> (default): Joint scaling of compute and elastic I/O resources at the default ratio.</li>
+         * </ul>
+         * <blockquote>
          * <ul>
-         * <li>If you want to set this parameter to <strong>executorcombineworker</strong>, make sure that the cluster runs a minor version of 3.1.3.2 or later.</li>
-         * <li>If you want to set this parameter to <strong>worker</strong> or <strong>executor</strong>, make sure that the cluster runs a minor version of 3.1.6.1 or later and a ticket is submitted. After your request is approved, you can set this parameter to <strong>worker</strong> or <strong>executor</strong>.</li>
+         * <li>To use <strong>executorcombineworker</strong>, the cluster Milvus version must be 3.1.3.2 or later.</li>
+         * <li>To use <strong>worker</strong> or <strong>executor</strong>, the cluster Milvus version must be 3.1.6.1 or later, and you must submit a ticket to apply for the feature. You can use <strong>worker</strong> or <strong>executor</strong> only after the application is approved.</li>
          * </ul>
          * </blockquote>
-         * </li>
-         * </ul>
          * 
          * <strong>example:</strong>
          * <p>worker</p>
@@ -437,7 +441,7 @@ public class CreateElasticPlanRequest extends Request {
         }
 
         /**
-         * <p>The days of the week when you want to execute the scaling plan. Valid values: 0 to 6 (Sunday to Saturday). Separate multiple values with commas (,).</p>
+         * <p>The weekly recurrence of the elastic plan. Valid values: 0 to 6, which represent Sunday to Saturday. Separate multiple days with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>1,2,3,4,5</p>
@@ -449,15 +453,15 @@ public class CreateElasticPlanRequest extends Request {
         }
 
         /**
-         * <p>The resource specifications that can be scaled up by the scaling plan. Valid values:</p>
+         * <p>The resource specification supported for scale-out in the elastic plan. Valid values:</p>
          * <ul>
-         * <li>8 Core 64 GB (default)</li>
-         * <li>16 Core 64 GB</li>
-         * <li>32 Core 64 GB</li>
-         * <li>64 Core 128 GB</li>
-         * <li>12 Core 96 GB</li>
-         * <li>24 Core 96 GB</li>
-         * <li>52 Core 86 GB</li>
+         * <li>8 cores, 64 GB (default)</li>
+         * <li>16 cores, 64 GB</li>
+         * <li>32 cores, 64 GB</li>
+         * <li>64 cores, 128 GB</li>
+         * <li>12 cores, 96 GB</li>
+         * <li>24 cores, 96 GB</li>
+         * <li>52 cores, 86 GB</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -508,7 +512,7 @@ public class CreateElasticPlanRequest extends Request {
         /**
          * <p>The name of the resource group.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/466685.html">DescribeDBResourceGroup</a> operation to query the resource group name.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/466685.html">DescribeDBResourceGroup</a> operation to query the name of the resource group.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

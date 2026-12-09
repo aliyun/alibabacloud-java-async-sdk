@@ -144,7 +144,7 @@ public class DescribeDBClusterNetInfoRequest extends Request {
         } 
 
         /**
-         * <p>The cluster ID.</p>
+         * <p>Cluster ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -157,7 +157,10 @@ public class DescribeDBClusterNetInfoRequest extends Request {
         }
 
         /**
-         * Engine.
+         * <p>Database engine.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AnalyticDB</p>
          */
         public Builder engine(String engine) {
             this.putQueryParameter("Engine", engine);

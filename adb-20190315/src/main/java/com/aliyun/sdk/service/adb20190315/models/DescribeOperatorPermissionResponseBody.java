@@ -106,7 +106,7 @@ public class DescribeOperatorPermissionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The time when the permissions take effect.</p>
+         * <p>The effective period of the authorization.</p>
          * 
          * <strong>example:</strong>
          * <p>2019-05-20T05:41:19Z</p>
@@ -117,10 +117,10 @@ public class DescribeOperatorPermissionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The cluster ID.</p>
+         * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>rm-uf6wjk5xxxxxxxxxx</p>
+         * <p>am-uf6wjk5xxxxxxxxxx</p>
          */
         public Builder DBClusterId(String DBClusterId) {
             this.DBClusterId = DBClusterId;
@@ -128,7 +128,7 @@ public class DescribeOperatorPermissionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the permissions expire.</p>
+         * <p>The expiration time of the authorization.</p>
          * 
          * <strong>example:</strong>
          * <p>2019-05-20T07:41:19Z</p>
@@ -139,7 +139,7 @@ public class DescribeOperatorPermissionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The types of the permissions. Valid values: Control and Data.</p>
+         * <p>The granted authorization types. Valid values: Control and Data.</p>
          * 
          * <strong>example:</strong>
          * <p>Control,Data</p>

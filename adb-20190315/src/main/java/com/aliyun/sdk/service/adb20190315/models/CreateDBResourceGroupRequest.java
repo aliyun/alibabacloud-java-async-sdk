@@ -286,7 +286,10 @@ public class CreateDBResourceGroupRequest extends Request {
         } 
 
         /**
-         * ClientToken.
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The value is case-sensitive and can be up to 64 ASCII characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123e4567-e89b-12d3-a456-t7241****</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -295,10 +298,14 @@ public class CreateDBResourceGroupRequest extends Request {
         }
 
         /**
-         * <p>The working mode of the resource group. Valid values:</p>
+         * <p>The resource group mode. Valid values:</p>
          * <ul>
-         * <li><strong>Disable</strong> (default)</li>
-         * <li><strong>AutoScale</strong></li>
+         * <li><strong>Disable</strong> (default): regular mode</li>
+         * <li><strong>AutoScale</strong>: auto scaling mode</li>
+         * <li><strong>ServerlessAutoScale</strong>: serverless auto scaling mode<blockquote>
+         * <p>For more information about the ServerlessAutoScale mode, see <a href="https://help.aliyun.com/document_detail/3024701.html">Overview of serverless auto-scaling resource groups</a>.</p>
+         * </blockquote>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -311,7 +318,7 @@ public class CreateDBResourceGroupRequest extends Request {
         }
 
         /**
-         * <p>The resource specifications of a single compute cluster. Unit: ACU.</p>
+         * <p>The resource specifications of a single cluster, in ACUs.</p>
          * 
          * <strong>example:</strong>
          * <p>16ACU</p>
@@ -323,9 +330,9 @@ public class CreateDBResourceGroupRequest extends Request {
         }
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</p>
+         * <p>The cluster ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the cluster IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a specific region.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all Data Warehouse Edition clusters in the specified region.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -339,10 +346,10 @@ public class CreateDBResourceGroupRequest extends Request {
         }
 
         /**
-         * <p>The engine of the resource group. Valid values:</p>
+         * <p>The resource group engine. Valid values:</p>
          * <ul>
-         * <li><strong>AnalyticDB</strong> (default)</li>
-         * <li><strong>SparkWarehouse</strong></li>
+         * <li><strong>AnalyticDB</strong> (default): AnalyticDB for MySQL engine</li>
+         * <li><strong>SparkWarehouse</strong>: SparkWarehouse engine</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -355,7 +362,7 @@ public class CreateDBResourceGroupRequest extends Request {
         }
 
         /**
-         * <p>The Spark application configuration parameters that can be applied to all Spark jobs executed in the resource group. If you want to configure parameters for a specific Spark job, you can specify values for the parameters in the code editor when you submit the job.</p>
+         * <p>The configuration parameters for Spark applications, which apply to all Spark jobs executed in this resource group. To configure parameters for a specific Spark job, you can set them in the code when submitting the job.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;spark.adb.version&quot;:&quot;3.5&quot;}</p>
@@ -371,13 +378,13 @@ public class CreateDBResourceGroupRequest extends Request {
          * <p>The name of the resource group.</p>
          * <ul>
          * <li>The name can be up to 255 characters in length.</li>
-         * <li>The name must start with an uppercase letter or a digit.</li>
-         * <li>The name can contain uppercase letters, digits, hyphens (-), and underscores (_).</li>
+         * <li>The name must start with a digit or an uppercase letter.</li>
+         * <li>The name can contain digits, uppercase letters, hyphens (-), and underscores (_).</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>test_group</p>
+         * <p>TEST_GROUP</p>
          */
         public Builder groupName(String groupName) {
             this.putQueryParameter("GroupName", groupName);
@@ -386,11 +393,11 @@ public class CreateDBResourceGroupRequest extends Request {
         }
 
         /**
-         * <p>The query execution mode. Valid values:</p>
+         * <p>The query type. Valid values:</p>
          * <ul>
-         * <li><strong>interactive</strong> (default)</li>
-         * <li><strong>batch</strong></li>
-         * <li><strong>job</strong></li>
+         * <li><strong>interactive</strong> (default): interactive query mode</li>
+         * <li><strong>batch</strong>: batch query mode</li>
+         * <li><strong>Job</strong>: offline query mode</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -403,7 +410,7 @@ public class CreateDBResourceGroupRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of compute clusters that are allowed in the resource group. Maximum value: 10.</p>
+         * <p>The maximum number of clusters that can run in the resource group. The maximum value is 10.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -415,10 +422,10 @@ public class CreateDBResourceGroupRequest extends Request {
         }
 
         /**
-         * <p>The maximum amount of reserved computing resources, which refers to the amount of resources that are not allocated in the cluster. Unit: ACU.</p>
+         * <p>The maximum reserved compute resources, in ACUs.</p>
          * <ul>
-         * <li>When GroupType is set to interactive, set this parameter to a value in increments of 16ACU.</li>
-         * <li>When GroupType is set to job, set this parameter to a value in increments of 8ACU.</li>
+         * <li>When the resource group type is Interactive, the maximum reserved compute resources is the currently unallocated resources of the cluster, and the step size is 16 ACUs.</li>
+         * <li>When the resource group type is Job, the maximum reserved compute resources is the currently unallocated resources of the cluster, and the step size is 8 ACUs.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -431,7 +438,7 @@ public class CreateDBResourceGroupRequest extends Request {
         }
 
         /**
-         * <p>The minimum number of compute clusters that are required in the resource group. Minimum value: 1.</p>
+         * <p>The minimum number of clusters that must run in the resource group. The minimum value is 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -443,10 +450,10 @@ public class CreateDBResourceGroupRequest extends Request {
         }
 
         /**
-         * <p>The minimum amount of reserved computing resources. Unit: AnalyticDB compute unit (ACU).</p>
+         * <p>The minimum reserved compute resources, in ACUs.</p>
          * <ul>
-         * <li>When GroupType is set to interactive, set this parameter to 16ACU.</li>
-         * <li>When GroupType is set to job, set this parameter to 0ACU.</li>
+         * <li>When the resource group type is Interactive, the minimum reserved compute resources is 16 ACUs.</li>
+         * <li>When the resource group type is Job, the minimum reserved compute resources is 0 ACUs.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -461,8 +468,8 @@ public class CreateDBResourceGroupRequest extends Request {
         /**
          * <p>The number of nodes. Default value: 0.</p>
          * <ul>
-         * <li>Each node is configured with the resources of 16 cores and 64 GB memory.</li>
-         * <li>Make sure that the amount of resources of the nodes (Number of nodes × 16 cores and 64 GB memory) is less than or equal to the amount of unused resources of the cluster.</li>
+         * <li>Each node provides 16 cores and 64 GB of resources.</li>
+         * <li>The number of nodes cannot be excessively large. The total resources (number of nodes × 16 cores and 64 GB) must be less than or equal to the remaining available resources of the cluster.</li>
          * </ul>
          * 
          * <strong>example:</strong>

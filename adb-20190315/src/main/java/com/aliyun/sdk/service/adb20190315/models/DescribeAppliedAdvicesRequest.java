@@ -203,8 +203,8 @@ public class DescribeAppliedAdvicesRequest extends Request {
         /**
          * <p>The type of the suggestion. Valid values:</p>
          * <ul>
-         * <li><strong>INDEX</strong>: index optimization.</li>
-         * <li><strong>TIERING</strong>: hot and cold data optimization.</li>
+         * <li><strong>INDEX</strong>: Index optimization.</li>
+         * <li><strong>TIERING</strong>: Hot and cold data optimization.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -219,7 +219,7 @@ public class DescribeAppliedAdvicesRequest extends Request {
         /**
          * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of AnalyticDB for MySQL Data Warehouse Edition clusters within a region.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the ID of the Data Warehouse Edition cluster.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -233,7 +233,7 @@ public class DescribeAppliedAdvicesRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query. Specify the time in the ISO 8601 standard in the yyyyMMdd format. The time must be in UTC.</p>
+         * <p>The end date for querying suggestions. The format is yyyyMMdd (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>20220824</p>
@@ -245,7 +245,7 @@ public class DescribeAppliedAdvicesRequest extends Request {
         }
 
         /**
-         * <p>The keyword that is used to query information by table name.</p>
+         * <p>The query keyword. Fuzzy search by table name is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>you_table_name</p>
@@ -257,12 +257,12 @@ public class DescribeAppliedAdvicesRequest extends Request {
         }
 
         /**
-         * <p>The display language of the suggestion. Valid values:</p>
+         * <p>The display language of the suggestions. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong> (default): simplified Chinese.</li>
+         * <li><strong>zh</strong>: Simplified Chinese (default).</li>
          * <li><strong>en</strong>: English.</li>
          * <li><strong>ja</strong>: Japanese.</li>
-         * <li><strong>zh-tw</strong>: traditional Chinese.</li>
+         * <li><strong>zh-tw</strong>: Traditional Chinese.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -275,26 +275,24 @@ public class DescribeAppliedAdvicesRequest extends Request {
         }
 
         /**
-         * <p>The order by which to sort query results. Specify the parameter value in the JSON format. Example: <code>[{&quot;Field&quot;:&quot;SchemaName&quot;,&quot;Type&quot;:&quot;Asc&quot;}]</code>.</p>
+         * <p>The field by which to sort the query results. The value is a JSON string. Example: <code>[{&quot;Field&quot;:&quot;SchemaName&quot;,&quot;Type&quot;:&quot;Asc&quot;}]</code>. Parameters:</p>
          * <ul>
-         * <li><p><code>Field</code> specifies the field by which to sort the query results. Valid values:</p>
-         * <ul>
-         * <li><code>SchemaName</code>: the name of the database.</li>
-         * <li><code>TableName</code>: the name of the table.</li>
-         * <li><code>JobStatus</code>: the status of the BUILD job that is triggered on the table.</li>
-         * <li><code>SubmitTime</code>: the time when the suggestion was submitted.</li>
-         * <li><code>Benefit</code>: the expected benefits of the applied optimization suggestion.</li>
+         * <li><code>Field</code>: the sort field. Valid values:<ul>
+         * <li><code>SchemaName</code>: the database name.</li>
+         * <li><code>TableName</code>: the table name.</li>
+         * <li><code>JobStatus</code>: the status of the table build task.</li>
+         * <li><code>SubmitTime</code>: the time when the suggestion was delivered.</li>
+         * <li><code>Benefit</code>: the expected optimization benefit.</li>
          * </ul>
          * </li>
-         * <li><p><code>Type</code> specifies the sorting order. Valid values:</p>
-         * <ul>
+         * <li><code>Type</code>: the sort order. Valid values:<ul>
          * <li><code>Asc</code>: ascending order.</li>
          * <li><code>Desc</code>: descending order.</li>
          * </ul>
          * </li>
          * </ul>
          * <blockquote>
-         * <p> If you do not specify this parameter, optimization suggestions are sorted in descending order based on the submission time.</p>
+         * <p>If this parameter is not specified, the results are sorted in descending order of the time when the optimization suggestions were delivered.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -307,7 +305,7 @@ public class DescribeAppliedAdvicesRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page 1. Default value: 1.</p>
+         * <p>The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -336,9 +334,9 @@ public class DescribeAppliedAdvicesRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster.</p>
+         * <p>The region ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query available region IDs.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -352,7 +350,7 @@ public class DescribeAppliedAdvicesRequest extends Request {
         }
 
         /**
-         * <p>The name of the table in the <strong>DatabaseName.TableName</strong> format.</p>
+         * <p>The database name and table name. The format is <strong>database.table</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>tpch.lineitem</p>
@@ -364,7 +362,7 @@ public class DescribeAppliedAdvicesRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyyMMdd format. The time must be in UTC.</p>
+         * <p>The start date for querying suggestions. The format is yyyyMMdd (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>20220811</p>

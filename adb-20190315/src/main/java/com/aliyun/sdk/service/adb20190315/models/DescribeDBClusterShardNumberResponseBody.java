@@ -93,7 +93,7 @@ public class DescribeDBClusterShardNumberResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The supported numbers of shards, including the number of current shards and the number of desired shards.</p>
+         * <p>The list of all supported shard counts, including the current shard count and the target shard counts to which the instance can be changed.</p>
          */
         public Builder availableShardNumberList(java.util.List<AvailableShardNumberList> availableShardNumberList) {
             this.availableShardNumberList = availableShardNumberList;
@@ -101,7 +101,10 @@ public class DescribeDBClusterShardNumberResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of desired shards, excluding the number of current shards.</p>
+         * <p>The target shard counts to which the instance can be changed, excluding the current shard count.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[128,256,512]</p>
          */
         public Builder availableShardNumbers(java.util.List<Integer> availableShardNumbers) {
             this.availableShardNumbers = availableShardNumbers;
@@ -120,7 +123,7 @@ public class DescribeDBClusterShardNumberResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of shards that you want to change during the data migration.</p>
+         * <p>The number of shards for the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>128</p>

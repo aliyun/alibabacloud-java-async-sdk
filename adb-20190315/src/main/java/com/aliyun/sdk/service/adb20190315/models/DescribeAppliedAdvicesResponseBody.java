@@ -119,7 +119,7 @@ public class DescribeAppliedAdvicesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The queried suggestions.</p>
+         * <p>The details.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -127,7 +127,7 @@ public class DescribeAppliedAdvicesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number. Pages start from page 1. Default value: 1.</p>
+         * <p>The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -165,7 +165,7 @@ public class DescribeAppliedAdvicesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The names of the tables in the DatabaseName.TableName format.</p>
+         * <p>The list of concatenated strings of database names and table names.</p>
          */
         public Builder schemaTableNames(java.util.List<String> schemaTableNames) {
             this.schemaTableNames = schemaTableNames;
@@ -173,7 +173,7 @@ public class DescribeAppliedAdvicesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned. The value is an integer that is greater than or equal to 0. Default value: 0.</p>
+         * <p>The total number of returned results. The value is greater than or equal to 0 and less than or equal to the maximum value of the Integer data type. Default value: 0.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -398,7 +398,7 @@ public class DescribeAppliedAdvicesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The suggestion ID.</p>
+             * <p>The ID of the suggestion.</p>
              * 
              * <strong>example:</strong>
              * <p>7417db9c-914d-43f3-a123-4d0e448f****</p>
@@ -412,7 +412,7 @@ public class DescribeAppliedAdvicesResponseBody extends TeaModel {
              * <p>The benefit of the suggestion.</p>
              * 
              * <strong>example:</strong>
-             * <p>0.4 GB of storage saved</p>
+             * <p>Save 0.4 GB of storage space.</p>
              */
             public Builder benefit(String benefit) {
                 this.benefit = benefit;
@@ -420,7 +420,7 @@ public class DescribeAppliedAdvicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SQL statement that is used to execute the BUILD job.</p>
+             * <p>The SQL statement used to execute the build task.</p>
              * 
              * <strong>example:</strong>
              * <p>build table <code>schema1</code>.<code>table1</code></p>
@@ -431,7 +431,10 @@ public class DescribeAppliedAdvicesResponseBody extends TeaModel {
             }
 
             /**
-             * IndexFields.
+             * <p>The index fields.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>index</p>
              */
             public Builder indexFields(String indexFields) {
                 this.indexFields = indexFields;
@@ -439,10 +442,11 @@ public class DescribeAppliedAdvicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The state of the suggestion execution job. Valid values:</p>
+             * <p>The status of the task that executes the suggestion.
+             * Valid values:</p>
              * <ul>
-             * <li><strong>SUCCEED</strong></li>
-             * <li><strong>FAILED</strong></li>
+             * <li><strong>SUCCEED</strong>: The task succeeded.</li>
+             * <li><strong>FAILED</strong>: The task failed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -454,7 +458,7 @@ public class DescribeAppliedAdvicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number. Pages start from 1. Default value: 1.</p>
+             * <p>The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -481,7 +485,7 @@ public class DescribeAppliedAdvicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SQL statement that is used to roll back the suggestion.</p>
+             * <p>The SQL statement used to roll back the suggestion.</p>
              * 
              * <strong>example:</strong>
              * <p>alter table <code>schema1</code>.<code>table1</code> add key col1_1_idx(col1)</p>
@@ -492,7 +496,7 @@ public class DescribeAppliedAdvicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SQL statement that is used to apply the suggestion.</p>
+             * <p>The SQL statement used to apply the suggestion.</p>
              * 
              * <strong>example:</strong>
              * <p>alter table <code>schema1</code>.<code>table1</code> drop key col1_1_idx</p>
@@ -503,7 +507,7 @@ public class DescribeAppliedAdvicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the database.</p>
+             * <p>The database name.</p>
              * 
              * <strong>example:</strong>
              * <p>adb_demo</p>
@@ -514,10 +518,11 @@ public class DescribeAppliedAdvicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The submission state of the suggestion. Valid values:</p>
+             * <p>The delivery status of the suggestion.
+             * Valid values:</p>
              * <ul>
-             * <li><strong>SUCCEED</strong></li>
-             * <li><strong>FAILED</strong></li>
+             * <li><strong>SUCCEED</strong>: The delivery succeeded.</li>
+             * <li><strong>FAILED</strong>: The delivery failed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -529,7 +534,7 @@ public class DescribeAppliedAdvicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the suggestion was submitted. The time follows the ISO 8601 standard in the yyMMddHHmm format. The time is displayed in UTC.</p>
+             * <p>The time when the suggestion was delivered. The format is yyMMddHHmm (UTC).</p>
              * 
              * <strong>example:</strong>
              * <p>2208131600</p>
@@ -540,7 +545,7 @@ public class DescribeAppliedAdvicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the table.</p>
+             * <p>The table name.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -551,7 +556,7 @@ public class DescribeAppliedAdvicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries returned. Minimum value: 0. Default value: 0.</p>
+             * <p>The total number of returned suggestions. The value is greater than or equal to 0 and less than or equal to the maximum value of the Integer data type. Default value: 0.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

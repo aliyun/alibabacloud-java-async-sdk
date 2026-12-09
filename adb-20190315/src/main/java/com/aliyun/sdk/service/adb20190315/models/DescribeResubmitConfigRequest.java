@@ -145,9 +145,9 @@ public class DescribeResubmitConfigRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.</p>
+         * <p>The ID of the Data Warehouse Edition (V3.0) cluster.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all Data Warehouse Edition (V3.0) clusters in the destination region.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -163,7 +163,7 @@ public class DescribeResubmitConfigRequest extends Request {
         /**
          * <p>The name of the resource group.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/459446.html">DescribeDBResourceGroup</a> operation to query the resource group name of a cluster.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/459446.html">DescribeDBResourceGroup</a> operation to query the name of the resource group for a specific cluster.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

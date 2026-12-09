@@ -161,7 +161,7 @@ public class KillProcessRequest extends Request {
         }
 
         /**
-         * <p>The unique ID of the query. You can call the <a href="https://help.aliyun.com/document_detail/190092.html">DescribeProcessList</a> operation to obtain the unique ID of a query.</p>
+         * <p>The unique identifier of the task to be terminated, which is returned by the <a href="https://help.aliyun.com/document_detail/190092.html">DescribeProcessList</a> operation.</p>
          * 
          * <strong>example:</strong>
          * <p>202011191048151921681492420315100****</p>

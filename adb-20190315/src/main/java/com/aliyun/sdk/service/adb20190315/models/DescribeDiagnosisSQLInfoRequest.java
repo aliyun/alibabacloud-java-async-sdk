@@ -147,9 +147,9 @@ public class DescribeDiagnosisSQLInfoRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the cluster.</p>
+         * <p>The cluster ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the cluster IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a specific region.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the ID of an AnalyticDB for MySQL Data Warehouse Edition cluster in a specified region.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -163,12 +163,12 @@ public class DescribeDiagnosisSQLInfoRequest extends Request {
         }
 
         /**
-         * <p>The language of file titles and error messages. Valid values:</p>
+         * <p>The language of the downloaded file title and some error messages. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: simplified Chinese</li>
-         * <li><strong>en</strong>: English</li>
-         * <li><strong>ja</strong>: Japanese</li>
-         * <li><strong>zh-tw</strong>: traditional Chinese</li>
+         * <li><strong>zh</strong>: Simplified Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
+         * <li><strong>ja</strong>: Japanese.</li>
+         * <li><strong>zh-tw</strong>: Traditional Chinese.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -182,9 +182,9 @@ public class DescribeDiagnosisSQLInfoRequest extends Request {
         }
 
         /**
-         * <p>The ID of the query.</p>
+         * <p>The query ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/308207.html">DescribeDiagnosisRecords</a> operation to query the SQL summary information of a specified AnalyticDB for MySQL cluster, including the query ID.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/308207.html">DescribeDiagnosisRecords</a> operation to query the SQL statement summary of a specified AnalyticDB for MySQL cluster, including the query ID.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -198,9 +198,9 @@ public class DescribeDiagnosisSQLInfoRequest extends Request {
         }
 
         /**
-         * <p>The IP address and port number of the AnalyticDB for MySQL frontend node on which the SQL statement is executed.</p>
+         * <p>The IP address and port of the AnalyticDB for MySQL frontend node that executes the SQL statement.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/308207.html">DescribeDiagnosisRecords</a> operation to query the SQL summary information of a specified AnalyticDB for MySQL cluster, including the IP address and port number of the frontend node.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/308207.html">DescribeDiagnosisRecords</a> operation to query the SQL statement summary of a specified AnalyticDB for MySQL cluster, including the IP address and port of the frontend node.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -213,9 +213,9 @@ public class DescribeDiagnosisSQLInfoRequest extends Request {
         }
 
         /**
-         * <p>The execution start time of the SQL statement. Specify the time in the UNIX timestamp format. Unit: milliseconds.</p>
+         * <p>The start time of the SQL statement execution. The time is a UNIX timestamp in milliseconds.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/308207.html">DescribeDiagnosisRecords</a> operation to query the SQL summary information of a specified AnalyticDB for MySQL cluster, including the execution start time of the SQL statement.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/308207.html">DescribeDiagnosisRecords</a> operation to query the SQL statement summary of a specified AnalyticDB for MySQL cluster, including the start time of the SQL statement execution.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -228,18 +228,15 @@ public class DescribeDiagnosisSQLInfoRequest extends Request {
         }
 
         /**
-         * <p>The state of the SQL statement. Valid values:</p>
+         * <p>The status of the SQL statement. Valid values:</p>
          * <ul>
-         * <li><p><strong>running</strong></p>
-         * </li>
-         * <li><p><strong>finished</strong></p>
-         * </li>
-         * <li><p><strong>failed</strong></p>
+         * <li><strong>running</strong>: Running.</li>
+         * <li><strong>finished</strong>: Completed.</li>
+         * <li><strong>failed</strong>: Failed.<blockquote>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/308207.html">DescribeDiagnosisRecords</a> operation to query the SQL statement summary of a specified AnalyticDB for MySQL cluster, including the status of the SQL statement.</p>
+         * </blockquote>
          * </li>
          * </ul>
-         * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/308207.html">DescribeDiagnosisRecords</a> operation to query the SQL summary information of a specified AnalyticDB for MySQL cluster, including the state of the SQL statement.</p>
-         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>running</p>
@@ -251,9 +248,9 @@ public class DescribeDiagnosisSQLInfoRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster.</p>
+         * <p>The region ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the region IDs supported by AnalyticDB for MySQL.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

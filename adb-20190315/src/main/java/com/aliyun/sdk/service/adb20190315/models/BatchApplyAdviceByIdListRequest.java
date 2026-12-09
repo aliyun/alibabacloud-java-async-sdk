@@ -131,7 +131,7 @@ public class BatchApplyAdviceByIdListRequest extends Request {
         } 
 
         /**
-         * <p>The date when the suggestion is generated. Specify the date in the yyyyMMdd format. The date must be in UTC.</p>
+         * <p>The date when the suggestions were generated. Format: yyyyMMdd (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>20221115</p>
@@ -143,7 +143,7 @@ public class BatchApplyAdviceByIdListRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the suggestions to be applied. Separate multiple IDs with commas (,).</p>
+         * <p>The list of suggestion IDs to be applied in batches. Separate multiple suggestion IDs with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>c2589ff3-e86c-4f19-80c8-2aeb7dd9****,53414470-ebf4-4a53-a312-8a1ad8fd****,6e8dce84-fec8-4b0b-9c04-b0cea12c****,b3b9703d-55ca-47e0-96dd-6a4a9dbf****</p>
@@ -155,7 +155,10 @@ public class BatchApplyAdviceByIdListRequest extends Request {
         }
 
         /**
-         * ApplyType.
+         * <p>The adoption type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DROP_INDEX</p>
          */
         public Builder applyType(String applyType) {
             this.putQueryParameter("ApplyType", applyType);
@@ -164,7 +167,10 @@ public class BatchApplyAdviceByIdListRequest extends Request {
         }
 
         /**
-         * BuildImmediately.
+         * <p>Specifies whether to immediately start the build task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder buildImmediately(Boolean buildImmediately) {
             this.putQueryParameter("BuildImmediately", buildImmediately);
@@ -173,10 +179,7 @@ public class BatchApplyAdviceByIdListRequest extends Request {
         }
 
         /**
-         * <p>The cluster ID.</p>
-         * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.</p>
-         * </blockquote>
+         * <p>The cluster ID. You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the cluster ID of a Data Warehouse Edition cluster.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -189,7 +192,7 @@ public class BatchApplyAdviceByIdListRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster. You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query available regions.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -78,7 +78,7 @@ public class DescribeSyncAvailableDBClusterListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried instances or clusters.</p>
+         * <p>The list of available clusters.</p>
          */
         public Builder syncAvailableDBClusters(java.util.List<SyncAvailableDBClusters> syncAvailableDBClusters) {
             this.syncAvailableDBClusters = syncAvailableDBClusters;
@@ -183,7 +183,7 @@ public class DescribeSyncAvailableDBClusterListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the instance or cluster.</p>
+             * <p>The description of the cluster.</p>
              * 
              * <strong>example:</strong>
              * <p>DB1</p>
@@ -194,7 +194,7 @@ public class DescribeSyncAvailableDBClusterListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance or cluster ID.</p>
+             * <p>The instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>rm-bp1l3yh04y7us147n</p>
@@ -205,7 +205,7 @@ public class DescribeSyncAvailableDBClusterListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database type of the instance or cluster.</p>
+             * <p>The instance type.</p>
              * 
              * <strong>example:</strong>
              * <p>rds</p>
@@ -216,7 +216,7 @@ public class DescribeSyncAvailableDBClusterListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The storage size.</p>
+             * <p>The storage space.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>

@@ -322,7 +322,7 @@ public class DescribeExcessivePrimaryKeysResponseBody extends TeaModel {
              * <p>The detection result.</p>
              * 
              * <strong>example:</strong>
-             * <p>OK</p>
+             * <p>Excessive primary keys detected in tables.</p>
              */
             public Builder message(String message) {
                 this.message = message;
@@ -333,7 +333,7 @@ public class DescribeExcessivePrimaryKeysResponseBody extends TeaModel {
              * <p>The name of the detection item.</p>
              * 
              * <strong>example:</strong>
-             * <p>evm_identity</p>
+             * <p>Excessive primary key fields</p>
              */
             public Builder name(String name) {
                 this.name = name;

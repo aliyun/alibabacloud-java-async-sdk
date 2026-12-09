@@ -134,9 +134,9 @@ public class DescribeDiagnosisDimensionsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</p>
+         * <p>The ID of the Data Warehouse Edition cluster.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all Data Warehouse Edition clusters in the specified region.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -150,15 +150,13 @@ public class DescribeDiagnosisDimensionsRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query. Specify a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The end time of the query, which is a UNIX timestamp in milliseconds.</p>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>The end time must be later than the start time.</p>
-         * </li>
-         * <li><p>The maximum time range that can be specified is 24 hours.</p>
-         * </li>
+         * <li>The end time must be later than the start time.</li>
+         * <li>The interval between the start time and the end time cannot exceed 24 hours.</li>
          * </ul>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -171,12 +169,12 @@ public class DescribeDiagnosisDimensionsRequest extends Request {
         }
 
         /**
-         * <p>The language of file titles and error messages. Valid values:</p>
+         * <p>The language of the downloaded file title and specific error messages. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong> (default): simplified Chinese.</li>
+         * <li><strong>zh</strong>: Simplified Chinese (default).</li>
          * <li><strong>en</strong>: English.</li>
          * <li><strong>ja</strong>: Japanese.</li>
-         * <li><strong>zh-tw</strong>: traditional Chinese.</li>
+         * <li><strong>zh-tw</strong>: Traditional Chinese.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -189,11 +187,11 @@ public class DescribeDiagnosisDimensionsRequest extends Request {
         }
 
         /**
-         * <p>The query condition for SQL statements, which can be a combination of the <code>Type</code> and <code>Value</code> fields or a combination of the Type, <code>Min</code>, and <code>Max</code> fields. Specify the conditions in the JSON format. <code>Type</code> specifies the query dimension. Valid values for Type: <code>maxCost</code>, <code>status</code>, and <code>cost</code>. <code>Value</code>, <code>Min</code>, or <code>Max</code> specifies the query range for the dimension. Valid values:</p>
+         * <p>The search criteria for SQL queries. The value is a JSON string that contains fields such as <code>Type</code>, <code>Value</code>, <code>Min</code>, and <code>Max</code>. The <code>Type</code> field specifies the query dimension. Valid values: <code>maxCost</code>, <code>status</code>, and <code>cost</code>. The <code>Value</code>, <code>Min</code>, or <code>Max</code> field specifies the query range for the dimension. Valid values:</p>
          * <ul>
-         * <li><code>{&quot;Type&quot;:&quot;maxCost&quot;,&quot;Value&quot;:&quot;100&quot;}</code>: queries the top 100 most time-consuming SQL statements. Set <code>Value</code> to 100.</li>
-         * <li><code>{&quot;Type&quot;:&quot;status&quot;,&quot;Value&quot;:&quot;finished&quot;}</code>: queries the executed SQL statements, <strong>including successful and failed SQL statements</strong>. You can set <code>Value</code> to <code>running</code> to query the SQL statements that are being executed. You can also set Value to <code>failed</code> to query the SQL statements that failed to be executed.</li>
-         * <li><code>{&quot;Type&quot;:&quot;cost&quot;,&quot;Min&quot;:&quot;10&quot;,&quot;Max&quot;:&quot;200&quot;}</code>: queries the SQL statements whose execution duration is in the range of 10 to 200 milliseconds. You can also specify custom values for the Min and Max fields.</li>
+         * <li><code>{&quot;Type&quot;:&quot;maxCost&quot;,&quot;Value&quot;:&quot;100&quot;}</code>: queries the details of the top 100 SQL statements with the longest execution duration. Currently, the <code>Value</code> field can only be set to 100.</li>
+         * <li><code>{&quot;Type&quot;:&quot;status&quot;,&quot;Value&quot;:&quot;finished&quot;}</code>: queries the details of completed SQL statements (<strong>including both successful and failed SQL statements</strong>). You can also set <code>Value</code> to <code>running</code> or <code>failed</code> to query the details of running or failed SQL statements.</li>
+         * <li><code>{&quot;Type&quot;:&quot;cost&quot;,&quot;Min&quot;:&quot;10&quot;,&quot;Max&quot;:&quot;200&quot;}</code>: queries the details of SQL statements whose execution duration is between 10 milliseconds and 200 milliseconds. You can also customize the maximum and minimum execution duration. Unit: milliseconds.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -207,9 +205,9 @@ public class DescribeDiagnosisDimensionsRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster.</p>
+         * <p>The region ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -223,9 +221,9 @@ public class DescribeDiagnosisDimensionsRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query. Specify a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The start time of the query, which is a UNIX timestamp in milliseconds.</p>
          * <blockquote>
-         * <p>Only data within the last 14 days can be queried. If you call this operation to query data that is earlier than 14 days, an empty string is returned.</p>
+         * <p>You can query data from up to 14 days ago. If you query data from more than 14 days ago, an empty result is returned.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

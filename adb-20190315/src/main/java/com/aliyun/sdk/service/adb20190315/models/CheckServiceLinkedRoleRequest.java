@@ -147,9 +147,9 @@ public class CheckServiceLinkedRoleRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster.</p>
+         * <p>The region ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the region IDs supported by the specified Data Warehouse Edition.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -180,7 +180,7 @@ public class CheckServiceLinkedRoleRequest extends Request {
         }
 
         /**
-         * <p>The name of the service.</p>
+         * <p>The service name.</p>
          * 
          * <strong>example:</strong>
          * <p>ads.aliyuncs.com</p>

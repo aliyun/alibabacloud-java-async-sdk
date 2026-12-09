@@ -325,7 +325,7 @@ public class DescribeTablePartitionDiagnoseResponseBody extends TeaModel {
              * <p>The detection result.</p>
              * 
              * <strong>example:</strong>
-             * <p>A total of 10 tables have an improper partition field</p>
+             * <p>A total of 10 tables have an improper partition field.</p>
              */
             public Builder message(String message) {
                 this.message = message;
@@ -336,7 +336,7 @@ public class DescribeTablePartitionDiagnoseResponseBody extends TeaModel {
              * <p>The name of the detection item.</p>
              * 
              * <strong>example:</strong>
-             * <p>Improper Partition Field Diagnosis</p>
+             * <p>Table partition rationality check</p>
              */
             public Builder name(String name) {
                 this.name = name;

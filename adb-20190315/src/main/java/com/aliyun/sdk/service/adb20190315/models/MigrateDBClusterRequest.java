@@ -270,8 +270,10 @@ public class MigrateDBClusterRequest extends Request {
         } 
 
         /**
-         * <p>The amount of reserved computing resources.
-         * Valid values: 0ACU to 4096ACU. Step size: 16. Each AnalyticDB compute unit (ACU) is approximately equal to 1 core and 4 GB memory.</p>
+         * <p>The reserved compute resources. Valid values: 0 ACU to 4096 ACU. Step size: 16. 1 ACU is approximately equal to 1 core and 4 GB of memory.</p>
+         * <blockquote>
+         * <p>You must include the unit when you specify this parameter. Specify this parameter only when ProductForm is set to LegacyForm.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>32ACU</p>
@@ -283,7 +285,7 @@ public class MigrateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.</p>
+         * <p>The ID of the Data Warehouse Edition cluster.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -296,7 +298,14 @@ public class MigrateDBClusterRequest extends Request {
         }
 
         /**
-         * DryRun.
+         * <p>Specifies whether to only precheck the request. Default value: false. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: Sends a check request to verify whether the migration requirements are met, and does <strong>not</strong> perform the actual migration.</li>
+         * <li><strong>false</strong> (default): Sends a normal request.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder dryRun(Boolean dryRun) {
             this.putQueryParameter("DryRun", dryRun);
@@ -323,7 +332,14 @@ public class MigrateDBClusterRequest extends Request {
         }
 
         /**
-         * ProductForm.
+         * <p>The product form. Valid values:</p>
+         * <ul>
+         * <li><strong>IntegrationForm</strong>: Integration form</li>
+         * <li><strong>LegacyForm</strong>: Data Lakehouse Edition</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>LegacyForm</p>
          */
         public Builder productForm(String productForm) {
             this.putQueryParameter("ProductForm", productForm);
@@ -332,7 +348,17 @@ public class MigrateDBClusterRequest extends Request {
         }
 
         /**
-         * ProductVersion.
+         * <p>The product edition. Valid values:</p>
+         * <ul>
+         * <li><strong>BasicVersion</strong>: Basic Edition</li>
+         * <li><strong>EnterpriseVersion</strong>: Enterprise Edition<blockquote>
+         * <p>Specify this parameter only when ProductForm is set to IntegrationForm.</p>
+         * </blockquote>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>EnterpriseVersion</p>
          */
         public Builder productVersion(String productVersion) {
             this.putQueryParameter("ProductVersion", productVersion);
@@ -341,7 +367,17 @@ public class MigrateDBClusterRequest extends Request {
         }
 
         /**
-         * ReservedNodeCount.
+         * <p>The number of reserved nodes. </p>
+         * <ul>
+         * <li>For Enterprise Edition, the default value is 3 and the step size is 3.</li>
+         * <li>For Basic Edition, the default value is 1.<blockquote>
+         * <p>Specify this parameter only when ProductForm is set to IntegrationForm.</p>
+         * </blockquote>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
          */
         public Builder reservedNodeCount(Integer reservedNodeCount) {
             this.putQueryParameter("ReservedNodeCount", reservedNodeCount);
@@ -350,7 +386,13 @@ public class MigrateDBClusterRequest extends Request {
         }
 
         /**
-         * ReservedNodeSize.
+         * <p>The node specifications for reserved storage resources. Valid values: 8 ACU, 12 ACU, and 16 ACU.</p>
+         * <blockquote>
+         * <p>You must include the unit when you specify this parameter. Specify this parameter only when ProductForm is set to IntegrationForm.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>8ACU</p>
          */
         public Builder reservedNodeSize(String reservedNodeSize) {
             this.putQueryParameter("ReservedNodeSize", reservedNodeSize);
@@ -377,7 +419,13 @@ public class MigrateDBClusterRequest extends Request {
         }
 
         /**
-         * SecondaryVSwitchId.
+         * <p>The ID of the secondary vSwitch.</p>
+         * <blockquote>
+         * <p>This parameter cannot be the same as the VSwitchId parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>vsw-bp1aadw9k19x451gx****</p>
          */
         public Builder secondaryVSwitchId(String secondaryVSwitchId) {
             this.putQueryParameter("SecondaryVSwitchId", secondaryVSwitchId);
@@ -386,7 +434,13 @@ public class MigrateDBClusterRequest extends Request {
         }
 
         /**
-         * SecondaryZoneId.
+         * <p>The ID of the secondary zone.</p>
+         * <blockquote>
+         * <p>This parameter cannot be the same as the ZoneId parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-beijing-h</p>
          */
         public Builder secondaryZoneId(String secondaryZoneId) {
             this.putQueryParameter("SecondaryZoneId", secondaryZoneId);
@@ -395,7 +449,10 @@ public class MigrateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The number of shards that you want to change during the data migration.</p>
+         * <p>The number of shards. Specifies the number of shards for the instance after the migration.</p>
+         * <blockquote>
+         * <p>Specify this parameter only when ProductForm is set to LegacyForm.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>128</p>
@@ -407,9 +464,9 @@ public class MigrateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The amount of reserved storage resources. Valid values: 0ACU to 2064ACU. The value must be in increments of the number of ACUs specified by the StorageResourceSize parameter × 3 (default value: 24ACU). Each ACU is approximately equal to 1 core and 4 GB memory.</p>
+         * <p>The reserved storage resources. Valid values: 0 ACU to 2064 ACU. The step size is equal to the number of ACUs specified by the StorageResourceSize parameter multiplied by 3 (default: 24 ACUs). 1 ACU is approximately equal to 1 core and 4 GB of memory.</p>
          * <blockquote>
-         * <p> This parameter must be specified with a unit.</p>
+         * <p>You must include the unit when you specify this parameter. Specify this parameter only when ProductForm is set to LegacyForm.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -422,7 +479,10 @@ public class MigrateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The node specifications of reserved storage resources. Valid values: 8ACU, 12ACU, and 16ACU.</p>
+         * <p>The node specifications for reserved storage resources. Valid values: 8 ACU, 12 ACU, and 16 ACU.</p>
+         * <blockquote>
+         * <p>You must include the unit when you specify this parameter. Specify this parameter only when ProductForm is set to LegacyForm.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>8ACU</p>

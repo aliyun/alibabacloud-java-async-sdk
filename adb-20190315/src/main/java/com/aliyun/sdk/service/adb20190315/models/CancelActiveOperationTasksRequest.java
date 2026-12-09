@@ -143,7 +143,7 @@ public class CancelActiveOperationTasksRequest extends Request {
         } 
 
         /**
-         * <p>The cluster ID.</p>
+         * <p>The cluster IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>am-xxxxxxxx</p>

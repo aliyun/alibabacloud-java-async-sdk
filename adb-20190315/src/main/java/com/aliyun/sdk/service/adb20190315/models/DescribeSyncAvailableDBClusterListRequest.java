@@ -192,11 +192,6 @@ public class DescribeSyncAvailableDBClusterListRequest extends Request {
 
         /**
          * <p>The query type.</p>
-         * <p>Valid values:</p>
-         * <ul>
-         * <li>Target</li>
-         * <li>Source</li>
-         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -252,7 +247,7 @@ public class DescribeSyncAvailableDBClusterListRequest extends Request {
         }
 
         /**
-         * <p>The source instances or clusters.</p>
+         * <p>The list of key-value pairs for source instances.</p>
          */
         public Builder sourceDBCluster(java.util.List<SourceDBCluster> sourceDBCluster) {
             this.putQueryParameter("SourceDBCluster", sourceDBCluster);
@@ -345,7 +340,7 @@ public class DescribeSyncAvailableDBClusterListRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the source instance or cluster. Separate multiple IDs with commas (,).</p>
+             * <p>The cluster IDs. Separate multiple IDs with commas (,).</p>
              * 
              * <strong>example:</strong>
              * <p>rm-bp1l3yh04y7us147n</p>
@@ -367,13 +362,7 @@ public class DescribeSyncAvailableDBClusterListRequest extends Request {
             }
 
             /**
-             * <p>The database type of the source instance or cluster.</p>
-             * <p>Valid values:</p>
-             * <ul>
-             * <li>rds: ApsaraDB RDS.</li>
-             * <li>sls: Simple Log Service.</li>
-             * <li>polardb: PolarDB.</li>
-             * </ul>
+             * <p>The source instance type.</p>
              * 
              * <strong>example:</strong>
              * <p>rds</p>

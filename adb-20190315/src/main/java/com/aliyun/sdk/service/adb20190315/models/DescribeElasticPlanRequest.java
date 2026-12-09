@@ -158,9 +158,9 @@ public class DescribeElasticPlanRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</p>
+         * <p>The ID of the Data Warehouse Edition cluster.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all Data Warehouse Edition clusters in the specified region.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -174,10 +174,10 @@ public class DescribeElasticPlanRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the scaling plan takes effect. Valid values:</p>
+         * <p>Specifies whether the elastic plan is enabled. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong> (default)</li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong> (default): The elastic plan is enabled.</li>
+         * <li><strong>false</strong>: The elastic plan is disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -190,14 +190,14 @@ public class DescribeElasticPlanRequest extends Request {
         }
 
         /**
-         * <p>The name of the scaling plan.</p>
+         * <p>The name of the elastic plan. Valid values:</p>
          * <ul>
          * <li>The name must be 2 to 30 characters in length.</li>
-         * <li>The name can contain letters, digits, and underscores (_).</li>
-         * </ul>
-         * <blockquote>
-         * <p>If you do not specify this parameter, the information about all scaling plans for the specified cluster is returned.</p>
+         * <li>The name can contain uppercase letters, lowercase letters, digits, and underscores (_).<blockquote>
+         * <p>If you do not specify this parameter, the details of all elastic plans in the specified cluster are returned.</p>
          * </blockquote>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>realtime</p>
@@ -247,7 +247,9 @@ public class DescribeElasticPlanRequest extends Request {
         /**
          * <p>The name of the resource group.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/466685.html">DescribeDBResourceGroup</a> operation to query the resource group name.</p>
+         * <ul>
+         * <li>You can call the <a href="https://help.aliyun.com/document_detail/466685.html">DescribeDBResourceGroup</a> operation to query the name of the resource group.</li>
+         * </ul>
          * </blockquote>
          * 
          * <strong>example:</strong>

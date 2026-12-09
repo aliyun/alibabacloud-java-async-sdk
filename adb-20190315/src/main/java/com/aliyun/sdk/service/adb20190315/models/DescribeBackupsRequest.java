@@ -242,9 +242,9 @@ public class DescribeBackupsRequest extends Request {
         }
 
         /**
-         * <p>The Resource Access Management (RAM) role of the Alibaba Cloud account to which the backup set belongs.</p>
+         * <p>The name of the RAM role under the Alibaba Cloud account that owns the backup set in cross-account backup scenarios. </p>
          * <blockquote>
-         * <p> This parameter must be specified only when cross-account backup operations are performed.</p>
+         * <p>Specify this parameter only for cross-account backups.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -257,9 +257,9 @@ public class DescribeBackupsRequest extends Request {
         }
 
         /**
-         * <p>The Alibaba Cloud account to which the backup set belongs.</p>
+         * <p>The Alibaba Cloud account that owns the backup set in cross-account backup scenarios. </p>
          * <blockquote>
-         * <p> This parameter must be specified only when cross-account backup operations are performed.</p>
+         * <p>Specify this parameter only for cross-account backups.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -272,9 +272,9 @@ public class DescribeBackupsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.</p>
+         * <p>The ID of the Data Warehouse Edition cluster.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of Data Warehouse Edition clusters in a specified region.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -288,7 +288,7 @@ public class DescribeBackupsRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC. The end time must be later than the start time.</p>
+         * <p>The end time of the query. The end time must be later than the start time. Format: yyyy-MM-ddTHH:mmZ.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-06-02T16:00Z</p>
@@ -318,7 +318,7 @@ public class DescribeBackupsRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page 1. Default value: 1.</p>
+         * <p>The page number. Valid values: positive integers that are greater than 0 and do not exceed the maximum value of the Integer data type. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -349,7 +349,7 @@ public class DescribeBackupsRequest extends Request {
         /**
          * <p>The region ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -380,7 +380,7 @@ public class DescribeBackupsRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.</p>
+         * <p>The start time of the query. Format: yyyy-MM-ddTHH:mmZ.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-06-01T16:00Z</p>

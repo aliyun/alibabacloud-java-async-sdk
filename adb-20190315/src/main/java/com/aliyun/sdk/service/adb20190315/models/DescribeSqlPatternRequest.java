@@ -161,7 +161,7 @@ public class DescribeSqlPatternRequest extends Request {
         /**
          * <p>The cluster ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the information about all AnalyticDB for MySQL clusters within a region, including cluster IDs.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the details of all AnalyticDB for MySQL clusters in a specified region, including the cluster ID.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -175,41 +175,39 @@ public class DescribeSqlPatternRequest extends Request {
         }
 
         /**
-         * <p>The order by which to sort query results. Specify the parameter value in the JSON string format. Example: <code>[{&quot;Field&quot;:&quot;Pattern&quot;,&quot;Type&quot;:&quot;Asc&quot;}]</code>. Parameters:</p>
+         * <p>Specifies the sorting of query results by a specified field. The format is a JSON character string, such as <code>[{&quot;Field&quot;:&quot;Pattern&quot;,&quot;Type&quot;:&quot;Asc&quot;}]</code>, where:</p>
          * <ul>
-         * <li><p><code>Field</code> specifies the field by which to sort the query results. Valid values:</p>
+         * <li><p><code>Field</code>: the sorting field. Valid values:</p>
          * <ul>
-         * <li><code>Pattern</code>: the SQL pattern.</li>
-         * <li><code>AccessIP</code>: the IP address of the client.</li>
-         * <li><code>User</code>: the username.</li>
-         * <li><code>QueryCount</code>: the number of queries performed in association with the SQL pattern within the time range to query.</li>
-         * <li><code>AvgPeakMemory</code>: the average peak memory usage of the SQL pattern within the time range to query. Unit: KB.</li>
-         * <li><code>MaxPeakMemory</code>: the maximum peak memory usage of the SQL pattern within the time range to query. Unit: KB.</li>
-         * <li><code>AvgCpuTime</code>: the average execution duration of the SQL pattern within the time range to query. Unit: milliseconds.</li>
-         * <li><code>MaxCpuTime</code>: the maximum execution duration of the SQL pattern within the time range to query. Unit: milliseconds.</li>
-         * <li><code>AvgStageCount</code>: the average number of stages.</li>
-         * <li><code>MaxStageCount</code>: the maximum number of stages.</li>
-         * <li><code>AvgTaskCount</code>: the average number of tasks.</li>
-         * <li><code>MaxTaskCount</code>: the maximum number of tasks.</li>
-         * <li><code>AvgScanSize</code>: the average amount of data scanned based on the SQL pattern within the time range to query. Unit: KB.</li>
-         * <li><code>MaxScanSize</code>: the maximum amount of data scanned based on the SQL pattern within the time range to query. Unit: KB.</li>
+         * <li><code>Pattern</code>: SQL pattern.</li>
+         * <li><code>AccessIP</code>: client IP address.</li>
+         * <li><code>User</code>: username.</li>
+         * <li><code>QueryCount</code>: total number of queries.</li>
+         * <li><code>AvgPeakMemory</code>: average peak memory. Unit: KB.</li>
+         * <li><code>MaxPeakMemory</code>: Peak Volume memory. Unit: KB.</li>
+         * <li><code>AvgCpuTime</code>: average computation time. Unit: ms.</li>
+         * <li><code>MaxCpuTime</code>: maximum computation time. Unit: ms.</li>
+         * <li><code>AvgStageCount</code>: average number of stages.</li>
+         * <li><code>MaxStageCount</code>: maximum number of stages.</li>
+         * <li><code>AvgTaskCount</code>: average number of tasks.</li>
+         * <li><code>MaxTaskCount</code>: maximum number of tasks.</li>
+         * <li><code>AvgScanSize</code>: average scan size. Unit: KB.</li>
+         * <li><code>MaxScanSize</code>: maximum scan size. Unit: KB.</li>
          * </ul>
          * </li>
-         * <li><p><code>Type</code> specifies the sorting order. Valid values:</p>
+         * <li><p><code>Type</code>: the sorting method. Valid values:</p>
          * <ul>
-         * <li><code>Asc</code>: ascending order.</li>
-         * <li><code>Desc</code>: descending order.</li>
+         * <li><code>Asc</code>: sorting in ascending order.</li>
+         * <li><code>Desc</code>: sorting in descending order.</li>
          * </ul>
          * </li>
          * </ul>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>If you do not specify this parameter, query results are sorted in ascending order of <code>Pattern</code>.</p>
-         * </li>
-         * <li><p>If you want to sort query results by <code>AccessIP</code>, you must set the <code>Type</code> parameter to <code>accessip</code>. If you want to sort query results by <code>User</code>, you must leave the <code>Type</code> parameter empty or set it to <code>user</code>.</p>
-         * </li>
+         * <li>If the Settings for this parameter are not specified, sorting is performed in ascending order by the <code>Pattern</code> field by default.</li>
+         * <li>To perform sorting by the <code>AccessIP</code> field, you must set the <code>Type</code> parameter to <code>accessip</code>. To perform sorting by the <code>User</code> field, you must leave the <code>Type</code> parameter empty or set it to <code>user</code>.</li>
          * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;Field&quot;:&quot;Pattern&quot;,&quot;Type&quot;:&quot;Asc&quot;}]</p>
@@ -221,7 +219,7 @@ public class DescribeSqlPatternRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page 1. Default value: <strong>1</strong>.</p>
+         * <p>The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -245,9 +243,9 @@ public class DescribeSqlPatternRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster.</p>
+         * <p>The region ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the regions and zones supported by AnalyticDB for MySQL, including the region ID.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -261,9 +259,9 @@ public class DescribeSqlPatternRequest extends Request {
         }
 
         /**
-         * <p>The keyword that is used for the query.</p>
+         * <p>The keyword of the SQL pattern to include.</p>
          * <blockquote>
-         * <p>If you do not specify this parameter, all SQL patterns of the AnalyticDB for MySQL cluster within the time period specified by <code>StartTime</code> are returned.</p>
+         * <p>If this parameter is not specified, the details of all SQL patterns in the cluster on the date specified by the <code>StartTime</code> parameter are returned by default.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -276,9 +274,9 @@ public class DescribeSqlPatternRequest extends Request {
         }
 
         /**
-         * <p>The start date to query. Specify the time in the <em>yyyy-MM-dd</em> format. The time must be in UTC.</p>
+         * <p>The date to query. The format is <i>yyyy-MM-dd</i> (UTC).</p>
          * <blockquote>
-         * <p>Only data within the last 30 days can be queried.</p>
+         * <p>You can query only data within the last 30 days.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -291,13 +289,13 @@ public class DescribeSqlPatternRequest extends Request {
         }
 
         /**
-         * <p>The dimension by which to aggregate the SQL patterns. Valid values:</p>
+         * <p>Aggregates SQL patterns by a specified dimension. Valid values:</p>
          * <ul>
-         * <li><code>user</code>: aggregates the SQL patterns by user.</li>
-         * <li><code>accessip</code>: aggregates the SQL patterns by client IP address.</li>
+         * <li><code>user</code>: aggregates by user.</li>
+         * <li><code>accessip</code>: aggregates by access IP address.</li>
          * </ul>
          * <blockquote>
-         * <p>If you do not specify this parameter, the SQL patterns are aggregated by <code>user</code>.</p>
+         * <p>If this parameter is not specified, SQL patterns are aggregated by <code>user</code> by default.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

@@ -563,7 +563,7 @@ public class DescribeExecutorDetectionResponseBody extends TeaModel {
              * <p>The property information about the operator.</p>
              * 
              * <strong>example:</strong>
-             * <p>GROUP BY field: uid</p>
+             * <p>Group By field: uid</p>
              */
             public Builder operatorInfo(String operatorInfo) {
                 this.operatorInfo = operatorInfo;
@@ -889,7 +889,7 @@ public class DescribeExecutorDetectionResponseBody extends TeaModel {
              * <p>The name of the detection item.</p>
              * 
              * <strong>example:</strong>
-             * <p>CPU increase detection</p>
+             * <p>CPU spike detection</p>
              */
             public Builder name(String name) {
                 this.name = name;

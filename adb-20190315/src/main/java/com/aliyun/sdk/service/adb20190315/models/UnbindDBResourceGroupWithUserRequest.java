@@ -160,7 +160,10 @@ public class UnbindDBResourceGroupWithUserRequest extends Request {
         } 
 
         /**
-         * ClientToken.
+         * <p>A client token that is used to ensure the idempotence of the request. The client generates this value to make sure that the value is unique among different requests. The token is case-sensitive and cannot exceed 64 ASCII characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123e4567-e89b-12d3-a456-t7241****</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -169,9 +172,9 @@ public class UnbindDBResourceGroupWithUserRequest extends Request {
         }
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</p>
+         * <p>The ID of the Data Warehouse Edition cluster.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.</p>
+         * <p>Call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all Data Warehouse Edition clusters in the destination region.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -198,7 +201,7 @@ public class UnbindDBResourceGroupWithUserRequest extends Request {
         }
 
         /**
-         * <p>The database account with which the resource group is associated.</p>
+         * <p>The database account to detach.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

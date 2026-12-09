@@ -160,9 +160,9 @@ public class CreateDBResourcePoolRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</p>
+         * <p>The ID of the Data Warehouse Edition cluster.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the cluster IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a specific region.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all Data Warehouse Edition clusters in the specified region.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -178,8 +178,8 @@ public class CreateDBResourcePoolRequest extends Request {
         /**
          * <p>The number of nodes. Default value: 0.</p>
          * <ul>
-         * <li>Each node provides 16 cores and 64 GB memory.</li>
-         * <li>The total amount of resources provided by the nodes (number of nodes × 16 cores, number of nodes × 64 GB memory) cannot exceed the total amount of resources in the cluster. Set this parameter to a proper value.</li>
+         * <li>Each node provides 16 cores and 64 GB of memory.</li>
+         * <li>The total resources of the nodes (number of nodes × 16 cores and 64 GB of memory) cannot exceed the total resources of the cluster.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -213,8 +213,8 @@ public class CreateDBResourcePoolRequest extends Request {
          * <p>The name of the resource group.</p>
          * <ul>
          * <li>The name can be up to 255 characters in length.</li>
-         * <li>The name must start with a letter or a digit.</li>
-         * <li>The name can contain letters, digits, hyphens (<em>), and underscores (</em>).</li>
+         * <li>It must start with a digit, an uppercase letter, or a lowercase letter.</li>
+         * <li>It can contain digits, uppercase letters, lowercase letters, hyphens (-), and underscores (_).</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -228,16 +228,14 @@ public class CreateDBResourcePoolRequest extends Request {
         }
 
         /**
-         * <p>The mode in which to execute SQL statements.</p>
+         * <p>The execution mode of SQL queries. Valid values:</p>
          * <ul>
-         * <li><p><strong>batch</strong></p>
-         * </li>
-         * <li><p><strong>interactive</strong></p>
-         * </li>
-         * </ul>
-         * <blockquote>
+         * <li><strong>batch</strong>: batch mode.</li>
+         * <li><strong>interactive</strong> (default): interactive execution mode.<blockquote>
          * <p>For more information, see <a href="https://help.aliyun.com/document_detail/189502.html">Query execution modes</a>.</p>
          * </blockquote>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>interactive</p>

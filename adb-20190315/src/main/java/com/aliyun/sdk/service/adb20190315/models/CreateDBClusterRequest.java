@@ -526,10 +526,10 @@ public class CreateDBClusterRequest extends Request {
         } 
 
         /**
-         * <p>A reserved parameter.</p>
+         * <p>The reserved parameter. This parameter is not applicable.</p>
          * 
          * <strong>example:</strong>
-         * <p>N/A</p>
+         * <p>None</p>
          */
         public Builder backupSetID(String backupSetID) {
             this.putQueryParameter("BackupSetID", backupSetID);
@@ -538,7 +538,7 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that it is unique among different requests. The value is case-sensitive and can contain a maximum of 64 ASCII characters in length.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token is case-sensitive and can be up to 64 ASCII characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>123e4567-e89b-12d3-a456-t7241****</p>
@@ -550,22 +550,20 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The computing resources of the cluster. You can use computing resources to compute data. The increase in the computing resources can accelerate data queries. The computing resources are available for Cluster Edition and Basic Edition.</p>
+         * <p>The compute resources that are used for data computing. Increasing compute resources can accelerate data queries. Compute resources are divided into Cluster Edition and Single-node Edition.</p>
          * <ul>
-         * <li>Computing resources for Cluster Edition include 16 cores and 64 GB memory, 24 cores and 96 GB memory, and 32 cores or more. Cluster Edition supports resource isolation, scheduled scaling, and tiered storage of hot and cold data.</li>
-         * <li>Computing resources for Basic Edition include 8 cores and 32 GB memory and 16 cores and 64 GB memory. Alibaba Cloud does not provide an SLA guarantee for Basic Edition, and 4 to 8 hours are required for a failover. We recommend that you do not use Basic Edition in production environments.</li>
+         * <li>Cluster Edition provides specifications such as 16 cores and 64 GB memory (Cluster Edition), 24 cores and 96 GB memory (Cluster Edition), and 32 cores or more. Cluster Edition supports resource pool isolation, time-based elastic scaling, and tiered storage for hot and cold data.</li>
+         * <li>Single-node Edition provides specifications such as 8 cores and 32 GB memory, and 16 cores and 64 GB memory (Single-node Edition). Single-node Edition does not provide SLA commitments and requires a long time for fault recovery (approximately 4 to 8 hours). Single-node Edition is not recommended for production environments.</li>
          * </ul>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>You can call the <a href="https://help.aliyun.com/document_detail/190632.html">DescribeAvailableResource</a> operation to query the available computing resources in a region.</p>
-         * </li>
-         * <li><p>This parameter must be specified when Mode is set to <strong>Flexible</strong>.</p>
-         * </li>
+         * <li>You can call the <a href="https://help.aliyun.com/document_detail/190632.html">DescribeAvailableResource</a> operation to query the available compute resources in a specified region.</li>
+         * <li>This parameter is required when Mode is set to <strong>Flexible</strong> (elastic mode).</li>
          * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>32Core128GB</p>
+         * <p>32Core128GBNEW</p>
          */
         public Builder computeResource(String computeResource) {
             this.putQueryParameter("ComputeResource", computeResource);
@@ -574,17 +572,19 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The edition of the cluster. Valid values:</p>
+         * <p>The edition. Valid values:</p>
          * <ul>
-         * <li><strong>Cluster</strong>: reserved mode for Cluster Edition</li>
+         * <li><strong>Cluster</strong>: Cluster Edition in reserved mode.</li>
          * </ul>
-         * <!---->
-         * 
+         * <p>&lt;props=&quot;china&quot;&gt;</p>
+         * <blockquote>
+         * <p>Cluster Edition in reserved mode is available only in regions in the Chinese mainland and the Singapore region. In the Singapore region, Cluster Edition in reserved mode can be purchased only on a pay-as-you-go basis.</p>
+         * </blockquote>
          * <ul>
-         * <li><strong>MixedStorage</strong>: elastic mode for Cluster Edition</li>
+         * <li><strong>MixedStorage</strong>: Cluster Edition in elastic mode (new version).</li>
          * </ul>
          * <blockquote>
-         * <p> If the DBClusterCategory parameter is set to Cluster, you must set the Mode parameter to Reserver. If the DBClusterCategory parameter is set to MixedStorage, you must set the Mode parameter to Flexible. Otherwise, the cluster fails to be created.</p>
+         * <p>If DBClusterCategory is set to Cluster, the Mode parameter must be set to Reserver. If DBClusterCategory is set to MixedStorage, the Mode parameter must be set to Flexible. Otherwise, the cluster fails to be created.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -598,13 +598,13 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The specification of the cluster. Valid values:</p>
+         * <p>The cluster specifications. Valid values:</p>
          * <ul>
          * <li><strong>C8</strong></li>
          * <li><strong>C32</strong></li>
          * </ul>
          * <blockquote>
-         * <p> This parameter is required if the Mode parameter is set to Reserver.</p>
+         * <p>This parameter is required when Mode is set to Reserver (reserved mode).</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -619,8 +619,8 @@ public class CreateDBClusterRequest extends Request {
         /**
          * <p>The description of the cluster.</p>
          * <ul>
-         * <li>The description cannot start with <code>http://</code> or <code>https</code>.</li>
-         * <li>The description must be 2 to 256 characters in length.</li>
+         * <li>It cannot start with <code>http://</code> or <code>https://</code>.</li>
+         * <li>It must be 2 to 256 characters in length.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -633,7 +633,7 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The network type of the cluster. Set the value to <strong>VPC</strong>.</p>
+         * <p>The network type. Valid value: <strong>VPC</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -646,7 +646,7 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The version of the cluster. Set the value to <strong>3.0</strong>.</p>
+         * <p>The version of the AnalyticDB for MySQL Data Warehouse Edition cluster. Valid value: <strong>3.0</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -659,9 +659,9 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The number of node groups. Valid values: 1 to 200 (integer).</p>
+         * <p>The number of node groups. Valid values: 1 to 200. The value must be an integer.</p>
          * <blockquote>
-         * <p> This parameter is required if the Mode parameter is set to Reserver.</p>
+         * <p>This parameter is required when Mode is set to Reserver (reserved mode).</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -674,15 +674,15 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The storage capacity of the cluster. Unit: GB.</p>
+         * <p>The storage space of a node. Unit: GB. Valid values:</p>
          * <ul>
-         * <li>Valid values when DBClusterClass is set to C8: 100 to 1000</li>
-         * <li>Valid values when DBClusterClass is set to C32: 100 to 8000</li>
+         * <li>If the cluster specifications are C8, valid values are 100 to 1000.</li>
+         * <li>If the cluster specifications are C32, valid values are 100 to 8000.</li>
          * </ul>
          * <blockquote>
          * <ul>
-         * <li>This parameter is required if the Mode parameter is set to Reserver.</li>
-         * <li>1000 The storage capacity less than 1,000 GB increases in 100 GB increments. The storage capacity greater than 1,000 GB increases in 1,000 GB increments.</li>
+         * <li>This parameter is required when Mode is set to Reserver (reserved mode).</li>
+         * <li>The step size is 100 GB for values less than or equal to 1000 GB, and 1000 GB for values greater than 1000 GB.</li>
          * </ul>
          * </blockquote>
          * 
@@ -696,10 +696,10 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>Indicates whether disk encryption is enabled. Valid values:</p>
+         * <p>Specifies whether to enable cloud disk encryption. Valid values:</p>
          * <ul>
-         * <li>true</li>
-         * <li>false</li>
+         * <li>true: yes.</li>
+         * <li>false: no.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -712,7 +712,7 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The number of elastic I/O units (EIUs). For more information, see <a href="https://help.aliyun.com/document_detail/189505.html">Elasticity of the storage layer</a>.</p>
+         * <p>The elastic I/O resource (EIU). For more information, see <a href="https://help.aliyun.com/document_detail/189505.html">EIU overview</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -726,8 +726,8 @@ public class CreateDBClusterRequest extends Request {
         /**
          * <p>Specifies whether to enable SSL encryption. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: enables SSL encryption.</li>
+         * <li><strong>false</strong>: disables SSL encryption.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -740,10 +740,10 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>A reserved parameter.</p>
+         * <p>The reserved parameter. This parameter is not applicable.</p>
          * 
          * <strong>example:</strong>
-         * <p>N/A</p>
+         * <p>None</p>
          */
         public Builder executorCount(String executorCount) {
             this.putQueryParameter("ExecutorCount", executorCount);
@@ -752,7 +752,7 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The Key Management Service (KMS) ID that is used for disk encryption. This parameter takes effect only when DiskEncryption is set to true.</p>
+         * <p>The KMS ID that is used for cloud disk encryption. This parameter takes effect only when DiskEncryption is set to true.</p>
          * 
          * <strong>example:</strong>
          * <p>xxxxxxxx-xxxx-xxxx-xxxx-xxxx</p>
@@ -764,10 +764,10 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The mode of the cluster. Valid values:</p>
+         * <p>The mode. Valid values:</p>
          * <ul>
-         * <li><strong>Reserver</strong>: the reserved mode.</li>
-         * <li><strong>Flexible</strong>: the elastic mode.</li>
+         * <li><strong>Reserver</strong>: reserved mode.</li>
+         * <li><strong>Flexible</strong>: elastic mode.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -798,10 +798,10 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The billing method of the cluster. Valid values:</p>
+         * <p>The billing method. Valid values:</p>
          * <ul>
-         * <li><strong>Postpaid</strong>: pay-as-you-go</li>
-         * <li><strong>Prepaid</strong>: subscription</li>
+         * <li><strong>Postpaid</strong>: pay-as-you-go.</li>
+         * <li><strong>Prepaid</strong>: subscription.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -815,13 +815,13 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The subscription type of the subscription cluster. Valid values:</p>
+         * <p>The subscription period of the subscription cluster. Valid values:</p>
          * <ul>
-         * <li><strong>Year</strong>: subscription on a yearly basis</li>
-         * <li><strong>Month</strong>: subscription on a monthly basis</li>
+         * <li><strong>Year</strong>: yearly subscription.</li>
+         * <li><strong>Month</strong>: monthly subscription.</li>
          * </ul>
          * <blockquote>
-         * <p> This parameter is required if the PayType parameter is set to Prepaid.</p>
+         * <p>This parameter is required when PayType is set to Prepaid (subscription).</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -834,9 +834,9 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster.</p>
+         * <p>The region ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the region ID.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -850,7 +850,7 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group to which the cluster belongs.</p>
+         * <p>The resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-4690g37929****</p>
@@ -880,10 +880,10 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>A reserved parameter.</p>
+         * <p>The reserved parameter. This parameter is not applicable.</p>
          * 
          * <strong>example:</strong>
-         * <p>N/A</p>
+         * <p>None</p>
          */
         public Builder restoreTime(String restoreTime) {
             this.putQueryParameter("RestoreTime", restoreTime);
@@ -892,10 +892,10 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>A reserved parameter.</p>
+         * <p>The reserved parameter. This parameter is not applicable.</p>
          * 
          * <strong>example:</strong>
-         * <p>N/A</p>
+         * <p>None</p>
          */
         public Builder restoreType(String restoreType) {
             this.putQueryParameter("RestoreType", restoreType);
@@ -904,10 +904,10 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>A reserved parameter.</p>
+         * <p>The reserved parameter. This parameter is not applicable.</p>
          * 
          * <strong>example:</strong>
-         * <p>N/A</p>
+         * <p>None</p>
          */
         public Builder sourceDBInstanceName(String sourceDBInstanceName) {
             this.putQueryParameter("SourceDBInstanceName", sourceDBInstanceName);
@@ -916,10 +916,10 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>A reserved parameter.</p>
+         * <p>The reserved parameter. This parameter is not applicable.</p>
          * 
          * <strong>example:</strong>
-         * <p>N/A</p>
+         * <p>None</p>
          */
         public Builder storageResource(String storageResource) {
             this.putQueryParameter("StorageResource", storageResource);
@@ -928,10 +928,10 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>A reserved parameter.</p>
+         * <p>The reserved parameter. This parameter is not applicable.</p>
          * 
          * <strong>example:</strong>
-         * <p>N/A</p>
+         * <p>None</p>
          */
         public Builder storageType(String storageType) {
             this.putQueryParameter("StorageType", storageType);
@@ -940,7 +940,7 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The tags to add to the cluster.</p>
+         * <p>The list of tags.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
@@ -949,15 +949,15 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The subscription period of the subscription cluster.</p>
+         * <p>The subscription duration of the subscription cluster. Valid values:</p>
          * <ul>
-         * <li>Valid values when Period is set to Year: 1, 2, and 3 (integer)</li>
-         * <li>Valid values when Period is set to Month: 1 to 9 (integer)</li>
+         * <li>If Period is set to Year, valid values are 1, 2, 3, and 5. The value must be an integer.</li>
+         * <li>If Period is set to Month, valid values are 1 to 11. The value must be an integer.</li>
          * </ul>
          * <blockquote>
          * <ul>
-         * <li>This parameter is required if the PayType parameter is set to Prepaid.</li>
-         * <li>Longer subscription periods offer more savings. Purchasing a cluster for one year is more cost-effective than purchasing the cluster for 10 or 11 months.</li>
+         * <li>This parameter is required when PayType is set to Prepaid (subscription).</li>
+         * <li>A longer subscription duration provides a larger discount. The actual price of a one-year subscription is more cost-effective than that of a 10-month or 11-month subscription.</li>
          * </ul>
          * </blockquote>
          * 
@@ -971,7 +971,7 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The virtual private cloud (VPC) ID of the cluster.</p>
+         * <p>The VPC ID.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-bp1at5ze0t5u3xtqn****</p>
@@ -983,7 +983,7 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The vSwitch ID of the cluster.</p>
+         * <p>The vSwitch ID.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-bp1aadw9k19x6cis9****</p>
@@ -995,9 +995,9 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The zone ID of the cluster.</p>
+         * <p>The zone ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent zone list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the zone ID.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1069,9 +1069,9 @@ public class CreateDBClusterRequest extends Request {
             } 
 
             /**
-             * <p>The key of tag N to add to the cluster. You can use tags to filter clusters. Valid values of N: 1 to 20. The values that you specify for N must be unique and consecutive integers that start from 1. Each value of <code>Tag.N.Key</code> is paired with a value of <code>Tag.N.Value</code>.</p>
+             * <p>The tag key. You can filter the cluster list by tag. You can specify up to 20 tag key-value pairs. The number n in each tag key-value pair must be different and must be a consecutive integer starting from 1. The value of <code>Tag.N.Key</code> corresponds to <code>Tag.N.Value</code>.</p>
              * <blockquote>
-             * <p> The tag key can be up to 64 characters in length and cannot start with <code>aliyun</code>, <code>acs:</code>, <code>http://</code>, or <code>https://</code>.</p>
+             * <p>The tag key can be up to 64 characters in length and cannot start with <code>aliyun</code>, <code>acs:</code>, <code>http://</code>, or <code>https://</code>.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1083,9 +1083,9 @@ public class CreateDBClusterRequest extends Request {
             }
 
             /**
-             * <p>The value of tag N to add to the cluster. You can use tags to filter clusters. Valid values of N: 1 to 20. The values that you specify for N must be unique and consecutive integers that start from 1. Each value of <code>Tag.N.Key</code> is paired with a value of <code>Tag.N.Value</code>.</p>
+             * <p>The tag value. You can filter the cluster list by tag. You can specify up to 20 tag key-value pairs. The number n in each tag key-value pair must be different and must be a consecutive integer starting from 1. The value of <code>Tag.N.Key</code> corresponds to <code>Tag.N.Value</code>.</p>
              * <blockquote>
-             * <p> The tag value can be up to 64 characters in length and cannot start with <code>aliyun</code>, <code>acs:</code>, <code>http://</code>, or <code>https://</code>.</p>
+             * <p>The tag value can be up to 64 characters in length and cannot start with <code>aliyun</code>, <code>acs:</code>, <code>http://</code>, or <code>https://</code>.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>

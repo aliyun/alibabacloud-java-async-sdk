@@ -67,7 +67,7 @@ public class DescribeElasticDailyPlanResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Details of the current-day scaling plans.</p>
+         * <p>A list of daily scaling plans.</p>
          */
         public Builder elasticDailyPlanList(java.util.List<ElasticDailyPlanList> elasticDailyPlanList) {
             this.elasticDailyPlanList = elasticDailyPlanList;
@@ -75,7 +75,7 @@ public class DescribeElasticDailyPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1AD222E9-E606-4A42-BF6D-8A4442913CEF</p>
@@ -261,7 +261,7 @@ public class DescribeElasticDailyPlanResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The start date of the current-day scaling plan. The date is in the yyyy-MM-dd format.</p>
+             * <p>The start date of the daily scaling plan. The date is in the yyyy-MM-dd format.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-12-02</p>
@@ -272,10 +272,12 @@ public class DescribeElasticDailyPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of nodes involved in the scaling plan.</p>
+             * <p>The number of nodes for the scaling plan.</p>
              * <ul>
-             * <li>If ElasticPlanType is set to <strong>worker</strong>, a value of 0 or null is returned.</li>
-             * <li>If ElasticPlanType is set to <strong>executorcombineworker</strong> or <strong>executor</strong>, a value greater than 0 is returned.</li>
+             * <li><p>If ElasticPlanType is set to <strong>worker</strong>, this parameter is not returned or the returned value is 0.</p>
+             * </li>
+             * <li><p>If ElasticPlanType is set to <strong>executorcombineworker</strong> or <strong>executor</strong>, a value greater than 0 is returned.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -287,11 +289,14 @@ public class DescribeElasticDailyPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the scaling plan. Default value: executorcombineworker. Valid values:</p>
+             * <p>The resource type for the scaling plan. Valid values:</p>
              * <ul>
-             * <li><strong>worker</strong>: scales only elastic I/O resources.</li>
-             * <li><strong>executor</strong>: scales only computing resources.</li>
-             * <li><strong>executorcombineworker</strong>: scales both elastic I/O resources and computing resources by proportion.</li>
+             * <li><p><strong>worker</strong>: scales only elastic I/O resources.</p>
+             * </li>
+             * <li><p><strong>executor</strong>: scales only computing resources.</p>
+             * </li>
+             * <li><p><strong>executorcombineworker</strong> (default): scales both computing resources and elastic I/O resources based on the default ratio.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -303,15 +308,22 @@ public class DescribeElasticDailyPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource specifications that can be scaled up by the scaling plan. Default value: 8 Core 64 GB. Valid values:</p>
+             * <p>The resource specifications that are supported for scaling. Valid values:</p>
              * <ul>
-             * <li>8 Core 64 GB</li>
-             * <li>16 Core 64 GB</li>
-             * <li>32 Core 64 GB</li>
-             * <li>64 Core 128 GB</li>
-             * <li>12 Core 96 GB</li>
-             * <li>24 Core 96 GB</li>
-             * <li>52 Core 86 GB</li>
+             * <li><p>8 Core 64 GB (default)</p>
+             * </li>
+             * <li><p>16 Core 64 GB</p>
+             * </li>
+             * <li><p>32 Core 64 GB</p>
+             * </li>
+             * <li><p>64 Core 128 GB</p>
+             * </li>
+             * <li><p>12 Core 96 GB</p>
+             * </li>
+             * <li><p>24 Core 96 GB</p>
+             * </li>
+             * <li><p>52 Core 86 GB</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -323,7 +335,7 @@ public class DescribeElasticDailyPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The actual restoration time. The time is in the yyyy-MM-dd hh:mm:ss format. The time is displayed in UTC.</p>
+             * <p>The actual time when the scaled-out resources were reverted. The time is in the yyyy-MM-dd hh:mm:ss format and is displayed in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-12-02 16:00:00</p>
@@ -334,7 +346,7 @@ public class DescribeElasticDailyPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scheduled restoration time. The time is in the yyyy-MM-dd hh:mm:ss format. The time is displayed in UTC.</p>
+             * <p>The scheduled time to revert the scaled-out resources. The time is in the yyyy-MM-dd hh:mm:ss format and is displayed in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-12-02 16:00:00</p>
@@ -356,7 +368,7 @@ public class DescribeElasticDailyPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scheduled scale-up time. The time is in the yyyy-MM-dd hh:mm:ss format. The time is displayed in UTC.</p>
+             * <p>The scheduled scale-out time. The time is in the yyyy-MM-dd hh:mm:ss format and is displayed in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-12-02 15:00:00</p>
@@ -378,7 +390,7 @@ public class DescribeElasticDailyPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The actual scale-up time. The time is in the yyyy-MM-dd hh:mm:ss format. The time is displayed in UTC.</p>
+             * <p>The actual scale-out time. The time is in the yyyy-MM-dd hh:mm:ss format and is displayed in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-12-02 16:00:00</p>
@@ -389,12 +401,16 @@ public class DescribeElasticDailyPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution state of the current-day scaling plan. Multiple values are separated by commas (,). Valid values:</p>
+             * <p>The execution status of the daily scaling plan. Valid values:</p>
              * <ul>
-             * <li><strong>1</strong>: The scaling plan is not executed.</li>
-             * <li><strong>2</strong>: The scaling plan is being executed.</li>
-             * <li><strong>3</strong>: The scaling plan is executed.</li>
-             * <li><strong>4</strong>: The scaling plan fails to be executed.</li>
+             * <li><p><strong>1</strong>: Not executed.</p>
+             * </li>
+             * <li><p><strong>2</strong>: Executing.</p>
+             * </li>
+             * <li><p><strong>3</strong>: Succeeded.</p>
+             * </li>
+             * <li><p><strong>4</strong>: Failed.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>

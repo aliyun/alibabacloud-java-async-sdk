@@ -67,7 +67,7 @@ public class ModifyAuditLogConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1AD222E9-E606-4A42-BF6D-8A4442913CEF</p>
@@ -78,10 +78,12 @@ public class ModifyAuditLogConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the status of SQL audit is updated. Valid values:</p>
+         * <p>Indicates whether the status of the SQL audit feature is updated. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The status of SQL audit is updated.</li>
-         * <li><strong>false</strong>: The status of SQL audit is not updated.</li>
+         * <li><p><strong>true</strong>: The status is updated.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The status failed to be updated.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

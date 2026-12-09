@@ -80,7 +80,7 @@ public class DescribeTableDetailResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The average number of rows in partitions.</p>
+         * <p>The average number of rows per shard.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -91,7 +91,7 @@ public class DescribeTableDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried shard.</p>
+         * <p>The list of shards.</p>
          */
         public Builder items(Items items) {
             this.items = items;
@@ -168,7 +168,7 @@ public class DescribeTableDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The partition ID. Only the numeric part of the partition name is returned.</p>
+             * <p>The shard ID. Only the numeric part of the shard name is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -179,7 +179,7 @@ public class DescribeTableDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of rows in the partition.</p>
+             * <p>The table size, measured in the number of rows.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -236,7 +236,7 @@ public class DescribeTableDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The queried shards.</p>
+             * <p>The list of shards.</p>
              */
             public Builder shard(java.util.List<Shard> shard) {
                 this.shard = shard;

@@ -177,7 +177,7 @@ public class CreateServiceLinkedRoleRequest extends Request {
         }
 
         /**
-         * <p>The name of the service.</p>
+         * <p>The service name.</p>
          * 
          * <strong>example:</strong>
          * <p>ads.aliyuncs.com</p>

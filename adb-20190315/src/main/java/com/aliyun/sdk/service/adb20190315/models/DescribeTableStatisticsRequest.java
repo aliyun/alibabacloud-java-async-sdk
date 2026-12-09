@@ -204,12 +204,12 @@ public class DescribeTableStatisticsRequest extends Request {
         /**
          * <p>The cluster ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query a list of cluster IDs.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the cluster ID.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>am-****************</p>
+         * <p>am-bp183qgrwywa6****</p>
          */
         public Builder DBClusterId(String DBClusterId) {
             this.putQueryParameter("DBClusterId", DBClusterId);
@@ -218,7 +218,7 @@ public class DescribeTableStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The keyword that is used to query information by table name.</p>
+         * <p>The search keyword. Fuzzy match by table name is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>you_table_name</p>
@@ -230,12 +230,10 @@ public class DescribeTableStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The order in which to sort the queried information. Specify this parameter as an ordered JSON array that consists of the <code>Field</code> and <code>Type</code> fields. Example: <code>[{ &quot;Field&quot;:&quot;TableName&quot;, &quot;Type&quot;:&quot;Asc&quot; }]</code>.</p>
+         * <p>The sorting rule based on specified fields. The value is in JSON format and is an ordered JSON array. Composite sorting is performed in the sequence of the input array. The value contains the Field and Type fields. Example: <code>[{&quot;Field&quot;:&quot;TableName&quot;, &quot;Type&quot;:&quot;Asc&quot;}]</code>. Details:</p>
          * <ul>
-         * <li><p><code>Field</code> specifies the field that is used to sort the queried information. The following fields are supported: <code>TableName</code>, ColdDataSize, DataSize, PrimaryKeyIndexSize, RowCount, IndexSize, SchemaName, and PartitionCount.</p>
-         * </li>
-         * <li><p><code>Type</code> specifies the sorting order. Valid values (case-insensitive):</p>
-         * <ul>
+         * <li>Field: the name of the field to sort by. Valid values: TableName, ColdDataSize, DataSize, PrimaryKeyIndexSize, RowCount, IndexSize, SchemaName, and PartitionCount.</li>
+         * <li>Type: the sorting order. Valid values (case-insensitive):<ul>
          * <li><strong>Desc</strong>: descending order.</li>
          * <li><strong>Asc</strong>: ascending order.</li>
          * </ul>
@@ -270,7 +268,7 @@ public class DescribeTableStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page 1. Default value: <strong>1</strong>.</p>
+         * <p>The page number. The value must be a positive integer greater than 0. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -299,9 +297,9 @@ public class DescribeTableStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster.</p>
+         * <p>The region ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the region ID.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -332,7 +330,10 @@ public class DescribeTableStatisticsRequest extends Request {
         }
 
         /**
-         * SchemaName.
+         * <p>The database name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cust_pay_instruction</p>
          */
         public Builder schemaName(String schemaName) {
             this.putQueryParameter("SchemaName", schemaName);

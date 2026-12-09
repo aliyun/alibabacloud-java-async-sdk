@@ -144,9 +144,9 @@ public class UpgradeKernelVersionRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</p>
+         * <p>The ID of the Data Warehouse Edition cluster.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/612241.html">DescribeDBClusters</a> operation to query the cluster IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/612241.html">DescribeDBClusters</a> operation to query the IDs of all Data Warehouse Edition clusters in the specified region.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -160,9 +160,9 @@ public class UpgradeKernelVersionRequest extends Request {
         }
 
         /**
-         * <p>The minor version to which you want to update.</p>
+         * <p>The target Milvus version.</p>
          * <blockquote>
-         * <p> You can call the <strong>DescribeKernelVersion</strong> operation to query the supported minor versions.</p>
+         * <p>You can call the <strong>DescribeKernelVersion</strong> operation to query the Milvus versions supported by the cluster.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -211,13 +211,13 @@ public class UpgradeKernelVersionRequest extends Request {
         }
 
         /**
-         * <p>The time when to perform the update. Valid values:</p>
+         * <p>The execution time. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong> (default): immediately performs the update.</li>
-         * <li><strong>1</strong>: performs the update during the maintenance window.</li>
+         * <li><strong>0</strong>: Immediately. This is the default value.</li>
+         * <li><strong>1</strong>: Within the maintenance window.</li>
          * </ul>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/612236.html">ModifyDBClusterMaintainTime</a> operation to modify the maintenance window of an AnalyticDB for MySQL cluster.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/612236.html">ModifyDBClusterMaintainTime</a> operation to modify the maintenance window of the cluster.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

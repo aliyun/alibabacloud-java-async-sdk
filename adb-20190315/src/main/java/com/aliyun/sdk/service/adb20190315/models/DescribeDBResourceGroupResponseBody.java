@@ -91,7 +91,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried resource group.</p>
+         * <p>The list of resource group information.</p>
          */
         public Builder groupsInfo(java.util.List<GroupsInfo> groupsInfo) {
             this.groupsInfo = groupsInfo;
@@ -402,10 +402,10 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The working mode of the resource group. Valid values:</p>
+             * <p>The resource group mode. Valid values:</p>
              * <ul>
-             * <li><strong>Disable</strong> (default)</li>
-             * <li><strong>AutoScale</strong></li>
+             * <li><strong>Disable</strong> (default): standard mode</li>
+             * <li><strong>AutoScale</strong>: auto scaling mode</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -417,7 +417,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource specifications of a single compute cluster. Unit: ACU.</p>
+             * <p>The resource specifications of a single cluster, in ACUs.</p>
              * 
              * <strong>example:</strong>
              * <p>16ACU</p>
@@ -430,7 +430,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             /**
              * <p>The endpoint of the resource group.</p>
              * <blockquote>
-             * <p> This parameter is returned only when the value of Engine is SparkWarehouse.</p>
+             * <p>This parameter is returned only when Engine is set to SparkWarehouse.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -442,7 +442,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the resource group was created.</p>
+             * <p>The creation time.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-10-09 16:57:35.241</p>
@@ -453,7 +453,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum amount of elastic computing resources. Unit: ACU.</p>
+             * <p>The minimum elastic computing resources, in ACUs.</p>
              * 
              * <strong>example:</strong>
              * <p>16ACU</p>
@@ -464,10 +464,10 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The engine of the resource group. Valid values:</p>
+             * <p>The resource group engine. Valid values:</p>
              * <ul>
-             * <li><strong>AnalyticDB</strong> (default)</li>
-             * <li><strong>SparkWarehouse</strong></li>
+             * <li><strong>AnalyticDB</strong> (default): AnalyticDB for MySQL engine</li>
+             * <li><strong>SparkWarehouse</strong>: SparkWarehouse engine</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -479,7 +479,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Spark application configuration parameters that can be applied to all Spark jobs executed in the resource group. If you want to configure parameters for a specific Spark job, you can specify values for the parameters in the code editor when you submit the job.</p>
+             * <p>The configuration parameters for Spark applications, which apply to all Spark jobs executed in this resource group. To configure parameters for a specific Spark job, you can set them in the code when submitting the job.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;spark.adb.version&quot;:&quot;3.5&quot;}</p>
@@ -501,11 +501,11 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The query execution mode. Valid values:</p>
+             * <p>The query type. Valid values:</p>
              * <ul>
-             * <li><strong>interactive</strong> (default)</li>
-             * <li><strong>batch</strong></li>
-             * <li><strong>job</strong></li>
+             * <li><strong>interactive</strong> (default): interactive query mode</li>
+             * <li><strong>batch</strong>: batch query mode</li>
+             * <li><strong>Job</strong>: offline query mode</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -517,7 +517,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database accounts that are associated with the resource group.</p>
+             * <p>The list of database accounts bound to the resource group.</p>
              */
             public Builder groupUserList(java.util.List<String> groupUserList) {
                 this.groupUserList = groupUserList;
@@ -525,7 +525,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database accounts that are associated with the resource group. Multiple database accounts are separated by commas (,).</p>
+             * <p>The list of database accounts bound to the resource group. Multiple accounts are separated by commas (,).</p>
              * 
              * <strong>example:</strong>
              * <p>testb,testc</p>
@@ -536,7 +536,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of compute clusters that are allowed in the resource group. Maximum value: 10.</p>
+             * <p>The maximum number of clusters that can run in the resource group. The maximum value is 10.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -547,10 +547,10 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum amount of reserved computing resources, which refers to the amount of resources that are not allocated in the cluster. Unit: ACU.</p>
+             * <p>The maximum reserved computing resources, in ACUs.</p>
              * <ul>
-             * <li>If the value of GroupType is <strong>interactive</strong>, the amount of reserved computing resources that are not allocated in the cluster is returned in increments of 16ACU.</li>
-             * <li>If the value of GroupType is <strong>job</strong>, the amount of reserved computing resources that are not allocated in the cluster is returned in increments of 8ACU.</li>
+             * <li>When GroupType is set to <strong>Interactive</strong>, the maximum reserved computing resources is the currently unallocated resources of the cluster, and the step size is 16 ACUs.</li>
+             * <li>When GroupType is set to <strong>Job</strong>, the maximum reserved computing resources is the currently unallocated resources of the cluster, and the step size is 8 ACUs.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -562,7 +562,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum number of compute clusters that are required in the resource group. Minimum value: 1.</p>
+             * <p>The minimum number of clusters that must run in the resource group. The minimum value is 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -573,10 +573,10 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum amount of reserved computing resources. Unit: AnalyticDB compute unit (ACU).</p>
+             * <p>The minimum reserved computing resources, in ACUs.</p>
              * <ul>
-             * <li>If the value of GroupType is <strong>interactive</strong>, 16ACU is returned.</li>
-             * <li>If the value of GroupType is <strong>job</strong>, 0ACU is returned.</li>
+             * <li>When GroupType is set to <strong>Interactive</strong>, the minimum reserved computing resources is 16 ACUs.</li>
+             * <li>When GroupType is set to <strong>Job</strong>, the minimum reserved computing resources is 0 ACUs.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -588,7 +588,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of nodes. Each node provides 16 cores and 64 GB memory.</p>
+             * <p>The number of nodes. Each node provides 16 cores and 64 GB of resources.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -601,7 +601,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             /**
              * <p>The port number of the resource group.</p>
              * <blockquote>
-             * <p> This parameter is returned only when the value of Engine is SparkWarehouse.</p>
+             * <p>This parameter is returned only when Engine is set to SparkWarehouse.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -613,7 +613,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of compute clusters running in the resource group.</p>
+             * <p>The number of running clusters in the resource group.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -626,11 +626,11 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             /**
              * <p>The status of the resource group. Valid values:</p>
              * <ul>
-             * <li><strong>Pending</strong></li>
-             * <li><strong>Running</strong></li>
-             * <li><strong>Scaling</strong></li>
-             * <li><strong>Deleting</strong></li>
-             * <li><strong>Deleted</strong></li>
+             * <li><strong>Pending</strong>: creating</li>
+             * <li><strong>Running</strong>: running</li>
+             * <li><strong>Scaling</strong>: scaling</li>
+             * <li><strong>Deleting</strong>: deleting</li>
+             * <li><strong>Deleted</strong>: deleted</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -642,7 +642,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the resource group was updated.</p>
+             * <p>The update time.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-11-09 16:57:35.241</p>

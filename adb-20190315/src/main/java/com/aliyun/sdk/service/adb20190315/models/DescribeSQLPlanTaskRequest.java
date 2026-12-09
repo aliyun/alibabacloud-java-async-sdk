@@ -146,7 +146,7 @@ public class DescribeSQLPlanTaskRequest extends Request {
         } 
 
         /**
-         * <p>The cluster ID.</p>
+         * <p>The instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -177,7 +177,7 @@ public class DescribeSQLPlanTaskRequest extends Request {
         }
 
         /**
-         * <p>The task ID.</p>
+         * <p>The ID of the query task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -208,7 +208,7 @@ public class DescribeSQLPlanTaskRequest extends Request {
         }
 
         /**
-         * <p>The stage of the task.</p>
+         * <p>The stage to which the task belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

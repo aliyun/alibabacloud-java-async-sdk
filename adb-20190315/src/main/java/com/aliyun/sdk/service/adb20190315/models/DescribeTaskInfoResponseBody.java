@@ -78,7 +78,7 @@ public class DescribeTaskInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried task.</p>
+         * <p>The task information.</p>
          */
         public Builder taskInfo(TaskInfo taskInfo) {
             this.taskInfo = taskInfo;
@@ -183,7 +183,7 @@ public class DescribeTaskInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The start time of the task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
+             * <p>The start time. Format: yyyy-MM-ddTHH:mm:ssZ.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-01-07T07:39:56Z</p>
@@ -194,7 +194,7 @@ public class DescribeTaskInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
+             * <p>The end time. Format: yyyy-MM-ddTHH:mm:ssZ.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-01-07T08:08:50Z</p>
@@ -205,7 +205,7 @@ public class DescribeTaskInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The progress of the task. Unit: %.</p>
+             * <p>The progress. Unit: percentage (%).</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -218,15 +218,15 @@ public class DescribeTaskInfoResponseBody extends TeaModel {
             /**
              * <p>The status. Valid values:</p>
              * <ul>
-             * <li>Waiting</li>
-             * <li>Running</li>
-             * <li>Finished</li>
-             * <li>Failed</li>
-             * <li>Closed</li>
-             * <li>Cancel</li>
-             * <li>Retry</li>
-             * <li>Pause</li>
-             * <li>Stop</li>
+             * <li>Waiting: waiting</li>
+             * <li>Running: running</li>
+             * <li>Finished: finished</li>
+             * <li>Failed: failed</li>
+             * <li>Closed: closed</li>
+             * <li>Cancel: canceled</li>
+             * <li>Retry: retry</li>
+             * <li>Pause: paused</li>
+             * <li>Stop: interrupted</li>
              * </ul>
              * 
              * <strong>example:</strong>

@@ -1,3 +1,6 @@
+2026-12-09 Version: 5.0.14
+- Generated java-async 2019-03-15 for adb.
+
 2026-08-14 Version: 5.0.13
 - Generated java-async 2019-03-15 for adb.
 

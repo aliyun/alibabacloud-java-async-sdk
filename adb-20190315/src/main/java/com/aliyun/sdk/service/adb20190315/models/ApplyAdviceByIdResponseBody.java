@@ -67,10 +67,10 @@ public class ApplyAdviceByIdResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The message returned for the operation. Valid values:</p>
+         * <p>The execution result of applying the suggestion. Value description:</p>
          * <ul>
-         * <li><strong>SUCCESS</strong> is returned if the operation is successful.</li>
-         * <li>An error message is returned if the operation fails.</li>
+         * <li>If the request is normal, <strong>SUCCESS</strong> is returned. </li>
+         * <li>If the request is abnormal, the specific error message is returned.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -82,7 +82,7 @@ public class ApplyAdviceByIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>5DC10091-348D-12B1-906D-AB49D658012E</p>

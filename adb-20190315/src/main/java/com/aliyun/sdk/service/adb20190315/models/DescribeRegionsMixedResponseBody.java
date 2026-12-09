@@ -67,7 +67,7 @@ public class DescribeRegionsMixedResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The queried regions.</p>
+         * Regions.
          */
         public Builder regions(Regions regions) {
             this.regions = regions;
@@ -144,10 +144,7 @@ public class DescribeRegionsMixedResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The region ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>cn-hangzhou</p>
+             * RegionId.
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
@@ -155,15 +152,7 @@ public class DescribeRegionsMixedResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version of the cluster.</p>
-             * <p>Valid values:</p>
-             * <ul>
-             * <li>2.0</li>
-             * <li>3.0</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>3.0</p>
+             * Version.
              */
             public Builder version(String version) {
                 this.version = version;

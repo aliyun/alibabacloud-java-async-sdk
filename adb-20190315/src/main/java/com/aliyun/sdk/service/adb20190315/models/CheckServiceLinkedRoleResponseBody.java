@@ -67,7 +67,7 @@ public class CheckServiceLinkedRoleResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether an SLR is created.</p>
+         * <p>Indicates whether the service-linked role exists.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

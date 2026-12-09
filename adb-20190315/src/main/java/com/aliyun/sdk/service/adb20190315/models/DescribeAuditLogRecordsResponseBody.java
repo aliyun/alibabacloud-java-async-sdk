@@ -130,7 +130,7 @@ public class DescribeAuditLogRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried SQL audit logs.</p>
+         * <p>The details of the SQL audit logs.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -138,7 +138,7 @@ public class DescribeAuditLogRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the returned page.</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -149,7 +149,7 @@ public class DescribeAuditLogRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries returned per page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -171,7 +171,7 @@ public class DescribeAuditLogRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -357,7 +357,7 @@ public class DescribeAuditLogRecordsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>This parameter is unavailable.</p>
+             * <p>This parameter is invalid.</p>
              * 
              * <strong>example:</strong>
              * <p>None</p>
@@ -368,7 +368,7 @@ public class DescribeAuditLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the database on which the SQL statement was executed.</p>
+             * <p>The name of the database where the target SQL statement is executed.</p>
              * 
              * <strong>example:</strong>
              * <p>adb_test</p>
@@ -379,7 +379,7 @@ public class DescribeAuditLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the execution of the SQL statement. The time is displayed in the ISO 8601 standard in the yyyy-MM-dd HH:mm:ss format. The time must be in UTC.</p>
+             * <p>The start time of the target SQL statement execution. The time is in the local time zone and follows the yyyy-MM-dd HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-01-23 16:05:08</p>
@@ -390,7 +390,10 @@ public class DescribeAuditLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * ExecuteTimestamp.
+             * <p>The start time of the target SQL statement execution. The value is a millisecond timestamp.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1774600396584</p>
              */
             public Builder executeTimestamp(Long executeTimestamp) {
                 this.executeTimestamp = executeTimestamp;
@@ -398,7 +401,7 @@ public class DescribeAuditLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP address and port number of the client that is used to execute the SQL statement.</p>
+             * <p>The IP address and port number of the client that executed the target SQL statement.</p>
              * 
              * <strong>example:</strong>
              * <p>100.104.XX.XX:43908</p>
@@ -420,7 +423,7 @@ public class DescribeAuditLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Details of the SQL statement.</p>
+             * <p>The details of the SQL statement.</p>
              * 
              * <strong>example:</strong>
              * <p>SELECT * FROM tb_courses</p>
@@ -431,7 +434,7 @@ public class DescribeAuditLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the SQL statement.</p>
+             * <p>The type of the target SQL statement.</p>
              * 
              * <strong>example:</strong>
              * <p>SELECT</p>
@@ -442,10 +445,10 @@ public class DescribeAuditLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the SQL statement was successfully executed. Valid values:</p>
+             * <p>Indicates whether the target SQL statement was executed successfully. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
+             * <li><strong>true</strong>: The execution was successful.</li>
+             * <li><strong>false</strong>: The execution failed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -457,7 +460,7 @@ public class DescribeAuditLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of time that is consumed to execute the SQL statement. Unit: milliseconds.</p>
+             * <p>The execution duration of the target SQL statement. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>216</p>
@@ -468,7 +471,7 @@ public class DescribeAuditLogRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the user who executed the SQL statement.</p>
+             * <p>The username of the user who executed the target SQL statement.</p>
              * 
              * <strong>example:</strong>
              * <p>test_user</p>

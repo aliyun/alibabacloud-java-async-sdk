@@ -144,10 +144,7 @@ public class DescribeLogHubAttributeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The value of the log keyword.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>255311</p>
+             * FieldKey.
              */
             public Builder fieldKey(String fieldKey) {
                 this.fieldKey = fieldKey;
@@ -155,10 +152,7 @@ public class DescribeLogHubAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The log keyword.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>taskid</p>
+             * LogKey.
              */
             public Builder logKey(String logKey) {
                 this.logKey = logKey;
@@ -485,7 +479,7 @@ public class DescribeLogHubAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database type.</p>
+             * <p>The instance type.</p>
              * 
              * <strong>example:</strong>
              * <p>rds</p>
@@ -496,7 +490,7 @@ public class DescribeLogHubAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The synchronization latency, which is the latency between the latest update time of the synchronization job and the current system time. Unit: seconds.</p>
+             * <p>The synchronization latency, which is the delay between the latest update time of the synchronization task and the current system time. Unit: seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>361</p>
@@ -507,7 +501,7 @@ public class DescribeLogHubAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the log shipping job.</p>
+             * <p>The delivery name.</p>
              * 
              * <strong>example:</strong>
              * <p>loghub-web-login-new</p>
@@ -518,7 +512,7 @@ public class DescribeLogHubAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The log shipping time.</p>
+             * <p>The delivery time.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-12-06&quot;T&quot;10:15&quot;Z&quot;</p>
@@ -540,7 +534,7 @@ public class DescribeLogHubAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether dirty data is filtered.</p>
+             * <p>Specifies whether to filter out dirty data.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -551,7 +545,7 @@ public class DescribeLogHubAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The names of the Logstores.</p>
+             * LogHubStores.
              */
             public Builder logHubStores(LogHubStores logHubStores) {
                 this.logHubStores = logHubStores;
@@ -570,7 +564,7 @@ public class DescribeLogHubAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The returned message.</p>
+             * <p>The additional information about the call result.</p>
              * 
              * <strong>example:</strong>
              * <p>SUCCESS</p>
@@ -581,7 +575,7 @@ public class DescribeLogHubAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the Simple Log Service project.</p>
+             * <p>The name of the log project.</p>
              * 
              * <strong>example:</strong>
              * <p>test-adb</p>
@@ -625,7 +619,7 @@ public class DescribeLogHubAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the table.</p>
+             * <p>The name of the data table.</p>
              * 
              * <strong>example:</strong>
              * <p>test2</p>
@@ -636,7 +630,7 @@ public class DescribeLogHubAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the database account.</p>
+             * <p>The username.</p>
              * 
              * <strong>example:</strong>
              * <p>aaa</p>

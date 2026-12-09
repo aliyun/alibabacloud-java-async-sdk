@@ -130,7 +130,7 @@ public class DescribeLoadTasksRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried asynchronous import and export tasks.</p>
+         * <p>The list of task information.</p>
          */
         public Builder loadTasksRecords(java.util.List<LoadTasksRecords> loadTasksRecords) {
             this.loadTasksRecords = loadTasksRecords;
@@ -149,7 +149,7 @@ public class DescribeLoadTasksRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of entries on the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -171,7 +171,7 @@ public class DescribeLoadTasksRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of tasks.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -318,7 +318,7 @@ public class DescribeLoadTasksRecordsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The start time of the task. The time is accurate to milliseconds. The time follows the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mm:ss.SSSZ</em> format. The time is displayed in UTC.</p>
+             * <p>The start time of the task, accurate to milliseconds. Format: <i>yyyy-MM-ddTHH:mm:ss.SSSZ</i>.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-05-18 18:47:27.0</p>
@@ -329,7 +329,7 @@ public class DescribeLoadTasksRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the database that is involved in the import or export task.</p>
+             * <p>The name of the database involved in the import and export task.</p>
              * 
              * <strong>example:</strong>
              * <p>adb_demo</p>
@@ -362,7 +362,7 @@ public class DescribeLoadTasksRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of rows that are processed in the asynchronous import or export task.</p>
+             * <p>The number of data rows processed by the asynchronous import and export task.</p>
              * 
              * <strong>example:</strong>
              * <p>6</p>
@@ -373,7 +373,7 @@ public class DescribeLoadTasksRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SQL statement that is used in the asynchronous import or export task.</p>
+             * <p>The details of the SQL statement used in the asynchronous import and export task.</p>
              * 
              * <strong>example:</strong>
              * <p>insert overwrite into courses_external_table\nselect * from courses</p>
@@ -384,7 +384,7 @@ public class DescribeLoadTasksRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The state of the task.</p>
+             * <p>The task status.</p>
              * 
              * <strong>example:</strong>
              * <p>FINISH</p>
@@ -395,7 +395,7 @@ public class DescribeLoadTasksRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the task state was updated. The time is accurate to milliseconds. The time follows the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mm:ss.SSSZ</em> format. The time is displayed in UTC.</p>
+             * <p>The time when the task status was updated, accurate to milliseconds. Format: <i>yyyy-MM-ddTHH:mm:ss.SSSZ</i>.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-05-18 18:47:31.0</p>

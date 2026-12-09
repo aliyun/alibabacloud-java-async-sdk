@@ -132,7 +132,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The free size of backup sets. Unit: bytes.</p>
+         * <p>The free backup storage size. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -143,7 +143,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried backup sets.</p>
+         * Items.
          */
         public Builder items(Items items) {
             this.items = items;
@@ -162,7 +162,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of backup sets on the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -184,7 +184,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total size of backup sets. Unit: bytes.</p>
+         * <p>The total size of the backup sets. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>64953700</p>
@@ -195,7 +195,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -355,10 +355,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The end time of the backup.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2022-06-02T16:00Z</p>
+             * BackupEndTime.
              */
             public Builder backupEndTime(String backupEndTime) {
                 this.backupEndTime = backupEndTime;
@@ -366,10 +363,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time of the backup set.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2022-07-02T16:00Z</p>
+             * BackupExpiredTime.
              */
             public Builder backupExpiredTime(String backupExpiredTime) {
                 this.backupExpiredTime = backupExpiredTime;
@@ -377,10 +371,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The backup set ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>32732****</p>
+             * BackupId.
              */
             public Builder backupId(String backupId) {
                 this.backupId = backupId;
@@ -388,10 +379,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The backup method. Only Snapshot is returned.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Snapshot</p>
+             * BackupMethod.
              */
             public Builder backupMethod(String backupMethod) {
                 this.backupMethod = backupMethod;
@@ -399,10 +387,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the backup set. Unit: bytes.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2167808</p>
+             * BackupSize.
              */
             public Builder backupSize(Long backupSize) {
                 this.backupSize = backupSize;
@@ -410,10 +395,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the backup.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2022-06-01T16:00Z</p>
+             * BackupStartTime.
              */
             public Builder backupStartTime(String backupStartTime) {
                 this.backupStartTime = backupStartTime;
@@ -429,14 +411,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The backup type. Valid values:</p>
-             * <ul>
-             * <li><strong>FullBackup</strong></li>
-             * <li><strong>IncrementalBackup</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>FullBackup</p>
+             * BackupType.
              */
             public Builder backupType(String backupType) {
                 this.backupType = backupType;
@@ -444,10 +419,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>am-bp18934i73vb5****</p>
+             * DBClusterId.
              */
             public Builder DBClusterId(String DBClusterId) {
                 this.DBClusterId = DBClusterId;

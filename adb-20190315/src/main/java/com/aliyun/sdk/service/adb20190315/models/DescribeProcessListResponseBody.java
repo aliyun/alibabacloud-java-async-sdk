@@ -106,7 +106,7 @@ public class DescribeProcessListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Details of the queries.</p>
+         * Items.
          */
         public Builder items(Items items) {
             this.items = items;
@@ -114,7 +114,7 @@ public class DescribeProcessListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the returned page.</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -125,7 +125,7 @@ public class DescribeProcessListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of pages returned.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -136,7 +136,7 @@ public class DescribeProcessListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1AD222E9-E606-4A42-BF6D-8A4442913CEF</p>
@@ -147,7 +147,7 @@ public class DescribeProcessListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -307,10 +307,7 @@ public class DescribeProcessListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The type of the statement. Only SELECT can be returned.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>SELECT</p>
+             * Command.
              */
             public Builder command(String command) {
                 this.command = command;
@@ -318,10 +315,7 @@ public class DescribeProcessListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>adb_demo</p>
+             * DB.
              */
             public Builder db(String db) {
                 this.db = db;
@@ -329,10 +323,7 @@ public class DescribeProcessListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP address from which the query was initiated.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>192.168.XX.XX:12308</p>
+             * Host.
              */
             public Builder host(String host) {
                 this.host = host;
@@ -340,10 +331,7 @@ public class DescribeProcessListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the worker thread.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>49104</p>
+             * Id.
              */
             public Builder id(Integer id) {
                 this.id = id;
@@ -351,10 +339,7 @@ public class DescribeProcessListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SQL statement that is being executed. By default, the first 100 characters of the SQL statement are returned. If the ShowFull parameter is set to True, the complete SQL statement is returned.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>select * from sbtest1,sbtest2,sbtest3,sbtest4</p>
+             * Info.
              */
             public Builder info(String info) {
                 this.info = info;
@@ -362,10 +347,7 @@ public class DescribeProcessListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique ID of the query. You must specify this parameter when you use the KILL PROCESS statement.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>202011191048151921681492420315100****</p>
+             * ProcessId.
              */
             public Builder processId(String processId) {
                 this.processId = processId;
@@ -373,10 +355,7 @@ public class DescribeProcessListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the query. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2020-11-19T02:48:15Z</p>
+             * StartTime.
              */
             public Builder startTime(String startTime) {
                 this.startTime = startTime;
@@ -384,10 +363,7 @@ public class DescribeProcessListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of time that has elapsed from the start time of the query. Unit: seconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>11</p>
+             * Time.
              */
             public Builder time(Integer time) {
                 this.time = time;
@@ -395,10 +371,7 @@ public class DescribeProcessListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The username.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * User.
              */
             public Builder user(String user) {
                 this.user = user;

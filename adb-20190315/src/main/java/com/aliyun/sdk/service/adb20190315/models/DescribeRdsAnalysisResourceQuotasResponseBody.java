@@ -132,7 +132,7 @@ public class DescribeRdsAnalysisResourceQuotasResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The editions of the MySQL analytic instances.</p>
+         * DBNodeCategoryList.
          */
         public Builder DBNodeCategoryList(DBNodeCategoryList DBNodeCategoryList) {
             this.DBNodeCategoryList = DBNodeCategoryList;
@@ -140,7 +140,7 @@ public class DescribeRdsAnalysisResourceQuotasResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The instance types of the MySQL analytic instances.</p>
+         * DBNodeClassList.
          */
         public Builder DBNodeClassList(DBNodeClassList DBNodeClassList) {
             this.DBNodeClassList = DBNodeClassList;
@@ -148,7 +148,7 @@ public class DescribeRdsAnalysisResourceQuotasResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The storage sizes of the MySQL analytic instances.</p>
+         * DBNodeStorageList.
          */
         public Builder DBNodeStorageList(DBNodeStorageList DBNodeStorageList) {
             this.DBNodeStorageList = DBNodeStorageList;
@@ -156,7 +156,7 @@ public class DescribeRdsAnalysisResourceQuotasResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The versions of the MySQL analytic instances.</p>
+         * EngineVersionList.
          */
         public Builder engineVersionList(EngineVersionList engineVersionList) {
             this.engineVersionList = engineVersionList;
@@ -164,7 +164,7 @@ public class DescribeRdsAnalysisResourceQuotasResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The modes of the MySQL analytic instances.</p>
+         * ModeList.
          */
         public Builder modeList(ModeList modeList) {
             this.modeList = modeList;
@@ -183,7 +183,7 @@ public class DescribeRdsAnalysisResourceQuotasResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The storage types of the MySQL analytic instances.</p>
+         * StorageTypeList.
          */
         public Builder storageTypeList(StorageTypeList storageTypeList) {
             this.storageTypeList = storageTypeList;
@@ -249,10 +249,7 @@ public class DescribeRdsAnalysisResourceQuotasResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The display value.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>mixed_storage</p>
+             * Text.
              */
             public Builder text(String text) {
                 this.text = text;
@@ -260,10 +257,7 @@ public class DescribeRdsAnalysisResourceQuotasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The real value.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>mixed_storage</p>
+             * Value.
              */
             public Builder value(String value) {
                 this.value = value;
@@ -384,10 +378,7 @@ public class DescribeRdsAnalysisResourceQuotasResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The display value.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>E32</p>
+             * Text.
              */
             public Builder text(String text) {
                 this.text = text;
@@ -395,10 +386,7 @@ public class DescribeRdsAnalysisResourceQuotasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The real value.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>E32</p>
+             * Value.
              */
             public Builder value(String value) {
                 this.value = value;
@@ -519,10 +507,7 @@ public class DescribeRdsAnalysisResourceQuotasResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The display value.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>100</p>
+             * Text.
              */
             public Builder text(String text) {
                 this.text = text;
@@ -530,10 +515,7 @@ public class DescribeRdsAnalysisResourceQuotasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The real value.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>100</p>
+             * Value.
              */
             public Builder value(String value) {
                 this.value = value;
@@ -654,10 +636,7 @@ public class DescribeRdsAnalysisResourceQuotasResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The display value.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3.0</p>
+             * Text.
              */
             public Builder text(String text) {
                 this.text = text;
@@ -665,10 +644,7 @@ public class DescribeRdsAnalysisResourceQuotasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The real value.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3.0</p>
+             * Value.
              */
             public Builder value(String value) {
                 this.value = value;
@@ -789,10 +765,7 @@ public class DescribeRdsAnalysisResourceQuotasResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The display value.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>flexible</p>
+             * Text.
              */
             public Builder text(String text) {
                 this.text = text;
@@ -800,10 +773,7 @@ public class DescribeRdsAnalysisResourceQuotasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The real value.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>flexible</p>
+             * Value.
              */
             public Builder value(String value) {
                 this.value = value;
@@ -924,10 +894,7 @@ public class DescribeRdsAnalysisResourceQuotasResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The display value.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>cloud_essd</p>
+             * Text.
              */
             public Builder text(String text) {
                 this.text = text;
@@ -935,10 +902,7 @@ public class DescribeRdsAnalysisResourceQuotasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The real value.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>cloud_essd</p>
+             * Value.
              */
             public Builder value(String value) {
                 this.value = value;

@@ -93,7 +93,7 @@ public class DescribeDiagnosisMonitorPerformanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The monitoring information about queries displayed in Gantt charts.</p>
+         * <p>The data list used to draw the Gantt chart.</p>
          */
         public Builder performances(java.util.List<Performances> performances) {
             this.performances = performances;
@@ -101,9 +101,9 @@ public class DescribeDiagnosisMonitorPerformanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The threshold for the number of queries displayed in a Gantt chart. Default value: 10000.</p>
+         * <p>The threshold for the number of queries used to draw a Gantt chart. Default value: 10000.</p>
          * <blockquote>
-         * <p> Up to 10,000 queries can be displayed in a Gantt chart even if more queries exist.</p>
+         * <p>Even if the actual number of queries exceeds 10,000, only 10,000 queries are used to draw the Gantt chart.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -115,10 +115,10 @@ public class DescribeDiagnosisMonitorPerformanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether all queries are returned. Valid values:</p>
+         * <p>Indicates whether the returned queries include all queries. Valid values:</p>
          * <ul>
-         * <li>true</li>
-         * <li>false</li>
+         * <li>true: The returned queries include all queries.</li>
+         * <li>false: The number of returned queries is limited by the backend, which means the returned queries do not include all queries.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -290,9 +290,9 @@ public class DescribeDiagnosisMonitorPerformanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The total execution duration. Unit: milliseconds.</p>
+             * <p>The total execution duration of the query. Unit: milliseconds.</p>
              * <blockquote>
-             * <p> This value is the cumulative value of the <code>QueuedTime</code>, <code>TotalPlanningTime</code>, and <code>ExecutionTime</code> parameters.</p>
+             * <p>This metric is the sum of QueuedTime, TotalPlanningTime, and ExecutionTime.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -304,7 +304,7 @@ public class DescribeDiagnosisMonitorPerformanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The peak memory of the query. Unit: bytes.</p>
+             * <p>The peak memory usage of the query. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
@@ -315,7 +315,7 @@ public class DescribeDiagnosisMonitorPerformanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The query ID.</p>
+             * <p>The task ID.</p>
              * 
              * <strong>example:</strong>
              * <p>202210311015270330101470300315153****</p>
@@ -326,7 +326,7 @@ public class DescribeDiagnosisMonitorPerformanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP address of the AnalyticDB for MySQL frontend node on which the SQL statement is executed.</p>
+             * <p>The IP address of the AnalyticDB for MySQL frontend node that executes the SQL statement.</p>
              * 
              * <strong>example:</strong>
              * <p>192.168.XX.XX</p>
@@ -337,7 +337,7 @@ public class DescribeDiagnosisMonitorPerformanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of rows scanned.</p>
+             * <p>The number of scanned rows.</p>
              * 
              * <strong>example:</strong>
              * <p>2345</p>
@@ -359,7 +359,7 @@ public class DescribeDiagnosisMonitorPerformanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution start time of the SQL statement. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+             * <p>The execution start time of the SQL statement. The time is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1669011260000</p>
@@ -372,9 +372,9 @@ public class DescribeDiagnosisMonitorPerformanceResponseBody extends TeaModel {
             /**
              * <p>The status of the SQL statement. Valid values:</p>
              * <ul>
-             * <li><strong>running</strong></li>
-             * <li><strong>finished</strong></li>
-             * <li><strong>failed</strong></li>
+             * <li><strong>running</strong>: The SQL statement is running.</li>
+             * <li><strong>finished</strong>: The SQL statement is completed.</li>
+             * <li><strong>failed</strong>: The SQL statement failed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -386,7 +386,7 @@ public class DescribeDiagnosisMonitorPerformanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database account that is used to submit the query.</p>
+             * <p>The username used to submit the query.</p>
              * 
              * <strong>example:</strong>
              * <p>rpt</p>

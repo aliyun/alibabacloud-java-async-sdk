@@ -67,7 +67,7 @@ public class DescribeAccountsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The queried database accounts.</p>
+         * <p>The information about the database accounts.</p>
          */
         public Builder accountList(AccountList accountList) {
             this.accountList = accountList;
@@ -78,7 +78,7 @@ public class DescribeAccountsResponseBody extends TeaModel {
          * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>64E37E6F-C363-41F3-867A-70EF5DC60EA4</p>
+         * <p>9CCFAAB4-97B7-5800-B9F2-685EB596E3EF</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -312,10 +312,7 @@ public class DescribeAccountsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the database account.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>C@test</p>
+             * AccountDescription.
              */
             public Builder accountDescription(String accountDescription) {
                 this.accountDescription = accountDescription;
@@ -323,10 +320,7 @@ public class DescribeAccountsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the database account.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test1</p>
+             * AccountName.
              */
             public Builder accountName(String accountName) {
                 this.accountName = accountName;
@@ -334,15 +328,7 @@ public class DescribeAccountsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The state of the database account. Valid values:</p>
-             * <ul>
-             * <li><strong>Creating</strong></li>
-             * <li><strong>Available</strong></li>
-             * <li><strong>Deleting</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Available</p>
+             * AccountStatus.
              */
             public Builder accountStatus(String accountStatus) {
                 this.accountStatus = accountStatus;
@@ -350,14 +336,7 @@ public class DescribeAccountsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the database account. Valid values:</p>
-             * <ul>
-             * <li><strong>Normal</strong>: standard account.</li>
-             * <li><strong>Super</strong>: privileged account.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Normal</p>
+             * AccountType.
              */
             public Builder accountType(String accountType) {
                 this.accountType = accountType;

@@ -93,7 +93,7 @@ public class DescribeAuditLogConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details about the access denial. This parameter is returned only if Resource Access Management (RAM) permission verification failed.</p>
+         * <p>The details of the access denial. This field is returned only when RAM authentication fails.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -112,7 +112,7 @@ public class DescribeAuditLogConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status of SQL audit. Valid values:</p>
+         * <p>The enabling status of SQL audit. Valid values:</p>
          * <ul>
          * <li><strong>on</strong>: SQL audit is enabled.</li>
          * <li><strong>off</strong>: SQL audit is disabled.</li>

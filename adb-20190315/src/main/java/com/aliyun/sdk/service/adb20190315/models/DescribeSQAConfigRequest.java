@@ -159,9 +159,9 @@ public class DescribeSQAConfigRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</p>
+         * <p>The ID of the Data Warehouse Edition cluster.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the ID of a Data Warehouse Edition cluster.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -177,7 +177,7 @@ public class DescribeSQAConfigRequest extends Request {
         /**
          * <p>The name of the resource group.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/612410.html">DescribeDBResourceGroup</a> operation to query the resource group name of a cluster.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/612410.html">DescribeDBResourceGroup</a> operation to query the resource group information of a specified cluster, including the resource group name.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -209,9 +209,9 @@ public class DescribeSQAConfigRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster.</p>
+         * <p>The region ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the region IDs supported by the Data Warehouse Edition.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

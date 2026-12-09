@@ -260,9 +260,9 @@ public class DownloadDiagnosisRecordsRequest extends Request {
         } 
 
         /**
-         * <p>The source IP addresses.</p>
+         * <p>The source IP address.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/308210.html">DescribeDiagnosisDimensions</a> operation to query the resource group, database name, username, and source IP address of the SQL statements to be queried.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/308210.html">DescribeDiagnosisDimensions</a> operation to query the resource group, database name, username, and source IP address of SQL statements that meet specified search conditions.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -277,7 +277,7 @@ public class DownloadDiagnosisRecordsRequest extends Request {
         /**
          * <p>The cluster ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the information about all AnalyticDB for MySQL clusters within a region, including cluster IDs.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the details of all AnalyticDB for MySQL clusters in the target region, including the cluster IDs.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -291,9 +291,9 @@ public class DownloadDiagnosisRecordsRequest extends Request {
         }
 
         /**
-         * <p>The name of the database on which the SQL statements are executed.</p>
+         * <p>The database in which the target SQL statement is executed.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/308210.html">DescribeDiagnosisDimensions</a> operation to query the resource group, database name, username, and source IP address of the SQL statements to be queried.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/308210.html">DescribeDiagnosisDimensions</a> operation to query the resource group, database name, username, and source IP address of SQL statements that meet specified search conditions.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -306,15 +306,13 @@ public class DownloadDiagnosisRecordsRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query. Specify a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The end time of the query. The value is a UNIX timestamp in milliseconds.</p>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>The end time must be later than the start time.</p>
-         * </li>
-         * <li><p>The maximum time range that can be specified is 24 hours.</p>
-         * </li>
+         * <li>The end time must be later than the start time.</li>
+         * <li>The interval between the start time and the end time cannot exceed 24 hours.</li>
          * </ul>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -327,7 +325,7 @@ public class DownloadDiagnosisRecordsRequest extends Request {
         }
 
         /**
-         * <p>The keyword that is used for the query.</p>
+         * <p>The query keyword.</p>
          * 
          * <strong>example:</strong>
          * <p>select</p>
@@ -339,12 +337,12 @@ public class DownloadDiagnosisRecordsRequest extends Request {
         }
 
         /**
-         * <p>The language of file titles and error messages. Valid values:</p>
+         * <p>The language of the file title and some error messages in the downloaded file. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong> (default): simplified Chinese.</li>
+         * <li><strong>zh</strong>: Simplified Chinese (default).</li>
          * <li><strong>en</strong>: English.</li>
          * <li><strong>ja</strong>: Japanese.</li>
-         * <li><strong>zh-tw</strong>: traditional Chinese.</li>
+         * <li><strong>zh-tw</strong>: Traditional Chinese.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -357,7 +355,7 @@ public class DownloadDiagnosisRecordsRequest extends Request {
         }
 
         /**
-         * <p>The maximum peak memory of the SQL statements. Unit: bytes.</p>
+         * <p>The Peak Volume of memory for the target SQL statement. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>88000000</p>
@@ -369,7 +367,7 @@ public class DownloadDiagnosisRecordsRequest extends Request {
         }
 
         /**
-         * <p>The maximum scan size of the SQL statements. Unit: bytes.</p>
+         * <p>The maximum scan size of the target SQL statement. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>110000000</p>
@@ -381,7 +379,7 @@ public class DownloadDiagnosisRecordsRequest extends Request {
         }
 
         /**
-         * <p>The minimum peak memory of the SQL statements. Unit: bytes.</p>
+         * <p>The minimum peak memory of the target SQL statement. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>88000000</p>
@@ -393,7 +391,7 @@ public class DownloadDiagnosisRecordsRequest extends Request {
         }
 
         /**
-         * <p>The minimum scan size of the SQL statements. Unit: bytes.</p>
+         * <p>The minimum scan size of the target SQL statement. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>100000000</p>
@@ -405,11 +403,11 @@ public class DownloadDiagnosisRecordsRequest extends Request {
         }
 
         /**
-         * <p>The query condition for SQL statements, which can be a combination of the <code>Type</code> and <code>Value</code> fields or a combination of the Type, <code>Min</code>, and <code>Max</code> fields. Specify the conditions in the JSON format. <code>Type</code> specifies the query dimension. Valid values for Type: <code>maxCost</code>, <code>status</code>, and <code>cost</code>. <code>Value</code>, <code>Min</code>, or <code>Max</code> specifies the query range for the dimension. Valid values:</p>
+         * <p>The conditions for the SQL query. The value is a JSON string that contains fields such as <code>Type</code>, <code>Value</code>, <code>Min</code>, and <code>Max</code>. The <code>Type</code> field specifies the query dimension. Valid values: <code>maxCost</code>, <code>status</code>, and <code>cost</code>. The <code>Value</code>, <code>Min</code>, or <code>Max</code> field specifies the query range for the dimension. The supported value ranges are as follows:</p>
          * <ul>
-         * <li><code>{&quot;Type&quot;:&quot;maxCost&quot;,&quot;Value&quot;:&quot;100&quot;}</code>: queries the top 100 most time-consuming SQL statements. Set <code>Value</code> to 100.</li>
-         * <li><code>{&quot;Type&quot;:&quot;status&quot;,&quot;Value&quot;:&quot;finished&quot;}</code>: queries the executed SQL statements, <strong>including successful and failed SQL statements</strong>. You can set <code>Value</code> to <code>running</code> to query the SQL statements that are being executed. You can also set Value to <code>failed</code> to query the SQL statements that failed to be executed.</li>
-         * <li><code>{&quot;Type&quot;:&quot;cost&quot;,&quot;Min&quot;:&quot;10&quot;,&quot;Max&quot;:&quot;200&quot;}</code>: queries the SQL statements whose execution duration is in the range of 10 to 200 milliseconds. You can also specify custom values for the Min and Max fields.</li>
+         * <li><code>{&quot;Type&quot;:&quot;maxCost&quot;,&quot;Value&quot;:&quot;100&quot;}</code>: queries the details of the top 100 SQL statements with the longest execution duration. Currently, the <code>Value</code> field can only be set to 100.</li>
+         * <li><code>{&quot;Type&quot;:&quot;status&quot;,&quot;Value&quot;:&quot;finished&quot;}</code>: queries the details of completed SQL statements (<strong>including both successful and failed SQL statements</strong>). You can also set <code>Value</code> to <code>running</code> or <code>failed</code> to query the details of running or failed SQL statements.</li>
+         * <li><code>{&quot;Type&quot;:&quot;cost&quot;,&quot;Min&quot;:&quot;10&quot;,&quot;Max&quot;:&quot;200&quot;}</code>: queries the details of SQL statements whose execution duration is between 10 milliseconds and 200 milliseconds. You can also customize the maximum and minimum execution duration in milliseconds.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -423,9 +421,9 @@ public class DownloadDiagnosisRecordsRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster.</p>
+         * <p>The region ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the regions and zones supported by AnalyticDB for MySQL, including the region IDs.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -439,9 +437,9 @@ public class DownloadDiagnosisRecordsRequest extends Request {
         }
 
         /**
-         * <p>The resource group to which the SQL statements belong.</p>
+         * <p>The resource group to which the target SQL statement belongs.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/308210.html">DescribeDiagnosisDimensions</a> operation to query the resource group, database name, username, and source IP address of the SQL statements to be queried.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/308210.html">DescribeDiagnosisDimensions</a> operation to query the resource group, database name, username, and source IP address of SQL statements that meet specified search conditions.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -454,9 +452,9 @@ public class DownloadDiagnosisRecordsRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query. Specify a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The start time of the query. The value is a UNIX timestamp in milliseconds.</p>
          * <blockquote>
-         * <p>Only data within the last 14 days can be queried.</p>
+         * <p>You can query data from up to 14 days ago.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -470,9 +468,9 @@ public class DownloadDiagnosisRecordsRequest extends Request {
         }
 
         /**
-         * <p>The username that is used to execute the SQL statements.</p>
+         * <p>The username that executes the target SQL statement.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/308210.html">DescribeDiagnosisDimensions</a> operation to query the resource group, database name, username, and source IP address of the SQL statements to be queried.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/308210.html">DescribeDiagnosisDimensions</a> operation to query the resource group, database name, username, and source IP address of SQL statements that meet specified search conditions.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

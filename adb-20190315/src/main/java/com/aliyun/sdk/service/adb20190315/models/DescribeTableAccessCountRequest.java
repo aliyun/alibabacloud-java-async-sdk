@@ -146,9 +146,9 @@ public class DescribeTableAccessCountRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the cluster.</p>
+         * <p>The cluster ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the details of all AnalyticDB for MySQL clusters within a specified region, including cluster IDs.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the details of all AnalyticDB for MySQL clusters in a specified region, including the cluster ID.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -162,24 +162,22 @@ public class DescribeTableAccessCountRequest extends Request {
         }
 
         /**
-         * <p>The order by which to sort query results. Specify the parameter value in the JSON string format. Example: <code>[{&quot;Field&quot;:&quot;TableSchema&quot;,&quot;Type&quot;:&quot;Asc&quot;}]</code>.</p>
+         * <p>Sorts the query results by a specified field. The value is a JSON string. Example: <code>[{&quot;Field&quot;:&quot;TableSchema&quot;,&quot;Type&quot;:&quot;Asc&quot;}]</code>. where:</p>
          * <ul>
-         * <li><p><code>Field</code> indicates the field that is used to sort the retrieved entries. Valid values:</p>
-         * <ul>
+         * <li><code>Field</code>: the field by which to sort the results. Valid values:<ul>
          * <li><code>TableSchema</code>: the name of the database to which the table belongs.</li>
-         * <li><code>TableName</code>: the name of the table.</li>
+         * <li><code>TableName</code>: the table name.</li>
          * <li><code>AccessCount</code>: the number of accesses to the table.</li>
          * </ul>
          * </li>
-         * <li><p><code>Type</code> indicates the sorting method. Valid values:</p>
-         * <ul>
+         * <li><code>Type</code>: the sort order. Valid values:<ul>
          * <li><code>Asc</code>: ascending order.</li>
          * <li><code>Desc</code>: descending order.</li>
          * </ul>
          * </li>
          * </ul>
          * <blockquote>
-         * <p> If this parameter is not specified, query results are sorted in ascending order of the database to which a specific table belongs.</p>
+         * <p>If you do not specify this parameter, the results are sorted in ascending order by the database to which the table belongs.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -192,7 +190,7 @@ public class DescribeTableAccessCountRequest extends Request {
         }
 
         /**
-         * <p>The number of the page to return. The value must be an integer that is greater than 0. Default value: <strong>1</strong>.</p>
+         * <p>The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -204,7 +202,7 @@ public class DescribeTableAccessCountRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page. The value must be a positive integer. Default value: <strong>30</strong>.</p>
+         * <p>The number of entries per page. The value must be a positive integer. Default value: <strong>30</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -216,9 +214,9 @@ public class DescribeTableAccessCountRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region.</p>
+         * <p>The region ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the regions and zones supported by AnalyticDB for MySQL, including the region ID.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -232,9 +230,9 @@ public class DescribeTableAccessCountRequest extends Request {
         }
 
         /**
-         * <p>The date to query. Specify the time in the <em>yyyy-MM-dd</em> format. The time must be in UTC.</p>
+         * <p>The date to be queried. The date must be in the <i>yyyy-MM-dd</i> format (UTC).</p>
          * <blockquote>
-         * <p> Only data for the last 30 days can be queried.</p>
+         * <p>You can query only data within the last 30 days.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -248,9 +246,9 @@ public class DescribeTableAccessCountRequest extends Request {
         }
 
         /**
-         * <p>The name of the specific table.</p>
+         * <p>The name of the target table.</p>
          * <blockquote>
-         * <p> If this parameter is not specified, the number of accesses to all tables within the specified cluster for a specified date is returned.</p>
+         * <p>If this parameter is left empty, the access frequency data of all tables in the cluster on the specified date is returned.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

@@ -160,7 +160,7 @@ public class DescribeAccountsRequest extends Request {
         /**
          * <p>The name of the database account.</p>
          * <blockquote>
-         * <p> If you do not specify this parameter, the information about all database accounts is returned.</p>
+         * <p>If you omit this parameter, information about all database accounts is returned.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -173,14 +173,16 @@ public class DescribeAccountsRequest extends Request {
         }
 
         /**
-         * <p>The type of the database account. If you do not specify this parameter, the information about all account types is returned. Valid values:</p>
+         * <p>The account type. By default, accounts of all types are returned. Valid values:</p>
          * <ul>
-         * <li><strong>Normal</strong>: standard account.</li>
-         * <li><strong>Super</strong>: privileged account.</li>
+         * <li><p><strong>Normal</strong>: a standard account.</p>
+         * </li>
+         * <li><p><strong>Super</strong>: a privileged account.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>Normal</p>
+         * <p>Super</p>
          */
         public Builder accountType(String accountType) {
             this.putQueryParameter("AccountType", accountType);
@@ -189,14 +191,14 @@ public class DescribeAccountsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</p>
+         * <p>The ID of the AnalyticDB for MySQL cluster.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL clusters in a specific region.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>rm-uf6wjk5xxxxxxxxxx</p>
+         * <p>amv-bp11q28kvl688****</p>
          */
         public Builder DBClusterId(String DBClusterId) {
             this.putQueryParameter("DBClusterId", DBClusterId);
@@ -241,7 +243,7 @@ public class DescribeAccountsRequest extends Request {
         }
 
         /**
-         * Tags.
+         * <p>The resource tags.</p>
          */
         public Builder tags(java.util.List<Tags> tags) {
             this.putQueryParameter("Tags", tags);
@@ -309,7 +311,13 @@ public class DescribeAccountsRequest extends Request {
             } 
 
             /**
-             * Key.
+             * <p>The key of the tag.</p>
+             * <blockquote>
+             * <p>You can call the <a href="https://help.aliyun.com/document_detail/179253.html">TagResources</a> operation to create a tag for a cluster.</p>
+             * </blockquote>
+             * 
+             * <strong>example:</strong>
+             * <p>AnalyticDB_IO_UTIL</p>
              */
             public Builder key(String key) {
                 this.key = key;
@@ -317,7 +325,10 @@ public class DescribeAccountsRequest extends Request {
             }
 
             /**
-             * Value.
+             * <p>The value of the tag.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>low_env</p>
              */
             public Builder value(String value) {
                 this.value = value;

@@ -171,7 +171,7 @@ public class DescribePatternPerformanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The IP address of the SQL client that submits the SQL pattern.</p>
+         * <p>The IP address of the client that submits the SQL statements related to the pattern.</p>
          * 
          * <strong>example:</strong>
          * <p>172.16.14.*</p>
@@ -182,7 +182,7 @@ public class DescribePatternPerformanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The end time of the query. The time follows the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mm:ssZ</em> format. The time is displayed in UTC.</p>
+         * <p>The end time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).</p>
          * 
          * <strong>example:</strong>
          * <p>2021-11-18T18:05Z</p>
@@ -193,7 +193,7 @@ public class DescribePatternPerformanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of failed SQL patterns within the time range.</p>
+         * <p>The number of failures of the pattern within the query time range.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -204,7 +204,7 @@ public class DescribePatternPerformanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried performance metrics.</p>
+         * <p>The list of performance metrics.</p>
          */
         public Builder performances(java.util.List<Performances> performances) {
             this.performances = performances;
@@ -212,7 +212,7 @@ public class DescribePatternPerformanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of queries executed in association with the SQL pattern within the time range.</p>
+         * <p>The number of executions of the pattern within the specified time range.</p>
          * 
          * <strong>example:</strong>
          * <p>35018</p>
@@ -234,7 +234,7 @@ public class DescribePatternPerformanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The SQL statement that represents the SQL pattern.</p>
+         * <p>The specific statement of the SQL pattern.</p>
          * 
          * <strong>example:</strong>
          * <p>SELECT *nFROM HIVE.<code>ADB_EXTERNAL_TPCH_10GB</code>.<code>External_customer</code>nLIMIT ?</p>
@@ -245,7 +245,7 @@ public class DescribePatternPerformanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The start time of the query. The time follows the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mm:ssZ</em> format. The time is displayed in UTC.</p>
+         * <p>The start time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).</p>
          * 
          * <strong>example:</strong>
          * <p>2021-11-18T00:00Z</p>
@@ -256,7 +256,7 @@ public class DescribePatternPerformanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The tables that are in association with the SQL pattern.</p>
+         * <p>The information about the tables involved in the SQL pattern query.</p>
          * 
          * <strong>example:</strong>
          * <p>tpch_1g.part;tpch_1g.supplier;tpch_1g.lineitem;tpch_1g.partsupp;tpch_1g.orders;tpch_1g.nation</p>
@@ -267,7 +267,7 @@ public class DescribePatternPerformanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The database account that is used to execute the SQL statement.</p>
+         * <p>The username of the user who executes the SQL statement.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -336,32 +336,27 @@ public class DescribePatternPerformanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the performance metric value. Valid values:</p>
+             * <p>The name of the performance value. The returned value varies based on the <code>Key</code> value:</p>
              * <ul>
-             * <li><p>When the <code>Key</code> parameter is set to <code>AnalyticDB_PatternQueryCount</code>, <code>pattern_query_count</code> is returned, which indicates the number of executions of the SQL statements in association with the SQL pattern.</p>
-             * </li>
-             * <li><p>When the <code>Key</code> parameter is set to <code>AnalyticDB_PatternQueryTime</code>, the following values are returned:</p>
-             * <ul>
-             * <li><code>average_query_time</code>, which indicates the average total amount of time consumed by the SQL statements in association with the SQL pattern.</li>
-             * <li><code>max_query_time</code>, which indicates the maximum total amount of time consumed by the SQL statements in association with the SQL pattern.</li>
+             * <li>If the <code>Key</code> value is <code>AnalyticDB_PatternQueryCount</code>, this parameter returns <code>pattern_query_count</code>, which indicates the number of executions of SQL statements associated with the current pattern.</li>
+             * <li>If the <code>Key</code> value is <code>AnalyticDB_PatternQueryTime</code>, this parameter returns:<ul>
+             * <li><code>average_query_time</code>: the average total execution time of SQL statements associated with the current pattern.</li>
+             * <li><code>max_query_time</code>: the maximum total execution time of SQL statements associated with the current pattern.</li>
              * </ul>
              * </li>
-             * <li><p>When the <code>Key</code> parameter is set to <code>AnalyticDB_PatternExecutionTime</code>, the following values are returned:</p>
-             * <ul>
-             * <li><code>average_execution_time</code>, which indicates the average execution duration of the SQL statements in association with the SQL pattern.</li>
-             * <li><code>max_execution_time</code>, which indicates the maximum execution duration of the SQL statements in association with the SQL pattern.</li>
+             * <li>If the <code>Key</code> value is <code>AnalyticDB_PatternExecutionTime</code>, this parameter returns:<ul>
+             * <li><code>average_execution_time</code>: the average execution time of SQL statements associated with the current pattern.</li>
+             * <li><code>max_execution_time</code>: the maximum execution time of SQL statements associated with the current pattern.</li>
              * </ul>
              * </li>
-             * <li><p>When the <code>Key</code> parameter is set to <code>AnalyticDB_PatternPeakMemory</code>, the following values are returned:</p>
-             * <ul>
-             * <li><code>average_peak_memory</code>, which indicates the average peak memory usage of the SQL statements in association with the SQL pattern.</li>
-             * <li><code>max_peak_memory</code>, which indicates the maximum peak memory usage of the SQL statements in association with the SQL pattern.</li>
+             * <li>If the <code>Key</code> value is <code>AnalyticDB_PatternPeakMemory</code>, this parameter returns:<ul>
+             * <li><code>average_peak_memory</code>: the average peak memory usage of SQL statements associated with the current pattern.</li>
+             * <li><code>max_peak_memory</code>: the maximum peak memory usage of SQL statements associated with the current pattern.</li>
              * </ul>
              * </li>
-             * <li><p>When the <code>Key</code> parameter is set <code>AnalyticDB_PatternScanSize</code>, the following values are returned:</p>
-             * <ul>
-             * <li><code>average_scan_size</code>, which indicates the average amount of data scanned by the SQL statements in association with the SQL pattern.</li>
-             * <li><code>max_scan_size</code>, which indicates the maximum amount of data scanned by the SQL statements in association with the SQL pattern.</li>
+             * <li>If the <code>Key</code> value is <code>AnalyticDB_PatternScanSize</code>, this parameter returns:<ul>
+             * <li><code>average_scan_size</code>: the average amount of data scanned by SQL statements associated with the current pattern.</li>
+             * <li><code>max_scan_size</code>: the maximum amount of data scanned by SQL statements associated with the current pattern.</li>
              * </ul>
              * </li>
              * </ul>
@@ -375,7 +370,7 @@ public class DescribePatternPerformanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The queried performance metrics.</p>
+             * <p>The list of performance values.</p>
              */
             public Builder values(java.util.List<String> values) {
                 this.values = values;
@@ -455,13 +450,13 @@ public class DescribePatternPerformanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The performance metric that was queried. Valid values:</p>
+             * <p>The performance metrics of the query. Valid values:</p>
              * <ul>
-             * <li><strong>AnalyticDB_PatternQueryCount</strong>: the total number of queries executed in association with the SQL pattern.</li>
-             * <li><strong>AnalyticDB_PatternQueryTime</strong>: the total amount of time consumed by the queries executed in association with the SQL pattern.</li>
-             * <li><strong>AnalyticDB_PatternExecutionTime</strong>: the total execution duration of the queries executed in association with the SQL pattern.</li>
-             * <li><strong>AnalyticDB_PatternPeakMemory</strong>: the peak memory usage of the queries executed in association with the SQL pattern.</li>
-             * <li><strong>AnalyticDB_PatternScanSize</strong>: the amount of data scanned in the queries executed in association with the SQL pattern.</li>
+             * <li><strong>AnalyticDB_PatternQueryCount</strong>: the total number of queries related to the pattern.</li>
+             * <li><strong>AnalyticDB_PatternQueryTime</strong>: the total time consumed by queries related to the pattern.</li>
+             * <li><strong>AnalyticDB_PatternExecutionTime</strong>: the time taken to execute queries related to the pattern.</li>
+             * <li><strong>AnalyticDB_PatternPeakMemory</strong>: the peak memory used by queries related to the pattern.</li>
+             * <li><strong>AnalyticDB_PatternScanSize</strong>: the data volume read by queries related to the pattern.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -473,7 +468,7 @@ public class DescribePatternPerformanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The queried performance metrics.</p>
+             * <p>The details of each performance value under the performance metrics.</p>
              */
             public Builder series(java.util.List<Series> series) {
                 this.series = series;
@@ -481,12 +476,12 @@ public class DescribePatternPerformanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the performance metric. Valid values:</p>
+             * <p>The unit corresponding to the performance metrics. Valid values:</p>
              * <ul>
-             * <li>When the performance metric is related to the query duration (the <code>Key</code> value is <code>AnalyticDB_PatternQueryTime</code> or <code>AnalyticDB_PatternExecutionTime</code>), <strong>ms</strong> is returned.</li>
-             * <li>When the performance metric is related to the memory usage (the <code>Key</code> value is <code>AnalyticDB_PatternPeakMemory</code>), <strong>MB</strong> is returned.</li>
-             * <li>When the performance metric is related to the amount of data scanned (the <code>Key</code> value is <code>AnalyticDB_PatternScanSize</code>), <strong>MB</strong> is returned.</li>
-             * <li>When the performance metric is related to the number of queries (the <code>Key</code> value is <code>AnalyticDB_PatternQueryCount</code>), this parameter is empty.</li>
+             * <li>If the performance metric is related to query time (that is, the <code>Key</code> value is <code>AnalyticDB_PatternQueryTime</code> or <code>AnalyticDB_PatternExecutionTime</code>), the return value is <strong>ms</strong>.</li>
+             * <li>If the performance metric is related to peak memory (that is, the <code>Key</code> value is <code>AnalyticDB_PatternPeakMemory</code>), the return value is <strong>MB</strong>.</li>
+             * <li>If the performance metric is the data volume read (that is, the <code>Key</code> value is <code>AnalyticDB_PatternScanSize</code>), the return value is <strong>MB</strong>.</li>
+             * <li>If the performance metric is the number of queries (that is, the <code>Key</code> value is <code>AnalyticDB_PatternQueryCount</code>), the return value is empty.</li>
              * </ul>
              * 
              * <strong>example:</strong>

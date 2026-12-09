@@ -172,10 +172,10 @@ public class DescribeAvailableResourceRequest extends Request {
         } 
 
         /**
-         * <p>The language of query results. Valid values:</p>
+         * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li><strong>zh-CN</strong> (default): Chinese.</li>
-         * <li><strong>en-US</strong>: English.</li>
+         * <li><strong>zh-CN</strong> (default): Chinese</li>
+         * <li><strong>en-US</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -190,8 +190,8 @@ public class DescribeAvailableResourceRequest extends Request {
         /**
          * <p>The billing method. Valid values:</p>
          * <ul>
-         * <li><strong>PrePaid</strong>: subscription.</li>
-         * <li><strong>PostPaid</strong>: pay-as-you-go.</li>
+         * <li><strong>PrePaid</strong>: subscription</li>
+         * <li><strong>PostPaid</strong>: pay-as-you-go</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -204,7 +204,7 @@ public class DescribeAvailableResourceRequest extends Request {
         }
 
         /**
-         * <p>The version of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</p>
+         * <p>The cluster version of the Data Warehouse Edition.</p>
          * 
          * <strong>example:</strong>
          * <p>3.0</p>
@@ -236,7 +236,7 @@ public class DescribeAvailableResourceRequest extends Request {
         /**
          * <p>The region ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query regions.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -270,7 +270,7 @@ public class DescribeAvailableResourceRequest extends Request {
         /**
          * <p>The zone ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent zone list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query zones.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

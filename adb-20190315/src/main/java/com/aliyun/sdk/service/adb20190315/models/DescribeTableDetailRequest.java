@@ -162,7 +162,7 @@ public class DescribeTableDetailRequest extends Request {
         /**
          * <p>The cluster ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/454250.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL clusters within a region.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/454250.html">DescribeDBClusters</a> operation to query the cluster ID.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -194,9 +194,9 @@ public class DescribeTableDetailRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster.</p>
+         * <p>The region ID.</p>
          * <blockquote>
-         * <p> You can call the DescribeRegions operation to query the available region list.<a href="~~612393~~"></a></p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/612393.html">DescribeRegions</a> operation to query the region ID.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -240,7 +240,7 @@ public class DescribeTableDetailRequest extends Request {
         }
 
         /**
-         * <p>The name of the table.</p>
+         * <p>The table name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

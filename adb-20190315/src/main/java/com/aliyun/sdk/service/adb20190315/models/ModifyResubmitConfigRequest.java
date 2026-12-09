@@ -147,7 +147,7 @@ public class ModifyResubmitConfigRequest extends Request {
         /**
          * <p>The cluster ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the information about all AnalyticDB for MySQL clusters within a region, including cluster IDs.</p>
+         * <p>Call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to view the details of all AnalyticDB for MySQL clusters in the destination region. The details include the cluster ID.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -209,7 +209,7 @@ public class ModifyResubmitConfigRequest extends Request {
         }
 
         /**
-         * <p>The job resubmission rules.</p>
+         * <p>The job delivery rules.</p>
          * <p>This parameter is required.</p>
          */
         public Builder rules(java.util.List<Rules> rules) {
@@ -318,7 +318,7 @@ public class ModifyResubmitConfigRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to configure out-of-memory (OOM) check.</p>
+             * <p>Specifies whether to configure a memory overflow exception.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -351,7 +351,7 @@ public class ModifyResubmitConfigRequest extends Request {
             }
 
             /**
-             * <p>The duration of the SQL statement. Unit: milliseconds.</p>
+             * <p>The execution duration of the SQL statement. Unit: milliseconds (ms).</p>
              * 
              * <strong>example:</strong>
              * <p>300</p>
@@ -362,7 +362,7 @@ public class ModifyResubmitConfigRequest extends Request {
             }
 
             /**
-             * <p>The name of the destination resource group.</p>
+             * <p>The name of the target resource group.</p>
              * 
              * <strong>example:</strong>
              * <p>test_target_group</p>

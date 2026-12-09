@@ -311,7 +311,7 @@ public class OperateLogHubRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to create the log shipping job.</p>
+         * <p>Specifies whether to create the rule.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -326,7 +326,7 @@ public class OperateLogHubRequest extends Request {
         /**
          * <p>The cluster ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of AnalyticDB for MySQL clusters in your account.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -340,7 +340,7 @@ public class OperateLogHubRequest extends Request {
         }
 
         /**
-         * <p>The name of the log shipping job.</p>
+         * <p>The delivery name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -353,7 +353,7 @@ public class OperateLogHubRequest extends Request {
         }
 
         /**
-         * <p>The shipping time.</p>
+         * <p>The delivery time.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -366,7 +366,7 @@ public class OperateLogHubRequest extends Request {
         }
 
         /**
-         * <p>The description of the log shipping job.</p>
+         * <p>The description.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -380,11 +380,6 @@ public class OperateLogHubRequest extends Request {
 
         /**
          * <p>Specifies whether to filter dirty data.</p>
-         * <p>Valid values:</p>
-         * <ul>
-         * <li>true</li>
-         * <li>false</li>
-         * </ul>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -396,7 +391,7 @@ public class OperateLogHubRequest extends Request {
         }
 
         /**
-         * <p>The log keywords.</p>
+         * <p>An array of field mappings.</p>
          * <p>This parameter is required.</p>
          */
         public Builder logHubStores(java.util.List<LogHubStores> logHubStores) {
@@ -406,7 +401,7 @@ public class OperateLogHubRequest extends Request {
         }
 
         /**
-         * <p>The name of the Logstore.</p>
+         * <p>The name of the Simple Log Service (SLS) Logstore.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -437,7 +432,7 @@ public class OperateLogHubRequest extends Request {
         }
 
         /**
-         * <p>The password of the database account.</p>
+         * <p>The password.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -463,7 +458,7 @@ public class OperateLogHubRequest extends Request {
         }
 
         /**
-         * <p>The channel of the log shipping job.</p>
+         * <p>The provider.</p>
          * 
          * <strong>example:</strong>
          * <p>SLS</p>
@@ -493,7 +488,7 @@ public class OperateLogHubRequest extends Request {
         }
 
         /**
-         * <p>The name of the database.</p>
+         * <p>The database name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -506,7 +501,7 @@ public class OperateLogHubRequest extends Request {
         }
 
         /**
-         * <p>The name of the table.</p>
+         * <p>The table name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -519,7 +514,7 @@ public class OperateLogHubRequest extends Request {
         }
 
         /**
-         * <p>The name of the database account.</p>
+         * <p>The username.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -593,7 +588,7 @@ public class OperateLogHubRequest extends Request {
             } 
 
             /**
-             * <p>The value of the log keyword.</p>
+             * <p>The value that corresponds to the keyword.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

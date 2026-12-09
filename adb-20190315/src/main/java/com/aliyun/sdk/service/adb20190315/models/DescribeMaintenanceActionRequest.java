@@ -188,12 +188,12 @@ public class DescribeMaintenanceActionRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to return the information about pending or historical O&amp;M events. Valid values:</p>
+         * <p>Specifies whether to return the details of pending or historical O&amp;M events. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: returns the information about pending O&amp;M event.</li>
-         * <li><strong>1</strong>: returns the information about historical O&amp;M event.</li>
+         * <li><strong>0</strong>: returns the details of pending O&amp;M events</li>
+         * <li><strong>1</strong>: returns the details of historical O&amp;M events</li>
          * </ul>
-         * <p>If you do not specify this parameter, the information about pending O&amp;M event are returned.</p>
+         * <p>If this parameter is left empty, the details of pending O&amp;M events are returned by default.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -223,7 +223,7 @@ public class DescribeMaintenanceActionRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page 1. Default value: <strong>1</strong>.</p>
+         * <p>The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -235,7 +235,7 @@ public class DescribeMaintenanceActionRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: <strong>30</strong>, <strong>50</strong>, and <strong>100</strong>. Default value: 30.</p>
+         * <p>The number of entries per page. Valid values: <strong>30</strong> (default), <strong>50</strong>, and <strong>100</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -247,10 +247,10 @@ public class DescribeMaintenanceActionRequest extends Request {
         }
 
         /**
-         * <p>The region ID. Valid values:</p>
+         * <p>The region. Valid values:</p>
          * <ul>
-         * <li>The ID of the region where the O&amp;M event occurs. Example: <code>cn-hangzhou</code>. You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</li>
-         * <li>You can also set Region to <code>all</code> to query the O&amp;M events in all regions. If you set <code>Region</code> to <code>all</code>, you must set <code>TaskType</code> to <code>all</code>.</li>
+         * <li>The region ID of the region where the O&amp;M event occurs, such as <code>cn-hangzhou</code>. You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.</li>
+         * <li>You can also enter <code>all</code> to view all O&amp;M events in all regions under the current account. When <code>Region</code> is set to <code>all</code>, <code>TaskType</code> must also be set to <code>all</code>.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -264,9 +264,9 @@ public class DescribeMaintenanceActionRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region where the O&amp;M event occurs.</p>
+         * <p>The region ID of the region where the O&amp;M event occurs.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -300,8 +300,8 @@ public class DescribeMaintenanceActionRequest extends Request {
         /**
          * <p>The type of the O&amp;M event. Valid values:</p>
          * <ul>
-         * <li><strong>rds_apsaradb_upgrade</strong>: database software upgrades.</li>
-         * <li><strong>all</strong>: all the O&amp;M events in all regions within the current account. If you set <code>Region</code> to <code>all</code>, you must set <code>TaskType</code> to <code>all</code>.</li>
+         * <li><strong>rds_apsaradb_upgrade</strong>: database software upgrade</li>
+         * <li><strong>all</strong>: all O&amp;M events in all regions under the current account. When <code>Region</code> is set to <code>all</code>, <code>TaskType</code> must also be set to <code>all</code>.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

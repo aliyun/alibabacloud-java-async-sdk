@@ -119,7 +119,7 @@ public class DescribeAvailableAdvicesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The queried suggestions.</p>
+         * <p>The details.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -127,7 +127,7 @@ public class DescribeAvailableAdvicesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the returned page. The value must be an integer that is greater than 0. Default value: 1.</p>
+         * <p>The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -138,9 +138,9 @@ public class DescribeAvailableAdvicesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries returned per page. Default value: 30. Valid values:</p>
+         * <p>The number of entries per page. Valid values:</p>
          * <ul>
-         * <li><strong>30</strong></li>
+         * <li><strong>30</strong> (default)</li>
          * <li><strong>50</strong></li>
          * <li><strong>100</strong></li>
          * </ul>
@@ -154,7 +154,7 @@ public class DescribeAvailableAdvicesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>96A55627-28E9-5E47-B8F6-D786BE551349</p>
@@ -165,7 +165,7 @@ public class DescribeAvailableAdvicesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the table in the DatabaseName.TableName format.</p>
+         * <p>The list of concatenated strings of database names and table names.</p>
          */
         public Builder schemaTableNames(java.util.List<String> schemaTableNames) {
             this.schemaTableNames = schemaTableNames;
@@ -173,7 +173,7 @@ public class DescribeAvailableAdvicesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned. The value must be an integer that is greater than or equal to 0. Default value: 0.</p>
+         * <p>The total number of returned results. The value is greater than or equal to 0 and less than or equal to the maximum value of the Integer data type. Default value: 0.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -372,7 +372,7 @@ public class DescribeAvailableAdvicesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the suggestion was generated. The time follows the ISO 8601 standard in the yyyyMMdd format. The time is displayed in UTC.</p>
+             * <p>The time when the suggestion was generated, in the yyyyMMdd format (UTC).</p>
              * 
              * <strong>example:</strong>
              * <p>20221124</p>
@@ -396,8 +396,8 @@ public class DescribeAvailableAdvicesResponseBody extends TeaModel {
             /**
              * <p>The type of the suggestion. Valid values:</p>
              * <ul>
-             * <li><strong>Index</strong>: index optimization.</li>
-             * <li><strong>Tiering</strong>: hot and cold data optimization.</li>
+             * <li><strong>Index</strong>: Index optimization.</li>
+             * <li><strong>Tiering</strong>: Hot and cold data optimization.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -412,7 +412,7 @@ public class DescribeAvailableAdvicesResponseBody extends TeaModel {
              * <p>The benefit of the suggestion.</p>
              * 
              * <strong>example:</strong>
-             * <p>0.4 GB of storage saved</p>
+             * <p>Save 0.4 GB of storage space.</p>
              */
             public Builder benefit(String benefit) {
                 this.benefit = benefit;
@@ -420,7 +420,10 @@ public class DescribeAvailableAdvicesResponseBody extends TeaModel {
             }
 
             /**
-             * IndexFields.
+             * <p>The index fields.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>index</p>
              */
             public Builder indexFields(String indexFields) {
                 this.indexFields = indexFields;
@@ -428,7 +431,7 @@ public class DescribeAvailableAdvicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number. Pages start from 1. Default value: 1.</p>
+             * <p>The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -455,10 +458,10 @@ public class DescribeAvailableAdvicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reason why the suggestion was generated.</p>
+             * <p>The reason for generating optimization suggestions.</p>
              * 
              * <strong>example:</strong>
-             * <p>Unused for 15 days, historical usage less than 1%</p>
+             * <p>Unused for 15 days, historical usage less than 1%.</p>
              */
             public Builder reason(String reason) {
                 this.reason = reason;
@@ -466,7 +469,7 @@ public class DescribeAvailableAdvicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SQL statement that is used to apply the suggestion.</p>
+             * <p>The SQL statement used to apply the suggestion.</p>
              * 
              * <strong>example:</strong>
              * <p>alter table <code>schema1</code>.<code>table1</code> drop key col1_1_idx</p>
@@ -477,7 +480,7 @@ public class DescribeAvailableAdvicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the schema.</p>
+             * <p>The database name.</p>
              * 
              * <strong>example:</strong>
              * <p>adb_demo</p>
@@ -488,7 +491,7 @@ public class DescribeAvailableAdvicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the table.</p>
+             * <p>The table name.</p>
              * 
              * <strong>example:</strong>
              * <p>test_table</p>
@@ -499,7 +502,7 @@ public class DescribeAvailableAdvicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries returned. Minimum value: 0. Default value: 0.</p>
+             * <p>The total number of returned suggestions. The value is greater than or equal to 0 and less than or equal to the maximum value of the Integer data type. Default value: 0.</p>
              * 
              * <strong>example:</strong>
              * <p>30</p>

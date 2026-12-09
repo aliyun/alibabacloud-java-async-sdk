@@ -131,7 +131,7 @@ public class ApplyAdviceByIdRequest extends Request {
         } 
 
         /**
-         * <p>The date when the suggestion is generated. Specify the date in the yyyyMMdd format. The date must be in UTC.</p>
+         * <p>The date when the suggestion was generated. Format: yyyyMMdd (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>20221101</p>
@@ -155,7 +155,10 @@ public class ApplyAdviceByIdRequest extends Request {
         }
 
         /**
-         * ApplyType.
+         * <p>The adoption type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DROP_INDEX</p>
          */
         public Builder applyType(String applyType) {
             this.putQueryParameter("ApplyType", applyType);
@@ -164,7 +167,10 @@ public class ApplyAdviceByIdRequest extends Request {
         }
 
         /**
-         * BuildImmediately.
+         * <p>Specifies whether to immediately start the build task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder buildImmediately(Boolean buildImmediately) {
             this.putQueryParameter("BuildImmediately", buildImmediately);
@@ -173,10 +179,7 @@ public class ApplyAdviceByIdRequest extends Request {
         }
 
         /**
-         * <p>The cluster ID.</p>
-         * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.</p>
-         * </blockquote>
+         * <p>The cluster ID. You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the cluster ID of a Data Warehouse Edition cluster.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -189,10 +192,7 @@ public class ApplyAdviceByIdRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster.</p>
-         * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
-         * </blockquote>
+         * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query available regions.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

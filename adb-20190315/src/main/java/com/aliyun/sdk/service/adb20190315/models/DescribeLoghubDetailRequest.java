@@ -162,7 +162,7 @@ public class DescribeLoghubDetailRequest extends Request {
         } 
 
         /**
-         * <p>The name of the log shipping job.</p>
+         * <p>The name of the Simple Log Service delivery task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -193,7 +193,7 @@ public class DescribeLoghubDetailRequest extends Request {
         }
 
         /**
-         * <p>The name of the Simple Log Service project.</p>
+         * <p>The name of the log project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

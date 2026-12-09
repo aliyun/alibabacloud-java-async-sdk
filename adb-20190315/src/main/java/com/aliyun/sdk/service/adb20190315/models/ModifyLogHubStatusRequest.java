@@ -178,9 +178,9 @@ public class ModifyLogHubStatusRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.</p>
+         * <p>The ID of the Data Warehouse Edition cluster.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the ID of the Data Warehouse Edition cluster.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -194,7 +194,7 @@ public class ModifyLogHubStatusRequest extends Request {
         }
 
         /**
-         * <p>The name of the log shipping job.</p>
+         * <p>The name of the delivery task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -207,7 +207,7 @@ public class ModifyLogHubStatusRequest extends Request {
         }
 
         /**
-         * <p>The name of the Logstore.</p>
+         * <p>The name of the Simple Log Service Logstore.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -269,13 +269,7 @@ public class ModifyLogHubStatusRequest extends Request {
         }
 
         /**
-         * <p>The status of the log shipping job.</p>
-         * <p>Valid values:</p>
-         * <ul>
-         * <li>Delete</li>
-         * <li>Pause</li>
-         * <li>Restart</li>
-         * </ul>
+         * <p>The SLS status.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

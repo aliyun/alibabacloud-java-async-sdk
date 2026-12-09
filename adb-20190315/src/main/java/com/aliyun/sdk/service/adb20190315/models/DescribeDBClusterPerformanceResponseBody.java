@@ -119,7 +119,7 @@ public class DescribeDBClusterPerformanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The information about the request denial. This parameter is returned only if Resource Access Management (RAM) permission verification failed.</p>
+         * <p>The details of the access denial. This field is returned only if RAM authentication fails.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -138,10 +138,10 @@ public class DescribeDBClusterPerformanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The cluster ID.</p>
+         * <p>The ID of the cluster.</p>
          * 
          * <strong>example:</strong>
-         * <p>am-************</p>
+         * <p>am-8vbf80pjcz*****</p>
          */
         public Builder DBClusterId(String DBClusterId) {
             this.DBClusterId = DBClusterId;
@@ -149,7 +149,7 @@ public class DescribeDBClusterPerformanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The end time of the query. The time follows the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mm:ssZ</em> format. The time is displayed in UTC.</p>
+         * <p>The end time of the query. Specify the time in the <i>yyyy-MM-ddTHH:mm:ssZ</i> format. The time must be in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-05-03T15:01:00Z</p>
@@ -160,7 +160,7 @@ public class DescribeDBClusterPerformanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried performance metrics.</p>
+         * <p>The list of cluster performance metrics.</p>
          */
         public Builder performances(java.util.List<Performances> performances) {
             this.performances = performances;
@@ -168,7 +168,7 @@ public class DescribeDBClusterPerformanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>25B56BC7-4978-40B3-9E48-4B7067******</p>
@@ -179,7 +179,7 @@ public class DescribeDBClusterPerformanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The start time of the query. The time follows the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mm:ssZ</em> format. The time is displayed in UTC.</p>
+         * <p>The start time of the query. Specify the time in the <i>yyyy-MM-ddTHH:mm:ssZ</i> format. The time must be in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-05-03T15:00:00Z</p>
@@ -274,7 +274,7 @@ public class DescribeDBClusterPerformanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the performance metric value. For more information about the performance metrics, see <a href="https://help.aliyun.com/document_detail/2863211.html">Metric overview</a>.</p>
+             * <p>The name of the performance metric, which is the value name of the monitoring metric. For more information about the metrics, see <a href="https://help.aliyun.com/document_detail/2863211.html">Overview of monitoring items</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>worker_avg_cpu_used</p>
@@ -285,7 +285,7 @@ public class DescribeDBClusterPerformanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tags that are added to the cluster.</p>
+             * <p>The tags.</p>
              * 
              * <strong>example:</strong>
              * <p>instance_name: &quot;amv-8vbf80pjcz*****&quot;</p>
@@ -296,7 +296,7 @@ public class DescribeDBClusterPerformanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The key that is used to obtain the name of the performance metric value.</p>
+             * <p>The English name of the corresponding metric.</p>
              * 
              * <strong>example:</strong>
              * <p>elastic_executor_avg_cpu_use</p>
@@ -307,7 +307,7 @@ public class DescribeDBClusterPerformanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The values of the queried performance metric.</p>
+             * <p>The details of the performance metric values.</p>
              */
             public Builder values(java.util.List<String> values) {
                 this.values = values;
@@ -398,7 +398,7 @@ public class DescribeDBClusterPerformanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The queried performance metric data.</p>
+             * <p>The list of performance data.</p>
              */
             public Builder series(java.util.List<Series> series) {
                 this.series = series;
@@ -406,7 +406,7 @@ public class DescribeDBClusterPerformanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the performance metric.</p>
+             * <p>The data unit.</p>
              * 
              * <strong>example:</strong>
              * <p>%</p>

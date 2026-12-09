@@ -203,7 +203,7 @@ public class DescribeInclinedTablesRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.</p>
+         * <p>The ID of the Data Warehouse Edition cluster.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -216,10 +216,10 @@ public class DescribeInclinedTablesRequest extends Request {
         }
 
         /**
-         * <p>The language in which you want to send requests and receive messages. Default value: zh. Valid values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -232,8 +232,7 @@ public class DescribeInclinedTablesRequest extends Request {
         }
 
         /**
-         * <p>The order by which to sort query results. Specify the parameter value in the JSON format.</p>
-         * <p>Example:</p>
+         * <p>The sort order of the results. The value must be an ordered JSON array. Specify the fields and the sort order in sequence. Example:</p>
          * <pre><code>[
          * 
          *     {
@@ -246,8 +245,9 @@ public class DescribeInclinedTablesRequest extends Request {
          * 
          * ]
          * </code></pre>
-         * <p>Field specifies the field by which to sort the query results. Set the value to Name. Type specifies the sorting order. Valid values: Desc and Asc.</p>
-         * <p>Field and Type are case-insensitive.</p>
+         * <p>Field: the name of the field by which to sort the results. Only the Name field is supported.
+         * Type: the sort order. Valid values: Desc for descending order, and Asc for ascending order.</p>
+         * <p>The values are not case-sensitive.</p>
          * 
          * <strong>example:</strong>
          * <p>[      {          &quot;Field&quot;:&quot;Name&quot;,          &quot;Type&quot;:&quot;Asc&quot;      }  ]</p>
@@ -277,7 +277,7 @@ public class DescribeInclinedTablesRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page 1. Default value: 1.</p>
+         * <p>The page number. The value must be a positive integer that does not exceed the maximum value of the INTEGER data type. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -309,7 +309,7 @@ public class DescribeInclinedTablesRequest extends Request {
         /**
          * <p>The region ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -340,10 +340,10 @@ public class DescribeInclinedTablesRequest extends Request {
         }
 
         /**
-         * <p>The type of the table. Valid values:</p>
+         * <p>The table type. Valid values:</p>
          * <ul>
-         * <li><strong>FactTable</strong>: the partitioned table.</li>
-         * <li><strong>DimensionTable</strong>: the dimension table.</li>
+         * <li><strong>FactTable</strong>: partitioned table</li>
+         * <li><strong>DimensionTable</strong>: dimension table</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

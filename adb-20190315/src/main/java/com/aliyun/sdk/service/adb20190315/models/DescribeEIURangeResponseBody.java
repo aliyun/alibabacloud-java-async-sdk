@@ -67,7 +67,7 @@ public class DescribeEIURangeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The queried information about the number of EIUs.</p>
+         * <p>The list of elastic I/O resource quantities.</p>
          */
         public Builder EIUInfo(EIUInfo EIUInfo) {
             this.EIUInfo = EIUInfo;
@@ -78,7 +78,7 @@ public class DescribeEIURangeResponseBody extends TeaModel {
          * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>D65A809F-34CE-4550-9BC1-0ED21ETG380</p>
+         * <p>D65A809F-34CE-4550-9BC1-0ED21ET****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -222,7 +222,10 @@ public class DescribeEIURangeResponseBody extends TeaModel {
             } 
 
             /**
-             * DefaultReservedNodeSize.
+             * <p>Reserved parameter. Not applicable.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>none</p>
              */
             public Builder defaultReservedNodeSize(String defaultReservedNodeSize) {
                 this.defaultReservedNodeSize = defaultReservedNodeSize;
@@ -230,7 +233,7 @@ public class DescribeEIURangeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The suggested value for the number of EIUs.</p>
+             * <p>The recommended elastic I/O resource count.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -241,7 +244,7 @@ public class DescribeEIURangeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The queried range for the number of EIUs.</p>
+             * <p>The list of valid ranges for the elastic I/O resource count.</p>
              */
             public Builder EIURange(java.util.List<Long> EIURange) {
                 this.EIURange = EIURange;
@@ -249,7 +252,7 @@ public class DescribeEIURangeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A reserved parameter.</p>
+             * <p>Reserved parameter. Not applicable.</p>
              * 
              * <strong>example:</strong>
              * <p>none</p>
@@ -260,7 +263,7 @@ public class DescribeEIURangeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A reserved parameter.</p>
+             * <p>Reserved parameter. Not applicable.</p>
              * 
              * <strong>example:</strong>
              * <p>none</p>
@@ -271,7 +274,7 @@ public class DescribeEIURangeResponseBody extends TeaModel {
             }
 
             /**
-             * ReservedNodeSizeRange.
+             * <p>Reserved parameter. Not applicable.</p>
              */
             public Builder reservedNodeSizeRange(java.util.List<String> reservedNodeSizeRange) {
                 this.reservedNodeSizeRange = reservedNodeSizeRange;
@@ -279,7 +282,7 @@ public class DescribeEIURangeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A reserved parameter.</p>
+             * <p>Reserved parameter. Not applicable.</p>
              * 
              * <strong>example:</strong>
              * <p>none</p>
@@ -290,7 +293,7 @@ public class DescribeEIURangeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A reserved parameter.</p>
+             * <p>Reserved parameter. Not applicable.</p>
              */
             public Builder storageResourceRange(java.util.List<String> storageResourceRange) {
                 this.storageResourceRange = storageResourceRange;

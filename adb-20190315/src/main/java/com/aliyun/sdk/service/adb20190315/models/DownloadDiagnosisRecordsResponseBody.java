@@ -67,7 +67,7 @@ public class DownloadDiagnosisRecordsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the download task.</p>
+         * <p>The download ID.</p>
          * 
          * <strong>example:</strong>
          * <p>68</p>

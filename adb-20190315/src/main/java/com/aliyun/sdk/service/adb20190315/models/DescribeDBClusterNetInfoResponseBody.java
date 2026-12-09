@@ -80,7 +80,7 @@ public class DescribeDBClusterNetInfoResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The network type of the cluster.</p>
+         * <p>Cluster network type.</p>
          * 
          * <strong>example:</strong>
          * <p>VPC</p>
@@ -91,7 +91,7 @@ public class DescribeDBClusterNetInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried network information about the cluster.</p>
+         * Items.
          */
         public Builder items(Items items) {
             this.items = items;
@@ -99,7 +99,7 @@ public class DescribeDBClusterNetInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>Request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1AD222E9-E606-4A42-BF6D-8A4442913CEF</p>
@@ -233,10 +233,7 @@ public class DescribeDBClusterNetInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The endpoint of the cluster.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>am-bpxxxxxxxx.ads.aliyuncs.com</p>
+             * ConnectionString.
              */
             public Builder connectionString(String connectionString) {
                 this.connectionString = connectionString;
@@ -244,10 +241,7 @@ public class DescribeDBClusterNetInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The prefix of the cluster endpoint.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>am-bpxxxxxxxx89k51380</p>
+             * ConnectionStringPrefix.
              */
             public Builder connectionStringPrefix(String connectionStringPrefix) {
                 this.connectionStringPrefix = connectionStringPrefix;
@@ -255,10 +249,7 @@ public class DescribeDBClusterNetInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP address.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>192.168.x.x</p>
+             * IPAddress.
              */
             public Builder IPAddress(String IPAddress) {
                 this.IPAddress = IPAddress;
@@ -266,14 +257,7 @@ public class DescribeDBClusterNetInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network type of the cluster. Valid values:</p>
-             * <ul>
-             * <li><strong>Public</strong>: public endpoint.</li>
-             * <li><strong>VPC</strong>: Virtual Private Cloud (VPC) endpoint.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>VPC</p>
+             * NetType.
              */
             public Builder netType(String netType) {
                 this.netType = netType;
@@ -281,10 +265,7 @@ public class DescribeDBClusterNetInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port number that is used to connect to the cluster.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3306</p>
+             * Port.
              */
             public Builder port(String port) {
                 this.port = port;
@@ -292,13 +273,7 @@ public class DescribeDBClusterNetInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC ID.</p>
-             * <blockquote>
-             * <p> If NetType is set to Public, an empty string is returned for this parameter.</p>
-             * </blockquote>
-             * 
-             * <strong>example:</strong>
-             * <p>vpc-xxxxxxxxx</p>
+             * VPCId.
              */
             public Builder VPCId(String VPCId) {
                 this.VPCId = VPCId;
@@ -306,13 +281,7 @@ public class DescribeDBClusterNetInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch ID.</p>
-             * <blockquote>
-             * <p> If NetType is set to Public, an empty string is returned for this parameter.</p>
-             * </blockquote>
-             * 
-             * <strong>example:</strong>
-             * <p>vsw-xxxxxx</p>
+             * VSwitchId.
              */
             public Builder vSwitchId(String vSwitchId) {
                 this.vSwitchId = vSwitchId;

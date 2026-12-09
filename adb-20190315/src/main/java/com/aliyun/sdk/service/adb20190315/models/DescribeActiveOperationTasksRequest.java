@@ -283,11 +283,14 @@ public class DescribeActiveOperationTasksRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether the O&amp;M task can be canceled. Valid values:</p>
+         * <p>Specifies whether the event can be canceled. Valid values:</p>
          * <ul>
-         * <li>-1: yes for all O&amp;M tasks.</li>
-         * <li>0: no.</li>
-         * <li>1: yes.</li>
+         * <li><p>-1: allows canceling all O&amp;M events</p>
+         * </li>
+         * <li><p>0: not allowed</p>
+         * </li>
+         * <li><p>1: allowed</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -300,11 +303,14 @@ public class DescribeActiveOperationTasksRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the execution time of the O&amp;M task can be changed. Valid values:</p>
+         * <p>Specifies whether the time can be modified. Valid values:</p>
          * <ul>
-         * <li>-1: yes for all O&amp;M tasks.</li>
-         * <li>0: no.</li>
-         * <li>1: yes.</li>
+         * <li><p>-1: allows modifying the time of all O&amp;M events</p>
+         * </li>
+         * <li><p>0: not allowed</p>
+         * </li>
+         * <li><p>1: allowed</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -317,11 +323,14 @@ public class DescribeActiveOperationTasksRequest extends Request {
         }
 
         /**
-         * <p>The trigger level of the O&amp;M task. Default value: all. Valid values:</p>
+         * <p>The change level. Default value: all. Valid values:</p>
          * <ul>
-         * <li>all: all task levels.</li>
-         * <li>S0: exception fixing.</li>
-         * <li>S1: system O&amp;M.</li>
+         * <li><p>all: all exception recovery and system O&amp;M levels</p>
+         * </li>
+         * <li><p>S0: exception recovery</p>
+         * </li>
+         * <li><p>S1: system O&amp;M</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -346,7 +355,7 @@ public class DescribeActiveOperationTasksRequest extends Request {
         }
 
         /**
-         * <p>The name of the cluster.</p>
+         * <p>The instance name.</p>
          * 
          * <strong>example:</strong>
          * <p>am-2ze307ym37t762hnl</p>
@@ -376,7 +385,7 @@ public class DescribeActiveOperationTasksRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page 1. Default value: 1.</p>
+         * <p>The page number. The value must be greater than 0. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -463,11 +472,14 @@ public class DescribeActiveOperationTasksRequest extends Request {
         }
 
         /**
-         * <p>The status of the O&amp;M task. Valid values:</p>
+         * <p>The task status. Valid values:</p>
          * <ul>
-         * <li>-1: all statuses.</li>
-         * <li>3: pending.</li>
-         * <li>4: executing.</li>
+         * <li><p>-1: all pending and running tasks</p>
+         * </li>
+         * <li><p>3: pending</p>
+         * </li>
+         * <li><p>4: running</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -480,7 +492,7 @@ public class DescribeActiveOperationTasksRequest extends Request {
         }
 
         /**
-         * <p>The type of the O&amp;M tasks that you want to query. Set the value to all to query all O&amp;M tasks configured by the Alibaba Cloud account.</p>
+         * <p>The task type. Set the value to all to query all tasks under the current user.</p>
          * 
          * <strong>example:</strong>
          * <p>all</p>

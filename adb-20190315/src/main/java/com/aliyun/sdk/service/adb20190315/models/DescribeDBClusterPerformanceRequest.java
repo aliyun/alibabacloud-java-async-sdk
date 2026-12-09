@@ -189,12 +189,12 @@ public class DescribeDBClusterPerformanceRequest extends Request {
         /**
          * <p>The ID of the AnalyticDB for MySQL cluster.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL clusters within a region.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the details of all AnalyticDB for MySQL clusters in a specified region, including the cluster IDs.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>am-************</p>
+         * <p>am-8vbf80pjcz*****</p>
          */
         public Builder DBClusterId(String DBClusterId) {
             this.putQueryParameter("DBClusterId", DBClusterId);
@@ -203,9 +203,9 @@ public class DescribeDBClusterPerformanceRequest extends Request {
         }
 
         /**
-         * <p>The end time of the query. Specify the time in the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mmZ</em> format. The time must be in UTC.</p>
+         * <p>The end time of the query. Specify the time in the <i>yyyy-MM-ddTHH:mmZ</i> format. The time must be in UTC.</p>
          * <blockquote>
-         * <p>The end time must be later than the start time. The maximum time range that can be specified is two days.</p>
+         * <p>The end time must be later than the start time. The time interval between the start time and the end time cannot exceed two days.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -218,7 +218,7 @@ public class DescribeDBClusterPerformanceRequest extends Request {
         }
 
         /**
-         * <p>The key of the performance metric that you want to query. Separate multiple keys with commas (,). For more information about the performance metrics, see <a href="https://help.aliyun.com/document_detail/2863211.html">Metric overview</a>.</p>
+         * <p>The names of the performance metrics to query, which are the keys of the monitoring items. Separate multiple values with commas (,). For more information about the supported metrics, see <a href="https://help.aliyun.com/document_detail/2863211.html">Overview of monitoring items</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>AnalyticDB_CPU</p>
@@ -248,7 +248,7 @@ public class DescribeDBClusterPerformanceRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster.</p>
+         * <p>The region where the cluster resides.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -291,7 +291,7 @@ public class DescribeDBClusterPerformanceRequest extends Request {
         }
 
         /**
-         * <p>The start time of the query. Specify the time in the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mmZ</em> format. The time must be in UTC.</p>
+         * <p>The start time of the query. Specify the time in the <i>yyyy-MM-ddTHH:mmZ</i> format. The time must be in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-05-03T15:00Z</p>

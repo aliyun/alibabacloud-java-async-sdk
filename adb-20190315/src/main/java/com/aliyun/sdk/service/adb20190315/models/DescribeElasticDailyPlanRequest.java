@@ -172,9 +172,9 @@ public class DescribeElasticDailyPlanRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</p>
+         * <p>The ID of the Data Warehouse Edition cluster.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the cluster IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a specific region.</p>
+         * <p>Call <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> to query the IDs of all Data Warehouse Edition clusters in the destination region.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -188,7 +188,7 @@ public class DescribeElasticDailyPlanRequest extends Request {
         }
 
         /**
-         * <p>The start date of the current-day scaling plan. Specify the date in the yyyy-MM-dd format.</p>
+         * <p>The start date of the daily scaling plan. Specify the date in the yyyy-MM-dd format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-12-02</p>
@@ -200,12 +200,16 @@ public class DescribeElasticDailyPlanRequest extends Request {
         }
 
         /**
-         * <p>The execution state of the current-day scaling plan. Separate multiple values with commas (,). Valid values:</p>
+         * <p>The execution status of the daily scaling plan. To query multiple statuses, separate them with commas (,). Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: The scaling plan is not executed.</li>
-         * <li><strong>2</strong>: The scaling plan is being executed.</li>
-         * <li><strong>3</strong>: The scaling plan is executed.</li>
-         * <li><strong>4</strong>: The scaling plan fails to be executed.</li>
+         * <li><p><strong>1</strong>: Not executed.</p>
+         * </li>
+         * <li><p><strong>2</strong>: Executing.</p>
+         * </li>
+         * <li><p><strong>3</strong>: Succeeded.</p>
+         * </li>
+         * <li><p><strong>4</strong>: Failed.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -218,10 +222,12 @@ public class DescribeElasticDailyPlanRequest extends Request {
         }
 
         /**
-         * <p>The name of the scaling plan. Valid values:</p>
+         * <p>The name of the scaling plan. The name must meet the following requirements:</p>
          * <ul>
-         * <li>The name must be 2 to 30 characters in length.</li>
-         * <li>The name can contain letters, digits, and underscores (_).</li>
+         * <li><p>It must be 2 to 30 characters in length.</p>
+         * </li>
+         * <li><p>It must consist of uppercase letters, lowercase letters, digits, and underscores (_).</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -272,7 +278,7 @@ public class DescribeElasticDailyPlanRequest extends Request {
         /**
          * <p>The name of the resource group.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/466685.html">DescribeDBResourceGroup</a> operation to query the resource group name.</p>
+         * <p>Call <a href="https://help.aliyun.com/document_detail/466685.html">DescribeDBResourceGroup</a> to query the name of the resource group.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

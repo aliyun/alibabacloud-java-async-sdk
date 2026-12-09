@@ -106,7 +106,7 @@ public class DescribeDBClusterHealthStatusResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Health state details of access nodes.</p>
+         * <p>The list of instance access node statuses.</p>
          */
         public Builder cs(Cs cs) {
             this.cs = cs;
@@ -114,7 +114,7 @@ public class DescribeDBClusterHealthStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Health state details of compute node groups.</p>
+         * <p>The list of compute node group health statuses.</p>
          */
         public Builder executor(Executor executor) {
             this.executor = executor;
@@ -122,18 +122,15 @@ public class DescribeDBClusterHealthStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The health state of the cluster. Valid values:</p>
+         * <p>The health status of the cluster. Valid values:</p>
          * <ul>
-         * <li><p><strong>RISK</strong>: risky</p>
-         * </li>
-         * <li><p><strong>NORMAL</strong>: healthy</p>
-         * </li>
-         * <li><p><strong>UNAVAILABLE</strong>: unavailable</p>
+         * <li><strong>RISK</strong>: at risk</li>
+         * <li><strong>NORMAL</strong>: healthy</li>
+         * <li><strong>UNAVAILABLE</strong>: unavailable<blockquote>
+         * <p>If the instance access node status, compute node group health status, and storage node group health status are all <strong>healthy</strong> and the instance health check succeeds, the cluster health status is <strong>healthy</strong>. If any of the three statuses is <strong>at risk</strong>, the cluster health status is <strong>at risk</strong>. If any of the three statuses is <strong>unavailable</strong>, the cluster health status is <strong>unavailable</strong>.</p>
+         * </blockquote>
          * </li>
          * </ul>
-         * <blockquote>
-         * <p>If the health states of access nodes, compute node groups, and storage node groups are all <strong>healthy</strong> and the cluster is detected to be alive, the health state of the cluster is <strong>healthy</strong>. If the preceding three health states include <strong>risky</strong>, the health state of the cluster is <strong>risky</strong>. If the preceding three health states include <strong>unavailable</strong>, the health state of the cluster is <strong>unavailable</strong>.</p>
-         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>NORMAL</p>
@@ -144,7 +141,7 @@ public class DescribeDBClusterHealthStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1AD222E9-E606-4A42-BF6D-8A4442913CEA</p>
@@ -155,7 +152,7 @@ public class DescribeDBClusterHealthStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Health state details of storage node groups.</p>
+         * <p>The list of storage node group health statuses.</p>
          */
         public Builder worker(Worker worker) {
             this.worker = worker;
@@ -260,7 +257,7 @@ public class DescribeDBClusterHealthStatusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of healthy access nodes.</p>
+             * <p>The number of healthy nodes.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -282,7 +279,7 @@ public class DescribeDBClusterHealthStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of risky access nodes.</p>
+             * <p>The number of at-risk nodes.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -293,9 +290,9 @@ public class DescribeDBClusterHealthStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The health state of access nodes. Valid values:</p>
+             * <p>The status of the instance access node. Valid values:</p>
              * <ul>
-             * <li><strong>RISK</strong>: risky</li>
+             * <li><strong>RISK</strong>: at risk</li>
              * <li><strong>NORMAL</strong>: healthy</li>
              * <li><strong>UNAVAILABLE</strong>: unavailable</li>
              * </ul>
@@ -309,7 +306,7 @@ public class DescribeDBClusterHealthStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of unavailable access nodes.</p>
+             * <p>The number of unavailable nodes.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -440,7 +437,7 @@ public class DescribeDBClusterHealthStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of risky compute node groups.</p>
+             * <p>The number of at-risk compute node groups.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -451,9 +448,9 @@ public class DescribeDBClusterHealthStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The health state of compute node groups. Valid values:</p>
+             * <p>The health status of the compute node group. Valid values:</p>
              * <ul>
-             * <li><strong>RISK</strong>: risky</li>
+             * <li><strong>RISK</strong>: at risk</li>
              * <li><strong>NORMAL</strong>: healthy</li>
              * <li><strong>UNAVAILABLE</strong>: unavailable</li>
              * </ul>
@@ -598,7 +595,7 @@ public class DescribeDBClusterHealthStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of risky storage node groups.</p>
+             * <p>The number of at-risk storage node groups.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -609,9 +606,9 @@ public class DescribeDBClusterHealthStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The health state of storage node groups. Valid values:</p>
+             * <p>The health status of the storage node group. Valid values:</p>
              * <ul>
-             * <li><strong>RISK</strong>: risky</li>
+             * <li><strong>RISK</strong>: at risk</li>
              * <li><strong>NORMAL</strong>: healthy</li>
              * <li><strong>UNAVAILABLE</strong>: unavailable</li>
              * </ul>

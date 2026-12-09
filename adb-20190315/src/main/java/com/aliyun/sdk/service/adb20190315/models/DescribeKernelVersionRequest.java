@@ -132,7 +132,9 @@ public class DescribeKernelVersionRequest extends Request {
         /**
          * <p>The cluster ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/98094.html">DescribeDBClusters</a> operation to query the information about all AnalyticDB for MySQL clusters within a region, including cluster IDs.</p>
+         * <ul>
+         * <li>You can call the <a href="https://help.aliyun.com/document_detail/98094.html">DescribeDBClusters</a> operation to query information about all clusters in a specified region, including cluster IDs.</li>
+         * </ul>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -164,9 +166,9 @@ public class DescribeKernelVersionRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster.</p>
+         * <p>The region ID.</p>
          * <blockquote>
-         * <p>You can call the DescribeRegions operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/612293.html">DescribeRegions</a> operation to query region IDs.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

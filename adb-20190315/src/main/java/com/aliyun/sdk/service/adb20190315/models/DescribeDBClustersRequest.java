@@ -242,10 +242,10 @@ public class DescribeDBClustersRequest extends Request {
         } 
 
         /**
-         * <p>The description of the cluster.</p>
+         * <p>The cluster description.</p>
          * <ul>
-         * <li>The description cannot start with <code>http://</code> or <code>https://</code>.</li>
-         * <li>The description must be 2 to 256 characters in length</li>
+         * <li>It cannot start with <code>http://</code> or <code>https://</code>.</li>
+         * <li>It must be 2 to 256 characters in length.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -258,9 +258,9 @@ public class DescribeDBClustersRequest extends Request {
         }
 
         /**
-         * <p>The cluster IDs.</p>
+         * <p>The cluster ID.</p>
          * <blockquote>
-         * <p>You can specify the ID of one cluster or IDs of more clusters within the preceding region.</p>
+         * <p>You can enter the ID of any cluster in the specified region.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -273,16 +273,16 @@ public class DescribeDBClustersRequest extends Request {
         }
 
         /**
-         * <p>The state of the cluster. Valid values:</p>
+         * <p>The cluster status. Valid values:</p>
          * <ul>
-         * <li><strong>Preparing</strong>: The cluster is being prepared.</li>
-         * <li><strong>Creating</strong>: The cluster is being created.</li>
-         * <li><strong>Restoring</strong>: The cluster is being restored from a backup.</li>
-         * <li><strong>Running</strong>: The cluster is running.</li>
-         * <li><strong>Deleting</strong>: The cluster is being deleted.</li>
-         * <li><strong>ClassChanging</strong>: The cluster specifications are being changed.</li>
-         * <li><strong>NetAddressCreating</strong>: A network connection is being created.</li>
-         * <li><strong>NetAddressDeleting</strong>: A network connection is being deleted.</li>
+         * <li><strong>Preparing</strong>: Preparing.</li>
+         * <li><strong>Creating</strong>: Creating.</li>
+         * <li><strong>Restoring</strong>: Restoring from a backup.</li>
+         * <li><strong>Running</strong>: Running.</li>
+         * <li><strong>Deleting</strong>: Deleting.</li>
+         * <li><strong>ClassChanging</strong>: Changing specifications.</li>
+         * <li><strong>NetAddressCreating</strong>: Creating a network.</li>
+         * <li><strong>NetAddressDeleting</strong>: Deleting a network.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -295,7 +295,15 @@ public class DescribeDBClustersRequest extends Request {
         }
 
         /**
-         * DBClusterVersion.
+         * <p>The cluster version. Valid values:</p>
+         * <ul>
+         * <li><strong>3.0</strong>: Data Warehouse Edition.</li>
+         * <li><strong>5.0</strong> (default): Data Lakehouse Edition, Enterprise Edition, and Basic Edition.</li>
+         * <li><strong>All</strong>: All editions, including Data Warehouse Edition, Data Lakehouse Edition, Enterprise Edition, and Basic Edition.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>3.0</p>
          */
         public Builder DBClusterVersion(String DBClusterVersion) {
             this.putQueryParameter("DBClusterVersion", DBClusterVersion);
@@ -304,7 +312,7 @@ public class DescribeDBClustersRequest extends Request {
         }
 
         /**
-         * <p>The version of the cluster. Set the value to <strong>3.0</strong>.</p>
+         * <p>The cluster version. Set the value to <strong>3.0</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>3.0</p>
@@ -334,7 +342,7 @@ public class DescribeDBClustersRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page 1. Default value: <strong>1</strong>.</p>
+         * <p>The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -363,9 +371,9 @@ public class DescribeDBClustersRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the clusters.</p>
+         * <p>The region ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the region IDs of available regions.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -379,7 +387,7 @@ public class DescribeDBClustersRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group.</p>
+         * <p>The resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-4690g37929XXXX</p>
@@ -409,7 +417,7 @@ public class DescribeDBClustersRequest extends Request {
         }
 
         /**
-         * <p>The tags that are added to the cluster.</p>
+         * <p>The list of tags.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
@@ -477,7 +485,7 @@ public class DescribeDBClustersRequest extends Request {
             } 
 
             /**
-             * <p>The key of tag N that is added to the cluster. You can use tags to filter clusters. A tag is a key-value pair. You can specify up to 20 tags in one request. The letter N specifies the sequence number of each key-value pair and must be unique. The values of N must be consecutive integers that start from 1. Each value of <code>Tag.N.Key</code> is paired with a value of <code>Tag.N.Value</code>.</p>
+             * <p>The tag key. You can filter the cluster list by tag. You can specify up to 20 tag key-value pairs. The number N in each tag key-value pair must be unique and must be a consecutive integer starting from 1. The value of <code>Tag.N.Key</code> corresponds to the value of <code>Tag.N.Value</code>.</p>
              * <blockquote>
              * <p>The tag key can be up to 64 characters in length and cannot start with <code>aliyun</code>, <code>acs:</code>, <code>http://</code>, or <code>https://</code>.</p>
              * </blockquote>
@@ -491,9 +499,9 @@ public class DescribeDBClustersRequest extends Request {
             }
 
             /**
-             * <p>The value of tag N that is added to the cluster. You can use tags to filter clusters. A tag is a key-value pair. You can specify up to 20 tags in one request. The letter N specifies the sequence number of each key-value pair and must be unique. The values of N must be consecutive integers that start from 1. Each value of <code>Tag.N.Key</code> is paired with a value of <code>Tag.N.Value</code>.</p>
+             * <p>The tag value. You can filter the cluster list by tag. You can specify up to 20 tag key-value pairs. The number N in each tag key-value pair must be unique and must be a consecutive integer starting from 1. The value of <code>Tag.N.Key</code> corresponds to the value of <code>Tag.N.Value</code>.</p>
              * <blockquote>
-             * <p>The tag key can be up to 64 characters in length and cannot start with <code>aliyun</code>, <code>acs:</code>, <code>http://</code>, or <code>https://</code>.</p>
+             * <p>The tag value can be up to 64 characters in length and cannot start with <code>aliyun</code>, <code>acs:</code>, <code>http://</code>, or <code>https://</code>.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>

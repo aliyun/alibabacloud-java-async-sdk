@@ -93,7 +93,7 @@ public class DescribeConnectionCountRecordsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The queried client IP addresses.</p>
+         * <p>The client IP address information.</p>
          */
         public Builder accessIpRecords(java.util.List<AccessIpRecords> accessIpRecords) {
             this.accessIpRecords = accessIpRecords;
@@ -123,7 +123,7 @@ public class DescribeConnectionCountRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried database accounts.</p>
+         * <p>The list of user information.</p>
          */
         public Builder userRecords(java.util.List<UserRecords> userRecords) {
             this.userRecords = userRecords;
@@ -189,7 +189,7 @@ public class DescribeConnectionCountRecordsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The IP address of the client.</p>
+             * <p>The client IP address.</p>
              * 
              * <strong>example:</strong>
              * <p>42.120.XX.XX</p>
@@ -281,7 +281,7 @@ public class DescribeConnectionCountRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The username of the database account.</p>
+             * <p>The username.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>

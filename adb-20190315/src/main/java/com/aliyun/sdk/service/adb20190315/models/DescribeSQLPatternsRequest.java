@@ -206,7 +206,7 @@ public class DescribeSQLPatternsRequest extends Request {
         /**
          * <p>The cluster ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the information about all AnalyticDB for MySQL clusters in a region, including cluster IDs.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the details of all AnalyticDB for MySQL clusters in a specified region, including the cluster ID.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -220,7 +220,7 @@ public class DescribeSQLPatternsRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query. Specify the time in the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mm:ssZ</em> format. The time must be in UTC.</p>
+         * <p>The end time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).</p>
          * <blockquote>
          * <p>The end time must be later than the start time.</p>
          * </blockquote>
@@ -236,7 +236,7 @@ public class DescribeSQLPatternsRequest extends Request {
         }
 
         /**
-         * <p>The keyword that is used for the query.</p>
+         * <p>The SQL keyword.</p>
          * 
          * <strong>example:</strong>
          * <p>SELECT</p>
@@ -248,12 +248,12 @@ public class DescribeSQLPatternsRequest extends Request {
         }
 
         /**
-         * <p>The language of file titles and error messages. Valid values:</p>
+         * <p>The language of the file title for downloaded files and some error messages. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong> (default): simplified Chinese.</li>
+         * <li><strong>zh</strong>: Simplified Chinese (default).</li>
          * <li><strong>en</strong>: English.</li>
          * <li><strong>ja</strong>: Japanese.</li>
-         * <li><strong>zh-tw</strong>: traditional Chinese.</li>
+         * <li><strong>zh-tw</strong>: Traditional Chinese.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -266,24 +266,24 @@ public class DescribeSQLPatternsRequest extends Request {
         }
 
         /**
-         * <p>The order by which to sort query results. Specify the parameter value in the JSON format. Example: <code>[{&quot;Field&quot;:&quot;AverageQueryTime&quot;,&quot;Type&quot;:&quot;Asc&quot;}]</code>.</p>
+         * <p>Specifies the sorting of the query results by a specified field. The format is a JSON string. Example: <code>[{&quot;Field&quot;:&quot;AverageQueryTime&quot;,&quot;Type&quot;:&quot;Asc&quot;}]</code>. The parameters are as follows:</p>
          * <ul>
-         * <li><p><code>Field</code> specifies the field by which to sort the query results. Valid values:</p>
+         * <li><p><code>Field</code>: the sorting field. Valid values:</p>
          * <ul>
-         * <li><code>PatternCreationTime</code>: the earliest commit time of the SQL pattern within the time range to query.</li>
-         * <li><code>AverageQueryTime</code>: the average total amount of time consumed by the SQL pattern within the time range to query.</li>
-         * <li><code>MaxQueryTime</code>: the maximum total amount of time consumed by the SQL pattern within the time range to query.</li>
-         * <li><code>AverageExecutionTime</code>: the average execution duration of the SQL pattern within the time range to query.</li>
-         * <li><code>MaxExecutionTime</code>: the maximum execution duration of the SQL pattern within the time range to query.</li>
-         * <li><code>AveragePeakMemory</code>: the average peak memory usage of the SQL pattern within the time range to query.</li>
-         * <li><code>MaxPeakMemory</code>: the maximum peak memory usage of the SQL pattern within the time range to query.</li>
-         * <li><code>AverageScanSize</code>: the average amount of data scanned based on the SQL pattern within the time range to query.</li>
-         * <li><code>MaxScanSize</code>: the maximum amount of data scanned based on the SQL pattern within the time range to query.</li>
-         * <li><code>QueryCount</code>: the number of queries performed in association with the SQL pattern within the time range to query.</li>
-         * <li><code>FailedCount</code>: the number of failed queries performed in association with the SQL pattern within the time range to query.</li>
+         * <li><code>PatternCreationTime</code>: the earliest commit time of the pattern within the query time range.</li>
+         * <li><code>AverageQueryTime</code>: the average total time consumed by the pattern within the query time range.</li>
+         * <li><code>MaxQueryTime</code>: the maximum total time consumed by the pattern within the query time range.</li>
+         * <li><code>AverageExecutionTime</code>: the average time taken to execute the pattern within the query time range.</li>
+         * <li><code>MaxExecutionTime</code>: the maximum time taken to execute the pattern within the query time range.</li>
+         * <li><code>AveragePeakMemory</code>: the average peak memory of the pattern within the query time range.</li>
+         * <li><code>MaxPeakMemory</code>: the maximum peak memory of the pattern within the query time range.</li>
+         * <li><code>AverageScanSize</code>: the average amount of data read by the pattern within the query time range.</li>
+         * <li><code>MaxScanSize</code>: the maximum amount of data read by the pattern within the query time range.</li>
+         * <li><code>QueryCount</code>: the number of executions of the pattern within the query time range.</li>
+         * <li><code>FailedCount</code>: the number of failures of the pattern within the query time range.</li>
          * </ul>
          * </li>
-         * <li><p><code>Type</code> specifies the sorting order. Valid values (case-insensitive):</p>
+         * <li><p><code>Type</code>: the sorting order. Valid values (case-insensitive):</p>
          * <ul>
          * <li><code>Asc</code>: ascending order.</li>
          * <li><code>Desc</code>: descending order.</li>
@@ -302,9 +302,9 @@ public class DescribeSQLPatternsRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page 1.</p>
+         * <p>The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type.</p>
          * <blockquote>
-         * <p>If you do not specify this parameter, the value <strong>1</strong> is used.</p>
+         * <p>If you do not specify this parameter, the default value is <strong>1</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -324,7 +324,7 @@ public class DescribeSQLPatternsRequest extends Request {
          * <li><strong>100</strong></li>
          * </ul>
          * <blockquote>
-         * <p>If you do not specify this parameter, the value <strong>30</strong> is used.</p>
+         * <p>If you do not specify this parameter, the default value is <strong>30</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -337,9 +337,9 @@ public class DescribeSQLPatternsRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster.</p>
+         * <p>The region ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the regions and zones supported by AnalyticDB for MySQL, including the region ID.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -353,7 +353,10 @@ public class DescribeSQLPatternsRequest extends Request {
         }
 
         /**
-         * SqlPatternHash.
+         * <p>The hash value of the SQL pattern, which is used to filter specific SQL patterns.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456789</p>
          */
         public Builder sqlPatternHash(Long sqlPatternHash) {
             this.putQueryParameter("SqlPatternHash", sqlPatternHash);
@@ -362,15 +365,13 @@ public class DescribeSQLPatternsRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query. Specify the time in the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mm:ssZ</em> format. The time must be in UTC.</p>
+         * <p>The start time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).</p>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>Only data within the last 14 days can be queried. For example, if the current time is 2021-11-22T12:00:00Z, you can query SQL patterns at a point in time as early as 2021-11-09T12:00:00Z.</p>
-         * </li>
-         * <li><p>The maximum time range that can be specified is 24 hours.</p>
-         * </li>
+         * <li>You can only query data from the last 14 days. For example, if the current time is 2021-11-22T12:00:00Z, the earliest data you can query is from 2021-11-09T12:00:00Z.</li>
+         * <li>The interval between the start time and the end time of the query cannot exceed 24 hours.</li>
          * </ul>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -383,7 +384,10 @@ public class DescribeSQLPatternsRequest extends Request {
         }
 
         /**
-         * UserName.
+         * <p>The username.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test_user</p>
          */
         public Builder userName(String userName) {
             this.putQueryParameter("UserName", userName);

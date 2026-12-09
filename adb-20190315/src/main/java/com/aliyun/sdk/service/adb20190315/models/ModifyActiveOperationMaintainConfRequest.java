@@ -199,7 +199,7 @@ public class ModifyActiveOperationMaintainConfRequest extends Request {
         } 
 
         /**
-         * <p>The days on which you want to execute O&amp;M events. Valid values: 1 to 7.</p>
+         * <p>The day of the week. Valid values: 1 to 7.</p>
          * 
          * <strong>example:</strong>
          * <p>1,2,3,4,5,6,7</p>
@@ -211,7 +211,7 @@ public class ModifyActiveOperationMaintainConfRequest extends Request {
         }
 
         /**
-         * <p>The unit of the O&amp;M cycle. Set the value to Week.</p>
+         * <p>The cycle type. Valid values: Week.</p>
          * 
          * <strong>example:</strong>
          * <p>Week</p>
@@ -223,7 +223,7 @@ public class ModifyActiveOperationMaintainConfRequest extends Request {
         }
 
         /**
-         * <p>The end time of the maintenance window.</p>
+         * <p>The end time. Format: HH:mm:ssZ.</p>
          * 
          * <strong>example:</strong>
          * <p>02:00:00Z</p>
@@ -235,7 +235,7 @@ public class ModifyActiveOperationMaintainConfRequest extends Request {
         }
 
         /**
-         * <p>The start time of the maintenance window.</p>
+         * <p>The start time. Format: HH:mm:ssZ.</p>
          * 
          * <strong>example:</strong>
          * <p>02:00:00Z</p>
@@ -304,10 +304,12 @@ public class ModifyActiveOperationMaintainConfRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable O&amp;M events.</p>
+         * <p>Specifies whether the feature is enabled. Valid values:</p>
          * <ul>
-         * <li>1: yes.</li>
-         * <li>0: no.</li>
+         * <li><p>1: Enabled.</p>
+         * </li>
+         * <li><p>0: Disabled.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

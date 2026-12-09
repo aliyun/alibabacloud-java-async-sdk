@@ -230,7 +230,7 @@ public class DescribeOversizeNonPartitionTableInfosRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query. Specify the time in the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mm:ssZ</em> format. The time must be in UTC.</p>
+         * <p>The end time of the query. The time is in UTC. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i>.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-05-03T15:01:00Z</p>
@@ -242,12 +242,12 @@ public class DescribeOversizeNonPartitionTableInfosRequest extends Request {
         }
 
         /**
-         * <p>The language of file titles and error messages. Valid values:</p>
+         * <p>The language of the file title for downloaded files and specific error messages. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: simplified Chinese.</li>
+         * <li><strong>zh</strong>: Simplified Chinese.</li>
          * <li><strong>en</strong>: English.</li>
          * <li><strong>ja</strong>: Japanese.</li>
-         * <li><strong>zh-tw</strong>: traditional Chinese.</li>
+         * <li><strong>zh-tw</strong>: Traditional Chinese.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -260,29 +260,27 @@ public class DescribeOversizeNonPartitionTableInfosRequest extends Request {
         }
 
         /**
-         * <p>The order by which to sort query results. Specify the parameter value in the JSON format. Example: <code>[{&quot;Field&quot;:&quot;SchemaName&quot;,&quot;Type&quot;:&quot;Desc&quot;}]</code>.</p>
+         * <p>Sorts the query results by a specified field. The value is a JSON string. Example: <code>[{&quot;Field&quot;:&quot;SchemaName&quot;,&quot;Type&quot;:&quot;Desc&quot;}]</code>. Parameters:</p>
          * <ul>
-         * <li><p><code>Field</code> specifies the field by which to sort the query results. Valid values:</p>
-         * <ul>
+         * <li><code>Field</code>: the field by which to sort the query results. Valid values:<ul>
          * <li><code>SchemaName</code>: the name of the database to which the table belongs.</li>
-         * <li><code>TableName</code>: the name of the table.</li>
-         * <li><code>IndexSize</code>: the data size of regular indexes.</li>
-         * <li><code>PrimaryKeySize</code>: the data size of the primary key index.</li>
-         * <li><code>DataSize</code>: the data size of table records.</li>
-         * <li><code>LocalDataSize</code>: the size of hot data.</li>
-         * <li><code>RemoteDataSize</code>: the size of cold data.</li>
-         * <li><code>SpaceRatio</code>: the storage percentage of the table.</li>
+         * <li><code>RowCount</code>: the number of rows in the table.</li>
+         * <li><code>IndexSize</code>: the amount of normal index data.</li>
+         * <li><code>PrimaryKeySize</code>: the amount of primary key index data.</li>
+         * <li><code>DataSize</code>: the amount of table record data.</li>
+         * <li><code>LocalDataSize</code>: the amount of hot data.</li>
+         * <li><code>RemoteDataSize</code>: the amount of cold data.</li>
+         * <li><code>SpaceRatio</code>: the storage space usage ratio.</li>
          * </ul>
          * </li>
-         * <li><p><code>Type</code> specifies the sorting order. Valid values:</p>
-         * <ul>
+         * <li><code>Type</code>: the sort order. Valid values:<ul>
          * <li><code>Asc</code>: ascending order.</li>
          * <li><code>Desc</code>: descending order.</li>
          * </ul>
          * </li>
          * </ul>
          * <blockquote>
-         * <p> If you do not specify this parameter, the query results are sorted by the total data size of each table in descending order.</p>
+         * <p>If this parameter is not specified, the results are sorted in descending order of the total data size of the target tables by default.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -313,7 +311,7 @@ public class DescribeOversizeNonPartitionTableInfosRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page 1.</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -368,7 +366,7 @@ public class DescribeOversizeNonPartitionTableInfosRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+         * <p>The start time of the query. The time is in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-09-06T03:06:00Z</p>

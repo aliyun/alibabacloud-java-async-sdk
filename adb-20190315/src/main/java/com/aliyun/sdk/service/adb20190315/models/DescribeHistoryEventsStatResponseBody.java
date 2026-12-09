@@ -67,7 +67,7 @@ public class DescribeHistoryEventsStatResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The queried events.</p>
+         * <p>The list of events.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -146,10 +146,10 @@ public class DescribeHistoryEventsStatResponseBody extends TeaModel {
             /**
              * <p>The system event category. Valid values:</p>
              * <ul>
-             * <li>Exception</li>
-             * <li>Optimize</li>
-             * <li>Notification</li>
-             * <li>Maintenance</li>
+             * <li>Exception: Exception events.</li>
+             * <li>Optimize: Optimization events.</li>
+             * <li>Notification: Notification events.</li>
+             * <li>Maintenance: Scheduled O&amp;M events.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -161,7 +161,7 @@ public class DescribeHistoryEventsStatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries returned.</p>
+             * <p>The total number of records.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>

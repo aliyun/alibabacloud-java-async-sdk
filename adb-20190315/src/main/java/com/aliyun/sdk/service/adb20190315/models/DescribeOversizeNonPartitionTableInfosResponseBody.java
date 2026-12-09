@@ -143,7 +143,7 @@ public class DescribeOversizeNonPartitionTableInfosResponseBody extends TeaModel
         }
 
         /**
-         * <p>The queried detection items and detection results.</p>
+         * <p>The list of check items and check results.</p>
          */
         public Builder detectionItems(java.util.List<DetectionItems> detectionItems) {
             this.detectionItems = detectionItems;
@@ -184,7 +184,7 @@ public class DescribeOversizeNonPartitionTableInfosResponseBody extends TeaModel
         }
 
         /**
-         * <p>The queried oversized non-partitioned tables.</p>
+         * <p>The list of tables.</p>
          */
         public Builder tables(java.util.List<Tables> tables) {
             this.tables = tables;
@@ -192,7 +192,7 @@ public class DescribeOversizeNonPartitionTableInfosResponseBody extends TeaModel
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>21</p>
@@ -274,10 +274,10 @@ public class DescribeOversizeNonPartitionTableInfosResponseBody extends TeaModel
             } 
 
             /**
-             * <p>The information about the detection result.</p>
+             * <p>The check result message.</p>
              * 
              * <strong>example:</strong>
-             * <p>Multiple oversized non-partitioned tables are detected.</p>
+             * <p>Tables with improper partitioning are detected.</p>
              */
             public Builder message(String message) {
                 this.message = message;
@@ -285,10 +285,10 @@ public class DescribeOversizeNonPartitionTableInfosResponseBody extends TeaModel
             }
 
             /**
-             * <p>The name of the detection item.</p>
+             * <p>The name of the check item.</p>
              * 
              * <strong>example:</strong>
-             * <p>Oversized non-partitioned tables</p>
+             * <p>Oversized non-partitioned table detection</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -296,7 +296,7 @@ public class DescribeOversizeNonPartitionTableInfosResponseBody extends TeaModel
             }
 
             /**
-             * <p>The severity level of the detection result. Valid values:</p>
+             * <p>The status of the check result. Valid values:</p>
              * <ul>
              * <li>NORMAL</li>
              * <li>WARNING</li>
@@ -462,9 +462,9 @@ public class DescribeOversizeNonPartitionTableInfosResponseBody extends TeaModel
             } 
 
             /**
-             * <p>The data size of table records. Unit: bytes.</p>
+             * <p>The amount of table record data. Unit: bytes.</p>
              * <blockquote>
-             * <p> The data size of table records does not include the data size of regular and primary key indexes.</p>
+             * <p>The amount of table record data does not include the data of normal indexes and primary key indexes.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -476,7 +476,7 @@ public class DescribeOversizeNonPartitionTableInfosResponseBody extends TeaModel
             }
 
             /**
-             * <p>The data size of regular indexes. Unit: bytes.</p>
+             * <p>The amount of normal index data. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>1073741824</p>
@@ -487,7 +487,7 @@ public class DescribeOversizeNonPartitionTableInfosResponseBody extends TeaModel
             }
 
             /**
-             * <p>The size of hot data. Unit: bytes.</p>
+             * <p>The amount of hot data. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>24696061952</p>
@@ -498,7 +498,7 @@ public class DescribeOversizeNonPartitionTableInfosResponseBody extends TeaModel
             }
 
             /**
-             * <p>The data size of the primary key index. Unit: bytes.</p>
+             * <p>The amount of primary key index data. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>2147483648</p>
@@ -509,7 +509,7 @@ public class DescribeOversizeNonPartitionTableInfosResponseBody extends TeaModel
             }
 
             /**
-             * <p>The size of cold data. Unit: bytes.</p>
+             * <p>The amount of cold data. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -542,9 +542,9 @@ public class DescribeOversizeNonPartitionTableInfosResponseBody extends TeaModel
             }
 
             /**
-             * <p>The storage percentage of the table. Unit: %.</p>
+             * <p>The storage space usage ratio of the table. Unit: %.</p>
              * <blockquote>
-             * <p> Formula: Table storage percentage = Total data size of a table/Total data size of the cluster × 100%.</p>
+             * <p>Calculation formula: Storage space usage ratio of the table = (Total data size of the table / Total data size of the instance) × 100.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>

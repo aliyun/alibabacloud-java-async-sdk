@@ -1404,7 +1404,7 @@ public class DescribeWorkerDetectionResponseBody extends TeaModel {
              * <p>The name of the detection metric.</p>
              * 
              * <strong>example:</strong>
-             * <p>Table accesses</p>
+             * <p>Table access count</p>
              */
             public Builder metricName(String metricName) {
                 this.metricName = metricName;

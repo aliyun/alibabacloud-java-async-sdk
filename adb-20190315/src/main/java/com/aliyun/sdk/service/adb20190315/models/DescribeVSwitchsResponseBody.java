@@ -78,7 +78,7 @@ public class DescribeVSwitchsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried vSwitches.</p>
+         * <p>The details of the vSwitches.</p>
          */
         public Builder vSwitches(VSwitches vSwitches) {
             this.vSwitches = vSwitches;
@@ -261,7 +261,7 @@ public class DescribeVSwitchsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the Resource Access Management (RAM) user.</p>
+             * <p>The user ID.</p>
              * 
              * <strong>example:</strong>
              * <p>195813423043****</p>
@@ -272,7 +272,7 @@ public class DescribeVSwitchsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user channel.</p>
+             * <p>The user channel ID.</p>
              * 
              * <strong>example:</strong>
              * <p>26842</p>
@@ -294,7 +294,7 @@ public class DescribeVSwitchsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the vSwitch was created.</p>
+             * <p>The creation time of the vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-01-18T12:43:57Z</p>
@@ -305,7 +305,7 @@ public class DescribeVSwitchsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the vSwitch was modified.</p>
+             * <p>The update time of the vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-01-22T12:43:57Z</p>
@@ -316,7 +316,9 @@ public class DescribeVSwitchsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the vSwitch is the default vSwitch. Valid values: <strong>true</strong>: The vSwitch is the default vSwitch. <strong>false</strong>: The vSwitch is not the default vSwitch.</p>
+             * <p>Indicates whether the vSwitch is the default vSwitch. Valid values:
+             * <strong>true</strong>: The vSwitch is the default vSwitch.
+             * <strong>false</strong>: The vSwitch is not the default vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -327,7 +329,7 @@ public class DescribeVSwitchsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The zone ID of the vSwitch.</p>
+             * <p>The zone ID.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou-k</p>
@@ -338,7 +340,7 @@ public class DescribeVSwitchsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID of the vSwitch.</p>
+             * <p>The ID of the region to which the vSwitch belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -349,7 +351,9 @@ public class DescribeVSwitchsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The state of the vSwitch. Valid values: <strong>Pending</strong>: the vSwitch is being configured. <strong>Available</strong>: the vSwitch is available.</p>
+             * <p>The status of the vSwitch. Valid values:
+             * <strong>Pending</strong>: Configuring.
+             * <strong>Available</strong>: Available.</p>
              * 
              * <strong>example:</strong>
              * <p>Available</p>
@@ -360,7 +364,7 @@ public class DescribeVSwitchsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch ID.</p>
+             * <p>The ID of the vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-25bcdxs7pv1****</p>
@@ -374,7 +378,7 @@ public class DescribeVSwitchsResponseBody extends TeaModel {
              * <p>The name of the vSwitch.</p>
              * 
              * <strong>example:</strong>
-             * <p>VSW-Test-hangzhou-I</p>
+             * <p>VSW-test-Hangzhou-I</p>
              */
             public Builder vSwitchName(String vSwitchName) {
                 this.vSwitchName = vSwitchName;
@@ -428,7 +432,7 @@ public class DescribeVSwitchsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The queried vSwitch.</p>
+             * <p>The details of the vSwitches.</p>
              */
             public Builder vSwitch(java.util.List<VSwitch> vSwitch) {
                 this.vSwitch = vSwitch;

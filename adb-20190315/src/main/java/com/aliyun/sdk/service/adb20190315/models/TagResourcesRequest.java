@@ -179,7 +179,7 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster. You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query available region IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -192,19 +192,17 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the cluster to which to add a tag. If you want to add a tag to multiple clusters, click <strong>Add</strong> and enter the cluster IDs.</p>
+         * <p>The ID of the cluster to which you want to attach tags. To attach tags to multiple clusters at a time, click <strong>Add</strong> and enter the cluster IDs.</p>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>You can add tags to up to 50 clusters at a time.</p>
-         * </li>
-         * <li><p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the information about all AnalyticDB for MySQL clusters within a region, including cluster IDs.</p>
-         * </li>
+         * <li>You can attach tags to up to 50 clusters at a time.</li>
+         * <li>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the details of all AnalyticDB for MySQL clusters in the target region, including cluster IDs.</li>
          * </ul>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>am-bp1xxx.1</p>
+         * <p>[&quot;am-bp1gfds6a32s9****&quot;]</p>
          */
         public Builder resourceId(java.util.List<String> resourceId) {
             this.putQueryParameter("ResourceId", resourceId);
@@ -231,7 +229,7 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The type of the cluster. Set the value to <strong>ALIYUN::ADB::CLUSTER</strong>.</p>
+         * <p>The resource type. Valid values: <strong>ALIYUN::ADB::CLUSTER</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -244,7 +242,7 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The tags to add to the cluster.</p>
+         * <p>The tags.</p>
          * <p>This parameter is required.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
@@ -313,9 +311,9 @@ public class TagResourcesRequest extends Request {
             } 
 
             /**
-             * <p>The key of the tag. If you want to add multiple tags to a single cluster at a time, click <strong>Add</strong> and enter tag keys and values.</p>
+             * <p>The tag key. To add multiple tags to the target cluster at a time, click <strong>Add</strong> and enter the tag key and the corresponding tag value.</p>
              * <blockquote>
-             * <p>You can add up to 20 tags at a time.</p>
+             * <p>You can add up to 20 tag pairs at a time.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -327,9 +325,9 @@ public class TagResourcesRequest extends Request {
             }
 
             /**
-             * <p>The value of the tag. If you want to add multiple tags to a single cluster at a time, click <strong>Add</strong> and enter tag keys and values.</p>
+             * <p>The tag value. To add multiple tags to the target cluster at a time, click <strong>Add</strong> and enter the tag key and the corresponding tag value.</p>
              * <blockquote>
-             * <p>You can add up to 20 tags at a time.</p>
+             * <p>You can add up to 20 tag pairs at a time.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>

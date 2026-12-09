@@ -106,7 +106,7 @@ public class DescribeMaintenanceActionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The queried O&amp;M events.</p>
+         * <p>The list of events.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -147,7 +147,7 @@ public class DescribeMaintenanceActionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -372,7 +372,7 @@ public class DescribeMaintenanceActionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the O&amp;M event was created. The time follows the ISO 8601 standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time is displayed in UTC.</p>
+             * <p>The creation time of the O&amp;M event. The time is in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format (UTC time).</p>
              * 
              * <strong>example:</strong>
              * <p>2021-06-30T02:44:27Z</p>
@@ -383,7 +383,7 @@ public class DescribeMaintenanceActionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the cluster that is involved in the O&amp;M event.</p>
+             * <p>The ID of the cluster involved in the O&amp;M event.</p>
              * 
              * <strong>example:</strong>
              * <p>am-****************</p>
@@ -394,7 +394,7 @@ public class DescribeMaintenanceActionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database engine.</p>
+             * <p>The engine type of the database.</p>
              * 
              * <strong>example:</strong>
              * <p>analyticdb</p>
@@ -405,7 +405,7 @@ public class DescribeMaintenanceActionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version of the database engine.</p>
+             * <p>The database engine version number.</p>
              * 
              * <strong>example:</strong>
              * <p>3.0</p>
@@ -416,7 +416,7 @@ public class DescribeMaintenanceActionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The deadline before which the event can be executed. The time follows the ISO 8601 standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time is displayed in UTC.</p>
+             * <p>The latest time within the adjustable range for the execution time of the O&amp;M event. The time is in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format (UTC time).</p>
              * 
              * <strong>example:</strong>
              * <p>2021-07-04T15:59:59Z</p>
@@ -438,7 +438,7 @@ public class DescribeMaintenanceActionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The point in time at which the switchover time of the O&amp;M event was modified. The time follows the ISO 8601 standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time is displayed in UTC.</p>
+             * <p>The time when the switchover time of the O&amp;M event is modified. The time is in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format (UTC time).</p>
              * 
              * <strong>example:</strong>
              * <p>2021-07-03T06:33:00Z</p>
@@ -449,7 +449,7 @@ public class DescribeMaintenanceActionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The preparation time that is required before the pending O&amp;M event can be switched. The time is in the <code>HH:mm:ss</code> format.</p>
+             * <p>The preparation time required before the switchover of the O&amp;M event. The time is in the <code>HH:mm:ss</code> format.</p>
              * 
              * <strong>example:</strong>
              * <p>02:00:00</p>
@@ -460,7 +460,7 @@ public class DescribeMaintenanceActionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the region where the O&amp;M event occurs.</p>
+             * <p>The region ID of the region where the O&amp;M event occurs.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -473,7 +473,7 @@ public class DescribeMaintenanceActionResponseBody extends TeaModel {
             /**
              * <p>The execution result of the O&amp;M event.</p>
              * <blockquote>
-             * <p>This parameter is returned only when the value of <code>Status</code> is <strong>FAILED</strong> or <strong>CANCEL</strong>.</p>
+             * <p>This parameter is returned only when the value of <code>Status</code> is <strong>FAILED</strong> (the event is completed but the execution failed) or <strong>CANCEL</strong> (the event is canceled).</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -485,7 +485,7 @@ public class DescribeMaintenanceActionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the task was executed in the backend. The time follows the ISO 8601 standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time is displayed in UTC.</p>
+             * <p>The time when the O&amp;M event is executed in the background. The time is in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format (UTC time).</p>
              * 
              * <strong>example:</strong>
              * <p>2021-07-03T04:00:00Z</p>
@@ -496,20 +496,18 @@ public class DescribeMaintenanceActionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The state of the event.</p>
+             * <p>The status of the event.</p>
              * <ul>
-             * <li><p>If you set <code>IsHistory</code> to <strong>0</strong>, the state of the pending O&amp;M event is returned. Valid values:</p>
-             * <ul>
-             * <li><strong>WAITING_MODIFY</strong>: The start time of the O&amp;M event is waiting to be set.</li>
-             * <li><strong>WAITING</strong>: The O&amp;M event is waiting to be processed.</li>
-             * <li><strong>PROCESSING</strong>: The O&amp;M event is being processed. The switchover time of an event in this state cannot be changed.</li>
+             * <li>If you set <code>IsHistory</code> to <strong>0</strong>, the status details of pending O&amp;M events are returned. Valid values:<ul>
+             * <li><strong>WAITING_MODIFY</strong>: waiting for the user to set the start time of the O&amp;M event</li>
+             * <li><strong>WAITING</strong>: the O&amp;M event is waiting to be processed</li>
+             * <li><strong>PROCESSING</strong>: the O&amp;M event is being processed (you cannot modify the switchover time of an event in this state)</li>
              * </ul>
              * </li>
-             * <li><p>If you set <code>IsHistory</code> to <strong>1</strong>, the state of the historical O&amp;M event is returned. Valid values:</p>
-             * <ul>
-             * <li><strong>SUCCESS</strong>: The event ended and the execution succeeded.</li>
-             * <li><strong>FAILED</strong>: The event ended but the execution failed.</li>
-             * <li><strong>CANCEL</strong>: The event was canceled.</li>
+             * <li>If you set <code>IsHistory</code> to <strong>1</strong>, the status details of historical O&amp;M events are returned. Valid values:<ul>
+             * <li><strong>SUCCESS</strong>: the event is completed and executed successfully</li>
+             * <li><strong>FAILED</strong>: the event is completed but the execution failed</li>
+             * <li><strong>CANCEL</strong>: the event is canceled</li>
              * </ul>
              * </li>
              * </ul>
@@ -523,7 +521,7 @@ public class DescribeMaintenanceActionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the pending O&amp;M event is switched. The time follows the ISO 8601 standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time is displayed in UTC.</p>
+             * <p>The expected switchover time of the O&amp;M event. The time is in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format (UTC time).</p>
              * 
              * <strong>example:</strong>
              * <p>2021-07-03T06:00:00Z</p>
