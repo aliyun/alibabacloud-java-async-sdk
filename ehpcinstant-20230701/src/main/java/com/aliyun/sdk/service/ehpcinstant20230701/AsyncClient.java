@@ -35,6 +35,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateActionPlanResponse> createActionPlan(CreateActionPlanRequest request);
 
     /**
+     * @param request the request parameters of CreateFirewallPolicy  CreateFirewallPolicyRequest
+     * @return CreateFirewallPolicyResponse
+     */
+    CompletableFuture<CreateFirewallPolicyResponse> createFirewallPolicy(CreateFirewallPolicyRequest request);
+
+    /**
      * @param request the request parameters of CreateJob  CreateJobRequest
      * @return CreateJobResponse
      */
@@ -53,6 +59,18 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreatePoolResponse> createPool(CreatePoolRequest request);
 
     /**
+     * @param request the request parameters of CreateSchedulingPolicy  CreateSchedulingPolicyRequest
+     * @return CreateSchedulingPolicyResponse
+     */
+    CompletableFuture<CreateSchedulingPolicyResponse> createSchedulingPolicy(CreateSchedulingPolicyRequest request);
+
+    /**
+     * @param request the request parameters of CreateVpcConnection  CreateVpcConnectionRequest
+     * @return CreateVpcConnectionResponse
+     */
+    CompletableFuture<CreateVpcConnectionResponse> createVpcConnection(CreateVpcConnectionRequest request);
+
+    /**
      * <b>description</b> :
      * <p><em>Make sure that you fully understand E-HPC Instnat billing methods and <a href="https://help.aliyun.com/zh/e-hpc/e-hpc-instant/product-overview/billing-overview?spm=a2c4g.11186623.help-menu-57664.d_0_2_0.5fdd28422y6UvO">prices</a>.</em>*
      * This operation stops all Instant jobs that are managed by ActionPlanId.</p>
@@ -61,6 +79,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DeleteActionPlanResponse
      */
     CompletableFuture<DeleteActionPlanResponse> deleteActionPlan(DeleteActionPlanRequest request);
+
+    /**
+     * @param request the request parameters of DeleteFirewallPolicy  DeleteFirewallPolicyRequest
+     * @return DeleteFirewallPolicyResponse
+     */
+    CompletableFuture<DeleteFirewallPolicyResponse> deleteFirewallPolicy(DeleteFirewallPolicyRequest request);
 
     /**
      * @param request the request parameters of DeleteJobRecords  DeleteJobRecordsRequest
@@ -87,6 +111,24 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeletePoolResponse> deletePool(DeletePoolRequest request);
 
     /**
+     * @param request the request parameters of DeleteSchedulingPolicy  DeleteSchedulingPolicyRequest
+     * @return DeleteSchedulingPolicyResponse
+     */
+    CompletableFuture<DeleteSchedulingPolicyResponse> deleteSchedulingPolicy(DeleteSchedulingPolicyRequest request);
+
+    /**
+     * @param request the request parameters of DeleteVpcConnection  DeleteVpcConnectionRequest
+     * @return DeleteVpcConnectionResponse
+     */
+    CompletableFuture<DeleteVpcConnectionResponse> deleteVpcConnection(DeleteVpcConnectionRequest request);
+
+    /**
+     * @param request the request parameters of DescribeFirewallPolicy  DescribeFirewallPolicyRequest
+     * @return DescribeFirewallPolicyResponse
+     */
+    CompletableFuture<DescribeFirewallPolicyResponse> describeFirewallPolicy(DescribeFirewallPolicyRequest request);
+
+    /**
      * @param request the request parameters of DescribeJobMetricData  DescribeJobMetricDataRequest
      * @return DescribeJobMetricDataResponse
      */
@@ -103,6 +145,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DescribeJobResultsResponse
      */
     CompletableFuture<DescribeJobResultsResponse> describeJobResults(DescribeJobResultsRequest request);
+
+    /**
+     * @param request the request parameters of DescribeSchedulingPolicy  DescribeSchedulingPolicyRequest
+     * @return DescribeSchedulingPolicyResponse
+     */
+    CompletableFuture<DescribeSchedulingPolicyResponse> describeSchedulingPolicy(DescribeSchedulingPolicyRequest request);
 
     /**
      * @param request the request parameters of GetActionPlan  GetActionPlanRequest
@@ -174,6 +222,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListExecutorsResponse> listExecutors(ListExecutorsRequest request);
 
     /**
+     * @param request the request parameters of ListFirewallPolicies  ListFirewallPoliciesRequest
+     * @return ListFirewallPoliciesResponse
+     */
+    CompletableFuture<ListFirewallPoliciesResponse> listFirewallPolicies(ListFirewallPoliciesRequest request);
+
+    /**
      * @param request the request parameters of ListImages  ListImagesRequest
      * @return ListImagesResponse
      */
@@ -207,10 +261,22 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListPoolsResponse> listPools(ListPoolsRequest request);
 
     /**
+     * @param request the request parameters of ListSchedulingPolicies  ListSchedulingPoliciesRequest
+     * @return ListSchedulingPoliciesResponse
+     */
+    CompletableFuture<ListSchedulingPoliciesResponse> listSchedulingPolicies(ListSchedulingPoliciesRequest request);
+
+    /**
      * @param request the request parameters of ListTagResources  ListTagResourcesRequest
      * @return ListTagResourcesResponse
      */
     CompletableFuture<ListTagResourcesResponse> listTagResources(ListTagResourcesRequest request);
+
+    /**
+     * @param request the request parameters of ListVpcConnections  ListVpcConnectionsRequest
+     * @return ListVpcConnectionsResponse
+     */
+    CompletableFuture<ListVpcConnectionsResponse> listVpcConnections(ListVpcConnectionsRequest request);
 
     /**
      * @param request the request parameters of RemoveImage  RemoveImageRequest
@@ -243,6 +309,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateActionPlanResponse> updateActionPlan(UpdateActionPlanRequest request);
 
     /**
+     * @param request the request parameters of UpdateFirewallPolicy  UpdateFirewallPolicyRequest
+     * @return UpdateFirewallPolicyResponse
+     */
+    CompletableFuture<UpdateFirewallPolicyResponse> updateFirewallPolicy(UpdateFirewallPolicyRequest request);
+
+    /**
      * @param request the request parameters of UpdateJobRecordDuration  UpdateJobRecordDurationRequest
      * @return UpdateJobRecordDurationResponse
      */
@@ -259,5 +331,11 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpdatePoolResponse
      */
     CompletableFuture<UpdatePoolResponse> updatePool(UpdatePoolRequest request);
+
+    /**
+     * @param request the request parameters of UpdateSchedulingPolicy  UpdateSchedulingPolicyRequest
+     * @return UpdateSchedulingPolicyResponse
+     */
+    CompletableFuture<UpdateSchedulingPolicyResponse> updateSchedulingPolicy(UpdateSchedulingPolicyRequest request);
 
 }

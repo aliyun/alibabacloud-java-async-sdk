@@ -301,7 +301,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether to assign a public IP address to the job. Default value: false.</p>
+             * <p>Specifies whether to create a public IP address for the job. Default value: false.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -326,7 +326,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
              * <p>The vSwitches.</p>
              * 
              * <strong>example:</strong>
-             * <p>vsw-xxxx</p>
+             * <p>[&quot;vsw-xxx&quot;]</p>
              */
             public Builder vswitch(java.util.List<String> vswitch) {
                 this.vswitch = vswitch;
@@ -537,7 +537,11 @@ public class GetJobTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The computing power level. This parameter is valid only when the resource type is economy. Valid values: General: general-purpose. Performance: high-performance.</p>
+             * <p>The computing power level. This parameter is valid only when the resource type is economy. Valid values:</p>
+             * <ul>
+             * <li>General: general-purpose.</li>
+             * <li>Performance: compute-optimized.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>General</p>
@@ -689,7 +693,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
              * <p>The security group IDs.</p>
              * 
              * <strong>example:</strong>
-             * <p>sg-xxxx</p>
+             * <p>[&quot;sg-xxx&quot;]</p>
              */
             public Builder securityGroupIds(java.util.List<String> securityGroupIds) {
                 this.securityGroupIds = securityGroupIds;
@@ -844,7 +848,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The end index of the array job. Valid values: 0 to 4999. The value must be greater than or equal to the value of IndexStart.</p>
+             * <p>The end index of the array job. Valid values: 0 to 4999. The value must be greater than or equal to IndexStart.</p>
              * 
              * <strong>example:</strong>
              * <p>9</p>
@@ -1014,7 +1018,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The size of the cloud disk. Unit: GiB.</p>
+             * <p>The cloud disk size. Unit: GiB.</p>
              * 
              * <strong>example:</strong>
              * <p>40</p>
@@ -1025,7 +1029,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the cloud disk.</p>
+             * <p>The cloud disk type.</p>
              * 
              * <strong>example:</strong>
              * <p>System</p>
@@ -1158,7 +1162,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The array of cloud disks.</p>
+             * <p>The cloud disk array.</p>
              */
             public Builder disks(java.util.List<Disks> disks) {
                 this.disks = disks;
@@ -1191,7 +1195,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
              * <p>The instance types of the runtime environment.</p>
              * 
              * <strong>example:</strong>
-             * <p>ecs.c7a.8xlarge</p>
+             * <p>[&quot;ecs.c7.2xlarge&quot;]</p>
              */
             public Builder instanceTypes(java.util.List<String> instanceTypes) {
                 this.instanceTypes = instanceTypes;
@@ -1284,7 +1288,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The exit code of the task. This code is used together with the Action parameter to form a job retry rule. Valid values: 0 to 255.</p>
+             * <p>The task exit code. This code is used together with Action to form the job retry rule. Valid values: 0 to 255.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1604,7 +1608,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The container application ID.</p>
+             * <p>The ID of the container application.</p>
              * 
              * <strong>example:</strong>
              * <p>ci-vm-32k6LXAi3cOG</p>
@@ -1615,10 +1619,10 @@ public class GetJobTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The arguments for the container startup commands.</p>
+             * <p>The arguments for the startup commands of the container.</p>
              * 
              * <strong>example:</strong>
-             * <p>60s</p>
+             * <p>[&quot;60s&quot;]</p>
              */
             public Builder arg(java.util.List<String> arg) {
                 this.arg = arg;
@@ -1626,10 +1630,10 @@ public class GetJobTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The container startup commands.</p>
+             * <p>The startup commands of the container.</p>
              * 
              * <strong>example:</strong>
-             * <p>sleep</p>
+             * <p>[&quot;sleep&quot;]</p>
              */
             public Builder command(java.util.List<String> command) {
                 this.command = command;
@@ -1798,7 +1802,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The virtual machine application ID.</p>
+             * <p>The ID of the virtual machine application.</p>
              * 
              * <strong>example:</strong>
              * <p>ci-vm-9jc58Pm5Leky</p>
