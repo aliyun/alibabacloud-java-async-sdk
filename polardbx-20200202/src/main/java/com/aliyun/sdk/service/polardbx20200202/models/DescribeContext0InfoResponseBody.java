@@ -80,7 +80,7 @@ public class DescribeContext0InfoResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The access denial details.</p>
+         * <p>The details of the access denied error.</p>
          */
         public Builder accessDeniedDetail(AccessDeniedDetail accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -88,7 +88,7 @@ public class DescribeContext0InfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data details.</p>
+         * <p>The parameter details.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -285,7 +285,7 @@ public class DescribeContext0InfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the access denial.</p>
+             * <p>The no-permission type.</p>
              * 
              * <strong>example:</strong>
              * <p>ImplicitDeny</p>
@@ -296,7 +296,7 @@ public class DescribeContext0InfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the policy.</p>
+             * <p>The policy type.</p>
              * 
              * <strong>example:</strong>
              * <p>PRIORITY</p>
@@ -442,7 +442,7 @@ public class DescribeContext0InfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the target node: service or dashboard.</p>
+             * <p>The target node type. Valid values: service, dashboard.</p>
              * 
              * <strong>example:</strong>
              * <p>service</p>
@@ -453,7 +453,7 @@ public class DescribeContext0InfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port number.</p>
+             * <p>The port.</p>
              * 
              * <strong>example:</strong>
              * <p>3306</p>
@@ -464,7 +464,7 @@ public class DescribeContext0InfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the endpoint.</p>
+             * <p>The endpoint type.</p>
              * 
              * <strong>example:</strong>
              * <p>VPC</p>
@@ -497,7 +497,7 @@ public class DescribeContext0InfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC-connected instance ID.</p>
+             * <p>The VPC instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>pxc-spsil01pww4hfzjayd-cn-20251013180429</p>
@@ -643,7 +643,7 @@ public class DescribeContext0InfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the target node: service or dashboard.</p>
+             * <p>The target node type. Valid values: service, dashboard.</p>
              * 
              * <strong>example:</strong>
              * <p>service</p>
@@ -654,7 +654,7 @@ public class DescribeContext0InfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port number.</p>
+             * <p>The port.</p>
              * 
              * <strong>example:</strong>
              * <p>3306</p>
@@ -667,8 +667,8 @@ public class DescribeContext0InfoResponseBody extends TeaModel {
             /**
              * <p>The instance type. Valid values:</p>
              * <ul>
-             * <li><strong>ReadWrite</strong>: primary instance.</li>
-             * <li><strong>ReadOnly</strong>: read-only instance.</li>
+             * <li><strong>ReadWrite</strong>: Primary instance.</li>
+             * <li><strong>ReadOnly</strong>: Read-only instance.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -702,7 +702,7 @@ public class DescribeContext0InfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC-connected instance ID.</p>
+             * <p>The VPC instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-8vbdw66evguopfcfvieoi</p>
@@ -915,7 +915,7 @@ public class DescribeContext0InfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the target node: service or dashboard.</p>
+             * <p>The target node type. Valid values: service, dashboard.</p>
              * 
              * <strong>example:</strong>
              * <p>service</p>
@@ -928,13 +928,13 @@ public class DescribeContext0InfoResponseBody extends TeaModel {
             /**
              * <p>The node status. Valid values:</p>
              * <ul>
-             * <li><strong>0</strong>: running.</li>
-             * <li><strong>1</strong>: creating.</li>
-             * <li><strong>2</strong>: abnormal.</li>
-             * <li><strong>3</strong>: expired.</li>
-             * <li><strong>4</strong>: releasing.</li>
-             * <li><strong>5</strong>: released.</li>
-             * <li><strong>6</strong>: locked.</li>
+             * <li><strong>0</strong>: Running.</li>
+             * <li><strong>1</strong>: Creating.</li>
+             * <li><strong>2</strong>: Abnormal.</li>
+             * <li><strong>3</strong>: Expired.</li>
+             * <li><strong>4</strong>: Releasing.</li>
+             * <li><strong>5</strong>: Released.</li>
+             * <li><strong>6</strong>: Locked.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1011,6 +1011,9 @@ public class DescribeContext0InfoResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ReplicaSets")
         private java.util.List<ReplicaSets> replicaSets;
 
+        @com.aliyun.core.annotation.NameInMap("SSLEnabled")
+        private Boolean SSLEnabled;
+
         @com.aliyun.core.annotation.NameInMap("Status")
         private String status;
 
@@ -1037,6 +1040,7 @@ public class DescribeContext0InfoResponseBody extends TeaModel {
             this.openSearchInstanceName = builder.openSearchInstanceName;
             this.regionId = builder.regionId;
             this.replicaSets = builder.replicaSets;
+            this.SSLEnabled = builder.SSLEnabled;
             this.status = builder.status;
             this.storageType = builder.storageType;
             this.VPCId = builder.VPCId;
@@ -1123,6 +1127,13 @@ public class DescribeContext0InfoResponseBody extends TeaModel {
         }
 
         /**
+         * @return SSLEnabled
+         */
+        public Boolean getSSLEnabled() {
+            return this.SSLEnabled;
+        }
+
+        /**
          * @return status
          */
         public String getStatus() {
@@ -1168,6 +1179,7 @@ public class DescribeContext0InfoResponseBody extends TeaModel {
             private String openSearchInstanceName; 
             private String regionId; 
             private java.util.List<ReplicaSets> replicaSets; 
+            private Boolean SSLEnabled; 
             private String status; 
             private String storageType; 
             private String VPCId; 
@@ -1188,6 +1200,7 @@ public class DescribeContext0InfoResponseBody extends TeaModel {
                 this.openSearchInstanceName = model.openSearchInstanceName;
                 this.regionId = model.regionId;
                 this.replicaSets = model.replicaSets;
+                this.SSLEnabled = model.SSLEnabled;
                 this.status = model.status;
                 this.storageType = model.storageType;
                 this.VPCId = model.VPCId;
@@ -1207,7 +1220,7 @@ public class DescribeContext0InfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of endpoints.</p>
+             * <p>The endpoints.</p>
              */
             public Builder connAddrs(java.util.List<ConnAddrs> connAddrs) {
                 this.connAddrs = connAddrs;
@@ -1248,7 +1261,7 @@ public class DescribeContext0InfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The full tag of the currently confirmed minor version of the service. This parameter is empty if the version is unknown.</p>
+             * <p>The full tag of the currently confirmed minor version of the service. This field is empty when the version is unknown.</p>
              * 
              * <strong>example:</strong>
              * <p>polardb-2.6.0_release_contextdb-20261023</p>
@@ -1296,6 +1309,14 @@ public class DescribeContext0InfoResponseBody extends TeaModel {
              */
             public Builder replicaSets(java.util.List<ReplicaSets> replicaSets) {
                 this.replicaSets = replicaSets;
+                return this;
+            }
+
+            /**
+             * <p>The confirmed HTTPS status of the Context0 API and Dashboard. This takes effect after the switchover task is completed. If this field is missing in earlier versions, it should not be considered disabled.</p>
+             */
+            public Builder SSLEnabled(Boolean SSLEnabled) {
+                this.SSLEnabled = SSLEnabled;
                 return this;
             }
 
