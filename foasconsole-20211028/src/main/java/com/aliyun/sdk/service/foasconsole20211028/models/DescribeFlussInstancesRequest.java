@@ -130,7 +130,7 @@ public class DescribeFlussInstancesRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the Fluss instance used to filter results.</p>
+         * <p>The Fluss instance ID used to filter results.</p>
          * 
          * <strong>example:</strong>
          * <p>fluss-cn-xxx</p>
@@ -142,7 +142,7 @@ public class DescribeFlussInstancesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of instances to return in this request.</p>
+         * <p>The maximum number of instances to return in this query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -154,10 +154,10 @@ public class DescribeFlussInstancesRequest extends Request {
         }
 
         /**
-         * <p>The mark used to continue paging in a paged query.</p>
+         * <p>The token used to continue the paging query. This parameter is not currently supported.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxx</p>
+         * <p>placeholder</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -166,7 +166,7 @@ public class DescribeFlussInstancesRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from 1.</p>
+         * <p>The page number to query. Pages start from 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -178,7 +178,7 @@ public class DescribeFlussInstancesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of records to return in this request.</p>
+         * <p>The maximum number of data records to read in this request.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

@@ -80,7 +80,7 @@ public class CreateFlussInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The order information returned after the instance is created, including the order ID and the instance ID.</p>
+         * <p>The order information returned after the instance is created, including the order ID and instance ID.</p>
          */
         public Builder orderInfo(OrderInfo orderInfo) {
             this.orderInfo = orderInfo;

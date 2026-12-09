@@ -132,7 +132,7 @@ public class DescribeFlussInstancesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of Fluss instances returned in this request.</p>
+         * <p>The list of Fluss instances returned in this query.</p>
          */
         public Builder instances(java.util.List<FlussInstance> instances) {
             this.instances = instances;
@@ -140,7 +140,7 @@ public class DescribeFlussInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number returned in this request.</p>
+         * <p>The page number returned in this query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -173,7 +173,7 @@ public class DescribeFlussInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the query was successful. A value of <code>true</code> indicates success. A value of <code>false</code> indicates failure.</p>
+         * <p>Indicates whether the query was successful. A value of <code>true</code> indicates success, and a value of <code>false</code> indicates failure.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -181,7 +181,7 @@ public class DescribeFlussInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of records that meet the query conditions. This parameter is optional and is not returned by default.</p>
+         * <p>The total number of data records that meet the request conditions. This parameter is optional and is not returned by default.</p>
          * 
          * <strong>example:</strong>
          * <p>15</p>

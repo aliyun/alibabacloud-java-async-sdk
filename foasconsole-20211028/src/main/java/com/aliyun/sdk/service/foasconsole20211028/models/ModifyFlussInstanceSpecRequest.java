@@ -118,7 +118,7 @@ public class ModifyFlussInstanceSpecRequest extends Request {
         } 
 
         /**
-         * <p>The target resource specifications after the specification change, specified in the FlussResourceSpec structure. For example, you can specify the node specifications of TabletServer in the target specifications.</p>
+         * <p>The target resource specifications after the modification. Specify the value based on the <code>FlussResourceSpec</code> structure. For example, you can specify the node specifications for TabletServer in the target specifications.</p>
          * <p>This parameter is required.</p>
          */
         public Builder flussResourceSpec(FlussResourceSpec flussResourceSpec) {
@@ -129,7 +129,7 @@ public class ModifyFlussInstanceSpecRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Fluss instance whose resource specifications you want to modify.</p>
+         * <p>The ID of the Apache Fluss instance whose resource specifications you want to modify.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

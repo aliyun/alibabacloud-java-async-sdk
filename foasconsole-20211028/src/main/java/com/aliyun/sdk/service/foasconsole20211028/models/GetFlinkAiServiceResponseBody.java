@@ -80,7 +80,7 @@ public class GetFlinkAiServiceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The data transfer object for the Flink AI service.</p>
+         * <p>The data transfer object of the Flink AI service.</p>
          */
         public Builder flinkAiServiceDTO(FlinkAiServiceDTO flinkAiServiceDTO) {
             this.flinkAiServiceDTO = flinkAiServiceDTO;
@@ -207,7 +207,7 @@ public class GetFlinkAiServiceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether release protection is enabled.</p>
+             * <p>Indicates whether deletion protection is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -259,7 +259,7 @@ public class GetFlinkAiServiceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the AI service was activated, in the millisecond timestamp format.</p>
+             * <p>The activation time of the AI service. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1786934292</p>

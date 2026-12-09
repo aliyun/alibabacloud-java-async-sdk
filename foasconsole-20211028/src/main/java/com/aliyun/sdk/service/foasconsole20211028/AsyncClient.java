@@ -20,16 +20,34 @@ public interface AsyncClient extends SdkAutoCloseable {
     }
 
     /**
+     * @param request the request parameters of BuyLxCommodity  BuyLxCommodityRequest
+     * @return BuyLxCommodityResponse
+     */
+    CompletableFuture<BuyLxCommodityResponse> buyLxCommodity(BuyLxCommodityRequest request);
+
+    /**
+     * @param request the request parameters of CancelCloneNamespace  CancelCloneNamespaceRequest
+     * @return CancelCloneNamespaceResponse
+     */
+    CompletableFuture<CancelCloneNamespaceResponse> cancelCloneNamespace(CancelCloneNamespaceRequest request);
+
+    /**
      * @param request the request parameters of ChangeResourceGroup  ChangeResourceGroupRequest
      * @return ChangeResourceGroupResponse
      */
     CompletableFuture<ChangeResourceGroupResponse> changeResourceGroup(ChangeResourceGroupRequest request);
 
     /**
+     * @param request the request parameters of CloneNamespace  CloneNamespaceRequest
+     * @return CloneNamespaceResponse
+     */
+    CompletableFuture<CloneNamespaceResponse> cloneNamespace(CloneNamespaceRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Disables the Flink AI service.</p>
      * <blockquote>
-     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.</p>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.</p>
      * </blockquote>
      * 
      * @param request the request parameters of CloseFlinkAiService  CloseFlinkAiServiceRequest
@@ -110,6 +128,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteNamespaceResponse> deleteNamespace(DeleteNamespaceRequest request);
 
     /**
+     * @param request the request parameters of DescribeCloneNamespace  DescribeCloneNamespaceRequest
+     * @return DescribeCloneNamespaceResponse
+     */
+    CompletableFuture<DescribeCloneNamespaceResponse> describeCloneNamespace(DescribeCloneNamespaceRequest request);
+
+    /**
      * @param request the request parameters of DescribeFlussInstances  DescribeFlussInstancesRequest
      * @return DescribeFlussInstancesResponse
      */
@@ -118,8 +142,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>You cannot release a workspace in the following scenarios: - In pay-as-you-go mode, the workspace is in the Creating, Releasing, or Creation Timed Out state. - If the billing method is subscription, unsubscribe from the resources on the Unsubscription page in the User Center.
-     * <strong>AI/Agent invocation guide</strong>: If you call this API operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">officially encapsulated skill</a>. If you integrate the OpenAPI client and call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.</p>
+     * <p>You cannot release a workspace in the following scenarios: - In pay-as-you-go mode, the workspace is in the Creating, Releasing, or Creation Timed Out state. - For subscription workspaces, unsubscribe from the resources on the Unsubscription page in the User Center.
+     * <strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">officially encapsulated skill</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.</p>
      * </blockquote>
      * 
      * @param request the request parameters of DescribeInstances  DescribeInstancesRequest
@@ -167,7 +191,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <p>Retrieves the status of the Flink AI service.</p>
      * <blockquote>
-     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official platform-encapsulated skill</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.</p>
+     * <p><strong>AI and agent invocation guidelines</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or code agents, we recommend that you install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official skill encapsulated by the platform</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
      * </blockquote>
      * 
      * @param request the request parameters of GetFlinkAiService  GetFlinkAiServiceRequest
@@ -177,9 +201,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the usage of the free quota for Flink AI services.</p>
+     * <p>Retrieves the free quota usage for Flink AI.</p>
      * <blockquote>
-     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official platform-encapsulated skill</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.</p>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">officially packaged skill</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
      * </blockquote>
      * 
      * @param request the request parameters of GetFlinkAiServiceFreeQuota  GetFlinkAiServiceFreeQuotaRequest
@@ -201,15 +225,21 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the shutdown protection for Flink AI services.</p>
+     * <p>Modifies the shutdown protection for a Flink AI service.</p>
      * <blockquote>
-     * <p><strong>AI/Agent invocation guide</strong>: If you call this API in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official platform-encapsulated skill</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.</p>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
      * </blockquote>
      * 
      * @param request the request parameters of ModifyAiServiceProtection  ModifyAiServiceProtectionRequest
      * @return ModifyAiServiceProtectionResponse
      */
     CompletableFuture<ModifyAiServiceProtectionResponse> modifyAiServiceProtection(ModifyAiServiceProtectionRequest request);
+
+    /**
+     * @param request the request parameters of ModifyDns  ModifyDnsRequest
+     * @return ModifyDnsResponse
+     */
+    CompletableFuture<ModifyDnsResponse> modifyDns(ModifyDnsRequest request);
 
     /**
      * <b>description</b> :
@@ -225,6 +255,18 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ModifyFlussInstanceSpecResponse
      */
     CompletableFuture<ModifyFlussInstanceSpecResponse> modifyFlussInstanceSpec(ModifyFlussInstanceSpecRequest request);
+
+    /**
+     * @param request the request parameters of ModifyInstanceMetadata  ModifyInstanceMetadataRequest
+     * @return ModifyInstanceMetadataResponse
+     */
+    CompletableFuture<ModifyInstanceMetadataResponse> modifyInstanceMetadata(ModifyInstanceMetadataRequest request);
+
+    /**
+     * @param request the request parameters of ModifyInstanceMonitorType  ModifyInstanceMonitorTypeRequest
+     * @return ModifyInstanceMonitorTypeResponse
+     */
+    CompletableFuture<ModifyInstanceMonitorTypeResponse> modifyInstanceMonitorType(ModifyInstanceMonitorTypeRequest request);
 
     /**
      * <b>description</b> :
@@ -275,7 +317,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <p>Activates the Flink AI service.</p>
      * <blockquote>
-     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official skill encapsulated by the platform</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.</p>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.</p>
      * </blockquote>
      * 
      * @param request the request parameters of OpenFlinkAiService  OpenFlinkAiServiceRequest
