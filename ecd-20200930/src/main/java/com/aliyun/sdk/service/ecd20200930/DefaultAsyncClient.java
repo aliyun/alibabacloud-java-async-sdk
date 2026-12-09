@@ -4411,6 +4411,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of GetP2PToken  GetP2PTokenRequest
+     * @return GetP2PTokenResponse
+     */
+    @Override
+    public CompletableFuture<GetP2PTokenResponse> getP2PToken(GetP2PTokenRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetP2PToken").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetP2PTokenResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetP2PTokenResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of GetPeripheralDriverSwitchStatus  GetPeripheralDriverSwitchStatusRequest
      * @return GetPeripheralDriverSwitchStatusResponse
      */

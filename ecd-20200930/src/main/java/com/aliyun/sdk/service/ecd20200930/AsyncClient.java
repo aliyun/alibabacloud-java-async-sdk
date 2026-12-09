@@ -1751,6 +1751,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetOfficeSiteSsoStatusResponse> getOfficeSiteSsoStatus(GetOfficeSiteSsoStatusRequest request);
 
     /**
+     * @param request the request parameters of GetP2PToken  GetP2PTokenRequest
+     * @return GetP2PTokenResponse
+     */
+    CompletableFuture<GetP2PTokenResponse> getP2PToken(GetP2PTokenRequest request);
+
+    /**
      * @param request the request parameters of GetPeripheralDriverSwitchStatus  GetPeripheralDriverSwitchStatusRequest
      * @return GetPeripheralDriverSwitchStatusResponse
      */
