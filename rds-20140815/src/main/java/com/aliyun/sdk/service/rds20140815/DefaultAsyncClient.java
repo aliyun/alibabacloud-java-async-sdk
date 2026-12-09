@@ -3092,7 +3092,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -5230,7 +5230,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Applicable engine</h3>
      * <p>ApsaraDB RDS for PostgreSQL.</p>
      * 
      * @param request the request parameters of DescribePGHbaConfig  DescribePGHbaConfigRequest
@@ -7527,7 +7527,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/98818.html">Automatic backup policy settings for ApsaraDB RDS for MySQL</a></li>
@@ -8890,15 +8890,15 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for PostgreSQL</p>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts of the operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/349288.html">Connect ApsaraDB RDS for PostgreSQL to a self-managed AD domain</a></li>
-     * <li><a href="https://www.postgresql.org/docs/11/auth-pg-hba-conf.html">PostgreSQL pg_hba.conf introduction</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/349288.html">Connect an ApsaraDB RDS for PostgreSQL instance to a self-managed domain</a></li>
+     * <li><a href="https://www.postgresql.org/docs/11/auth-pg-hba-conf.html">Introduction to PostgreSQL pg_hba.conf</a></li>
      * </ul>
      * 
      * @param request the request parameters of ModifyPGHbaConfig  ModifyPGHbaConfigRequest

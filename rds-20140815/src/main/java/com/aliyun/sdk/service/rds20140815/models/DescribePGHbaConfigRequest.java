@@ -144,7 +144,7 @@ public class DescribePGHbaConfigRequest extends Request {
         } 
 
         /**
-         * <p>A reserved parameter. You do not need to configure this parameter.</p>
+         * <p>The reserved parameter. No configuration is required.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -156,7 +156,7 @@ public class DescribePGHbaConfigRequest extends Request {
         }
 
         /**
-         * <p>The instance ID. You can call DescribeDBInstances to obtain the instance ID.</p>
+         * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
