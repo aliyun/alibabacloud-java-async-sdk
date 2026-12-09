@@ -50,6 +50,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CheckServiceLinkedRoleResponse> checkServiceLinkedRole(CheckServiceLinkedRoleRequest request);
 
     /**
+     * @param request the request parameters of CreateAIResource  CreateAIResourceRequest
+     * @return CreateAIResourceResponse
+     */
+    CompletableFuture<CreateAIResourceResponse> createAIResource(CreateAIResourceRequest request);
+
+    /**
      * <b>description</b> :
      * <blockquote>
      * <p>Warning: You can only create pay-as-you-go clusters for pay-as-you-go instances. You can create clusters of either billing method for subscription instances.</p>
@@ -146,6 +152,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DeleteVirtualClusterResponse
      */
     CompletableFuture<DeleteVirtualClusterResponse> deleteVirtualCluster(DeleteVirtualClusterRequest request);
+
+    /**
+     * @param request the request parameters of DescribeAIResource  DescribeAIResourceRequest
+     * @return DescribeAIResourceResponse
+     */
+    CompletableFuture<DescribeAIResourceResponse> describeAIResource(DescribeAIResourceRequest request);
 
     /**
      * @param request the request parameters of DescribeAllDBInstanceClass  DescribeAllDBInstanceClassRequest
