@@ -111,7 +111,7 @@ public class CreateExternalAgentRequest extends Request {
         }
 
         /**
-         * <p>The reserved query parameter. The backend does not provide idempotency guarantees for deduplication or restoring the original acceptance result based on this identifier at this time.</p>
+         * <p>The reserved query parameter. Currently, the backend does not provide idempotency guarantees for deduplication or restoration of the original acceptance result based on this identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>client-token-1</p>
@@ -169,7 +169,7 @@ public class CreateExternalAgentRequest extends Request {
             } 
 
             /**
-             * <p>Required when a credential reference item is passed. Validated by the backend.</p>
+             * <p>Required when a credential reference item is passed. Verified by the backend.</p>
              * 
              * <strong>example:</strong>
              * <p>cred-example</p>
@@ -226,7 +226,7 @@ public class CreateExternalAgentRequest extends Request {
             } 
 
             /**
-             * <p>This list must be explicitly provided and cannot be null when the environment object is passed. The list is replaced as a whole. If environment is not passed during an update, the original binding is retained. If an empty list is passed or environment is null, the binding is cleared. Only the credential ID is passed, not the actual secret key.</p>
+             * <p>This list must be explicitly provided and cannot be null when the environment object is passed. The list is replaced as a whole. If environment is not passed during an update, the original binding is retained. If an empty list is passed or environment is null, the binding is cleared. Only the credential ID is passed, not the actual key.</p>
              */
             public Builder credentialReferences(java.util.List<CredentialReferences> credentialReferences) {
                 this.credentialReferences = credentialReferences;
@@ -319,7 +319,7 @@ public class CreateExternalAgentRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to enable the token quota. Defaults to true if not specified. Passing false disables and deletes existing quota rules.</p>
+             * <p>Specifies whether to enable the token quota. If this parameter is not specified, the default value is true. If you set this parameter to false, the quota is disabled and existing quota rules are deleted.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -330,7 +330,7 @@ public class CreateExternalAgentRequest extends Request {
             }
 
             /**
-             * <p>The quota limit type. Required and validated by the backend when the quota is enabled. Fixed value: token.</p>
+             * <p>The quota limit type. This parameter is required and verified by the backend when the quota is enabled. Fixed value: token.</p>
              * 
              * <strong>example:</strong>
              * <p>token</p>
@@ -341,7 +341,7 @@ public class CreateExternalAgentRequest extends Request {
             }
 
             /**
-             * <p>The quota statistical period. Required and validated by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).</p>
+             * <p>The quota statistical period. This parameter is required and verified by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).</p>
              * 
              * <strong>example:</strong>
              * <p>day</p>
@@ -352,7 +352,7 @@ public class CreateExternalAgentRequest extends Request {
             }
 
             /**
-             * <p>The maximum number of tokens allowed to be consumed in a single period. Required and validated by the backend when the quota is enabled, and must be greater than 0.</p>
+             * <p>The maximum number of tokens allowed to be consumed in a single period. This parameter is required and verified by the backend when the quota is enabled. The value must be greater than 0.</p>
              * 
              * <strong>example:</strong>
              * <p>1000000</p>
@@ -461,7 +461,7 @@ public class CreateExternalAgentRequest extends Request {
             }
 
             /**
-             * <p>The model token quota configuration. If not passed, no quota is configured.</p>
+             * <p>The model token quota configuration. If this parameter is not passed, no quota is configured.</p>
              */
             public Builder quota(Quota quota) {
                 this.quota = quota;
@@ -539,7 +539,7 @@ public class CreateExternalAgentRequest extends Request {
             }
 
             /**
-             * <p>The selector value. For LABEL, it is the tag name (such as latest). For VERSION, it is the specific version number.</p>
+             * <p>The selector value. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.</p>
              * 
              * <strong>example:</strong>
              * <p>latest</p>
@@ -648,7 +648,7 @@ public class CreateExternalAgentRequest extends Request {
             }
 
             /**
-             * <p>The skill source type. REFERENCE references the AI Registry. STATIC is statically provided with the deployment package.</p>
+             * <p>The skill source type. REFERENCE references the AI registry. STATIC is statically provided with the deployment artifact.</p>
              * 
              * <strong>example:</strong>
              * <p>REFERENCE</p>
@@ -659,7 +659,7 @@ public class CreateExternalAgentRequest extends Request {
             }
 
             /**
-             * <p>The skill version field for compatibility with legacy requests. Use sourceType and versionSelector for new requests. Do not submit it in combination with sourceType.</p>
+             * <p>The skill version field compatible with legacy requests. New requests use sourceType and versionSelector, and this parameter is not submitted in combination with sourceType.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0.0</p>
@@ -670,7 +670,7 @@ public class CreateExternalAgentRequest extends Request {
             }
 
             /**
-             * <p>The skill reference version selector. Supports LABEL tags and VERSION specific versions. Defaults to LABEL/latest if omitted. Selectors are not provided for STATIC sources.</p>
+             * <p>The skill reference version selector, which supports the LABEL tag and the specific VERSION. If omitted, LABEL/latest is used. STATIC sources do not provide a selector.</p>
              */
             public Builder versionSelector(VersionSelector versionSelector) {
                 this.versionSelector = versionSelector;
@@ -739,7 +739,7 @@ public class CreateExternalAgentRequest extends Request {
             } 
 
             /**
-             * <p>The name of the template in the AI Registry.</p>
+             * <p>The name of the template in the AI registry.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -751,7 +751,7 @@ public class CreateExternalAgentRequest extends Request {
             }
 
             /**
-             * <p>The version of the template in the AI Registry.</p>
+             * <p>The version of the template in the AI registry.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -809,7 +809,7 @@ public class CreateExternalAgentRequest extends Request {
             } 
 
             /**
-             * <p>The AI Registry template configuration.</p>
+             * <p>The AI registry template configuration.</p>
              */
             public Builder aiRegistry(AiRegistry aiRegistry) {
                 this.aiRegistry = aiRegistry;
@@ -915,6 +915,12 @@ public class CreateExternalAgentRequest extends Request {
      * <p>CreateExternalAgentRequest</p>
      */
     public static class CreateExternalAgentRequestBody extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("adoptRuntime")
+        private String adoptRuntime;
+
+        @com.aliyun.core.annotation.NameInMap("adoptionMode")
+        private String adoptionMode;
+
         @com.aliyun.core.annotation.NameInMap("description")
         private String description;
 
@@ -934,6 +940,9 @@ public class CreateExternalAgentRequest extends Request {
         @com.aliyun.core.annotation.Validation(required = true)
         private String name;
 
+        @com.aliyun.core.annotation.NameInMap("operatingSystem")
+        private String operatingSystem;
+
         @com.aliyun.core.annotation.NameInMap("skills")
         private java.util.List<Skills> skills;
 
@@ -944,12 +953,15 @@ public class CreateExternalAgentRequest extends Request {
         private java.util.List<Tools> tools;
 
         private CreateExternalAgentRequestBody(Builder builder) {
+            this.adoptRuntime = builder.adoptRuntime;
+            this.adoptionMode = builder.adoptionMode;
             this.description = builder.description;
             this.environment = builder.environment;
             this.instruction = builder.instruction;
             this.model = builder.model;
             this.modelSource = builder.modelSource;
             this.name = builder.name;
+            this.operatingSystem = builder.operatingSystem;
             this.skills = builder.skills;
             this.template = builder.template;
             this.tools = builder.tools;
@@ -961,6 +973,20 @@ public class CreateExternalAgentRequest extends Request {
 
         public static CreateExternalAgentRequestBody create() {
             return builder().build();
+        }
+
+        /**
+         * @return adoptRuntime
+         */
+        public String getAdoptRuntime() {
+            return this.adoptRuntime;
+        }
+
+        /**
+         * @return adoptionMode
+         */
+        public String getAdoptionMode() {
+            return this.adoptionMode;
         }
 
         /**
@@ -1006,6 +1032,13 @@ public class CreateExternalAgentRequest extends Request {
         }
 
         /**
+         * @return operatingSystem
+         */
+        public String getOperatingSystem() {
+            return this.operatingSystem;
+        }
+
+        /**
          * @return skills
          */
         public java.util.List<Skills> getSkills() {
@@ -1027,12 +1060,15 @@ public class CreateExternalAgentRequest extends Request {
         }
 
         public static final class Builder {
+            private String adoptRuntime; 
+            private String adoptionMode; 
             private String description; 
             private Environment environment; 
             private String instruction; 
             private Model model; 
             private String modelSource; 
             private String name; 
+            private String operatingSystem; 
             private java.util.List<Skills> skills; 
             private Template template; 
             private java.util.List<Tools> tools; 
@@ -1041,22 +1077,47 @@ public class CreateExternalAgentRequest extends Request {
             } 
 
             private Builder(CreateExternalAgentRequestBody model) {
+                this.adoptRuntime = model.adoptRuntime;
+                this.adoptionMode = model.adoptionMode;
                 this.description = model.description;
                 this.environment = model.environment;
                 this.instruction = model.instruction;
                 this.model = model.model;
                 this.modelSource = model.modelSource;
                 this.name = model.name;
+                this.operatingSystem = model.operatingSystem;
                 this.skills = model.skills;
                 this.template = model.template;
                 this.tools = model.tools;
             } 
 
             /**
+             * <p>The managed runtime. workbuddy and qwen-work-cn use the collection-only mode. claude-code, openclaw, qodercli, codex, pi, dsh, hermes, and opencode use standard management. Null or empty strings are not accepted.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>codex</p>
+             */
+            public Builder adoptRuntime(String adoptRuntime) {
+                this.adoptRuntime = adoptRuntime;
+                return this;
+            }
+
+            /**
+             * <p>The legacy client compatibility field. If omitted, it is derived from adoptRuntime. The explicit value must match the derived result. Null or empty strings are not accepted.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CONNECTED</p>
+             */
+            public Builder adoptionMode(String adoptionMode) {
+                this.adoptionMode = adoptionMode;
+                return this;
+            }
+
+            /**
              * <p>The description of the managed agent.</p>
              * 
              * <strong>example:</strong>
-             * <p>Code review agent running in the user environment</p>
+             * <p>A code review agent that runs in the user environment</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1064,7 +1125,7 @@ public class CreateExternalAgentRequest extends Request {
             }
 
             /**
-             * <p>Optional. Credentials can be bound to both PLATFORM and RUNTIME model sources. When passing the object, you must explicitly provide a non-null credentialReferences list. Common environment variables are not supported.</p>
+             * <p>Optional. Credentials can be bound to both PLATFORM and RUNTIME model sources. When passing this object, you must explicitly provide a non-null credentialReferences list. Common environment variables are not supported.</p>
              */
             public Builder environment(Environment environment) {
                 this.environment = environment;
@@ -1072,7 +1133,7 @@ public class CreateExternalAgentRequest extends Request {
             }
 
             /**
-             * <p>The agent instruction, used to guide the behavior of the agent.</p>
+             * <p>The agent instruction, which is used to guide the behavior of the agent.</p>
              * 
              * <strong>example:</strong>
              * <p>You are a code review assistant</p>
@@ -1083,7 +1144,7 @@ public class CreateExternalAgentRequest extends Request {
             }
 
             /**
-             * <p>The model configuration. Available only when modelSource is PLATFORM.</p>
+             * <p>The model configuration. This parameter is available only when modelSource is set to PLATFORM.</p>
              */
             public Builder model(Model model) {
                 this.model = model;
@@ -1091,7 +1152,7 @@ public class CreateExternalAgentRequest extends Request {
             }
 
             /**
-             * <p>The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model itself, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).</p>
+             * <p>The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model independently, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).</p>
              * 
              * <strong>example:</strong>
              * <p>PLATFORM</p>
@@ -1110,6 +1171,17 @@ public class CreateExternalAgentRequest extends Request {
              */
             public Builder name(String name) {
                 this.name = name;
+                return this;
+            }
+
+            /**
+             * <p>The managed operating system, such as linux-macos or windows. It must be provided or omitted together with adoptRuntime. Null or empty strings are not accepted.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>linux-macos</p>
+             */
+            public Builder operatingSystem(String operatingSystem) {
+                this.operatingSystem = operatingSystem;
                 return this;
             }
 

@@ -138,6 +138,9 @@ public class OfflineSkillRequest extends Request {
      * <p>OfflineSkillRequest</p>
      */
     public static class OfflineSkillRequestBody extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("force")
+        private Boolean force;
+
         @com.aliyun.core.annotation.NameInMap("scope")
         private String scope;
 
@@ -145,6 +148,7 @@ public class OfflineSkillRequest extends Request {
         private String skillVersion;
 
         private OfflineSkillRequestBody(Builder builder) {
+            this.force = builder.force;
             this.scope = builder.scope;
             this.skillVersion = builder.skillVersion;
         }
@@ -155,6 +159,13 @@ public class OfflineSkillRequest extends Request {
 
         public static OfflineSkillRequestBody create() {
             return builder().build();
+        }
+
+        /**
+         * @return force
+         */
+        public Boolean getForce() {
+            return this.force;
         }
 
         /**
@@ -172,6 +183,7 @@ public class OfflineSkillRequest extends Request {
         }
 
         public static final class Builder {
+            private Boolean force; 
             private String scope; 
             private String skillVersion; 
 
@@ -179,12 +191,21 @@ public class OfflineSkillRequest extends Request {
             } 
 
             private Builder(OfflineSkillRequestBody model) {
+                this.force = model.force;
                 this.scope = model.scope;
                 this.skillVersion = model.skillVersion;
             } 
 
             /**
-             * <p>The scope of the operation. Valid values: skill (the entire skill) and version (a specified version).</p>
+             * <p>Specifies whether to ignore associated agents and agent templates and forcibly take the skill offline.</p>
+             */
+            public Builder force(Boolean force) {
+                this.force = force;
+                return this;
+            }
+
+            /**
+             * <p>The operation scope. Valid values: skill (the entire skill) and version (a specified version).</p>
              * 
              * <strong>example:</strong>
              * <p>version</p>

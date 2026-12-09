@@ -158,7 +158,7 @@ public class ListMemorySessionsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business status code.</p>
+         * <p>The code of the request processing result.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -169,7 +169,7 @@ public class ListMemorySessionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code.</p>
+         * <p>The HTTP status code corresponding to the request processing result.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -180,7 +180,7 @@ public class ListMemorySessionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of sessions.</p>
+         * <p>A record on the current page.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -188,7 +188,7 @@ public class ListMemorySessionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of records per page.</p>
+         * <p>The maximum number of records to return per page. Default value: 100. Valid values: 1 to 100.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -199,7 +199,7 @@ public class ListMemorySessionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message.</p>
+         * <p>The description of the request processing result.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -210,7 +210,7 @@ public class ListMemorySessionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token for the next page.</p>
+         * <p>The token for the next page. If this parameter is not returned, no more results are available.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJvZmZzZXQiOjEwMH0=</p>
@@ -221,7 +221,7 @@ public class ListMemorySessionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique ID of the request. You can provide this value when troubleshooting call issues.</p>
          * 
          * <strong>example:</strong>
          * <p>01A00000-0000-0000-0000-000000000001</p>
@@ -240,10 +240,10 @@ public class ListMemorySessionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of records.</p>
+         * <p>The total number of records that meet the filter conditions. This field may be empty if statistics are not provided.</p>
          * 
          * <strong>example:</strong>
-         * <p>null</p>
+         * <p>20</p>
          */
         public Builder totalCount(Long totalCount) {
             this.totalCount = totalCount;
@@ -374,7 +374,7 @@ public class ListMemorySessionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The agent ID. This field is not returned if the session is not associated with an agent ID.</p>
+             * <p>The agent ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.</p>
              * 
              * <strong>example:</strong>
              * <p>agent-001</p>
@@ -407,7 +407,7 @@ public class ListMemorySessionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The session ID.</p>
+             * <p>The session ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.</p>
              * 
              * <strong>example:</strong>
              * <p>session-001</p>
@@ -418,7 +418,7 @@ public class ListMemorySessionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The business team ID defined by the caller. If specified, the value cannot be empty and can be up to 128 UTF-8 bytes in length.</p>
+             * <p>The business team ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.</p>
              * 
              * <strong>example:</strong>
              * <p>team-001</p>
@@ -429,7 +429,7 @@ public class ListMemorySessionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The session title.</p>
+             * <p>The title of the session.</p>
              * 
              * <strong>example:</strong>
              * <p>Travel plan</p>
@@ -440,7 +440,7 @@ public class ListMemorySessionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user ID. This field is not returned if the session is not associated with a user ID.</p>
+             * <p>The business user ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.</p>
              * 
              * <strong>example:</strong>
              * <p>user-001</p>

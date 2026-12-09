@@ -119,7 +119,7 @@ public class GetExternalAgentBootstrapOptionsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business status code. The value is SUCCESS for a successful request.</p>
+         * <p>The business status code. The value is SUCCESS if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -138,7 +138,7 @@ public class GetExternalAgentBootstrapOptionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code. The value is 200 for a successful request.</p>
+         * <p>The HTTP status code. The value is 200 if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -149,7 +149,7 @@ public class GetExternalAgentBootstrapOptionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request processing result message.</p>
+         * <p>The message about the request result.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -197,9 +197,13 @@ public class GetExternalAgentBootstrapOptionsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("networkType")
         private String networkType;
 
+        @com.aliyun.core.annotation.NameInMap("unavailableReasonCode")
+        private String unavailableReasonCode;
+
         private NetworkOptions(Builder builder) {
             this.available = builder.available;
             this.networkType = builder.networkType;
+            this.unavailableReasonCode = builder.unavailableReasonCode;
         }
 
         public static Builder builder() {
@@ -224,9 +228,17 @@ public class GetExternalAgentBootstrapOptionsResponseBody extends TeaModel {
             return this.networkType;
         }
 
+        /**
+         * @return unavailableReasonCode
+         */
+        public String getUnavailableReasonCode() {
+            return this.unavailableReasonCode;
+        }
+
         public static final class Builder {
             private Boolean available; 
             private String networkType; 
+            private String unavailableReasonCode; 
 
             private Builder() {
             } 
@@ -234,6 +246,7 @@ public class GetExternalAgentBootstrapOptionsResponseBody extends TeaModel {
             private Builder(NetworkOptions model) {
                 this.available = model.available;
                 this.networkType = model.networkType;
+                this.unavailableReasonCode = model.unavailableReasonCode;
             } 
 
             /**
@@ -245,13 +258,24 @@ public class GetExternalAgentBootstrapOptionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The access network type. Valid values: INTRANET (internal network) and INTERNET (public network).</p>
+             * <p>The access network type. Valid values: INTRANET (internal network) and INTERNET (Internet)</p>
              * 
              * <strong>example:</strong>
              * <p>INTERNET</p>
              */
             public Builder networkType(String networkType) {
                 this.networkType = networkType;
+                return this;
+            }
+
+            /**
+             * <p>The CMS reason code when the network is unavailable.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CMS_ENDPOINT_UNAVAILABLE</p>
+             */
+            public Builder unavailableReasonCode(String unavailableReasonCode) {
+                this.unavailableReasonCode = unavailableReasonCode;
                 return this;
             }
 

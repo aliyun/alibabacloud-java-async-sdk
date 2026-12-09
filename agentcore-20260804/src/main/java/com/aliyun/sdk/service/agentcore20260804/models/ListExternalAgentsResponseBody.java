@@ -246,7 +246,7 @@ public class ListExternalAgentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of records that meet the conditions.</p>
+         * <p>The total number of records that meet the filter conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -269,6 +269,12 @@ public class ListExternalAgentsResponseBody extends TeaModel {
      * <p>ListExternalAgentsResponseBody</p>
      */
     public static class Items extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("adoptRuntime")
+        private String adoptRuntime;
+
+        @com.aliyun.core.annotation.NameInMap("adoptionMode")
+        private String adoptionMode;
+
         @com.aliyun.core.annotation.NameInMap("agentId")
         private String agentId;
 
@@ -303,6 +309,8 @@ public class ListExternalAgentsResponseBody extends TeaModel {
         private String workspaceId;
 
         private Items(Builder builder) {
+            this.adoptRuntime = builder.adoptRuntime;
+            this.adoptionMode = builder.adoptionMode;
             this.agentId = builder.agentId;
             this.createMode = builder.createMode;
             this.createdAt = builder.createdAt;
@@ -322,6 +330,20 @@ public class ListExternalAgentsResponseBody extends TeaModel {
 
         public static Items create() {
             return builder().build();
+        }
+
+        /**
+         * @return adoptRuntime
+         */
+        public String getAdoptRuntime() {
+            return this.adoptRuntime;
+        }
+
+        /**
+         * @return adoptionMode
+         */
+        public String getAdoptionMode() {
+            return this.adoptionMode;
         }
 
         /**
@@ -402,6 +424,8 @@ public class ListExternalAgentsResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private String adoptRuntime; 
+            private String adoptionMode; 
             private String agentId; 
             private String createMode; 
             private String createdAt; 
@@ -418,6 +442,8 @@ public class ListExternalAgentsResponseBody extends TeaModel {
             } 
 
             private Builder(Items model) {
+                this.adoptRuntime = model.adoptRuntime;
+                this.adoptionMode = model.adoptionMode;
                 this.agentId = model.agentId;
                 this.createMode = model.createMode;
                 this.createdAt = model.createdAt;
@@ -432,7 +458,29 @@ public class ListExternalAgentsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The managed agent ID.</p>
+             * <p>The runtime selected during adoption. This field may be omitted in historical records.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>codex</p>
+             */
+            public Builder adoptRuntime(String adoptRuntime) {
+                this.adoptRuntime = adoptRuntime;
+                return this;
+            }
+
+            /**
+             * <p>The adoption mode, which is determined by the server. Valid values: CONNECTED and COLLECTION_ONLY.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CONNECTED</p>
+             */
+            public Builder adoptionMode(String adoptionMode) {
+                this.adoptionMode = adoptionMode;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the managed agent.</p>
              * 
              * <strong>example:</strong>
              * <p>agent-1</p>
