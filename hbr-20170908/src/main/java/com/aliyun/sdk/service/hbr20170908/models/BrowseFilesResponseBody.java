@@ -171,7 +171,7 @@ public class BrowseFilesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code. A value of 200 indicates that the request was successful.</p>
+         * <p>The return code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -182,7 +182,7 @@ public class BrowseFilesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries returned per page.</p>
+         * <p>The maximum number of data records returned for the current query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -193,7 +193,7 @@ public class BrowseFilesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message. The value <code>successful</code> is returned if the request was successful. An error message is returned if the request failed.</p>
+         * <p>The message returned. If the request is successful, &quot;successful&quot; is returned. If an error occurs, the corresponding error message is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -204,7 +204,7 @@ public class BrowseFilesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token for the next page of results. An empty value indicates that no more pages are available.</p>
+         * <p>The token used to retrieve the next page. If NextToken is empty, no next page exists.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJ***Q==</p>
@@ -223,7 +223,7 @@ public class BrowseFilesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number. Pages start from 1. Default value: 1.</p>
+         * <p>The page number. The value starts from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -234,7 +234,7 @@ public class BrowseFilesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: 1 to 99. Default value: 10.</p>
+         * <p>The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -245,7 +245,7 @@ public class BrowseFilesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>843F7A45-8B***35-ECECBE5E5F78</p>
@@ -256,12 +256,11 @@ public class BrowseFilesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
+         * <p>Valid values:</p>
          * <ul>
-         * <li><p>true: The request was successful.</p>
-         * </li>
-         * <li><p>false: The request failed.</p>
-         * </li>
+         * <li>true: Successful.</li>
+         * <li>false: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -273,7 +272,7 @@ public class BrowseFilesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of records.</p>
          * 
          * <strong>example:</strong>
          * <p>11</p>

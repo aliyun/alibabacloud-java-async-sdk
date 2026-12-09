@@ -202,7 +202,7 @@ public class UpdateHanaInstanceRequest extends Request {
         } 
 
         /**
-         * <p>The alert settings. Valid value: INHERITED, which indicates that the Cloud Backup client sends alert notifications by using the same method configured for the backup vault.</p>
+         * <p>The alert settings. Set the value to INHERITED to use the same alert method as the backup vault.</p>
          * 
          * <strong>example:</strong>
          * <p>INHERITED</p>
@@ -214,7 +214,7 @@ public class UpdateHanaInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the SAP HANA instance.</p>
+         * <p>The SAP HANA instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cl-000axjt******c6j8</p>
@@ -238,7 +238,7 @@ public class UpdateHanaInstanceRequest extends Request {
         }
 
         /**
-         * <p>The private or internal IP address of the host where the primary node of the SAP HANA instance resides.</p>
+         * <p>The private or internal IP address of the primary node of the SAP HANA instance.</p>
          * 
          * <strong>example:</strong>
          * <p>47.100.XX.XX</p>
@@ -250,7 +250,7 @@ public class UpdateHanaInstanceRequest extends Request {
         }
 
         /**
-         * <p>The instance number of the SAP HANA system.</p>
+         * <p>The instance number specified when SAP HANA is installed.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -263,7 +263,7 @@ public class UpdateHanaInstanceRequest extends Request {
         }
 
         /**
-         * <p>The password that is used to connect with the SAP HANA database.</p>
+         * <p>The password used to connect to the SAP HANA instance.</p>
          * 
          * <strong>example:</strong>
          * <hr>
@@ -287,10 +287,10 @@ public class UpdateHanaInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to connect with the SAP HANA database over Secure Sockets Layer (SSL). Valid values:</p>
+         * <p>Specifies whether to enable SSL connections. Valid values:</p>
          * <ul>
-         * <li>true: The SAP HANA database is connected over SSL.</li>
-         * <li>false: The SAP HANA database is not connected over SSL.</li>
+         * <li>true: Enables SSL connections and uses SSL to connect to the database.</li>
+         * <li>false: Disables SSL connections and uses a standard connection to the database.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -316,10 +316,10 @@ public class UpdateHanaInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to verify the SSL certificate of the SAP HANA database. Valid values:</p>
+         * <p>Specifies whether to verify the SSL certificate of the database server. Valid values:</p>
          * <ul>
-         * <li>true: The SSL certificate of the SAP HANA database is verified.</li>
-         * <li>false: The SSL certificate of the SAP HANA database is not verified.</li>
+         * <li>true: Verifies the certificate.</li>
+         * <li>false: Does not verify the certificate.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

@@ -242,7 +242,7 @@ public class BrowseFilesRequest extends Request {
         } 
 
         /**
-         * <p>The absolute path of the directory. Specify <code>/</code> to browse the root directory of the backup.</p>
+         * <p>The path of the directory. Use / to browse the root directory of the backup.</p>
          * 
          * <strong>example:</strong>
          * <p>/data/</p>
@@ -254,7 +254,7 @@ public class BrowseFilesRequest extends Request {
         }
 
         /**
-         * <p>The backup client ID.</p>
+         * <p>The ID of the backup client.</p>
          * 
          * <strong>example:</strong>
          * <p>c-000***o48</p>
@@ -266,12 +266,10 @@ public class BrowseFilesRequest extends Request {
         }
 
         /**
-         * <p>The Cloud Backup edition. Valid values:</p>
+         * <p>The edition of Cloud Backup. Valid values:</p>
          * <ul>
-         * <li><p><strong>STANDARD</strong>: Standard Edition. This is the default value.</p>
-         * </li>
-         * <li><p><strong>BASIC</strong>: Basic Edition. Only ECS file backup is supported in Basic Edition.</p>
-         * </li>
+         * <li><strong>STANDARD</strong>: Standard Edition. This is the default value.</li>
+         * <li><strong>BASIC</strong>: Essential Edition. Only ECS File Backup Essential Edition is supported.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -284,7 +282,7 @@ public class BrowseFilesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of results to return per request.</p>
+         * <p>The number of results returned per query.</p>
          * <p>Valid values: 10 to 100. Default value: 10.</p>
          * 
          * <strong>example:</strong>
@@ -297,7 +295,7 @@ public class BrowseFilesRequest extends Request {
         }
 
         /**
-         * <p>The token that is required to retrieve the next page of results. If this parameter is not specified, the first page of results is returned.</p>
+         * <p>The token used to retrieve the next page of results.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJ***Q==</p>
@@ -309,7 +307,7 @@ public class BrowseFilesRequest extends Request {
         }
 
         /**
-         * <p>Deprecated. Use MaxResults and NextToken for pagination instead.</p>
+         * <p><strong>[Deprecated]</strong> Use the MaxResults and NextToken parameters for pagination.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -321,7 +319,7 @@ public class BrowseFilesRequest extends Request {
         }
 
         /**
-         * <p>Deprecated. Use MaxResults and NextToken for pagination instead.</p>
+         * <p><strong>[Deprecated]</strong> Use the MaxResults and NextToken parameters for pagination.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -345,7 +343,7 @@ public class BrowseFilesRequest extends Request {
         }
 
         /**
-         * <p>Deprecated.</p>
+         * <p><strong>[Deprecated]</strong></p>
          * 
          * <strong>example:</strong>
          * <p>r-000***oy9</p>
@@ -366,7 +364,7 @@ public class BrowseFilesRequest extends Request {
         }
 
         /**
-         * <p>The hash value of the backup snapshot.</p>
+         * <p>The hash value of the backup point.</p>
          * 
          * <strong>example:</strong>
          * <p>971***e9d</p>
@@ -380,10 +378,8 @@ public class BrowseFilesRequest extends Request {
         /**
          * <p>The storage class of the backup data. Valid values:</p>
          * <ul>
-         * <li><p><strong>STANDARD</strong>: Standard.</p>
-         * </li>
-         * <li><p><strong>ARCHIVE</strong>: Archive.</p>
-         * </li>
+         * <li><strong>STANDARD</strong>: Standard.</li>
+         * <li><strong>ARCHIVE</strong>: Archive.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -396,7 +392,7 @@ public class BrowseFilesRequest extends Request {
         }
 
         /**
-         * <p>Deprecated. Do not use.</p>
+         * <p><strong>[Deprecated]</strong> Do not specify this parameter.</p>
          * 
          * <strong>example:</strong>
          * <hr>
@@ -408,7 +404,7 @@ public class BrowseFilesRequest extends Request {
         }
 
         /**
-         * <p>The backup vault ID.</p>
+         * <p>The ID of the backup vault.</p>
          * 
          * <strong>example:</strong>
          * <p>v-000***jtz</p>

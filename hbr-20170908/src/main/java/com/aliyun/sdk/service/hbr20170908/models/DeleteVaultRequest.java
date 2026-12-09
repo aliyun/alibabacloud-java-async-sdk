@@ -99,7 +99,7 @@ public class DeleteVaultRequest extends Request {
         }
 
         /**
-         * <p>The token.</p>
+         * <p>The token content.</p>
          * 
          * <strong>example:</strong>
          * <p>caeba0bbb2be03f84eb48b699f0a*</p>

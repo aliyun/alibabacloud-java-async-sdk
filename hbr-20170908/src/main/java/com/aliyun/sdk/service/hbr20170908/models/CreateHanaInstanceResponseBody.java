@@ -106,7 +106,7 @@ public class CreateHanaInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the SAP HANA instance.</p>
+         * <p>The SAP HANA instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cl-000dp1sz******6hn</p>
@@ -117,7 +117,7 @@ public class CreateHanaInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response code. The status code 200 indicates that the request was successful.</p>
+         * <p>The return code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -128,7 +128,7 @@ public class CreateHanaInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message. If the request was successful, &quot;successful&quot; is returned. If the request failed, an error message is returned.</p>
+         * <p>The return message. A value of successful indicates success, and an error message is returned if an error occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -150,10 +150,10 @@ public class CreateHanaInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li>true</li>
-         * <li>false</li>
+         * <li>true: The request is successful.</li>
+         * <li>false: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>

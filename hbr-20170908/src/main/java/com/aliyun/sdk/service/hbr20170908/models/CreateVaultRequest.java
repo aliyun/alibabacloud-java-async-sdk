@@ -173,7 +173,7 @@ public class CreateVaultRequest extends Request {
         } 
 
         /**
-         * <p>The description of the backup vault. The description can be 0 to 255 characters in length.</p>
+         * <p>The description of the backup vault. The description must be 0 to 255 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>description</p>
@@ -185,12 +185,10 @@ public class CreateVaultRequest extends Request {
         }
 
         /**
-         * <p>The encryption type of the source data. This parameter is valid only if you set VaultType to STANDARD or OTS_BACKUP. Valid values:</p>
+         * <p>The encryption type of the source. This parameter is valid only when VaultType is set to STANDARD or OTS_BACKUP. Valid values:</p>
          * <ul>
-         * <li><p><strong>HBR_PRIVATE</strong>: The backup vault is encrypted using the built-in encryption method of Cloud Backup.</p>
-         * </li>
-         * <li><p><strong>KMS</strong>: The backup vault is encrypted using a customer master key (CMK) from Key Management Service (KMS).</p>
-         * </li>
+         * <li><strong>HBR_PRIVATE</strong>: fully managed by HBR, using the built-in encryption method of the backup service</li>
+         * <li><strong>KMS</strong>: custom secret key encryption by using Alibaba Cloud KMS</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -203,7 +201,7 @@ public class CreateVaultRequest extends Request {
         }
 
         /**
-         * <p>The ID or alias of the KMS key. This parameter is required only if you set EncryptType to KMS.</p>
+         * <p>The ID or alias of the custom key in Alibaba Cloud KMS. This parameter is required only when EncryptType is set to KMS.</p>
          * 
          * <strong>example:</strong>
          * <p>alias/yzs-hhht</p>
@@ -215,7 +213,7 @@ public class CreateVaultRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to create a replication vault.</p>
+         * <p>Specifies whether to create a replication target vault.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -253,16 +251,12 @@ public class CreateVaultRequest extends Request {
         }
 
         /**
-         * <p>The storage class of the backup vault.</p>
+         * <p>The storage class of the backup vault. Valid values:</p>
          * <ul>
-         * <li><p><strong>STANDARD</strong>: Standard.</p>
-         * </li>
-         * <li><p><strong>ARCHIVE</strong>: This value is deprecated.</p>
-         * </li>
-         * <li><p><strong>COLD_ARCHIVE</strong>: This value is deprecated.</p>
-         * </li>
-         * <li><p><strong>IA</strong>: This value is deprecated.</p>
-         * </li>
+         * <li><strong>STANDARD</strong>: Standard storage</li>
+         * <li><strong>ARCHIVE</strong>: deprecated</li>
+         * <li><strong>COLD_ARCHIVE</strong>: deprecated</li>
+         * <li><strong>IA</strong>: deprecated</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -277,10 +271,8 @@ public class CreateVaultRequest extends Request {
         /**
          * <p>The type of the backup vault. Valid values:</p>
          * <ul>
-         * <li><p><strong>STANDARD</strong>: a standard backup vault.</p>
-         * </li>
-         * <li><p><strong>OTS_BACKUP</strong>: a Tablestore backup vault.</p>
-         * </li>
+         * <li><strong>STANDARD</strong>: general vault</li>
+         * <li><strong>OTS_BACKUP</strong>: OTS backup vault</li>
          * </ul>
          * 
          * <strong>example:</strong>

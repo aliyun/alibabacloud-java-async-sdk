@@ -145,10 +145,10 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of backup clients.</p>
+         * <p>The backup clients.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;Client\&quot;: []}</p>
+         * <p>{&quot;Client&quot;: []}</p>
          */
         public Builder clients(java.util.List<Clients> clients) {
             this.clients = clients;
@@ -156,7 +156,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response code. 200 indicates success.</p>
+         * <p>The return code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -167,7 +167,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message. The value &quot;successful&quot; is returned for successful requests. An error message is returned for failed requests.</p>
+         * <p>The return message. If the request is successful, &quot;successful&quot; is returned. If the request fails, an error message is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -189,7 +189,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.</p>
+         * <p>The number of entries per page. Valid values: 1 to 99. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -211,10 +211,10 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li>true: The request was successful.</li>
-         * <li>false: The request failed.</li>
+         * <li>true: The request is successful.</li>
+         * <li>false: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -226,7 +226,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of backup clients that meet the specified conditions.</p>
+         * <p>The total number of backup clients that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>
@@ -412,7 +412,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether to send alerts for partially completed jobs. This setting applies only to File Backup and ECS File Backup Essential Edition.</p>
+             * <p>Indicates whether to trigger an alert for partially completed jobs. This parameter takes effect only for local file backup and ECS File Backup Standard Edition.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -423,11 +423,11 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the data plane endpoint. Valid values:</p>
+             * <p>The type of the data plane access point. Valid values:</p>
              * <ul>
-             * <li><strong>PUBLIC</strong>: public network.</li>
-             * <li><strong>VPC</strong>: VPC network.</li>
-             * <li><strong>CLASSIC</strong>: classic network.</li>
+             * <li><strong>PUBLIC</strong>: public network</li>
+             * <li><strong>VPC</strong>: VPC</li>
+             * <li><strong>CLASSIC</strong>: classic network</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -439,11 +439,11 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data plane proxy setting. Valid values:</p>
+             * <p>The data plane proxy settings. Valid values:</p>
              * <ul>
-             * <li><strong>DISABLE</strong>: No proxy is used.</li>
-             * <li><strong>USE_CONTROL_PROXY</strong> (default): The same configuration as the control plane is used.</li>
-             * <li><strong>CUSTOM</strong>: A custom configuration is used (HTTP protocol).</li>
+             * <li><strong>DISABLE</strong>: no proxy</li>
+             * <li><strong>USE_CONTROL_PROXY</strong> (default): same as the control plane configuration</li>
+             * <li><strong>CUSTOM</strong>: custom configuration (HTTP protocol)</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -466,7 +466,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum memory that the client can use. Unit: bytes. Only versions 2.13.0 and later are supported.</p>
+             * <p>The maximum memory that the client can use. Unit: bytes. This parameter is supported only in version 2.13.0 and later.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -532,10 +532,10 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether HTTPS is used to transmit data plane data.</p>
+             * <p>Indicates whether to use HTTPS to transmit data plane data. Valid values:</p>
              * <ul>
-             * <li>true: HTTPS is used for transmission.</li>
-             * <li>false: HTTP is used for transmission.</li>
+             * <li>true: HTTPS is used.</li>
+             * <li>false: HTTP is used.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -606,7 +606,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The tag key of the backup vault. Valid values of N: 1 to 20.</p>
+             * <p>The tag key of the vault. Valid values of N: 1 to 20.</p>
              * <ul>
              * <li>The tag key cannot start with <code>aliyun</code> or <code>acs:</code>. </li>
              * <li>The tag key cannot contain <code>http://</code> or <code>https://</code>.</li>
@@ -622,7 +622,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag value of the backup vault. Valid values of N: 1 to 20.</p>
+             * <p>The tag value of the vault. Valid values of N: 1 to 20.</p>
              * <ul>
              * <li>The tag value cannot start with <code>aliyun</code> or <code>acs:</code>. </li>
              * <li>The tag value cannot contain <code>http://</code> or <code>https://</code>.</li>
@@ -918,10 +918,10 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the client is a hardware monitoring appliance client.</p>
+             * <p>Indicates whether the client is a hardware monitoring all-in-one client. Valid values:</p>
              * <ul>
-             * <li>true: The client is a hardware monitoring appliance client.</li>
-             * <li>false: The client is not a hardware monitoring appliance client.</li>
+             * <li>true: The client is a hardware monitoring all-in-one client.</li>
+             * <li>false: The client is not a hardware monitoring all-in-one client.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -933,7 +933,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is valid only when <strong>ClientType</strong> is set to <strong>ECS_CLIENT</strong>. The system architecture of the backup client. Valid values:</p>
+             * <p>The system architecture of the backup client. This parameter is valid only when <strong>ClientType</strong> is set to <strong>ECS_CLIENT</strong>. Valid values:</p>
              * <ul>
              * <li><strong>amd64</strong></li>
              * <li><strong>386</strong></li>
@@ -950,8 +950,8 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
             /**
              * <p>The protection status of the backup client. Valid values:</p>
              * <ul>
-             * <li><strong>UNPROTECTED</strong>: The server is not protected.</li>
-             * <li><strong>PROTECTED</strong>: The server is protected.</li>
+             * <li><strong>UNPROTECTED</strong>: unprotected</li>
+             * <li><strong>PROTECTED</strong>: protected</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -974,7 +974,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the backup client. The value <strong>ECS_CLIENT</strong> indicates an ECS File Backup client.</p>
+             * <p>The type of the backup client. A value of <strong>ECS_CLIENT</strong> indicates an ECS file backup client.</p>
              * 
              * <strong>example:</strong>
              * <p>ECS_CLIENT</p>
@@ -996,7 +996,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the backup client was created. This value is a UNIX timestamp. Unit: seconds.</p>
+             * <p>The time when the backup client was created. The time is a UNIX timestamp. Unit: seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1554347313</p>
@@ -1007,7 +1007,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The hostname of the backup client.</p>
+             * <p>The hostname of the host where the backup client resides.</p>
              * 
              * <strong>example:</strong>
              * <p>hostname</p>
@@ -1020,7 +1020,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
             /**
              * <p>The instance ID.</p>
              * <ul>
-             * <li>If the client type is ECS File Backup client, this parameter indicates the ECS instance ID.</li>
+             * <li>If the client type is ECS file backup client, this parameter indicates the ECS instance ID.</li>
              * <li>If the client type is local file backup client, this parameter indicates the hardware fingerprint generated based on system information.</li>
              * </ul>
              * 
@@ -1033,7 +1033,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is valid only when <strong>ClientType</strong> is set to <strong>ECS_CLIENT</strong>. The name of the ECS instance.</p>
+             * <p>The name of the ECS instance. This parameter is valid only when <strong>ClientType</strong> is set to <strong>ECS_CLIENT</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>instancename</p>
@@ -1044,7 +1044,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time of the last heartbeat of the backup client. This value is a UNIX timestamp. Unit: seconds.</p>
+             * <p>The last heartbeat time of the backup client. The time is a UNIX timestamp. Unit: seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1554347313</p>
@@ -1066,7 +1066,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is valid only when <strong>ClientType</strong> is set to <strong>ECS_CLIENT</strong>. The operating system type of the client. Valid values:</p>
+             * <p>The operating system type of the client. This parameter is valid only when <strong>ClientType</strong> is set to <strong>ECS_CLIENT</strong>. Valid values:</p>
              * <ul>
              * <li><strong>windows</strong></li>
              * <li><strong>linux</strong></li>
@@ -1081,7 +1081,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is valid only when <strong>ClientType</strong> is set to <strong>ECS_CLIENT</strong>. The internal IP address of the ECS instance.</p>
+             * <p>The internal IP address of the ECS instance. This parameter is valid only when <strong>ClientType</strong> is set to <strong>ECS_CLIENT</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>192.168.1.1</p>
@@ -1102,18 +1102,18 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
             /**
              * <p>The status of the backup client. Valid values:</p>
              * <ul>
-             * <li><strong>REGISTERED</strong>: The client is registered.</li>
-             * <li><strong>ACTIVATED</strong>: The client is activated.</li>
-             * <li><strong>DEACTIVATED</strong>: The client activation has expired.</li>
-             * <li><strong>INSTALLING</strong>: The client is being installed.</li>
-             * <li><strong>INSTALL_FAILED</strong>: The client installation failed.</li>
-             * <li><strong>NOT_INSTALLED</strong>: The client is not installed.</li>
-             * <li><strong>UPGRADING</strong>: The client is being upgraded.</li>
-             * <li><strong>UPGRADE_FAILED</strong>: The client upgrade failed.</li>
-             * <li><strong>UNINSTALLING</strong>: The client is being uninstalled.</li>
-             * <li><strong>UNINSTALL_FAILED</strong>: The client uninstallation failed.</li>
-             * <li><strong>STOPPED</strong>: The client service is stopped.</li>
-             * <li><strong>UNKNOWN</strong>: The client is disconnected.</li>
+             * <li><strong>REGISTERED</strong>: registered</li>
+             * <li><strong>ACTIVATED</strong>: activated</li>
+             * <li><strong>DEACTIVATED</strong>: deactivated</li>
+             * <li><strong>INSTALLING</strong>: installing</li>
+             * <li><strong>INSTALL_FAILED</strong>: installation failed</li>
+             * <li><strong>NOT_INSTALLED</strong>: not installed</li>
+             * <li><strong>UPGRADING</strong>: upgrading</li>
+             * <li><strong>UPGRADE_FAILED</strong>: upgrade failed</li>
+             * <li><strong>UNINSTALLING</strong>: uninstalling</li>
+             * <li><strong>UNINSTALL_FAILED</strong>: uninstallation failed</li>
+             * <li><strong>STOPPED</strong>: client service stopped</li>
+             * <li><strong>UNKNOWN</strong>: client disconnected</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1133,7 +1133,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the backup client was last updated. This value is a UNIX timestamp. Unit: seconds.</p>
+             * <p>The time when the backup client was updated. The time is a UNIX timestamp. Unit: seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1554347313</p>
@@ -1144,7 +1144,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is valid only when <strong>ClientType</strong> is set to <strong>ECS_CLIENT</strong>. The zone ID.</p>
+             * <p>The region. This parameter is valid only when <strong>ClientType</strong> is set to <strong>ECS_CLIENT</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou-f</p>

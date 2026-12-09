@@ -93,7 +93,7 @@ public class DeletePolicyV2ResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The return code. A value of 200 indicates that the request was successful.</p>
+         * <p>The return code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -104,7 +104,7 @@ public class DeletePolicyV2ResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message. If the request was successful, \<code>successful\\</code> is returned. If the request failed, an error message is returned.</p>
+         * <p>The return message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -126,12 +126,10 @@ public class DeletePolicyV2ResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><p>true: The request was successful.</p>
-         * </li>
-         * <li><p>false: The request failed.</p>
-         * </li>
+         * <li>true: Successful.</li>
+         * <li>false: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

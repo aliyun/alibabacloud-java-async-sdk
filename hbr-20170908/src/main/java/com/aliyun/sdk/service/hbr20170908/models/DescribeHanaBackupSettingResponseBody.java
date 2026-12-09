@@ -106,7 +106,7 @@ public class DescribeHanaBackupSettingResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code. The status code 200 indicates that the call is successful.</p>
+         * <p>The return code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -125,7 +125,7 @@ public class DescribeHanaBackupSettingResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message that is returned. If the call is successful, &quot;successful&quot; is returned. If the call fails, an error message is returned.</p>
+         * <p>The returned message. If the request is successful, &quot;successful&quot; is returned. If an error occurs, the corresponding error message is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -147,10 +147,10 @@ public class DescribeHanaBackupSettingResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call is successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li>true: The call is successful.</li>
-         * <li>false: The call fails.</li>
+         * <li>true: Successful.</li>
+         * <li>false: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -298,7 +298,7 @@ public class DescribeHanaBackupSettingResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The configuration file for catalog backup.</p>
+             * <p>The configuration file for catalog backups.</p>
              * 
              * <strong>example:</strong>
              * <p>/usr/sap/SID/SYS/global/hdb/opt/hdbconfig/param</p>
@@ -309,10 +309,10 @@ public class DescribeHanaBackupSettingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether Backint is used to back up catalogs. Valid values:</p>
+             * <p>Indicates whether Backint is used for catalog backups. Valid values:</p>
              * <ul>
-             * <li>true: Backint is used to back up catalogs.</li>
-             * <li>false: Backint is not used to back up catalogs.</li>
+             * <li>true: Backint is used.</li>
+             * <li>false: Backint is not used.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -324,7 +324,7 @@ public class DescribeHanaBackupSettingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configuration file for data backup.</p>
+             * <p>The configuration file for data backups.</p>
              * 
              * <strong>example:</strong>
              * <p>/usr/sap/SID/SYS/global/hdb/opt/hdbconfig/param</p>
@@ -349,7 +349,7 @@ public class DescribeHanaBackupSettingResponseBody extends TeaModel {
              * <p>Indicates whether automatic log backup is enabled. Valid values:</p>
              * <ul>
              * <li><strong>true</strong>: Automatic log backup is enabled.</li>
-             * <li><strong>false</strong>: Automatic log backup is disabled.</li>
+             * <li><strong>false</strong>: Automatic log backup is not enabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -361,7 +361,7 @@ public class DescribeHanaBackupSettingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configuration file for log backup.</p>
+             * <p>The configuration file for log backups.</p>
              * 
              * <strong>example:</strong>
              * <p>/usr/sap/SID/SYS/global/hdb/opt/hdbconfig/param</p>
@@ -372,7 +372,7 @@ public class DescribeHanaBackupSettingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The interval at which logs are backed up. Unit: seconds.</p>
+             * <p>The log backup time interval, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>900</p>
@@ -383,10 +383,10 @@ public class DescribeHanaBackupSettingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether Backint is used to back up logs. Valid values:</p>
+             * <p>Indicates whether log backups are stored in Backint. Valid values:</p>
              * <ul>
-             * <li>true: Backint is used to back up logs.</li>
-             * <li>false: Backint is not used to back up logs.</li>
+             * <li>true: Log backups are stored in Backint.</li>
+             * <li>false: Log backups are not stored in Backint.</li>
              * </ul>
              * 
              * <strong>example:</strong>

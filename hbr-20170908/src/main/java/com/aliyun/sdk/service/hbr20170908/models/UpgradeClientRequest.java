@@ -87,7 +87,7 @@ public class UpgradeClientRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the Cloud Backup client.</p>
+         * <p>The ID of the backup client.</p>
          * 
          * <strong>example:</strong>
          * <p>c-000boklw******63a9</p>

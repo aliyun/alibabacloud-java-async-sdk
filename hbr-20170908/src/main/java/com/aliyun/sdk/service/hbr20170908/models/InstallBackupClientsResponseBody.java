@@ -119,7 +119,7 @@ public class InstallBackupClientsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The return code. A value of 200 indicates that the operation is successful.</p>
+         * <p>The return code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -130,7 +130,7 @@ public class InstallBackupClientsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status of the ECS instances.</p>
+         * <p>The ECS instance status.</p>
          */
         public Builder instanceStatuses(java.util.List<InstanceStatuses> instanceStatuses) {
             this.instanceStatuses = instanceStatuses;
@@ -138,7 +138,7 @@ public class InstallBackupClientsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message that is returned. If the request is successful, successful is returned. If the request fails, an error message is returned.</p>
+         * <p>The return message. Generally, successful is returned when the request is successful, and a specific error message is returned when an error occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -160,12 +160,10 @@ public class InstallBackupClientsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful.</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><p>true: The request is successful.</p>
-         * </li>
-         * <li><p>false: The request failed.</p>
-         * </li>
+         * <li>true: The request is successful.</li>
+         * <li>false: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -177,7 +175,7 @@ public class InstallBackupClientsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the asynchronous task. Call the DescribeTask operation to query the task result.</p>
+         * <p>The ID of the asynchronous task. You can call DescribeTask to obtain the task result.</p>
          * 
          * <strong>example:</strong>
          * <p>t-*********************</p>
@@ -259,16 +257,12 @@ public class InstallBackupClientsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error code. Valid values:</p>
+             * <p>The error code returned. Valid values:</p>
              * <ul>
-             * <li><p>An empty value indicates that the operation is successful.</p>
-             * </li>
-             * <li><p><strong>InstanceNotExists</strong>: The ECS instance does not exist.</p>
-             * </li>
-             * <li><p><strong>InstanceNotRunning</strong>: The ECS instance is not in the Running state.</p>
-             * </li>
-             * <li><p><strong>CloudAssistNotRunningOnInstance</strong>: Cloud Assistant is not available.</p>
-             * </li>
+             * <li>Empty: The request is successful.</li>
+             * <li><strong>InstanceNotExists</strong>: The ECS instance does not exist.</li>
+             * <li><strong>InstanceNotRunning</strong>: The ECS instance is not in the Running state.</li>
+             * <li><strong>CloudAssistNotRunningOnInstance</strong>: Cloud Assistant is unavailable.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -280,7 +274,7 @@ public class InstallBackupClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the ECS instance.</p>
+             * <p>The ECS instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>i-0xi5w***v3j3bh2gj5</p>
@@ -291,12 +285,10 @@ public class InstallBackupClientsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether a backup client can be installed on the ECS instance.</p>
+             * <p>Indicates whether the backup client can be installed on the ECS instance. Valid values:</p>
              * <ul>
-             * <li><p>true: The backup client can be installed.</p>
-             * </li>
-             * <li><p>false: The backup client cannot be installed.</p>
-             * </li>
+             * <li>true: The backup client can be installed.</li>
+             * <li>false: The backup client cannot be installed.</li>
              * </ul>
              * 
              * <strong>example:</strong>

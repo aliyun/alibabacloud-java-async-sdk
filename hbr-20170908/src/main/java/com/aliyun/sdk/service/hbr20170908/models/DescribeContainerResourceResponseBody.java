@@ -156,7 +156,7 @@ public class DescribeContainerResourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message. Returns &quot;successful&quot; on success or an error message on failure.</p>
+         * <p>The returned message. If the request is successful, &quot;successful&quot; is returned. If an error occurs, the corresponding error message is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -178,7 +178,7 @@ public class DescribeContainerResourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page in a paged query.</p>
+         * <p>The number of entries per page in the paging Settings for a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -208,12 +208,10 @@ public class DescribeContainerResourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request succeeded.</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><p>true: succeeded</p>
-         * </li>
-         * <li><p>false: failed</p>
-         * </li>
+         * <li>true: The request is successful.</li>
+         * <li>false: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -225,7 +223,7 @@ public class DescribeContainerResourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of records.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>
@@ -366,7 +364,7 @@ public class DescribeContainerResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Resource details.</p>
+             * <p>The resource details.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;pv_name&quot;:&quot;nas-a9ab843d-<strong><strong>-</strong></strong>-8e46-1d67a82128a7&quot;,&quot;pv_size&quot;:&quot;1000Gi&quot;,&quot;storage_class&quot;:&quot;opk8s-nas&quot;,&quot;pvc_name&quot;:&quot;**-pvc&quot;,&quot;namespace&quot;:&quot;default&quot;}</p>

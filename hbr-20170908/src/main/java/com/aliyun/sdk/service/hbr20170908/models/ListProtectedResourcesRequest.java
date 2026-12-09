@@ -184,7 +184,7 @@ public class ListProtectedResourcesRequest extends Request {
         }
 
         /**
-         * <p>The pagination token for the next page. If NextToken is empty, no next page exists.</p>
+         * <p>The pagination token for the next page. If NextToken is empty, no more pages are available.</p>
          * 
          * <strong>example:</strong>
          * <p>aWQj********MCMy</p>
@@ -196,7 +196,7 @@ public class ListProtectedResourcesRequest extends Request {
         }
 
         /**
-         * <p>The resource ID. The meaning of this parameter varies based on the value of SourceType:</p>
+         * <p>The resource ID.</p>
          * <ul>
          * <li><strong>SourceType=ECS_FILE</strong>: the ECS instance ID.</li>
          * <li><strong>SourceType=COMMON_FILE_SYSTEM</strong>: the CPFS data source ID.</li>
@@ -204,6 +204,7 @@ public class ListProtectedResourcesRequest extends Request {
          * <li><strong>SourceType=File</strong>: the on-premises server client ID.</li>
          * <li><strong>SourceType=NAS</strong>: the Alibaba Cloud NAS file system ID.</li>
          * <li><strong>SourceType=OSS</strong>: the OSS bucket.</li>
+         * <li><strong>SourceType=CPFS</strong>: the CPFS file system ID.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -216,8 +217,7 @@ public class ListProtectedResourcesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to skip for a paged query.
-         * If the number of skipped entries exceeds the total number of matched entries, an empty list is returned. The number of skipped entries must be a multiple of MaxResults.</p>
+         * <p>The number of entries to skip for a paged query. If the number of skipped entries exceeds the total number of matched entries, an empty list is returned. The number of skipped entries must be a multiple of MaxResults.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -232,11 +232,12 @@ public class ListProtectedResourcesRequest extends Request {
          * <p>The type of backup feature. Valid values:</p>
          * <ul>
          * <li><strong>ECS_FILE</strong>: ECS file backup.</li>
-         * <li><strong>COMMON_FILE_SYSTEM</strong>: CPFS backup.</li>
+         * <li><strong>COMMON_FILE_SYSTEM</strong>: CPFS backup with agent.</li>
          * <li><strong>COMMON_NAS</strong>: On-premises NAS backup.</li>
          * <li><strong>File</strong>: On-premises file backup.</li>
          * <li><strong>NAS</strong>: Alibaba Cloud NAS backup.</li>
          * <li><strong>OSS</strong>: OSS backup.</li>
+         * <li><strong>CPFS</strong>: CPFS agentless backup.</li>
          * </ul>
          * 
          * <strong>example:</strong>

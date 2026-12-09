@@ -89,7 +89,7 @@ public class CreateVaultReplicationRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the source region. If you do not specify this parameter, the region where the API is called is used.</p>
+         * <p>The region ID of the replication source. If you do not specify this parameter, the default value is the region where the API operation is called.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -101,7 +101,7 @@ public class CreateVaultReplicationRequest extends Request {
         }
 
         /**
-         * <p>The ID of the source backup vault.</p>
+         * <p>The ID of the replication source vault.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -114,7 +114,7 @@ public class CreateVaultReplicationRequest extends Request {
         }
 
         /**
-         * <p>The ID of the destination backup vault.</p>
+         * <p>The ID of the replication target vault.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

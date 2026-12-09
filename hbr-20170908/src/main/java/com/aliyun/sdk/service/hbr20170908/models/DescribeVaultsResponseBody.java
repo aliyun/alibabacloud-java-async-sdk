@@ -145,7 +145,7 @@ public class DescribeVaultsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The return code. 200 indicates success.</p>
+         * <p>The return code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -156,7 +156,7 @@ public class DescribeVaultsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message. &quot;successful&quot; is returned for a successful request, and the corresponding error message is returned if an error occurs.</p>
+         * <p>The response message. &quot;successful&quot; is returned if the request is successful, and the corresponding error message is returned if an error occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -167,7 +167,7 @@ public class DescribeVaultsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number. Pages start from page 1. Default value: 1.</p>
+         * <p>The page number. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -178,7 +178,7 @@ public class DescribeVaultsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.</p>
+         * <p>The number of entries per page. Valid values: 1 to 99. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -215,7 +215,7 @@ public class DescribeVaultsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of backup vaults returned.</p>
+         * <p>The total number of backup vaults.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>

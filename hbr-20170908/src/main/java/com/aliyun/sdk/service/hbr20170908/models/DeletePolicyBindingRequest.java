@@ -88,7 +88,7 @@ public class DeletePolicyBindingRequest extends Request {
         } 
 
         /**
-         * <p>The list of data source IDs to dissociate from the policy.</p>
+         * <p>The IDs of the data sources to dissociate from the policy.</p>
          */
         public Builder dataSourceIds(java.util.List<String> dataSourceIds) {
             String dataSourceIdsShrink = shrink(dataSourceIds, "DataSourceIds", "json");
@@ -117,10 +117,11 @@ public class DeletePolicyBindingRequest extends Request {
          * <li><strong>OSS</strong>: OSS backup.</li>
          * <li><strong>NAS</strong>: Alibaba Cloud NAS backup.</li>
          * <li><strong>COMMON_NAS</strong>: On-premises NAS backup.</li>
-         * <li><strong>ECS_FILE</strong>: ECS File Backup Essential Edition.</li>
+         * <li><strong>ECS_FILE</strong>: ECS File Backup Standard Edition.</li>
          * <li><strong>File</strong>: On-premises file backup.</li>
-         * <li><strong>COMMON_FILE_SYSTEM</strong>: CPFS backup.</li>
+         * <li><strong>COMMON_FILE_SYSTEM</strong>: CPFS agent-based backup.</li>
          * <li><strong>OTS</strong>: Tablestore backup.</li>
+         * <li><strong>CPFS</strong>: CPFS agentless backup.</li>
          * </ul>
          * 
          * <strong>example:</strong>

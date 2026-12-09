@@ -106,7 +106,7 @@ public class UpgradeClientResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response code. The status code 200 indicates that the request was successful.</p>
+         * <p>The return code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class UpgradeClientResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message. If the request was successful, &quot;successful&quot; is returned. If the request failed, an error message is returned.</p>
+         * <p>The return message. A value of successful indicates a successful request. If an error occurs, the corresponding error message is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -128,7 +128,7 @@ public class UpgradeClientResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>22D97921-16BD-547C-B175-1DC25B1DCD73</p>
@@ -139,12 +139,10 @@ public class UpgradeClientResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><p>true</p>
-         * </li>
-         * <li><p>false</p>
-         * </li>
+         * <li>true: Successful.</li>
+         * <li>false: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -156,7 +154,7 @@ public class UpgradeClientResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the asynchronous job. You can call the DescribeTask operation to query the execution result of an asynchronous job.</p>
+         * <p>The ID of the asynchronous task. You can call the DescribeTask operation to obtain the task result.</p>
          * 
          * <strong>example:</strong>
          * <p>t-000i97jujk0z58a2ignf</p>

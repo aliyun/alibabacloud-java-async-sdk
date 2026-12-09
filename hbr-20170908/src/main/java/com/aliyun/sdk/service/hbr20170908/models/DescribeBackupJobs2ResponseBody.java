@@ -153,7 +153,7 @@ public class DescribeBackupJobs2ResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The return code. A value of 200 indicates that the request was successful.</p>
+         * <p>The return code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -164,7 +164,7 @@ public class DescribeBackupJobs2ResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message that is returned. If the request was successful, successful is returned. If the request failed, an error message is returned.</p>
+         * <p>The return message. &quot;successful&quot; is returned for successful requests, and an error message is returned for failed requests.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -175,7 +175,7 @@ public class DescribeBackupJobs2ResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number. Pages start from page 1. The default value is 1.</p>
+         * <p>The page number. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -186,7 +186,7 @@ public class DescribeBackupJobs2ResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: 1 to 99. The default value is 10.</p>
+         * <p>The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -208,12 +208,10 @@ public class DescribeBackupJobs2ResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><p>true: The request was successful.</p>
-         * </li>
-         * <li><p>false: The request failed.</p>
-         * </li>
+         * <li>true: successful</li>
+         * <li>false: failed</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -225,7 +223,7 @@ public class DescribeBackupJobs2ResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of backup jobs that meet the specified criteria.</p>
+         * <p>The total number of backup jobs that meet the specified conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>

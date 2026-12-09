@@ -103,15 +103,15 @@ public class GenerateRamPolicyRequest extends Request {
         } 
 
         /**
-         * <p>The type of policy that you want to generate. Valid values:</p>
+         * <p>The type of access policy Settings. Valid values:</p>
          * <ul>
-         * <li>BACKUP: the permission to back up data to a backup vault</li>
-         * <li>RESTORE: the permission to restore data from a backup vault</li>
+         * <li>BACKUP: The permissions to back up data to a backup vault.</li>
+         * <li>RESTORE: The permissions to recover data from a backup vault.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>system</p>
+         * <p>BACKUP</p>
          */
         public Builder actionType(String actionType) {
             this.putQueryParameter("ActionType", actionType);
@@ -120,10 +120,10 @@ public class GenerateRamPolicyRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to generate the policy based on an existing instance-specific rule. Valid values:</p>
+         * <p>Specifies whether the policy is based on existing instance rules. Valid values:</p>
          * <ul>
-         * <li>true</li>
-         * <li>false</li>
+         * <li>true: Yes.</li>
+         * <li>false: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>

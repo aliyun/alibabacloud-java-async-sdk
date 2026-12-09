@@ -211,9 +211,6 @@ public class DescribeUdmSnapshotsRequest extends Request {
 
         /**
          * <p>The list of snapshot IDs.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>[\&quot;s-000e3vhhu62xsm6v92r0\&quot;]</p>
          */
         public Builder snapshotIds(java.util.Map<String, ?> snapshotIds) {
             String snapshotIdsShrink = shrink(snapshotIds, "SnapshotIds", "json");

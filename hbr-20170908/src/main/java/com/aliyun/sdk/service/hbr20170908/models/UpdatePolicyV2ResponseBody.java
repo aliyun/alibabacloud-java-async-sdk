@@ -104,7 +104,7 @@ public class UpdatePolicyV2ResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message. The value &quot;successful&quot; is returned for a successful request. An error message is returned for a failed request.</p>
+         * <p>The return message. If the request is successful, &quot;successful&quot; is returned. If an error occurs, the corresponding error message is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -126,10 +126,10 @@ public class UpdatePolicyV2ResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li>true: The request was successful.</li>
-         * <li>false: The request failed.</li>
+         * <li>true: successful.</li>
+         * <li>false: failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

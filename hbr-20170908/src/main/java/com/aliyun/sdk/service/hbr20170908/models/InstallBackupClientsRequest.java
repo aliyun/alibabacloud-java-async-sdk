@@ -102,7 +102,7 @@ public class InstallBackupClientsRequest extends Request {
         } 
 
         /**
-         * <p>The name of the RAM role that is created in the source account for cross-account backup.</p>
+         * <p>The name of the RAM role created in the source account for cross-account backup.</p>
          * 
          * <strong>example:</strong>
          * <p>BackupRole</p>
@@ -114,12 +114,10 @@ public class InstallBackupClientsRequest extends Request {
         }
 
         /**
-         * <p>The type of cross-account backup. Valid values:</p>
+         * <p>The cross-account backup type. Valid values: </p>
          * <ul>
-         * <li><p>SELF_ACCOUNT: Backs up data within the current account.</p>
-         * </li>
-         * <li><p>CROSS_ACCOUNT: Backs up data across accounts.</p>
-         * </li>
+         * <li>SELF_ACCOUNT: backup within the current account </li>
+         * <li>CROSS_ACCOUNT: cross-account backup</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -132,7 +130,7 @@ public class InstallBackupClientsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the source account that is used for cross-account backup.</p>
+         * <p>The ID of the source account used for cross-account backup.</p>
          * 
          * <strong>example:</strong>
          * <p>16392782xxxxxx</p>
@@ -144,7 +142,7 @@ public class InstallBackupClientsRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the ECS instances. You can specify a maximum of 20 instance IDs.</p>
+         * <p>The IDs of the ECS instances. Up to 20 instance IDs are supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

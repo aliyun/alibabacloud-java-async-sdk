@@ -624,7 +624,7 @@ public class CreateBackupPlanRequest extends Request {
          * <p>The details of the destination data source. This parameter is required only for data synchronization.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;prefix\&quot;:\&quot;/\&quot;}</p>
+         * <p>{&quot;prefix&quot;:&quot;/&quot;}</p>
          */
         public Builder destDataSourceDetail(java.util.Map<String, ?> destDataSourceDetail) {
             String destDataSourceDetailShrink = shrink(destDataSourceDetail, "DestDataSourceDetail", "json");
@@ -667,7 +667,7 @@ public class CreateBackupPlanRequest extends Request {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;EnableFsFreeze\&quot;:true,\&quot;appConsistent\&quot;:false,\&quot;postScriptPath\&quot;:\&quot;\&quot;,\&quot;preScriptPath\&quot;:\&quot;\&quot;,\&quot;snapshotGroup\&quot;:true,\&quot;timeoutInSeconds\&quot;:60}</p>
+         * <p>{&quot;EnableFsFreeze&quot;:true,&quot;appConsistent&quot;:false,&quot;postScriptPath&quot;:&quot;&quot;,&quot;preScriptPath&quot;:&quot;&quot;,&quot;snapshotGroup&quot;:true,&quot;timeoutInSeconds&quot;:60}</p>
          */
         public Builder detail(java.util.Map<String, ?> detail) {
             String detailShrink = shrink(detail, "Detail", "json");

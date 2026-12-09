@@ -167,7 +167,7 @@ public class ListSnapshotsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.</p>
+         * <p>The returned message. If the request is successful, &quot;successful&quot; is returned. If an error occurs, the corresponding error message is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -717,7 +717,7 @@ public class ListSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The archive time.</p>
+             * <p>The time when the data is archived.</p>
              * 
              * <strong>example:</strong>
              * <p>1640334062</p>
@@ -739,7 +739,7 @@ public class ListSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of backed up data, in bytes.</p>
+             * <p>The amount of data backed up, in bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>800</p>
@@ -783,7 +783,7 @@ public class ListSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time of the backup point, in seconds.</p>
+             * <p>The time when the backup point was created, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1607436917</p>
@@ -794,7 +794,7 @@ public class ListSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The backup creation time.</p>
+             * <p>The time when the backup was created.</p>
              * 
              * <strong>example:</strong>
              * <p>1642496679</p>
@@ -819,7 +819,7 @@ public class ListSnapshotsResponseBody extends TeaModel {
              * <p>The source paths excluded from the backup job.</p>
              * 
              * <strong>example:</strong>
-             * <p>[\&quot;/test/example_cn-hangzhou_7.txt\&quot;, \&quot;/test/example_cn-hangzhou_1.txt\&quot;, \&quot;/test/example_cn-hangzhou_3.txt\&quot;, \&quot;/test/example_cn-hangzhou_9.txt\&quot;, \&quot;/test/example_cn-hangzhou_6.txt\&quot;]</p>
+             * <p>[&quot;/test/example_cn-hangzhou_7.txt&quot;, &quot;/test/example_cn-hangzhou_1.txt&quot;, &quot;/test/example_cn-hangzhou_3.txt&quot;, &quot;/test/example_cn-hangzhou_9.txt&quot;, &quot;/test/example_cn-hangzhou_6.txt&quot;]</p>
              */
             public Builder exclude(String exclude) {
                 this.exclude = exclude;
@@ -841,7 +841,7 @@ public class ListSnapshotsResponseBody extends TeaModel {
              * <p>The source paths included in the backup job.</p>
              * 
              * <strong>example:</strong>
-             * <p>[\&quot;/test/example_cn-huhehaote_3.txt\&quot;, \&quot;/test/example_cn-huhehaote_9.txt\&quot;, \&quot;/test/example_cn-huhehaote_5.txt\&quot;, \&quot;/test/example_cn-huhehaote_1.txt\&quot;, \&quot;/test/example_cn-huhehaote_7.txt\&quot;]</p>
+             * <p>[&quot;/test/example_cn-huhehaote_3.txt&quot;, &quot;/test/example_cn-huhehaote_9.txt&quot;, &quot;/test/example_cn-huhehaote_5.txt&quot;, &quot;/test/example_cn-huhehaote_1.txt&quot;, &quot;/test/example_cn-huhehaote_7.txt&quot;]</p>
              */
             public Builder include(String include) {
                 this.include = include;
@@ -871,7 +871,7 @@ public class ListSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of backed up items.</p>
+             * <p>The number of items backed up.</p>
              * 
              * <strong>example:</strong>
              * <p>8</p>
@@ -934,7 +934,7 @@ public class ListSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the protected source data, in bytes. When the value of SourceType is ECS_FILE, this parameter indicates the capacity of the protected cloud disk.</p>
+             * <p>The size of the protected source data, in bytes. When SourceType is set to ECS_FILE, this parameter indicates the capacity of the protected cloud disk.</p>
              * 
              * <strong>example:</strong>
              * <p>42949672960</p>
@@ -1002,14 +1002,15 @@ public class ListSnapshotsResponseBody extends TeaModel {
             /**
              * <p>The data source type. Valid values:</p>
              * <ul>
-             * <li><strong>ECS_FILE</strong>: ECS file backup</li>
-             * <li><strong>File</strong>: on-premises file backup</li>
-             * <li><strong>OSS</strong>: OSS backup</li>
-             * <li><strong>NAS</strong>: Alibaba Cloud NAS backup</li>
-             * <li><strong>COMMON_NAS</strong>: on-premises NAS backup</li>
-             * <li><strong>CONTAINER</strong>: container backup</li>
-             * <li><strong>OTS_TABLE</strong>: Tablestore backup</li>
-             * <li><strong>COMMON_FILE_SYSTEM</strong>: CPFS backup</li>
+             * <li><strong>ECS_FILE</strong>: ECS file backup.</li>
+             * <li><strong>File</strong>: On-premises file backup.</li>
+             * <li><strong>OSS</strong>: OSS backup.</li>
+             * <li><strong>NAS</strong>: Alibaba Cloud NAS backup.</li>
+             * <li><strong>COMMON_NAS</strong>: On-premises NAS backup.</li>
+             * <li><strong>CONTAINER</strong>: Container backup.</li>
+             * <li><strong>OTS_TABLE</strong>: Tablestore backup.</li>
+             * <li><strong>COMMON_FILE_SYSTEM</strong>: Agent-based CPFS backup.</li>
+             * <li><strong>CPFS</strong>: Agentless CPFS backup.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1021,7 +1022,7 @@ public class ListSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the backup point. Valid values:</p>
+             * <p>The status of the backup point.</p>
              * 
              * <strong>example:</strong>
              * <p>COMPLETE</p>
@@ -1032,7 +1033,7 @@ public class ListSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The storage class. Valid values:</p>
+             * <p>The storage class.</p>
              * 
              * <strong>example:</strong>
              * <p>STANDARD</p>

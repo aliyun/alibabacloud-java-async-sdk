@@ -88,7 +88,7 @@ public class CancelBackupJobRequest extends Request {
         } 
 
         /**
-         * <p>The edition type. Valid values are BASIC and STANDARD. The default value is STANDARD.</p>
+         * <p>The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.</p>
          * 
          * <strong>example:</strong>
          * <p>STANDARD</p>
@@ -113,7 +113,7 @@ public class CancelBackupJobRequest extends Request {
         }
 
         /**
-         * <p>The ID of the backup repository.</p>
+         * <p>The ID of the backup vault.</p>
          * 
          * <strong>example:</strong>
          * <p>v-*****************************</p>

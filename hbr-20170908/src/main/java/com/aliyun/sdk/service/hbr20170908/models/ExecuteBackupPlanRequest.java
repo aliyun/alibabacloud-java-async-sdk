@@ -116,7 +116,7 @@ public class ExecuteBackupPlanRequest extends Request {
         } 
 
         /**
-         * <p>The edition. Valid values: BASIC and STANDARD. Default value: STANDARD.</p>
+         * <p>The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.</p>
          * 
          * <strong>example:</strong>
          * <p>STANDARD</p>
@@ -153,14 +153,11 @@ public class ExecuteBackupPlanRequest extends Request {
         }
 
         /**
-         * <p>The type of the data source. Valid values:</p>
+         * <p>The data source type. Valid values:</p>
          * <ul>
-         * <li><p><strong>ECS_FILE</strong>: Backs up ECS files.</p>
-         * </li>
-         * <li><p><strong>OSS</strong>: Backs up Alibaba Cloud OSS.</p>
-         * </li>
-         * <li><p><strong>NAS</strong>: Backs up Alibaba Cloud NAS.</p>
-         * </li>
+         * <li><strong>ECS_FILE</strong>: Backs up ECS files.</li>
+         * <li><strong>OSS</strong>: Backs up Alibaba Cloud OSS.</li>
+         * <li><strong>NAS</strong>: Backs up Alibaba Cloud NAS.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -88,7 +88,7 @@ public class DescribeHanaBackupSettingRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the SAP HANA instance.</p>
+         * <p>The SAP HANA instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

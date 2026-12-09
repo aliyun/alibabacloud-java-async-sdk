@@ -164,7 +164,7 @@ public class DescribeCrossAccountsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>A description of the response. Successful requests return &quot;successful&quot;. Failed requests return an error message.</p>
+         * <p>The returned message. If the request is successful, &quot;successful&quot; is returned. If an error occurs, the corresponding error message is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -175,7 +175,7 @@ public class DescribeCrossAccountsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number for paging. Pages start from 1. Default value: 1.</p>
+         * <p>The page number. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -186,7 +186,7 @@ public class DescribeCrossAccountsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.</p>
+         * <p>The number of entries to return on each page. Minimum value: 1. Maximum value: 99. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -208,12 +208,10 @@ public class DescribeCrossAccountsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request succeeded.</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><p>true: succeeded</p>
-         * </li>
-         * <li><p>false: failed</p>
-         * </li>
+         * <li>true: The request is successful.</li>
+         * <li>false: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

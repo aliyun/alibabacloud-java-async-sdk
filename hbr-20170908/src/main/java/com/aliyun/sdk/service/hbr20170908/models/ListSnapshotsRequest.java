@@ -197,7 +197,7 @@ public class ListSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of results to return for a paged query. Default value: 10. The value must be greater than 1.</p>
+         * <p>The maximum number of entries to return for a paged query. Default value: 10. The value must be greater than 1.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -221,7 +221,7 @@ public class ListSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the backup plan. This is an optional filter. If you specify this parameter, only the backup points under the specified backup plan are returned.</p>
+         * <p>The plan ID. This is an optional filter. If you specify this parameter, only the backup points under the specified backup plan are returned.</p>
          * 
          * <strong>example:</strong>
          * <p>po-0000****123</p>
@@ -258,7 +258,7 @@ public class ListSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The data source type. It must be the same as the data source type of the protected resource specified by ProtectedResourceId. Valid values:</p>
+         * <p>The data source type. The value must be the same as the data source type of the protected resource specified by ProtectedResourceId. The supported data source types are described in the valid values.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -271,7 +271,7 @@ public class ListSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the vault. This is an optional filter. If you specify this parameter, only the backup points in the specified vault are returned.</p>
+         * <p>The vault ID. This is an optional filter. If you specify this parameter, only the backup points in the specified vault are returned.</p>
          * 
          * <strong>example:</strong>
          * <p>v-00030j3c******sn</p>

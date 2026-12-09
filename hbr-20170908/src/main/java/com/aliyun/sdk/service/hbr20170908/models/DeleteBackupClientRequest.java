@@ -60,7 +60,7 @@ public class DeleteBackupClientRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the Cloud Backup client.</p>
+         * <p>The client ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

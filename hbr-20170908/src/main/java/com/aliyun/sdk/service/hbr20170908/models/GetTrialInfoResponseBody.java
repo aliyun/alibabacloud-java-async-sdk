@@ -117,7 +117,7 @@ public class GetTrialInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message. The value &quot;successful&quot; is returned on success. An error message is returned on failure.</p>
+         * <p>The return message. successful is returned for a successful request, and an error message is returned for a failed request.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -139,9 +139,9 @@ public class GetTrialInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Specifies whether the request is successful.</p>
          * <ul>
-         * <li>true: The request was successful.</li>
+         * <li>true: The request is successful.</li>
          * <li>false: The request failed.</li>
          * </ul>
          */
@@ -269,7 +269,7 @@ public class GetTrialInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the service is converted to pay-as-you-go after the free trial expires.</p>
+             * <p>Specifies whether to switch to the pay-as-you-go billing method after the free trial ends.</p>
              */
             public Builder keepAfterTrialExpiration(Boolean keepAfterTrialExpiration) {
                 this.keepAfterTrialExpiration = keepAfterTrialExpiration;
@@ -277,7 +277,7 @@ public class GetTrialInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remaining number of free trial backup plans that can be created. The value 1 is returned if the free trial has not expired and no free trial backup plan has been created. Otherwise, the value 0 is returned.</p>
+             * <p>The number of free trial backup plans that can be created. A value of 1 is returned if the free trial has not expired and no free trial backup plan has been created. Otherwise, 0 is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -288,7 +288,7 @@ public class GetTrialInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time of the free trial. UNIX timestamp, in seconds.</p>
+             * <p>The expiration time of the free trial. The time is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1584597600</p>
@@ -299,7 +299,7 @@ public class GetTrialInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the free trial. UNIX timestamp, in seconds.</p>
+             * <p>The start time of the free trial. The time is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1579413159</p>
@@ -310,7 +310,7 @@ public class GetTrialInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remaining number of free trial backup vaults that can be created. The value 1 is returned if the free trial has not expired and no free trial backup vault has been created. Otherwise, the value 0 is returned.</p>
+             * <p>The number of free trial backup vaults that can be created. A value of 1 is returned if the free trial has not expired and no free trial backup vault has been created. Otherwise, 0 is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -321,7 +321,7 @@ public class GetTrialInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The release time of the free trial backup vault. UNIX timestamp, in seconds.</p>
+             * <p>The release time of the free trial backup vault. The time is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1594965600</p>

@@ -145,7 +145,7 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code. A value of 200 indicates success.</p>
+         * <p>The return code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -156,7 +156,7 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data sources.</p>
+         * <p>The list of data sources.</p>
          */
         public Builder dataSources(java.util.List<DataSources> dataSources) {
             this.dataSources = dataSources;
@@ -164,7 +164,7 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message. The value is &quot;successful&quot; if the request was successful, or an error message if the request failed.</p>
+         * <p>The message returned. If the request is successful, &quot;successful&quot; is returned. If an error occurs, the corresponding error message is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -175,7 +175,7 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number. Pages start from page 1. Default value: 1.</p>
+         * <p>The page number. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -186,7 +186,7 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page size. Valid values: 1 to 99. Default value: 10.</p>
+         * <p>The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -197,7 +197,7 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>36A5CD24-<strong><strong>-</strong></strong>-****-5F30C3F1753F</p>
@@ -208,12 +208,10 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><p>true: The request was successful.</p>
-         * </li>
-         * <li><p>false: The request failed.</p>
-         * </li>
+         * <li>true: The request is successful.</li>
+         * <li>false: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -225,7 +223,7 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of returned data sources.</p>
+         * <p>The total number of data sources.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -502,7 +500,7 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The client group ID used to access the data source.</p>
+             * <p>The ID of the client group used to access the data source.</p>
              * 
              * <strong>example:</strong>
              * <p>cl-0003jyv******fsku5m</p>
@@ -534,7 +532,7 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the data source was created. UNIX timestamp in seconds.</p>
+             * <p>The creation time.</p>
              * 
              * <strong>example:</strong>
              * <p>1770257653</p>
@@ -545,7 +543,7 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data source ID.</p>
+             * <p>The ID of the data source.</p>
              * 
              * <strong>example:</strong>
              * <p>ds-000******2nqeo</p>
@@ -556,7 +554,7 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data source name.</p>
+             * <p>The name of the data source.</p>
              * 
              * <strong>example:</strong>
              * <p>COMMON_NAS</p>
@@ -567,7 +565,7 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data source type.</p>
+             * <p>The type of the data source.</p>
              * 
              * <strong>example:</strong>
              * <p>COMMON_NAS</p>
@@ -578,7 +576,7 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The paths excluded from analysis. Archiving feature only.</p>
+             * <p>The filter that specifies the files to exclude. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.</p>
              * 
              * <strong>example:</strong>
              * <p>[
@@ -591,7 +589,7 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The paths included in the analysis. Archiving feature only.</p>
+             * <p>The filter that specifies the files to include. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.</p>
              * 
              * <strong>example:</strong>
              * <p>[
@@ -605,7 +603,7 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Whether the index is available. Archiving feature only.</p>
+             * <p>Indicates whether the index is available. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -618,12 +616,9 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
             /**
              * <p>The index level. Valid values:</p>
              * <ul>
-             * <li><p>OFF: No index is created.</p>
-             * </li>
-             * <li><p>META: A metadata index is created.</p>
-             * </li>
-             * <li><p>ALL: A full-text index is created. This value is deprecated.</p>
-             * </li>
+             * <li>OFF: No index is created.</li>
+             * <li>META: Metadata index.</li>
+             * <li>ALL: Full-text index. <strong>[Deprecated]</strong></li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -635,7 +630,7 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the index was last updated. UNIX timestamp in seconds. Archiving feature only.</p>
+             * <p>The index update time. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.</p>
              * 
              * <strong>example:</strong>
              * <p>1745454604</p>
@@ -646,7 +641,7 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Whether an index is being built. Archiving feature only.</p>
+             * <p>Indicates whether an index is being created. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -657,7 +652,7 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The analysis options. Archiving feature only.</p>
+             * <p>The data source analysis options. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.</p>
              * 
              * <strong>example:</strong>
              * <p>{}</p>
@@ -668,7 +663,7 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The analysis paths. Archiving feature only.</p>
+             * <p>The list of paths for data source analysis. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.</p>
              */
             public Builder paths(java.util.List<String> paths) {
                 this.paths = paths;
@@ -676,7 +671,7 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The analysis plan ID. Archiving feature only.</p>
+             * <p>The ID of the analysis plan. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.</p>
              * 
              * <strong>example:</strong>
              * <p>plan-123***7890</p>
@@ -687,7 +682,7 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The analysis schedule. Archiving feature only. Format: <code>I|{startTime}|{interval}</code>. <code>{startTime}</code> is the start time as a UNIX timestamp in seconds. <code>{interval}</code> is the execution interval in ISO 8601 format. Example: PT1H for one hour, P1D for one day.</p>
+             * <p>The execution cycle. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios. Format: I{startTime}{interval}. This indicates that a task is executed every {interval} starting from {startTime}. startTime: the start time, which is a UNIX timestamp in seconds. interval: an ISO 8601 time interval. For example, PT1H indicates an interval of one hour, and P1D indicates an interval of one day.</p>
              * 
              * <strong>example:</strong>
              * <p>I|1729493847|P1D</p>
@@ -698,7 +693,7 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The rate limit configuration. Archiving feature only.</p>
+             * <p>The throttling limit. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.</p>
              * 
              * <strong>example:</strong>
              * <p>6:21:10240</p>
@@ -709,7 +704,7 @@ public class DescribeDataSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the data source was last updated. UNIX timestamp in seconds.</p>
+             * <p>The update time.</p>
              * 
              * <strong>example:</strong>
              * <p>1745454604</p>

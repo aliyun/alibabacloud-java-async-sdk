@@ -129,7 +129,10 @@ public class DescribePoliciesV2Request extends Request {
         } 
 
         /**
-         * AccountScope.
+         * <p>The scope of accounts to which the policy applies.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SPECIFIED_ACCOUNT</p>
          */
         public Builder accountScope(String accountScope) {
             this.putBodyParameter("AccountScope", accountScope);
@@ -138,7 +141,7 @@ public class DescribePoliciesV2Request extends Request {
         }
 
         /**
-         * Accounts.
+         * <p>The list of account information specified when querying policies.</p>
          */
         public Builder accounts(java.util.List<Accounts> accounts) {
             String accountsShrink = shrink(accounts, "Accounts", "json");
@@ -148,7 +151,7 @@ public class DescribePoliciesV2Request extends Request {
         }
 
         /**
-         * <p>The number of results per query.</p>
+         * <p>The maximum number of entries to return for a single request.</p>
          * <p>Valid values: 10 to 100. Default value: 10.</p>
          * 
          * <strong>example:</strong>
@@ -161,7 +164,7 @@ public class DescribePoliciesV2Request extends Request {
         }
 
         /**
-         * <p>The token required to retrieve the next page of policies.</p>
+         * <p>The token used to retrieve the next page of policies.</p>
          * 
          * <strong>example:</strong>
          * <p>caeba0bbb2be03f84eb48b699f0a</p>
@@ -173,7 +176,7 @@ public class DescribePoliciesV2Request extends Request {
         }
 
         /**
-         * <p>The policy ID.</p>
+         * <p>The ID of the policy.</p>
          * 
          * <strong>example:</strong>
          * <p>po-000************2l6</p>
@@ -185,7 +188,10 @@ public class DescribePoliciesV2Request extends Request {
         }
 
         /**
-         * RuleScope.
+         * <p>The scope used to filter rules when querying policies.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>BACKUP</p>
          */
         public Builder ruleScope(String ruleScope) {
             this.putBodyParameter("RuleScope", ruleScope);
@@ -266,7 +272,10 @@ public class DescribePoliciesV2Request extends Request {
             } 
 
             /**
-             * CrossAccountRoleName.
+             * <p>The name of the RAM role created in the account whose resources need to be backed up.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>hbrcrossrole</p>
              */
             public Builder crossAccountRoleName(String crossAccountRoleName) {
                 this.crossAccountRoleName = crossAccountRoleName;
@@ -274,7 +283,10 @@ public class DescribePoliciesV2Request extends Request {
             }
 
             /**
-             * CrossAccountType.
+             * <p>The account association type, which is used to distinguish between the current account and cross-account scenarios.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CROSS_ACCOUNT_BY_RD</p>
              */
             public Builder crossAccountType(String crossAccountType) {
                 this.crossAccountType = crossAccountType;
@@ -282,7 +294,10 @@ public class DescribePoliciesV2Request extends Request {
             }
 
             /**
-             * CrossAccountUserId.
+             * <p>The Alibaba Cloud account ID of the account whose resources need to be backed up.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567890123456</p>
              */
             public Builder crossAccountUserId(Long crossAccountUserId) {
                 this.crossAccountUserId = crossAccountUserId;

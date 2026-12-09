@@ -60,7 +60,7 @@ public class GetTempFileDownloadLinkRequest extends Request {
         } 
 
         /**
-         * <p>The key that is used to download a file.</p>
+         * <p>The key of the file to download.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

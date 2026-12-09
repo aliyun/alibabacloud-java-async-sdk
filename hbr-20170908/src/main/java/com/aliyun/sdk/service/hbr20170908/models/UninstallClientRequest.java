@@ -88,7 +88,7 @@ public class UninstallClientRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the HBR client.</p>
+         * <p>The ID of the backup client.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

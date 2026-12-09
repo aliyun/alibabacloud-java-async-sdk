@@ -145,7 +145,7 @@ public class DeleteSnapshotRequest extends Request {
         } 
 
         /**
-         * <p>The client ID. When deleting a backup snapshot of ECS File Backup Essential Edition, you must specify either this parameter or <strong>InstanceId</strong>.</p>
+         * <p>The client ID. When you delete a snapshot of ECS File Backup Standard Edition, you must specify either this parameter or <strong>InstanceId</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>c-*********************</p>
@@ -169,7 +169,7 @@ public class DeleteSnapshotRequest extends Request {
         }
 
         /**
-         * <p>The ECS instance ID. When deleting a backup snapshot of ECS File Backup Essential Edition, you must specify either this parameter or <strong>ClientId</strong>.</p>
+         * <p>The ECS instance ID. When you delete a snapshot of ECS File Backup Standard Edition, you must specify either this parameter or <strong>ClientId</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>i-*********************</p>
@@ -181,7 +181,7 @@ public class DeleteSnapshotRequest extends Request {
         }
 
         /**
-         * <p>The backup snapshot ID.</p>
+         * <p>The ID of the backup snapshot.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -196,10 +196,10 @@ public class DeleteSnapshotRequest extends Request {
         /**
          * <p>The backup source type. Valid values:</p>
          * <ul>
-         * <li><strong>ECS_FILE</strong>: backup snapshot of ECS File Backup Essential Edition.</li>
-         * <li><strong>OSS</strong>: backup snapshot of Alibaba Cloud OSS.</li>
-         * <li><strong>NAS</strong>: backup snapshot of Alibaba Cloud NAS.</li>
-         * <li><strong>UDM_ECS</strong>: backup snapshot of an entire ECS instance.</li>
+         * <li><strong>ECS_FILE</strong>: backup snapshots of ECS File Backup Standard Edition.</li>
+         * <li><strong>OSS</strong>: backup snapshots of Alibaba Cloud OSS.</li>
+         * <li><strong>NAS</strong>: backup snapshots of Alibaba Cloud NAS.</li>
+         * <li><strong>UDM_ECS</strong>: backup snapshots of entire ECS instances.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -212,7 +212,7 @@ public class DeleteSnapshotRequest extends Request {
         }
 
         /**
-         * <p>The token for the deletion.</p>
+         * <p>The deletion token.</p>
          * 
          * <strong>example:</strong>
          * <p>02WJDOE7</p>
@@ -224,7 +224,7 @@ public class DeleteSnapshotRequest extends Request {
         }
 
         /**
-         * <p>The backup vault ID.</p>
+         * <p>The ID of the backup vault.</p>
          * 
          * <strong>example:</strong>
          * <p>v-*********************</p>

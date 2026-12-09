@@ -90,7 +90,7 @@ public class StartHanaDatabaseAsyncRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the SAP HANA instance.</p>
+         * <p>The SAP HANA instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -103,7 +103,7 @@ public class StartHanaDatabaseAsyncRequest extends Request {
         }
 
         /**
-         * <p>The database name.</p>
+         * <p>The name of the database.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

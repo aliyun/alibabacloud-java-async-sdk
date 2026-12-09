@@ -60,11 +60,11 @@ public class DeleteBackupClientResourceRequest extends Request {
         } 
 
         /**
-         * <p>A list of client IDs. The list can contain up to 100 client IDs.</p>
+         * <p>The list of client IDs. You can specify up to 100 client IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>[&quot;c-*********************&quot;]</p>
+         * <p>[&quot;c-********&quot;]</p>
          */
         public Builder clientIds(java.util.Map<String, ?> clientIds) {
             String clientIdsShrink = shrink(clientIds, "ClientIds", "json");

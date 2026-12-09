@@ -130,7 +130,7 @@ public class DescribeHanaInstancesRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the SAP HANA instance.</p>
+         * <p>The instance ID of the SAP HANA instance.</p>
          * 
          * <strong>example:</strong>
          * <p>cl-0001zfc******50pr3</p>
@@ -142,7 +142,7 @@ public class DescribeHanaInstancesRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page 1. Default value: 1.</p>
+         * <p>The page number. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -178,7 +178,7 @@ public class DescribeHanaInstancesRequest extends Request {
         }
 
         /**
-         * <p>The tags of the SAP HANA instance.</p>
+         * <p>The instance tag labels of the SAP HANA instance.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putBodyParameter("Tag", tag);

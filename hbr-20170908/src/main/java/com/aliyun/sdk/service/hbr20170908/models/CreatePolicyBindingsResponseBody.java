@@ -104,7 +104,7 @@ public class CreatePolicyBindingsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message. &quot;successful&quot; is returned on success. An error message is returned on failure.</p>
+         * <p>The return message. A value of successful is returned for a successful request, and an error message is returned for a failed request.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -126,10 +126,10 @@ public class CreatePolicyBindingsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li>true: Successful.</li>
-         * <li>false: Failed.</li>
+         * <li>true: The request is successful.</li>
+         * <li>false: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>

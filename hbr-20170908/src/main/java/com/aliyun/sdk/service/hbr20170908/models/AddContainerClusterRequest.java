@@ -118,7 +118,7 @@ public class AddContainerClusterRequest extends Request {
         } 
 
         /**
-         * <p>The type of the cluster. Only Container Service for Kubernetes (ACK) clusters are supported.</p>
+         * <p>The cluster type. Only ACK is supported, which indicates Container Service for Kubernetes.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class AddContainerClusterRequest extends Request {
         }
 
         /**
-         * <p>The description of the cluster.</p>
+         * <p>The description.</p>
          * 
          * <strong>example:</strong>
          * <p>description ack pv backup</p>
@@ -143,7 +143,7 @@ public class AddContainerClusterRequest extends Request {
         }
 
         /**
-         * <p>The ID of the cluster that you want to register.</p>
+         * <p>The cluster ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -156,7 +156,7 @@ public class AddContainerClusterRequest extends Request {
         }
 
         /**
-         * <p>The name of the cluster.</p>
+         * <p>The cluster name.</p>
          * 
          * <strong>example:</strong>
          * <p>ack_pv_backup_location</p>
@@ -168,10 +168,10 @@ public class AddContainerClusterRequest extends Request {
         }
 
         /**
-         * <p>The network type of the cluster. Valid values:</p>
+         * <p>The network type. Valid values:</p>
          * <ul>
-         * <li><strong>CLASSIC</strong>: the classic network</li>
-         * <li><strong>VPC</strong>: a virtual private cloud (VPC)</li>
+         * <li><strong>CLASSIC</strong>: classic network.</li>
+         * <li><strong>VPC</strong>: VPC.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

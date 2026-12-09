@@ -60,7 +60,7 @@ public class DeleteUdmEcsInstanceRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the ECS instance.</p>
+         * <p>The ECS instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

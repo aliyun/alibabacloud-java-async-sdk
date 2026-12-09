@@ -80,7 +80,10 @@ public class CrossAccountUser extends TeaModel {
         } 
 
         /**
-         * CrossAccountRoleName.
+         * <p>The name of the RAM role created in the resource account to be backed up.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>hbrcrossrole</p>
          */
         public Builder crossAccountRoleName(String crossAccountRoleName) {
             this.crossAccountRoleName = crossAccountRoleName;
@@ -88,7 +91,10 @@ public class CrossAccountUser extends TeaModel {
         }
 
         /**
-         * CrossAccountType.
+         * <p>The account association type used to distinguish between the current account and the cross-account.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CROSS_ACCOUNT_BY_RD</p>
          */
         public Builder crossAccountType(String crossAccountType) {
             this.crossAccountType = crossAccountType;
@@ -96,7 +102,10 @@ public class CrossAccountUser extends TeaModel {
         }
 
         /**
-         * CrossAccountUserId.
+         * <p>The Alibaba Cloud account ID of the resource account to be backed up.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456</p>
          */
         public Builder crossAccountUserId(Long crossAccountUserId) {
             this.crossAccountUserId = crossAccountUserId;

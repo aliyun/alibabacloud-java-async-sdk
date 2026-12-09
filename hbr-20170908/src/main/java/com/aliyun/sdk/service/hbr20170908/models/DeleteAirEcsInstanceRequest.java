@@ -85,7 +85,7 @@ public class DeleteAirEcsInstanceRequest extends Request {
         }
 
         /**
-         * <p>The list of data sources for which the client needs to be uninstalled.</p>
+         * <p>The list of data sources from which to uninstall the client.</p>
          */
         public Builder uninstallClientSourceTypes(java.util.List<String> uninstallClientSourceTypes) {
             String uninstallClientSourceTypesShrink = shrink(uninstallClientSourceTypes, "UninstallClientSourceTypes", "json");

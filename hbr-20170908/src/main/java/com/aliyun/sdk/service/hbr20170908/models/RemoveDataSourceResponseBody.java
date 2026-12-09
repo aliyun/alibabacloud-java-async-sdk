@@ -93,7 +93,7 @@ public class RemoveDataSourceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code. A value of 200 indicates that the request was successful.</p>
+         * <p>The return code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -104,7 +104,7 @@ public class RemoveDataSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message returned. If the request was successful, <code>successful</code> is returned. Otherwise, an error message is returned.</p>
+         * <p>The return message. successful is returned for a successful request, and the corresponding error message is returned when an error occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -126,12 +126,10 @@ public class RemoveDataSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><p>true</p>
-         * </li>
-         * <li><p>false</p>
-         * </li>
+         * <li>true: Successful.</li>
+         * <li>false: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

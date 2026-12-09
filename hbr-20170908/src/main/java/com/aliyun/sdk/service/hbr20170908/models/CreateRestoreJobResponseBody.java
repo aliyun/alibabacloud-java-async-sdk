@@ -106,7 +106,7 @@ public class CreateRestoreJobResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response code. The value 200 indicates success.</p>
+         * <p>The return code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class CreateRestoreJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message. The value &quot;successful&quot; is returned for a success. An error message is returned for a failure.</p>
+         * <p>The return message. &quot;successful&quot; is returned if the request is successful. An error message is returned if the request fails.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -150,10 +150,10 @@ public class CreateRestoreJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li>true: The request was successful.</li>
-         * <li>false: The request failed.</li>
+         * <li>true: The request is successful.</li>
+         * <li>false: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>

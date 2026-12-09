@@ -89,16 +89,16 @@ public class CheckRoleRequest extends Request {
         /**
          * <p>The role type. Valid values:</p>
          * <ul>
-         * <li>EcsRole: access permissions for ECS resources</li>
-         * <li>CsgRole: permissions to back up Cloud Storage Gateway resources</li>
-         * <li>NasRole: permissions to back up NAS resources</li>
-         * <li>OssRole: permissions to back up OSS resources</li>
-         * <li>UdmRole: permissions to back up entire ECS instances</li>
-         * <li>VMwareLocalRole: permissions to back up on-premises VMware virtual machines</li>
-         * <li>VMwareCloudRole: permissions to back up cloud-based VMware virtual machines</li>
-         * <li>EcsBackupRole: permissions for ECS backup</li>
-         * <li>OtsRole: permissions to back up OTS resources</li>
-         * <li>CrossAccountRole: permissions for cross-account backup</li>
+         * <li>EcsRole: ECS resource access permissions.</li>
+         * <li>CsgRole: Cloud Storage Gateway backup permissions.</li>
+         * <li>NasRole: NAS backup permissions.</li>
+         * <li>OssRole: OSS backup permissions.</li>
+         * <li>UdmRole: ECS instance backup permissions.</li>
+         * <li>VMwareLocalRole: on-premises VMware virtual machine backup permissions.</li>
+         * <li>VMwareCloudRole: cloud VMware virtual machine backup permissions.</li>
+         * <li>EcsBackupRole: ECS backup permissions.</li>
+         * <li>OtsRole: OTS backup permissions.</li>
+         * <li>CrossAccountRole: cross-account backup permissions.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -111,7 +111,7 @@ public class CheckRoleRequest extends Request {
         }
 
         /**
-         * <p>The name of the RAM role created in the source account for cross-account backup managed by the current account.</p>
+         * <p>The name of the role created in the RAM of the source account for cross-account backups managed by the current account.</p>
          * 
          * <strong>example:</strong>
          * <p>BackupRole</p>
@@ -123,7 +123,7 @@ public class CheckRoleRequest extends Request {
         }
 
         /**
-         * <p>The ID of the source account for cross-account backup managed by the current account.</p>
+         * <p>The ID of the source account for cross-account backups managed by the current account.</p>
          * 
          * <strong>example:</strong>
          * <p>158975xxxxx4625</p>

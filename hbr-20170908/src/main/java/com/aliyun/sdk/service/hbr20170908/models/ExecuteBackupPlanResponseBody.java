@@ -128,7 +128,7 @@ public class ExecuteBackupPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message. If the request is successful, \<code>successful\\</code> is returned. If the request fails, an error message is returned.</p>
+         * <p>The returned message. successful is returned for successful requests, and the corresponding error message is returned for failed requests.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -150,12 +150,10 @@ public class ExecuteBackupPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><p>true: successful</p>
-         * </li>
-         * <li><p>false: failed</p>
-         * </li>
+         * <li>true: successful</li>
+         * <li>false: failed</li>
          * </ul>
          * 
          * <strong>example:</strong>

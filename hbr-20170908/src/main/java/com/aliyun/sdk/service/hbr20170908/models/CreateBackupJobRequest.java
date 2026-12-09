@@ -298,13 +298,13 @@ public class CreateBackupJobRequest extends Request {
         } 
 
         /**
-         * <p>The backup type. This parameter is required only if you set the SourceType parameter to UDM_ECS.</p>
+         * <p>The backup type. This parameter is required when SourceType is set to UDM_ECS. Valid values:</p>
          * <ul>
-         * <li><strong>COMPLETE</strong>: full backup</li>
+         * <li><strong>COMPLETE</strong>: full backup.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>INCREMENTAL</p>
+         * <p>COMPLETE</p>
          */
         public Builder backupType(String backupType) {
             this.putQueryParameter("BackupType", backupType);
@@ -313,10 +313,10 @@ public class CreateBackupJobRequest extends Request {
         }
 
         /**
-         * <p>You do not need to specify this parameter.</p>
+         * <p>Not required.</p>
          * 
          * <strong>example:</strong>
-         * <p>cl-00068btz******oku</p>
+         * <p>&quot;&quot;</p>
          */
         public Builder clusterId(String clusterId) {
             this.putQueryParameter("ClusterId", clusterId);
@@ -325,10 +325,10 @@ public class CreateBackupJobRequest extends Request {
         }
 
         /**
-         * <p>You do not need to specify this parameter.</p>
+         * <p>Not required.</p>
          * 
          * <strong>example:</strong>
-         * <p>cc-000xxxxxxxxxxxxxxi00</p>
+         * <p>&quot;&quot;</p>
          */
         public Builder containerClusterId(String containerClusterId) {
             this.putQueryParameter("ContainerClusterId", containerClusterId);
@@ -337,10 +337,10 @@ public class CreateBackupJobRequest extends Request {
         }
 
         /**
-         * <p>You do not need to specify this parameter.</p>
+         * <p>Not required.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;resourceType\&quot;:\&quot;PV\&quot;,\&quot;backupMethod\&quot;:\&quot;FILE\&quot;,\&quot;resourceId\&quot;:\&quot;674dac6d-74cd-47e9-a675-09e2f10d2c45\&quot;,\&quot;resourceInfo\&quot;:\&quot;{\\\&quot;pv_name\\\&quot;:\\\&quot;nas-650dac6d-74cd-47e9-a675-09e2f10d2c45\\\&quot;,\\\&quot;pv_size\\\&quot;:\\\&quot;8Gi\\\&quot;,\\\&quot;storage_class\\\&quot;:\\\&quot;alibabacloud-cnfs-nas\\\&quot;,\\\&quot;pvc_name\\\&quot;:\\\&quot;data-postgresql-default-0\\\&quot;,\\\&quot;namespace\\\&quot;:\\\&quot;database\\\&quot;}\&quot;,\&quot;host\&quot;:\&quot;cn-huhehaote.192.168.13.133\&quot;,\&quot;hostPrefix\&quot;:\&quot;6f5e758e-8d35-4584-b9ce-8333adfc7547/volumes/kubernetes.io~csi/nas-670dac6d-74cd-47e9-a675-09e2f10d2c45/mount\&quot;,\&quot;pvPath\&quot;:\&quot;/\&quot;}]</p>
+         * <p>&quot;&quot;</p>
          */
         public Builder containerResources(String containerResources) {
             this.putQueryParameter("ContainerResources", containerResources);
@@ -349,7 +349,7 @@ public class CreateBackupJobRequest extends Request {
         }
 
         /**
-         * <p>The name of the RAM role that is created within the source Alibaba Cloud account and assigned to the current Alibaba Cloud account to authorize the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.</p>
+         * <p>The name of the RAM role created in the original account for the cross-account backup managed by the current account.</p>
          * 
          * <strong>example:</strong>
          * <p>BackupRole</p>
@@ -361,10 +361,10 @@ public class CreateBackupJobRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether data is backed up within the same Alibaba Cloud account or across Alibaba Cloud accounts. Valid values:</p>
+         * <p>The cross-account backup type. Valid values: </p>
          * <ul>
-         * <li>SELF_ACCOUNT: Data is backed up within the same Alibaba Cloud account.</li>
-         * <li>CROSS_ACCOUNT: Data is backed up across Alibaba Cloud accounts.</li>
+         * <li>SELF_ACCOUNT: backup within the current account.</li>
+         * <li>CROSS_ACCOUNT: cross-account backup.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -377,7 +377,7 @@ public class CreateBackupJobRequest extends Request {
         }
 
         /**
-         * <p>The ID of the source Alibaba Cloud account that authorizes the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.</p>
+         * <p>The ID of the original account for the cross-account backup managed by the current account.</p>
          * 
          * <strong>example:</strong>
          * <p>158975xxxxxx4625</p>
@@ -389,34 +389,24 @@ public class CreateBackupJobRequest extends Request {
         }
 
         /**
-         * <p>This parameter is required only if you set the <strong>SourceType</strong> parameter to <strong>UDM_ECS</strong>. The value is a JSON string. Valid values:</p>
+         * <p>The details of the backup job. This parameter is required when <strong>SourceType</strong> is set to <strong>UDM_ECS</strong>.
+         * The value is a JSON character string.</p>
          * <ul>
-         * <li><p>doCopy: specifies whether to enable remote replication.</p>
-         * </li>
-         * <li><p>destinationRegionId: the destination region for remote replication.</p>
-         * </li>
-         * <li><p>destinationRetention: the retention period of the backup point for remote replication.</p>
-         * </li>
-         * <li><p>diskIdList: the IDs of the disks that are to be backed up. If this parameter is left empty, all disks are backed up.</p>
-         * </li>
-         * <li><p>snapshotGroup: specifies whether to use a snapshot-consistent group. This parameter is valid only if all disks of the ECS instance are Enterprise SSDs (ESSDs).</p>
-         * </li>
-         * <li><p>appConsistent: specifies whether to use the application-consistent backup feature. This parameter must be used with the preScriptPath and postScriptPath parameters.</p>
-         * </li>
-         * <li><p>preScriptPath: the path to the pre-freeze scripts.</p>
-         * </li>
-         * <li><p>postScriptPath: the path to the post-thaw scripts.</p>
-         * </li>
-         * <li><p>enableWriters: This parameter is required only if you set the <strong>AppConsistent</strong> parameter to <strong>true</strong>. This parameter specifies whether to create application-consistent snapshots.</p>
-         * <ul>
-         * <li>true: creates application-consistent snapshots.</li>
-         * <li>false: creates file system-consistent snapshots.</li>
+         * <li>doCopy: Specifies whether to enable cross-region replication.</li>
+         * <li>destinationRegionId: The destination region for cross-region replication.</li>
+         * <li>destinationRetention: The retention period of copy backup points for cross-region replication.</li>
+         * <li>diskIdList: The IDs of the cloud disks to be backed up. If this parameter is left empty, all cloud disks are backed up.</li>
+         * <li>snapshotGroup: Specifies whether to use a consistent snapshot group. This takes effect only when all cloud disks of the instance are ESSDs.</li>
+         * <li>appConsistent: Specifies whether to enable application consistency. This parameter must be used together with the preScriptPath and postScriptPath parameters.</li>
+         * <li>preScriptPath: The path of the pre-freeze script.</li>
+         * <li>postScriptPath: The path of the post-thaw script.</li>
+         * <li>enableWriters: This parameter is required only when <strong>AppConsistent</strong> is set to <strong>true</strong>. Specifies whether to configure the Settings for application-consistent snapshots. Default value: true.<ul>
+         * <li>true: creates an application-consistent snapshot.</li>
+         * <li>false: creates a file system-consistent snapshot.</li>
          * </ul>
          * </li>
-         * <li><p>enableFsFreeze: This parameter is required only if you set the <strong>AppConsistent</strong> parameter to <strong>true</strong>. This parameter specifies whether to enable Linux fsfreeze to put file systems into the read-only state before application-consistent snapshots are created. Default value: true.</p>
-         * </li>
-         * <li><p>timeoutSeconds: This parameter is required only if you set the <strong>AppConsistent</strong> parameter to <strong>true</strong>. This parameter specifies the I/O freeze timeout period. Default value: 30. Unit: seconds.</p>
-         * </li>
+         * <li>enableFsFreeze: This parameter is required only when <strong>AppConsistent</strong> is set to <strong>true</strong>. Specifies whether to use the FsFreeze mechanism of Linux to ensure read consistency of the file system before an application-consistent snapshot is created. Default value: true.</li>
+         * <li>timeoutSeconds: This parameter is required only when <strong>AppConsistent</strong> is set to <strong>true</strong>. The I/O freeze timeout period. Default value: 30. Unit: seconds.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -442,7 +432,7 @@ public class CreateBackupJobRequest extends Request {
         }
 
         /**
-         * <p>This parameter does not take effect if you set the <strong>SourceType</strong> parameter to <strong>UDM_ECS</strong>. This parameter specifies the paths to the files that are excluded from the backup job. The value can be up to 255 characters in length.</p>
+         * <p>The paths to be excluded from the backup. All files in the specified paths are not backed up. This parameter does not take effect when <strong>SourceType</strong> is set to <strong>UDM_ECS</strong>. The value can be up to 255 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;/var&quot;, &quot;/proc&quot;]</p>
@@ -454,7 +444,7 @@ public class CreateBackupJobRequest extends Request {
         }
 
         /**
-         * <p>This parameter does not take effect if you set the <strong>SourceType</strong> parameter to <strong>UDM_ECS</strong>. This parameter specifies the paths to the files that are backed up. The value can be up to 255 characters in length.</p>
+         * <p>The paths to be backed up. All files in the specified paths are backed up. This parameter does not take effect when <strong>SourceType</strong> is set to <strong>UDM_ECS</strong>. The value can be up to 255 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;/home/alice/<em>.pdf&quot;, &quot;/home/bob/</em>.txt&quot;]</p>
@@ -466,7 +456,7 @@ public class CreateBackupJobRequest extends Request {
         }
 
         /**
-         * <p>false or left empty</p>
+         * <p>Set this parameter to false or leave it empty.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -478,7 +468,7 @@ public class CreateBackupJobRequest extends Request {
         }
 
         /**
-         * <p>This parameter is required only if you set the <strong>SourceType</strong> parameter to <strong>UDM_ECS</strong>. This parameter specifies the ID of the ECS instance.</p>
+         * <p>The ECS instance ID. This parameter is required when <strong>SourceType</strong> is set to <strong>UDM_ECS</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>i-bp1xxxxxxxxxxxxxxysm</p>
@@ -502,10 +492,10 @@ public class CreateBackupJobRequest extends Request {
         }
 
         /**
-         * <p>You do not need to specify this parameter.</p>
+         * <p>Not required.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;UseVSS&quot;:false}</p>
+         * <p>{}</p>
          */
         public Builder options(String options) {
             this.putQueryParameter("Options", options);
@@ -514,7 +504,7 @@ public class CreateBackupJobRequest extends Request {
         }
 
         /**
-         * <p>The retention period of the backup data. Unit: days.</p>
+         * <p>The retention period of the backup. Unit: days. Valid values: 1 to 364635, which is approximately 999 years. A value of -1 indicates that the backup never expires. If you set this parameter to 0 or other invalid values, the request is rejected and a BadRequest error is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>15</p>
@@ -528,12 +518,12 @@ public class CreateBackupJobRequest extends Request {
         /**
          * <p>The type of the data source. Valid values:</p>
          * <ul>
-         * <li><strong>UDM_ECS</strong>: Elastic Compute Service (ECS) instance</li>
+         * <li><strong>UDM_ECS</strong>: full backup of an ECS instance.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>CONTAINER</p>
+         * <p>UDM_ECS</p>
          */
         public Builder sourceType(String sourceType) {
             this.putQueryParameter("SourceType", sourceType);
@@ -542,15 +532,15 @@ public class CreateBackupJobRequest extends Request {
         }
 
         /**
-         * <p>This parameter does not take effect if you set the <strong>SourceType</strong> parameter to <strong>UDM_ECS</strong>. This parameter specifies the throttling rules. Format: <code>{start}|{end}|{bandwidth}</code>. Separate multiple throttling rules with vertical bars (|). A specified time range cannot overlap with another time range.</p>
+         * <p>The throttling for backup traffic. This parameter does not take effect when <strong>SourceType</strong> is set to <strong>UDM_ECS</strong>. The format is <code>{start}|{end}|{bandwidth}</code>. Separate multiple throttling configurations with vertical bars (|). The time periods of different configurations cannot overlap.</p>
          * <ul>
-         * <li><strong>start</strong>: the start hour.</li>
-         * <li><strong>end</strong>: the end hour.</li>
-         * <li><strong>bandwidth</strong>: the bandwidth. Unit: KB/s.</li>
+         * <li><strong>start</strong>: The start hour.</li>
+         * <li><strong>end</strong>: The end hour.</li>
+         * <li><strong>bandwidth</strong>: The bandwidth limit. Unit: KB/s.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>0:24:NaN</p>
+         * <p>0|24|1024</p>
          */
         public Builder speedLimit(String speedLimit) {
             this.putQueryParameter("SpeedLimit", speedLimit);
@@ -559,7 +549,8 @@ public class CreateBackupJobRequest extends Request {
         }
 
         /**
-         * <p>The ID of the backup vault. This parameter is not required if you set the SourceType parameter to UDM_ECS.</p>
+         * <p>The ID of the backup vault.
+         * This parameter is not required when SourceType is set to UDM_ECS.</p>
          * 
          * <strong>example:</strong>
          * <p>v-000xxxxxxxxxxxxxxy1v</p>
