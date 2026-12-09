@@ -99,7 +99,7 @@ public class GetSqlStatementRequest extends Request {
         }
 
         /**
-         * <p>The interactive query ID.</p>
+         * <p>The interactive query ID. This ID is returned when an SQL query is created by calling the <strong>CreateSqlStatement</strong> operation.</p>
          * 
          * <strong>example:</strong>
          * <p>st-2dadfhajk11cv****</p>

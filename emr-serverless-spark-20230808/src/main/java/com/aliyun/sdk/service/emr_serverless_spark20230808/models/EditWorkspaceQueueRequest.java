@@ -169,7 +169,10 @@ public class EditWorkspaceQueueRequest extends Request {
         }
 
         /**
-         * <p>The environment type of the queue.</p>
+         * <p>The queue environment types.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;dev&quot;]</p>
          */
         public Builder environments(java.util.List<String> environments) {
             this.putBodyParameter("environments", environments);
@@ -178,7 +181,10 @@ public class EditWorkspaceQueueRequest extends Request {
         }
 
         /**
-         * <p>The list of GPU instance types.</p>
+         * <p>The list of GPU models.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;ecs.gn7i-c16g1.4xlarge&quot;]</p>
          */
         public Builder gpuSpec(java.util.List<String> gpuSpec) {
             this.putBodyParameter("gpuSpec", gpuSpec);
@@ -200,6 +206,9 @@ public class EditWorkspaceQueueRequest extends Request {
 
         /**
          * <p>The resource specifications.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;cu&quot;:20,&quot;maxCu&quot;:50,&quot;exclusive&quot;:true,&quot;minCu&quot;:10}</p>
          */
         public Builder resourceSpec(ResourceSpec resourceSpec) {
             this.putBodyParameter("resourceSpec", resourceSpec);
@@ -260,6 +269,9 @@ public class EditWorkspaceQueueRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("cu")
         private Long cu;
 
+        @com.aliyun.core.annotation.NameInMap("exclusive")
+        private Boolean exclusive;
+
         @com.aliyun.core.annotation.NameInMap("gpu")
         private Integer gpu;
 
@@ -270,11 +282,16 @@ public class EditWorkspaceQueueRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("maxCu")
         private Long maxCu;
 
+        @com.aliyun.core.annotation.NameInMap("minCu")
+        private Integer minCu;
+
         private ResourceSpec(Builder builder) {
             this.cu = builder.cu;
+            this.exclusive = builder.exclusive;
             this.gpu = builder.gpu;
             this.gpuMachineNum = builder.gpuMachineNum;
             this.maxCu = builder.maxCu;
+            this.minCu = builder.minCu;
         }
 
         public static Builder builder() {
@@ -290,6 +307,13 @@ public class EditWorkspaceQueueRequest extends Request {
          */
         public Long getCu() {
             return this.cu;
+        }
+
+        /**
+         * @return exclusive
+         */
+        public Boolean getExclusive() {
+            return this.exclusive;
         }
 
         /**
@@ -313,30 +337,52 @@ public class EditWorkspaceQueueRequest extends Request {
             return this.maxCu;
         }
 
+        /**
+         * @return minCu
+         */
+        public Integer getMinCu() {
+            return this.minCu;
+        }
+
         public static final class Builder {
             private Long cu; 
+            private Boolean exclusive; 
             private Integer gpu; 
             private Integer gpuMachineNum; 
             private Long maxCu; 
+            private Integer minCu; 
 
             private Builder() {
             } 
 
             private Builder(ResourceSpec model) {
                 this.cu = model.cu;
+                this.exclusive = model.exclusive;
                 this.gpu = model.gpu;
                 this.gpuMachineNum = model.gpuMachineNum;
                 this.maxCu = model.maxCu;
+                this.minCu = model.minCu;
             } 
 
             /**
-             * <p>The maximum resource limit for the workspace queue.</p>
+             * <p>The upper limit of resources for the workspace queue.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
              */
             public Builder cu(Long cu) {
                 this.cu = cu;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether the CPU subqueue is declared as exclusive. If set to true, the queue reserves minCu CUs (requires 1 ≤ minCu ≤ cu or maxCu; missing or out-of-bounds values are rejected by the backend with a 400 error), and the corresponding quota is deducted from the minimum quota of the workspace root. If set to false or not provided, the minimum quota of the queue is always 0, which is consistent with the historical semantics since version 1.23.0. Only CPU subqueues participate in this semantics: parent_queue and GPU queues ignore this field, and the minCu value passed for non-exclusive queues is treated as 0. This value is stored in the database as user intent (workspace_queue.exclusive), and the actual reserved amount is carried by minResource.cpu. The exclusive flag delivered to the scheduling side is only allowed to appear on the workspace root quota. It is derived by the backend based on whether there are direct CPU subqueues declared as exclusive, and is not delivered along with the subqueues.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder exclusive(Boolean exclusive) {
+                this.exclusive = exclusive;
                 return this;
             }
 
@@ -370,6 +416,17 @@ public class EditWorkspaceQueueRequest extends Request {
              */
             public Builder maxCu(Long maxCu) {
                 this.maxCu = maxCu;
+                return this;
+            }
+
+            /**
+             * <p>The reserved amount (minimum CUs) for an exclusive queue. The cu and maxCu parameters still represent the upper limit. This parameter is valid only when exclusive is set to true, and must meet the condition 1 ≤ minCu ≤ cu or maxCu. If exclusive is not set to true, this value is ignored and treated as 0. The minimum quota for non-exclusive queues is always 0.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
+             */
+            public Builder minCu(Integer minCu) {
+                this.minCu = minCu;
                 return this;
             }
 

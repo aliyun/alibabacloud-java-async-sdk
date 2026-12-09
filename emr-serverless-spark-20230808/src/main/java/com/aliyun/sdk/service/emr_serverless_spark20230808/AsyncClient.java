@@ -122,6 +122,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateWorkspaceResponse> createWorkspace(CreateWorkspaceRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Creates a queue in a specified workspace. You can use resourceSpec.exclusive and resourceSpec.minCu to declare exclusivity and reserved capacity for a CPU sub-queue.</p>
+     * 
      * @param request the request parameters of CreateWorkspaceQueue  CreateWorkspaceQueueRequest
      * @return CreateWorkspaceQueueResponse
      */
@@ -170,6 +173,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteWorkspaceQueueResponse> deleteWorkspaceQueue(DeleteWorkspaceQueueRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Modifies the queue of a specified workspace. Submit only the fields that need to be changed. Unsubmitted exclusive-related fields retain their original values.</p>
+     * 
      * @param request the request parameters of EditWorkspaceQueue  EditWorkspaceQueueRequest
      * @return EditWorkspaceQueueResponse
      */
@@ -428,6 +434,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListTemplateResponse> listTemplate(ListTemplateRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Queries the list of queues in a specified workspace and returns the exclusive flag and resource specifications of the queues.</p>
+     * 
      * @param request the request parameters of ListWorkspaceQueues  ListWorkspaceQueuesRequest
      * @return ListWorkspaceQueuesResponse
      */

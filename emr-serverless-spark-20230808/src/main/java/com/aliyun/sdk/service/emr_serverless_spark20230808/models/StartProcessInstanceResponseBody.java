@@ -132,7 +132,7 @@ public class StartProcessInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The backend return code for the API request.</p>
+         * <p>The backend return code of the API request.</p>
          * 
          * <strong>example:</strong>
          * <p>1400009</p>
@@ -154,7 +154,7 @@ public class StartProcessInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the manual workflow run failed.</p>
+         * <p>Indicates whether the workflow failed to run manually.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -176,7 +176,7 @@ public class StartProcessInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The detailed description corresponding to the return code.</p>
+         * <p>The detailed description corresponding to the request code.</p>
          * 
          * <strong>example:</strong>
          * <p>No permission for resource action</p>

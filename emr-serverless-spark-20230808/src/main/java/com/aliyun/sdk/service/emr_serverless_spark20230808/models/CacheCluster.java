@@ -340,7 +340,7 @@ public class CacheCluster extends TeaModel {
         } 
 
         /**
-         * <p>The associated workspaces.</p>
+         * <p>The bound workspaces.</p>
          */
         public Builder bindedWorkspaces(java.util.List<String> bindedWorkspaces) {
             this.bindedWorkspaces = bindedWorkspaces;
@@ -370,7 +370,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>The list of cache sets associated with the cache cluster.</p>
+         * <p>The list of cachesets associated with the cache cluster.</p>
          */
         public Builder cachesets(java.util.List<Cachesets> cachesets) {
             this.cachesets = cachesets;
@@ -389,7 +389,10 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * configuration.
+         * <p>The cacheset configuration, represented as a JSON string.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;name&quot;:&quot;cache1&quot;,&quot;path&quot;:&quot;/path1&quot;}]</p>
          */
         public Builder configuration(String configuration) {
             this.configuration = configuration;
@@ -457,7 +460,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>The modifier UID.</p>
+         * <p>The updater UID.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -547,7 +550,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>The resource specifications used by the cache cluster.</p>
+         * <p>The used resource specifications of the cache cluster.</p>
          */
         public Builder usedResourceSpec(UsedResourceSpec usedResourceSpec) {
             this.usedResourceSpec = usedResourceSpec;
@@ -624,7 +627,7 @@ public class CacheCluster extends TeaModel {
             } 
 
             /**
-             * <p>The name of the cache set.</p>
+             * <p>The cacheset name.</p>
              * 
              * <strong>example:</strong>
              * <p>cache1</p>
@@ -635,7 +638,7 @@ public class CacheCluster extends TeaModel {
             }
 
             /**
-             * <p>The path of the cache set.</p>
+             * <p>The cacheset path.</p>
              * 
              * <strong>example:</strong>
              * <p>/path1</p>
@@ -1123,6 +1126,9 @@ public class CacheCluster extends TeaModel {
 
             /**
              * <p>The used bandwidth.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder bandWidth(Long bandWidth) {
                 this.bandWidth = bandWidth;
@@ -1131,6 +1137,9 @@ public class CacheCluster extends TeaModel {
 
             /**
              * <p>The used storage capacity.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder storage(Long storage) {
                 this.storage = storage;

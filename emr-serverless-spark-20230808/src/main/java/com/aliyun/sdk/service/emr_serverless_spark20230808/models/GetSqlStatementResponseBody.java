@@ -157,7 +157,7 @@ public class GetSqlStatementResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The query data, formatted as a string serialized in JSON.</p>
+             * <p>The query data, formatted as a JSON-serialized string.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;values&quot;:[&quot;test_db&quot;,&quot;test_table&quot;,false]}</p>
@@ -168,7 +168,10 @@ public class GetSqlStatementResponseBody extends TeaModel {
             }
 
             /**
-             * rowsFilePath.
+             * <p>The full path of the file that contains the query result data. You can call the ListSqlStatementContents operation to read the query results from this file.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>oss://oss-<strong><strong>.cn-hangzhou.oss-dls.aliyuncs.com/w-86a9a4da</strong>*<strong>a1/spark/logs/jr-b737b</strong></strong>6164d/driver/st-afde7******bb3f</p>
              */
             public Builder rowsFilePath(String rowsFilePath) {
                 this.rowsFilePath = rowsFilePath;
@@ -176,7 +179,7 @@ public class GetSqlStatementResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The detailed schema information, formatted as a string serialized in JSON.</p>
+             * <p>The detailed schema information, formatted as a JSON-serialized string.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;type&quot;:&quot;struct&quot;,&quot;fields&quot;:[{&quot;name&quot;:&quot;namespace&quot;,&quot;type&quot;:&quot;string&quot;,&quot;nullable&quot;:false,&quot;metadata&quot;:{}},{&quot;name&quot;:&quot;tableName&quot;,&quot;type&quot;:&quot;string&quot;,&quot;nullable&quot;:false,&quot;metadata&quot;:{}},{&quot;name&quot;:&quot;isTemporary&quot;,&quot;type&quot;:&quot;boolean&quot;,&quot;nullable&quot;:false,&quot;metadata&quot;:{}}]}</p>
@@ -298,7 +301,7 @@ public class GetSqlStatementResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of SQL query execution durations.</p>
+             * <p>The list of execution durations for the SQL query.</p>
              */
             public Builder executionTime(java.util.List<Long> executionTime) {
                 this.executionTime = executionTime;
@@ -306,7 +309,7 @@ public class GetSqlStatementResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SQL query error code.</p>
+             * <p>The error code of the SQL query.</p>
              * 
              * <strong>example:</strong>
              * <p>ERROR-102</p>
@@ -317,7 +320,7 @@ public class GetSqlStatementResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SQL query error message.</p>
+             * <p>The error message of the SQL query.</p>
              * 
              * <strong>example:</strong>
              * <p>error message</p>
@@ -336,7 +339,7 @@ public class GetSqlStatementResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The query status.</p>
+             * <p>The query state.</p>
              * 
              * <strong>example:</strong>
              * <p>running</p>
@@ -347,7 +350,7 @@ public class GetSqlStatementResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The query ID.</p>
+             * <p>The interactive query ID.</p>
              * 
              * <strong>example:</strong>
              * <p>st-1231311abadfaa</p>

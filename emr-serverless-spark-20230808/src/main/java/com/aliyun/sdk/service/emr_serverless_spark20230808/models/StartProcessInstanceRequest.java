@@ -257,7 +257,10 @@ public class StartProcessInstanceRequest extends Request {
         }
 
         /**
-         * action.
+         * <p>The trigger method of the workflow.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>BACKFILL</p>
          */
         public Builder action(String action) {
             this.putQueryParameter("action", action);
@@ -266,7 +269,10 @@ public class StartProcessInstanceRequest extends Request {
         }
 
         /**
-         * comments.
+         * <p>The remarks.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>back fill test</p>
          */
         public Builder comments(String comments) {
             this.putQueryParameter("comments", comments);
@@ -275,7 +281,10 @@ public class StartProcessInstanceRequest extends Request {
         }
 
         /**
-         * email.
+         * <p>The email address for receiving alert notifications.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="mailto:ops@example.com">ops@example.com</a></p>
          */
         public Builder email(String email) {
             this.putQueryParameter("email", email);
@@ -296,7 +305,10 @@ public class StartProcessInstanceRequest extends Request {
         }
 
         /**
-         * interval.
+         * <p>The business time range for data backfill.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-01 00:00:00,2026-12-03 23:59:59</p>
          */
         public Builder interval(String interval) {
             this.putQueryParameter("interval", interval);
@@ -355,7 +367,7 @@ public class StartProcessInstanceRequest extends Request {
         }
 
         /**
-         * <p>The execution policy.</p>
+         * <p>The execution strategy.</p>
          * 
          * <strong>example:</strong>
          * <p>RUN_MODE_PARALLEL</p>
