@@ -106,7 +106,10 @@ public class GetHttpEventConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * Code.
+         * <p>The result code. A value of 200 indicates success, and other values indicate failure. You can use this code to determine the cause of the failure.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -114,7 +117,7 @@ public class GetHttpEventConfigResponseBody extends TeaModel {
         }
 
         /**
-         * Data.
+         * <p>The HTTP callback event configuration.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -122,7 +125,10 @@ public class GetHttpEventConfigResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The error details returned when the request fails, or &quot;successful&quot; when the request succeeds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -130,7 +136,10 @@ public class GetHttpEventConfigResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>Id of the request</p>
+         * 
+         * <strong>example:</strong>
+         * <p>9987D326-83D9-4A42-B9A5-0B27F9B40539</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +147,10 @@ public class GetHttpEventConfigResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful. A value of true indicates success, and a value of false or null indicates failure.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -230,7 +242,10 @@ public class GetHttpEventConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * ComplaintHandledEvent.
+             * <p>The appeal event.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder complaintHandledEvent(Boolean complaintHandledEvent) {
                 this.complaintHandledEvent = complaintHandledEvent;
@@ -238,7 +253,10 @@ public class GetHttpEventConfigResponseBody extends TeaModel {
             }
 
             /**
-             * FileReviewedEvent.
+             * <p>The file review event.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder fileReviewedEvent(Boolean fileReviewedEvent) {
                 this.fileReviewedEvent = fileReviewedEvent;
@@ -246,7 +264,10 @@ public class GetHttpEventConfigResponseBody extends TeaModel {
             }
 
             /**
-             * SyncTaskCompleteEvent.
+             * <p>The real-time quality inspection completion event.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder syncTaskCompleteEvent(Boolean syncTaskCompleteEvent) {
                 this.syncTaskCompleteEvent = syncTaskCompleteEvent;
@@ -254,7 +275,10 @@ public class GetHttpEventConfigResponseBody extends TeaModel {
             }
 
             /**
-             * TaskCompleteEvent.
+             * <p>The offline quality inspection completion event.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder taskCompleteEvent(Boolean taskCompleteEvent) {
                 this.taskCompleteEvent = taskCompleteEvent;
@@ -347,7 +371,10 @@ public class GetHttpEventConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * CallbackUrl.
+             * <p>The callback URL.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="http://123213.com">http://123213.com</a></p>
              */
             public Builder callbackUrl(String callbackUrl) {
                 this.callbackUrl = callbackUrl;
@@ -355,7 +382,10 @@ public class GetHttpEventConfigResponseBody extends TeaModel {
             }
 
             /**
-             * EventConfig.
+             * <p>The collection of event subscription switches. Each field in the collection is a Boolean value. A value of true indicates that the corresponding event is subscribed to, and a value of false indicates that the event is not subscribed to.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>&quot;eventConfig&quot;: { &quot;taskCompleteEvent&quot;:true}</p>
              */
             public Builder eventConfig(EventConfig eventConfig) {
                 this.eventConfig = eventConfig;
@@ -363,7 +393,10 @@ public class GetHttpEventConfigResponseBody extends TeaModel {
             }
 
             /**
-             * HttpMethod.
+             * <p>The callback request method.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>GET</p>
              */
             public Builder httpMethod(String httpMethod) {
                 this.httpMethod = httpMethod;
@@ -371,7 +404,10 @@ public class GetHttpEventConfigResponseBody extends TeaModel {
             }
 
             /**
-             * SwitchFlag.
+             * <p>Specifies whether HTTP callback push is enabled.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder switchFlag(Boolean switchFlag) {
                 this.switchFlag = switchFlag;

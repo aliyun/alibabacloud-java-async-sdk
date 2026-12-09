@@ -243,7 +243,7 @@ public class ConditionBasicInfo extends TeaModel {
          * <p>User group</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxx</p>
+         * <p>1234abc56</p>
          */
         public Builder userGroup(String userGroup) {
             this.userGroup = userGroup;

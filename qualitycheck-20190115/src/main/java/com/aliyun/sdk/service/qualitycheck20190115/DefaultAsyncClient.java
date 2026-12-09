@@ -990,9 +990,10 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * @param request the request parameters of GetNextResultToVerify  GetNextResultToVerifyRequest
+     * @deprecated OpenAPI GetNextResultToVerify is deprecated  * @param request  the request parameters of GetNextResultToVerify  GetNextResultToVerifyRequest
      * @return GetNextResultToVerifyResponse
      */
+    @Deprecated
     @Override
     public CompletableFuture<GetNextResultToVerifyResponse> getNextResultToVerify(GetNextResultToVerifyRequest request) {
         try {

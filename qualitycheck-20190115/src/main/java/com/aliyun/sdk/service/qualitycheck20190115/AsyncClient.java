@@ -349,9 +349,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetMiningTaskResultResponse> getMiningTaskResult(GetMiningTaskResultRequest request);
 
     /**
-     * @param request the request parameters of GetNextResultToVerify  GetNextResultToVerifyRequest
+     * @deprecated OpenAPI GetNextResultToVerify is deprecated  * @param request  the request parameters of GetNextResultToVerify  GetNextResultToVerifyRequest
      * @return GetNextResultToVerifyResponse
      */
+    @Deprecated
     CompletableFuture<GetNextResultToVerifyResponse> getNextResultToVerify(GetNextResultToVerifyRequest request);
 
     /**

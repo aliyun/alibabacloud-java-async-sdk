@@ -106,7 +106,7 @@ public class GetNextResultToVerifyResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The result code. A value of <strong>200</strong> indicates success. Other values indicate failure. The caller can determine the cause of failure using this field.</p>
+         * <p>The result code. A value of <strong>200</strong> indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class GetNextResultToVerifyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>File details.</p>
+         * <p>The file details.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -125,7 +125,7 @@ public class GetNextResultToVerifyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Error details if an error occurs. If successful, the value is &quot;successful&quot;.</p>
+         * <p>The error details if an error occurs, or successful if the request succeeds.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -136,7 +136,7 @@ public class GetNextResultToVerifyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>106C6CA0-282D-4AF7-85F0-D2D24F4CE647</p>
@@ -147,7 +147,7 @@ public class GetNextResultToVerifyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. The caller can determine if the request was successful using this field: `true` indicates success; `false`/`null` indicates failure.</p>
+         * <p>Indicates whether the request is successful. A value of true indicates success, and a value of false or null indicates failure.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1161,7 +1161,7 @@ public class GetNextResultToVerifyResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The protocol of the audio URL. Possible values: http, https.</p>
+             * <p>The protocol of the audio URL. Valid values: http and https.</p>
              * 
              * <strong>example:</strong>
              * <p>http</p>
@@ -1172,7 +1172,7 @@ public class GetNextResultToVerifyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The audio URL, excluding http/https.</p>
+             * <p>The audio URL, excluding the http or https prefix.</p>
              * 
              * <strong>example:</strong>
              * <p>sca-bucket.oss-cn-hangzhou.aliyuncs.com/upload_1173636551461420/dateset_1584674455133_SzC/%E4%BA%BA%E5%B7%A5%E6%A0%A1%E9%AA%8C%E6%B5%8B%E8%AF%95-%E6%9F%A5%E5%8C%97%E4%BA%AC%E5%A4%A9%E6%B0%94.wav?Expires=1584847372&amp;OSSAccessKeyId=<em><strong><strong>&amp;Signature=HccAKnLOJwoYvzE</strong></strong></em>****</p>
@@ -1191,7 +1191,7 @@ public class GetNextResultToVerifyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total duration of files in the current task, in seconds.</p>
+             * <p>The total duration of the files in the current task, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>23421</p>
@@ -1202,7 +1202,7 @@ public class GetNextResultToVerifyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>File ID.</p>
+             * <p>The file ID.</p>
              * 
              * <strong>example:</strong>
              * <p>e790e6c919d84b82b64ee*****</p>
@@ -1213,7 +1213,7 @@ public class GetNextResultToVerifyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>File name.</p>
+             * <p>The file name.</p>
              * 
              * <strong>example:</strong>
              * <p>xxx.wav</p>
@@ -1224,7 +1224,7 @@ public class GetNextResultToVerifyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of incorrect words in the transcription.</p>
+             * <p>The number of incorrectly transcribed words.</p>
              * 
              * <strong>example:</strong>
              * <p>23</p>
@@ -1235,7 +1235,7 @@ public class GetNextResultToVerifyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The index of the current file. Pass this value when manually verifying the next data entry. It starts from 1, so the first entry has a value of 1.</p>
+             * <p>The index of the current file. Pass this value to retrieve the next file for manual verification. The index starts from 1, which means the index of the first file is 1.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -1246,7 +1246,7 @@ public class GetNextResultToVerifyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Current recognition accuracy.</p>
+             * <p>The current recognition accuracy.</p>
              * 
              * <strong>example:</strong>
              * <p>0.97079998</p>
@@ -1257,7 +1257,13 @@ public class GetNextResultToVerifyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>File status. Possible values: 0: Not completed; 1: Not completed; 2: Completed; 3: Completed.</p>
+             * <p>The file status. Valid values:</p>
+             * <ul>
+             * <li>0: Incomplete.</li>
+             * <li>1: Incomplete.</li>
+             * <li>2: Complete.</li>
+             * <li>3: Complete.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -1268,7 +1274,7 @@ public class GetNextResultToVerifyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of files for this task.</p>
+             * <p>The total number of files in the task.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -1279,7 +1285,7 @@ public class GetNextResultToVerifyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Last update time.</p>
+             * <p>The last update time.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-03-20T11:26Z</p>
@@ -1290,7 +1296,11 @@ public class GetNextResultToVerifyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether manual verification has been performed. Possible values: `false`: Not yet verified; `true`: Already verified.</p>
+             * <p>Indicates whether manual verification is performed. Valid values:</p>
+             * <ul>
+             * <li>false: Not verified.</li>
+             * <li>true: Verified.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>true</p>

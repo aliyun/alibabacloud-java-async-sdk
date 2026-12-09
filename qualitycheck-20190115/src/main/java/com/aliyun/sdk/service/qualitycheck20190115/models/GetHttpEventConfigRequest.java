@@ -73,7 +73,10 @@ public class GetHttpEventConfigRequest extends Request {
         } 
 
         /**
-         * BaseMeAgentId.
+         * <p>The workspace ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123456</p>
          */
         public Builder baseMeAgentId(Long baseMeAgentId) {
             this.putBodyParameter("BaseMeAgentId", baseMeAgentId);
@@ -82,7 +85,10 @@ public class GetHttpEventConfigRequest extends Request {
         }
 
         /**
-         * JsonStr.
+         * <p>The complete JSON string of the request parameters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;id&quot;:&quot;Configuration ID&quot;}</p>
          */
         public Builder jsonStr(String jsonStr) {
             this.putBodyParameter("JsonStr", jsonStr);

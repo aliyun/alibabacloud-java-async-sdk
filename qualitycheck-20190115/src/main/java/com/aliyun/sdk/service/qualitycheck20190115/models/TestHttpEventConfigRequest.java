@@ -73,7 +73,10 @@ public class TestHttpEventConfigRequest extends Request {
         } 
 
         /**
-         * BaseMeAgentId.
+         * <p>The workspace ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123456</p>
          */
         public Builder baseMeAgentId(Long baseMeAgentId) {
             this.putBodyParameter("BaseMeAgentId", baseMeAgentId);
@@ -82,7 +85,13 @@ public class TestHttpEventConfigRequest extends Request {
         }
 
         /**
-         * JsonStr.
+         * <p>The complete JSON string of the request parameters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;callbackUrl&quot;: &quot;<a href="http://123213.com">http://123213.com</a>&quot;,
+         *     &quot;httpMethod&quot;: &quot;GET&quot;
+         * }</p>
          */
         public Builder jsonStr(String jsonStr) {
             this.putBodyParameter("JsonStr", jsonStr);

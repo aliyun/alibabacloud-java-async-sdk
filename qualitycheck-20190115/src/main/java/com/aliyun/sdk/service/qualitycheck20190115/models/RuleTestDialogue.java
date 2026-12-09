@@ -126,7 +126,7 @@ public class RuleTestDialogue extends TeaModel {
          * <p>group</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>123abc456</p>
          */
         public Builder userGroup(String userGroup) {
             this.userGroup = userGroup;

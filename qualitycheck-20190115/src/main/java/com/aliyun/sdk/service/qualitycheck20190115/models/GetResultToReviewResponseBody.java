@@ -2354,6 +2354,12 @@ public class GetResultToReviewResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Complainable")
         private Boolean complainable;
 
+        @com.aliyun.core.annotation.NameInMap("Rid")
+        private Long rid;
+
+        @com.aliyun.core.annotation.NameInMap("RuleName")
+        private String ruleName;
+
         @com.aliyun.core.annotation.NameInMap("ScoreId")
         private Long scoreId;
 
@@ -2369,6 +2375,8 @@ public class GetResultToReviewResponseBody extends TeaModel {
         private ManualScoreInfo(Builder builder) {
             this.complainHistories = builder.complainHistories;
             this.complainable = builder.complainable;
+            this.rid = builder.rid;
+            this.ruleName = builder.ruleName;
             this.scoreId = builder.scoreId;
             this.scoreNum = builder.scoreNum;
             this.scoreSubId = builder.scoreSubId;
@@ -2395,6 +2403,20 @@ public class GetResultToReviewResponseBody extends TeaModel {
          */
         public Boolean getComplainable() {
             return this.complainable;
+        }
+
+        /**
+         * @return rid
+         */
+        public Long getRid() {
+            return this.rid;
+        }
+
+        /**
+         * @return ruleName
+         */
+        public String getRuleName() {
+            return this.ruleName;
         }
 
         /**
@@ -2428,6 +2450,8 @@ public class GetResultToReviewResponseBody extends TeaModel {
         public static final class Builder {
             private ManualScoreInfoComplainHistories complainHistories; 
             private Boolean complainable; 
+            private Long rid; 
+            private String ruleName; 
             private Long scoreId; 
             private Integer scoreNum; 
             private Long scoreSubId; 
@@ -2439,6 +2463,8 @@ public class GetResultToReviewResponseBody extends TeaModel {
             private Builder(ManualScoreInfo model) {
                 this.complainHistories = model.complainHistories;
                 this.complainable = model.complainable;
+                this.rid = model.rid;
+                this.ruleName = model.ruleName;
                 this.scoreId = model.scoreId;
                 this.scoreNum = model.scoreNum;
                 this.scoreSubId = model.scoreSubId;
@@ -2458,6 +2484,22 @@ public class GetResultToReviewResponseBody extends TeaModel {
              */
             public Builder complainable(Boolean complainable) {
                 this.complainable = complainable;
+                return this;
+            }
+
+            /**
+             * Rid.
+             */
+            public Builder rid(Long rid) {
+                this.rid = rid;
+                return this;
+            }
+
+            /**
+             * RuleName.
+             */
+            public Builder ruleName(String ruleName) {
+                this.ruleName = ruleName;
                 return this;
             }
 

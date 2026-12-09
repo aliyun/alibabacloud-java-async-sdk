@@ -1184,7 +1184,7 @@ public class RuleCountInfo extends TeaModel {
          * <p>The user group.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxx</p>
+         * <p>123abc456</p>
          */
         public Builder userGroup(String userGroup) {
             this.userGroup = userGroup;
